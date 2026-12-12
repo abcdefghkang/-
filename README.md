@@ -45,6 +45,7 @@ previews/ 界面截图（按原 LabVIEW 面板还原后的效果）
 | `docs/04_逆向方法与工具.md` | 如何从 `.vi` / `.ctl` 提取前面板（pylabview、FPHb、坐标变换、Facade） |
 | `docs/05_重构实现说明.md` | C# 代码结构、变量总线、模拟引擎、TabControl 十页、登录模式 |
 | `docs/06_进度与遗留.md` | 已完成 / 未完成 / 已知偏差 / 下一步 |
+| `docs/07_MCP能力对比实测.md` | Zuehlke 与 lvkit 同 VI 实测：耗时/控件语义/坐标/调用图对比 |
 
 ---
 
