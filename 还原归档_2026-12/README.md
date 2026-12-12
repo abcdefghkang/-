@@ -110,9 +110,17 @@
 |---|---|---|
 | lvkit 拒绝 `.llb` | LLB 是资源容器，不是 VI | 用 pylabview 的 `UCRF` 块（"Uncompressed Resource File，存放 LLB 成员"）按 section 拆出 |
 | vi2aixml 报 `fBox not read` | 这些 VI 的算术写在 **fBox 公式节点** | 改用 `lvkit generate`，它把 fBox 当表达式求值 |
-| 中文字符报 latin-1 错 | lvkit 生成器缺陷（非文件损坏） | 8 个受影响的资源类 VI 用 AIXML + 调用点补全 |
+| 中文字符报 latin-1 错 | lvkit 生成器缺陷（非文件损坏） | 改用 `lvkit describe --format json` 取节点图，再与 AIXML 交叉比对补齐 |
 
-实测：`readRSRC -d --keep-names` → 241 个文件（含图标）→ 过滤出 **46 个真 VI** → `lvkit generate` 成功 **42 个**（Python AST 共 1.0 MB）。
+实测：`readRSRC -d --keep-names` → 241 个文件（含图标）→ 过滤出 **46 个真 VI** → `lvkit generate` 成功 **42 个**（Python AST 共 1.0 MB）→ 剩余 8 个用 `describe --format json` 补齐（证据在 `action_engine/describe8/`）。
+
+三工具分工：`vi2aixml` 给常量/Case 标签/调用结构；`lvkit generate` 给 fBox 算术与可执行 Python；`lvkit describe` 给节点图与端子连线。三者交叉一致，无冲突。
+
+补充结论：
+- 4 个 `Lv2g TestResource(*)` 的真实数据源是 **`04 软件信息查询总表`（41 列）**，`(APSC)` 额外 `order by 软件ID`
+- 装载时一次性算出 Gk/Gb → Kk/Bb → 精度格式 → 板卡索引，缓存进内存表；之后只 `Read Buffer` / `Update Buffer`
+- `Test Resource Cluster` / `Sifted Cluster` 是纯 `.ctl` 类型定义，无逻辑
+- 系统类型分 7 类：产品参数监测(默认)、产品电流监测、产品指令软控、产品协议位监控、台架信号控制、信号回采指示、缓存参数
 
 由此恢复的核心代码：
 

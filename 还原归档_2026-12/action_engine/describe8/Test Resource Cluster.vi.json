@@ -1,0 +1,102 @@
+﻿{
+  "vi": "C:\\Users\\heiyashi\\AppData\\Local\\Temp\\lvread\\llb_vi\\Test Resource Cluster.vi",
+  "connector_pane": {
+    "pattern": 4815,
+    "terminals": [
+      {
+        "name": "\u6d4b\u8bd5\u8d44\u6e90",
+        "type": "cluster{\u8f6f\u4ef6ID, \u6240\u5c5e\u8bbe\u5907, \u4fe1\u53f7\u540d\u79f0, \u5206\u7ec4\u7b80\u79f0, \u5355\u4f4d, \u7cbe\u5ea6, AImax_Str, AImin_Str, \u4f20\u611f\u5668max_Str, \u4f20\u611f\u5668min_Str, \u4fe1\u53f7100%_Str, \u786c\u4ef6ID, \u677f\u5361\u53f7_Str, \u901a\u9053\u53f7_Str, \u901a\u9053\u540d\u79f0, \u65ad\u70b9\u5e8f\u53f7, \u8bbe\u5907\u7aef, \u6821\u51c6\u7cfb\u6570K_Str, \u6821\u51c6\u7cfb\u6570B_Str, \u53c2\u6570\u4ee3\u53f7, \u516c\u5f0f, \u4fe1\u53f7\u7c7b\u578b, AImax_f64, AImin_f64, \u4f20\u611f\u5668max_f64, \u4f20\u611f\u5668min_f64, \u4f20\u611f\u5668\u25b3, \u4fe1\u53f7100%_f64, \u677f\u5361\u53f7_I32, \u901a\u9053\u53f7_I32, \u7f13\u51b2\u7d22\u5f15_I32, \u6821\u51c6\u7cfb\u6570K_f64, \u6821\u51c6\u7cfb\u6570B_f64, Gk_Str, Gk_f64, Gb_Str, Gb_f64, Kk_Str, Kk_f64, Bb_Str, Bb_64}",
+        "direction": "input",
+        "index": null,
+        "required": false,
+        "default": "Cluster()",
+        "caption": null,
+        "caption_visible": false,
+        "unit_label": null,
+        "unit_label_visible": false,
+        "starts_hidden": false,
+        "enable_state": 0,
+        "mechanical_action": 0
+      }
+    ]
+  },
+  "inputs": [],
+  "outputs": [],
+  "components": [],
+  "body": [],
+  "properties": {
+    "lv_version": "18.0.0",
+    "vi_type": "Control",
+    "help_url": "",
+    "lock_state": "unlocked",
+    "execution": {
+      "priority": "normal",
+      "reentrancy": "non_reentrant",
+      "exec_system": "same_as_caller",
+      "run_when_opened": false,
+      "show_fp_when_loaded": false,
+      "show_fp_when_called": false,
+      "close_fp_after_call": false,
+      "auto_preallocate_arrays": false,
+      "inline": false,
+      "inlinable": false,
+      "auto_error_handling": true,
+      "allow_debugging": true,
+      "always_calls_parent": false,
+      "clear_indicators_when_called": false,
+      "print_after_exec": false
+    },
+    "window": {
+      "window_title": null,
+      "window_bounds": [
+        278,
+        82,
+        1211,
+        966
+      ],
+      "show_title_bar": true,
+      "show_menu_bar": true,
+      "show_toolbar": true,
+      "show_scrollbar": 3,
+      "auto_center": false,
+      "size_to_screen": false,
+      "no_runtime_popup_menu": false,
+      "scale_with_window": false,
+      "mark_return_button": false,
+      "auto_handle_menus": true,
+      "can_close": true,
+      "can_resize": true,
+      "can_minimize": true,
+      "transparent": false,
+      "behavior": "default"
+    },
+    "toolbar": {
+      "hide_run_button": false,
+      "hide_abort_button": true,
+      "hide_free_run_button": true
+    },
+    "instance": {
+      "is_system_vi": false,
+      "show_poly_selector": false,
+      "hide_instance_caption": false,
+      "draw_instance_icon": false,
+      "remote_panel": false
+    },
+    "kind": {
+      "typedef_status": "typedef",
+      "dynamic_dispatch": false,
+      "source_only": false,
+      "has_no_block_diagram": false,
+      "is_instance_vi": false
+    }
+  },
+  "health": {
+    "bad_node": false,
+    "bad_subvi": false,
+    "bad_subvi_link": false,
+    "bad_compile": false,
+    "broken_poly": false,
+    "is_broken": false
+  },
+  "class_context": null
+}

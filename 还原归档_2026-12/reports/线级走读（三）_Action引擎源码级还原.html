@@ -164,9 +164,38 @@ Driver={Microsoft Access Driver (*.mdb)};Dbq=%s;Pwd=%s               # *.mdb</pr
     未命中 → 报错 "未定义的信号类别:%s！"</pre>
 <p>与 PC 侧 <code>System Config.ini</code> 的 <code>\b[Aa][Ii]</code>、<code>\b([Dd][Ii][Ll][Ee][Dd])\w*</code>、<code>\b([Dd][Oo][Cc][Tt][Ll])\w*</code>、<code>\b([Aa][Oo])</code>、<code>\b([Mm][Aa][Tt][Hh])</code> 完全对应 —— 至此“信号归类”这条链路也闭合了：<b>INI 正则 → 枚举 0..5 → 五张表</b>。</p>
 
-<h2 class="sec" id="h">8　残余缺口（4 个，已定位原因）</h2>
-<div class="note warn"><code>Lv2g TestResource(*)</code> 与 <code>Test Resource Cluster / Sifted Cluster / Type Sifts / SysType Sifts</code> 共 8 个文件在 generate 时报 <code>UnicodeEncodeError: 'latin-1' codec can't encode characters</code> —— 这是 lvkit 写 Python 时把 GBK 中文当 latin-1 处理导致的<b>工具缺陷</b>，不是文件损坏（同族 <code>Action Data(*)</code> 含中文却能生成）。<br>
-可用替代路径：① 对单个 VI 用 <code>lvkit describe --format json</code> 取节点表；② 或按 <code>.bin → .vi</code> 后再用 <code>vi2aixml</code> 取结构与调用（功能语义已由调用点 + 同族代码确定）。</div>
+<h2 class="sec" id="h">8　跨工具补齐：8 个 generate 失败的 VI 已还原</h2>
+<p>首轮 <code>lvkit generate</code> 有 8 个 VI 报 <code>UnicodeEncodeError: 'latin-1'</code>（生成器把 GBK 当 latin-1 写 Python 的缺陷，不是文件损坏）。改用 <b><code>lvkit describe --format json</code></b>——它只输出节点图、不生成代码，因而不触发该缺陷；再与 AIXML 交叉比对，8 个全部还原。</p>
+<table>
+<thead><tr><th>VI</th><th>AIXML 给出</th><th>describe 给出</th><th>合并结论</th></tr></thead>
+<tbody>
+<tr><td><code>Lv2g TestResource(APSC/Dev/Acq/The)</code></td><td>SQL、Case 分支、41 元素初值</td><td>While+First Call?、节点类型、端子连线</td><td>常驻缓冲：首次调用查库装载，之后 Read/Update</td></tr>
+<tr><td><code>Test Resource Type Sifts</code></td><td>—（无常量）</td><td>仅 <code>Unbundle</code>+<code>Bundle By Name</code></td><td>按 <code>信号类型</code> 过滤出 5 套表（AI/DI/AO/DO/SysMath）</td></tr>
+<tr><td><code>Test Resource SysType Sifts</code></td><td>7 个中文帧标签</td><td>同样只有拆/装簇</td><td>按 <code>系统类型</code> 分 7 类（见下）</td></tr>
+<tr><td><code>Test Resource Cluster</code> / <code>Sifted Cluster</code></td><td>无框图</td><td><code>body</code> 为空</td><td><b>纯 .ctl 类型定义</b>，无逻辑</td></tr>
+</tbody></table>
+
+<h3>8.1　TestResource 的真实数据源</h3>
+<pre>Select * from [04 软件信息查询总表] order by 软件ID ;   ← 仅 (APSC) 带 order by
+初始值：41 个空串的二维数组（每行 41 列）</pre>
+<p>装载后逐行做：<code>Precision Format String</code> → <code>Obtain Signal Type Array</code> → <code>Calculate Gk &amp; Gb</code> → <code>Calulate Kk &amp; Bb</code> → <code>DBL Array To Str Array</code> → <code>Obtain Signal Index</code> → <code>Bundle By Name</code> → <code>Test Resource Type Sifts</code> ×5。<br>
+也就是说：<b>这张 41 列的「软件信息查询总表」才是运行期信号表的真身</b>，前面 §3 的 Gk/Gb/Kk/Bb 就是在装载时一次算好、缓存在这里的。</p>
+
+<h3>8.2　七类系统类型（帧标签实测解码）</h3>
+<table><thead><tr><th>系统类型</th><th>对应业务</th></tr></thead><tbody>
+<tr><td>产品参数监测 <span class="tag">Default</span></td><td>AI 模拟量：转速、温度、压力、流量</td></tr>
+<tr><td>产品电流监测</td><td>电流量</td></tr>
+<tr><td>产品指令软控</td><td>软件开关/指令下发</td></tr>
+<tr><td>产品协议位监控</td><td>协议位状态回读</td></tr>
+<tr><td>台架信号控制</td><td>台架侧控制量</td></tr>
+<tr><td>信号回采指示</td><td>回读/指示灯</td></tr>
+<tr><td>缓存参数</td><td>中间计算量</td></tr>
+</tbody></table>
+<div class="note ok"><b>三种工具的分工至此清晰</b>：<br>
+· <code>vi2aixml</code> → 常量、Case 标签、调用与结构（不含 fBox 算术）<br>
+· <code>lvkit generate</code> → fBox 算术与可执行 Python（42 个）<br>
+· <code>lvkit describe --format json</code> → 节点图与端子连线（补齐剩余 8 个）<br>
+三者交叉验证：SQL 常量、帧标签、节点类型在两两之间完全一致，无冲突。</div>
 
 <h2 class="sec" id="i">9　复现（三步，已固化为脚本）</h2>
 <pre># 1. LLB → 成员二进制（241 个，含图标）
