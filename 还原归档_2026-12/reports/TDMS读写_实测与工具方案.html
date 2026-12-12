@@ -150,14 +150,52 @@ python -c "import sys;sys.path.insert(0,r'...\npTDMS');import nptdms;print(nptdm
 <div class="note"><b>判定</b>：历史文件既不是 <code>01</code> 也不是 <code>02</code> 的产线命名 → 它是<b>老版本软件</b>写的（样本路径本身就在“老软件\存储数据”）。因此读侧要按“日期组 / 秒通道”实现；而复刻当前工程时，写侧应按 <code>01</code>（属性化）+ <code>02</code>（每秒批量）的命名实现。<b>两套都要能读</b>，这是 C# 复刻时最容易踩空的点。</div>
 <p>另外两点与代码对得上的细节：<code>01_Create TDMS file.vi</code> 的 <code>TDMS Open</code> 参数为 <code>操作=3（create）</code>、<code>文件格式版本=0（1.0）</code>、<code>disable buffering=false</code>；组名常量在 For 循环里是数组 <code>[RIU4B接收值, RIU4C接收值]</code>，与 2 个通道组一一对应。</p>
 
-<h2>8　剩余边界</h2>
+<h2>8　通道里那 12 个值到底是什么（本轮追到底）</h2>
+<p>这是上一轮留下的最后一个悬案。分三层回答，每层都有数据支撑：</p>
+<h3>8.1 结论</h3>
+<table>
+<thead><tr><th>层次</th><th>结论</th><th>证据</th></tr></thead>
+<tbody>
+<tr><td>值的个数</td><td class="ok">= 每秒采集的 AI 通道数</td><td>与 <code>08_IO配置汇总.csv</code> 的 Dev1 前 12 路（ch0–ch11）一一对应；后期退化为 10/5，说明启用的通道数变少</td></tr>
+<tr><td>值的物理含义</td><td class="bad">无法对齐，因为值本身是随机填充</td><td>266 615 个值 99.54% 落在 [0,10]，各位均值 4.96–5.04，相邻秒相关系数 **0.018**</td></tr>
+<tr><td>为什么是这样</td><td class="warn">无硬件/未接线时的仿真数据</td><td>202602、202511 全 0（未接传感器）；202510 为均匀随机（调试用随机数）；202509 干脆没写值</td></tr>
+</tbody></table>
+<h3>8.2 数值统计：与 U(0,10) 随机分布几乎重合</h3>
+<table>
+<thead><tr><th>指标</th><th>实测（202510 全量）</th><th>均匀分布 U(0,10) 理论值</th><th>物理量应有特征</th></tr></thead>
+<tbody>
+<tr><td>值域</td><td class="n">min −44.53 / max 10.00</td><td class="n">0 … 10</td><td>各通道量纲不同，不可能共用同一值域</td></tr>
+<tr><td>均值</td><td class="n">4.874</td><td class="n">5.000</td><td>随工况漂移</td></tr>
+<tr><td>标准差</td><td class="n">3.529</td><td class="n">2.887</td><td>—</td></tr>
+<tr><td>[0,10] 占比</td><td class="n">99.54%</td><td class="n">100%</td><td>—</td></tr>
+<tr><td>各位均值（第 1…10 位）</td><td class="n">5.01 / 5.01 / 5.01 / 5.04 / 5.00 / 5.01 / 4.99 / 5.01 / 5.00 / 4.96</td><td class="n">均 5.0</td><td>不同传感器均值应各不相同</td></tr>
+<tr><td><b>相邻秒相关系数</b></td><td class="n"><b>0.018</b>（3000 对；少数近常量通道会使个别 r 虚高，不影响均值）</td><td class="n">≈0</td><td><b>真实转速/温度应强相关（&gt;0.9）</b></td></tr>
+<tr><td>同通道内重复值</td><td class="n">3000 条通道中 0 条出现重复</td><td class="n">无重复</td><td>稳态工况下重复很常见</td></tr>
+</tbody></table>
+<div class="note bad"><b>这条证据链是决定性的</b>：如果记录的是真实物理量，相邻两秒（或同一秒内 10 个连续采样）不可能互相独立、且 10 个位置均值都恰好 5.00。这正是 <code>Random(0..1)×10</code> 的特征。所以<b>历史文件里的数值不能用来校验任何算法或标定</b>，只能当“格式样本”。</div>
+<h3>8.3 为什么说“12 = AI 通道数”</h3>
+<p><code>08_IO配置汇总.csv</code> 里 Dev1 是 32 路 AI，前 12 路如下（前 5 路是真正在用的转速/伺服，ch5–ch11 是备用）：</p>
+<table>
+<thead><tr><th>通道</th><th>信号名称</th><th>单位</th><th>传感器量程</th><th>保存</th></tr></thead>
+<tbody>
+<tr><td class="n">ch0</td><td>TPM 转速传感器 1(+)</td><td>Hz</td><td class="n">0..10 000</td><td class="ok">Y</td></tr>
+<tr><td class="n">ch1</td><td>TPM 转速传感器 2(+)</td><td>Hz</td><td class="n">0..10 000</td><td class="ok">Y</td></tr>
+<tr><td class="n">ch2</td><td>APU 转速传感器 1(+)</td><td>Hz</td><td class="n">0..10 000</td><td class="ok">Y</td></tr>
+<tr><td class="n">ch3</td><td>APU 转速传感器 2(+)</td><td>Hz</td><td class="n">0..10 000</td><td class="ok">Y</td></tr>
+<tr><td class="n">ch4</td><td>主燃油伺服阀驱动(+)</td><td>mA</td><td class="n">0..120</td><td class="ok">Y</td></tr>
+<tr><td class="n">ch5–ch11</td><td>备用 X5AI05 … X5AI11</td><td>V</td><td class="n">0..5</td><td>N</td></tr>
+</tbody></table>
+<p>每秒一组、每组 12 个 float32、无通道名（只有时间戳）—— 这与“DAQmx 一次性读回 N 路 AI，按数组顺序整块写入 TDMS”完全吻合；后期变成 10/5，对应启用的通道数减少。反向的（不太可能的）解释是 12 = RIU4B 飞行参数，但协议表里 RIU4B 帧（MsgID=501）只有 8 个模拟量（左/右发转速、气压高度、马赫、校准空速、俯仰、横滚、大气总温），凑不满 12，且值域也不该是 0–10。</p>
+<div class="note"><b>可验证的边界</b>：本结论只能证明“这批文件里的值不是物理量”，<b>不能</b>证明“老版本永远写随机数”。要拿到真实语义，需要一份现场试车时录的 TDMS；有那种文件时，用 <code>tools/tdms/tdms_pure.py dump</code> 导出后与 Dev1 通道顺序直接对齐即可，工具已就绪。</div>
+
+<h2>9　剩余边界</h2>
 <table>
 <thead><tr><th>项</th><th>状态</th><th>说明</th></tr></thead>
 <tbody>
 <tr><td>读历史 TDMS</td><td class="ok">闭环</td><td>结构 + 数值 + 属性全读出，且与 npTDMS 对撞一致</td></tr>
 <tr><td>写标准 TDMS</td><td class="ok">闭环（格式层）</td><td>自写 / npTDMS 互读均通过</td></tr>
 <tr><td>“让 LabVIEW 打开我们写的文件”</td><td class="warn">未实测</td><td>需人工在 LabVIEW 前面板/VI 里点开，无法脚本化；一致性已由 npTDMS 独立读回佐证</td></tr>
-<tr><td>通道内 12 个值的物理含义</td><td class="warn">未定</td><td>通道只有时间戳、值无标签；要命名必须与 RIU4B 帧偏移表（<code>协议信号解析定义表</code> MsgID 100/200 段）逐位对齐，属下一步工作</td></tr>
+<tr><td>通道内 12 个值的物理含义</td><td class="bad">已查明：本批样本是随机填充，无物理含义</td><td>相邻秒相关 0.018、各位均值 5.00、99.54% 落 [0,10]；结构上对应 Dev1 前 12 路 AI（见 §8）</td></tr>
 <tr><td>大端写出</td><td class="warn">未实现</td><td>写出用小端（NI 规范默认，LabVIEW 兼容）；如需与历史文件逐字节同构，可在写入器加 <code>kTocBigEndian</code> 分支</td></tr>
 </tbody></table>
 

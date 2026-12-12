@@ -56,6 +56,8 @@
 | `20_TDMS实测文件结构.csv` | 4 个真实 TDMS 的端序/版本/段数/组通道/值数/极值 | 4 行 |
 | `21_TDMS实测组通道明细.csv` | 逐组通道数、有值通道数、首末通道、每通道值数 | 25 行 |
 | `22_TDMS交叉验证.csv` / `23_TDMS交叉验证.json` | 纯 Python 解析器 ↔ npTDMS 的结构/逐值/写入互读对撞 | 15 / 详见 JSON |
+| `24_TDMS数值分布统计.csv` | 202510 数值分布：值域/均值/标准差/[0,10]占比/相邻秒相关 | 10 行 |
+| `25_AI前12路与TDMS12值假说.csv` | Dev1 ch0–ch11 定义，用于对齐“每通道 12 值” | 12 行 |
 
 ---
 
@@ -184,12 +186,12 @@ python tools/tdms/tdms_export_csv.py            # → 20–22 号 CSV
 | 目录 | 实测数量 | 校验方式 |
 |---|---|---|
 | `reports/` | 7 份主报告 + `legacy_csharp/` 6 份历史报告 | 与桌面 `产品测控软件\*.html` 逐名对比，无缺 |
-| `data/` | **22** 个 CSV/JSON + `10_前面板几何/` 14 份 JSON（共 36 文件） | 与 `原工程还原_数据\` 逐名对比；唯一差异是源目录的 `14_AIXML/` 已等价落在 `aixml/`，不重复存放 |
+| `data/` | **24** 个 CSV/JSON + `10_前面板几何/` 14 份 JSON（共 38 文件） | 与 `原工程还原_数据\` 逐名对比；唯一差异是源目录的 `14_AIXML/` 已等价落在 `aixml/`，不重复存放 |
 | `aixml/` | **836** 份 XML | 与源 `14_AIXML`、`13_AIXML统计.csv` 的 836 行三处一致 |
 | `action_engine/py` | **51** 个 `.py` | 与 `llb_py` 生成物逐名一致（46 个内核 VI + 辅助模块） |
 | `action_engine/aixml` | **46** 个 XML | 与 `llb_aixml` 一致，过滤自 LLB 解包出的 241 个文件 |
 | `action_engine/describe8` | **8** 份 | lvkit generate 失败（latin-1）的 8 个 VI 的 describe 节点图 |
-| `tools/` | 24 个脚本 + `tdms/` 4 个 | 与 `lvread` 临时目录逐名一致 |
+| `tools/` | 23 个脚本 + `tdms/` 6 个（共 29） | 与 `lvread` 临时目录逐名一致 |
 
 数据行数口径：CSV 首行为表头，故 `00_文件清单.csv` 991 行 = 990 文件 + 表头，其余同理。
 
