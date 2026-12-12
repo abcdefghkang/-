@@ -73,8 +73,8 @@ read+Value</pre>
 <table>
 <thead><tr><th>VI</th><th>线级结构</th><th>结论</th></tr></thead>
 <tbody>
-<tr><td><code>校验和1.vi</code></td><td><code>For Loop</code> 遍历 <code>Controls[]</code>（簇引用 <code>RIU4B显示报文</code>，字段 <code>Byte0..ByteN</code>，每个是字符串如 "AA"）→ <code>Type Cast</code> → <code>read+Value</code> → <code>String To Byte Array</code>；<code>Case(Default / 0 / 1..16 / 17)</code>，<b>1..16 帧用 <code>Exclusive Or</code> 逐字节异或</b>（移位寄存器），17 帧用 <code>Byte Array To String</code> + <code>write+Value</code> 写回</td><td><b>Byte17 = XOR(Byte1 … Byte16)</b>，写在第 17 号控件（Byte17）上</td></tr>
-<tr><td><code>校验和2.vi</code></td><td>同样遍历控件数组；<code>Case(Default / 0..17 / 18)</code>，<b>0..17 帧用 <code>Add</code> 累加</b>，18 帧写回</td><td><b>Byte18 = SUM(Byte0 … Byte17) mod 256</b>，即把前面的异或字节也算进累加和</td></tr>
+<tr><td><code>校验和1.vi</code></td><td>遍历 <code>Controls[]</code>（簇 <code>RIU4B显示报文</code>，字段 <code>Byte0..Byte18</code>，值为字符串如 "AA"）；<code>String To Byte Array</code> 取第 0 字节；<code>Case 0</code> 用 Byte0 <b>做异或种子</b>，<code>Case 1..16</code> 逐字节 <code>Exclusive Or</code>（移位寄存器），<code>Case 17</code> 写回</td><td><b>Byte17 = Byte0 ⊕ Byte1 ⊕ … ⊕ Byte16</b><br>⇒ 整帧 <b>⊕(Byte0…Byte17) = 0</b></td></tr>
+<tr><td><code>校验和2.vi</code></td><td>同样遍历；<code>Case 0..17</code> 累加，<code>Case 18</code> 取 <b><code>0 − 累加值</code>（补码）</b>写回</td><td><b>Byte18 = (−Σ(Byte0…Byte17)) mod 256</b><br>⇒ 整帧 <b>Σ(Byte0…Byte18) ≡ 0 (mod 256)</b></td></tr>
 </tbody></table>
 <div class="note">两处都是“通过控件引用数组遍历前面板”实现的，而不是对字符串缓冲操作。这是本工程最反直觉的一处：<b>校验是在“界面控件”上做的</b>，控件顺序即字节顺序。任何界面控件重排都会静默改变校验结果。</div>
 
@@ -230,7 +230,63 @@ SELECT *FROM [协议信号解析定义表] WHERE MsgID = '…' AND 信号名称 
 </tbody></table>
 <div class="note bad"><b>要补齐最后一块，只有两条路</b>：① 在装有 LabVIEW 的机器上打开 <code>系统支持.llb</code>，把 36 个 VI“另存为”到磁盘后重跑本工具链（一次 20 分钟，能自动生成 AIXML）；② 给 pylabview 写一个 LLB 解包层（LLB 目录项 + 环形链表遍历），风险中等。<br>除这一块外，本工程已无“只知其名不知其行”的部件。</div>
 
-<footer>证据文件：<code>14_AIXML\*.xml</code>（836 份）；调用契约由 <code>action_sig.py</code> 对全部 Call 节点聚合得出。</footer>
+<h2 class="sec" id="s10">10　复核与更正（三工具交叉验证）</h2>
+<p>本节是对前文疑点的二次验证：每条都用<b>至少两种工具或两份数据</b>对撞，凡与初版不一致的，一律以证据为准并在此更正。</p>
+
+<h3>10.1　校验算法：初版写错，已用 lvkit generate 源码更正</h3>
+<pre># 校验和1.vi 生成代码（节选，原文）
+for i, ctrl in enumerate(controls):
+    element_0 = bytes(ctrl.value)[0]
+    match i:
+        case 0:                 case_output = element_0          # 异或种子 = Byte0
+        case _ if 1 <= i <= 16: result = 校验和1值 ^ element_0     # 逐字节 XOR
+        case 17:                ctrl.value = bytes([校验和1值])   # 写入 Byte17
+
+# 校验和2.vi 生成代码（节选，原文）
+        case _ if 0 <= i <= 17: case_output = 累加 + element_0     # 累加 0..17
+        case 18:                difference = 0 - 累加             # 取补码
+                                ctrl.value = bytes([difference])  # 写入 Byte18</pre>
+<table>
+<thead><tr><th>项目</th><th>初版（错）</th><th>复核后（对）</th></tr></thead>
+<tbody>
+<tr><td>校验和1 覆盖范围</td><td>Byte1…Byte16</td><td><b>Byte0…Byte16</b>（Byte0 是异或种子，不可漏）</td></tr>
+<tr><td>校验和2 结果</td><td><code>SUM(B0..B17) mod 256</code></td><td><b><code>(−SUM(B0..B17)) &amp; 0xFF</code> 补码</b></td></tr>
+<tr><td>协议含义</td><td>“两个校验字节”</td><td><b>⊕(B0..B17)=0 且 Σ(B0..B18)≡0</b>，与 <code>07_校验计算.vi</code> 对 128 字节帧的判据完全同构</td></tr>
+</tbody></table>
+<div class="note ok">这一更正让两条独立证据链闭合：<code>07_校验计算</code> 判“Σ≡0 且 ⊕≡0”，<code>校验和1/2</code> 生成“使 Σ、⊕ 归零的补码”，两者是同一规则在不同帧长上的实现。</div>
+
+<h3>10.2　1B 发送帧：长度字段 58，但实际 60 字节</h3>
+<table>
+<thead><tr><th>证据</th><th>值</th><th>推算</th></tr></thead>
+<tbody>
+<tr><td><code>串口消息描述表</code> MsgID=201</td><td>长度 = <b>58</b></td><td>—</td></tr>
+<tr><td><code>协议信号解析定义表</code> 校验和1 偏移</td><td>464 位</td><td>字节 <b>58</b></td></tr>
+<tr><td>同表 校验和2 偏移</td><td>472 位</td><td>字节 <b>59</b></td></tr>
+<tr><td>同表 MAX(偏移+长度)</td><td>480 位</td><td><b>60 字节</b></td></tr>
+<tr><td>对照：MsgID=301（128 协议）</td><td>长度 64；校验 496/504；MAX 512</td><td><b>64 字节，含校验，自洽</b></td></tr>
+</tbody></table>
+<p>结论：<b>1B 发送帧实际 60 字节，长度字段 58 只计数据段（不含两枚校验字节）</b>；而 128/20A/2A 的长度字段是含校验的。两种口径并存，<b>实现时必须按 MsgID 区分</b>，不能统一套用。这是原数据的一处真实不一致，不是解读错误。</p>
+
+<h3>10.3　“模拟量 12 个”还是“39 个”：是两套不同消息</h3>
+<table>
+<thead><tr><th>来源</th><th>内容</th><th>归属</th></tr></thead>
+<tbody>
+<tr><td>XControl <code>模拟量&lt;RIU4B&gt;</code> 簇</td><td>左/右发转速、气压高度、马赫数、校准空速、俯仰角、横滚角、高压气瓶压力、气量、瓶温、大气总温、飞行海拔 —— <b>12 个飞行参数</b></td><td><b>RIU4B 帧</b>（4B，飞行参数，源自 429）</td></tr>
+<tr><td><code>协议信号解析定义表</code> MsgID=200 模拟量</td><td>APU/EPU 转速温度压力、滑油、铁磁颗粒、IPU 振动、ATS/AMAD、进气排气门、APSC 内温 —— <b>39 个遥测量</b></td><td><b>APSC 4B 帧</b>（发动机附件系统自身状态）</td></tr>
+</tbody></table>
+<p>两者字段名<b>零重叠</b>，确认是两条不同的报文通道。初版把二者混在一句“1B 模拟量”里，容易误解，此处更正为：<b>“4B”是设备名（APSC 与 RIU 各有一条 4B 帧），不是帧长</b>。</p>
+
+<h3>10.4　其余疑点的验证结果（无需更正）</h3>
+<table>
+<thead><tr><th>疑点</th><th>验证方式</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>6 套 MsgID 与展示版本的关系</td><td><code>串口消息描述表</code> 全表</td><td>100/101=全 90/56；200/201=1B 98/58；300–601=128/64，与正文一致</td></tr>
+<tr><td>200 帧成分 283</td><td><code>GROUP BY 所属设备</code></td><td>故障字 136 + 状态字 96 + 模拟量 39 + 包头 12 = <b>283</b>，吻合</td></tr>
+<tr><td>校验字节覆盖整帧</td><td>200 帧校验在 768/776 位（字节 96/97），MAX 784（98 字节）</td><td>与长度 98 自洽</td></tr>
+<tr><td>信号类型字段含义</td><td><code>GROUP BY 信号类型</code></td><td>该字段是<b>数据类型</b>（bit/U8/I8/U16/I16），不是分类；分类在 <code>所属设备</code></td></tr>
+</tbody></table>
+
+<footer>证据文件：<code>14_AIXML\*.xml</code>（836 份）；调用契约由 <code>action_sig.py</code> 对全部 Call 节点聚合得出；§10 另用 <code>lvkit generate</code> 生成的源码与 <code>TestData.mdb</code> 两次 SQL 查询交叉验证。</footer>
 </main>
 </div>
 </body>
