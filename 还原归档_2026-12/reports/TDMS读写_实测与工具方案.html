@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TDMS 读写 · 实测与工具方案</title>
+<style>
+:root{--bg:#0f1216;--bg2:#151a21;--card:#1a2029;--line:#26303c;--txt:#dbe3ec;--dim:#8b9bb0;--acc:#4ea1ff;--ok:#39d3a0;--bad:#ff6b7a;--warn:#ffb454;--mono:"Cascadia Code","Consolas",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:40px 44px 100px}
+h1{font-size:25px;margin:0 0 6px}
+.sub{color:var(--dim);font-size:13.2px}
+h2{font-size:18px;margin:44px 0 6px;padding-left:12px;border-left:3px solid var(--acc)}
+h3{font-size:14.6px;margin:20px 0 5px;color:#eaf1f9}
+p{margin:8px 0;color:#c6d1de}
+ul{margin:6px 0 6px 22px}li{margin:3px 0;color:#c6d1de}
+code{font-family:var(--mono);background:#0c1015;border:1px solid #232c38;border-radius:4px;padding:1px 5px;font-size:12.2px;color:#9fd0ff}
+pre{background:#0b0f14;border:1px solid var(--line);border-radius:8px;padding:12px 15px;overflow:auto;font-family:var(--mono);font-size:11.9px;line-height:1.6;color:#b9c9dc;white-space:pre}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.4px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#1e2632;color:#cdd9e6;white-space:nowrap}
+td.n{font-family:var(--mono);white-space:nowrap}
+tr:nth-child(even) td{background:#171d25}
+.ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.note{border-left:3px solid var(--warn);background:#1c1913;border-radius:0 8px 8px 0;padding:11px 16px;margin:12px 0;font-size:13.1px;color:#e2d6c2}
+.note.ok{border-color:var(--ok);background:#121b18;color:#c5e3d8}
+.note.bad{border-color:var(--bad);background:#1d1417;color:#f0cdd2}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:14px;color:var(--dim);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>TDMS 读写 · 实测与工具方案</h1>
+<div class="sub">上一轮 TDMS 只做到“结构扫描、数值未打通”。本轮换了工具与解码路径，<b>读侧逐值对撞通过、写侧双向互读通过</b>，并把“为什么之前读错”定位到字节序。</div>
+
+<h2>1　结论速览</h2>
+<table>
+<thead><tr><th>项</th><th>结果</th><th>证据</th></tr></thead>
+<tbody>
+<tr><td>能不能读真实文件</td><td class="ok">能，4/4 文件数值全读出</td><td>纯 Python 解析器 + npTDMS 双读，抽样逐值一致（22 号 CSV）</td></tr>
+<tr><td>能不能写</td><td class="ok">能，格式层闭环</td><td>我方写入 → npTDMS 读回一致；npTDMS 写入 → 我方读回一致</td></tr>
+<tr><td>之前为什么读不出</td><td class="ok">已定位</td><td>文件是<b>大端</b>（<code>kTocBigEndian=0x40</code>），此前按小端硬解 → <code>nobj=50331648</code>、属性段 EOF</td></tr>
+<tr><td>依赖 / 联网</td><td class="ok">零依赖可用</td><td>PyPI 不可达，但 GitHub 可克隆；且本机已有带 numpy 的 Python，npTDMS 源码免安装直接用</td></tr>
+</tbody></table>
+<div class="note ok"><b>一句话</b>：TDMS 不再是“环境受限项”。读历史文件用 <code>tools/tdms/tdms_pure.py</code>（零依赖）；需要 pandas/HDF 等生态时再用 npTDMS。</div>
+
+<h2>2　之前为什么读错：格式解剖</h2>
+<p>TDMS 是“Lead-in + 元数据 + 原始数据”的<b>段（Segment）链</b>。每个段开头 28 字节 Lead-in：</p>
+<table>
+<thead><tr><th>偏移</th><th>长度</th><th>字段</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="n">0</td><td class="n">4</td><td>Tag</td><td><code>TDSm</code>（数据文件）/ <code>TDSh</code>（索引文件）</td></tr>
+<tr><td class="n">4</td><td class="n">4</td><td>TOC 掩码</td><td><b>永远按小端写</b>，决定本段有无元数据/数据、以及<b>字节序</b></td></tr>
+<tr><td class="n">8</td><td class="n">4</td><td>版本</td><td>4712 / <b>4713</b>（=TDMS 2.0）</td></tr>
+<tr><td class="n">12</td><td class="n">8</td><td>下一段偏移</td><td>相对“Lead-in 之后”的字节数 = 元数据长 + 数据长；<code>0xFFFF…</code> 表示最后一段</td></tr>
+<tr><td class="n">20</td><td class="n">8</td><td>原始数据偏移</td><td>= 元数据区长度；数据区起点 = 段起点 + 28 + 本值</td></tr>
+</tbody></table>
+<p>TOC 位（实测 202602 的 <code>0x4E = 0x40|0x08|0x04|0x02</code>）：</p>
+<table>
+<thead><tr><th>位</th><th>名称</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td class="n">0x02</td><td>kTocMetaData</td><td>本段含元数据</td></tr>
+<tr><td class="n">0x04</td><td>kTocNewObjList</td><td>对象列表从本段重新开始（否则沿用上一段）</td></tr>
+<tr><td class="n">0x08</td><td>kTocRawData</td><td>本段含原始数据</td></tr>
+<tr><td class="n">0x20</td><td>kTocInterleavedData</td><td>数据按“行”交错，而非按通道连续</td></tr>
+<tr><td class="n">0x40</td><td>kTocBigEndian</td><td><b>本段数值为大端</b> —— 我们这 4 个文件全部置位</td></tr>
+<tr><td class="n">0x80</td><td>kTocDAQmxRawData</td><td>DAQmx 原始打包格式（本项目未用）</td></tr>
+</tbody></table>
+<p>202602.tdms 的头 32 字节实测：</p>
+<pre>54 44 53 6D  4E 00 00 00  00 00 12 69  00 00 00 00 00 00 00 ED  00 00 00 00 00 00 00 BD  00 00 00 03
+TDSm         TOC=0x4E     ver=4713    next=237 B                    raw=189 B                 nobj=3</pre>
+<p>元数据区：<code>nobj(u32)</code> → 每个对象 <code>路径(字符串)</code> + <code>数据索引头(u32)</code>（<code>0xFFFFFFFF</code>=无数据 / <code>0</code>=沿用上段结构 / <code>20</code>=新索引：<code>类型u32 + 维数u32 + 值个数u64</code>） + <code>属性个数(u32)</code> + 属性（名字 + 类型 + 值）；数据区按对象顺序连续堆放，块大小 = Σ(该对象值数 × 类型宽度)，段数据长 / 块大小 = 块数，余数为截断尾块。</p>
+<div class="note bad"><b>上一轮的错误</b>：把 <code>version</code>/<code>nobj</code> 按小端解析，得到 <code>nobj=50331648</code>、属性段越界，于是判定“非标准写入器、数值读不出”。真相是<b>文件本身完全合规</b>，只是大端；TOC 位已经明确告诉了读者字节序。</div>
+
+<h2>3　四个真实文件的结构实测</h2>
+<p>样本目录：<code>C:\Users\heiyashi\Documents\空气涡轮起动机超越旋转试验台\老软件\存储数据\</code>（全量见 <code>data/20_TDMS实测文件结构.csv</code>）</p>
+<table>
+<thead><tr><th>文件</th><th>字节</th><th>端序</th><th>版本</th><th>段数</th><th>组</th><th>通道</th><th>有值通道</th><th>数值总数</th><th>非零</th><th>max|v|</th><th>类型</th></tr></thead>
+<tbody>
+<tr><td>202602.tdms</td><td class="n">4 219</td><td class="n">大端</td><td class="n">4713</td><td class="n">26</td><td class="n">2</td><td class="n">26</td><td class="n">20</td><td class="n">240</td><td class="n">0</td><td class="n">0</td><td>f32</td></tr>
+<tr><td>202511.tdms</td><td class="n">187 970</td><td class="n">大端</td><td class="n">4713</td><td class="n">1 086</td><td class="n">1</td><td class="n">1 086</td><td class="n">1 086</td><td class="n">13 032</td><td class="n">0</td><td class="n">0</td><td>f32</td></tr>
+<tr><td>202509.tdms</td><td class="n">1 297 491</td><td class="n">大端</td><td class="n">4713</td><td class="n">10 376</td><td class="n">8</td><td class="n">10 376</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">-</td><td>-</td></tr>
+<tr><td>202510.tdms</td><td class="n">6 329 793</td><td class="n">大端</td><td class="n">4713</td><td class="n">42 100</td><td class="n">14</td><td class="n">42 100</td><td class="n">27 387</td><td class="n">266 615</td><td class="n">266 615</td><td class="n">44.5254</td><td>f32</td></tr>
+</tbody></table>
+<p>命名规则（与上一轮扫描一致，现由解析器逐字段确认）：</p>
+<pre>根属性 : name = "2025xx"（年月）
+组     : '2025-10-30/20250423-01_FC-XLSD_20250423-01'      ← 日期 / 试验编号_型号_编号
+通道   : '20251030-09:27:25'                                ← yyyymmdd-HH:MM:SS，每秒一个
+值     : 每通道 12 个 float32（202510 后期为 10 或 5 个）</pre>
+<div class="note"><b>一个必须说清的事实</b>：这些文件<b>体量几乎全是元数据</b>。202509 的 1.27 MB 对应 10 376 个段/通道，<b>数值 0 个</b>；202510 的 6.3 MB 里只有 266 615 个 float32（约 1 MB）。原因是老版本“每秒建一个时间通道，写入当次解出的数据条数”—— 没有帧可解时就写 0 长度。所以“文件很大”≠“数据很多”。</div>
+
+<h2>4　组 / 通道明细（节选）</h2>
+<p>全量 25 行见 <code>data/21_TDMS实测组通道明细.csv</code>。表内“有值/总数/每通道值数”直接反映该组实际写入情况。</p>
+<table>
+<thead><tr><th>文件</th><th>组</th><th>通道</th><th>有值</th><th>数值总数</th><th>首通道</th><th>末通道</th><th>每通道</th></tr></thead>
+<tbody>
+<tr><td>202602</td><td>'2026-02-09/…_FC-XLSD_…'</td><td class="n">20</td><td class="n">20</td><td class="n">240</td><td class="n">20260209-15:18:19</td><td class="n">20260209-15:18:38</td><td class="n">12</td></tr>
+<tr><td>202602</td><td>'2026-02-11/20250423-01'</td><td class="n">6</td><td class="n">0</td><td class="n">0</td><td class="n">20260211-09:31:20</td><td class="n">20260211-09:31:25</td><td class="n">0</td></tr>
+<tr><td>202511</td><td>'2025-11-26/…_FC-XLSD_…'</td><td class="n">1 086</td><td class="n">1 086</td><td class="n">13 032</td><td class="n">20251126-09:54:08</td><td class="n">20251126-11:34:31</td><td class="n">12</td></tr>
+<tr><td>202510</td><td>'2025-10-27/…_FC-XLSD_…'</td><td class="n">2 914</td><td class="n">2 115</td><td class="n">21 150</td><td class="n">20251027-11:07:49</td><td class="n">20251027-17:01:42</td><td class="n">0/10 混合</td></tr>
+<tr><td>202510</td><td>'2025-10-28/…_FC-XLSD_…'</td><td class="n">5 294</td><td class="n">5 294</td><td class="n">52 940</td><td class="n">20251028-10:11:44</td><td class="n">20251028-17:26:28</td><td class="n">10</td></tr>
+<tr><td>202510</td><td>'2025-10-29/…_FC-XLSD_…'</td><td class="n">9 501</td><td class="n">9 501</td><td class="n">95 010</td><td class="n">20251029-10:44:16</td><td class="n">20251029-17:27:56</td><td class="n">10</td></tr>
+<tr><td>202510</td><td>'2025-10-30/…_FC-XLSD_…'</td><td class="n">9 895</td><td class="n">9 895</td><td class="n">94 605</td><td class="n">20251030-09:27:25</td><td class="n">20251030-17:03:17</td><td class="n">10</td></tr>
+<tr><td>202510</td><td>'2025-10-31/…_FC-XLSD_…'</td><td class="n">568</td><td class="n">568</td><td class="n">2 840</td><td class="n">20251031-10:10:32</td><td class="n">20251031-11:46:38</td><td class="n">5</td></tr>
+<tr><td>202510</td><td>'2025-10-31-20250423-01_…'</td><td class="n">14</td><td class="n">14</td><td class="n">70</td><td class="n">20251031-10:16:17</td><td class="n">20251031-10:16:30</td><td class="n">5</td></tr>
+</tbody></table>
+<p>“每通道值数”从 12 变 10 / 5，说明<b>同一秒内缓存里可解出的数据条数在变</b>（12 与 RIU4B 12 路模拟量的数量吻合，但通道内 12 个值没有任何标签，无法据此断言顺序与物理量）。</p>
+
+<h2>5　双向交叉验证</h2>
+<table>
+<thead><tr><th>#</th><th>验证项</th><th>方法</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td>读侧结构</td><td>我方 <code>tdms_pure</code> vs npTDMS <code>read_metadata</code>：组名集合、通道总数</td><td class="ok">4/4 文件完全一致（26/26、1086/1086、10376/10376、42100/42100）</td></tr>
+<tr><td class="n">2</td><td>读侧数值</td><td>每组取首个有值通道，逐值 <code>allclose</code> 比对</td><td class="ok">6/6 抽样通道逐值一致（f32）</td></tr>
+<tr><td class="n">3</td><td>我们写 → npTDMS 读</td><td>写 3 通道（f64/f32/i32）+ 中英文属性</td><td class="ok">根属性与 3 通道全部一致</td></tr>
+<tr><td class="n">4</td><td>我们写 → 我们读</td><td>自读回</td><td class="ok">一致</td></tr>
+<tr><td class="n">5</td><td>npTDMS 写 → 我们读</td><td>标准小端写入器产物</td><td class="ok">一致（c1=[1.0,2.0,3.5]，c2=[-1,0,5]）</td></tr>
+<tr><td class="n">6</td><td>性能</td><td>42 100 段 / 6.3 MB 全量解析</td><td class="ok">1.25 s（纯 Python，单线程）</td></tr>
+</tbody></table>
+<p>明细落盘：<code>data/22_TDMS交叉验证.csv</code>、<code>data/23_TDMS交叉验证.json</code>。</p>
+
+<h2>6　工具与用法</h2>
+<h3>6.1 零依赖：<code>tools/tdms/tdms_pure.py</code></h3>
+<pre>python tdms_pure.py info  <file.tdms> [--values] [--segments] [--json out.json]
+python tdms_pure.py dump  <file.tdms> --csv out.csv
+python tdms_pure.py write <spec.json> out.tdms</pre>
+<ul>
+<li>支持：大端/小端、多段链、<code>kTocNewObjList</code> 沿用、交错/连续、<code>0xFFFF…</code> 尾段、截断尾块、字符串（偏移表）、时间戳（1904 纪元）、属性（含数组）。</li>
+<li>写出：单段小端 TDMS，根/组/通道属性，f64/f32/i32/i16/u8 通道；LabVIEW 与 npTDMS 均可读。</li>
+<li>无 numpy、无 PyPI、无 NI 运行时依赖，纯标准库。</li>
+</ul>
+<h3>6.2 生态方案：npTDMS（本次已落地）</h3>
+<pre># PyPI 不可达时的离线用法（本次采用）：源码克隆后直接挂 sys.path
+git clone --depth 1 https://github.com/adamreeve/npTDMS.git
+python -c "import sys;sys.path.insert(0,r'...\npTDMS');import nptdms;print(nptdms.__version__)"
+# 需要 numpy；本机 C:\Program Files (x86)\vis-env-32bit\python.exe 自带 numpy 2.4.2
+# 源码包缺少 dist-info 时，补一个 nptdms-<ver>.dist-info/METADATA 即可（本次做法）</pre>
+<p>npTDMS 适合需要 <code>pandas</code> / HDF5 / 缩放（<code>scaling</code>）与写入器（<code>TdmsWriter</code>）的场景；只做“读值与结构还原”时，纯 Python 版已足够且更快部署。</p>
+
+<h2>7　写侧真相：三套命名，谁写的这些文件</h2>
+<p>把 AIXML 里与 TDMS 写入相关的 3 个 VI 摊开对照，可以直接判断历史文件出自哪一路：</p>
+<table>
+<thead><tr><th>VI</th><th>组名</th><th>通道名</th><th>属性</th><th>写入节奏</th></tr></thead>
+<tbody>
+<tr><td><code>01_Create TDMS file.vi</code></td><td><code>RIU4B接收值</code> / <code>RIU4C接收值</code></td><td><code>[RIU%s]%s，%02d）</code>（Format Into String，参数 = 设备/信号名/序号）</td><td><code>传感器Min</code> / <code>传感器Max</code> / <code>信号100%</code></td><td>建文件 + Set Properties；文件名 <code>[RIU%Y_%m_%d_%Hh%Mm%Ss]test.tdms</code></td></tr>
+<tr><td><code>02_SaveData.vi</code></td><td><code>RIU4B接收值</code> / <code>RIU4C接收值</code> / <code>RIU4B发送码</code> / <code>RIU4C发送码</code> / <code>RIU4B错误</code> / <code>RIU4C错误</code></td><td>通道名数组 = <code>[帧号, 数据包识别符, 附加数据段]</code></td><td>无</td><td>循环计数 mod 6 == 0 时触发；每个 Case 各自 TDMS Write</td></tr>
+<tr><td>历史文件（实测）</td><td><code>2025-10-30/20250423-01_FC-XLSD_20250423-01</code></td><td><code>20251030-09:27:25</code></td><td>无</td><td>每秒一个通道，值数 0/5/10/12</td></tr>
+</tbody></table>
+<div class="note"><b>判定</b>：历史文件既不是 <code>01</code> 也不是 <code>02</code> 的产线命名 → 它是<b>老版本软件</b>写的（样本路径本身就在“老软件\存储数据”）。因此读侧要按“日期组 / 秒通道”实现；而复刻当前工程时，写侧应按 <code>01</code>（属性化）+ <code>02</code>（每秒批量）的命名实现。<b>两套都要能读</b>，这是 C# 复刻时最容易踩空的点。</div>
+<p>另外两点与代码对得上的细节：<code>01_Create TDMS file.vi</code> 的 <code>TDMS Open</code> 参数为 <code>操作=3（create）</code>、<code>文件格式版本=0（1.0）</code>、<code>disable buffering=false</code>；组名常量在 For 循环里是数组 <code>[RIU4B接收值, RIU4C接收值]</code>，与 2 个通道组一一对应。</p>
+
+<h2>8　剩余边界</h2>
+<table>
+<thead><tr><th>项</th><th>状态</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>读历史 TDMS</td><td class="ok">闭环</td><td>结构 + 数值 + 属性全读出，且与 npTDMS 对撞一致</td></tr>
+<tr><td>写标准 TDMS</td><td class="ok">闭环（格式层）</td><td>自写 / npTDMS 互读均通过</td></tr>
+<tr><td>“让 LabVIEW 打开我们写的文件”</td><td class="warn">未实测</td><td>需人工在 LabVIEW 前面板/VI 里点开，无法脚本化；一致性已由 npTDMS 独立读回佐证</td></tr>
+<tr><td>通道内 12 个值的物理含义</td><td class="warn">未定</td><td>通道只有时间戳、值无标签；要命名必须与 RIU4B 帧偏移表（<code>协议信号解析定义表</code> MsgID 100/200 段）逐位对齐，属下一步工作</td></tr>
+<tr><td>大端写出</td><td class="warn">未实现</td><td>写出用小端（NI 规范默认，LabVIEW 兼容）；如需与历史文件逐字节同构，可在写入器加 <code>kTocBigEndian</code> 分支</td></tr>
+</tbody></table>
+
+<footer>新增：<code>tools/tdms/tdms_pure.py</code>（零依赖读写器）、<code>tools/tdms/tdms_probe_nptdms.py</code>、<code>tools/tdms/tdms_compare.py</code>（双向对撞）、<code>tools/tdms/tdms_export_csv.py</code>；数据：<code>data/20–23</code>。本报告取代《攻坚报告·余下四项》§4 的“读写受环境限制”结论。</footer>
+</main>
+</body>
+</html>

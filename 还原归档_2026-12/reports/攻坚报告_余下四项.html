@@ -94,16 +94,16 @@ terminals:
   ⇒ 组 = 日期/试验编号_型号_编号      通道 = yyyymmdd-HH:MM:SS（每秒一个通道）</pre>
 <div class="note"><b>与我此前从 <code>01_Create TDMS file.vi</code> 读到的规格不一致</b>：VI 里是组 <code>RIU4B接收值 / RIU4C接收值</code>、通道 <code>[RIU%s]%s，%02d）</code>、属性 <code>传感器Min/Max/信号100%</code>；而实际文件是“日期分组 + 秒级通道”，且扫描不到 <code>传感器</code> 等属性。<br>
 判定：<b>存在两套写法</b>（VI 规格用于主记录；实际落盘文件来自“按秒整帧存储”的另一路，或来自更早版本）。要兼容历史数据，读侧必须按“秒级通道”实现。</div>
-<p>另一个实测发现：这些文件的 lead-in 之后字段是<b>大端</b>（<code>version</code> 字节为 <code>00 00 12 69</code>、<code>nobj</code> 为 <code>00 00 00 03</code>），与标准 NI TDMS（小端）不符。<b>读文件时必须做字节序探测</b>，否则会读出天文数字。</p>
+<p>另一个实测发现：这些文件的 lead-in 之后字段是<b>大端</b>（<code>version</code> 字节为 <code>00 00 12 69</code>、<code>nobj</code> 为 <code>00 00 00 03</code>）。这是<b>合规</b>的（TOC 第 6 位置位 <code>0x40 = kTocBigEndian</code>），但<b>读文件时必须按 TOC 判字节序</b>，否则会读出天文数字。</p>
 <table>
 <thead><tr><th>项</th><th>状态</th><th>证据</th></tr></thead>
 <tbody>
 <tr><td>真实文件是否存在</td><td class="ok">是，4 个</td><td>文件系统</td></tr>
 <tr><td>组/通道命名</td><td class="ok">已实测</td><td>路径字符串扫描</td></tr>
-<tr><td>能否读数值</td><td class="warn">未完成</td><td>缺 NI 库；元数据解析在属性段遇到格式差异</td></tr>
-<tr><td>能否写回</td><td class="bad">不可验证</td><td>无运行时、无法联网</td></tr>
+<tr><td>能否读数值</td><td class="ok">已完成（见补记）</td><td>大端修正后逐值读出，与 npTDMS 对撞一致</td></tr>
+<tr><td>能否写回</td><td class="ok">已完成（见补记）</td><td>自写 / npTDMS 双向互读通过</td></tr>
 </tbody></table>
-<div class="note warn"><b>诚实的边界</b>：TDMS 这一项只做到“结构实测 + 命名更正”，没做到“读写互通”。要闭环，需要在一台装了 LabVIEW 或 NI TDMS 组件的机器上跑 <code>tools/tdms_read.py</code> 的完整版，或安装 <code>nptdms</code>。这属于环境限制，不是理解不足。</div>
+<div class="note ok"><b>补记（2026-12-13，本项已闭环）</b>：上一版“读写受环境限制”的结论已过时，两点都被解决 —— ① PyPI 不可达但 <b>GitHub 可克隆</b>，npTDMS 源码可直接挂 <code>sys.path</code> 使用，本机 <code>C:\Program Files (x86)\vis-env-32bit\python.exe</code> 自带 numpy 2.4.2；② 更彻底的是自写了零依赖解析器 <code>tools/tdms/tdms_pure.py</code>，4 个真实文件结构与数值全读出、42 100 段耗时 1.25 s，写侧亦通过双向互读。根因不是“无 NI 运行时”，而是<b>没按 TOC 判字节序</b>。详见 <code>reports/TDMS读写_实测与工具方案.html</code>。</div>
 
 <h2>5　四项总结</h2>
 <table>
@@ -112,7 +112,7 @@ terminals:
 <tr><td>429 收发通道数</td><td>常量级</td><td class="ok">连线级（N←4、N←8，且串接）</td></tr>
 <tr><td>XControl 布尔排列</td><td>未知</td><td class="ok">像素级（8 位竖排、27px 间距、语义标签）</td></tr>
 <tr><td>颜色 / 字体 / 图标</td><td>未知</td><td class="ok">可完整提取（fg/bg/fontid/fontcolor/PNG）</td></tr>
-<tr><td>TDMS 互操作</td><td>结构级</td><td class="warn">实测结构 + 命名更正；读写受环境限制未验证</td></tr>
+<tr><td>TDMS 互操作</td><td>结构级</td><td class="ok">读写闭环（补记：大端修正后全量读出，双向互读通过）</td></tr>
 </tbody></table>
 
 <footer>新增工具：<code>tools/fp_style.py</code>（FPHb 样式提取）、<code>tools/tdms_read.py</code>（TDMS 最小解析）、<code>tools/fp_ctl.py</code>（控件几何）。</footer>

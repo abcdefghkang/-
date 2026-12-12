@@ -19,13 +19,14 @@
 │   ├─ 线级走读（二）_通信429设备采集.html   组帧/校验、协议字典、429、设备、LV2G、All Signal
 │   ├─ 线级走读（三）_Action引擎源码级还原.html  LLB 解包、46 个内核 VI、量程/校准公式、DB 四动作
 │   ├─ 复核报告_全量数字对撞.html            22 项数字对撞、2 处更正、5 处口径澄清、5 处原数据瑕疵
-│   └─ 攻坚报告_余下四项.html                429 连线级、XControl 像素级、颜色字体可提取、TDMS 实测更正
+│   ├─ 攻坚报告_余下四项.html                429 连线级、XControl 像素级、颜色字体可提取、TDMS 实测更正
+│   └─ TDMS读写_实测与工具方案.html          TDMS 格式解剖、4 文件实测、双向互读验证、零依赖读写器
 ├─ data/      全部机器可读结果（CSV / JSON）
 ├─ aixml/     836 份 Zuehlke AIXML（每个 VI/CTL 一份，含连线）
 ├─ action_engine/   系统支持.llb 解包成果
 │   ├─ py/      42 个 VI 由 lvkit generate 生成的 Python（含 fBox 公式求值）
 │   └─ aixml/   46 个成员的 AIXML（结构/调用/常量）
-└─ tools/     本次使用的解析与导出脚本（可复跑）
+└─ tools/     本次使用的解析与导出脚本（可复跑，含 tools/tdms/ 零依赖 TDMS 读写器）
 ```
 
 ---
@@ -51,6 +52,9 @@
 | `16_APS系统运行命令表_全量.csv` | 命令 ID / 名称 / 值 / 起始位 / 位长 / 协议版本 / 类别 | **408 行** |
 | `17_循环故障码_全量.csv` | 英文信号名 ↔ 中文故障名 ↔ 位序号 | **430 行** |
 | `18_HMC码0_全量.csv` / `19_HMC码1_全量.csv` | 50 字节位图定义（第 1–25 / 26–50 字节） | 各 200 行 |
+| `20_TDMS实测文件结构.csv` | 4 个真实 TDMS 的端序/版本/段数/组通道/值数/极值 | 4 行 |
+| `21_TDMS实测组通道明细.csv` | 逐组通道数、有值通道数、首末通道、每通道值数 | 25 行 |
+| `22_TDMS交叉验证.csv` / `23_TDMS交叉验证.json` | 纯 Python 解析器 ↔ npTDMS 的结构/逐值/写入互读对撞 | 15 / 详见 JSON |
 
 ---
 
@@ -68,7 +72,7 @@
 10. **设备**：TDK GEN 程控电源（COM11 / 9600 / GEN Addr=6）、光盾模块（Modbus RTU，CRC16 0xA001）、起动电机变频器（Init/Write/Read，100 ms，10 次重试）、组播进气加热（234.5.6.7:58432）。
 11. **采集**：PXIe-1082 + 8840RT + PXIe-4302（AI32 / Dev7）+ PXI-6515-X4（DI32 / Dev5）+ PXI-6515-X2（DI/DO 32/32 / Dev6）；DAQmx 任务串见 INI。
 12. **数据**：双库 —— `TestData.mdb`（11 表，协议字典）+ `产品测控数据库.accdb`（37 表，串口/板卡/通道/曲线/存储/校准台账，密码 `xw137512`）。
-13. **存储**：TDMS 建文件（组 `RIU4B接收值/RIU4C接收值`、通道 `[RIU%s]%s，%02d）`、属性 传感器Min/Max/信号100%、另存 Event 整帧）；RT 侧为 NI TDMS Logging 状态机；`筛选保存数据.vi` 按「保存=Y」筛通道。
+13. **存储**：TDMS 建文件（组 `RIU4B接收值/RIU4C接收值`、通道 `[RIU%s]%s，%02d）`、属性 传感器Min/Max/信号100%、另存 Event 整帧）；`02_SaveData.vi` 每 6 次循环写一批（6 个 Case：Rec4B/Rec4C/SaveSend4B/SaveSend4C/Error4B/Error4C，通道名数组 = `[帧号, 数据包识别符, 附加数据段]`）；RT 侧为 NI TDMS Logging 状态机；`筛选保存数据.vi` 按「保存=Y」筛通道。**历史文件（老版本）实测为「日期/试验编号」组 + 「yyyymmdd-HH:MM:SS」秒通道，与大端字节序**，见 `reports/TDMS读写_实测与工具方案.html`。
 14. **校验**：`07_校验计算.vi` 对 128 字节做 **Σbyte≡0 且 ⊕byte=0**；`校验和1/2.vi` 对 19 字节子报文做 **XOR(B1..B16)→Byte17、SUM(B0..B17)→Byte18**。
 15. **Action 引擎**：`系统支持.llb` 内 36 个 VI（`Action Database/Data/Config Ini/Formular`、`Lv2g TestResource/Board Resource`），接口契约已由全部调用点聚合得出。
 16. **All Signal**：运行时建界面的唯一模块 —— 读 `[01 通道维护界面查询]` 按「所属面板」分组、按「控件索引」排序 → `New Tab` → 动态实例化 `.ctl` → 定位。
@@ -98,7 +102,7 @@
 | 「AI 32 在 Dev7、DI 96 = Dev5×64+Dev4×32」 | 存在**两套板卡编号**：CSV 为 Dev1/Dev4/Dev5（旧台架），数据库与 RT INI 为 Dev5/Dev6/Dev7（PXIe-1082 现行）；现场以数据库为准 |
 | 「AO 有 1 路」 | **AO = 0 路**，模拟输出全部由 429/串口命令替代 |
 | 「数据库只有 accdb」 | **双库**：`TestData.mdb`（11 表，字典）+ `产品测控数据库.accdb`（37 表，台账/配置） |
-| 「串口只有 COM7/COM8」 | **6 个端口**，见速查表 |
+| 「串口只有 COM7/COM8」 | **8 个端口**，见速查表 |
 | 「校准算法未明」 | 已确定：NI `Linear Fit`（最小二乘）+ 公式节点 `y = K*x + b`，要求 ≥3 组样本 |
 | 「校验为 CRC16」 | 主体是 **Σ≡0 与 ⊕≡0**；CRC16 仅用于光盾 Modbus |
 
@@ -161,6 +165,13 @@ python tools/scan_aixml.py <x.vi.xml>          # 调用/常量/属性/分支 汇
 python tools/aixml_stats.py                    # → 13_AIXML统计.csv
 python tools/dump_index.py <index.db> <outdir> # lvkit 索引 → JSON
 python tools/export_csv.py                     # → 01–07 号 CSV
+
+# 5) TDMS 读写（零依赖；大端/小端自适应）
+python tools/tdms/tdms_pure.py info  <x.tdms> --values --segments --json out.json
+python tools/tdms/tdms_pure.py dump  <x.tdms> --csv out.csv
+python tools/tdms/tdms_pure.py write spec.json out.tdms
+python tools/tdms/tdms_compare.py               # 与 npTDMS 双向对撞（需 numpy）
+python tools/tdms/tdms_export_csv.py            # → 20–22 号 CSV
 ```
 
 > AIXML 的控件名按 MacRoman 存储，脚本内已统一做 `s.encode('mac_roman').decode('gbk')` 还原，直接看 XML 会看到乱码。
