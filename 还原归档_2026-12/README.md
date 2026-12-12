@@ -18,7 +18,8 @@
 │   ├─ 线级走读_XControl与校准TDMS.html      XControl 六件套、校准算法、TDMS 建文件与双校验
 │   ├─ 线级走读（二）_通信429设备采集.html   组帧/校验、协议字典、429、设备、LV2G、All Signal
 │   ├─ 线级走读（三）_Action引擎源码级还原.html  LLB 解包、46 个内核 VI、量程/校准公式、DB 四动作
-│   └─ 复核报告_全量数字对撞.html            22 项数字对撞、2 处更正、5 处口径澄清、5 处原数据瑕疵
+│   ├─ 复核报告_全量数字对撞.html            22 项数字对撞、2 处更正、5 处口径澄清、5 处原数据瑕疵
+│   └─ 攻坚报告_余下四项.html                429 连线级、XControl 像素级、颜色字体可提取、TDMS 实测更正
 ├─ data/      全部机器可读结果（CSV / JSON）
 ├─ aixml/     836 份 Zuehlke AIXML（每个 VI/CTL 一份，含连线）
 ├─ action_engine/   系统支持.llb 解包成果
