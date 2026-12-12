@@ -17,7 +17,8 @@
 │   ├─ 原工程完整还原报告.html              16 节 / 50 表：工程骨架、模块、界面、协议、数据、设备
 │   ├─ 线级走读_XControl与校准TDMS.html      XControl 六件套、校准算法、TDMS 建文件与双校验
 │   ├─ 线级走读（二）_通信429设备采集.html   组帧/校验、协议字典、429、设备、LV2G、All Signal
-│   └─ 线级走读（三）_Action引擎源码级还原.html  LLB 解包、46 个内核 VI、量程/校准公式、DB 四动作
+│   ├─ 线级走读（三）_Action引擎源码级还原.html  LLB 解包、46 个内核 VI、量程/校准公式、DB 四动作
+│   └─ 复核报告_全量数字对撞.html            22 项数字对撞、2 处更正、5 处口径澄清、5 处原数据瑕疵
 ├─ data/      全部机器可读结果（CSV / JSON）
 ├─ aixml/     836 份 Zuehlke AIXML（每个 VI/CTL 一份，含连线）
 ├─ action_engine/   系统支持.llb 解包成果
@@ -80,7 +81,7 @@
 | 工程版本 | LabVIEW 2018（`LVVersion 18008000`），32-bit |
 | 目标 IP | alias `192.168.0.201` / INI `192.168.0.200` / 共享变量 `psp://192.168.0.100`（三处不一致，需现场校正） |
 | TCP 端口 | 6001（LV2G 数据服务器） |
-| 串口 | COM7/COM8 = RIU4B/4C（115200,8,2,1）；COM9/COM10 = 38400；COM11 = 程控电源 9600；COM12 = 9600；COM13 = 115200 |
+| 串口 | **8 个**：COM7/COM8=RIU4B/4C（115200,8,2,1）；COM9/COM10=38400；COM11=程控电源 9600（GEN Addr=6）；COM12=9600；COM13/COM14=115200 |
 | 系统 Tag | PC=0、PXI=3（产品 INI）、DEV_PXI=4（下位机 INI） |
 | 数据库密码 | `xw137512`（Jet 4.0 / ACE 12.0，`User ID=Admin`） |
 | 存储路径 | `F:\测试记录\`、`F:\操作日志`、`E:\下位机数据\`、`C:\TestData`、`\\192.168.0.2\D\testdata_KZQ.tdms` |
