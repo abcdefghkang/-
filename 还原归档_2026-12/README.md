@@ -184,7 +184,7 @@ python tools/tdms/tdms_export_csv.py            # → 20–22 号 CSV
 | 目录 | 实测数量 | 校验方式 |
 |---|---|---|
 | `reports/` | 7 份主报告 + `legacy_csharp/` 6 份历史报告 | 与桌面 `产品测控软件\*.html` 逐名对比，无缺 |
-| `data/` | 20 个 CSV/JSON + `10_前面板几何/` 14 份 JSON | 与 `原工程还原_数据\` 逐名对比；唯一差异是源目录的 `14_AIXML/` 已等价落在 `aixml/`，不重复存放 |
+| `data/` | **22** 个 CSV/JSON + `10_前面板几何/` 14 份 JSON（共 36 文件） | 与 `原工程还原_数据\` 逐名对比；唯一差异是源目录的 `14_AIXML/` 已等价落在 `aixml/`，不重复存放 |
 | `aixml/` | **836** 份 XML | 与源 `14_AIXML`、`13_AIXML统计.csv` 的 836 行三处一致 |
 | `action_engine/py` | **51** 个 `.py` | 与 `llb_py` 生成物逐名一致（46 个内核 VI + 辅助模块） |
 | `action_engine/aixml` | **46** 个 XML | 与 `llb_aixml` 一致，过滤自 LLB 解包出的 241 个文件 |
