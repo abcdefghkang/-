@@ -22,6 +22,7 @@
 │   ├─ 攻坚报告_余下四项.html                429 连线级、XControl 像素级、颜色字体可提取、TDMS 实测更正
 │   ├─ TDMS读写_实测与工具方案.html          TDMS 格式解剖、4 文件实测、双向互读验证、零依赖读写器
 │   ├─ VI_Scripting生成器_实测.html          COM/VI Scripting 从零生成 VI，实跑验收 + 5 个坑
+│   ├─ AIXML与VI_Scripting_能力对比.html     同一 VI 双路线实测：自动布线/产物可运行性/对象覆盖面 16 维对比
 │   └─ legacy_csharp/                        C# 重构阶段的 6 份过程报告（历史存档，结论以本归档为准）
 ├─ data/      全部机器可读结果（CSV / JSON），含 10_前面板几何/ 14 份 JSON
 ├─ aixml/     836 份 Zuehlke AIXML（每个 VI/CTL 一份，含连线；等同 data/14_AIXML）
@@ -59,6 +60,8 @@
 | `22_TDMS交叉验证.csv` / `23_TDMS交叉验证.json` | 纯 Python 解析器 ↔ npTDMS 的结构/逐值/写入互读对撞 | 15 / 详见 JSON |
 | `24_TDMS数值分布统计.csv` | 202510 数值分布：值域/均值/标准差/[0,10]占比/相邻秒相关 | 10 行 |
 | `25_AI前12路与TDMS12值假说.csv` | Dev1 ch0–ch11 定义，用于对齐“每通道 12 值” | 12 行 |
+| `26_AIXML往返样例.xml` | 由 VI Scripting 生成的 VI 反向导出所得 AIXML（8 行声明） | 8 行 / 744 B |
+| `27_能力对比矩阵.csv` | AIXML vs VI Scripting 的 16 维实测对比 | 16 行 |
 
 ---
 
@@ -192,13 +195,13 @@ python tools/lvgen/lvgen.py gk_gb out/Calc_Gk_Gb.vi
 
 | 目录 | 实测数量 | 校验方式 |
 |---|---|---|
-| `reports/` | 8 份主报告 + `legacy_csharp/` 6 份历史报告 | 与桌面 `产品测控软件\*.html` 逐名对比，无缺 |
-| `data/` | **24** 个 CSV/JSON + `10_前面板几何/` 14 份 JSON（共 38 文件） | 与 `原工程还原_数据\` 逐名对比；唯一差异是源目录的 `14_AIXML/` 已等价落在 `aixml/`，不重复存放 |
+| `reports/` | 9 份主报告 + `legacy_csharp/` 6 份历史报告 | 与桌面 `产品测控软件\*.html` 逐名对比，无缺 |
+| `data/` | **26** 个 CSV/JSON/XML + `10_前面板几何/` 14 份 JSON（共 40 文件） | 与 `原工程还原_数据\` 逐名对比；唯一差异是源目录的 `14_AIXML/` 已等价落在 `aixml/`，不重复存放 |
 | `aixml/` | **836** 份 XML | 与源 `14_AIXML`、`13_AIXML统计.csv` 的 836 行三处一致 |
 | `action_engine/py` | **51** 个 `.py` | 与 `llb_py` 生成物逐名一致（46 个内核 VI + 辅助模块） |
 | `action_engine/aixml` | **46** 个 XML | 与 `llb_aixml` 一致，过滤自 LLB 解包出的 241 个文件 |
 | `action_engine/describe8` | **8** 份 | lvkit generate 失败（latin-1）的 8 个 VI 的 describe 节点图 |
-| `tools/` | 23 个脚本 + `tdms/` 6 个 + `lvgen/`（1 脚本 + 2 个生成 VI） | 与 `lvread` 临时目录逐名一致 |
+| `tools/` | 23 个脚本 + `tdms/` 6 个 + `lvgen/`（3 脚本 + 3 个 VI） | 与 `lvread` 临时目录逐名一致 |
 
 数据行数口径：CSV 首行为表头，故 `00_文件清单.csv` 991 行 = 990 文件 + 表头，其余同理。
 
