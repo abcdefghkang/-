@@ -1,0 +1,2836 @@
+{
+ "riu": {
+  "lvkit": {
+   "window": [
+    2,
+    70,
+    1912,
+    1210
+   ],
+   "title": "APS起动系统试验台产品测控软件",
+   "controls": [
+    {
+     "name": "APSC运行命令字4B",
+     "type": "enum{系统运行命令,",
+     "raw": "enum{系统运行命令, 读取APS, 设置APS}",
+     "flags": [],
+     "enum": [
+      "系统运行命令",
+      "读取APS",
+      "设置APS"
+     ]
+    },
+    {
+     "name": "发送<RIU4B>",
+     "type": "TF",
+     "raw": "TF (hidden) (disabled and grayed out)",
+     "flags": [
+      "hidden",
+      "disabled",
+      "grayed out"
+     ]
+    },
+    {
+     "name": "附加数据段<RIU4B>",
+     "type": "cluster{文本,",
+     "raw": "cluster{文本, 数值}",
+     "flags": []
+    },
+    {
+     "name": "选项卡控件 2",
+     "type": "enum{APSC上传模拟量,",
+     "raw": "enum{APSC上传模拟量, 发送参数}",
+     "flags": [],
+     "enum": [
+      "APSC上传模拟量",
+      "发送参数"
+     ]
+    },
+    {
+     "name": "时/分/秒<RIU4B>",
+     "type": "cluster{时<RIU4B>,",
+     "raw": "cluster{时<RIU4B>, 分<RIU4B>, 秒<RIU4B>} (disabled and grayed out)",
+     "flags": [
+      "disabled",
+      "grayed out"
+     ]
+    },
+    {
+     "name": "年/月/日<RIU4B>",
+     "type": "cluster{年<RIU4B>,",
+     "raw": "cluster{年<RIU4B>, 月<RIU4B>, 日<RIU4B>} (disabled and grayed out)",
+     "flags": [
+      "disabled",
+      "grayed out"
+     ]
+    },
+    {
+     "name": "选项卡",
+     "type": "enum{RIU4B_命令与模拟量,",
+     "raw": "enum{RIU4B_命令与模拟量, RIU4B_故障字, RIU4B_状态字, RIU4B_HMC码, RIU4C_命令与模拟量, RIU4C_故障字, RIU4C_状态字, RIU4C_HMC码, 循环故障码, EVENT数据包, 电机控制器参数}",
+     "flags": [],
+     "enum": [
+      "RIU4B_命令与模拟量",
+      "RIU4B_故障字",
+      "RIU4B_状态字",
+      "RIU4B_HMC码",
+      "RIU4C_命令与模拟量",
+      "RIU4C_故障字",
+      "RIU4C_状态字",
+      "RIU4C_HMC码",
+      "循环故障码",
+      "EVENT数据包",
+      "电机控制器参数"
+     ]
+    },
+    {
+     "name": "选项卡控件 3",
+     "type": "enum{APSC上传模拟量,",
+     "raw": "enum{APSC上传模拟量, 发送参数}",
+     "flags": [],
+     "enum": [
+      "APSC上传模拟量",
+      "发送参数"
+     ]
+    },
+    {
+     "name": "时/分/秒<RIU4C>",
+     "type": "cluster{时<RIU4B>,",
+     "raw": "cluster{时<RIU4B>, 分<RIU4B>, 秒<RIU4B>} (disabled and grayed out)",
+     "flags": [
+      "disabled",
+      "grayed out"
+     ]
+    },
+    {
+     "name": "年/月/日<RIU4C>",
+     "type": "cluster{年<RIU4B>,",
+     "raw": "cluster{年<RIU4B>, 月<RIU4B>, 日<RIU4B>} (disabled and grayed out)",
+     "flags": [
+      "disabled",
+      "grayed out"
+     ]
+    },
+    {
+     "name": "发送<RIU4C>",
+     "type": "TF",
+     "raw": "TF",
+     "flags": []
+    },
+    {
+     "name": "附加数据段<RIU4C>",
+     "type": "cluster{文本,",
+     "raw": "cluster{文本, 数值}",
+     "flags": []
+    },
+    {
+     "name": "APSC运行命令字4C",
+     "type": "enum{系统运行命令,",
+     "raw": "enum{系统运行命令, 读取APS, 设置APS}",
+     "flags": [],
+     "enum": [
+      "系统运行命令",
+      "读取APS",
+      "设置APS"
+     ]
+    },
+    {
+     "name": "控制模拟量",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "显示模拟量",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "APSC有效字2",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "APSC有效字1",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "APSC包头信息",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "APSC飞机状态字",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "APSC通讯故障字",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "RIU4B发送报文",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "命令字(1B)",
+     "type": "DBL",
+     "raw": "DBL (caption \"APSC运行命令字(1B)\") (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "APSC故障字(1B)",
+     "type": "[TF]",
+     "raw": "[TF]",
+     "flags": []
+    },
+    {
+     "name": "显示模拟量(4C)",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "APSC包头信息(4C)",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "控制模拟量(4C)",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "APSC有效字2(4C)",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "APSC有效字1(4C)",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "命令字(4C)",
+     "type": "DBL",
+     "raw": "DBL (caption \"APSC运行命令字(4C)\")",
+     "flags": []
+    },
+    {
+     "name": "APSC飞机状态字(4C)",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "APSC通讯故障字(4C)",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "RIU4C发送报文",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "APSC故障字(4C)",
+     "type": "[TF]",
+     "raw": "[TF]",
+     "flags": []
+    },
+    {
+     "name": "APSC状态字(1B)",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "读取APS系统及关键LRU",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "设置APS系统及关键LRU",
+     "type": "DBL",
+     "raw": "DBL (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "APSC状态字(4C)",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "读取APS系统及关键LRU(4C)",
+     "type": "DBL",
+     "raw": "DBL (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "设置APS系统及关键LRU(4C)",
+     "type": "DBL",
+     "raw": "DBL (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "HMC码<4B>",
+     "type": "[[String]]",
+     "raw": "[[String]]",
+     "flags": []
+    },
+    {
+     "name": "HMC码<4C>",
+     "type": "[[String]]",
+     "raw": "[[String]]",
+     "flags": []
+    },
+    {
+     "name": "循环故障码(1B)<4B>",
+     "type": "U16",
+     "raw": "U16",
+     "flags": []
+    },
+    {
+     "name": "循环故障码(1B)<4C>",
+     "type": "U16",
+     "raw": "U16",
+     "flags": []
+    },
+    {
+     "name": "EVETN数据包(1B)<4B>",
+     "type": "[String]",
+     "raw": "[String]",
+     "flags": []
+    },
+    {
+     "name": "EVETN数据包(1B)<4C>",
+     "type": "[String]",
+     "raw": "[String]",
+     "flags": []
+    },
+    {
+     "name": "试 验 状 态",
+     "type": "TF",
+     "raw": "TF (disabled)",
+     "flags": [
+      "disabled"
+     ]
+    },
+    {
+     "name": "APSC参数显示",
+     "type": "TF",
+     "raw": "TF",
+     "flags": []
+    },
+    {
+     "name": "APSC电源",
+     "type": "TF",
+     "raw": "TF",
+     "flags": []
+    },
+    {
+     "name": "试验时间",
+     "type": "DBL",
+     "raw": "DBL (disabled)",
+     "flags": [
+      "disabled"
+     ]
+    },
+    {
+     "name": "Event_tdms文件输出",
+     "type": "TDMS",
+     "raw": "TDMS File refnum",
+     "flags": []
+    },
+    {
+     "name": "电机参数设置",
+     "type": "cluster{电机转速设定,",
+     "raw": "cluster{电机转速设定, 目标转速设定, 正转起动, 反转起动, 故障复位, 自由停机}",
+     "flags": []
+    },
+    {
+     "name": "左ATS引气伺服阀",
+     "type": "U16",
+     "raw": "U16 (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "右ATS引气伺服阀",
+     "type": "U16",
+     "raw": "U16 (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "模拟量协议缓存",
+     "type": "[[String]]",
+     "raw": "[[String]]",
+     "flags": []
+    },
+    {
+     "name": "退出",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    },
+    {
+     "name": "电压设置",
+     "type": "DBL",
+     "raw": "DBL = 28.0",
+     "flags": []
+    },
+    {
+     "name": "StatusBar",
+     "type": "Automation",
+     "raw": "Automation refnum",
+     "flags": []
+    },
+    {
+     "name": "地面连锁状态(4B)",
+     "type": "cluster{地面,",
+     "raw": "cluster{地面, 左发假启动, 右发假启动, 电源系统请求起动辅助动力, 工作模式, 液压系统故障, 左发冷运转, 右发冷运转} (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "系统工作状态(4B)",
+     "type": "cluster{地面,",
+     "raw": "cluster{地面, 左发假启动, 右发假启动, 电源系统请求起动辅助动力, 工作模式, 液压系统故障, 左发冷运转, 右发冷运转} (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "在线加载状态(4B)",
+     "type": "enum{正常工作模式,",
+     "raw": "enum{正常工作模式, OFP加载模式, VMC/BFCC自身加载中}",
+     "flags": [],
+     "enum": [
+      "正常工作模式",
+      "OFP加载模式",
+      "VMC/BFCC自身加载中"
+     ]
+    },
+    {
+     "name": "地面连锁状态(4C)",
+     "type": "cluster{地面,",
+     "raw": "cluster{地面, 左发假启动, 右发假启动, 电源系统请求起动辅助动力, 工作模式, 液压系统故障, 左发冷运转, 右发冷运转} (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "在线加载状态(4C)",
+     "type": "enum{正常工作模式,",
+     "raw": "enum{正常工作模式, OFP加载模式, VMC/BFCC自身加载中}",
+     "flags": [],
+     "enum": [
+      "正常工作模式",
+      "OFP加载模式",
+      "VMC/BFCC自身加载中"
+     ]
+    },
+    {
+     "name": "系统工作状态(4C)",
+     "type": "cluster{地面,",
+     "raw": "cluster{地面, 左发假启动, 右发假启动, 电源系统请求起动辅助动力, 工作模式, 液压系统故障, 左发冷运转, 右发冷运转} (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    }
+   ],
+   "indicators": [
+    {
+     "name": "Rec4CStr",
+     "type": "String",
+     "raw": "String",
+     "flags": []
+    },
+    {
+     "name": "4C帧计数反馈",
+     "type": "I32",
+     "raw": "I32 = -1",
+     "flags": []
+    },
+    {
+     "name": "Rec4BStr",
+     "type": "String",
+     "raw": "String",
+     "flags": []
+    },
+    {
+     "name": "4B帧计数反馈",
+     "type": "I32",
+     "raw": "I32 = -1",
+     "flags": []
+    },
+    {
+     "name": "数据包确认字<4B>",
+     "type": "String",
+     "raw": "String (caption \"数据包确认字\") (disabled)",
+     "flags": [
+      "disabled"
+     ]
+    },
+    {
+     "name": "R协议",
+     "type": "[[String]]",
+     "raw": "[[String]] (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "T协议",
+     "type": "[[String]]",
+     "raw": "[[String]] (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "循环计数",
+     "type": "I32",
+     "raw": "I32",
+     "flags": []
+    },
+    {
+     "name": "tdms句柄",
+     "type": "TDMS",
+     "raw": "TDMS File refnum (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "APS系统命令",
+     "type": "[[String]]",
+     "raw": "[[String]] (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "通讯状态(RIU4B)",
+     "type": "TF",
+     "raw": "TF = True",
+     "flags": []
+    },
+    {
+     "name": "通讯状态(RIU4C)",
+     "type": "TF",
+     "raw": "TF = True",
+     "flags": []
+    },
+    {
+     "name": "数据包确认字<4C>",
+     "type": "String",
+     "raw": "String (caption \"数据包确认字(4C)\")",
+     "flags": []
+    },
+    {
+     "name": "data",
+     "type": "cluster{Rec4B,",
+     "raw": "cluster{Rec4B, Rec4C, SaveSend4B, SaveSend4C, Error4B, Error4C}",
+     "flags": []
+    },
+    {
+     "name": "系统故障码缓存",
+     "type": "[TF]",
+     "raw": "[TF]",
+     "flags": []
+    },
+    {
+     "name": "故障文本",
+     "type": "[String]",
+     "raw": "[String]",
+     "flags": []
+    },
+    {
+     "name": "TDMS存储",
+     "type": "TF",
+     "raw": "TF",
+     "flags": []
+    },
+    {
+     "name": "APSC供电电压(V)",
+     "type": "DBL",
+     "raw": "DBL (disabled)",
+     "flags": [
+      "disabled"
+     ]
+    },
+    {
+     "name": "APSC供电电流(A)",
+     "type": "DBL",
+     "raw": "DBL (disabled)",
+     "flags": [
+      "disabled"
+     ]
+    },
+    {
+     "name": "协议版本",
+     "type": "String",
+     "raw": "String",
+     "flags": []
+    },
+    {
+     "name": "上电存储计数",
+     "type": "I32",
+     "raw": "I32",
+     "flags": []
+    },
+    {
+     "name": "状态文本",
+     "type": "[String]",
+     "raw": "[String]",
+     "flags": []
+    },
+    {
+     "name": "电机参数显示",
+     "type": "cluster{运行频率,",
+     "raw": "cluster{运行频率, 设定频率, 母线电压, 输出电流, 输出电压, 反馈转速}",
+     "flags": []
+    }
+   ],
+   "tabs": [
+    {
+     "name": "选项卡控件 2",
+     "items": [
+      "APSC上传模拟量",
+      "发送参数"
+     ]
+    },
+    {
+     "name": "选项卡",
+     "items": [
+      "RIU4B_命令与模拟量",
+      "RIU4B_故障字",
+      "RIU4B_状态字",
+      "RIU4B_HMC码",
+      "RIU4C_命令与模拟量",
+      "RIU4C_故障字",
+      "RIU4C_状态字",
+      "RIU4C_HMC码",
+      "循环故障码",
+      "EVENT数据包",
+      "电机控制器参数"
+     ]
+    },
+    {
+     "name": "选项卡控件 3",
+     "items": [
+      "APSC上传模拟量",
+      "发送参数"
+     ]
+    }
+   ],
+   "warnings": []
+  },
+  "fphb": [
+   {
+    "name": "模拟量协议缓存",
+    "cls": "indArr",
+    "x": 607,
+    "y": 1398,
+    "w": 149,
+    "h": 78
+   },
+   {
+    "name": "Event_tdms文件输出",
+    "cls": "stdRefNum",
+    "x": -180,
+    "y": 221,
+    "w": 117,
+    "h": 46
+   },
+   {
+    "name": "状态文本",
+    "cls": "indArr",
+    "x": 1742,
+    "y": 173,
+    "w": 209,
+    "h": 351
+   },
+   {
+    "name": "Rec4CStr",
+    "cls": "stdString",
+    "x": 1085,
+    "y": 1209,
+    "w": 265,
+    "h": 46
+   },
+   {
+    "name": "Rec4BStr",
+    "cls": "stdString",
+    "x": 1092,
+    "y": 1256,
+    "w": 306,
+    "h": 46
+   },
+   {
+    "name": "4C帧计数反馈",
+    "cls": "stdNum",
+    "x": 1007,
+    "y": 1255,
+    "w": 78,
+    "h": 46
+   },
+   {
+    "name": "4B帧计数反馈",
+    "cls": "stdNum",
+    "x": 1007,
+    "y": 1211,
+    "w": 78,
+    "h": 46
+   },
+   {
+    "name": "上电存储计数",
+    "cls": "stdNum",
+    "x": -102,
+    "y": -97,
+    "w": 75,
+    "h": 46
+   },
+   {
+    "name": "协议版本",
+    "cls": "stdString",
+    "x": 1746,
+    "y": 105,
+    "w": 189,
+    "h": 45
+   },
+   {
+    "name": "APSC参数显示",
+    "cls": "stdBool",
+    "x": 1763,
+    "y": 933,
+    "w": 157,
+    "h": 36
+   },
+   {
+    "name": "试 验 状 态",
+    "cls": "stdBool",
+    "x": 1624,
+    "y": 7,
+    "w": 102,
+    "h": 36
+   },
+   {
+    "name": "试验时间",
+    "cls": "stdNum",
+    "x": 1753,
+    "y": 4,
+    "w": 147,
+    "h": 41
+   },
+   {
+    "name": "TDMS存储",
+    "cls": "stdBool",
+    "x": 473,
+    "y": 1313,
+    "w": 62,
+    "h": 42
+   },
+   {
+    "name": "StatusBar",
+    "cls": "stdCont",
+    "x": 591,
+    "y": 1284,
+    "w": 159,
+    "h": 25
+   },
+   {
+    "name": "故障文本",
+    "cls": "indArr",
+    "x": 1742,
+    "y": 543,
+    "w": 209,
+    "h": 351
+   },
+   {
+    "name": "系统故障码缓存",
+    "cls": "indArr",
+    "x": 130,
+    "y": 1302,
+    "w": 127,
+    "h": 66
+   },
+   {
+    "name": "退出",
+    "cls": "stdBool",
+    "x": 1763,
+    "y": 989,
+    "w": 157,
+    "h": 40
+   },
+   {
+    "name": "data",
+    "cls": "stdClust",
+    "x": 2160,
+    "y": -133,
+    "w": 165,
+    "h": 873
+   },
+   {
+    "name": "APS系统命令",
+    "cls": "indArr",
+    "x": -85,
+    "y": -103,
+    "w": 149,
+    "h": 78
+   },
+   {
+    "name": "tdms句柄",
+    "cls": "stdRefNum",
+    "x": -89,
+    "y": 19,
+    "w": 57,
+    "h": 46
+   },
+   {
+    "name": "循环计数",
+    "cls": "stdNum",
+    "x": -102,
+    "y": -150,
+    "w": 54,
+    "h": 46
+   },
+   {
+    "name": "T协议",
+    "cls": "indArr",
+    "x": 1491,
+    "y": 316,
+    "w": 149,
+    "h": 78
+   },
+   {
+    "name": "R协议",
+    "cls": "indArr",
+    "x": 1491,
+    "y": 230,
+    "w": 149,
+    "h": 78
+   },
+   {
+    "name": "&#x00;",
+    "cls": "tabControl",
+    "x": 63,
+    "y": 26,
+    "w": 1683,
+    "h": 1063
+   },
+   {
+    "name": "右ATS引气伺服阀",
+    "cls": "stdNum",
+    "x": 1519,
+    "y": 746,
+    "w": 114,
+    "h": 47
+   },
+   {
+    "name": "左ATS引气伺服阀",
+    "cls": "stdNum",
+    "x": 1339,
+    "y": 746,
+    "w": 114,
+    "h": 47
+   },
+   {
+    "name": "电压设置",
+    "cls": "stdNum",
+    "x": 880,
+    "y": 939,
+    "w": 87,
+    "h": 55
+   },
+   {
+    "name": "附加数据段<RIU4B>",
+    "cls": "stdClust",
+    "x": 589,
+    "y": 876,
+    "w": 130,
+    "h": 33
+   },
+   {
+    "name": "发送<RIU4B>",
+    "cls": "stdBool",
+    "x": 725,
+    "y": 880,
+    "w": 60,
+    "h": 27
+   },
+   {
+    "name": "RIU4B发送报文",
+    "cls": "xControl",
+    "x": 20,
+    "y": 918,
+    "w": 764,
+    "h": 109
+   },
+   {
+    "name": "APSC通讯故障字",
+    "cls": "xControl",
+    "x": 22,
+    "y": 558,
+    "w": 371,
+    "h": 265
+   },
+   {
+    "name": "APSC飞机状态字",
+    "cls": "xControl",
+    "x": 428,
+    "y": 558,
+    "w": 365,
+    "h": 264
+   },
+   {
+    "name": "APSC运行命令字(1B)",
+    "cls": "xControl",
+    "x": 22,
+    "y": 103,
+    "w": 773,
+    "h": 418
+   },
+   {
+    "name": "APSC运行命令字4B",
+    "cls": "radioClust",
+    "x": 179,
+    "y": 97,
+    "w": 426,
+    "h": 27
+   },
+   {
+    "name": "&#x00;",
+    "cls": "tabControl",
+    "x": 806,
+    "y": 82,
+    "w": 861,
+    "h": 693
+   },
+   {
+    "name": "显示模拟量",
+    "cls": "xControl",
+    "x": 5,
+    "y": 38,
+    "w": 802,
+    "h": 620
+   },
+   {
+    "name": "在线加载状态(4B)",
+    "cls": "stdRing",
+    "x": 28,
+    "y": 622,
+    "w": 116,
+    "h": 44
+   },
+   {
+    "name": "系统模式和状态字2",
+    "cls": "stdClust",
+    "x": 598,
+    "y": 50,
+    "w": 240,
+    "h": 265
+   },
+   {
+    "name": "系统模式和状态字1",
+    "cls": "stdClust",
+    "x": 632,
+    "y": 323,
+    "w": 203,
+    "h": 265
+   },
+   {
+    "name": "APSC有效字1",
+    "cls": "xControl",
+    "x": 12,
+    "y": 47,
+    "w": 280,
+    "h": 270
+   },
+   {
+    "name": "APSC有效字2",
+    "cls": "xControl",
+    "x": 296,
+    "y": 54,
+    "w": 297,
+    "h": 263
+   },
+   {
+    "name": "控制模拟量",
+    "cls": "xControl",
+    "x": 17,
+    "y": 326,
+    "w": 608,
+    "h": 277
+   },
+   {
+    "name": "通讯状态(RIU4B)",
+    "cls": "stdBool",
+    "x": 24,
+    "y": 48,
+    "w": 160,
+    "h": 36
+   },
+   {
+    "name": "年/月/日<RIU4B>",
+    "cls": "stdClust",
+    "x": 0,
+    "y": 24,
+    "w": 250,
+    "h": 54
+   },
+   {
+    "name": "时/分/秒<RIU4B>",
+    "cls": "stdClust",
+    "x": 0,
+    "y": 21,
+    "w": 257,
+    "h": 55
+   },
+   {
+    "name": "读取APS系统及关键LRU",
+    "cls": "xControl",
+    "x": 13,
+    "y": 116,
+    "w": 713,
+    "h": 402
+   },
+   {
+    "name": "设置APS系统及关键LRU",
+    "cls": "xControl",
+    "x": 13,
+    "y": 119,
+    "w": 758,
+    "h": 396
+   },
+   {
+    "name": "APSC供电电压(V)",
+    "cls": "stdNum",
+    "x": 1035,
+    "y": 940,
+    "w": 115,
+    "h": 54
+   },
+   {
+    "name": "APSC供电电流(A)",
+    "cls": "stdNum",
+    "x": 1186,
+    "y": 940,
+    "w": 115,
+    "h": 54
+   },
+   {
+    "name": "APSC电源",
+    "cls": "stdBool",
+    "x": 1338,
+    "y": 954,
+    "w": 115,
+    "h": 40
+   },
+   {
+    "name": "数据包确认字",
+    "cls": "stdString",
+    "x": 1425,
+    "y": 895,
+    "w": 153,
+    "h": 47
+   },
+   {
+    "name": "APSC包头信息",
+    "cls": "xControl",
+    "x": 847,
+    "y": 793,
+    "w": 744,
+    "h": 86
+   },
+   {
+    "name": "APSC故障字(1B)",
+    "cls": "xControl",
+    "x": 13,
+    "y": 59,
+    "w": 1657,
+    "h": 973
+   },
+   {
+    "name": "APSC状态字(1B)",
+    "cls": "xControl",
+    "x": 17,
+    "y": 63,
+    "w": 1657,
+    "h": 959
+   },
+   {
+    "name": "HMC码<4B>",
+    "cls": "xControl",
+    "x": 20,
+    "y": 58,
+    "w": 1657,
+    "h": 964
+   },
+   {
+    "name": "通讯状态(RIU4C)",
+    "cls": "stdBool",
+    "x": 25,
+    "y": 48,
+    "w": 160,
+    "h": 36
+   },
+   {
+    "name": "&#x00;",
+    "cls": "tabControl",
+    "x": 811,
+    "y": 83,
+    "w": 839,
+    "h": 669
+   },
+   {
+    "name": "显示模拟量(4C)",
+    "cls": "xControl",
+    "x": 5,
+    "y": 43,
+    "w": 800,
+    "h": 617
+   },
+   {
+    "name": "在线加载状态(4C)",
+    "cls": "stdRing",
+    "x": 21,
+    "y": 600,
+    "w": 116,
+    "h": 44
+   },
+   {
+    "name": "系统模式和状态字1",
+    "cls": "stdClust",
+    "x": 627,
+    "y": 319,
+    "w": 203,
+    "h": 265
+   },
+   {
+    "name": "系统模式和状态字2",
+    "cls": "stdClust",
+    "x": 590,
+    "y": 50,
+    "w": 240,
+    "h": 265
+   },
+   {
+    "name": "APSC有效字1(4C)",
+    "cls": "xControl",
+    "x": 9,
+    "y": 50,
+    "w": 283,
+    "h": 265
+   },
+   {
+    "name": "APSC有效字2(4C)",
+    "cls": "xControl",
+    "x": 293,
+    "y": 51,
+    "w": 297,
+    "h": 261
+   },
+   {
+    "name": "控制模拟量(4C)",
+    "cls": "xControl",
+    "x": 15,
+    "y": 318,
+    "w": 608,
+    "h": 277
+   },
+   {
+    "name": "时/分/秒<RIU4C>",
+    "cls": "stdClust",
+    "x": 0,
+    "y": 19,
+    "w": 250,
+    "h": 54
+   },
+   {
+    "name": "年/月/日<RIU4C>",
+    "cls": "stdClust",
+    "x": 0,
+    "y": 22,
+    "w": 250,
+    "h": 54
+   },
+   {
+    "name": "APSC运行命令字(4C)",
+    "cls": "xControl",
+    "x": 24,
+    "y": 105,
+    "w": 771,
+    "h": 421
+   },
+   {
+    "name": "APSC飞机状态字(4C)",
+    "cls": "xControl",
+    "x": 431,
+    "y": 557,
+    "w": 365,
+    "h": 260
+   },
+   {
+    "name": "APSC通讯故障字(4C)",
+    "cls": "xControl",
+    "x": 21,
+    "y": 554,
+    "w": 375,
+    "h": 265
+   },
+   {
+    "name": "RIU4C发送报文",
+    "cls": "xControl",
+    "x": 19,
+    "y": 916,
+    "w": 765,
+    "h": 107
+   },
+   {
+    "name": "发送<RIU4C>",
+    "cls": "stdBool",
+    "x": 726,
+    "y": 873,
+    "w": 60,
+    "h": 27
+   },
+   {
+    "name": "附加数据段<RIU4C>",
+    "cls": "stdClust",
+    "x": 592,
+    "y": 870,
+    "w": 130,
+    "h": 33
+   },
+   {
+    "name": "APSC运行命令字4C",
+    "cls": "radioClust",
+    "x": 187,
+    "y": 102,
+    "w": 429,
+    "h": 22
+   },
+   {
+    "name": "读取APS系统及关键LRU(4C)",
+    "cls": "xControl",
+    "x": 6,
+    "y": 111,
+    "w": 795,
+    "h": 410
+   },
+   {
+    "name": "设置APS系统及关键LRU",
+    "cls": "xControl",
+    "x": 5,
+    "y": 122,
+    "w": 799,
+    "h": 405
+   },
+   {
+    "name": "数据包确认字(4C)",
+    "cls": "stdString",
+    "x": 1425,
+    "y": 876,
+    "w": 154,
+    "h": 47
+   },
+   {
+    "name": "APSC包头信息(4C)",
+    "cls": "xControl",
+    "x": 846,
+    "y": 777,
+    "w": 760,
+    "h": 95
+   },
+   {
+    "name": "APSC故障字(4C)",
+    "cls": "xControl",
+    "x": 14,
+    "y": 59,
+    "w": 1656,
+    "h": 960
+   },
+   {
+    "name": "APSC状态字(4C)",
+    "cls": "xControl",
+    "x": 17,
+    "y": 57,
+    "w": 1656,
+    "h": 960
+   },
+   {
+    "name": "HMC码<4C>",
+    "cls": "xControl",
+    "x": 17,
+    "y": 61,
+    "w": 1657,
+    "h": 964
+   },
+   {
+    "name": "循环故障码(1B)<4C>",
+    "cls": "xControl",
+    "x": 861,
+    "y": 61,
+    "w": 769,
+    "h": 966
+   },
+   {
+    "name": "循环故障码(1B)<4B>",
+    "cls": "xControl",
+    "x": 42,
+    "y": 61,
+    "w": 769,
+    "h": 966
+   },
+   {
+    "name": "EVETN数据包(1B)<4C>",
+    "cls": "xControl",
+    "x": 861,
+    "y": 55,
+    "w": 769,
+    "h": 966
+   },
+   {
+    "name": "EVETN数据包(1B)<4B>",
+    "cls": "xControl",
+    "x": 59,
+    "y": 55,
+    "w": 769,
+    "h": 966
+   },
+   {
+    "name": "电机参数设置",
+    "cls": "stdClust",
+    "x": 837,
+    "y": 188,
+    "w": 367,
+    "h": 369
+   },
+   {
+    "name": "电机参数显示",
+    "cls": "stdClust",
+    "x": 310,
+    "y": 188,
+    "w": 435,
+    "h": 558
+   }
+  ],
+  "stats": {
+   "lvkit_items": 86,
+   "fphb_controls": 86,
+   "name_matched": 79
+  }
+ },
+ "monitor": {
+  "lvkit": {
+   "window": [
+    -1910,
+    82,
+    -10,
+    1193
+   ],
+   "title": null,
+   "controls": [
+    {
+     "name": "复合数值显示",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "台架产品软控",
+     "type": "cluster{字符串",
+     "raw": "cluster{字符串 90, 字符串 92, 字符串 97, 字符串 99, 字符串 108, 字符串 94, 字符串 96, 字符串 101, 字符串 103, 字符串 106, 字符串 89, 字符串 91, 字符串 98, 字符串 100, 字符串 107, 字符串 93, 字符串 95, 字符串 102, 字符串 104, 字符串 105, 手动-软件, 关-软件, 地面气源-软件, 强制关闭-软件, 强制关闭-软件 2, 轮载信号-软件, 识别信号0-软件, 识别信号1-软件, 识别信号2-软件, 识别信号2-软件 2}",
+     "flags": []
+    },
+    {
+     "name": "产品监测",
+     "type": "cluster{复合数值显示,",
+     "raw": "cluster{复合数值显示, 复合数值显示 4, 复合数值显示 2, 复合数值显示 5, 复合数值显示 3, 复合数值显示 6, 复合数值显示 7, 复合数值显示 10, 复合数值显示 8, 复合数值显示 11, 复合数值显示 9, 复合数值显示 12, 复合数值显示 13, 复合数值显示 16, 复合数值显示 14, 复合数值显示 17, 复合数值显示 15, 复合数值显示 18, 复合数值显示 19, 复合数值显示 20}",
+     "flags": []
+    },
+    {
+     "name": "电流监测",
+     "type": "cluster{复合数值显示,",
+     "raw": "cluster{复合数值显示, 复合数值显示 2, 复合数值显示 3, 复合数值显示 4, 复合数值显示 5}",
+     "flags": []
+    },
+    {
+     "name": "信号回采",
+     "type": "cluster{字符串",
+     "raw": "cluster{字符串 54, 字符串 56, 字符串 58, 字符串 29, 字符串 32, 字符串 34, 字符串 36, 字符串 38, 字符串 40, 字符串 42, 字符串 44, 字符串 46, 字符串 48, 字符串 50, 字符串 52, 字符串 92, 字符串 96, 字符串 100, 字符串 104, 字符串 108, 字符串 112, 字符串 60, 字符串 62, 字符串 64, 字符串 66, 字符串 68, 字符串 70, 字符串 72, 字符串 74, 字符串 76, 字符串 78, 字符串 80, 字符串 82, 字符串 84, 字符串 86, 字符串 88, 字符串 90, 字符串 94, 字符串 98, 字符串 102, 字符串 106, 字符串 110, 字符串 53, 字符串 55, 字符串 57, 字符串 30, 字符串 31, 字符串 33, 字符串 35, 字符串 37, 字符串 39, 字符串 41, 字符串 43, 字符串 45, 字符串 47, 字符串 49, 字符串 51, 字符串 91, 字符串 95, 字符串 99, 字符串 103, 字符串 107, 字符串 111, 字符串 59, 字符串 61, 字符串 63, 字符串 65, 字符串 67, 字符串 69, 字符串 71, 字符串 73, 字符串 75, 字符串 77, 字符串 79, 字符串 81, 字符串 83, 字符串 85, 字符串 87, 字符串 89, 字符串 93, 字符串 97, 字符串 101, 字符串 105, 字符串 109, 布尔, 布尔 2, 布尔 3, 布尔 4, 布尔 5, 布尔 6, 布尔 7, 布尔 8, 布尔 9, 布尔 10, 布尔 11, 布尔 12, 布尔 13, 布尔 14, 布尔 15, 布尔 32, 布尔 34, 布尔 36, 布尔 38, 布尔 40, 布尔 42, 布尔 16, 布尔 17, 布尔 18, 布尔 19, 布尔 20, 布尔 21, 布尔 22, 布尔 23, 布尔 24, 布尔 25, 布尔 26, 布尔 27, 布尔 28, 布尔 29, 布尔 30, 布尔 31, 布尔 33, 布尔 35, 布尔 37, 布尔 39, 布尔 41} (disabled)",
+     "flags": [
+      "disabled"
+     ]
+    },
+    {
+     "name": "缓存参数",
+     "type": "cluster{复合数值显示,",
+     "raw": "cluster{复合数值显示, 复合数值显示 2, 复合数值显示 3, 复合数值显示 4, 复合数值显示 5, 复合数值显示 6, 复合数值显示 7, 复合数值显示 8, 复合数值显示 9, 复合数值显示 10}",
+     "flags": []
+    },
+    {
+     "name": "ATS力矩马达电流模拟",
+     "type": "cluster{左ATS力矩马达控制电流（mA）,",
+     "raw": "cluster{左ATS力矩马达控制电流（mA）, 右ATS力矩马达控制电流（mA）}",
+     "flags": []
+    },
+    {
+     "name": "ATS阀控制",
+     "type": "cluster{左ATS台架控制,",
+     "raw": "cluster{左ATS台架控制, 右ATS台架控制, 左ATS保护切断, 右ATS保护切断, 左ATS电磁铁指令采集, 右ATS电磁铁指令采集, 左ATS电磁铁输出采集, 右ATS电磁铁输出采集}",
+     "flags": []
+    },
+    {
+     "name": "ATS起动时间设置（s）",
+     "type": "DBL",
+     "raw": "DBL = 30.0",
+     "flags": []
+    }
+   ],
+   "indicators": [
+    {
+     "name": "转速保护",
+     "type": "cluster{field_0,",
+     "raw": "cluster{field_0, field_1}",
+     "flags": []
+    },
+    {
+     "name": "产品离散量动作记录",
+     "type": "[String]",
+     "raw": "[String]",
+     "flags": []
+    },
+    {
+     "name": "产品协议位监控",
+     "type": "cluster{字符串",
+     "raw": "cluster{字符串 90, 字符串 92, 字符串 98, 字符串 102, 字符串 106, 字符串 110, 字符串 114, 字符串 118, 字符串 122, 字符串 126, 字符串 94, 字符串 96, 字符串 100, 字符串 104, 字符串 89, 字符串 91, 字符串 97, 字符串 101, 字符串 105, 字符串 109, 字符串 113, 字符串 117, 字符串 121, 字符串 125, 字符串 93, 字符串 95, 字符串 99, 字符串 103, 辅助动力开关-开, 自动, 辅助动力开关-关, 辅助动力维护开关-地面气源, 辅助动力维护开关-强制关闭, 发电机可加载, 齿轮箱滑油油量高, 齿轮箱滑油油量低, 上电自检通过, 总线-地面, APU起动中, APU运行, APU停车中, 布尔 9} (disabled)",
+     "flags": [
+      "disabled"
+     ]
+    },
+    {
+     "name": "试验状态",
+     "type": "TF",
+     "raw": "TF",
+     "flags": []
+    },
+    {
+     "name": "计时（s）",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    },
+    {
+     "name": "上电时刻",
+     "type": "U32",
+     "raw": "U32",
+     "flags": []
+    }
+   ],
+   "tabs": [],
+   "warnings": []
+  },
+  "fphb": [
+   {
+    "name": "上电时刻",
+    "cls": "stdNum",
+    "x": 1226,
+    "y": 935,
+    "w": 54,
+    "h": 46
+   },
+   {
+    "name": "计时（s）",
+    "cls": "stdNum",
+    "x": 796,
+    "y": 848,
+    "w": 112,
+    "h": 31
+   },
+   {
+    "name": "ATS起动时间设置（s）",
+    "cls": "stdNum",
+    "x": 567,
+    "y": 848,
+    "w": 182,
+    "h": 31
+   },
+   {
+    "name": "试验状态",
+    "cls": "stdBool",
+    "x": 1044,
+    "y": 940,
+    "w": 75,
+    "h": 49
+   },
+   {
+    "name": "ATS阀控制",
+    "cls": "stdClust",
+    "x": 531,
+    "y": 725,
+    "w": 446,
+    "h": 120
+   },
+   {
+    "name": "ATS力矩马达电流模拟",
+    "cls": "stdClust",
+    "x": 991,
+    "y": 727,
+    "w": 323,
+    "h": 168
+   },
+   {
+    "name": "信号回采",
+    "cls": "stdClust",
+    "x": -284,
+    "y": 200,
+    "w": 793,
+    "h": 693
+   },
+   {
+    "name": "缓存参数",
+    "cls": "stdClust",
+    "x": 531,
+    "y": 55,
+    "w": 770,
+    "h": 185
+   },
+   {
+    "name": "产品离散量动作记录",
+    "cls": "indArr",
+    "x": 1322,
+    "y": -82,
+    "w": 281,
+    "h": 972
+   },
+   {
+    "name": "转速保护",
+    "cls": "stdClust",
+    "x": 629,
+    "y": 943,
+    "w": 204,
+    "h": 93
+   },
+   {
+    "name": "复合数值显示",
+    "cls": "xControl",
+    "x": 689,
+    "y": -1103,
+    "w": 313,
+    "h": 24
+   },
+   {
+    "name": "产品协议位监控",
+    "cls": "stdClust",
+    "x": 531,
+    "y": 239,
+    "w": 772,
+    "h": 284
+   },
+   {
+    "name": "台架产品软控",
+    "cls": "stdClust",
+    "x": 531,
+    "y": 524,
+    "w": 776,
+    "h": 203
+   },
+   {
+    "name": "电流监测",
+    "cls": "stdClust",
+    "x": 531,
+    "y": -94,
+    "w": 767,
+    "h": 150
+   },
+   {
+    "name": "产品监测",
+    "cls": "stdClust",
+    "x": -284,
+    "y": -94,
+    "w": 793,
+    "h": 285
+   }
+  ],
+  "stats": {
+   "lvkit_items": 15,
+   "fphb_controls": 15,
+   "name_matched": 15
+  }
+ },
+ "curve": {
+  "lvkit": {
+   "window": [
+    -1916,
+    178,
+    -17,
+    1289
+   ],
+   "title": null,
+   "controls": [
+    {
+     "name": "原理图选项卡",
+     "type": "enum{原理图界面,",
+     "raw": "enum{原理图界面, 图表界面} = 1 (图表界面)",
+     "flags": [],
+     "enum": [
+      "原理图界面",
+      "图表界面"
+     ]
+    },
+    {
+     "name": "曲线图例",
+     "type": "cluster{Line",
+     "raw": "cluster{Line 00, Line 01, Line 02, Line 03, Line 04, Line 05, Line 06, Line 07, Line 08, Line 09}",
+     "flags": []
+    },
+    {
+     "name": "软件标题栏",
+     "type": "String",
+     "raw": "String = \"²úÆ·¿ØÖÆÆ÷×ÜÏßÖØÒª²ÎÊý\"",
+     "flags": []
+    },
+    {
+     "name": "秒",
+     "type": "String",
+     "raw": "String",
+     "flags": []
+    },
+    {
+     "name": "时分",
+     "type": "String",
+     "raw": "String",
+     "flags": []
+    },
+    {
+     "name": "工具栏",
+     "type": "cluster{返回上一级,",
+     "raw": "cluster{返回上一级, 截图, 抓取特征点, 锁定子面板, 解锁子面板}",
+     "flags": []
+    },
+    {
+     "name": "编辑曲线参数",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    },
+    {
+     "name": "选中曲线？",
+     "type": "TF",
+     "raw": "TF",
+     "flags": []
+    }
+   ],
+   "indicators": [
+    {
+     "name": "XY图",
+     "type": "[cluster{时间标签,",
+     "raw": "[cluster{时间标签, Y值Buffer}]",
+     "flags": []
+    },
+    {
+     "name": "总线状态字日志",
+     "type": "String",
+     "raw": "String (disabled)",
+     "flags": [
+      "disabled"
+     ]
+    },
+    {
+     "name": "失效故障",
+     "type": "TF",
+     "raw": "TF (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "一般故障",
+     "type": "TF",
+     "raw": "TF (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "不影响工作故障",
+     "type": "TF",
+     "raw": "TF (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "选中曲线最大值信息",
+     "type": "cluster{图中曲线,",
+     "raw": "cluster{图中曲线, 最大值, 在时刻} (disabled) = \"{'图中曲线': '', '最大值': nan, '在时刻': 0.0}\"",
+     "flags": [
+      "disabled"
+     ]
+    },
+    {
+     "name": "试验状态",
+     "type": "TF",
+     "raw": "TF",
+     "flags": []
+    }
+   ],
+   "tabs": [
+    {
+     "name": "原理图选项卡",
+     "items": [
+      "原理图界面",
+      "图表界面"
+     ]
+    }
+   ],
+   "warnings": []
+  },
+  "fphb": [
+   {
+    "name": "选中曲线？",
+    "cls": "stdBool",
+    "x": 2598,
+    "y": 1146,
+    "w": 68,
+    "h": 45
+   },
+   {
+    "name": "秒",
+    "cls": "stdString",
+    "x": 141,
+    "y": 33,
+    "w": 42,
+    "h": 28
+   },
+   {
+    "name": "时分",
+    "cls": "stdString",
+    "x": 0,
+    "y": 0,
+    "w": 196,
+    "h": 74
+   },
+   {
+    "name": "编辑曲线参数",
+    "cls": "stdBool",
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 20
+   },
+   {
+    "name": "工具栏",
+    "cls": "stdClust",
+    "x": 2640,
+    "y": -65,
+    "w": 130,
+    "h": 30
+   },
+   {
+    "name": "软件标题栏",
+    "cls": "stdString",
+    "x": 2631,
+    "y": 1,
+    "w": 1800,
+    "h": 37
+   },
+   {
+    "name": "&#x00;",
+    "cls": "tabControl",
+    "x": 2594,
+    "y": 39,
+    "w": 1930,
+    "h": 1108
+   },
+   {
+    "name": "不影响工作故障",
+    "cls": "stdBool",
+    "x": 1448,
+    "y": 163,
+    "w": 176,
+    "h": 36
+   },
+   {
+    "name": "一般故障",
+    "cls": "stdBool",
+    "x": 1164,
+    "y": 163,
+    "w": 176,
+    "h": 36
+   },
+   {
+    "name": "选中曲线最大值信息",
+    "cls": "stdClust",
+    "x": 174,
+    "y": 933,
+    "w": 1194,
+    "h": 50
+   },
+   {
+    "name": "曲线图例",
+    "cls": "stdClust",
+    "x": 1560,
+    "y": 6,
+    "w": 343,
+    "h": 390
+   },
+   {
+    "name": "XY图",
+    "cls": "stdGraph",
+    "x": 13,
+    "y": 7,
+    "w": 1537,
+    "h": 921
+   },
+   {
+    "name": "总线状态字日志",
+    "cls": "stdString",
+    "x": 1562,
+    "y": 398,
+    "w": 343,
+    "h": 574
+   },
+   {
+    "name": "失效故障",
+    "cls": "stdBool",
+    "x": 1446,
+    "y": 73,
+    "w": 176,
+    "h": 36
+   },
+   {
+    "name": "试验状态",
+    "cls": "stdBool",
+    "x": 26,
+    "y": 944,
+    "w": 97,
+    "h": 26
+   }
+  ],
+  "stats": {
+   "lvkit_items": 15,
+   "fphb_controls": 15,
+   "name_matched": 14
+  }
+ },
+ "calib": {
+  "lvkit": {
+   "window": [
+    367,
+    268,
+    1554,
+    914
+   ],
+   "title": null,
+   "controls": [
+    {
+     "name": "信号量选择",
+     "type": "cluster{AI校准,",
+     "raw": "cluster{AI校准, DI校准, AO校准, DO校准}",
+     "flags": []
+    },
+    {
+     "name": "退出",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    },
+    {
+     "name": "返回上一层",
+     "type": "TF",
+     "raw": "TF (hidden) (switch when released)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "选项卡控件",
+     "type": "enum{AI,",
+     "raw": "enum{AI, DI, AO, DO}",
+     "flags": [],
+     "enum": [
+      "AI",
+      "DI",
+      "AO",
+      "DO"
+     ]
+    },
+    {
+     "name": "AI线性拟合",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    },
+    {
+     "name": "AI保存系数",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    },
+    {
+     "name": "AI删除系数&表格",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    },
+    {
+     "name": "AI添加采集与实际值",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    },
+    {
+     "name": "AI线性拟合表",
+     "type": "[[String]]",
+     "raw": "[[String]]",
+     "flags": []
+    },
+    {
+     "name": "AI实际值",
+     "type": "DBL",
+     "raw": "DBL (caption \"实际值\")",
+     "flags": []
+    },
+    {
+     "name": "AI信号信息",
+     "type": "cluster{AI信号名称,",
+     "raw": "cluster{AI信号名称, AI信号ID, AI参数范围, AI板卡通道, AI断点板号, AI设备连接器}",
+     "flags": []
+    },
+    {
+     "name": "AO实际值",
+     "type": "DBL",
+     "raw": "DBL (caption \"实际值\")",
+     "flags": []
+    },
+    {
+     "name": "AO输出值[校准前]",
+     "type": "DBL",
+     "raw": "DBL (caption \"输出值\")",
+     "flags": []
+    },
+    {
+     "name": "AO添加输出与实际值",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    },
+    {
+     "name": "AO删除系数&表格",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    },
+    {
+     "name": "AO保存系数",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    },
+    {
+     "name": "AO线性拟合",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    },
+    {
+     "name": "AO信号信息",
+     "type": "cluster{AO信号名称,",
+     "raw": "cluster{AO信号名称, AO信号ID, AO参数范围, AO板卡通道, AO断点板号, AO设备连接器}",
+     "flags": []
+    },
+    {
+     "name": "AO输出值[校准前]",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    },
+    {
+     "name": "DI信号信息",
+     "type": "cluster{DI信号名称,",
+     "raw": "cluster{DI信号名称, DI信号ID, DI参数范围, DI板卡通道, DI断点板号, DI设备连接器}",
+     "flags": []
+    },
+    {
+     "name": "加载校准系数",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    },
+    {
+     "name": "DO信号信息",
+     "type": "cluster{DO信号名称,",
+     "raw": "cluster{DO信号名称, DO信号ID, DO参数范围, DO板卡通道, DO断点板号, DO设备连接器}",
+     "flags": []
+    },
+    {
+     "name": "DO值",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    },
+    {
+     "name": "AO输出值[校准后]",
+     "type": "DBL",
+     "raw": "DBL (caption \"输出值\")",
+     "flags": []
+    },
+    {
+     "name": "AO输出值[校准后]",
+     "type": "TF",
+     "raw": "TF (switch when released)",
+     "flags": []
+    }
+   ],
+   "indicators": [
+    {
+     "name": "AITag",
+     "type": "拟合曲线:",
+     "raw": "拟合曲线: String = \"ÄâºÏÇúÏß\"",
+     "flags": []
+    },
+    {
+     "name": "AI采集值",
+     "type": "DBL",
+     "raw": "DBL (caption \"采集值\")",
+     "flags": []
+    },
+    {
+     "name": "AI标定值",
+     "type": "DBL",
+     "raw": "DBL (caption \"标定值\")",
+     "flags": []
+    },
+    {
+     "name": "AI新系数K",
+     "type": "String",
+     "raw": "String (caption \"新系数K\")",
+     "flags": []
+    },
+    {
+     "name": "AI新系数B",
+     "type": "String",
+     "raw": "String (caption \"新系数B\")",
+     "flags": []
+    },
+    {
+     "name": "AI原系数K",
+     "type": "String",
+     "raw": "String (caption \"原系数K\")",
+     "flags": []
+    },
+    {
+     "name": "AI原系数B",
+     "type": "String",
+     "raw": "String (caption \"原系数B\")",
+     "flags": []
+    },
+    {
+     "name": "AI线性拟合曲线",
+     "type": "[cluster{field_0,",
+     "raw": "[cluster{field_0, Best Linear Fit}]",
+     "flags": []
+    },
+    {
+     "name": "AI表格值",
+     "type": "[[String]]",
+     "raw": "[[String]] (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "AO原系数B",
+     "type": "String",
+     "raw": "String (caption \"原系数B\")",
+     "flags": []
+    },
+    {
+     "name": "AO原系数K",
+     "type": "String",
+     "raw": "String (caption \"原系数K\")",
+     "flags": []
+    },
+    {
+     "name": "AO新系数B",
+     "type": "String",
+     "raw": "String (caption \"新系数B\")",
+     "flags": []
+    },
+    {
+     "name": "AO新系数K",
+     "type": "String",
+     "raw": "String (caption \"新系数K\")",
+     "flags": []
+    },
+    {
+     "name": "AOTag",
+     "type": "拟合曲线:",
+     "raw": "拟合曲线: String = \"ÄâºÏÇúÏß\"",
+     "flags": []
+    },
+    {
+     "name": "AO线性拟合表",
+     "type": "[[String]]",
+     "raw": "[[String]]",
+     "flags": []
+    },
+    {
+     "name": "AO线性拟合曲线",
+     "type": "[cluster{field_0,",
+     "raw": "[cluster{field_0, Best Linear Fit}]",
+     "flags": []
+    },
+    {
+     "name": "AO表格值",
+     "type": "[[String]]",
+     "raw": "[[String]] (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    },
+    {
+     "name": "DI值",
+     "type": "TF",
+     "raw": "TF",
+     "flags": []
+    },
+    {
+     "name": "进度条",
+     "type": "U8",
+     "raw": "U8",
+     "flags": []
+    },
+    {
+     "name": "字符串",
+     "type": "String",
+     "raw": "String",
+     "flags": []
+    },
+    {
+     "name": "字符串 3",
+     "type": "String",
+     "raw": "String",
+     "flags": []
+    },
+    {
+     "name": "字符串 2",
+     "type": "String",
+     "raw": "String",
+     "flags": []
+    },
+    {
+     "name": "字符串 5",
+     "type": "String",
+     "raw": "String",
+     "flags": []
+    },
+    {
+     "name": "字符串 6",
+     "type": "String",
+     "raw": "String",
+     "flags": []
+    },
+    {
+     "name": "字符串 4",
+     "type": "String",
+     "raw": "String",
+     "flags": []
+    },
+    {
+     "name": "错误输出",
+     "type": "Error",
+     "raw": "Error (hidden)",
+     "flags": [
+      "hidden"
+     ]
+    }
+   ],
+   "tabs": [
+    {
+     "name": "选项卡控件",
+     "items": [
+      "AI",
+      "DI",
+      "AO",
+      "DO"
+     ]
+    }
+   ],
+   "warnings": []
+  },
+  "fphb": [
+   {
+    "name": "错误输出",
+    "cls": "stdClust",
+    "x": 476,
+    "y": 580,
+    "w": 153,
+    "h": 143
+   },
+   {
+    "name": "进度条",
+    "cls": "stdSlide",
+    "x": -115,
+    "y": 516,
+    "w": 1177,
+    "h": 13
+   },
+   {
+    "name": "加载校准系数",
+    "cls": "stdBool",
+    "x": 816,
+    "y": 538,
+    "w": 115,
+    "h": 42
+   },
+   {
+    "name": "AO表格值",
+    "cls": "indArr",
+    "x": 479,
+    "y": 511,
+    "w": 149,
+    "h": 82
+   },
+   {
+    "name": "AI表格值",
+    "cls": "indArr",
+    "x": 31,
+    "y": 511,
+    "w": 149,
+    "h": 82
+   },
+   {
+    "name": "返回上一层",
+    "cls": "stdBool",
+    "x": 825,
+    "y": 529,
+    "w": 115,
+    "h": 44
+   },
+   {
+    "name": "信号量选择",
+    "cls": "stdClust",
+    "x": -105,
+    "y": 36,
+    "w": 98,
+    "h": 461
+   },
+   {
+    "name": "选项卡控件",
+    "cls": "tabControl",
+    "x": 1,
+    "y": 2,
+    "w": 1072,
+    "h": 513
+   },
+   {
+    "name": "字符串 3",
+    "cls": "stdString",
+    "x": 160,
+    "y": 190,
+    "w": 40,
+    "h": 26
+   },
+   {
+    "name": "字符串 2",
+    "cls": "stdString",
+    "x": 161,
+    "y": 131,
+    "w": 40,
+    "h": 26
+   },
+   {
+    "name": "字符串",
+    "cls": "stdString",
+    "x": 371,
+    "y": 131,
+    "w": 40,
+    "h": 26
+   },
+   {
+    "name": "AITag:拟合曲线",
+    "cls": "stdString",
+    "x": 436,
+    "y": 76,
+    "w": 93,
+    "h": 25
+   },
+   {
+    "name": "AI信号信息",
+    "cls": "stdClust",
+    "x": 5,
+    "y": 5,
+    "w": 1062,
+    "h": 62
+   },
+   {
+    "name": "AI线性拟合",
+    "cls": "stdBool",
+    "x": 289,
+    "y": 455,
+    "w": 115,
+    "h": 44
+   },
+   {
+    "name": "AI保存系数",
+    "cls": "stdBool",
+    "x": 162,
+    "y": 455,
+    "w": 115,
+    "h": 44
+   },
+   {
+    "name": "AI删除系数&表格",
+    "cls": "stdBool",
+    "x": 35,
+    "y": 455,
+    "w": 115,
+    "h": 44
+   },
+   {
+    "name": "AI线性拟合曲线",
+    "cls": "stdGraph",
+    "x": 618,
+    "y": 110,
+    "w": 434,
+    "h": 396
+   },
+   {
+    "name": "AI线性拟合表",
+    "cls": "tableControl",
+    "x": 434,
+    "y": 111,
+    "w": 184,
+    "h": 391
+   },
+   {
+    "name": "AI添加采集与实际值",
+    "cls": "stdBool",
+    "x": 289,
+    "y": 182,
+    "w": 115,
+    "h": 44
+   },
+   {
+    "name": "采集值",
+    "cls": "stdNum",
+    "x": 10,
+    "y": 131,
+    "w": 151,
+    "h": 26
+   },
+   {
+    "name": "标定值",
+    "cls": "stdNum",
+    "x": 221,
+    "y": 131,
+    "w": 151,
+    "h": 26
+   },
+   {
+    "name": "实际值",
+    "cls": "stdNum",
+    "x": 10,
+    "y": 190,
+    "w": 151,
+    "h": 26
+   },
+   {
+    "name": "新系数K",
+    "cls": "stdString",
+    "x": 20,
+    "y": 393,
+    "w": 182,
+    "h": 32
+   },
+   {
+    "name": "新系数B",
+    "cls": "stdString",
+    "x": 219,
+    "y": 393,
+    "w": 182,
+    "h": 32
+   },
+   {
+    "name": "原系数K",
+    "cls": "stdString",
+    "x": 20,
+    "y": 334,
+    "w": 182,
+    "h": 32
+   },
+   {
+    "name": "原系数B",
+    "cls": "stdString",
+    "x": 219,
+    "y": 334,
+    "w": 182,
+    "h": 32
+   },
+   {
+    "name": "DI值",
+    "cls": "stdBool",
+    "x": 386,
+    "y": 193,
+    "w": 208,
+    "h": 208
+   },
+   {
+    "name": "DI信号信息",
+    "cls": "stdClust",
+    "x": 5,
+    "y": 5,
+    "w": 1062,
+    "h": 62
+   },
+   {
+    "name": "字符串 6",
+    "cls": "stdString",
+    "x": 371,
+    "y": 106,
+    "w": 40,
+    "h": 26
+   },
+   {
+    "name": "字符串 5",
+    "cls": "stdString",
+    "x": 160,
+    "y": 230,
+    "w": 40,
+    "h": 26
+   },
+   {
+    "name": "字符串 4",
+    "cls": "stdString",
+    "x": 160,
+    "y": 106,
+    "w": 40,
+    "h": 26
+   },
+   {
+    "name": "AO输出值[校准后]",
+    "cls": "stdBool",
+    "x": 289,
+    "y": 223,
+    "w": 115,
+    "h": 44
+   },
+   {
+    "name": "输出值",
+    "cls": "stdNum",
+    "x": 9,
+    "y": 230,
+    "w": 151,
+    "h": 26
+   },
+   {
+    "name": "AO输出值[校准前]",
+    "cls": "stdBool",
+    "x": 85,
+    "y": 142,
+    "w": 115,
+    "h": 44
+   },
+   {
+    "name": "AOTag:拟合曲线",
+    "cls": "stdString",
+    "x": 436,
+    "y": 76,
+    "w": 93,
+    "h": 25
+   },
+   {
+    "name": "AO信号信息",
+    "cls": "stdClust",
+    "x": 5,
+    "y": 5,
+    "w": 1062,
+    "h": 62
+   },
+   {
+    "name": "AO线性拟合",
+    "cls": "stdBool",
+    "x": 289,
+    "y": 455,
+    "w": 115,
+    "h": 44
+   },
+   {
+    "name": "AO保存系数",
+    "cls": "stdBool",
+    "x": 162,
+    "y": 455,
+    "w": 115,
+    "h": 44
+   },
+   {
+    "name": "AO删除系数&表格",
+    "cls": "stdBool",
+    "x": 35,
+    "y": 455,
+    "w": 115,
+    "h": 44
+   },
+   {
+    "name": "AO添加输出与实际值",
+    "cls": "stdBool",
+    "x": 289,
+    "y": 142,
+    "w": 115,
+    "h": 44
+   },
+   {
+    "name": "输出值",
+    "cls": "stdNum",
+    "x": 9,
+    "y": 106,
+    "w": 151,
+    "h": 26
+   },
+   {
+    "name": "实际值",
+    "cls": "stdNum",
+    "x": 220,
+    "y": 106,
+    "w": 151,
+    "h": 26
+   },
+   {
+    "name": "新系数K",
+    "cls": "stdString",
+    "x": 20,
+    "y": 393,
+    "w": 182,
+    "h": 32
+   },
+   {
+    "name": "新系数B",
+    "cls": "stdString",
+    "x": 219,
+    "y": 393,
+    "w": 182,
+    "h": 32
+   },
+   {
+    "name": "原系数K",
+    "cls": "stdString",
+    "x": 20,
+    "y": 334,
+    "w": 182,
+    "h": 32
+   },
+   {
+    "name": "原系数B",
+    "cls": "stdString",
+    "x": 219,
+    "y": 334,
+    "w": 182,
+    "h": 32
+   },
+   {
+    "name": "AO线性拟合表",
+    "cls": "tableControl",
+    "x": 434,
+    "y": 111,
+    "w": 184,
+    "h": 391
+   },
+   {
+    "name": "AO线性拟合曲线",
+    "cls": "stdGraph",
+    "x": 618,
+    "y": 110,
+    "w": 434,
+    "h": 396
+   },
+   {
+    "name": "DO值",
+    "cls": "stdBool",
+    "x": 280,
+    "y": 238,
+    "w": 442,
+    "h": 115
+   },
+   {
+    "name": "DO信号信息",
+    "cls": "stdClust",
+    "x": 5,
+    "y": 5,
+    "w": 1062,
+    "h": 62
+   },
+   {
+    "name": "退出",
+    "cls": "stdBool",
+    "x": 946,
+    "y": 538,
+    "w": 115,
+    "h": 42
+   }
+  ],
+  "stats": {
+   "lvkit_items": 51,
+   "fphb_controls": 51,
+   "name_matched": 47
+  }
+ },
+ "m429": {
+  "lvkit": {
+   "window": [
+    508,
+    93,
+    1551,
+    1162
+   ],
+   "title": null,
+   "controls": [
+    {
+     "name": "板卡参数",
+     "type": "cluster{发送通道,",
+     "raw": "cluster{发送通道, 接受通道, CardId}",
+     "flags": []
+    },
+    {
+     "name": "飞机发送给APU的数据",
+     "type": "cluster{环控引气需求,",
+     "raw": "cluster{环控引气需求, 环控引气流量, 大气总温, 气压高度, 马赫数, 校准空速}",
+     "flags": []
+    },
+    {
+     "name": "其他参数",
+     "type": "cluster{校验位,",
+     "raw": "cluster{校验位, SSM, SSD} = \"{'校验位': 0, 'SSM': 3, 'SSD': 0}\"",
+     "flags": []
+    },
+    {
+     "name": "飞机状态与APUC故障字",
+     "type": "cluster{空中|地面,",
+     "raw": "cluster{空中|地面, ARINC429通讯丢失, ARINC429A通讯丢失, ARINC429B通讯丢失}",
+     "flags": []
+    },
+    {
+     "name": "飞机操作命令字1APUCMD",
+     "type": "cluster{引气调节阀,",
+     "raw": "cluster{引气调节阀, 紧急停车}",
+     "flags": []
+    },
+    {
+     "name": "年月日",
+     "type": "cluster{年,",
+     "raw": "cluster{年, 月, 日}",
+     "flags": []
+    },
+    {
+     "name": "时分秒",
+     "type": "cluster{时,",
+     "raw": "cluster{时, 分, 秒}",
+     "flags": []
+    },
+    {
+     "name": "Exit",
+     "type": "TF",
+     "raw": "TF (latch when released)",
+     "flags": []
+    },
+    {
+     "name": "发送参数",
+     "type": "enum{选项卡",
+     "raw": "enum{选项卡 1, 选项卡 2}",
+     "flags": [],
+     "enum": [
+      "选项卡 1",
+      "选项卡 2"
+     ]
+    }
+   ],
+   "indicators": [
+    {
+     "name": "SN",
+     "type": "U32",
+     "raw": "U32",
+     "flags": []
+    },
+    {
+     "name": "工作状态",
+     "type": "TF",
+     "raw": "TF",
+     "flags": []
+    },
+    {
+     "name": "状态栏",
+     "type": "String",
+     "raw": "String",
+     "flags": []
+    },
+    {
+     "name": "接收",
+     "type": "I32",
+     "raw": "I32 = -1",
+     "flags": []
+    },
+    {
+     "name": "环控引气流量",
+     "type": "DBL",
+     "raw": "DBL",
+     "flags": []
+    }
+   ],
+   "tabs": [],
+   "warnings": []
+  },
+  "fphb": [
+   {
+    "name": "停止",
+    "cls": "stdBool",
+    "x": 946,
+    "y": -96,
+    "w": 98,
+    "h": 36
+   },
+   {
+    "name": "&#x00;",
+    "cls": "tabControl",
+    "x": 0,
+    "y": 2,
+    "w": 276,
+    "h": 1018
+   },
+   {
+    "name": "环控引气流量",
+    "cls": "stdNum",
+    "x": 48,
+    "y": 230,
+    "w": 172,
+    "h": 24
+   },
+   {
+    "name": "状态栏",
+    "cls": "stdString",
+    "x": 24,
+    "y": 982,
+    "w": 216,
+    "h": 21
+   },
+   {
+    "name": "板卡参数",
+    "cls": "stdClust",
+    "x": 24,
+    "y": 869,
+    "w": 216,
+    "h": 130
+   },
+   {
+    "name": "其他参数",
+    "cls": "stdClust",
+    "x": 24,
+    "y": 700,
+    "w": 216,
+    "h": 165
+   },
+   {
+    "name": "飞机发送给APU的数据",
+    "cls": "stdClust",
+    "x": 24,
+    "y": 27,
+    "w": 216,
+    "h": 201
+   },
+   {
+    "name": "飞机操作命令字1APUCMD",
+    "cls": "stdClust",
+    "x": 24,
+    "y": 434,
+    "w": 216,
+    "h": 111
+   },
+   {
+    "name": "时分秒",
+    "cls": "stdClust",
+    "x": 24,
+    "y": 622,
+    "w": 214,
+    "h": 74
+   },
+   {
+    "name": "飞机状态与APUC故障字",
+    "cls": "stdClust",
+    "x": 24,
+    "y": 255,
+    "w": 216,
+    "h": 177
+   },
+   {
+    "name": "年月日",
+    "cls": "stdClust",
+    "x": 24,
+    "y": 546,
+    "w": 214,
+    "h": 75
+   },
+   {
+    "name": "工作状态",
+    "cls": "stdBool",
+    "x": 969,
+    "y": 1,
+    "w": 79,
+    "h": 27
+   },
+   {
+    "name": "SN",
+    "cls": "stdNum",
+    "x": 795,
+    "y": 0,
+    "w": 165,
+    "h": 24
+   },
+   {
+    "name": "接收",
+    "cls": "listbox",
+    "x": 276,
+    "y": 1,
+    "w": 768,
+    "h": 1019
+   }
+  ],
+  "stats": {
+   "lvkit_items": 14,
+   "fphb_controls": 14,
+   "name_matched": 12
+  }
+ }
+}

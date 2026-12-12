@@ -1,0 +1,284 @@
+# 上位机程序/429通信/429_88_Main.vi
+
+  429_88_main() -> None
+
+## Properties
+  lock_state: unlocked
+  lv_version: 18.0.0
+  vi_type: VI
+  execution:
+    show_fp_when_called: true
+    close_fp_after_call: true
+    auto_error_handling: true
+    allow_debugging: true
+  window:
+    window_bounds: (508, 93, 1551, 1162)
+    show_scrollbar: 0
+    auto_center: true
+    auto_handle_menus: true
+    can_close: true
+    can_minimize: true
+  toolbar:
+    hide_free_run_button: true
+
+## Tags
+  NI_IconEditor: String = '14018008\r\x00\x00\x00\x00\x01\x17\x15Load & Unload.lvclass\x00\x00\x01\x00\x00\x00\x00\x00\t\x00\x00\r\x0b\x01d\x01dPTH0\x00\x00\x00\x1e\x00\x01\x00\x03\x02VI\nFrameworks\x0byellow3.png\x00\x00\x0c\x9e\x00(\x00\x00\x0c\x98\x00\x00\x0c\x00\x00\x00\x00\x00\x00 \x00 \x00\x18\x00\x00\x00\x00\x00ÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0e\x00\x00\x00\x00\x00\x00ÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0e\x00\x00\x00\x00\x00\x00ÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0e\x00\x00\x00\x00\x00\x00ÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0e\x00\x00\x00\x00\x00\x00ÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0e\x00\x00\x00\x00\x00\x00ÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0e\x00\x00\x00\x00\x00\x00ÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0e\x00\x00\x00\x00\x00\x00ÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0e\x00\x00\x00\x00\x00\x00ÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0eÿÉ\x0e\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01ÿÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x03429\x00\x00\x00\x04main\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0bSmall Fonts\x00\x01\t\x01\x00'
+
+## Inputs
+  (none)
+
+## Outputs
+  (none)
+
+## Front Panel (not on the connector pane)
+  Controls
+    板卡参数: cluster{发送通道, 接受通道, CardId}
+    飞机发送给APU的数据: cluster{环控引气需求, 环控引气流量, 大气总温, 气压高度, 马赫数, 校准空速}
+    其他参数: cluster{校验位, SSM, SSD} = "{'校验位': 0, 'SSM': 3, 'SSD': 0}"
+    飞机状态与APUC故障字: cluster{空中|地面, ARINC429通讯丢失, ARINC429A通讯丢失, ARINC429B通讯丢失}
+    飞机操作命令字1APUCMD: cluster{引气调节阀, 紧急停车}
+    年月日: cluster{年, 月, 日}
+    时分秒: cluster{时, 分, 秒}
+    Exit: TF (latch when released)
+    发送参数: enum{选项卡 1, 选项卡 2}
+  Indicators
+    SN: U32
+    工作状态: TF
+    状态栏: String
+    接收: I32 = -1
+    环控引气流量: DBL
+
+## Constants
+  (unnamed): [String] = ['InitConfig', 'InitUI', 'OpenCard']
+  (unnamed): String = 'Event'
+  (unnamed): String = 'Data'
+  (unnamed): I32 = 100
+  (unnamed): cluster{hAEC429D6, 429Open?, DataQueen, 发送通道, 接受通道, CardId} = {'hAEC429D6': 0, '429Open?': False, 'DataQueen': None, '发送通道': 0, '接受通道': 0, 'CardId': 0}
+  (unnamed): String = ''
+  (unnamed): [U32] = []
+
+## Comments
+  "事件生产"
+  "数据消费"
+  "事件消费"
+  "对任意分支返回真，使循环停止运行。 "
+  "此处生成数据。"
+  "对任意分支返回真，使循环停止运行。"
+
+## Dependencies
+  共享变量.lvlib (Shared Variable library)
+  429 DataHander.vi: (接收列表: [U32], 接收显示: Control refnum{I32}, 错误in: Error) -> (错误输出: Error)
+  429 DataSender.vi: (飞机发送给APU的数据: cluster{环控引气需求, 环控引气流量, 大气总温, 气压高度, 马赫数, 校准空速}, 飞机状态与APUC故障字: cluster{空中|地面, ARINC429通讯丢失, ARINC429A通讯丢失, ARINC429B通讯丢失}, 飞机操作命令字1APUCMD: cluster{引气调节阀, 紧急停车}, 年月日: cluster{年, 月, 日}, 时分秒: cluster{时, 分, 秒}, 其他参数: cluster{校验位, SSM, SSD}) -> (发送列表: [U32])
+  AEC429D6.lvlib:Close.vi: (hAEC429D6: U32, error in (no error): Error) -> (hAEC429D6 out: U32, function return: I32, error out: Error)
+  AEC429D6.lvlib:Reset.vi: (hAEC429D6: U32, error in (no error): Error) -> (hAEC429D6 out: U32, function return: I32, error out: Error)
+  Init429_88.vi: (CardId: U8, 接收配置字: cluster{波特率, 数据位长度}, 发送配置字: cluster{波特率, 数据位长度, @dummy control@, @dummy control@, TParityEn, TParitySel, @dummy control@, @dummy control@, @dummy control@, 工作模式}, error in (no error): Error) -> (hAEC429D6 out: U32, 工作状态: TF, S/N: U32, error out: Error)
+  Recv429_88.vi: (接收通道: U8, hAEC429D6 out: U32) -> (接收列表: [U32], 接收数据量: U32)
+  Trans429_88.vi: (hAEC429D6 in: U32, 发送通道: U8, 发送列表: [U32]) -> (hAEC429D6 out: U32)
+
+## Control Flow
+  For loop
+  While loop (stops when Or.x .or. y?)
+    \ Event structure (5 frames)
+    \   \ Case structure (2 frames, gated on Two Button Dialog.T button?)
+    \   \   \ For loop
+    \   \ Case structure (2 frames, gated on Two Button Dialog.T button?)
+    \   \   \ For loop
+    \   \ For loop
+    \   \ For loop
+  While loop (stops when Case Structure tunnel)
+    \ Case structure (2 frames, gated on Dequeue Element.error out)
+    \   \ Case structure (6 frames, gated on Dequeue Element.element)
+    \   \   \ Case structure (2 frames, gated on Init429_88.vi.error out)
+    \   \   \ Case structure (2 frames, gated on Unbundle By Name.429Open?)
+    \   \   \ Case structure (2 frames, gated on Unbundle By Name.429Open?)
+    \   \   \   \ Case structure (2 frames, gated on Empty Array?.empty?)
+  While loop (stops when Case Structure tunnel)
+    \ Case structure (2 frames, gated on Dequeue Element.error out)
+
+## Operations
+Obtain Queue [prim 9108]
+For Loop
+  Enqueue Element [prim 9111]
+  Tunnels:
+    in  count terminal
+    in  indexing tunnel
+    in  shift register (error out)
+    in  shift register (queue out)
+    out shift register
+    out shift register (queue)
+While Loop
+  Event Structure
+    Frame [0] Timeout:
+      Event Data Node
+    Frame [1] "Exit": Value Change:
+      Event Data Node
+      Two Button Dialog [prim 1341]
+      Case Structure (2 frames)
+        Frame "False":
+          (pass-through)
+        Frame "True":
+          For Loop
+            Enqueue Element [prim 9111]
+            Tunnels:
+              in  shift register
+              in  count terminal
+              in  indexing tunnel
+              in  shift register
+              out shift register
+              out shift register
+          (unnamed): [String] = ['CloseCard', 'EXIT']
+      (unnamed): TF = True
+      (unnamed): String = 'È·¶¨¹Ø±Õ±¾´°¿ÚÂð£¿'
+    Frame [2] Panel Close?:
+      Event Data Node
+      Two Button Dialog [prim 1341]
+      Case Structure (2 frames)
+        Frame "False":
+          (pass-through)
+        Frame "True":
+          For Loop
+            Enqueue Element [prim 9111]
+            Tunnels:
+              in  count terminal
+              in  indexing tunnel
+              in  shift register
+              in  shift register
+              out shift register
+              out shift register
+          (unnamed): [String] = ['CloseCard', 'EXIT']
+      Event Data Node
+      (unnamed): String = 'È·¶¨¹Ø±Õ±¾´°¿ÚÂð£¿'
+      (unnamed): TF = True
+      (unnamed): TF = True
+    Frame [3] "发送通道": Value Change, "接受通道": Value Change:
+      Event Data Node
+      For Loop
+        Enqueue Element [prim 9111]
+        Tunnels:
+          in  count terminal
+          in  indexing tunnel
+          in  shift register
+          in  shift register
+          out shift register
+          out shift register
+      (unnamed): [String] = ['InitConfig']
+      (unnamed): TF = True
+    Frame [4] "CardId": Value Change:
+      Event Data Node
+      For Loop
+        Enqueue Element [prim 9111]
+        Tunnels:
+          in  count terminal
+          in  indexing tunnel
+          in  shift register
+          in  shift register
+          out shift register
+          out shift register
+      (unnamed): [String] = ['CloseCard', 'InitConfig', 'OpenCard']
+      (unnamed): TF = True
+  Unbundle By Name
+  Or [prim 1062]
+  Tunnels:
+    in  shift register
+    in  tunnel
+    out shift register (error in (no error))
+Release Queue [prim 9109]
+Obtain Queue [prim 9108]
+Bundle By Name
+While Loop
+  Dequeue Element [prim 9113]
+  Case Structure (2 frames)
+    Frame "No Error":
+      Case Structure (6 frames)
+        Frame "InitConfig":
+          Unbundle By Name
+          Bundle By Name
+          Wait (ms) [prim 1302]
+          (unnamed): String = '³õÊ¼»¯'
+          (unnamed): U32 = 500
+        Frame "InitUI":
+          Property Node [Property Node]
+          接收 [Property Node]
+          Wait (ms) [prim 1302]
+          (unnamed): String = '½çÃæ³õÊ¼»¯ÖÐ...'
+          (unnamed): U32 = 500
+          (unnamed): U32 = 15329769
+          (unnamed): [String] = []
+          (unnamed): [[String]] = []
+          (unnamed): LVRowAndColumnUnsignedTypeDef{Row, Column} = {'Row': 0, 'Column': 0}
+          (unnamed): [String] = []
+        Frame "OpenCard":
+          Unbundle By Name
+          Init429_88.vi(CardId, 接收配置字, 发送配置字, error in (no error)) -> hAEC429D6 out, 工作状态, S/N, error out
+          Wait (ms) [prim 1302]
+          Case Structure (2 frames)
+            Frame "No Error":
+              (unnamed): TF = True
+            Frame "Error":
+              One Button Dialog [prim 1340]
+              (unnamed): String = '°å¿¨´ò¿ªÊ§°Ü£¡\nÇë¼ì²éÍ¨Ñ¶²ÎÊýºÍ°å¿¨Ó²¼þ'
+          Bundle By Name
+          (unnamed): String = 'ÕýÔÚ´ò¿ª°å¿¨...'
+          (unnamed): U32 = 500
+          接收配置字: cluster{波特率, 数据位长度} = {'波特率': 3, '数据位长度': 0}
+          发送配置字: cluster{波特率, 数据位长度, @dummy control@, @dummy control@, TParityEn, TParitySel, @dummy control@, @dummy control@, @dummy control@, 工作模式} = {'波特率': 3, '数据位长度': 0, '@dummy control@': 0, '@dummy control@ (2)': 0, 'TParityEn': 0, 'TParitySel': 0, '@dummy control@ (3)': 0, '@dummy control@ (4)': 0, '@dummy control@ (5)': 0, '工作模式': 0}
+        Frame "CloseCard":
+          Wait (ms) [prim 1302]
+          Unbundle By Name
+          Case Structure (2 frames)
+            Frame "False":
+              (pass-through)
+            Frame "True":
+              AEC429D6.lvlib:Reset.vi(error in (no error), hAEC429D6) -> error out, function return, hAEC429D6 out
+              AEC429D6.lvlib:Close.vi(error in (no error), hAEC429D6) -> error out, function return, hAEC429D6 out
+              Equal? [prim 1102]
+              (unnamed): I32 = 0
+          (unnamed): String = 'ÕýÔÚ¹Ø±Õ°å¿¨...'
+          (unnamed): U32 = 500
+        Frame "EXIT":
+          Wait (ms) [prim 1302]
+          (unnamed): String = 'ÕýÔÚÍË³ö...'
+          (unnamed): U32 = 500
+        Frame "Revice&Send", Default:
+          Unbundle By Name
+          Case Structure (2 frames)
+            Frame "False":
+              (pass-through)
+            Frame "True":
+              429 DataSender.vi(飞机发送给APU的数据, 飞机状态与APUC故障字, 飞机操作命令字1APUCMD, 年月日, 时分秒, 其他参数) -> 发送列表
+              Recv429_88.vi(hAEC429D6 out, 接收通道) -> 接收数据量, 接收列表
+              Empty Array? [prim 23063]
+              Case Structure (2 frames)
+                Frame "False":
+                  Enqueue Element [prim 9111]
+                Frame "True":
+                  (pass-through)
+              Shared Variable `引气流量` (共享变量.lvlib, Network-Published at \\192.168.0.200\共享变量\引气流量) read
+              环控引气流量 [Property Node]
+              Trans429_88.vi(hAEC429D6 in, 发送通道, 发送列表) -> hAEC429D6 out
+          (unnamed): String = 'ÕýÔÚÊÕ·¢Êý¾Ý...'
+    Frame "Error":
+      (unnamed): TF = True
+  (unnamed): I32 = 20
+  Tunnels:
+    in  shift register (output cluster)
+    in  tunnel
+    out shift register (input cluster)
+Unbundle By Name
+Release Queue [prim 9109]
+While Loop
+  Wait (ms) [prim 1302]
+  Dequeue Element [prim 9113]
+  Case Structure (2 frames)
+    Frame "No Error":
+      Property Node [Property Node]
+      Property Node [Property Node]
+      429 DataHander.vi(错误in, 接收显示, 接收列表) -> 错误输出
+      Property Node [Property Node]
+      (unnamed): TF = False
+      (unnamed): TF = True
+    Frame "Error":
+      (unnamed): TF = True
+  (unnamed): U32 = 50
+  Tunnels:
+    in  tunnel (queue out)

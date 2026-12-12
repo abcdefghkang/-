@@ -1,0 +1,1505 @@
+# 上位机程序/测试操作/系统校准(APSC).vi
+
+  系统校准(apsc)() -> None
+
+## Properties
+  lock_state: unlocked
+  lv_version: 18.0.0
+  vi_type: VI
+  execution:
+    show_fp_when_called: true
+    close_fp_after_call: true
+    auto_error_handling: true
+    allow_debugging: true
+  window:
+    window_bounds: (367, 268, 1554, 914)
+    show_scrollbar: 0
+    auto_center: true
+    mark_return_button: true
+    auto_handle_menus: true
+    can_close: true
+    transparent: true
+
+## Tags
+  NI_IconEditor: String = '12018005\r\x00\x00\x00\x00\x01\x17\x15Load & Unload.lvclass\x00\x00\x01\x00\x00\x00\x00\x00\n\x00\x00\r0\x00d\x01dPTH0\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x01\x0f\rLayer.lvclass\x00\x00\x01\x00\x00\x00\x00\x00\x07\x00\x00\x0cº\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0c\x9e\x00(\x00\x00\x0c\x98\x00\x00\x0c\x00\x00\x00\x00\x00\x00 \x00 \x00\x18\x00\x00\x00\x00\x00ÿÿÿ\x00\x00ÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿ\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00ÿÿÿ\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿý\x00\x00\x80ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿý\x00\x00\x80ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿý\x00\x00\x00ÿÿýÿÿýÿÿý\x00\x00\x00ÿÿýÿÿý\x00\x00\x80ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿý\x00\x00\x80ÿÿýÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿý\x00\x00\x00ÿÿýÿÿýÿÿý\x00\x00\x80ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿý\x00\x00\x80ÿÿýÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿý\x00\x00\x00ÿÿýÿÿý\x00\x00\x80ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿý\x00\x00\x80ÿÿý\x00\x00\x00ÿÿýÿÿýÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿý\x00\x00\x00ÿÿýÿÿý\x00\x00\x80ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿý\x00\x00\x80ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿý\x00\x00\x00ÿÿýÿÿýÿÿý\x00\x00\x80ÿÿýÿÿýÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿý\x00\x00\x80ÿÿýÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿýÿÿýÿÿý\x00\x00\x80ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿý\x00\x00\x00ÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿý\x00\x00\x00ÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿý\x00\x00\x00ÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿýÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00ÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00ÿÿÿ\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00ÿÿÿÿÿÿÿÿÿ\x00\x00\x00ÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00ÿÿÿÿÿÿÿÿÿ\x00\x00\x00ÿÿÿ\x00\x00\x00ÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿ\x00\x00\x00ÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿ\x00\x00\x00ÿÿÿ\x00\x00\x00ÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00ÿÿÿÿÿÿÿÿÿ\x00\x00\x00ÿÿÿ\x00\x00\x00ÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿ\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿ\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00ÿÿÿ\x00\x00\x00ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ\x00\x00\x00ÿÿÿÿÿÿÿÿÿ\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ÿÿÿÿÿÿ?ÿÿü@\x00\x00\x02\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x80\x00\x00\x01\x8fÿÿá\x8fÿÿá\x8fÿÿá\x8fÿÿá\x8fÿÿá\x8fÿÿá\x8fÿÿá\x8fÿÿá\x8fÿÿá\x8fÿÿá\x8fÿÿá\x8fÿÿá\x8fÿÿá\x8fÿÿá\x8fÿÿá\x8fÿÿá\x8fÿÿá\x80\x1f\x011\x80\n\x01\x11ûÌ÷Ý°\x0ea\x15\x93Êa\x15\xa0\x1fð\x1d\x80\x00\x00\x01@\x00\x00\x02?ÿÿü\x00\x00\x00\x08ºÏ²¢Í¼²ãd\x01\x00\x00\x00\x00\x00\x06y=Kx+b\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0fSegoe UI Italic\x00\x01\t\x01\x00'
+
+## Inputs
+  (none)
+
+## Outputs
+  (none)
+
+## Front Panel (not on the connector pane)
+  Controls
+    信号量选择: cluster{AI校准, DI校准, AO校准, DO校准}
+    退出: TF (switch when released)
+    返回上一层: TF (hidden) (switch when released)
+    选项卡控件: enum{AI, DI, AO, DO}
+    AI线性拟合: TF (switch when released)
+    AI保存系数: TF (switch when released)
+    AI删除系数&表格: TF (switch when released)
+    AI添加采集与实际值: TF (switch when released)
+    AI线性拟合表: [[String]]
+    AI实际值: DBL (caption "实际值")
+    AI信号信息: cluster{AI信号名称, AI信号ID, AI参数范围, AI板卡通道, AI断点板号, AI设备连接器}
+    AO实际值: DBL (caption "实际值")
+    AO输出值[校准前]: DBL (caption "输出值")
+    AO添加输出与实际值: TF (switch when released)
+    AO删除系数&表格: TF (switch when released)
+    AO保存系数: TF (switch when released)
+    AO线性拟合: TF (switch when released)
+    AO信号信息: cluster{AO信号名称, AO信号ID, AO参数范围, AO板卡通道, AO断点板号, AO设备连接器}
+    AO输出值[校准前]: TF (switch when released)
+    DI信号信息: cluster{DI信号名称, DI信号ID, DI参数范围, DI板卡通道, DI断点板号, DI设备连接器}
+    加载校准系数: TF (switch when released)
+    DO信号信息: cluster{DO信号名称, DO信号ID, DO参数范围, DO板卡通道, DO断点板号, DO设备连接器}
+    DO值: TF (switch when released)
+    AO输出值[校准后]: DBL (caption "输出值")
+    AO输出值[校准后]: TF (switch when released)
+  Indicators
+    AITag:拟合曲线: String = "ÄâºÏÇúÏß"
+    AI采集值: DBL (caption "采集值")
+    AI标定值: DBL (caption "标定值")
+    AI新系数K: String (caption "新系数K")
+    AI新系数B: String (caption "新系数B")
+    AI原系数K: String (caption "原系数K")
+    AI原系数B: String (caption "原系数B")
+    AI线性拟合曲线: [cluster{field_0, Best Linear Fit}]
+    AI表格值: [[String]] (hidden)
+    AO原系数B: String (caption "原系数B")
+    AO原系数K: String (caption "原系数K")
+    AO新系数B: String (caption "新系数B")
+    AO新系数K: String (caption "新系数K")
+    AOTag:拟合曲线: String = "ÄâºÏÇúÏß"
+    AO线性拟合表: [[String]]
+    AO线性拟合曲线: [cluster{field_0, Best Linear Fit}]
+    AO表格值: [[String]] (hidden)
+    DI值: TF
+    进度条: U8
+    字符串: String
+    字符串 3: String
+    字符串 2: String
+    字符串 5: String
+    字符串 6: String
+    字符串 4: String
+    错误输出: Error (hidden)
+
+## Constants
+  (unnamed): I32 = 100
+
+## Comments
+  "示例：<GK=0.1，Gb=1时。0~20ma> /       理论：(也就是说Jk=1,Jb=0)				 /       界面输入(%)      	 0	     25     50  	100 /       计算后<板卡入V>	   0	   1.25	   2.5     5 /       理论电压<模块入V>	 0	   1.25    2.5     5 /       理论电流(mA)	      4	      8 	   12    20 /  /       实例			               硬件：	K=0.5，B=1 /       界面输入(%) 	     0	  10	 20	  50	 100 /       计算后<板卡入V>	  0	   1	  2	   5 	 10 /       实际电流(mA)     	2	   3	  4	   7	  12 /       理论电压<模块入V>	20	 1.5	  2	 3.5	   6 / 由计算得JK=2，Jb=-2。 / 校准当界面输入80(%)时，2*80*0.1-2=14<板卡输入> / 考虑到硬件K=0.5，B=1时： /                         0.5*14+1=8V<模块输入> / 此时实际输出电流为8*2=16mA。验证了计算是正确的"
+  "AImax	AImin	传感器max	传感器min / 10   	0    	10	       0"
+  "0项为无效文本：信号名称"
+  "(Min～Max)单位"
+  "通道切换，清除控件值"
+  "1.点击一次按钮，添加5组值"
+  "1.清空表格；2.清空新系数K、B；3.清空曲线"
+  "1、保存新K、B系数到文件；2、更新原K、B系数=新K、B系数"
+  "AI: SigVal信号源=(SigVal板卡采集*K公式+B公式)*K校准+B校准"
+  "1.双击删除“AI线性拟合表”的一行"
+  "1、保存新K、B系数到文件；2、更新原K、B系数=新K、B系数"
+  "0=(2ma*0.1+0)*K校准+B校准 / 10=(3ma*0.1+0)*K校准+B校准 / (10-0)=(0.3-0.2)*K校准 / 10=0.1*K校准"
+  "1.信号切换，刷新控件的值；"
+  "示例：<GK=20，Gb=1时。4~20ma> /       理论：(也就是说Jk=1,Jb=0)				 /       界面输入(%)      	 0	     25     50  	100 /       计算后<板卡入V>	   0	   1.25	   2.5     5 /       理论电压<模块入V>	 0	   1.25    2.5     5 /       理论电流(mA)	      4	      8 	   12    20 /  /       实例			               硬件：	K=0.5，B=1 /       界面输入(%) 	      0	     25	   50	 100 /       万用表测<V>	       0	      2	    5 	 10 /       实际电流(mA)      	2	      4	    7	  12 /       理论电压<模块入V>	20	      2	  3.5	   6 / 由计算得JK=2，Jb=-2。 / 校准当界面输入80(%)时，2*80*0.1-2=14<板卡输入> / 考虑到硬件K=0.5，B=1时： /                         0.5*14+1=8V<模块输入> / 此时实际输出电流为8*2=16mA。验证了计算是正确的"
+  "对于校准，期望值总是放在公式的左边。对于AI，信号源是我们的期望值。 / 对于AO，界面输入值是我们的期望值。"
+  "该处不计算公式K和B，在拟合时计算。见线性拟合事件框图"
+  "通道切换，清除控件值"
+  "Dev1/ai10"
+  "01 软件配置表"
+  "AO、DO直接将值写入LV2global,通过(采集控制.vi)写值"
+  "刷新AI界面的值"
+  "0项为无效文本：信号名称"
+  "刷新AI界面的值"
+  "Dev1/ai10"
+  "1.信号切换，刷新控件的值；"
+  "通道切换，清除控件值"
+  "Dev1/ai10"
+  "AO: SigVal界面输出值=(SigVal万用表采集*K公式+B公式)*K校准+B校准"
+  "Dev1/ai10"
+  "通道切换，清除控件值"
+  "Dev1/ai10"
+  "(Min～Max)单位"
+  "Dev1/ai10"
+  "(Min～Max)单位"
+  "1.信号切换，刷新控件的值；"
+  "1.信号切换，刷新控件的值；"
+
+## Dependencies
+  Global.vi (Global VI)
+  03.Enqueue Message.vi: (消息队列: Queue refnum{01.Message Cluster{消息, 消息数据}}, 消息: String, 消息数据: Variant, error in (no error): cluster{状态, 代码, 源}, 优先消息？(F): TF) -> (消息队列副本: Queue refnum{01.Message Cluster{消息, 消息数据}}, error out: cluster{状态, 代码, 源})
+  03.Lv2g All Message Queues.vi: () -> (消息队列输出: 01.All Message Queues{TCP Send(The), TCP Rceiv(The), UI, TCP Q&A}, error out: cluster{状态, 代码, 源})
+  Action Database(APSC).vi
+  Defer Pannel Updates.vi: (VI引用: VI refnum, DeferPanUpdts(F): TF, ErrorIn: Error) -> (ErrorOut: Error)
+  Fun Global(APSC).vi
+  General Error Handler.vi: (search ni.com link visible?(T): TF, type of dialog (OK msg:1): DialogType{无对话框, 确定信息, 继续或停止信息, 确定信息＋警告, 继续/停止+警告}, [error code] (0): I32, [error source] (" "): String, [user-defined codes]: [I32], [exception action] (none:0): ring{无异常, 取消匹配错误, 设置匹配错误}, [user-defined descriptions]: [String], [exception code]: I32, [exception source]: String, error in (no error): Error) -> (error?: TF, code out: I32, source out: String, message: String, error out: Error) -- Indicates whether an error occurred. If an error occurred, this VI returns a description Function...
+  Lv2g Board Resource(APSC).vi
+  Lv2g TestResource(APSC).vi
+  Set Busy.vi: (cursor ID: Data Log File refnum{I32}, VI reference (current VI): VI refnum, disable click? (T): TF, error in (no error): Error) -> (previous cursor ID: Data Log File refnum{I32}, error out: Error) -- Changes the appearance of the cursor on the front panel of a VI to the system busy cursor. You al...
+  Set Cursor (Icon Pict).vi: (icon: U16, VI reference (current VI): VI refnum, error in (no error): Error) -> (previous cursor ID: Data Log File refnum{I32}, error out: Error)
+  Unset Busy.vi: (VI reference (current VI): VI refnum, error in (no error): Error) -> (error out: Error) -- Changes the appearance of the cursor on the front panel of a VI from a busy cursor to the default...
+  初始化信号信息CTL.vi: (信号信息: Control refnum{cluster{信号名称, 信号ID, 参数范围, 板卡通道, 断点板号, 设备连接器}}, 信号名称: [String], 信号ID: [String]) -> ()
+  线性拟合.vi: (采样值序列(X): [DBL], 实际值序列(Y): [DBL]) -> (斜率(K)：: DBL, 截距(B)：: DBL, 拟合曲线: [cluster{采样值序列(X), Best Linear Fit}])
+
+## Control Flow
+  Flat sequence (1 frame)
+    \ Disable structure (2 frames)
+  Flat sequence (5 frames)
+  While loop (stops when Case Structure tunnel)
+    \ Case structure (3 frames, gated on While Loop shift register)
+    \   \ Stacked sequence (9 frames)
+    \   \   \ Disable structure (2 frames)
+    \   \   \   \ For loop
+    \   \   \ Disable structure (2 frames)
+    \   \   \   \ For loop
+    \   \   \ Disable structure (2 frames)
+    \   \   \   \ For loop
+    \   \   \ Disable structure (2 frames)
+    \   \   \   \ For loop
+    \   \   \ Flat sequence (2 frames)
+    \   \   \ Disable structure (2 frames)
+    \   \   \   \ Case structure (2 frames, gated on Property Node.Exec.State)
+    \   \   \   \ Case structure (2 frames, gated on Property Node.App.Kind)
+    \   \   \ Disable structure (2 frames)
+    \   \   \   \ Case structure (2 frames, gated on Property Node.Exec.State)
+    \   \   \   \ Case structure (2 frames, gated on Property Node.App.Kind)
+    \   \   \ Disable structure (2 frames)
+    \   \   \   \ Case structure (2 frames, gated on Property Node.Exec.State)
+    \   \   \   \ Case structure (2 frames, gated on Property Node.App.Kind)
+    \   \ Event structure (27 frames)
+    \   \   \ Stacked sequence (2 frames)
+    \   \   \   \ Case structure (3 frames, gated on 选项卡控件 (local variable))
+    \   \   \   \   \ Case structure (2 frames, gated on AI信号ID.Text)
+    \   \   \   \   \   \ Case structure (2 frames, gated on "True")
+    \   \   \   \   \ Case structure (2 frames, gated on DI信号ID.Text)
+    \   \   \   \   \   \ Case structure (2 frames, gated on "True")
+    \   \   \   \ Case structure (2 frames, gated on 是否校准?.error out)
+    \   \   \ Case structure (4 frames, gated on Property Node.Text)
+    \   \   \ Case structure (2 frames, gated on Property Node.Value)
+    \   \   \ Case structure (2 frames, gated on Property Node.Value)
+    \   \   \ Case structure (2 frames, gated on AI信号ID.Value)
+    \   \   \   \ For loop
+    \   \   \ Case structure (2 frames, gated on Event Data Node.Double Click)
+    \   \   \   \ Case structure (2 frames, gated on Not Equal?.x != y?)
+    \   \   \   \   \ Stacked sequence (3 frames)
+    \   \   \ Case structure (2 frames, gated on AI信号ID.Value)
+    \   \   \   \ Case structure (2 frames, gated on Compound Arithmetic)
+    \   \   \   \   \ Stacked sequence (2 frames)
+    \   \   \ Case structure (2 frames, gated on And.x .and. y?)
+    \   \   \   \ Case structure (2 frames, gated on Greater Or Equal?.x >= y?)
+    \   \   \   \ For loop
+    \   \   \ Case structure (2 frames, gated on Property Node.Value)
+    \   \   \ Case structure (2 frames, gated on Property Node.Value)
+    \   \   \ Case structure (2 frames, gated on Property Node.Value)
+    \   \   \ Case structure (2 frames, gated on Property Node.Value)
+    \   \   \ Case structure (2 frames, gated on AO信号ID.Value)
+    \   \   \   \ Case structure (2 frames, gated on "True")
+    \   \   \ Case structure (2 frames, gated on AO信号ID.Value)
+    \   \   \   \ Case structure (2 frames, gated on "True")
+    \   \   \ Case structure (2 frames, gated on AO信号ID.Value)
+    \   \   \ Case structure (2 frames, gated on Event Data Node.Double Click)
+    \   \   \   \ Case structure (2 frames, gated on Not Equal?.x != y?)
+    \   \   \   \   \ Stacked sequence (3 frames)
+    \   \   \ Case structure (2 frames, gated on AO信号ID.Value)
+    \   \   \   \ Case structure (2 frames, gated on Compound Arithmetic)
+    \   \   \   \   \ Stacked sequence (2 frames)
+    \   \   \   \   \   \ Disable structure (2 frames)
+    \   \   \ Case structure (2 frames, gated on AO信号ID.Value)
+    \   \   \   \ Case structure (2 frames, gated on Greater?.x > y?)
+    \   \   \   \   \ For loop
+    \   \   \ Stacked sequence (2 frames)
+    \   \   \   \ Case structure (2 frames, gated on Property Node.Value)
+    \   \   \   \ Case structure (2 frames, gated on DO信号ID.Text)
+    \   \   \   \   \ Case structure (2 frames, gated on "True")
+    \   \   \ Stacked sequence (2 frames)
+    \   \   \   \ Case structure (2 frames, gated on Property Node.Value)
+    \   \   \   \ Case structure (2 frames, gated on DO信号ID.Text)
+    \   \   \   \   \ Case structure (2 frames, gated on "True")
+    \   \   \ Case structure (2 frames, gated on DO信号ID.Text)
+    \   \   \   \ Case structure (2 frames, gated on "True")
+    \   \   \ Stacked sequence (4 frames)
+    \   \   \   \ For loop
+    \   \   \   \ Disable structure (2 frames)
+    \   \   \   \   \ For loop
+    \   \   \   \ Flat sequence (3 frames)
+    \   \   \ Disable structure (2 frames)
+    \   \   \   \ Case structure (2 frames, gated on Equal?.x = y?)
+    \   \   \ Disable structure (2 frames)
+    \   \   \   \ Case structure (2 frames, gated on Not Equal?.x != y?)
+    \   \   \   \ Case structure (2 frames, gated on Not Equal?.x != y?)
+    \   \   \   \ Stacked sequence (2 frames)
+    \   \   \ Disable structure (2 frames)
+    \   \   \   \ Case structure (2 frames, gated on Not Equal?.x != y?)
+    \   \   \   \ Case structure (2 frames, gated on Not Equal?.x != y?)
+    \   \ Stacked sequence (3 frames)
+    \   \   \ Case structure (2 frames, gated on Equal?.x = y?)
+    \   \   \ Case structure (2 frames, gated on Equal?.x = y?)
+    \   \   \ Case structure (2 frames, gated on Equal?.x = y?)
+    \   \   \ Case structure (2 frames, gated on Equal?.x = y?)
+    \   \   \ Case structure (2 frames, gated on Equal?.x = y?)
+    \   \   \ Case structure (2 frames, gated on Equal?.x = y?)
+  Stacked sequence (1 frame)
+    \ Case structure (2 frames, gated on Property Node.App.Kind)
+
+## Operations
+Flat Sequence
+  Frame 0:
+    Disable Structure
+      Frame "Disabled":
+        Shared Variable `是否校准?` (library link unreadable: HpVr record at offset 1018: fits neither Shared Variable layout (single process: string of 1546729778 bytes; network-published: string of 16777216 bytes)) write
+        (unnamed): TF = True
+      Frame "Enabled" (default):
+        (empty)
+    Invoke Node [Invoke Node]
+    Global Variable `QuitFlag` (Global.vi) write
+    Set Cursor (Icon Pict).vi(error in (no error), VI reference (current VI), icon) -> error out, previous cursor ID
+    Set Busy.vi(error in (no error), disable click? (T), VI reference (current VI), cursor ID) -> error out, previous cursor ID
+    Defer Pannel Updates.vi(VI引用, DeferPanUpdts(F), ErrorIn) -> ErrorOut
+    (unnamed): TF = False
+    (unnamed): U16 = 2
+    (unnamed): enum{初始化, 采集控制, 退出} = 0 (初始化)
+    (unnamed): TF = True
+Flat Sequence
+  Frame 0:
+    (empty)
+  Frame 1:
+    (empty)
+  Frame 2:
+    (empty)
+  Frame 3:
+    (empty)
+  Frame 4:
+    (empty)
+While Loop
+  Case Structure (3 frames)
+    Frame "初始化, Default":
+      03.Lv2g All Message Queues.vi() -> 消息队列输出, error out
+      Unbundle By Name
+      Stacked Sequence
+        Frame 0:
+          Action Database(APSC).vi(命令语句, 转置(F), Acton, 数据库类型, 密码) -> 索引数据, error out
+          加载校准系数 [Property Node]
+          (unnamed): enum{AI, DI, AO, DO} = 0 (AI)
+          (unnamed): Action DB States{<Open>, <Select>, <Update>, <Close>} = 0 (<Open>)
+          (unnamed): [[String]] = []
+          (unnamed): enum{Enabled, Disabled, Disabled and Grayed Out} = 0 (Enabled)
+        Frame 1:
+          Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+          Unbundle By Name
+          Disable Structure
+            Frame "Disabled":
+              For Loop
+                Not Equal? [prim 1105]
+                Tunnels:
+                  in  indexing tunnel
+                  in  indexing tunnel
+                  in  tunnel
+                  in  count terminal
+                  out conditional indexing tunnel, condition ← x != y?
+                  out conditional indexing tunnel, condition ← x != y?
+              (unnamed): String = ''
+            Frame "Enabled" (default):
+              (pass-through)
+          初始化信号信息CTL.vi(信号信息, 信号名称, 信号ID) -> 
+          (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+        Frame 2:
+          Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+          Unbundle By Name
+          Disable Structure
+            Frame "Disabled":
+              For Loop
+                Not Equal? [prim 1105]
+                Tunnels:
+                  in  count terminal
+                  in  indexing tunnel
+                  in  indexing tunnel
+                  in  tunnel
+                  out conditional indexing tunnel, condition ← x != y?
+                  out conditional indexing tunnel, condition ← x != y?
+              (unnamed): String = ''
+            Frame "Enabled" (default):
+              (pass-through)
+          初始化信号信息CTL.vi(信号信息, 信号名称, 信号ID) -> 
+          (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+        Frame 3:
+          Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+          Unbundle By Name
+          Disable Structure
+            Frame "Disabled":
+              For Loop
+                Not Equal? [prim 1105]
+                Tunnels:
+                  in  count terminal
+                  in  indexing tunnel
+                  in  indexing tunnel
+                  in  tunnel
+                  out conditional indexing tunnel, condition ← x != y?
+                  out conditional indexing tunnel, condition ← x != y?
+              (unnamed): String = ''
+            Frame "Enabled" (default):
+              (pass-through)
+          初始化信号信息CTL.vi(信号信息, 信号名称, 信号ID) -> 
+          (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+        Frame 4:
+          Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+          Unbundle By Name
+          Disable Structure
+            Frame "Disabled":
+              For Loop
+                Not Equal? [prim 1105]
+                Tunnels:
+                  in  count terminal
+                  in  indexing tunnel
+                  in  indexing tunnel
+                  in  tunnel
+                  out conditional indexing tunnel, condition ← x != y?
+                  out conditional indexing tunnel, condition ← x != y?
+              (unnamed): String = ''
+            Frame "Enabled" (default):
+              (pass-through)
+          初始化信号信息CTL.vi(信号信息, 信号名称, 信号ID) -> 
+          (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+        Frame 5:
+          Flat Sequence
+            Frame 0:
+              Defer Pannel Updates.vi(VI引用, DeferPanUpdts(F), ErrorIn) -> ErrorOut
+              (unnamed): TF = False
+            Frame 1:
+              Unset Busy.vi(error in (no error), VI reference (current VI)) -> error out
+        Frame 6:
+          Disable Structure
+            Frame "Enabled" (default):
+              Current VI's Path [prim 1426]
+              Strip Path [prim 1420]
+              Property Node [Property Node]
+              Strip Path [prim 1420]
+              Build Path [prim 1419]
+              Open VI Reference [prim 8010]
+              Property Node [Property Node]
+              Case Structure (2 frames)
+                Frame "Bad, Default":
+                  (pass-through)
+                Frame "Idle":
+                  Invoke Node [Invoke Node]
+                  (unnamed): TF = False
+              Case Structure (2 frames)
+                Frame "invalid app kind, Default":
+                  Invoke Node [Invoke Node]
+                  (unnamed): TF = False
+                  (unnamed): enum{Invalid, Standard, Closed, Hidden, Minimized, Maximized} = 3 (Hidden)
+                Frame "Development System":
+                  Invoke Node [Invoke Node]
+                  (unnamed): TF = False
+                  (unnamed): enum{Invalid, Standard, Closed, Hidden, Minimized, Maximized} = 3 (Hidden)
+              Close Reference [prim 8011]
+              (unnamed): String = '²É¼¯¿ØÖÆ\\TCP Receive(The).vi'
+            Frame "Disabled":
+              (empty)
+        Frame 7:
+          Disable Structure
+            Frame "Enabled" (default):
+              Current VI's Path [prim 1426]
+              Strip Path [prim 1420]
+              Property Node [Property Node]
+              Strip Path [prim 1420]
+              Build Path [prim 1419]
+              Open VI Reference [prim 8010]
+              Property Node [Property Node]
+              Case Structure (2 frames)
+                Frame "Bad, Default":
+                  (pass-through)
+                Frame "Idle":
+                  Invoke Node [Invoke Node]
+                  (unnamed): TF = False
+              Case Structure (2 frames)
+                Frame "invalid app kind, Default":
+                  Invoke Node [Invoke Node]
+                  (unnamed): TF = False
+                  (unnamed): enum{Invalid, Standard, Closed, Hidden, Minimized, Maximized} = 3 (Hidden)
+                Frame "Development System":
+                  Invoke Node [Invoke Node]
+                  (unnamed): enum{Invalid, Standard, Closed, Hidden, Minimized, Maximized} = 3 (Hidden)
+                  (unnamed): TF = False
+              Close Reference [prim 8011]
+              (unnamed): String = '²É¼¯¿ØÖÆ\\TCP Send(The).vi'
+            Frame "Disabled":
+              (empty)
+        Frame 8:
+          Disable Structure
+            Frame "Enabled" (default):
+              Current VI's Path [prim 1426]
+              Strip Path [prim 1420]
+              Property Node [Property Node]
+              Strip Path [prim 1420]
+              Build Path [prim 1419]
+              Open VI Reference [prim 8010]
+              Property Node [Property Node]
+              Case Structure (2 frames)
+                Frame "Bad, Default":
+                  (pass-through)
+                Frame "Idle":
+                  Invoke Node [Invoke Node]
+                  (unnamed): TF = False
+              Case Structure (2 frames)
+                Frame "invalid app kind, Default":
+                  Invoke Node [Invoke Node]
+                  (unnamed): enum{Invalid, Standard, Closed, Hidden, Minimized, Maximized} = 3 (Hidden)
+                  (unnamed): TF = False
+                Frame "Development System":
+                  Invoke Node [Invoke Node]
+                  (unnamed): enum{Invalid, Standard, Closed, Hidden, Minimized, Maximized} = 3 (Hidden)
+                  (unnamed): TF = False
+              Close Reference [prim 8011]
+              (unnamed): String = '²É¼¯¿ØÖÆ\\TCP Q&A.vi'
+            Frame "Disabled":
+              (empty)
+      (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+    Frame "采集控制":
+      Event Structure
+        Frame [0] Timeout:
+          Event Data Node
+          Stacked Sequence
+            Frame 0:
+              Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+              Case Structure (3 frames)
+                Frame "AO, Default":
+                  (pass-through)
+                Frame "AI":
+                  AI信号ID [Property Node]
+                  Case Structure (2 frames)
+                    Frame "信号ID":
+                      (unnamed): DBL = 0.0
+                    Frame "Default":
+                      Unbundle By Name
+                      Search 1D Array [prim 1901]
+                      Index Array
+                      Index Array
+                      Index Array
+                      Index Array
+                      Case Structure (2 frames)
+                        Frame "False":
+                          (unnamed): DBL = 0.0
+                        Frame "True":
+                          Scan From String
+                          Scan From String
+                          Merge Errors [prim 2147]
+                          Fun Global(APSC).vi(AI In, DI In, AO In, DO In, Action, Sysmath In) -> AI Out, DI Out, AO Out, DO Out, SysMath_Out
+                          Unbundle By Name
+                          Index Array
+                          Formula Node [Formula Node]
+                          Formula Node [Formula Node]
+                          (unnamed): String = '%f'
+                      (unnamed): TF = True
+                Frame "DI":
+                  DI信号ID [Property Node]
+                  Case Structure (2 frames)
+                    Frame "信号ID":
+                      (unnamed): TF = False
+                    Frame "Default":
+                      Unbundle By Name
+                      Search 1D Array [prim 1901]
+                      Index Array
+                      Case Structure (2 frames)
+                        Frame "False":
+                          (pass-through)
+                        Frame "True":
+                          Fun Global(APSC).vi(AI In, DI In, AO In, DO In, Action, Sysmath In) -> AI Out, DI Out, AO Out, DO Out, SysMath_Out
+                          Index Array
+                          (unnamed): enum{<Read Buffer>, <Write AI>, <Write DI>, <Write Sysmath>, <Write AI & DI & Sysmath>, <Write AO>, <Write DO>, <Write AO & DO>} = 0 (<Read Buffer>)
+                      (unnamed): TF = True
+              (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+            Frame 1:
+              Shared Variable `是否校准?` (library link unreadable: HpVr record at offset 1018: fits neither Shared Variable layout (single process: string of 1546729778 bytes; network-published: string of 16777216 bytes)) write
+              Case Structure (2 frames)
+                Frame "No Error":
+                  (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+                Frame "Error":
+                  One Button Dialog [prim 1340]
+                  (unnamed): enum{初始化, 采集控制, 退出} = 2 (退出)
+                  (unnamed): String = 'ÍøÂçÍ¨ÐÅ¹ÊÕÏ'
+              (unnamed): TF = True
+        Frame [1] "AI校准": Value Change, "DI校准": Value Change, "AO校准": Value Change, "DO校准": Value Change:
+          Event Data Node
+          Property Node [Property Node]
+          Case Structure (4 frames)
+            Frame "AI校准", Default:
+              (unnamed): enum{AI, DI, AO, DO} = 0 (AI)
+            Frame "DI校准":
+              (unnamed): enum{AI, DI, AO, DO} = 1 (DI)
+            Frame "AO校准":
+              (unnamed): enum{AI, DI, AO, DO} = 2 (AO)
+            Frame "DO校准":
+              (unnamed): enum{AI, DI, AO, DO} = 3 (DO)
+          (unnamed): TF = False
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+        Frame [2] "AI信号名称": Value Change:
+          Event Data Node
+          Property Node [Property Node]
+          Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+          Unbundle By Name
+          Case Structure (2 frames)
+            Frame "0":
+              (unnamed): String = 'NULL'
+              (unnamed): String = ''
+            Frame "1, Default":
+              Search 1D Array [prim 1901]
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Concatenate Strings
+              Index Array
+              Index Array
+              Index Array
+              Concatenate Strings
+              Index Array
+              (unnamed): String = '/'
+              (unnamed): String = '('
+              (unnamed): String = ')'
+              (unnamed): String = '¡«'
+          Bundle By Name
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+          (unnamed): [cluster{field_0, Best Linear Fit}] = []
+          (unnamed): [[String]] = []
+          (unnamed): String = ''
+          (unnamed): DBL = 0.0
+          (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+        Frame [3] "AI信号ID": Value Change:
+          Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+          Unbundle By Name
+          Event Data Node
+          Property Node [Property Node]
+          Case Structure (2 frames)
+            Frame "0":
+              (unnamed): String = 'NULL'
+              (unnamed): String = ''
+            Frame "1, Default":
+              Search 1D Array [prim 1901]
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Concatenate Strings
+              Concatenate Strings
+              Index Array
+              Index Array
+              Index Array
+              (unnamed): String = '¡«'
+              (unnamed): String = '/'
+              (unnamed): String = '('
+              (unnamed): String = ')'
+          Bundle By Name
+          (unnamed): [[String]] = []
+          (unnamed): String = ''
+          (unnamed): DBL = 0.0
+          (unnamed): [cluster{field_0, Best Linear Fit}] = []
+          (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+        Frame [4] "AI添加采集与实际值": Value Change:
+          Event Data Node
+          AI信号ID [Property Node]
+          Property Node [Property Node]
+          Case Structure (2 frames)
+            Frame "0":
+              One Button Dialog [prim 1340]
+              (unnamed): String = 'ÇëÑ¡ÔñÒªÐ£×¼µÄÐÅºÅ£¡'
+            Frame "1, Default":
+              For Loop
+                Wait (ms) [prim 1302]
+                Format String
+                Format String
+                Build Array
+                Build Array
+                (unnamed): U32 = 500
+                (unnamed): String = '%.3f'
+                Tunnels:
+                  in  count terminal
+                  in  shift register (AI线性拟合表)
+                  out shift register (AI线性拟合表)
+              (unnamed): I32 = 1
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+          (unnamed): TF = False
+        Frame [5] "AI线性拟合表": Mouse Down:
+          Event Data Node
+          Case Structure (2 frames)
+            Frame "False":
+              (pass-through)
+            Frame "True":
+              Property Node [Property Node]
+              Array Size [prim 1809]
+              Not Equal? [prim 1105]
+              Case Structure (2 frames)
+                Frame "False":
+                  (pass-through)
+                Frame "True":
+                  Stacked Sequence
+                    Frame 0:
+                      Property Node [Property Node]
+                      (unnamed): enum{Enabled, Disabled, Disabled and Grayed Out} = 1 (Disabled)
+                    Frame 1:
+                      Unbundle By Name
+                      Delete From Array
+                      (unnamed): I32 = 1
+                    Frame 2:
+                      Property Node [Property Node]
+                      (unnamed): enum{Enabled, Disabled, Disabled and Grayed Out} = 0 (Enabled)
+              (unnamed): [I32] = [0, 0]
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+        Frame [6] "AI删除系数&表格": Value Change:
+          Event Data Node
+          Property Node [Property Node]
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+          (unnamed): [cluster{field_0, Best Linear Fit}] = []
+          (unnamed): TF = False
+          (unnamed): [[String]] = []
+          (unnamed): String = ''
+        Frame [7] "AI保存系数": Value Change:
+          Event Data Node
+          Property Node [Property Node]
+          AI信号ID [Property Node]
+          Case Structure (2 frames)
+            Frame "0":
+              One Button Dialog [prim 1340]
+              (unnamed): String = 'ÇëÑ¡ÔñÒªÐ£×¼µÄÐÅºÅ£¡'
+            Frame "1, Default":
+              Scan From String
+              Less Or Equal? [prim 1104]
+              Unbundle By Name
+              Scan From String
+              Unbundle By Name
+              Equal? [prim 1102]
+              Equal? [prim 1102]
+              Compound Arithmetic
+              Case Structure (2 frames)
+                Frame "False":
+                  Stacked Sequence
+                    Frame 0:
+                      AI信号ID [Property Node]
+                      Concatenate Strings
+                      Action Database(APSC).vi(命令语句, 转置(F), Acton, 数据库类型, 密码) -> 索引数据, error out
+                      (unnamed): String = "update [04 Èí¼þÐÅÏ¢²éÑ¯×Ü±í] set Ð£×¼K='"
+                      (unnamed): String = "',Ð£×¼B='"
+                      (unnamed): String = "' where Èí¼þID = '"
+                      (unnamed): Action DB States{<Open>, <Select>, <Update>, <Close>} = 2 (<Update>)
+                      (unnamed): String = "'"
+                    Frame 1:
+                      Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+                      (unnamed): enum{Read Buffer, Update Buffer} = 1 (Update Buffer)
+                Frame "True":
+                  One Button Dialog [prim 1340]
+                  (unnamed): String = 'ÐÂÏµÊýK»òBÎÞÐ§£¬ \nÇëÊäÈëÓÐÐ§µÄÊý×Ö£¡'
+              (unnamed): String = 'NaN'
+              (unnamed): DBL = 0.0
+          (unnamed): TF = False
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+        Frame [8] "AI线性拟合": Value Change:
+          Array Size [prim 1809]
+          Index Array
+          Index Array
+          Event Data Node
+          Property Node [Property Node]
+          Greater Or Equal? [prim 1103]
+          AI信号ID [Property Node]
+          Greater Than 0? [prim 1117]
+          And [prim 1061]
+          Case Structure (2 frames)
+            Frame "False":
+              Case Structure (2 frames)
+                Frame "False":
+                  (unnamed): String = 'ÇëÏò±í¸ñÌí¼Ó3×é²ÎÊýºóÔÙÊÔ£¡'
+                Frame "True":
+                  (unnamed): String = 'ÇëÑ¡ÔñÒªÐ£×¼µÄÐÅºÅ£¡'
+              One Button Dialog [prim 1340]
+            Frame "True":
+              For Loop
+                Scan From String
+                Scan From String
+                (unnamed): String = '%f'
+                (unnamed): String = '%f'
+                Tunnels:
+                  in  count terminal
+                  in  indexing tunnel
+                  in  indexing tunnel
+                  out indexing tunnel (采样值序列(X))
+                  out indexing tunnel (实际值序列(Y))
+              线性拟合.vi(采样值序列(X), 实际值序列(Y)) -> 斜率(K)：, 截距(B)：, 拟合曲线
+              Format String
+              Format String
+              (unnamed): String = '%f'
+          (unnamed): I32 = 0
+          (unnamed): I32 = 1
+          (unnamed): TF = False
+          (unnamed): I32 = 3
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+        Frame [9] "DI信号名称": Value Change:
+          Event Data Node
+          Property Node [Property Node]
+          Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+          Unbundle By Name
+          Case Structure (2 frames)
+            Frame "0":
+              (unnamed): String = 'NULL'
+            Frame "1, Default":
+              Search 1D Array [prim 1901]
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Concatenate Strings
+              Concatenate Strings
+              Index Array
+              (unnamed): String = '¡«'
+              (unnamed): String = '/'
+              (unnamed): String = '('
+              (unnamed): String = ')'
+          Bundle By Name
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+          (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+        Frame [10] "DI信号ID": Value Change:
+          Event Data Node
+          Property Node [Property Node]
+          Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+          Unbundle By Name
+          Case Structure (2 frames)
+            Frame "0":
+              (unnamed): String = 'NULL'
+            Frame "1, Default":
+              Search 1D Array [prim 1901]
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Concatenate Strings
+              Concatenate Strings
+              Index Array
+              (unnamed): String = '¡«'
+              (unnamed): String = '/'
+              (unnamed): String = '('
+              (unnamed): String = ')'
+          Bundle By Name
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+          (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+        Frame [11] "AO信号名称": Value Change:
+          Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+          Unbundle By Name
+          Event Data Node
+          Property Node [Property Node]
+          Case Structure (2 frames)
+            Frame "0":
+              (unnamed): String = 'NULL'
+              (unnamed): String = ''
+            Frame "1, Default":
+              Search 1D Array [prim 1901]
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Concatenate Strings
+              Concatenate Strings
+              Index Array
+              Index Array
+              Index Array
+              (unnamed): String = '¡«'
+              (unnamed): String = '/'
+              (unnamed): String = '('
+              (unnamed): String = ')'
+          Bundle By Name
+          (unnamed): [[String]] = []
+          (unnamed): String = ''
+          (unnamed): DBL = 0.0
+          (unnamed): [cluster{field_0, Best Linear Fit}] = []
+          (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+        Frame [12] "AO信号ID": Value Change:
+          Event Data Node
+          Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+          Property Node [Property Node]
+          Unbundle By Name
+          Case Structure (2 frames)
+            Frame "0":
+              (unnamed): String = 'NULL'
+              (unnamed): String = ''
+            Frame "1, Default":
+              Search 1D Array [prim 1901]
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Index Array
+              Concatenate Strings
+              Concatenate Strings
+              Index Array
+              Index Array
+              Index Array
+              (unnamed): String = '¡«'
+              (unnamed): String = '/'
+              (unnamed): String = '('
+              (unnamed): String = ')'
+          Bundle By Name
+          (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+          (unnamed): [[String]] = []
+          (unnamed): String = ''
+          (unnamed): DBL = 0.0
+          (unnamed): [cluster{field_0, Best Linear Fit}] = []
+        Frame [13] "AO输出值[校准前]": Value Change:
+          AO信号ID [Property Node]
+          Event Data Node
+          Property Node [Property Node]
+          Case Structure (2 frames)
+            Frame "0":
+              One Button Dialog [prim 1340]
+              (unnamed): String = 'ÇëÑ¡ÔñÒªÐ£×¼µÄÐÅºÅ£¡'
+            Frame "1, Default":
+              To Variant [prim 8201]
+              Bundle By Name
+              Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+              Unbundle By Name
+              Search 1D Array [prim 1901]
+              Index Array
+              Index Array
+              Index Array
+              Case Structure (2 frames)
+                Frame "False":
+                  One Button Dialog [prim 1340]
+                  (unnamed): String = 'Êý¾Ý¿â°å¿¨Í¨µÀÓÐÎó£¡'
+                Frame "True":
+                  Formula Node [Formula Node]
+                  Fun Global(APSC).vi(AI In, DI In, AO In, DO In, Action, Sysmath In) -> AI Out, DI Out, AO Out, DO Out, SysMath_Out
+                  Replace Array Subset
+                  Fun Global(APSC).vi(AI In, DI In, AO In, DO In, Action, Sysmath In) -> AI Out, DI Out, AO Out, DO Out, SysMath_Out
+                  (unnamed): enum{<Read Buffer>, <Write AI>, <Write DI>, <Write Sysmath>, <Write AI & DI & Sysmath>, <Write AO>, <Write DO>, <Write AO & DO>} = 0 (<Read Buffer>)
+                  (unnamed): enum{<Read Buffer>, <Write AI>, <Write DI>, <Write Sysmath>, <Write AI & DI & Sysmath>, <Write AO>, <Write DO>, <Write AO & DO>} = 5 (<Write AO>)
+              Enqueue Element [prim 9111]
+              (unnamed): 01.TCP Msg Cluster{Head, Size, SysTag, CmdType, Status, Analog, Disperse, SysMath, CheckNum1, CheckNum2} = {'Head': 43605, 'Size': 0, 'SysTag': 1, 'CmdType': 3, 'Status': 0, 'Analog': [], 'Disperse': [], 'SysMath': [], 'CheckNum1': 0, 'CheckNum2': 0}
+              (unnamed): 01.Message Cluster{消息, 消息数据} = {'消息': 'Writing', '消息数据': Variant()}
+              (unnamed): TF = True
+              (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+          (unnamed): TF = False
+        Frame [14] "AO输出值[校准后]": Value Change:
+          Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+          Event Data Node
+          Property Node [Property Node]
+          AO信号ID [Property Node]
+          Case Structure (2 frames)
+            Frame "0":
+              One Button Dialog [prim 1340]
+              (unnamed): String = 'ÇëÑ¡ÔñÒªÐ£×¼µÄÐÅºÅ£¡'
+            Frame "1, Default":
+              To Variant [prim 8201]
+              Bundle By Name
+              Unbundle By Name
+              Search 1D Array [prim 1901]
+              Index Array
+              Index Array
+              Index Array
+              Case Structure (2 frames)
+                Frame "False":
+                  One Button Dialog [prim 1340]
+                  (unnamed): String = 'Êý¾Ý¿â°å¿¨Í¨µÀÓÐÎó£¡'
+                Frame "True":
+                  Formula Node [Formula Node]
+                  Scan From String
+                  Scan From String
+                  Formula Node [Formula Node]
+                  Fun Global(APSC).vi(AI In, DI In, AO In, DO In, Action, Sysmath In) -> AI Out, DI Out, AO Out, DO Out, SysMath_Out
+                  Replace Array Subset
+                  Fun Global(APSC).vi(AI In, DI In, AO In, DO In, Action, Sysmath In) -> AI Out, DI Out, AO Out, DO Out, SysMath_Out
+                  (unnamed): String = '%f'
+                  (unnamed): enum{<Read Buffer>, <Write AI>, <Write DI>, <Write Sysmath>, <Write AI & DI & Sysmath>, <Write AO>, <Write DO>, <Write AO & DO>} = 5 (<Write AO>)
+              Enqueue Element [prim 9111]
+              (unnamed): 01.Message Cluster{消息, 消息数据} = {'消息': 'Writing', '消息数据': Variant()}
+              (unnamed): 01.TCP Msg Cluster{Head, Size, SysTag, CmdType, Status, Analog, Disperse, SysMath, CheckNum1, CheckNum2} = {'Head': 43605, 'Size': 0, 'SysTag': 1, 'CmdType': 3, 'Status': 0, 'Analog': [], 'Disperse': [], 'SysMath': [], 'CheckNum1': 0, 'CheckNum2': 0}
+              (unnamed): TF = True
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+          (unnamed): TF = False
+          (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+        Frame [15] "AO添加输出与实际值": Value Change:
+          Event Data Node
+          Property Node [Property Node]
+          AO信号ID [Property Node]
+          Case Structure (2 frames)
+            Frame "0":
+              One Button Dialog [prim 1340]
+              (unnamed): String = 'ÇëÑ¡ÔñÒªÐ£×¼µÄÐÅºÅ£¡'
+            Frame "1, Default":
+              Format String
+              Format String
+              Build Array
+              Build Array
+              (unnamed): String = '%.3f'
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+          (unnamed): TF = False
+        Frame [16] "AO线性拟合表": Mouse Down:
+          Event Data Node
+          Case Structure (2 frames)
+            Frame "False":
+              (pass-through)
+            Frame "True":
+              Property Node [Property Node]
+              Array Size [prim 1809]
+              Not Equal? [prim 1105]
+              Case Structure (2 frames)
+                Frame "False":
+                  (pass-through)
+                Frame "True":
+                  Stacked Sequence
+                    Frame 0:
+                      Property Node [Property Node]
+                      (unnamed): enum{Enabled, Disabled, Disabled and Grayed Out} = 1 (Disabled)
+                    Frame 1:
+                      Unbundle By Name
+                      Delete From Array
+                      (unnamed): I32 = 1
+                    Frame 2:
+                      Property Node [Property Node]
+                      (unnamed): enum{Enabled, Disabled, Disabled and Grayed Out} = 0 (Enabled)
+              (unnamed): [I32] = [0, 0]
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+        Frame [17] "AO删除系数&表格": Value Change:
+          Event Data Node
+          Property Node [Property Node]
+          (unnamed): [[String]] = []
+          (unnamed): String = ''
+          (unnamed): [cluster{field_0, Best Linear Fit}] = []
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+          (unnamed): TF = False
+        Frame [18] "AO保存系数": Value Change:
+          Event Data Node
+          Property Node [Property Node]
+          AO信号ID [Property Node]
+          Case Structure (2 frames)
+            Frame "0":
+              One Button Dialog [prim 1340]
+              (unnamed): String = 'ÇëÑ¡ÔñÒªÐ£×¼µÄÐÅºÅ£¡'
+            Frame "1, Default":
+              Scan From String
+              Scan From String
+              Less Or Equal? [prim 1104]
+              Equal? [prim 1102]
+              Equal? [prim 1102]
+              Unbundle By Name
+              Unbundle By Name
+              Compound Arithmetic
+              Case Structure (2 frames)
+                Frame "False":
+                  Stacked Sequence
+                    Frame 0:
+                      Disable Structure
+                        Frame "Enabled" (default):
+                          AO信号ID [Property Node]
+                          Concatenate Strings
+                          Action Database(APSC).vi(命令语句, 转置(F), Acton, 数据库类型, 密码) -> 索引数据, error out
+                          (unnamed): String = "update [01 Èí¼þÅäÖÃ±í] set Ð£×¼K='"
+                          (unnamed): String = "',Ð£×¼B='"
+                          (unnamed): String = "' where Èí¼þID = '"
+                          (unnamed): String = "'"
+                          (unnamed): Action DB States{<Open>, <Select>, <Update>, <Close>} = 2 (<Update>)
+                        Frame "Disabled":
+                          (pass-through)
+                    Frame 1:
+                      Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+                      (unnamed): enum{Read Buffer, Update Buffer} = 1 (Update Buffer)
+                Frame "True":
+                  One Button Dialog [prim 1340]
+                  (unnamed): String = 'ÐÂÏµÊýK»òBÎÞÐ§£¬ \nÇëÊäÈëÓÐÐ§µÄÊý×Ö£¡'
+              (unnamed): String = 'NaN'
+              (unnamed): DBL = 0.0
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+          (unnamed): TF = False
+        Frame [19] "AO线性拟合": Value Change:
+          Event Data Node
+          Property Node [Property Node]
+          AO信号ID [Property Node]
+          Case Structure (2 frames)
+            Frame "0":
+              One Button Dialog [prim 1340]
+              (unnamed): String = 'ÇëÑ¡ÔñÒªÐ£×¼µÄÐÅºÅ£¡'
+            Frame "1, Default":
+              Array Size [prim 1809]
+              Index Array
+              Greater? [prim 1110]
+              Case Structure (2 frames)
+                Frame "False":
+                  One Button Dialog [prim 1340]
+                  (unnamed): String = 'ÇëÊäÈë3×é²ÎÊýºóÔÙÊÔ£¡'
+                Frame "True":
+                  Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+                  Unbundle By Name
+                  Search 1D Array [prim 1901]
+                  Index Array
+                  Index Array
+                  Array Size [prim 1809]
+                  Index Array
+                  Index Array
+                  For Loop
+                    Scan From String
+                    Formula Node [Formula Node]
+                    Scan From String
+                    Formula Node [Formula Node]
+                    (unnamed): String = '%.3f'
+                    (unnamed): String = '%.3f'
+                    Tunnels:
+                      in  tunnel (element)
+                      in  tunnel (element)
+                      in  tunnel (element)
+                      in  tunnel (element)
+                      in  count terminal (element)
+                      in  indexing tunnel (element (set 1))
+                      in  indexing tunnel (element (set 2))
+                      out indexing tunnel (采样值序列(X))
+                      out indexing tunnel (实际值序列(Y))
+                  线性拟合.vi(采样值序列(X), 实际值序列(Y)) -> 斜率(K)：, 截距(B)：, 拟合曲线
+                  Format String
+                  Format String
+                  (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+                  (unnamed): I32 = 1
+                  (unnamed): I32 = 0
+                  (unnamed): String = '%.3f'
+              (unnamed): I32 = 2
+          (unnamed): TF = False
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+        Frame [20] "DO信号名称": Value Change:
+          Event Data Node
+          Stacked Sequence
+            Frame 0:
+              Property Node [Property Node]
+              Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+              Unbundle By Name
+              Case Structure (2 frames)
+                Frame "0":
+                  (unnamed): String = 'NULL'
+                Frame "1, Default":
+                  Search 1D Array [prim 1901]
+                  Index Array
+                  Index Array
+                  Index Array
+                  Index Array
+                  Index Array
+                  Index Array
+                  Concatenate Strings
+                  Concatenate Strings
+                  Index Array
+                  (unnamed): String = '¡«'
+                  (unnamed): String = '/'
+                  (unnamed): String = '('
+                  (unnamed): String = ')'
+              Bundle By Name
+              (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+            Frame 1:
+              DO信号ID [Property Node]
+              Case Structure (2 frames)
+                Frame "信号ID":
+                  (unnamed): TF = False
+                Frame "Default":
+                  Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+                  Unbundle By Name
+                  Search 1D Array [prim 1901]
+                  Index Array
+                  Case Structure (2 frames)
+                    Frame "False":
+                      One Button Dialog [prim 1340]
+                      (unnamed): String = 'Êý¾Ý¿â°å¿¨ºÅÓÐÎó£¡'
+                    Frame "True":
+                      Fun Global(APSC).vi(AI In, DI In, AO In, DO In, Action, Sysmath In) -> AI Out, DI Out, AO Out, DO Out, SysMath_Out
+                      Index Array
+                  (unnamed): TF = True
+                  (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+        Frame [21] "DO信号ID": Value Change:
+          Event Data Node
+          Stacked Sequence
+            Frame 0:
+              Property Node [Property Node]
+              Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+              Unbundle By Name
+              Case Structure (2 frames)
+                Frame "0":
+                  (unnamed): String = 'NULL'
+                Frame "1, Default":
+                  Search 1D Array [prim 1901]
+                  Index Array
+                  Index Array
+                  Index Array
+                  Index Array
+                  Index Array
+                  Index Array
+                  Concatenate Strings
+                  Concatenate Strings
+                  Index Array
+                  (unnamed): String = '¡«'
+                  (unnamed): String = '/'
+                  (unnamed): String = '('
+                  (unnamed): String = ')'
+              Bundle By Name
+              (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+            Frame 1:
+              DO信号ID [Property Node]
+              Case Structure (2 frames)
+                Frame "信号ID":
+                  (unnamed): TF = False
+                Frame "Default":
+                  Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+                  Unbundle By Name
+                  Search 1D Array [prim 1901]
+                  Index Array
+                  Case Structure (2 frames)
+                    Frame "False":
+                      One Button Dialog [prim 1340]
+                      (unnamed): String = 'Êý¾Ý¿â°å¿¨ºÅÓÐÎó£¡'
+                    Frame "True":
+                      Fun Global(APSC).vi(AI In, DI In, AO In, DO In, Action, Sysmath In) -> AI Out, DI Out, AO Out, DO Out, SysMath_Out
+                      Index Array
+                  (unnamed): TF = True
+                  (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+        Frame [22] "DO值": Value Change:
+          Event Data Node
+          DO信号ID [Property Node]
+          Case Structure (2 frames)
+            Frame "信号ID":
+              One Button Dialog [prim 1340]
+              (unnamed): TF = False
+              (unnamed): String = 'ÇëÑ¡ÔñÒªÐ£×¼µÄÐÅºÅ£¡'
+            Frame "Default":
+              To Variant [prim 8201]
+              Bundle By Name
+              Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+              Unbundle By Name
+              Search 1D Array [prim 1901]
+              Index Array
+              Case Structure (2 frames)
+                Frame "False":
+                  One Button Dialog [prim 1340]
+                  (unnamed): String = 'Êý¾Ý¿â°å¿¨ºÅÓÐÎó£¡'
+                Frame "True":
+                  Fun Global(APSC).vi(AI In, DI In, AO In, DO In, Action, Sysmath In) -> AI Out, DI Out, AO Out, DO Out, SysMath_Out
+                  Replace Array Subset
+                  Fun Global(APSC).vi(AI In, DI In, AO In, DO In, Action, Sysmath In) -> AI Out, DI Out, AO Out, DO Out, SysMath_Out
+                  (unnamed): enum{<Read Buffer>, <Write AI>, <Write DI>, <Write Sysmath>, <Write AI & DI & Sysmath>, <Write AO>, <Write DO>, <Write AO & DO>} = 6 (<Write DO>)
+              Enqueue Element [prim 9111]
+              (unnamed): 01.Message Cluster{消息, 消息数据} = {'消息': 'Writing', '消息数据': Variant()}
+              (unnamed): 01.TCP Msg Cluster{Head, Size, SysTag, CmdType, Status, Analog, Disperse, SysMath, CheckNum1, CheckNum2} = {'Head': 43605, 'Size': 0, 'SysTag': 1, 'CmdType': 3, 'Status': 0, 'Analog': [], 'Disperse': [], 'SysMath': [], 'CheckNum1': 0, 'CheckNum2': 0}
+              (unnamed): TF = True
+              (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+        Frame [23] "加载校准系数": Value Change:
+          Event Data Node
+          Stacked Sequence
+            Frame 0:
+              Property Node [Property Node]
+              (unnamed): enum{Enabled, Disabled, Disabled and Grayed Out} = 2 (Disabled and Grayed Out)
+            Frame 1:
+              Wait Until Next ms Multiple [prim 1327]
+              Lv2g Board Resource(APSC).vi() -> 板卡资源
+              Unbundle By Name
+              Add Array Elements [prim 1903]
+              Initialize Array
+              Initialize Array
+              Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+              Unbundle By Name
+              For Loop
+                Replace Array Subset
+                Replace Array Subset
+                Replace Array Subset
+                Replace Array Subset
+                Tunnels:
+                  in  count terminal
+                  in  shift register (initialized array)
+                  in  shift register (initialized array)
+                  in  indexing tunnel (校准系数K(f64))
+                  in  indexing tunnel (校准系数B(f64))
+                  in  indexing tunnel (Bb(f64))
+                  in  indexing tunnel (缓冲索引_I32)
+                  in  indexing tunnel (Kk(f64))
+                  in  shift register (initialized array)
+                  in  shift register (initialized array)
+                  out shift register
+                  out shift register
+                  out shift register
+                  out shift register
+              Interleave 1D Arrays
+              Bundle By Name
+              Bundle By Name
+              Enqueue Element [prim 9111]
+              (unnamed): enum{Read Buffer, Update Buffer} = 1 (Update Buffer)
+              (unnamed): DBL = 1.0
+              (unnamed): DBL = 0.0
+              (unnamed): String = 'Query'
+              (unnamed): 01.Message Cluster{消息, 消息数据} = {'消息': '', '消息数据': Variant()}
+              (unnamed): cluster{CmdType, Data} = {'CmdType': 8, 'Data': Variant()}
+              (unnamed): U32 = 1000
+              (unnamed): U8 = 50
+            Frame 2:
+              Disable Structure
+                Frame "Disabled":
+                  Wait Until Next ms Multiple [prim 1327]
+                  Lv2g Board Resource(APSC).vi() -> 板卡资源
+                  Unbundle By Name
+                  Add Array Elements [prim 1903]
+                  Initialize Array
+                  Initialize Array
+                  Lv2g TestResource(APSC).vi(Action) -> Test Resource, Test Resource(AI), Test Resource(DI), Test Resource(AO), Test Resource(SysMath), Test Resource(DO)
+                  Unbundle By Name
+                  For Loop
+                    Replace Array Subset
+                    Replace Array Subset
+                    Replace Array Subset
+                    Replace Array Subset
+                    Tunnels:
+                      in  count terminal
+                      in  shift register (initialized array)
+                      in  shift register (initialized array)
+                      in  indexing tunnel (校准系数K(f64))
+                      in  indexing tunnel (校准系数B(f64))
+                      in  indexing tunnel (Bb(f64))
+                      in  indexing tunnel (缓冲索引_I32)
+                      in  indexing tunnel (Kk(f64))
+                      in  shift register (initialized array)
+                      in  shift register (initialized array)
+                      out shift register
+                      out shift register
+                      out shift register
+                      out shift register
+                  Interleave 1D Arrays
+                  Bundle By Name
+                  Bundle By Name
+                  Enqueue Element [prim 9111]
+                  (unnamed): String = 'Query'
+                  (unnamed): 01.Message Cluster{消息, 消息数据} = {'消息': '', '消息数据': Variant()}
+                  (unnamed): cluster{CmdType, Data} = {'CmdType': 9, 'Data': Variant()}
+                  (unnamed): U32 = 1000
+                  (unnamed): DBL = 0.0
+                  (unnamed): DBL = 1.0
+                  (unnamed): enum{Read Buffer, Update Buffer} = 0 (Read Buffer)
+                Frame "Enabled" (default):
+                  (pass-through)
+            Frame 3:
+              Flat Sequence
+                Frame 0:
+                  (unnamed): U8 = 100
+                Frame 1:
+                  One Button Dialog [prim 1340]
+                  (unnamed): String = 'ÎÄ¼þ¸üÐÂÍê³É£¡'
+                Frame 2:
+                  (unnamed): U8 = 0
+              Property Node [Property Node]
+              Property Node [Property Node]
+              (unnamed): enum{Enabled, Disabled, Disabled and Grayed Out} = 0 (Enabled)
+              (unnamed): TF = False
+          (unnamed): enum{初始化, 采集控制, 退出} = 1 (采集控制)
+        Frame [24] "返回上一层": Value Change:
+          Event Data Node
+          Property Node [Property Node]
+          Disable Structure
+            Frame "Disabled":
+              Current VI's Path [prim 1426]
+              Strip Path [prim 1420]
+              Strip Path [prim 1420]
+              Build Path [prim 1419]
+              Open VI Reference [prim 8010]
+              Property Node [Property Node]
+              Equal? [prim 1102]
+              Case Structure (2 frames)
+                Frame "False":
+                  (pass-through)
+                Frame "True":
+                  Invoke Node [Invoke Node]
+                  (unnamed): TF = False
+              Invoke Node [Invoke Node]
+              Close Reference [prim 8011]
+              (unnamed): String = '¹¦ÄÜÑ¡Ôñ.vi'
+              (unnamed): enum{Bad, Idle, Run top level, Running} = 1 (Idle)
+              (unnamed): enum{Invalid, Standard, Closed, Hidden, Minimized, Maximized} = 1 (Standard)
+            Frame "Enabled" (default):
+              (empty)
+          (unnamed): enum{初始化, 采集控制, 退出} = 2 (退出)
+          (unnamed): TF = False
+        Frame [25] "退出": Value Change:
+          Event Data Node
+          Property Node [Property Node]
+          Disable Structure
+            Frame "Disabled":
+              Current VI's Path [prim 1426]
+              Strip Path [prim 1420]
+              Strip Path [prim 1420]
+              Build Path [prim 1419]
+              Open VI Reference [prim 8010]
+              Property Node [Property Node]
+              Not Equal? [prim 1105]
+              Case Structure (2 frames)
+                Frame "False":
+                  (pass-through)
+                Frame "True":
+                  Invoke Node [Invoke Node]
+              Property Node [Property Node]
+              Not Equal? [prim 1105]
+              Case Structure (2 frames)
+                Frame "False":
+                  (pass-through)
+                Frame "True":
+                  Invoke Node [Invoke Node]
+              Close Reference [prim 8011]
+              General Error Handler.vi([error code] (0), [user-defined codes], [user-defined descriptions], [error source] (" "), search ni.com link visible?(T), type of dialog (OK msg:1), error in (no error), [exception action] (none:0), [exception code], [exception source]) -> error?, code out, source out, message, error out
+              (unnamed): String = '²É¼¯¿ØÖÆ\\²É¼¯¿ØÖÆ.vi'
+              (unnamed): enum{Bad, Idle, Run top level, Running} = 1 (Idle)
+              (unnamed): enum{Invalid, Standard, Closed, Hidden, Minimized, Maximized} = 2 (Closed)
+            Frame "Enabled" (default):
+              03.Lv2g All Message Queues.vi() -> 消息队列输出, error out
+              Unbundle By Name
+              Global Variable `QuitFlag` (Global.vi) write
+              Stacked Sequence
+                Frame 0:
+                  03.Enqueue Message.vi(消息队列, 消息, 消息数据, error in (no error), 优先消息？(F)) -> 消息队列副本, error out
+                  (unnamed): String = 'Exit'
+                  (unnamed): TF = True
+                Frame 1:
+                  03.Enqueue Message.vi(消息队列, 消息, 消息数据, error in (no error), 优先消息？(F)) -> 消息队列副本, error out
+                  (unnamed): TF = True
+                  (unnamed): String = 'Exit'
+              (unnamed): TF = True
+          (unnamed): TF = False
+          (unnamed): TF = False
+          (unnamed): enum{初始化, 采集控制, 退出} = 2 (退出)
+        Frame [26] Panel Close?:
+          Event Data Node
+          Event Data Node
+          Disable Structure
+            Frame "Disabled":
+              Current VI's Path [prim 1426]
+              Strip Path [prim 1420]
+              Strip Path [prim 1420]
+              Build Path [prim 1419]
+              Open VI Reference [prim 8010]
+              Property Node [Property Node]
+              Not Equal? [prim 1105]
+              Case Structure (2 frames)
+                Frame "False":
+                  (pass-through)
+                Frame "True":
+                  Invoke Node [Invoke Node]
+              Property Node [Property Node]
+              Not Equal? [prim 1105]
+              Case Structure (2 frames)
+                Frame "False":
+                  (pass-through)
+                Frame "True":
+                  Invoke Node [Invoke Node]
+              Close Reference [prim 8011]
+              (unnamed): String = '²É¼¯¿ØÖÆ\\²É¼¯¿ØÖÆ.vi'
+              (unnamed): enum{Bad, Idle, Run top level, Running} = 1 (Idle)
+              (unnamed): enum{Invalid, Standard, Closed, Hidden, Minimized, Maximized} = 2 (Closed)
+            Frame "Enabled" (default):
+              Global Variable `QuitFlag` (Global.vi) write
+              (unnamed): TF = True
+          (unnamed): TF = True
+          (unnamed): enum{初始化, 采集控制, 退出} = 2 (退出)
+    Frame "退出":
+      Stacked Sequence
+        Frame 0:
+          Current VI's Path [prim 1426]
+          Strip Path [prim 1420]
+          Strip Path [prim 1420]
+          Build Path [prim 1419]
+          Open VI Reference [prim 8010]
+          Property Node [Property Node]
+          Equal? [prim 1102]
+          Case Structure (2 frames)
+            Frame "False":
+              Invoke Node [Invoke Node]
+            Frame "True":
+              (pass-through)
+          Property Node [Property Node]
+          Equal? [prim 1102]
+          Case Structure (2 frames)
+            Frame "False":
+              Invoke Node [Invoke Node]
+            Frame "True":
+              (pass-through)
+          Close Reference [prim 8011]
+          (unnamed): String = '²É¼¯¿ØÖÆ\\TCP Send(The).vi'
+          (unnamed): enum{Invalid, Standard, Closed, Hidden, Minimized, Maximized} = 2 (Closed)
+          (unnamed): enum{Bad, Idle, Run top level, Running} = 1 (Idle)
+        Frame 1:
+          Wait (ms) [prim 1302]
+          Current VI's Path [prim 1426]
+          Strip Path [prim 1420]
+          Strip Path [prim 1420]
+          Build Path [prim 1419]
+          Open VI Reference [prim 8010]
+          Property Node [Property Node]
+          Equal? [prim 1102]
+          Case Structure (2 frames)
+            Frame "False":
+              Invoke Node [Invoke Node]
+            Frame "True":
+              (pass-through)
+          Property Node [Property Node]
+          Equal? [prim 1102]
+          Case Structure (2 frames)
+            Frame "False":
+              Invoke Node [Invoke Node]
+            Frame "True":
+              (pass-through)
+          Close Reference [prim 8011]
+          (unnamed): U32 = 300
+          (unnamed): enum{Bad, Idle, Run top level, Running} = 1 (Idle)
+          (unnamed): enum{Invalid, Standard, Closed, Hidden, Minimized, Maximized} = 2 (Closed)
+          (unnamed): String = '²É¼¯¿ØÖÆ\\TCP Q&A.vi'
+        Frame 2:
+          Current VI's Path [prim 1426]
+          Strip Path [prim 1420]
+          Strip Path [prim 1420]
+          Build Path [prim 1419]
+          Open VI Reference [prim 8010]
+          Property Node [Property Node]
+          Equal? [prim 1102]
+          Case Structure (2 frames)
+            Frame "False":
+              Invoke Node [Invoke Node]
+            Frame "True":
+              (pass-through)
+          Property Node [Property Node]
+          Equal? [prim 1102]
+          Case Structure (2 frames)
+            Frame "False":
+              Invoke Node [Invoke Node]
+            Frame "True":
+              (pass-through)
+          Close Reference [prim 8011]
+          (unnamed): String = '²É¼¯¿ØÖÆ\\TCP Receive(The).vi'
+          (unnamed): enum{Bad, Idle, Run top level, Running} = 1 (Idle)
+          (unnamed): enum{Invalid, Standard, Closed, Hidden, Minimized, Maximized} = 2 (Closed)
+      Shared Variable `是否校准?` (library link unreadable: HpVr record at offset 1018: fits neither Shared Variable layout (single process: string of 1546729778 bytes; network-published: string of 16777216 bytes)) write
+      (unnamed): enum{初始化, 采集控制, 退出} = 2 (退出)
+      (unnamed): TF = True
+      (unnamed): TF = False
+  Tunnels:
+    in  shift register
+    in  tunnel
+    in  tunnel
+    in  shift register
+    in  shift register
+    out shift register
+    out shift register
+    out shift register
+Stacked Sequence
+  Frame 0:
+    Property Node [Property Node]
+    Case Structure (2 frames)
+      Frame "Run Time System, Default":
+        Quit LabVIEW [prim 1352]
+        (unnamed): TF = True
+      Frame "Development System":
+        (pass-through)
