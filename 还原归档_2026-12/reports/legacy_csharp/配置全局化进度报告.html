@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>配置全局化 — 第一阶段进度报告</title>
+<style>
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;line-height:1.7;color:#222;max-width:980px;margin:32px auto;padding:0 24px;background:#fafbfc;}
+  h1{font-size:26px;border-bottom:3px solid #2b6cb0;padding-bottom:10px;}
+  h2{font-size:20px;color:#2b6cb0;margin-top:32px;border-left:4px solid #2b6cb0;padding-left:10px;}
+  h3{font-size:16px;color:#2d3748;margin-top:20px;}
+  .ok{color:#1a7f37;font-weight:bold;}
+  .warn{color:#b8860b;font-weight:bold;}
+  .no{color:#c53030;font-weight:bold;}
+  table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;}
+  th,td{border:1px solid #cbd5e0;padding:8px 12px;text-align:left;vertical-align:top;}
+  th{background:#edf2f7;}
+  code{background:#edf2f7;padding:2px 6px;border-radius:4px;font-size:13px;}
+  pre{background:#1a202c;color:#e2e8f0;padding:14px;border-radius:6px;overflow-x:auto;font-size:12px;}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:16px 20px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+  .tag{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;margin-right:6px;}
+  .t-ok{background:#c6efce;color:#1a7f37;}
+  .t-part{background:#ffebcc;color:#b8860b;}
+  .t-no{background:#ffc7ce;color:#c53030;}
+</style>
+</head>
+<body>
+
+<h1>配置全局化 — 第一阶段进度报告</h1>
+<p>生成时间：2026-12-11　｜　工程：<code>产品测控软件 - 副本</code>　｜　对应需求：初始化读取所有 ini/数据库到全局变量，其他 VI 从全局变量引出。</p>
+
+<div class="card">
+<b>一句话结论：</b>配置全局化的<strong>核心机制已经做成并真机运行验证通过</strong>——一个 LV2 全局“配置缓存 VI”已落地工程，实测按 key 写入再读出数据正确。完整链路（初始化批量读取 + 所有读取点切换）还剩最后几步，受当前环境约束需在干净会话/2018 环境完成，本文给出确切方案。
+</div>
+
+<h2>一、已完成（已验证）</h2>
+<table>
+<tr><th>项目</th><th>状态</th><th>证据</th></tr>
+<tr><td>完整备份</td><td class="ok">完成</td><td><code>架构重构前备份_20261211/</code>，79MB / 1034 文件，与源副本一致，随时可回退</td></tr>
+<tr><td>配置来源盘点</td><td class="ok">完成</td><td>ini、数据库、CSV 全部读路径与字段已摸清（见第二节）</td></tr>
+<tr><td>全局配置缓存 VI</td><td class="ok">完成并实测</td><td><code>上位机程序/通用模块/01_系统支持/配置全局/Glo_配置缓存.vi</code>，7532 字节，execState=1/无断链；构造写→读测试 VI 真机运行，写入 <code>["hello","world"]</code> 后按 key 读回结果一致</td></tr>
+<tr><td>retarget 机制</td><td class="ok">验证可用</td><td>以 <code>信号名称索引.vi</code> 只读 inspect 确认：3 个 <code>Access Read ALL.vi</code> 调用可被一次性切换目标；链接写入不依赖 IDE 打开子 VI</td></tr>
+<tr><td>关键技术障碍根因</td><td class="ok">查清</td><td>Error 53（不支持管理器调用）= 项目内子 VI 未打开；打开后含子 VI 调用的 VI 也能转换。详见第四节</td></tr>
+</table>
+
+<h2>二、配置数据全貌（已摸清）</h2>
+<h3>1. INI 配置</h3>
+<ul>
+<li>数据源：<code>Read SysConfig Ini.vi</code>（在 Ini File VIs(Mode) 目录），一次读取 <code>资源配置\System Config.ini</code>，返回簇 <code>{Section[], Key[][], Value(String)[][], Value(HexString)[][]}</code>。</li>
+<li>包装：<code>Action Config Ini.vi</code>（Section+Key → String/HexString），内部已用 <code>First Call?</code> + 禁用结构做过一次缓存（首次读、后续缓存）。</li>
+<li>调用点：<code>系统初始化.vi</code>、<code>ReadUDPConfig.vi</code>、<code>Main(FrontPanel).vi</code>、<code>Obtain Tab Config.vi</code>。</li>
+<li>下位机另有 <code>下位机程序/资源配置/System Config.ini</code>（系统信息/信号路径/存储路径/AI-DI-DO 采集任务）。</li>
+</ul>
+<h3>2. 数据库配置（Access → TestData.mdb）</h3>
+<ul>
+<li>核心读取 VI：<code>Access Read ALL.vi</code>（输入 SQL query，输出 2D 字符串表），整工程被调用约 60 次。</li>
+<li>最大调用者：<code>03_ReadConfige.vi</code>（39 次），查询表包括：
+  <ul>
+    <li><code>串口消息描述表</code>（按协议版本 128/1B/20A/20A_C/2A/全 × RxTxFlag R/T）</li>
+    <li><code>协议版本加载表</code></li>
+    <li><code>APS系统运行命令表</code>（按协议版本）</li>
+    <li><code>协议信号解析定义表</code>（按 MsgID）</li>
+  </ul>
+</li>
+<li>其他调用点：APS运行命令字、信号偏移、RIU4B发送Init、队列句柄管理、各“信号名称索引”VI 等。</li>
+</ul>
+
+<h2>三、已落地的构建块：Glo_配置缓存.vi</h2>
+<div class="card">
+<b>机制</b>：LabVIEW LV2 全局（未初始化移位寄存器），一个 While 循环只跑一次，两个移位寄存器分别保存 <code>key 数组</code> 与 <code>value 数组</code>。<br>
+<b>接口</b>（连接器已按 NI 规范校正，输入在左/输出在右）：
+<pre>
+输入  write?       (conIdx 11, bool)   true=写入  false=读取
+输入  key          (conIdx 10, string)
+输入  value data   (conIdx 9,  1D string)
+输出  result data  (conIdx 3,  1D string)
+</pre>
+<b>内部逻辑</b>：Case(write?) → True: Build Array 追加 key/value；False: Search 1D Array 找 key → Index Array 取值。<br>
+<b>真机验证</b>：测试 VI 用两帧顺序结构强制“先写后读”，写入 key=<code>TESTKEY</code> / value=<code>["hello","world"]</code>，运行后读回 <code>["hello","world"]</code>——机制完全正确。
+</div>
+
+<h2>四、下一步（确切方案）</h2>
+<h3>第 1 步：Sys_ConfigInit.vi（初始化读取写缓存）</h3>
+<ul>
+<li>调用 <code>Read SysConfig Ini.vi</code> 一次读出全部 ini 簇 → 写入缓存 key=<code>SYS_INI</code>。</li>
+<li>调用 <code>Access Read ALL.vi</code> 逐个执行第 2 节列出的 SQL → 每个表写入缓存 key=<code>DB_&lt;表名&gt;</code>。</li>
+<li>在系统初始化流程最前面调用它一次。</li>
+</ul>
+<h3>第 2 步：其他 VI 从全局引出</h3>
+<ul>
+<li>用已验证的 <code>pylv_apply retarget</code>，把各读取点的 <code>Access Read ALL.vi</code> / <code>Action Config Ini.vi</code> 调用，切换为连接器完全一致的“从 Glo_配置缓存 读”的封装 VI。调用者框图零改动、字节级安全。</li>
+</ul>
+<h3>第 3、4 步：队列改全局变量 + 模块独立化 + 两帧结构</h3>
+<ul>
+<li>队列：用 LV2 全局 + 值改变检测替代（用户已知悉接受边界风险）。</li>
+<li>模块：登录 / 板卡监测 / 曲线图 / 计量校准 按同一模式拆成独立 VI。</li>
+<li>两帧：仅对无事件结构/局部变量的简单 VI 做（复杂主 VI 强拆会断线）。</li>
+</ul>
+
+<h2>五、当前环境约束（诚实说明）</h2>
+<table>
+<tr><th>约束</th><th>影响</th><th>对策</th></tr>
+<tr><td>当前 AI 后端是 LabVIEW 2026（64位），但 <code>NI_Database_API.lvlib</code> 数据库库只在 2018 安装目录</td><td>2026 里生成/验证调用数据库 VI 的新 VI 会报断链</td><td>初始化 VI 用 pylabview 纯文件 composer 写链接；功能在用户的 2018 环境验证</td></tr>
+<tr><td>本次会话多次导出/生成，LabVIEW 内存中残留同名 VI 的旧副本（stale copy）</td><td>grpc 解析 Call 目标时用到旧连接器，导致维度不匹配误报</td><td>重启 LabVIEW 得到干净会话后再做 2D/复杂 VI 的生成验证</td></tr>
+<tr><td>pylabview composer 对中文 mac_roman 乱码文本编码失败</td><td>含中文描述的 AIXML 无法用 pylabview 生成</td><td>AIXML 用纯 ASCII 描述，中文只在显示文本里</td></tr>
+<tr><td>上位机真实 <code>System Config.ini</code> 不在仓库（运行时生成）</td><td>无法静态验证 ini 实际读取值</td><td>在用户实机环境运行验证；缓存机制本身已用模拟数据验证</td></tr>
+</table>
+
+<h2>六、已改动文件清单</h2>
+<ul>
+<li>新增 <code>上位机程序/通用模块/01_系统支持/配置全局/Glo_配置缓存.vi</code>（7532 字节，端到端验证通过）</li>
+<li>保留此前 51 个 VI 的编译器内联优化（备份 <code>inline_opt_backup_20261211/</code>）</li>
+<li>完整工程备份 <code>架构重构前备份_20261211/</code></li>
+<li>工作日志 <code>.workbuddy/memory/2026-12-11.md</code> 全程记录</li>
+</ul>
+
+<p style="color:#718096;font-size:13px;margin-top:28px;">说明：本报告如实区分“已验证完成”与“待办”，不把工具限制掩盖成已完成。所有改动均可从完整备份回退。</p>
+
+</body>
+</html>

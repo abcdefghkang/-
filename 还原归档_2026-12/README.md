@@ -13,18 +13,19 @@
 
 ```
 还原归档_2026-12/
-├─ reports/   四份 HTML 报告（离线可看，无需依赖）
+├─ reports/   HTML 报告（离线可看，无需依赖）
 │   ├─ 原工程完整还原报告.html              16 节 / 50 表：工程骨架、模块、界面、协议、数据、设备
 │   ├─ 线级走读_XControl与校准TDMS.html      XControl 六件套、校准算法、TDMS 建文件与双校验
 │   ├─ 线级走读（二）_通信429设备采集.html   组帧/校验、协议字典、429、设备、LV2G、All Signal
 │   ├─ 线级走读（三）_Action引擎源码级还原.html  LLB 解包、46 个内核 VI、量程/校准公式、DB 四动作
 │   ├─ 复核报告_全量数字对撞.html            22 项数字对撞、2 处更正、5 处口径澄清、5 处原数据瑕疵
 │   ├─ 攻坚报告_余下四项.html                429 连线级、XControl 像素级、颜色字体可提取、TDMS 实测更正
-│   └─ TDMS读写_实测与工具方案.html          TDMS 格式解剖、4 文件实测、双向互读验证、零依赖读写器
-├─ data/      全部机器可读结果（CSV / JSON）
-├─ aixml/     836 份 Zuehlke AIXML（每个 VI/CTL 一份，含连线）
+│   ├─ TDMS读写_实测与工具方案.html          TDMS 格式解剖、4 文件实测、双向互读验证、零依赖读写器
+│   └─ legacy_csharp/                        C# 重构阶段的 6 份过程报告（历史存档，结论以本归档为准）
+├─ data/      全部机器可读结果（CSV / JSON），含 10_前面板几何/ 14 份 JSON
+├─ aixml/     836 份 Zuehlke AIXML（每个 VI/CTL 一份，含连线；等同 data/14_AIXML）
 ├─ action_engine/   系统支持.llb 解包成果
-│   ├─ py/      42 个 VI 由 lvkit generate 生成的 Python（含 fBox 公式求值）
+│   ├─ py/      51 个 .py（46 个内核 VI 的生成结果 + 辅助模块，含 fBox 公式求值）
 │   └─ aixml/   46 个成员的 AIXML（结构/调用/常量）
 └─ tools/     本次使用的解析与导出脚本（可复跑，含 tools/tdms/ 零依赖 TDMS 读写器）
 ```
@@ -175,3 +176,23 @@ python tools/tdms/tdms_export_csv.py            # → 20–22 号 CSV
 ```
 
 > AIXML 的控件名按 MacRoman 存储，脚本内已统一做 `s.encode('mac_roman').decode('gbk')` 还原，直接看 XML 会看到乱码。
+
+---
+
+## 8　归档完整性校验（2026-12-13 全面整理）
+
+| 目录 | 实测数量 | 校验方式 |
+|---|---|---|
+| `reports/` | 7 份主报告 + `legacy_csharp/` 6 份历史报告 | 与桌面 `产品测控软件\*.html` 逐名对比，无缺 |
+| `data/` | 20 个 CSV/JSON + `10_前面板几何/` 14 份 JSON | 与 `原工程还原_数据\` 逐名对比；唯一差异是源目录的 `14_AIXML/` 已等价落在 `aixml/`，不重复存放 |
+| `aixml/` | **836** 份 XML | 与源 `14_AIXML`、`13_AIXML统计.csv` 的 836 行三处一致 |
+| `action_engine/py` | **51** 个 `.py` | 与 `llb_py` 生成物逐名一致（46 个内核 VI + 辅助模块） |
+| `action_engine/aixml` | **46** 个 XML | 与 `llb_aixml` 一致，过滤自 LLB 解包出的 241 个文件 |
+| `action_engine/describe8` | **8** 份 | lvkit generate 失败（latin-1）的 8 个 VI 的 describe 节点图 |
+| `tools/` | 24 个脚本 + `tdms/` 4 个 | 与 `lvread` 临时目录逐名一致 |
+
+数据行数口径：CSV 首行为表头，故 `00_文件清单.csv` 991 行 = 990 文件 + 表头，其余同理。
+
+说明两点：
+- `tools/tdms_read.py` 是最早的“字节扫描版”最小解析器，**仅作对照保留**；实际读写用 `tools/tdms/tdms_pure.py`。
+- `reports/legacy_csharp/` 的 6 份报告成文于 C# 复刻阶段，其中的设备/协议结论部分已被本归档的报告更新，**冲突时以主报告与 data/ 为准**。
