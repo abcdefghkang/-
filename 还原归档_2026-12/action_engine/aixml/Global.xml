@@ -1,0 +1,81 @@
+<VI _name="Global.bin" description="">
+  <Indicator _name="QuitFlag" type="bool" uid="42" uid_parent="root" value="false" inputs="value:" />
+  <Indicator _name="Start Test" type="bool" uid="565" uid_parent="root" value="false" inputs="value:" />
+  <Indicator _name="Auto Test" type="bool" uid="102" uid_parent="root" value="false" inputs="value:" />
+  <Control _name="DevState(»º”Õπ©∏¯)" type="cluster{uint32,uint32}" uid="256" uid_parent="root" value="[16711680,16711680]" outputs="value:" />
+  <Control _name="DevState(“∫—π∏∫‘ÿ)" type="cluster{uint32,uint32}" uid="84" uid_parent="root" value="[16711680,16711680]" outputs="value:" />
+  <Control _name="DevState(ª∑øÿ“˝∆¯)" type="cluster{uint32,uint32}" uid="129" uid_parent="root" value="[16711680,16711680]" outputs="value:" />
+  <Control _name="DevState(∏®÷˙∑¢µÁª˙)" type="cluster{uint32,uint32}" uid="182" uid_parent="root" value="[16711680,16711680]" outputs="value:" />
+  <Control _name=" ±/∑÷/√Î" type="cluster{uint32. ±,uint32.∑÷,double.√Î}" uid="228" uid_parent="root" value="[0,0,0]" outputs="value:" />
+  <Control _name="ƒÍ/‘¬/»’" type="cluster{uint16.ƒÍ,uint8.‘¬,uint8.»’}" uid="313" uid_parent="root" value="[0,0,0]" outputs="value:" />
+  <Indicator _name="¥Æø⁄∫≈&lt;RIU4B&gt;" type="ref{Visa.Instr}" uid="377" uid_parent="root" value="" inputs="value:" />
+  <Indicator _name="¥Æø⁄∫≈&lt;RIU4C&gt;" type="ref{Visa.Instr}" uid="404" uid_parent="root" value="" inputs="value:" />
+  <Indicator _name="tdmsŒƒº˛ ‰≥ˆ" type="?Refnum.TDMSFile" uid="423" uid_parent="root" value="" inputs="value:" />
+  <Indicator _name="ÕÀ≥ˆ±Í÷æŒªUI" type="bool" uid="440" uid_parent="root" value="false" inputs="value:" />
+  <Indicator _name="ÕÀ≥ˆ±Í÷æŒªCODE" type="bool" uid="457" uid_parent="root" value="false" inputs="value:" />
+  <Indicator _name="Run Time System?" type="bool" uid="466" uid_parent="root" value="false" inputs="value:" />
+  <Indicator _name="ADODB._Connection1" type="ref{ActiveX}" uid="485" uid_parent="root" value="" inputs="value:" />
+  <Indicator _name="ADODB._Connection2" type="ref{ActiveX}" uid="502" uid_parent="root" value="" inputs="value:" />
+  <Control _name="ADODB._Connection_login" type="ref{ActiveX}" uid="511" uid_parent="root" value="" outputs="value:" />
+  <Control _name="∑¢ÀÕ£ø&lt;RIU4B&gt;" type="bool" uid="520" uid_parent="root" value="true" outputs="value:" />
+  <Control _name="∑¢ÀÕ£ø&lt;RIU4C&gt;" type="bool" uid="537" uid_parent="root" value="true" outputs="value:" />
+  <Indicator _name="Ω” ’π ’œ&lt;RIU4B&gt;" type="bool" uid="546" uid_parent="root" value="true" inputs="value:" />
+  <Indicator _name="Ω” ’π ’œ&lt;RIU4C&gt;" type="bool" uid="564" uid_parent="root" value="true" inputs="value:" />
+  <Indicator _name="SendCMDQueue" type="ref{Queue}{cluster{string.√¸¡Ó¿‡–Õ,array{string.◊÷∑˚¥Æ}.–≈∫≈ID,array{string.◊÷∑˚¥Æ}. ˝÷µ,string.‘§¡Ù}.¥ÿ}" uid="575" uid_parent="root" value="" inputs="value:" />
+  <Indicator _name="ReceiveCMDQueue" type="ref{Queue}{cluster{string.√¸¡Ó¿‡–Õ,array{string.◊÷∑˚¥Æ}.–≈∫≈ID,array{string.◊÷∑˚¥Æ}. ˝÷µ,string.‘§¡Ù}.¥ÿ}" uid="702" uid_parent="root" value="" inputs="value:" />
+  <Indicator _name="≤‚ ‘ƒ£ Ω" type="uint32{µÿ√Êƒ£ Ω,ø’÷–ƒ£ Ω}" uid="816" uid_parent="root" value="0" inputs="value:" />
+  <Indicator _name="∂™ ß÷° ˝&lt;RIU4B&gt;" type="uint32" uid="198" uid_parent="root" value="0" inputs="value:" />
+  <Indicator _name="∂™ ß÷° ˝&lt;RIU4C&gt;" type="uint32" uid="230" uid_parent="root" value="0" inputs="value:" />
+  <Indicator _name="◊‹œﬂ◊¥Ã¨◊÷»’÷æ" type="string" uid="611" uid_parent="root" value="" inputs="value:" />
+  <Indicator _name=" ‘—È◊¥Ã¨" type="bool" uid="593" uid_parent="root" value="false" inputs="value:" />
+  <Control _name="≤Œ ˝œ‘ æ—°‘Ò" type="uint16" items="«˙œﬂœ‘ æ,¡–±Ìœ‘ æ" style="Ring" uid="602" uid_parent="root" value="0" outputs="value:" />
+  <Indicator _name=" ß–ßπ ’œ" type="bool" uid="628" uid_parent="root" value="false" inputs="value:" />
+  <Indicator _name="“ª∞„π ’œ" type="bool" uid="792" uid_parent="root" value="false" inputs="value:" />
+  <Indicator _name="≤ª”∞œÏπ§◊˜" type="bool" uid="842" uid_parent="root" value="false" inputs="value:" />
+  <Control _name="º«¬º√˚≥∆" type="array{string.º«¬º√˚≥∆}" uid="839" uid_parent="root" value="[]" outputs="value:" />
+  <Indicator _name="Value(Query)" type="cluster{uint64.Head,uint32.Size,uint8.SysTag,uint8{Register,QueryDiskCapacity,QueryBoardHealth,CtrlOut,AcqCycle,StartLog,StopLog,AddTag,AICheck,AOCheck,CleanDisk}.CmdType,string.Data,uint8.Parity 1,uint8.Parity 2}" uid="1013" uid_parent="root" value="[43605,0,0,3,,0,0]" inputs="value:" />
+  <Indicator _name="øÿ÷∆∆˜…œµÁ" type="bool" uid="847" uid_parent="root" value="false" inputs="value:" />
+  <Control _name="—°‘Òµƒ–≠“È∞Ê±æ" type="string" uid="889" uid_parent="root" value="" outputs="value:" />
+  <Indicator _name="µÁª˙≤Œ ˝¬÷—Ø" type="bool" uid="836" uid_parent="root" value="false" inputs="value:" />
+  <Indicator _name="–≠“È∞Ê±æ" type="string" uid="833" uid_parent="root" value="" inputs="value:" />
+  <!-- vi2aixml: front-panel stdRefNum 'tdmsŒƒº˛\xa0‰≥ˆ': type Refnum.TDMSFile not mapped -->
+  <!-- vi2aixml: Indicator '–≠“È∞Ê±æ': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'µÁª˙≤Œ\xa0˝¬÷—Ø': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Control '—°‘Òµƒ–≠“È∞Ê±æ': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'øÿ÷∆∆˜…œµÁ': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'Value(Query)': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Control 'º«¬º√˚≥∆': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator '≤ª”∞œÏπ§◊˜': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator '“ª∞„π\xa0’œ': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator '\xa0ß–ßπ\xa0’œ': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Control '≤Œ\xa0˝œ‘\xa0æ—°‘Ò': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator '\xa0‘—È◊¥Ã¨': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator '◊‹œﬂ◊¥Ã¨◊÷»’÷æ': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator '∂™\xa0ß÷°\xa0˝<RIU4C>': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator '∂™\xa0ß÷°\xa0˝<RIU4B>': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator '≤‚\xa0‘ƒ£\xa0Ω': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'ReceiveCMDQueue': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'SendCMDQueue': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'Ω”\xa0’π\xa0’œ<RIU4C>': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'Ω”\xa0’π\xa0’œ<RIU4B>': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Control '∑¢ÀÕ£ø<RIU4C>': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Control '∑¢ÀÕ£ø<RIU4B>': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Control 'ADODB._Connection_login': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'ADODB._Connection2': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'ADODB._Connection1': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'Run Time System?': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'ÕÀ≥ˆ±Í÷æŒªCODE': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'ÕÀ≥ˆ±Í÷æŒªUI': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'tdmsŒƒº˛\xa0‰≥ˆ': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator '¥Æø⁄∫≈<RIU4C>': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator '¥Æø⁄∫≈<RIU4B>': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Control 'ƒÍ/‘¬/»’': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Control '\xa0±/∑÷/√Î': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Control 'DevState(∏®÷˙∑¢µÁª˙)': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Control 'DevState(ª∑øÿ“˝∆¯)': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Control 'DevState(“∫—π∏∫‘ÿ)': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Control 'DevState(»º”Õπ©∏¯)': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'Auto Test': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'Start Test': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: Indicator 'QuitFlag': its terminal was not found on a walked diagram -->
+</VI>

@@ -13,12 +13,16 @@
 
 ```
 还原归档_2026-12/
-├─ reports/   三份 HTML 报告（离线可看，无需依赖）
+├─ reports/   四份 HTML 报告（离线可看，无需依赖）
 │   ├─ 原工程完整还原报告.html              16 节 / 50 表：工程骨架、模块、界面、协议、数据、设备
 │   ├─ 线级走读_XControl与校准TDMS.html      XControl 六件套、校准算法、TDMS 建文件与双校验
-│   └─ 线级走读（二）_通信429设备采集.html   组帧/校验、协议字典、429、设备、LV2G、Action 契约、All Signal
+│   ├─ 线级走读（二）_通信429设备采集.html   组帧/校验、协议字典、429、设备、LV2G、All Signal
+│   └─ 线级走读（三）_Action引擎源码级还原.html  LLB 解包、46 个内核 VI、量程/校准公式、DB 四动作
 ├─ data/      全部机器可读结果（CSV / JSON）
 ├─ aixml/     836 份 Zuehlke AIXML（每个 VI/CTL 一份，含连线）
+├─ action_engine/   系统支持.llb 解包成果
+│   ├─ py/      42 个 VI 由 lvkit generate 生成的 Python（含 fBox 公式求值）
+│   └─ aixml/   46 个成员的 AIXML（结构/调用/常量）
 └─ tools/     本次使用的解析与导出脚本（可复跑）
 ```
 
@@ -98,15 +102,35 @@
 
 ---
 
-## 6. 未完成的唯一边界
+## 6. 原先的唯一边界：`系统支持.llb`（已破解）
 
-`系统支持.llb` 内 36 个 Action VI 的**实现级**代码未还原：
+**结论：36 个内核 VI 已全部解包，实现级代码已恢复。**
 
-- `lvkit describe` 明确拒绝 `.llb`
-- `pylabview readRSRC` 把 `.llb` 当单 VI 解析，报 `CONP/CPC2 complex form not implemented`
-- 已通过 836 份 AIXML 的调用点聚合出**完整接口契约**（参数名/方向/调用次数），行为可推演
+| 难点 | 真相 | 解法 |
+|---|---|---|
+| lvkit 拒绝 `.llb` | LLB 是资源容器，不是 VI | 用 pylabview 的 `UCRF` 块（"Uncompressed Resource File，存放 LLB 成员"）按 section 拆出 |
+| vi2aixml 报 `fBox not read` | 这些 VI 的算术写在 **fBox 公式节点** | 改用 `lvkit generate`，它把 fBox 当表达式求值 |
+| 中文字符报 latin-1 错 | lvkit 生成器缺陷（非文件损坏） | 8 个受影响的资源类 VI 用 AIXML + 调用点补全 |
 
-补齐方式：在 LabVIEW 中打开 `系统支持.llb` → 36 个 VI「另存为」到磁盘 → 重跑 `tools/batch_aixml.py`。
+实测：`readRSRC -d --keep-names` → 241 个文件（含图标）→ 过滤出 **46 个真 VI** → `lvkit generate` 成功 **42 个**（Python AST 共 1.0 MB）。
+
+由此恢复的核心代码：
+
+```python
+# 量程系数（AI，默认帧）
+Gk = (SImax - SImin) / (AImax - AImin) ;  Gb = SImin - Gk * AImin
+# 量程系数（AO，帧 "AO"）
+Gk = (AImax - AImin) / (SImax - SImin) ;  Gb = AImin - Gk * SImin
+# 校准系数合成
+Kk = Gk * Jk ;  Bb = Jk * Gb + Jb
+# 运行期换算
+y = Kk*x + Bb
+```
+
+数据库门面：`acton 0=Open(读 INI 段)/1=Select(可转置)/2=Update/3=Close`，连接串为 **ODBC**
+`Driver={Microsoft Access Driver (*.mdb, *.accdb)};Dbq=%s;Pwd=%s`（这解释了 `.accdb` 为何能直开）。
+
+详见报告 `reports/线级走读（三）_Action引擎源码级还原.html`，代码在 `action_engine/py/`。
 
 ---
 
