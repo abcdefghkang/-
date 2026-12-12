@@ -1,0 +1,10 @@
+<VI _name="DI任务配置.vi" description="">
+  <Control _name="¥ÌŒÛ ‰»Î£®Œﬁ¥ÌŒÛ£©" type="cluster{bool.status,int32.code,string.source}" uid="43" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:43.value" />
+  <Constant _name="auto cleanup" type="bool" uid="157" uid_parent="root" value="true" outputs="value:157.value" />
+  <Indicator _name="¥ÌŒÛ ‰≥ˆ" type="cluster{bool.status,int32.code,string.source}" uid="720" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:613.error out" />
+  <Indicator _name="DI»ŒŒÒ" type="ref{GenClassTag.Task.NIDAQ}" uid="783" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:613.task out" />
+  <Constant _name="line grouping" type="int32" uid="539" uid_parent="root" value="1" outputs="value:539.value" />
+  <Control _name="ŒÔ¿ÌÕ®µ¿" type="tag{14}" uid="570" uid_parent="root" value="Dev1/port0" conIdx="0" connection="recommended" outputs="value:570.value" />
+  <Call uid="103" uid_parent="root" target="DAQmx Create Task.vi" inputs="new task name:,auto cleanup:157.value,task to copy:,global virtual channels:,error in:43.value" outputs="task out:103.task out,error out:103.error out" />
+  <Call uid="613" uid_parent="root" adapt="true" instance="DAQmx Create Channel (DI-Digital Input).vi" target="DAQmx Create Virtual Channel.vi" inputs="task in:103.task out,lines:570.value,name to assign:,line grouping:539.value,error in:103.error out" outputs="task out:613.task out,error out:613.error out" />
+</VI>

@@ -1,0 +1,7 @@
+<VI _name="ADO Connection Rollback Transaction.vi" description="">
+  <Control _name="ADODB._Connection In" type="ref{ActiveX}" uid="15" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:15.value" />
+  <Indicator _name="ADODB._Connection Out" type="ref{ActiveX}" uid="23" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:226.reference out" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="7" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:7.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="12" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:226.error out" />
+  <Node _name="Invoke Node" uid="226" uid_parent="root" target="RollbackTrans" type="{ActiveX}" outputs="reference out:226.reference out,error out:226.error out" inputs="reference:15.value,error in (no error):7.value" />
+</VI>

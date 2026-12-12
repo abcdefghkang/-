@@ -1,0 +1,32 @@
+<VI _name="打包查询报文.vi" description="">
+  <Indicator _name="Value" type="string" uid="228" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:80.value" />
+  <Control _name="Cluster ‰»Î" type="ref{LV.Cluster}{cluster{string.Byte0,string.Byte1,string.Byte2,string.Byte3,string.Byte4,string.Byte5,string.Byte6,string.Byte7,string.Byte8,string.Byte9,string.Byte10,string.Byte11,string.Byte12,string.Byte13,string.Byte14,string.Byte15,string.Byte16,string.Byte17,string.Byte18}}" uid="243" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:243.value" />
+  <Node _name="Property Node" uid="43" uid_parent="root" fields="read+Controls[]" type="{LV.Cluster}" inputs="reference:243.value" outputs="Controls[]:43.Controls[]" />
+  <Structure _name="For Loop" uid="65" uid_parent="root" count="65.value" maxin="" maxout="">
+    <Constant _name="Byte1" type="ref{LV.String}" uid="100" uid_parent="65" value="" outputs="value:100.value" />
+    <Node _name="Property Node" uid="109" uid_parent="65" fields="read+Value" type="{LV.String}" outputs="Value:109.Value" inputs="reference:131.*(type *) &amp;x" />
+    <Node _name="Type Cast" uid="131" uid_parent="65" outputs="*(type *) &amp;x:131.*(type *) &amp;x" inputs="x:71.value,type:100.value" />
+    <Structure _name="Case Structure" uid="142" uid_parent="65" selectin="65.value">
+      <Tunnel _id="In1" uid="149" uid_parent="142" inputs="value:109.Value" />
+      <Tunnel _id="In2" uid="159" uid_parent="142" inputs="value:82.value" />
+      <CaseFrame selector="0" uid="166" uid_parent="142" selectout="">
+        <Tunnel _id="In1" uid="152" uid_parent="166" outputs="value:152.value" />
+        <Tunnel _id="Out1" uid="157" uid_parent="166" inputs="value:152.value" />
+        <Tunnel _id="In2" uid="162" uid_parent="166" />
+      </CaseFrame>
+      <CaseFrame selector="1\2C Default" uid="175" uid_parent="142" selectout="">
+        <Tunnel _id="In1" uid="153" uid_parent="175" outputs="value:153.value" />
+        <Tunnel _id="Out1" uid="158" uid_parent="175" inputs="value:181.concatenated string" />
+        <Tunnel _id="In2" uid="163" uid_parent="175" outputs="value:163.value" />
+        <Node _name="Concatenate Strings" uid="181" uid_parent="175" inputs="string:163.value,string:153.value" outputs="concatenated string:181.concatenated string" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="154" uid_parent="142" outputs="value:154.value" />
+    </Structure>
+    <Tunnel _id="In1" uid="71" uid_parent="65" mode="index" inputs="value:43.Controls[]" outputs="value:71.value" />
+    <ShiftReg uid="78" uid_parent="65">
+      <Left uid="82" uid_parent="78" outputs="value:82.value" />
+      <Right uid="80" uid_parent="78" outputs="value:80.value" inputs="value:154.value" />
+    </ShiftReg>
+  </Structure>
+  <!-- vi2aixml: constant 100: value of type Refnum.LVObjCtl not decoded -->
+</VI>

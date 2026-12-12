@@ -1,0 +1,6 @@
+<VI _name="√¸¡Ó◊÷(1B).xctl:命令字 uInit.vi" description="">
+  <Control _name="Display State" type="cluster{uint32.÷µ,cluster{array{string.◊÷∑˚¥Æ}.APSœµÕ≥‘À––√¸¡Ó,array{string.◊÷∑˚¥Æ}.√¸¡Ó¬Î,array{string.◊÷∑˚¥Æ}.CTL±ÍÃ‚}.√¸¡Ó◊÷–≈œ¢,cluster{string.√¸¡Ó◊÷,string.√¸¡Ó¬Î,string.CTL±ÍÃ‚}.∏¸–¬√¸¡Ó¬Î,ref{UserEvent}{string.”––ß◊÷¥•∑¢}.√¸¡Ó◊÷¥•∑¢,cluster{string.≥§∂»,string.∆´“∆,string.÷µ}.√¸¡Ó◊÷∆´“∆}" uid="106" uid_parent="root" value="[0,[[],[],[]],[,,],,[,,]]" conIdx="3" connection="recommended" outputs="value:106.value" />
+  <Control _name="Container State" type="cluster{bool.Indicator?,bool.Run Mode?,ref{LV.Control}. Refnum}" uid="211" uid_parent="root" value="[false,false,]" conIdx="2" connection="recommended" outputs="value:" />
+  <Node _name="Unbundle By Name" uid="289" uid_parent="root" fields="√¸¡Ó◊÷¥•∑¢" outputs="√¸¡Ó◊÷¥•∑¢:289.√¸¡Ó◊÷¥•∑¢" inputs="input cluster:106.value" />
+  <Node _name="Destroy User Event" uid="375" uid_parent="root" inputs="user event:289.√¸¡Ó◊÷¥•∑¢" />
+</VI>

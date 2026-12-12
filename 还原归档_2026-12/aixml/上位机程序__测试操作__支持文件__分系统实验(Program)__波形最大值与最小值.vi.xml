@@ -1,0 +1,21 @@
+<VI _name="波形最大值与最小值.vi" description="">
+  <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="221" uid_parent="root" value="11" outputs="value:221.value" />
+  <Constant _name="À˜“˝ (¡–)" type="int32" uid="233" uid_parent="root" value="12" outputs="value:233.value" />
+  <Control _name="Data" type="array.2{string.String}" uid="256" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:256.value" />
+  <Indicator _name="Max-Min" type="array{double}" uid="571" uid_parent="root" value="[]" conIdx="8" connection="recommended" inputs="value:61.value" />
+  <Indicator _name="Max" type="array{double}" uid="755" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:521.value" />
+  <Indicator _name="Min" type="array{double}" uid="875" uid_parent="root" value="[]" conIdx="15" connection="recommended" inputs="value:583.value" />
+  <Structure _name="For Loop" uid="43" uid_parent="root" count="" maxin="" maxout="">
+    <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="81" uid_parent="43" value="%f" outputs="value:81.value" />
+    <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="93" uid_parent="43" value="%f" outputs="value:93.value" />
+    <Node _name="Scan From String" uid="102" uid_parent="43" outputs="output 1:102.output 1" inputs="format string:81.value,input string:49.value" />
+    <Node _name="Scan From String" uid="131" uid_parent="43" outputs="output 1:131.output 1" inputs="format string:93.value,input string:55.value" />
+    <Node _name="Subtract" uid="160" uid_parent="43" inputs="y:131.output 1,x:102.output 1" outputs="x-y:160.x-y" />
+    <Tunnel _id="In1" uid="49" uid_parent="43" mode="index" inputs="value:194.element" outputs="value:49.value" />
+    <Tunnel _id="In2" uid="55" uid_parent="43" mode="index" inputs="value:194.element2" outputs="value:55.value" />
+    <Tunnel _id="Out1" uid="61" uid_parent="43" mode="index" outputs="value:61.value" inputs="value:160.x-y" />
+    <Tunnel _id="Out2" uid="521" uid_parent="43" mode="index" outputs="value:521.value" inputs="value:102.output 1" />
+    <Tunnel _id="Out3" uid="583" uid_parent="43" mode="index" outputs="value:583.value" inputs="value:131.output 1" />
+  </Structure>
+  <Node _name="Index Array" uid="194" uid_parent="root" dimensions="2" inputs="array:256.value,disabled index (row):,index (col):221.value,disabled index (row):,index (col):233.value" outputs="element:194.element,element:194.element2" />
+</VI>

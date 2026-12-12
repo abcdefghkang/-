@@ -1,0 +1,67 @@
+<VI _name="SiftedByParameterType.vi" description="">
+  <Control _name="ErroIn" type="cluster{bool.status,int32.code,string.source}" uid="650" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:650.value" />
+  <Control _name="≤Œ ˝√˚_In" type="array{string}" uid="1701" uid_parent="root" value="[]" conIdx="5" connection="recommended" outputs="value:1701.value" />
+  <Control _name="π´ Ω_In" type="array{string}" uid="1949" uid_parent="root" value="[]" conIdx="7" connection="recommended" outputs="value:1949.value" />
+  <Indicator _name="ErroOut" type="cluster{bool.status,int32.code,string.source}" uid="187" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:536.value" />
+  <Indicator _name="≤Œ ˝À˜“˝" type="array{int32}" uid="633" uid_parent="root" value="[]" conIdx="8" connection="recommended" inputs="value:1832.value" />
+  <Indicator _name="≤Œ ˝√˚_Out" type="array{string.¿‡–Õ◊÷∑˚¥Æ}" uid="3087" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:1860.value" />
+  <Indicator _name="π´ Ω_Out" type="array{string.¿‡–Õ◊÷∑˚¥Æ}" uid="947" uid_parent="root" value="[]" conIdx="6" connection="recommended" inputs="value:1888.value" />
+  <Constant type="array{string.’˝‘Ú±Ì¥Ô Ω}" uid="4822" uid_parent="root" value="[^[Aa\5D[Ii\5D,^[Mm\5D[Aa\5D[Tt\5D[Hh\5D]" outputs="value:4822.value" />
+  <Control _name="¿‡–Õ" type="uint16{AI,Math}" uid="4120" uid_parent="root" value="0" conIdx="9" connection="recommended" outputs="value:4120.value" />
+  <Control _name="–≈∫≈ID_In" type="array{string}" uid="1734" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:1734.value" />
+  <Indicator _name="–≈∫≈ID_Out" type="array{string.¿‡–Õ◊÷∑˚¥Æ}" uid="1845" uid_parent="root" value="[]" inputs="value:2335.value" />
+  <Structure _name="Case Structure" uid="419" uid_parent="root" selectin="650.value">
+    <Tunnel _id="In1" uid="1019" uid_parent="419" inputs="value:4120.value" />
+    <Tunnel _id="In2" uid="1047" uid_parent="419" inputs="value:1701.value" />
+    <Tunnel _id="In3" uid="1075" uid_parent="419" inputs="value:1949.value" />
+    <Tunnel _id="In4" uid="5150" uid_parent="419" inputs="value:4822.value" />
+    <Tunnel _id="In5" uid="1941" uid_parent="419" inputs="value:1734.value" />
+    <CaseFrame selector="No Error" uid="449" uid_parent="419" selectout="449.value">
+      <Tunnel _id="Out1" uid="522" uid_parent="449" inputs="value:449.value" />
+      <Tunnel _id="In1" uid="1012" uid_parent="449" outputs="value:1012.value" />
+      <Tunnel _id="In2" uid="1040" uid_parent="449" outputs="value:1040.value" />
+      <Tunnel _id="In3" uid="1068" uid_parent="449" outputs="value:1068.value" />
+      <Tunnel _id="Out2" uid="1824" uid_parent="449" inputs="value:2919.value" />
+      <Tunnel _id="Out3" uid="1852" uid_parent="449" inputs="value:2732.value" />
+      <Tunnel _id="Out4" uid="1880" uid_parent="449" inputs="value:2668.value" />
+      <Tunnel _id="In4" uid="5143" uid_parent="449" outputs="value:5143.value" />
+      <Tunnel _id="In5" uid="1934" uid_parent="449" outputs="value:1934.value" />
+      <Tunnel _id="Out5" uid="2327" uid_parent="449" inputs="value:2180.value" />
+      <Structure _name="For Loop" uid="2559" uid_parent="449" count="2559.value" maxin="" maxout="">
+        <Node _name="Index Array" uid="5611" uid_parent="2559" inputs="array:5130.value,index:2604.value" />
+        <Node _name="Greater Than 0?" uid="4756" uid_parent="2559" outputs="x &gt; 0?:4756.x &gt; 0?" />
+        <Tunnel _id="In1" uid="2591" uid_parent="2559" mode="index" inputs="value:1934.value" />
+        <Tunnel _id="In2" uid="2604" uid_parent="2559" mode="index" inputs="value:1012.value" outputs="value:2604.value" />
+        <Tunnel _id="Out1" uid="2668" uid_parent="2559" mode="index" outputs="value:2668.value" cond="4756.x &gt; 0?" inputs="value:2681.value" />
+        <Tunnel _id="In3" uid="2681" uid_parent="2559" mode="index" inputs="value:1068.value" outputs="value:2681.value" />
+        <Tunnel _id="In4" uid="2710" uid_parent="2559" mode="index" inputs="value:1040.value" outputs="value:2710.value" />
+        <Tunnel _id="Out2" uid="2732" uid_parent="2559" mode="index" outputs="value:2732.value" cond="4756.x &gt; 0?" inputs="value:2710.value" />
+        <Tunnel _id="Out3" uid="2919" uid_parent="2559" mode="index" outputs="value:2919.value" cond="4756.x &gt; 0?" inputs="value:2559.value" />
+        <Tunnel _id="In5" uid="5130" uid_parent="2559" inputs="value:5143.value" outputs="value:5130.value" />
+        <Tunnel _id="Out4" uid="2180" uid_parent="2559" mode="index" outputs="value:2180.value" cond="4756.x &gt; 0?" inputs="value:2192.value" />
+        <Tunnel _id="In6" uid="2192" uid_parent="2559" mode="index" inputs="value:1934.value" outputs="value:2192.value" />
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="437" uid_parent="419" selectout="437.value">
+      <Tunnel _id="Out1" uid="531" uid_parent="437" inputs="value:437.value" />
+      <Tunnel _id="In1" uid="1015" uid_parent="437" />
+      <Tunnel _id="In2" uid="1043" uid_parent="437" />
+      <Tunnel _id="In3" uid="1071" uid_parent="437" />
+      <Tunnel _id="Out2" uid="1828" uid_parent="437" />
+      <Tunnel _id="Out3" uid="1856" uid_parent="437" />
+      <Tunnel _id="Out4" uid="1884" uid_parent="437" />
+      <Tunnel _id="In4" uid="5146" uid_parent="437" />
+      <Tunnel _id="In5" uid="1937" uid_parent="437" />
+      <Tunnel _id="Out5" uid="2331" uid_parent="437" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="536" uid_parent="419" outputs="value:536.value" />
+    <Tunnel _id="Out2" uid="1832" uid_parent="419" cond="true" outputs="value:1832.value" />
+    <Tunnel _id="Out3" uid="1860" uid_parent="419" cond="true" outputs="value:1860.value" />
+    <Tunnel _id="Out4" uid="1888" uid_parent="419" cond="true" outputs="value:1888.value" />
+    <Tunnel _id="Out5" uid="2335" uid_parent="419" cond="true" outputs="value:2335.value" />
+  </Structure>
+  <!-- vi2aixml: diagram node of class xNode (uid 152) not read -->
+  <!-- vi2aixml: signal 6335 touches an unread terminal -->
+  <!-- vi2aixml: signal 2585 touches an unread terminal -->
+  <!-- vi2aixml: signal 2596 touches an unread terminal -->
+</VI>

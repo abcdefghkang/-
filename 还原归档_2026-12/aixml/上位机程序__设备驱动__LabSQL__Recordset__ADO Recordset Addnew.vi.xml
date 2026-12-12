@@ -1,0 +1,10 @@
+<VI _name="ADO Recordset Addnew.vi" description="">
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="89" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:288.error out" />
+  <Indicator _name="ADODB._Recordset Out" type="ref{ActiveX}" uid="81" uid_parent="root" value="" conIdx="1" connection="recommended" inputs="value:288.reference out" />
+  <Control _name="Values" type="string" uid="72" uid_parent="root" value="" outputs="value:" />
+  <Control _name="FieldList" type="string" uid="63" uid_parent="root" value="" conIdx="4" connection="recommended" outputs="value:63.value" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="15" uid_parent="root" value="[false,0,]" conIdx="2" connection="recommended" outputs="value:15.value" />
+  <Control _name="ADODB._Recordset In" type="ref{ActiveX}" uid="7" uid_parent="root" value="" conIdx="5" connection="recommended" outputs="value:7.value" />
+  <Control _name="Value" type="uint16" uid="208" uid_parent="root" value="0" conIdx="3" connection="recommended" outputs="value:208.value" />
+  <Node _name="Invoke Node" uid="288" uid_parent="root" target="AddNew" type="{ActiveX}" inputs="reference:7.value,error in (no error):15.value,FieldList:63.value,Values:208.value" outputs="reference out:288.reference out,error out:288.error out" />
+</VI>

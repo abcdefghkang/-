@@ -1,0 +1,62 @@
+<VI _name="提示判断 (子VI).vi" description="">
+  <Node _name="Diagram Disable Structure" uid="278" uid_parent="root">
+    <Diagram selector=" Disabled " uid="286" uid_parent="278">
+      <Control _name=" ˝÷µ" type="uint64" uid="403" uid_parent="286" value="0" outputs="value:403.value" />
+      <Node _name="Global Variable" uid="43" uid_parent="286" element="‘À––£® ±º‰£©" target="Glo_»´æ÷±‰¡ø.vi" outputs="‘À––£® ±º‰£©:43.‘À––£® ±º‰£©" />
+      <Node _name="Greater Or Equal?" uid="49" uid_parent="286" inputs="y:71.‘§æØ÷µ£® ±º‰£©,x:60.x+y" outputs="x &gt;= y?:49.x &gt;= y?" />
+      <Node _name="Add" uid="60" uid_parent="286" inputs="y:43.‘À––£® ±º‰£©,x:403.value" outputs="x+y:60.x+y" />
+      <Node _name="Global Variable" uid="71" uid_parent="286" element="‘§æØ÷µ£® ±º‰£©" target="Glo_»´æ÷±‰¡ø.vi" outputs="‘§æØ÷µ£® ±º‰£©:71.‘§æØ÷µ£® ±º‰£©" />
+      <Structure _name="Case Structure" uid="77" uid_parent="286" selectin="232.result">
+        <CaseFrame selector="False" uid="86" uid_parent="77" selectout="" />
+        <CaseFrame selector="True" uid="92" uid_parent="77" selectout="">
+          <Constant _name="œ˚œ¢" type="string" uid="101" uid_parent="92" value="µçÔ´Ô¤¾¯Ê±¼äµ½£¡" outputs="value:101.value" />
+          <Node _name="One Button Dialog" uid="124" uid_parent="92" outputs="true:124.true" inputs="message:101.value" />
+          <Node _name="Global Variable" uid="331" uid_parent="92" element="»∑∂®" target="Glo_»´æ÷±‰¡ø.vi" inputs="»∑∂®:124.true" />
+        </CaseFrame>
+      </Structure>
+      <Node _name="Global Variable" uid="142" uid_parent="286" element="√≈œﬁ÷µ£® ±º‰£©" target="Glo_»´æ÷±‰¡ø.vi" outputs="√≈œﬁ÷µ£® ±º‰£©:142.√≈œﬁ÷µ£® ±º‰£©" />
+      <Node _name="Greater Or Equal?" uid="148" uid_parent="286" inputs="y:142.√≈œﬁ÷µ£® ±º‰£©,x:60.x+y" outputs="x &gt;= y?:148.x &gt;= y?" />
+      <Structure _name="Case Structure" uid="159" uid_parent="286" selectin="291.x .and. y?">
+        <CaseFrame selector="False" uid="168" uid_parent="159" selectout="" />
+        <CaseFrame selector="True" uid="174" uid_parent="159" selectout="">
+          <Constant _name="œ˚œ¢" type="string" uid="183" uid_parent="174" value="µçÔ´ÃÅÏÞÊ±¼äµ½£¡" outputs="value:183.value" />
+          <Node _name="One Button Dialog" uid="206" uid_parent="174" outputs="true:206.true" inputs="message:183.value" />
+          <Node _name="Global Variable" uid="473" uid_parent="174" element="»∑∂® 2" target="Glo_»´æ÷±‰¡ø.vi" inputs="»∑∂® 2:206.true" />
+        </CaseFrame>
+      </Structure>
+      <Node _name="Not" uid="224" uid_parent="286" outputs=".not. x?:224..not. x?" inputs="x:148.x &gt;= y?" />
+      <Node _name="Compound Arithmetic" uid="232" uid_parent="286" operation="AND" inversions=" , , , " inputs="value:302..not. x?,value:49.x &gt;= y?,value:224..not. x?" outputs="result:232.result" />
+      <Node _name="And" uid="291" uid_parent="286" inputs="y:310..not. x?,x:148.x &gt;= y?" outputs="x .and. y?:291.x .and. y?" />
+      <Node _name="Not" uid="302" uid_parent="286" inputs="x:247.»∑∂®" outputs=".not. x?:302..not. x?" />
+      <Node _name="Not" uid="310" uid_parent="286" inputs="x:424.»∑∂® 2" outputs=".not. x?:310..not. x?" />
+      <Node _name="Global Variable" uid="247" uid_parent="286" element="»∑∂®" target="Glo_»´æ÷±‰¡ø.vi" outputs="»∑∂®:247.»∑∂®" />
+      <Node _name="Global Variable" uid="424" uid_parent="286" element="»∑∂® 2" target="Glo_»´æ÷±‰¡ø.vi" outputs="»∑∂® 2:424.»∑∂® 2" />
+    </Diagram>
+    <Diagram selector=" Enabled " uid="295" uid_parent="278">
+      <Control _name="‘§æØ÷µ¥Œ ˝" type="int32" uid="622" uid_parent="295" value="0" conIdx="10" connection="recommended" outputs="value:622.value" />
+      <Control _name="√≈œﬁ÷µ¥Œ ˝ " type="int32" uid="649" uid_parent="295" value="0" conIdx="9" connection="recommended" outputs="value:649.value" />
+      <Control _name="‘À––¥Œ ˝" type="int32" uid="664" uid_parent="295" value="0" conIdx="11" connection="recommended" outputs="value:664.value" />
+      <Node _name="Greater?" uid="448" uid_parent="295" inputs="y:622.value,x:664.value" outputs="x &gt; y?:448.x &gt; y?" />
+      <Node _name="Greater?" uid="460" uid_parent="295" inputs="y:649.value,x:664.value" outputs="x &gt; y?:460.x &gt; y?" />
+      <Node _name="And" uid="471" uid_parent="295" inputs="y:448.x &gt; y?,x:460.x &gt; y?" outputs="x .and. y?:471.x .and. y?" />
+      <Structure _name="Case Structure" uid="486" uid_parent="295" selectin="471.x .and. y?">
+        <Tunnel _id="In1" uid="493" uid_parent="486" inputs="value:448.x &gt; y?" />
+        <CaseFrame selector="False" uid="501" uid_parent="486" selectout="">
+          <Tunnel _id="In1" uid="497" uid_parent="501" outputs="value:497.value" />
+          <Structure _name="Case Structure" uid="507" uid_parent="501" selectin="497.value">
+            <CaseFrame selector="False" uid="516" uid_parent="507" selectout="" />
+            <CaseFrame selector="True" uid="522" uid_parent="507" selectout="">
+              <Constant _name="œ˚œ¢" type="string" uid="531" uid_parent="522" value="ÀÛ¼ÆÔËÐÐ´ÎÊý³¬¹ýÔ¤¾¯Öµ£¡" outputs="value:531.value" />
+              <Node _name="One Button Dialog" uid="540" uid_parent="522" inputs="message:531.value" />
+            </CaseFrame>
+          </Structure>
+        </CaseFrame>
+        <CaseFrame selector="True" uid="558" uid_parent="486" selectout="">
+          <Tunnel _id="In1" uid="498" uid_parent="558" />
+          <Constant _name="œ˚œ¢" type="string" uid="567" uid_parent="558" value="ÀÛ¼ÆÔËÐÐ´ÎÊý³¬¹ýÃÅÏÞÖµ£¡" outputs="value:567.value" />
+          <Node _name="One Button Dialog" uid="576" uid_parent="558" inputs="message:567.value" />
+        </CaseFrame>
+      </Structure>
+    </Diagram>
+  </Node>
+</VI>

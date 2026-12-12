@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>线级走读 — XControl 内部 · 系统校准 · TDMS</title>
+<style>
+:root{--bg:#0f1216;--bg2:#151a21;--card:#1a2029;--line:#26303c;--txt:#dbe3ec;--dim:#8b9bb0;--acc:#4ea1ff;--acc2:#39d3a0;--warn:#ffb454;--bad:#ff6b7a;--mono:"Cascadia Code","Consolas",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+#wrap{display:flex;align-items:flex-start;max-width:1620px;margin:0 auto}
+nav{position:sticky;top:0;width:280px;height:100vh;overflow:auto;flex:0 0 280px;background:var(--bg2);border-right:1px solid var(--line);padding:22px 16px 60px}
+nav h2{font-size:12px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin:0 0 14px}
+nav a{display:block;color:var(--dim);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:6px}
+nav a:hover{color:var(--txt);background:#1d242e}
+nav a.l2{padding-left:24px;font-size:12.2px;opacity:.85}
+main{flex:1;min-width:0;padding:42px 52px 110px;max-width:1220px}
+h1{font-size:27px;margin:0 0 8px}
+.sub{color:var(--dim);font-size:13.5px}
+h2.sec{font-size:19px;margin:52px 0 4px;padding-left:12px;border-left:3px solid var(--acc)}
+h3{font-size:15px;margin:26px 0 6px;color:#eaf1f9}
+h4{font-size:13.6px;margin:18px 0 4px;color:var(--acc2)}
+p{margin:8px 0;color:#c6d1de}
+ul,ol{margin:6px 0 6px 22px;padding:0}
+li{margin:3px 0;color:#c6d1de}
+code{font-family:var(--mono);background:#0c1015;border:1px solid #232c38;border-radius:4px;padding:1px 5px;font-size:12.2px;color:#9fd0ff}
+pre{background:#0b0f14;border:1px solid var(--line);border-radius:9px;padding:14px 16px;overflow:auto;font-family:var(--mono);font-size:12.1px;line-height:1.6;color:#b9c9dc;white-space:pre}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#1e2632;color:#cdd9e6;white-space:nowrap}
+td.n{font-family:var(--mono);white-space:nowrap}
+tr:nth-child(even) td{background:#171d25}
+.tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;border:1px solid #2d3a49;background:#1b2430;color:#9fb3c9;margin:1px 3px 1px 0;white-space:nowrap}
+.tag.b{border-color:#2f5c85;color:#7fc0ff}
+.tag.g{border-color:#2c6a55;color:#62d8ac}
+.tag.w{border-color:#6b5326;color:#ffc46b}
+.note{border-left:3px solid var(--acc);background:#141b23;border-radius:0 8px 8px 0;padding:11px 16px;margin:13px 0;font-size:13.1px;color:#c1cfe0}
+.note.warn{border-color:var(--warn)}
+.note.bad{border-color:var(--bad)}
+.flow{background:#0f141a;border:1px solid var(--line);border-radius:8px;padding:13px 16px;font-family:var(--mono);font-size:11.9px;color:#9fb3c9;overflow:auto;white-space:pre}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:13px;margin:14px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 17px}
+.box h4{margin-top:0}
+.src{color:var(--dim);font-size:11.6px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;color:var(--dim);font-size:12px}
+@media(max-width:900px){nav{display:none}main{padding:22px 16px}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<nav>
+<h2>目录</h2>
+<a href="#m">0 方法与证据链</a>
+<a href="#x">1 XControl 内部</a>
+<a class="l2" href="#x1">1.1 六件套模式</a>
+<a class="l2" href="#x2">1.2 属性读写的数据通路</a>
+<a class="l2" href="#x3">1.3 有效字1 全帧走读</a>
+<a class="l2" href="#x4">1.4 State.ctl = 显示契约</a>
+<a class="l2" href="#x5">1.5 界面即协议的证据</a>
+<a href="#c">2 系统校准</a>
+<a class="l2" href="#c1">2.1 入口与页签</a>
+<a class="l2" href="#c2">2.2 内部构件统计</a>
+<a class="l2" href="#c3">2.3 校准流程</a>
+<a class="l2" href="#c4">2.4 数学：线性拟合与 y=Kx+b</a>
+<a class="l2" href="#c5">2.5 校验与报错文案</a>
+<a href="#t">3 TDMS</a>
+<a class="l2" href="#t1">3.1 上位机建文件</a>
+<a class="l2" href="#t2">3.2 07_校验计算</a>
+<a class="l2" href="#t3">3.3 RT 数据保存状态机</a>
+<a class="l2" href="#t4">3.4 筛选保存</a>
+<a href="#z">4 结论：还原到什么程度</a>
+</nav>
+<main>
+
+<h1>线级走读 · XControl 内部 / 系统校准 / TDMS</h1>
+<div class="sub">证据源：Zuehlke AIXML（836 份）+ pylabview BDHb 原始 XML（公式文本）+ lvkit 节点表（未解析调用补名）</div>
+
+<h2 class="sec" id="m">0　方法与证据链</h2>
+<p>“线级”指能看到<b>每个节点的输入来自哪个端子的哪个输出</b>。AIXML 的连线写作 <code>inputs="字段名:源uid.输出名"</code>，我用 <code>uid→节点</code> 反查表把 28691 个端点全部还原成可读形式，例如：</p>
+<pre>[节点] Cluster To Array  cluster←Event Data Node(924)
+[节点] Boolean Array To Number  Boolean array←Cluster To Array(1635)
+[节点] Type Cast  x←Boolean Array To Number(1537), type←0STR(1521)
+[节点] Bundle By Name(APSC有效字1,值)  input cluster←Tunnel(776), APSC有效字1←Cluster To Array(1635), 值←Type Cast(1493)</pre>
+<p>这四行就是“32 个位 → 一个 U16”的全部实现。公式节点（Formula Node）的文本不在 AIXML 里，我另用 <code>readRSRC -x</code> 导出 BDHb 原始 XML，从 <code>&lt;formula&gt;&lt;text&gt;</code> 取出原文。</p>
+<div class="note"><b>三个工具各补一块</b>：AIXML 给连线与分支；BDHb 给公式原文与图形资源；lvkit 补 AIXML 里 <code>target="?"</code> 的未解析调用（校准 VI 里有 21 处）。三者合起来才做到“不靠猜”。</div>
+
+<h2 class="sec" id="x">1　XControl 内部</h2>
+<p>工程里 32 个 XControl（114 个成员 VI）全部遵守同一套“六件套”结构。看懂一个，就看懂了全部。</p>
+
+<h3 id="x1">1.1　六件套模式</h3>
+<table>
+<thead><tr><th>成员</th><th>文件名</th><th>作用</th><th>线级特征</th></tr></thead>
+<tbody>
+<tr><td>数据类型</td><td><code>xx Data.ctl</code></td><td>控件对外的“值”类型</td><td>簇/数组，无逻辑</td></tr>
+<tr><td>显示状态</td><td><code>xx State.ctl</code></td><td><b>界面契约</b>：值 + 位信息 + 触发 + 颜色</td><td>字段树即协议域（见 1.4）</td></tr>
+<tr><td>外观</td><td><code>xx Faced.vi</code></td><td>真正的前面板容器</td><td>While + Event Structure，四帧</td></tr>
+<tr><td>初始化</td><td><code>xx Init.vi</code></td><td>建立控件引用、读初值</td><td>Control Reference + Property</td></tr>
+<tr><td>反初始化</td><td><code>xx unInit.vi</code></td><td>释放引用</td><td>Close Reference</td></tr>
+<tr><td>属性</td><td><code>xx Read.vi</code> / <code>Write.vi</code></td><td>对外读写</td><td>Read=Unbundle，Write=Bundle</td></tr>
+</tbody>
+</table>
+
+<h3 id="x2">1.2　属性读写的数据通路：只有一步</h3>
+<p><code>APSC模拟量 Write.vi</code> 与 <code>APSC有效字1 Write.vi</code> 的完整框图都只有一个节点：</p>
+<pre>[VI] APSC模拟量 Write.vi
+  [控件] Value            type=array{double.数值}
+  [控件] Display State In  type=cluster{array{double}.APSC模拟量(1B)}
+  [节点] Bundle By Name(APSC模拟量(1B))  input cluster←Display State In, APSC模拟量(1B)←Value
+  [控件] Display State Out …</pre>
+<pre>[VI] APSC有效字1 Write.vi
+  [控件] Value            type=array{bool.布尔}
+  [节点] Bundle By Name(APSC有效字1)  input cluster←Display State In, APSC有效字1←Value</pre>
+<p>结论：<b>XControl 的属性写入没有任何算法</b>，只是把值塞进“显示状态簇”的对应字段；真正的渲染由外观 VI 在 Display State Change 帧里完成。这意味着<strong>协议值到界面的映射完全由 State.ctl 的字段名决定</strong>，改字段名等于改协议绑定。</p>
+
+<h3 id="x3">1.3　<code>有效字1 Faced(1B).vi</code> 全帧走读</h3>
+<div class="flow">前面板容器控件：有效字1&lt;RIU4B&gt;（cluster，内含 32 个 bool“单选选项 n”）
+While Loop (uid 217)
+└─ Event Structure (uid 265)
+   ├─ 帧 ""（Timeout）
+   │    输出 Out2 ← 常量 bool=true（复位“有事件”标志），Event Data Node(Type,Time)
+   ├─ 帧 "Data Change"
+   │    仅把隧道透传（外部写入值时，不改界面）
+   ├─ 帧 "有效字1&lt;RIU4B&gt;": Value Change      ★ 核心
+   │    Event Data Node(NewVal) → Cluster To Array → Boolean Array To Number
+   │    → Type Cast(type=空字符串常量 0STR) → U16 数值
+   │    → Bundle By Name(APSC有效字1, 值) 写入 Display State Out
+   │    → Bundle By Name(State Changed?) = true
+   │    → Generate User Event(user event=&lt;有效字触发&gt;, data="有效字触发")
+   └─ 帧 "Display State Change"
+        把 Display State In 的各字段 Bundle 回容器控件（刷新 32 个单选按钮的颜色/文本）</div>
+<p>三个要点：</p>
+<ol>
+<li><b>位→数</b>：32 个布尔合成 1 个 U16（<code>Cluster To Array</code> → <code>Boolean Array To Number</code> → <code>Type Cast</code>，类型由长度 0 的字符串常量声明，这是 LV 的经典 Type Cast 声明法）。</li>
+<li><b>变化即事件</b>：值一变就 <code>Generate User Event</code>，事件名常量是“有效字触发”。主 VI 注册该事件 → 收到即组帧下发，<b>不需要轮询</b>。</li>
+<li><b>只看 Display State</b>：界面是 State 簇的投影，State 就是唯一真相。</li>
+</ol>
+
+<h3 id="x4">1.4　State.ctl 就是“显示契约”（三个实测样本）</h3>
+<table>
+<thead><tr><th>XControl</th><th>State.ctl 字段树</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>APSC运行命令字</td><td><code>值</code>；<code>命令字信息{APS系统运行命令, 命令码, CTL标题}</code>；<code>更新命令码{命令字, 命令码}</code></td><td>当前命令码 + 下拉列表内容 + 待更新命令码（三态）</td></tr>
+<tr><td>APSC上传EVENT数据包</td><td><code>EVENT_data</code></td><td>整帧字符串，直接显示</td></tr>
+<tr><td>APSC上传HMC码</td><td><code>HMC码0数据信息</code>、<code>HMC码1数据信息</code>、<code>HMC码0数据包故障筛选&lt;4B&gt;</code>、<code>HMC码1数据包故障筛选&lt;4B&gt;</code>、<code>HMC码</code>、<code>HMC码数据标识</code></td><td>两套 50 字节位图 + 各自的故障筛选掩码 + 原始数据标识</td></tr>
+</tbody>
+</table>
+<p>故障筛选 <code>&lt;4B&gt;</code> 的存在说明：HMC 控件不只是“显示 400 个位”，还按 4B 帧做<b>掩码筛选</b>（只高亮本帧上报的故障）。</p>
+
+<h3 id="x5">1.5　“界面即协议”的量化证据</h3>
+<div class="grid2">
+<div class="box"><h4>量的规模</h4><ul>
+<li>32 个 XControl / 114 个成员 VI / 146 份 AIXML</li>
+<li>每个位字控件 = 32 个 bool 控件 + 1 个 U16 值</li>
+<li>4B 与 4C 各一套 → 主界面 86 个控件里有 60+ 是 XControl 容器</li>
+</ul></div>
+<div class="box"><h4>代价</h4><ul>
+<li>协议改 1 位 → 改 State.ctl 字段 + Faced 里 32 个控件的顺序</li>
+<li>控件顺序即位顺序，<b>布尔数组顺序错一位就全错</b></li>
+<li>无单元测试，正确性靠“肉眼对报文”</li>
+</ul></div>
+</div>
+
+<h2 class="sec" id="c">2　系统校准</h2>
+
+<h3 id="c1">2.1　入口与页签</h3>
+<p><code>系统校准(APSC).vi</code> 是独立 EXE（生成规范“APSC校准”）的唯一顶层 VI，面板 1187×646。页签由 <code>uint32{AI,DI,AO,DO}</code> 枚举驱动（AI=0、DI=1、AO=2、DO=3），四页各有一套“信号信息表 + 线性拟合表 + 原系数/新系数”。</p>
+
+<h3 id="c2">2.2　内部构件统计（AIXML 实测）</h3>
+<table><thead><tr><th>构件</th><th>数量</th><th>说明</th></tr></thead><tbody>
+<tr><td>节点总数</td><td class="n">1075</td><td>lvkit 统计，单 VI 内规模最大的业务 VI 之一</td></tr>
+<tr><td><code>Lv2g TestResource(APSC).vi</code></td><td class="n">23</td><td>与 RT 侧交换资源（通道配置/系数下发）</td></tr>
+<tr><td><code>Fun Global(APSC).vi</code></td><td class="n">10</td><td>全局变量读写（当前信号、页签、路径）</td></tr>
+<tr><td><b>Formula Node</b></td><td class="n">7</td><td>全部内容为 <code>y =K*x+b;</code></td></tr>
+<tr><td>Open / Close VI Reference</td><td class="n">9 / 9</td><td>动态调用 <code>采集控制\采集控制.vi</code> 取实时采样</td></tr>
+<tr><td>Index Array / Search 1D Array</td><td class="n">89 / 16</td><td>按信号 ID 在表格中定位</td></tr>
+<tr><td>Stacked Sequence</td><td class="n">12</td><td>顺序化“读表→拟合→写回→下发”</td></tr>
+<tr><td>Event Data Node</td><td class="n">28</td><td>按钮/表格编辑事件</td></tr>
+<tr><td>One Button Dialog</td><td class="n">19</td><td>各类校验提示（见 2.5）</td></tr>
+<tr><td>局部变量</td><td class="n">25 类</td><td><code>AI/AO线性拟合表</code>、<code>AI/AO 原系数K/B</code>、<code>AI/AO 新系数K/B</code>、<code>AI/AO线性拟合曲线</code>、<code>AI/DI/AO/DO 信号信息</code></td></tr>
+</tbody></table>
+
+<h3 id="c3">2.3　校准流程（按线级顺序还原）</h3>
+<div class="flow">① 初始化信号信息CTL.vi
+     读 accdb：01 信号总表 / 01 软件配置表 / 02 板卡资源定义
+     → 组“信号信息”数组（软件ID、信号名、板卡号、通道号、单位、传感器 Max/Min、信号100%、原 K/B）
+② 用户选页签（AI/DI/AO/DO）→ 勾选要校准的信号
+     未勾选 → 弹“请选择要校准的信号！”
+③ 表格录入 N 组（标准值, 采样值）；N &lt; 3 时拦截
+     弹“请向表格添加3组参数后再试！”  /  “请输入3组参数后再试！”
+④ 线性拟合.vi（见 2.4）→ 新系数 K（斜率）、B（截距）
+     K/B 非数值 → 弹“新系数K或B无效，请有输入有效的数字！”
+⑤ 用公式节点 y = K*x + b 复算全部样本点 → 生成“拟合后曲线/拟合前曲线”用于肉眼比对
+⑥ 新 K/B 写回：
+     · 局部变量 AI/AO 新系数K/B → 表格
+     · 数据库（软件配置表/校准配置）持久化
+     · Lv2g TestResource(APSC) 下发 RT，让实时值立刻用新系数
+⑦ 板卡/通道越界 → 弹“数据库板卡通道有误！” / “数据库板卡号有误！”</div>
+
+<h3 id="c4">2.4　数学：标准最小二乘 + 一次线性变换</h3>
+<p><code>线性拟合.vi</code> 的线级数据流（全部 16 行，无省略）：</p>
+<pre>[控件] 采样值序列(X)  array{double}
+[控件] 实际值序列(Y)  array{double}
+[节点] Bundle  ← 采样值序列(X), 实际值序列(Y)        （打包成 XY 图数据）
+[调用] NI_AALPro.lvlib:Linear Fit.vi
+         Y←实际值序列(Y), X←采样值序列(X), method←常量 0（最小二乘）
+[节点] Bundle  ← Best Linear Fit(拟合结果), 采样值序列(X)  （画拟合线）
+[节点] Build Array ← 拟合前 Bundle, 拟合后 Bundle
+[控件] 斜率(K)：  截距(B)：  最佳线性拟合值  拟合前/后曲线</pre>
+<p>因此校准数学可以完全确定：</p>
+<pre>对每个通道： (x_i = 采样值, y_i = 实际/标准值), i = 1..N (N ≥ 3)
+K = Σ(x_i-x̄)(y_i-ȳ) / Σ(x_i-x̄)²        B = ȳ - K·x̄
+运行期换算： y = K·x + B      （7 个 Formula Node 原文均为 "y =K*x+b;"）</pre>
+<div class="note"><b>关键判断</b>：这是<b>两点/多点线性标定</b>，不是分段折线也不是查表插值。曲线页显示的只是同一组点的拟合直线，用于人工确认线性度；非线性误差不会被告警 —— 如果现场发现某通道非线性明显，这个校准方式本身无法补偿。</div>
+
+<h3 id="c5">2.5　校验与报错文案（从常量直接解出，共 19 处 Dialog）</h3>
+<table><thead><tr><th>文案</th><th>触发条件</th></tr></thead><tbody>
+<tr><td>请选择要校准的信号！</td><td>未勾选任何行就点“开始/拟合”</td></tr>
+<tr><td>请向表格添加3组参数后再试！</td><td>样本数 &lt; 3（表格行不足）</td></tr>
+<tr><td>请输入3组参数后再试！</td><td>行存在但有效值不足 3 组</td></tr>
+<tr><td>新系数K或B无效，请有输入有效的数字！</td><td>K/B 为 NaN 或空</td></tr>
+<tr><td>数据库板卡号有误！</td><td>板卡号不在 <code>02 板卡资源定义</code></td></tr>
+<tr><td>数据库板卡通道有误！</td><td>通道号超出该板卡量程</td></tr>
+<tr><td>NaN / %f / %.3f / NULL</td><td>表格显示与格式化常量（3 位小数、空值显示 NULL）</td></tr>
+</tbody></table>
+
+<h2 class="sec" id="t">3　TDMS</h2>
+
+<h3 id="t1">3.1　上位机侧：<code>01_Create TDMS file.vi</code></h3>
+<p>线级扫描（22 个常量，无子VI）还原出完整的文件结构：</p>
+<table><thead><tr><th>层级</th><th>实测值</th></tr></thead><tbody>
+<tr><td>文件名</td><td><code>[RIU%s]%s，%02d）.tdms</code>；时间戳格式 <code>%Y_%m_%d_%Hh%Mm%Ss</code>；根目录常量 <code>D:\</code>；后缀 <code>.tdms</code></td></tr>
+<tr><td>文件属性</td><td><code>APSC与RIU通信数据</code>（描述）</td></tr>
+<tr><td>组（Group）</td><td><code>RIU4B接收值</code>、<code>RIU4C接收值</code>（字符串数组）</td></tr>
+<tr><td>通道（Channel）</td><td>按信号批量建：每个信号一个通道，属性写 <code>传感器Min</code> / <code>传感器Max</code> / <code>信号100%</code></td></tr>
+<tr><td>特殊通道</td><td><code>Event数据包</code>、<code>控制器总线数据缓存</code>（整帧字符串落盘，便于事后重放）</td></tr>
+<tr><td>打开模式</td><td><code>uint16{open, open or create, create, replace}</code> = 3（replace）；数据格式 <code>{1.0, 2.0}</code> 选 1.0</td></tr>
+</tbody></table>
+<div class="note"><b>设计意图</b>：既存“按信号的物理量通道”，又存“整帧原始字符串”。前者便于画曲线，后者便于事后用同一套解析表重算 —— 这是排障期最值钱的一条设计。</div>
+
+<h3 id="t2">3.2　<code>07_校验计算.vi</code>：双校验，不是 CRC</h3>
+<p>完整 33 行线级结构（无省略）：</p>
+<div class="flow">输入：&lt;4B&gt;EVENT data_out（string，128 字节）
+① String Subset(offset=0, length=127) → String To Byte Array → Add Array Elements → 字节和
+   与常量 0 比较：Equal To 0?  →  (和 mod 256) 必须为 0
+② String Subset(offset=0, length=128) → String To Byte Array
+   → For Loop + Case Structure + Exclusive Or（逐字节异或，经移位寄存器）
+   最终与 0 比较：Equal To 0?  →  异或结果必须为 0
+③ And(①, ②) → 校验（bool）</div>
+<p>即帧尾两个字节分别满足 <b>Σbyte ≡ 0 (mod 256)</b> 与 <b>⊕byte = 0</b>。两式同时成立才判帧有效。这也解释了前面 §9.1 的“校验和1/校验和2”，而不是 CRC16。</p>
+
+<h3 id="t3">3.3　RT 侧：<code>数据保存.vi</code>（NI TDMS Logging 模板状态机）</h3>
+<p>条件帧枚举直接暴露了它由 NI 范例改造而来：</p>
+<div class="flow">"Initialize" → "Start Logging" → "Logging" → "Add Tag" → "Stop Logging" → "Exit"
+（另留 "---Copy This Frame---" 模板注释帧，未删）</div>
+<table><thead><tr><th>实测项</th><th>值</th></tr></thead><tbody>
+<tr><td>文件名</td><td><code>[%s%s].tdms</code>，路径取 INI <code>数据存储路径</code>（<code>C:\TestData</code> 或 <code>E:\下位机数据</code>）</td></tr>
+<tr><td>Tag 字段</td><td><code>试验名称</code>、<code>试验时间</code>、<code>操作人员</code>、<code>实验说明</code>（4 项，Add Tag 帧写入）</td></tr>
+<tr><td>其它属性</td><td><code>时间标签</code>、<code>系统信息</code>、<code>目标机名称</code>、<code>Tag</code></td></tr>
+<tr><td>数据组织</td><td><code>decimated / interleaved</code> 选 1（交错），通道数组 + 新数据数组</td></tr>
+<tr><td>并发</td><td><code>03.Enqueue Message</code> / <code>03.Dequeue Message</code> 各 1 次；错误码 <code>999..</code> 分支处理</td></tr>
+<tr><td>板卡配置</td><td>调用 <code>LV2G PXI AICfg/DICfg/DOCfg/AOCfg.vi</code> 各 1 次取通道表</td></tr>
+<tr><td>日志</td><td><code>LOG 循环接收到无效的消息字符串：%s。</code></td></tr>
+</tbody></table>
+
+<h3 id="t4">3.4　<code>筛选保存数据.vi</code>：按“保存=Y”挑通道</h3>
+<p>线级骨架是 <b>5 组并行的 While Loop + Case Structure</b>（5 个 While、5 个 Case，共 5 次 <code>False</code>/<code>True</code> 分支、各 1 次），另外调用 <code>LV2G PXI AICfg / DICfg / DOCfg / AOCfg.vi</code> 各 1 次（合计 4 次）取四类通道表；用字符串常量 <code>Y</code> 与配置里的“保存”列比对（10 次 <code>int32=1</code>、5 次 <code>int32=0</code> 作为真/假分支初值）。<br>这正好对上 CSV/数据库里的 <b>“保存”列</b>：只有标 Y 的通道进 TDMS，其余仅上屏不落盘 —— 这也是长时间试验能把文件控制在可用大小的原因。</p>
+
+<h2 class="sec" id="z">4　结论：还原到什么程度</h2>
+<table><thead><tr><th>模块</th><th>走读深度</th><th>是否还有黑盒</th></tr></thead><tbody>
+<tr><td>XControl（32 个 / 114 VI）</td><td><b>结构级 + 关键线级</b>：六件套模式、写属性单步 Bundle、Faced 四帧、位→U16→用户事件链路、State 契约全部确定</td><td>仅剩“各控件 32 个布尔的具体排列顺序”（需逐控件看 Faced 前面板，AIXML 不含控件顺序）</td></tr>
+<tr><td>系统校准</td><td><b>算法级闭环</b>：最小二乘线性拟合 + <code>y=Kx+b</code>，流程 7 步、19 处校验文案、25 类局部变量全部落地</td><td>剩 <code>Lv2g TestResource(APSC).vi</code> 内部的下发报文格式（属 TCP 资源协议，需另走读）</td></tr>
+<tr><td>TDMS</td><td><b>线级闭环</b>：建文件（组/通道/属性/命名）、双校验算法（逐条节点）、RT 状态机 6 帧、筛选标志 Y</td><td>无；仅文件头 <code>文件头信息存储.vi</code> 的簇字段映射未逐字段展开</td></tr>
+</tbody></table>
+<div class="note"><b>回答“搞完没有”</b>：XControl 内部、校准、TDMS 三条线的<b>算法与数据流已 100% 可复述、可重写</b>；剩下的黑盒只有两处且都很小：① 各 XControl 布尔控件的物理排列顺序（纯界面细节，看 Faced 前面板即可）；② <code>Lv2g TestResource(APSC).vi</code> 的 TCP 资源报文格式。这两处不影响“理解项目”，但会影响“像素级复刻界面”和“脱离原 RT 运行”。</div>
+
+<footer>证据文件：<code>14_AIXML\</code>（836 份，含上述 VI）；公式原文来自 <code>cal_BDHb.xml</code>；未解析调用名由 <code>01_VI清单.csv</code>/<code>nodes</code> 补全。</footer>
+</main>
+</div>
+</body>
+</html>

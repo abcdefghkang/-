@@ -1,0 +1,12 @@
+<VI _name="ADO Command Get Integer Parameter Value.vi" description="">
+  <Control _name="ADODB.Parameters" type="ref{ActiveX}" uid="14" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:14.value" />
+  <Indicator _name="ADODB.Parameters" type="ref{ActiveX}" uid="22" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:357.reference out" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="6" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:6.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="11" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:199.error out" />
+  <Control _name="Index" type="int32" uid="85" uid_parent="root" value="0" conIdx="10" connection="recommended" outputs="value:85.value" />
+  <Indicator _name="Integer" type="int32" uid="96" uid_parent="root" value="0" conIdx="2" connection="recommended" inputs="value:199.data" />
+  <Constant type="int32" uid="221" uid_parent="root" value="0" outputs="value:221.value" />
+  <Node _name="Invoke Node" uid="357" uid_parent="root" target="Item" type="{ActiveX}" inputs="reference:14.value,error in (no error):6.value,Index:85.value" outputs="reference out:357.reference out,error out:357.error out,Item:357.Item" />
+  <Node _name="Property Node" uid="152" uid_parent="root" fields="read+Value" type="{ActiveX}" outputs="error out:152.error out,Value:152.Value" inputs="reference:357.Item,error in (no error):357.error out" />
+  <Node _name="Variant To Data" uid="199" uid_parent="root" outputs="error out:199.error out,data:199.data" inputs="error in:152.error out,Variant:152.Value,type:221.value" />
+</VI>

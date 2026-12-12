@@ -1,0 +1,54 @@
+<VI _name="初始化信号信息CTL.vi" description="">
+  <Constant _name="AI–≈∫≈–≈œ¢" type="ref{LV.Cluster}{cluster{uint16.–≈∫≈√˚≥∆,uint16.–≈∫≈ID,string.≤Œ ˝∑∂Œß,string.∞Âø®Õ®µ¿,string.∂œµ„∞Â∫≈,string.…Ë±∏¡¨Ω”∆˜}}" uid="422" uid_parent="root" value="" outputs="value:422.value" />
+  <Control _name="–≈∫≈–≈œ¢" type="ref{LV.Cluster}{cluster{uint16.–≈∫≈√˚≥∆,uint16.–≈∫≈ID,string.≤Œ ˝∑∂Œß,string.∞Âø®Õ®µ¿,string.∂œµ„∞Â∫≈,string.…Ë±∏¡¨Ω”∆˜}}" uid="682" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:682.value" />
+  <Structure _name="For Loop" uid="43" uid_parent="root" count="43.value" maxin="" maxout="">
+    <Structure _name="Case Structure" uid="66" uid_parent="43" selectin="43.value">
+      <Tunnel _id="In1" uid="74" uid_parent="66" inputs="value:49.value" />
+      <CaseFrame selector="0" uid="2384" uid_parent="66" selectout="">
+        <Tunnel _id="In1" uid="2395" uid_parent="2384" outputs="value:2395.value" />
+        <Constant _name="–≈∫≈ID" type="ref{LV.Ring}{uint16}" uid="2569" uid_parent="2384" value="" outputs="value:2569.value" />
+        <Constant type="string" uid="2558" uid_parent="2384" value="ÐÅºÅÃû³Æ" outputs="value:2558.value" />
+        <Control _name="–≈∫≈√˚≥∆" type="array{string}" uid="2402" uid_parent="2384" value="[]" conIdx="5" connection="recommended" outputs="value:2402.value" />
+        <Constant _name="œ¬¿≠¡–±ÌŒƒ±æ.◊÷ÃÂ\3A¥÷ÃÂ" type="bool" uid="2548" uid_parent="2384" value="true" outputs="value:2548.value" />
+        <Constant type="string" uid="2537" uid_parent="2384" value="¿¬Ìå_GB2312" outputs="value:2537.value" />
+        <Constant _name="œ¬¿≠¡–±ÌŒƒ±æ.◊÷ÃÂ\3A◊÷∫≈" type="uint32" uid="2525" uid_parent="2384" value="24" outputs="value:2525.value" />
+        <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="558" uid_parent="2384" value="0" outputs="value:558.value" />
+        <Node _name="Property Node" uid="2445" uid_parent="2384" fields="write+RingText.FontBold,write+RingText.FontName,write+RingText.FontSize,write+Strings [],write+Disabled" type="{LV.Ring}" inputs="reference:2488.*(type *) &amp;x,RingText.FontBold:2548.value,RingText.FontName:2537.value,RingText.FontSize:2525.value,Strings []:2499.appended array,Disabled:558.value" outputs="reference out:2445.reference out" />
+        <Node _name="Type Cast" uid="2488" uid_parent="2384" outputs="*(type *) &amp;x:2488.*(type *) &amp;x" inputs="x:2395.value,type:2569.value" />
+        <Node _name="Build Array" uid="2499" uid_parent="2384" outputs="appended array:2499.appended array" inputs="element:2558.value,array:2402.value" />
+        <Node _name="Close Reference" uid="2511" uid_parent="2384" inputs="reference:2445.reference out" />
+      </CaseFrame>
+      <CaseFrame selector="1" uid="82" uid_parent="66" selectout="">
+        <Tunnel _id="In1" uid="77" uid_parent="82" outputs="value:77.value" />
+        <Constant _name="–≈∫≈ID" type="ref{LV.Ring}{uint16}" uid="91" uid_parent="82" value="" outputs="value:91.value" />
+        <Constant type="string" uid="188" uid_parent="82" value="ÐÅºÅID" outputs="value:188.value" />
+        <Control _name="–≈∫≈ID" type="array{string}" uid="196" uid_parent="82" value="[]" conIdx="7" connection="recommended" outputs="value:196.value" />
+        <Constant _name="œ¬¿≠¡–±ÌŒƒ±æ.◊÷ÃÂ\3A¥÷ÃÂ" type="bool" uid="2123" uid_parent="82" value="true" outputs="value:2123.value" />
+        <Constant type="string" uid="2235" uid_parent="82" value="¿¬Ìå_GB2312" outputs="value:2235.value" />
+        <Constant _name="œ¬¿≠¡–±ÌŒƒ±æ.◊÷ÃÂ\3A◊÷∫≈" type="uint32" uid="2297" uid_parent="82" value="24" outputs="value:2297.value" />
+        <Node _name="Property Node" uid="231" uid_parent="82" fields="write+RingText.FontBold,write+RingText.FontName,write+RingText.FontSize,write+Strings []" type="{LV.Ring}" inputs="reference:260.*(type *) &amp;x,RingText.FontBold:2123.value,RingText.FontName:2235.value,RingText.FontSize:2297.value,Strings []:271.appended array" outputs="reference out:231.reference out" />
+        <Node _name="Type Cast" uid="260" uid_parent="82" outputs="*(type *) &amp;x:260.*(type *) &amp;x" inputs="x:77.value,type:91.value" />
+        <Node _name="Build Array" uid="271" uid_parent="82" outputs="appended array:271.appended array" inputs="element:188.value,array:196.value" />
+        <Node _name="Close Reference" uid="700" uid_parent="82" inputs="reference:231.reference out" />
+      </CaseFrame>
+      <CaseFrame selector="2\2C Default" uid="721" uid_parent="66" selectout="">
+        <Tunnel _id="In1" uid="728" uid_parent="721" outputs="value:728.value" />
+        <Constant type="string" uid="898" uid_parent="721" value="NULL" outputs="value:898.value" />
+        <Constant _name="œ¬¿≠¡–±ÌŒƒ±æ.◊÷ÃÂ\3A¥÷ÃÂ" type="bool" uid="888" uid_parent="721" value="true" outputs="value:888.value" />
+        <Constant type="string" uid="877" uid_parent="721" value="¿¬Ìå_GB2312" outputs="value:877.value" />
+        <Constant _name="œ¬¿≠¡–±ÌŒƒ±æ.◊÷ÃÂ\3A◊÷∫≈" type="uint32" uid="865" uid_parent="721" value="24" outputs="value:865.value" />
+        <Constant _name="≤Œ ˝∑∂Œß" type="ref{LV.String}" uid="980" uid_parent="721" value="" outputs="value:980.value" />
+        <Node _name="Property Node" uid="785" uid_parent="721" fields="write+Text.Font\3ABold,write+Text.FontName,write+Text.FontSize,write+Value" type="{LV.String}" inputs="reference:828.*(type *) &amp;x,Text.Font\3ABold:888.value,Text.FontName:877.value,Text.FontSize:865.value,Value:898.value" outputs="reference out:785.reference out" />
+        <Node _name="Type Cast" uid="828" uid_parent="721" inputs="x:728.value,type:980.value" outputs="*(type *) &amp;x:828.*(type *) &amp;x" />
+        <Node _name="Close Reference" uid="851" uid_parent="721" inputs="reference:785.reference out" />
+      </CaseFrame>
+    </Structure>
+    <Tunnel _id="In1" uid="49" uid_parent="43" mode="index" inputs="value:451.Controls[]" outputs="value:49.value" />
+  </Structure>
+  <Node _name="Type Cast" uid="439" uid_parent="root" inputs="x:682.value,type:422.value" outputs="*(type *) &amp;x:439.*(type *) &amp;x" />
+  <Node _name="Property Node" uid="451" uid_parent="root" fields="read+Controls[]" type="{LV.Cluster}" outputs="Controls[]:451.Controls[]" inputs="reference:439.*(type *) &amp;x" />
+  <!-- vi2aixml: constant 422: value of type Refnum.LVObjCtl not decoded -->
+  <!-- vi2aixml: constant 2569: value of type Refnum.LVObjCtl not decoded -->
+  <!-- vi2aixml: constant 91: value of type Refnum.LVObjCtl not decoded -->
+  <!-- vi2aixml: constant 980: value of type Refnum.LVObjCtl not decoded -->
+</VI>

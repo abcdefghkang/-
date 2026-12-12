@@ -1,0 +1,72 @@
+<VI _name="DI Member.Val Init.vi" description="">
+  <Constant type="ref{LV.Boolean}" uid="133" uid_parent="root" value="" outputs="value:133.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="219" uid_parent="root" value="%u" outputs="value:219.value" />
+  <Constant _name="ƒ¨»œ÷µ 1" type="uint32" uid="231" uid_parent="root" value="0" outputs="value:231.value" />
+  <Constant _name="≤º∂˚Œƒ±æ.µ˜’˚" type="uint16{Left,Center,Right}" uid="359" uid_parent="root" value="1" outputs="value:359.value" />
+  <Constant type="bool" uid="373" uid_parent="root" value="false" outputs="value:373.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="422" uid_parent="root" value="%u" outputs="value:422.value" />
+  <Constant _name="ƒ¨»œ÷µ 1" type="uint32" uid="434" uid_parent="root" value="0" outputs="value:434.value" />
+  <Control _name="Control ‰»Î" type="ref{LV.Control}" uid="624" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:624.value" />
+  <Control _name="µ•Œª[0]" type="cluster{string.µ•Œª[0]:÷µ,string.µ•Œª[0]:µ˜’˚,string.µ•Œª[0]:◊÷ÃÂ◊÷∫≈,string.µ•Œª[0]:øÿº˛∏ﬂ∂»,string.µ•Œª[0]:øÿº˛øÌ∂»}" uid="650" uid_parent="root" value="[,,,,]" conIdx="9" connection="recommended" outputs="value:650.value" />
+  <Control _name="–≈∫≈÷µ" type="cluster{string.–≈∫≈÷µ:µ˜’˚,string.–≈∫≈÷µ:◊÷ÃÂ◊÷∫≈,string.–≈∫≈÷µ:æ´∂»,string.–≈∫≈÷µ:∏ﬂ∂»,string.–≈∫≈÷µ:øÌ∂»,string.–≈∫≈÷µ:Ω˚”√}" uid="722" uid_parent="root" value="[,,,,,]" conIdx="5" connection="recommended" outputs="value:722.value" />
+  <Control _name="µ•Œª[1]" type="cluster{string.µ•Œª[1]:÷µ,string.µ•Œª[1]:µ˜’˚,string.µ•Œª[1]:◊÷ÃÂ◊÷∫≈,string.µ•Œª[1]:øÿº˛∏ﬂ∂»,string.µ•Œª[1]:øÿº˛øÌ∂»}" uid="788" uid_parent="root" value="[,,,,]" conIdx="11" connection="recommended" outputs="value:788.value" />
+  <Node _name="To More Specific Class" uid="113" uid_parent="root" inputs="target class:133.value,reference:624.value" outputs="specific class reference:113.specific class reference" />
+  <Node _name="Property Node" uid="153" uid_parent="root" fields="write+Strings [4]" type="{LV.Boolean}" inputs="reference:455.value,Strings [4]:175.appended array" outputs="reference out:153.reference out" />
+  <Node _name="Build Array" uid="175" uid_parent="root" inputs="element:1553.µ•Œª[0]\3A÷µ,element:1625.µ•Œª[1]\3A÷µ" outputs="appended array:175.appended array" />
+  <Node _name="Scan From String" uid="187" uid_parent="root" inputs="format string:219.value,input string:947.–≈∫≈÷µ\3A∏ﬂ∂»,default value 1:231.value" outputs="error out:187.error out,output 1:187.output 1" />
+  <Structure _name="Case Structure" uid="240" uid_parent="root" selectin="187.error out">
+    <Tunnel _id="In1" uid="247" uid_parent="240" inputs="value:311.reference out" />
+    <Tunnel _id="In2" uid="257" uid_parent="240" inputs="value:187.output 1" />
+    <CaseFrame selector="No Error" uid="264" uid_parent="240" selectout="">
+      <Tunnel _id="In1" uid="250" uid_parent="264" outputs="value:250.value" />
+      <Tunnel _id="Out1" uid="255" uid_parent="264" inputs="value:270.reference out" />
+      <Tunnel _id="In2" uid="260" uid_parent="264" outputs="value:260.value" />
+      <Node _name="Property Node" uid="270" uid_parent="264" fields="write+Height" type="{LV.Boolean}" inputs="reference:250.value,Height:260.value" outputs="reference out:270.reference out" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="301" uid_parent="240" selectout="">
+      <Tunnel _id="In1" uid="251" uid_parent="301" outputs="value:251.value" />
+      <Tunnel _id="Out1" uid="256" uid_parent="301" inputs="value:251.value" />
+      <Tunnel _id="In2" uid="261" uid_parent="301" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="252" uid_parent="240" outputs="value:252.value" />
+  </Structure>
+  <Node _name="Property Node" uid="311" uid_parent="root" fields="write+Value" type="{LV.Boolean}" inputs="reference:1052.value,Value:373.value" outputs="reference out:311.reference out" />
+  <Node _name="Property Node" uid="333" uid_parent="root" fields="write+BoolText.Justify" type="{LV.Boolean}" inputs="reference:153.reference out,BoolText.Justify:359.value" outputs="reference out:333.reference out" />
+  <Node _name="Close Reference" uid="379" uid_parent="root" inputs="reference:333.reference out" />
+  <Node _name="Scan From String" uid="390" uid_parent="root" inputs="format string:422.value,input string:947.–≈∫≈÷µ\3AøÌ∂»,default value 1:434.value" outputs="error out:390.error out,output 1:390.output 1" />
+  <Structure _name="Case Structure" uid="443" uid_parent="root" selectin="390.error out">
+    <Tunnel _id="In1" uid="450" uid_parent="443" inputs="value:252.value" />
+    <Tunnel _id="In2" uid="460" uid_parent="443" inputs="value:390.output 1" />
+    <CaseFrame selector="No Error" uid="467" uid_parent="443" selectout="">
+      <Tunnel _id="In1" uid="453" uid_parent="467" outputs="value:453.value" />
+      <Tunnel _id="Out1" uid="458" uid_parent="467" inputs="value:473.reference out" />
+      <Tunnel _id="In2" uid="463" uid_parent="467" outputs="value:463.value" />
+      <Node _name="Property Node" uid="473" uid_parent="467" fields="write+Width" type="{LV.Boolean}" inputs="reference:453.value,Width:463.value" outputs="reference out:473.reference out" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="504" uid_parent="443" selectout="">
+      <Tunnel _id="In1" uid="454" uid_parent="504" outputs="value:454.value" />
+      <Tunnel _id="Out1" uid="459" uid_parent="504" inputs="value:454.value" />
+      <Tunnel _id="In2" uid="464" uid_parent="504" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="455" uid_parent="443" outputs="value:455.value" />
+  </Structure>
+  <Node _name="Unbundle By Name" uid="947" uid_parent="root" fields="–≈∫≈÷µ\3A∏ﬂ∂»,–≈∫≈÷µ\3AøÌ∂»" outputs="–≈∫≈÷µ\3A∏ﬂ∂»:947.–≈∫≈÷µ\3A∏ﬂ∂»,–≈∫≈÷µ\3AøÌ∂»:947.–≈∫≈÷µ\3AøÌ∂»" inputs="input cluster:722.value" />
+  <Node _name="Unbundle By Name" uid="1553" uid_parent="root" fields="µ•Œª[0]\3A÷µ" outputs="µ•Œª[0]\3A÷µ:1553.µ•Œª[0]\3A÷µ" inputs="input cluster:650.value" />
+  <Node _name="Unbundle By Name" uid="1625" uid_parent="root" fields="µ•Œª[1]\3A÷µ" outputs="µ•Œª[1]\3A÷µ:1625.µ•Œª[1]\3A÷µ" inputs="input cluster:788.value" />
+  <Node _name="Diagram Disable Structure" uid="612" uid_parent="root">
+    <Diagram selector=" Disabled " uid="1022" uid_parent="612">
+      <Tunnel _id="Out1" uid="1050" uid_parent="1022" inputs="value:55.reference out" />
+      <Tunnel _id="In1" uid="1064" uid_parent="1022" outputs="value:1064.value" />
+      <Constant _name="±Í ∂∑˚√˚" type="string" uid="46" uid_parent="1022" value="CtrlType" outputs="value:46.value" />
+      <Constant _name="±Í ∂∑˚√˚" type="string" uid="144" uid_parent="1022" value="Value" outputs="value:144.value" />
+      <Node _name="Invoke Node" uid="55" uid_parent="1022" target="Tag.Set Tag" type="{LV.Boolean}" inputs="reference:1064.value,TagName:46.value,Value:144.value" outputs="reference out:55.reference out" />
+    </Diagram>
+    <Diagram selector=" Enabled " uid="1028" uid_parent="612">
+      <Tunnel _id="Out1" uid="1051" uid_parent="1028" inputs="value:1065.value" />
+      <Tunnel _id="In1" uid="1065" uid_parent="1028" outputs="value:1065.value" />
+    </Diagram>
+    <Tunnel _id="Out1" uid="1052" uid_parent="612" outputs="value:1052.value" />
+    <Tunnel _id="In1" uid="1066" uid_parent="612" inputs="value:113.specific class reference" />
+  </Node>
+  <!-- vi2aixml: constant 133: value of type Refnum.LVObjCtl not decoded -->
+</VI>

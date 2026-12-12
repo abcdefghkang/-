@@ -1,0 +1,148 @@
+<VI _name="Generate CSV File(AO).vi" description="">
+  <Control _name="CSV Path" type="path" uid="2110" uid_parent="root" value="C:\\TestConfigFile\\AO Config.csv" outputs="value:2110.value" />
+  <Constant _name="delimiter (\\t)" type="string" uid="3650" uid_parent="root" value="\2C" outputs="value:3650.value" />
+  <Constant _name="ÃÌº”µƒ ˝◊È" type="array{string. }" uid="1998" uid_parent="root" value="[ÐòºÅ,ÐÅºÅID,ÐÅºÅÃû³Æ,µ¥Î»,°å¿¨ºÅ,Í¨µÀºÅ,AIMax,AIMin,´«¸ÐÆ÷Max,´«¸ÐÆ÷Min,Ð£×¼K,Ð£×¼B,Gk,Gb,Kk,Bb,ÐÅºÅ100%,²ÎÊýÃû,¹«Ê½]" outputs="value:1998.value" />
+  <Constant _name="µ•Œª" type="string" uid="819" uid_parent="root" value="" outputs="value:819.value" />
+  <Constant _name="AIMax" type="string" uid="1718" uid_parent="root" value="1" outputs="value:1718.value" />
+  <Constant _name="AIMin" type="string" uid="2046" uid_parent="root" value="0" outputs="value:2046.value" />
+  <Constant _name="¥´∏–∆˜Max" type="string" uid="2495" uid_parent="root" value="1" outputs="value:2495.value" />
+  <Constant _name="¥´∏–∆˜Min" type="string" uid="2613" uid_parent="root" value="0" outputs="value:2613.value" />
+  <Constant _name="–£◊ºK" type="string" uid="2831" uid_parent="root" value="1" outputs="value:2831.value" />
+  <Constant _name="–£◊ºB" type="string" uid="2857" uid_parent="root" value="0" outputs="value:2857.value" />
+  <Constant _name="Gk" type="string" uid="3097" uid_parent="root" value="1" outputs="value:3097.value" />
+  <Constant _name="Gb" type="string" uid="3204" uid_parent="root" value="0" outputs="value:3204.value" />
+  <Constant _name="Kk" type="string" uid="1666" uid_parent="root" value="1" outputs="value:1666.value" />
+  <Constant _name="–≈∫≈√˚≥∆" type="string" uid="1182" uid_parent="root" value="" outputs="value:1182.value" />
+  <Indicator _name="◊™÷√µƒ ˝◊È" type="array.2{string.◊÷∑˚¥Æ}" uid="1129" uid_parent="root" value="[]" inputs="value:9691.appended array" />
+  <Constant _name="Bb" type="string" uid="701" uid_parent="root" value="0" outputs="value:701.value" />
+  <Constant _name="–≈∫≈100%" type="string" uid="973" uid_parent="root" value="" outputs="value:973.value" />
+  <Constant _name="Action" type="uint16{Read Buffer,Update Buffer}" uid="2286" uid_parent="root" value="0" outputs="value:2286.value" />
+  <Constant _name="≤Œ ˝√˚" type="string" uid="918" uid_parent="root" value="" outputs="value:918.value" />
+  <Constant _name="π´ Ω" type="string" uid="946" uid_parent="root" value="" outputs="value:946.value" />
+  <Node _name="Unbundle By Name" uid="9416" uid_parent="root" fields="∞Âø®∫≈,∞Âø®◊ ‘¥ ˝" outputs="∞Âø®∫≈:9416.∞Âø®∫≈,∞Âø®◊ ‘¥ ˝:9416.∞Âø®◊ ‘¥ ˝" inputs="input cluster:986.?" />
+  <Node _name="Add Array Elements" uid="9431" uid_parent="root" outputs="sum:9431.sum" inputs="numeric array:9416.∞Âø®◊ ‘¥ ˝" />
+  <Structure _name="For Loop" uid="9465" uid_parent="root" count="" maxin="" maxout="">
+    <Node _name="Replace Array Subset" uid="11267" uid_parent="9465" inputs="array:2015.value,new element/subarray:908.value,index:2084.value" outputs="output array:11267.output array" />
+    <Node _name="Replace Array Subset" uid="1572" uid_parent="9465" inputs="array:1548.value,new element/subarray:5989.value,index:2084.value" outputs="output array:1572.output array" />
+    <Node _name="Replace Array Subset" uid="844" uid_parent="9465" inputs="array:835.value,new element/subarray:958.value,index:2084.value" outputs="output array:844.output array" />
+    <Node _name="Replace Array Subset" uid="1904" uid_parent="9465" inputs="array:1894.value,new element/subarray:1961.value,index:2084.value" outputs="output array:1904.output array" />
+    <Node _name="Replace Array Subset" uid="1986" uid_parent="9465" inputs="array:1976.value,new element/subarray:1258.value,index:2084.value" outputs="output array:1986.output array" />
+    <Node _name="Replace Array Subset" uid="2452" uid_parent="9465" inputs="array:2443.value,new element/subarray:1426.value,index:2084.value" outputs="output array:2452.output array" />
+    <Node _name="Replace Array Subset" uid="2569" uid_parent="9465" inputs="array:2560.value,new element/subarray:1449.value,index:2084.value" outputs="output array:2569.output array" />
+    <Node _name="Replace Array Subset" uid="2767" uid_parent="9465" inputs="array:2749.value,new element/subarray:1481.value,index:2084.value" outputs="output array:2767.output array" />
+    <Node _name="Replace Array Subset" uid="2785" uid_parent="9465" inputs="array:2763.value,new element/subarray:1509.value,index:2084.value" outputs="output array:2785.output array" />
+    <Node _name="Replace Array Subset" uid="3054" uid_parent="9465" inputs="array:3045.value,new element/subarray:1745.value,index:2084.value" outputs="output array:3054.output array" />
+    <Node _name="Replace Array Subset" uid="3161" uid_parent="9465" inputs="array:3152.value,new element/subarray:1831.value,index:2084.value" outputs="output array:3161.output array" />
+    <Node _name="Replace Array Subset" uid="1617" uid_parent="9465" inputs="array:1608.value,new element/subarray:1865.value,index:2084.value" outputs="output array:1617.output array" />
+    <Node _name="Replace Array Subset" uid="1322" uid_parent="9465" inputs="array:1300.value,new element/subarray:1457.value,index:2084.value" outputs="output array:1322.output array" />
+    <Node _name="Replace Array Subset" uid="1392" uid_parent="9465" inputs="array:1348.value,new element/subarray:1753.value,index:2084.value" outputs="output array:1392.output array" />
+    <Node _name="Replace Array Subset" uid="820" uid_parent="9465" inputs="array:793.value,new element/subarray:1777.value,index:2084.value" outputs="output array:820.output array" />
+    <Node _name="Replace Array Subset" uid="858" uid_parent="9465" inputs="array:813.value,new element/subarray:2192.value,index:2084.value" outputs="output array:858.output array" />
+    <Tunnel _id="In1" uid="1457" uid_parent="9465" mode="index" inputs="value:332.Bb(Str)" outputs="value:1457.value" />
+    <Tunnel _id="In2" uid="5989" uid_parent="9465" mode="index" inputs="value:332.»Ìº˛ID" outputs="value:5989.value" />
+    <Tunnel _id="In3" uid="908" uid_parent="9465" mode="index" inputs="value:332.–≈∫≈√˚≥∆" outputs="value:908.value" />
+    <Tunnel _id="In4" uid="958" uid_parent="9465" mode="index" inputs="value:332.µ•Œª" outputs="value:958.value" />
+    <Tunnel _id="In5" uid="1961" uid_parent="9465" mode="index" inputs="value:332.AImax(Str)" outputs="value:1961.value" />
+    <Tunnel _id="In6" uid="1258" uid_parent="9465" mode="index" inputs="value:332.AImin(Str)" outputs="value:1258.value" />
+    <Tunnel _id="In7" uid="1426" uid_parent="9465" mode="index" inputs="value:332.¥´∏–∆˜max(Str)" outputs="value:1426.value" />
+    <Tunnel _id="In8" uid="1449" uid_parent="9465" mode="index" inputs="value:332.¥´∏–∆˜min(Str)" outputs="value:1449.value" />
+    <Tunnel _id="In9" uid="1481" uid_parent="9465" mode="index" inputs="value:332.–£◊ºœµ ˝K(Str)" outputs="value:1481.value" />
+    <Tunnel _id="In10" uid="1509" uid_parent="9465" mode="index" inputs="value:332.–£◊ºœµ ˝B(Str)" outputs="value:1509.value" />
+    <Tunnel _id="In11" uid="1745" uid_parent="9465" mode="index" inputs="value:332.Gk(Str)" outputs="value:1745.value" />
+    <Tunnel _id="In12" uid="1831" uid_parent="9465" mode="index" inputs="value:332.Gb(Str)" outputs="value:1831.value" />
+    <Tunnel _id="In13" uid="1865" uid_parent="9465" mode="index" inputs="value:332.Kk(Str)" outputs="value:1865.value" />
+    <Tunnel _id="In14" uid="1753" uid_parent="9465" mode="index" inputs="value:332.–≈∫≈100%(Str)" outputs="value:1753.value" />
+    <Tunnel _id="In15" uid="1777" uid_parent="9465" mode="index" inputs="value:332.≤Œ ˝¥˙∫≈" outputs="value:1777.value" />
+    <Tunnel _id="In16" uid="2084" uid_parent="9465" mode="index" inputs="value:332.ª∫≥ÂÀ˜“˝_I32" outputs="value:2084.value" />
+    <Tunnel _id="In17" uid="2192" uid_parent="9465" mode="index" inputs="value:332.π´ Ω" outputs="value:2192.value" />
+    <ShiftReg uid="2008" uid_parent="9465">
+      <Left uid="2015" uid_parent="2008" inputs="value:1004.initialized array" outputs="value:2015.value" />
+      <Right uid="7678" uid_parent="2008" outputs="value:7678.value" inputs="value:11267.output array" />
+    </ShiftReg>
+    <ShiftReg uid="971" uid_parent="9465">
+      <Left uid="1548" uid_parent="971" inputs="value:2044.AI_%d" outputs="value:1548.value" />
+      <Right uid="5942" uid_parent="971" outputs="value:5942.value" inputs="value:1572.output array" />
+    </ShiftReg>
+    <ShiftReg uid="830" uid_parent="9465">
+      <Left uid="835" uid_parent="830" inputs="value:379.initialized array" outputs="value:835.value" />
+      <Right uid="832" uid_parent="830" outputs="value:832.value" inputs="value:844.output array" />
+    </ShiftReg>
+    <ShiftReg uid="1885" uid_parent="9465">
+      <Left uid="1894" uid_parent="1885" inputs="value:406.initialized array" outputs="value:1894.value" />
+      <Right uid="1891" uid_parent="1885" outputs="value:1891.value" inputs="value:1904.output array" />
+    </ShiftReg>
+    <ShiftReg uid="1924" uid_parent="9465">
+      <Left uid="1976" uid_parent="1924" inputs="value:2023.initialized array" outputs="value:1976.value" />
+      <Right uid="1973" uid_parent="1924" outputs="value:1973.value" inputs="value:1986.output array" />
+    </ShiftReg>
+    <ShiftReg uid="381" uid_parent="9465">
+      <Left uid="2443" uid_parent="381" inputs="value:2477.initialized array" outputs="value:2443.value" />
+      <Right uid="2440" uid_parent="381" outputs="value:2440.value" inputs="value:2452.output array" />
+    </ShiftReg>
+    <ShiftReg uid="2551" uid_parent="9465">
+      <Left uid="2560" uid_parent="2551" inputs="value:2595.initialized array" outputs="value:2560.value" />
+      <Right uid="2557" uid_parent="2551" outputs="value:2557.value" inputs="value:2569.output array" />
+    </ShiftReg>
+    <ShiftReg uid="2733" uid_parent="9465">
+      <Left uid="2749" uid_parent="2733" inputs="value:2813.initialized array" outputs="value:2749.value" />
+      <Right uid="2746" uid_parent="2733" outputs="value:2746.value" inputs="value:2767.output array" />
+    </ShiftReg>
+    <ShiftReg uid="2758" uid_parent="9465">
+      <Left uid="2763" uid_parent="2758" inputs="value:2842.initialized array" outputs="value:2763.value" />
+      <Right uid="2760" uid_parent="2758" outputs="value:2760.value" inputs="value:2785.output array" />
+    </ShiftReg>
+    <ShiftReg uid="3034" uid_parent="9465">
+      <Left uid="3045" uid_parent="3034" inputs="value:3079.initialized array" outputs="value:3045.value" />
+      <Right uid="3042" uid_parent="3034" outputs="value:3042.value" inputs="value:3054.output array" />
+    </ShiftReg>
+    <ShiftReg uid="3114" uid_parent="9465">
+      <Left uid="3152" uid_parent="3114" inputs="value:3186.initialized array" outputs="value:3152.value" />
+      <Right uid="3149" uid_parent="3114" outputs="value:3149.value" inputs="value:3161.output array" />
+    </ShiftReg>
+    <ShiftReg uid="1588" uid_parent="9465">
+      <Left uid="1608" uid_parent="1588" inputs="value:1647.initialized array" outputs="value:1608.value" />
+      <Right uid="1605" uid_parent="1588" outputs="value:1605.value" inputs="value:1617.output array" />
+    </ShiftReg>
+    <ShiftReg uid="1293" uid_parent="9465">
+      <Left uid="1300" uid_parent="1293" inputs="value:578.initialized array" outputs="value:1300.value" />
+      <Right uid="1303" uid_parent="1293" outputs="value:1303.value" inputs="value:1322.output array" />
+    </ShiftReg>
+    <ShiftReg uid="1339" uid_parent="9465">
+      <Left uid="1348" uid_parent="1339" inputs="value:945.initialized array" outputs="value:1348.value" />
+      <Right uid="1351" uid_parent="1339" outputs="value:1351.value" inputs="value:1392.output array" />
+    </ShiftReg>
+    <ShiftReg uid="782" uid_parent="9465">
+      <Left uid="793" uid_parent="782" inputs="value:893.initialized array" outputs="value:793.value" />
+      <Right uid="790" uid_parent="782" outputs="value:790.value" inputs="value:820.output array" />
+    </ShiftReg>
+    <ShiftReg uid="802" uid_parent="9465">
+      <Left uid="813" uid_parent="802" inputs="value:929.initialized array" outputs="value:813.value" />
+      <Right uid="808" uid_parent="802" outputs="value:808.value" inputs="value:858.output array" />
+    </ShiftReg>
+  </Structure>
+  <Call uid="1417" uid_parent="root" adapt="true" instance="Write To Spreadsheet File (string).vi" target="Write To Spreadsheet File.vi" inputs="delimiter (\5Ct):3650.value,transpose? (no\3AF):,format (%s):,append to file? (new file\3AF):,1D data:,2D data:9691.appended array,file path (dialog if empty):2110.value" outputs="new file path (Not A Path if cancelled):" />
+  <Node _name="Build Array" uid="9691" uid_parent="root" outputs="appended array:9691.appended array" inputs="element:1998.value,element:974.transposed array" />
+  <Node _name="Build Array" uid="1502" uid_parent="root" inputs="element:240.OderNum,element:5942.value,element:7678.value,element:832.value,element:1071.∞Âø®∫≈,element:1071.Õ®µ¿∫≈,element:1891.value,element:1973.value,element:2440.value,element:2557.value,element:2746.value,element:2760.value,element:3042.value,element:3149.value,element:1605.value,element:1303.value,element:1351.value,element:790.value,element:808.value" outputs="appended array:1502.appended array" />
+  <Node _name="Transpose 2D Array" uid="974" uid_parent="root" outputs="transposed array:974.transposed array" inputs="2D array:1502.appended array" />
+  <Node _name="Initialize Array" uid="379" uid_parent="root" inputs="element:819.value,dimension size:9431.sum" outputs="initialized array:379.initialized array" />
+  <Node _name="Initialize Array" uid="406" uid_parent="root" inputs="element:1718.value,dimension size:9431.sum" outputs="initialized array:406.initialized array" />
+  <Node _name="Initialize Array" uid="2023" uid_parent="root" inputs="element:2046.value,dimension size:9431.sum" outputs="initialized array:2023.initialized array" />
+  <Node _name="Initialize Array" uid="2477" uid_parent="root" inputs="element:2495.value,dimension size:9431.sum" outputs="initialized array:2477.initialized array" />
+  <Node _name="Initialize Array" uid="2595" uid_parent="root" inputs="element:2613.value,dimension size:9431.sum" outputs="initialized array:2595.initialized array" />
+  <Node _name="Initialize Array" uid="2813" uid_parent="root" inputs="element:2831.value,dimension size:9431.sum" outputs="initialized array:2813.initialized array" />
+  <Node _name="Initialize Array" uid="2842" uid_parent="root" inputs="element:2857.value,dimension size:9431.sum" outputs="initialized array:2842.initialized array" />
+  <Node _name="Initialize Array" uid="3079" uid_parent="root" inputs="element:3097.value,dimension size:9431.sum" outputs="initialized array:3079.initialized array" />
+  <Node _name="Initialize Array" uid="3186" uid_parent="root" inputs="element:3204.value,dimension size:9431.sum" outputs="initialized array:3186.initialized array" />
+  <Node _name="Unbundle By Name" uid="332" uid_parent="root" fields="»Ìº˛ID,–≈∫≈√˚≥∆,µ•Œª,AImax(Str),AImin(Str),¥´∏–∆˜max(Str),¥´∏–∆˜min(Str),–£◊ºœµ ˝K(Str),–£◊ºœµ ˝B(Str),Gk(Str),Gb(Str),Kk(Str),Bb(Str),–≈∫≈100%(Str),≤Œ ˝¥˙∫≈,π´ Ω,ª∫≥ÂÀ˜“˝_I32" outputs="»Ìº˛ID:332.»Ìº˛ID,–≈∫≈√˚≥∆:332.–≈∫≈√˚≥∆,µ•Œª:332.µ•Œª,AImax(Str):332.AImax(Str),AImin(Str):332.AImin(Str),¥´∏–∆˜max(Str):332.¥´∏–∆˜max(Str),¥´∏–∆˜min(Str):332.¥´∏–∆˜min(Str),–£◊ºœµ ˝K(Str):332.–£◊ºœµ ˝K(Str),–£◊ºœµ ˝B(Str):332.–£◊ºœµ ˝B(Str),Gk(Str):332.Gk(Str),Gb(Str):332.Gb(Str),Kk(Str):332.Kk(Str),Bb(Str):332.Bb(Str),–≈∫≈100%(Str):332.–≈∫≈100%(Str),≤Œ ˝¥˙∫≈:332.≤Œ ˝¥˙∫≈,π´ Ω:332.π´ Ω,ª∫≥ÂÀ˜“˝_I32:332.ª∫≥ÂÀ˜“˝_I32" inputs="input cluster:1058.?" />
+  <Node _name="Initialize Array" uid="1647" uid_parent="root" inputs="element:1666.value,dimension size:9431.sum" outputs="initialized array:1647.initialized array" />
+  <Node _name="Initialize Array" uid="1004" uid_parent="root" inputs="element:1182.value,dimension size:9431.sum" outputs="initialized array:1004.initialized array" />
+  <Call uid="1071" uid_parent="root" target="Obtain Board Resource(AO).vi" outputs="∞Âø®∫≈:1071.∞Âø®∫≈,Õ®µ¿∫≈:1071.Õ®µ¿∫≈" inputs="∞Âø®∫≈:9416.∞Âø®∫≈,∞Âø®◊ ‘¥ ˝:9416.∞Âø®◊ ‘¥ ˝" />
+  <Call uid="2044" uid_parent="root" target="Generate SigID(AO).vi" outputs="AI_%d:2044.AI_%d" inputs="BoardResource:9416.∞Âø®◊ ‘¥ ˝" />
+  <Call uid="240" uid_parent="root" target="Generate Order Num(AO).vi" inputs="∞Âø®◊ ‘¥ ˝:9416.∞Âø®◊ ‘¥ ˝" outputs="OderNum:240.OderNum" />
+  <Node _name="Initialize Array" uid="578" uid_parent="root" inputs="element:701.value,dimension size:9431.sum" outputs="initialized array:578.initialized array" />
+  <Node _name="Initialize Array" uid="945" uid_parent="root" inputs="element:973.value,dimension size:9431.sum" outputs="initialized array:945.initialized array" />
+  <Node _name="Initialize Array" uid="893" uid_parent="root" inputs="element:918.value,dimension size:9431.sum" outputs="initialized array:893.initialized array" />
+  <Node _name="Initialize Array" uid="929" uid_parent="root" inputs="element:946.value,dimension size:9431.sum" outputs="initialized array:929.initialized array" />
+  <Call uid="986" uid_parent="root" target="Lv2g Board Resource(APSC).vi" outputs="?:986.?" />
+  <Call uid="1058" uid_parent="root" target="Lv2g TestResource(APSC).vi" inputs="Action:2286.value" outputs="?:1058.?" />
+</VI>

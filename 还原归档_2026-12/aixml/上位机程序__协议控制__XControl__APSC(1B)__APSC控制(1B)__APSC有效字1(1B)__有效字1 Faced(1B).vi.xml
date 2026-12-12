@@ -1,0 +1,146 @@
+<VI _name="APSC”––ß◊÷1.xctl:有效字1 Faced(1B).vi" description="">
+  <Control _name="Display State In" type="cluster{array{bool.≤º∂˚}.APSC”––ß◊÷1,cluster{string.≥§∂»,string.∆´“∆,string.÷µ}.”––ß◊÷÷µ,ref{UserEvent}{string.”––ß◊÷¥•∑¢}.”––ß◊÷¥•∑¢,array{string.◊÷∑˚¥Æ}.–≈∫≈√˚≥∆}" uid="16" uid_parent="root" value="[[],[,,],,[]]" conIdx="2" connection="recommended" outputs="value:16.value" />
+  <Indicator _name="Display State Out" type="cluster{array{bool.≤º∂˚}.APSC”––ß◊÷1,cluster{string.≥§∂»,string.∆´“∆,string.÷µ}.”––ß◊÷÷µ,ref{UserEvent}{string.”––ß◊÷¥•∑¢}.”––ß◊÷¥•∑¢,array{string.◊÷∑˚¥Æ}.–≈∫≈√˚≥∆}" uid="18" uid_parent="root" value="[[],[,,],,[]]" conIdx="7" connection="recommended" inputs="value:209.value" />
+  <Control _name="Container State" type="cluster{bool.Indicator?,bool.Run Mode?,ref{LV.Control}. Refnum}" uid="45" uid_parent="root" value="[false,false,]" conIdx="3" connection="recommended" outputs="value:45.value" />
+  <Control _name="Data In" type="double" uid="373" uid_parent="root" value="0" conIdx="0" connection="recommended" outputs="value:373.value" />
+  <Indicator _name="Data Out" type="double" uid="31" uid_parent="root" value="0" conIdx="6" connection="recommended" inputs="value:225.value" />
+  <Indicator _name="Action" type="cluster{bool.Data Changed?,bool.State Changed?,string.Action Name}" uid="686" uid_parent="root" value="[false,false,]" conIdx="8" connection="recommended" inputs="value:246.value" />
+  <Constant _name="Action" type="cluster{bool.Data Changed?,bool.State Changed?,string.Action Name}" uid="773" uid_parent="root" value="[false,false,]" outputs="value:773.value" />
+  <Control _name="”––ß◊÷1&lt;RIU4B&gt;" type="cluster{bool.µ•—°—°œÓ 1,bool.µ•—°—°œÓ 2,bool.µ•—°—°œÓ 3,bool.µ•—°—°œÓ 4,bool.µ•—°—°œÓ 5,bool.µ•—°—°œÓ 6,bool.µ•—°—°œÓ 7,bool.µ•—°—°œÓ 8}" uid="29" uid_parent="root" value="[false,false,false,false,false,false,false,false]" outputs="value:" />
+  <Structure _name="While Loop" uid="217" uid_parent="root" count="">
+    <Constant type="int32" uid="256" uid_parent="217" value="0" />
+    <Structure _name="Event Structure" uid="265" uid_parent="217">
+      <Tunnel _id="In1" uid="291" uid_parent="265" cond="true" inputs="value:215.value" />
+      <Tunnel _id="In3" uid="318" uid_parent="265" cond="true" inputs="value:220.value" />
+      <Tunnel _id="In4" uid="325" uid_parent="265" cond="true" inputs="value:227.value" />
+      <Tunnel _id="In2" uid="348" uid_parent="265" cond="true" inputs="value:236.value" />
+      <CaseFrame selector=" Timeout " uid="356" uid_parent="265">
+        <Tunnel _id="In1" uid="296" uid_parent="356" outputs="value:296.value" />
+        <Tunnel _id="Out1" uid="301" uid_parent="356" inputs="value:296.value" />
+        <Tunnel _id="Out2" uid="311" uid_parent="356" inputs="value:364.value" />
+        <Tunnel _id="In3" uid="319" uid_parent="356" />
+        <Tunnel _id="In4" uid="327" uid_parent="356" outputs="value:327.value" />
+        <Tunnel _id="Out4" uid="335" uid_parent="356" inputs="value:327.value" />
+        <Tunnel _id="Out3" uid="342" uid_parent="356" inputs="value:350.value" />
+        <Tunnel _id="In2" uid="350" uid_parent="356" outputs="value:350.value" />
+        <Constant type="bool" uid="364" uid_parent="356" value="true" outputs="value:364.value" />
+        <Node _name="Event Data Node" uid="368" uid_parent="356" fields="Type,Time" />
+      </CaseFrame>
+      <CaseFrame selector=" Data Change " uid="388" uid_parent="265">
+        <Tunnel _id="In1" uid="297" uid_parent="388" outputs="value:297.value" />
+        <Tunnel _id="Out1" uid="302" uid_parent="388" inputs="value:297.value" />
+        <Tunnel _id="Out2" uid="312" uid_parent="388" />
+        <Tunnel _id="In3" uid="320" uid_parent="388" />
+        <Tunnel _id="In4" uid="328" uid_parent="388" outputs="value:328.value" />
+        <Tunnel _id="Out4" uid="336" uid_parent="388" inputs="value:328.value" />
+        <Tunnel _id="Out3" uid="374" uid_parent="388" inputs="value:351.value" />
+        <Tunnel _id="In2" uid="351" uid_parent="388" outputs="value:351.value" />
+        <Node _name="Event Data Node" uid="390" uid_parent="388" fields="Source,Type,Time,VIRef" />
+      </CaseFrame>
+      <CaseFrame selector=" &quot;”––ß◊÷1&lt;RIU4B&gt;&quot;\3A Value Change " uid="760" uid_parent="265">
+        <Tunnel _id="In1" uid="776" uid_parent="760" outputs="value:776.value" />
+        <Tunnel _id="Out1" uid="804" uid_parent="760" inputs="value:2127.output cluster" />
+        <Tunnel _id="Out2" uid="814" uid_parent="760" />
+        <Tunnel _id="In3" uid="823" uid_parent="760" />
+        <Tunnel _id="In4" uid="832" uid_parent="760" outputs="value:832.value" />
+        <Tunnel _id="Out4" uid="841" uid_parent="760" inputs="value:832.value" />
+        <Tunnel _id="Out3" uid="860" uid_parent="760" inputs="value:1816.output cluster" />
+        <Tunnel _id="In2" uid="869" uid_parent="760" outputs="value:869.value" />
+        <Constant _name=" ¬º˛ ˝æ›" type="string" uid="1710" uid_parent="760" value="ÓÐÐ§×Ö´¥·¢" outputs="value:1710.value" />
+        <Constant _name="State Changed?" type="bool" uid="1868" uid_parent="760" value="true" outputs="value:1868.value" />
+        <FixedConst _name="0STR" uid="1521" uid_parent="760" outputs="value:1521.value" />
+        <Node _name="Event Data Node" uid="924" uid_parent="760" fields="NewVal" outputs="NewVal:924.NewVal" />
+        <Node _name="Unbundle By Name" uid="1256" uid_parent="760" fields="”––ß◊÷¥•∑¢" inputs="input cluster:2127.output cluster" outputs="”––ß◊÷¥•∑¢:1256.”––ß◊÷¥•∑¢" />
+        <Node _name="Bundle By Name" uid="1816" uid_parent="760" fields="State Changed?" inputs="input cluster:869.value,State Changed?:1868.value" outputs="output cluster:1816.output cluster" />
+        <Node _name="Cluster To Array" uid="1635" uid_parent="760" outputs="array:1635.array" inputs="cluster:924.NewVal" />
+        <Node _name="Bundle By Name" uid="2127" uid_parent="760" fields="APSC”––ß◊÷1,÷µ" inputs="input cluster:776.value,APSC”––ß◊÷1:1635.array,÷µ:1493.*(type *) &amp;x" outputs="output cluster:2127.output cluster" />
+        <Node _name="Generate User Event" uid="2667" uid_parent="760" inputs="user event:1256.”––ß◊÷¥•∑¢,event data cluster:1710.value" />
+        <Node _name="Type Cast" uid="1493" uid_parent="760" outputs="*(type *) &amp;x:1493.*(type *) &amp;x" inputs="x:1537.number,type:1521.value" />
+        <Node _name="Boolean Array To Number" uid="1537" uid_parent="760" inputs="Boolean array:1635.array" outputs="number:1537.number" />
+      </CaseFrame>
+      <CaseFrame selector=" Display State Change " uid="416" uid_parent="265">
+        <Tunnel _id="In1" uid="316" uid_parent="416" outputs="value:316.value" />
+        <Tunnel _id="Out1" uid="303" uid_parent="416" inputs="value:2606.output cluster" />
+        <Tunnel _id="Out2" uid="313" uid_parent="416" />
+        <Tunnel _id="In3" uid="321" uid_parent="416" />
+        <Tunnel _id="In4" uid="329" uid_parent="416" outputs="value:329.value" />
+        <Tunnel _id="Out4" uid="337" uid_parent="416" inputs="value:329.value" />
+        <Tunnel _id="Out3" uid="345" uid_parent="416" inputs="value:1565.output cluster" />
+        <Tunnel _id="In2" uid="352" uid_parent="416" outputs="value:352.value" />
+        <Constant _name="State Changed?" type="bool" uid="1609" uid_parent="416" value="true" outputs="value:1609.value" />
+        <FixedConst _name="0STR" uid="2552" uid_parent="416" outputs="value:2552.value" />
+        <Node _name="Event Data Node" uid="419" uid_parent="416" fields="VIRef" />
+        <Node _name="Bundle By Name" uid="1565" uid_parent="416" fields="State Changed?" inputs="input cluster:352.value,State Changed?:1609.value" outputs="output cluster:1565.output cluster" />
+        <Node _name="Unbundle By Name" uid="691" uid_parent="416" fields="APSC”––ß◊÷1,–≈∫≈√˚≥∆" outputs="APSC”––ß◊÷1:691.APSC”––ß◊÷1,–≈∫≈√˚≥∆:691.–≈∫≈√˚≥∆" inputs="input cluster:316.value" />
+        <Node _name="Array To Cluster" uid="1361" uid_parent="416" elements="8" inputs="array:691.APSC”––ß◊÷1" outputs="cluster:1361.cluster" />
+        <Node _name="Property Node" uid="1747" uid_parent="416" fields="write+Value" link="”––ß◊÷1&lt;RIU4B&gt;" type="{LV.Cluster}" inputs="Value:1361.cluster" />
+        <Node _name="Type Cast" uid="2466" uid_parent="416" outputs="*(type *) &amp;x:2466.*(type *) &amp;x" inputs="x:2560.number,type:2552.value" />
+        <Node _name="Boolean Array To Number" uid="2560" uid_parent="416" inputs="Boolean array:691.APSC”––ß◊÷1" outputs="number:2560.number" />
+        <Node _name="Bundle By Name" uid="2606" uid_parent="416" fields="÷µ" outputs="output cluster:2606.output cluster" inputs="input cluster:316.value,÷µ:2466.*(type *) &amp;x" />
+        <Node _name="Diagram Disable Structure" uid="558" uid_parent="416">
+          <Diagram selector=" Disabled " uid="1064" uid_parent="558">
+            <Tunnel _id="In1" uid="1094" uid_parent="1064" outputs="value:1094.value" />
+            <Constant _name=" ¬º˛ ˝æ›" type="string" uid="2380" uid_parent="1064" value="ÓÐÐ§×Ö´¥·¢" outputs="value:2380.value" />
+            <Node _name="Unbundle By Name" uid="2361" uid_parent="1064" fields="”––ß◊÷¥•∑¢" inputs="input cluster:1094.value" outputs="”––ß◊÷¥•∑¢:2361.”––ß◊÷¥•∑¢" />
+            <Node _name="Generate User Event" uid="2391" uid_parent="1064" inputs="user event:2361.”––ß◊÷¥•∑¢,event data cluster:2380.value" />
+          </Diagram>
+          <Diagram selector=" Enabled " uid="1070" uid_parent="558">
+            <Tunnel _id="In1" uid="1095" uid_parent="1070" />
+          </Diagram>
+          <Tunnel _id="In1" uid="1096" uid_parent="558" inputs="value:2606.output cluster" />
+        </Node>
+        <Node _name="Property Node" uid="1842" uid_parent="416" fields="read+Controls[]" link="”––ß◊÷1&lt;RIU4B&gt;" type="{LV.Cluster}" outputs="Controls[]:1842.Controls[]" />
+        <Structure _name="For Loop" uid="1892" uid_parent="416" count="" maxin="" maxout="">
+          <Node _name="Property Node" uid="1963" uid_parent="1892" fields="write+Caption.Text" type="{LV.Control}" inputs="reference:1940.value,Caption.Text:2137.value" />
+          <Tunnel _id="In1" uid="1940" uid_parent="1892" mode="index" inputs="value:1842.Controls[]" outputs="value:1940.value" />
+          <Tunnel _id="In2" uid="2137" uid_parent="1892" mode="index" inputs="value:691.–≈∫≈√˚≥∆" outputs="value:2137.value" />
+        </Structure>
+      </CaseFrame>
+      <CaseFrame selector=" Direction Change " uid="441" uid_parent="265">
+        <Tunnel _id="In1" uid="317" uid_parent="441" outputs="value:317.value" />
+        <Tunnel _id="Out1" uid="304" uid_parent="441" inputs="value:317.value" />
+        <Tunnel _id="Out2" uid="314" uid_parent="441" />
+        <Tunnel _id="In3" uid="322" uid_parent="441" outputs="value:322.value" />
+        <Tunnel _id="In4" uid="330" uid_parent="441" outputs="value:330.value" />
+        <Tunnel _id="Out4" uid="338" uid_parent="441" inputs="value:330.value" />
+        <Tunnel _id="Out3" uid="346" uid_parent="441" inputs="value:353.value" />
+        <Tunnel _id="In2" uid="353" uid_parent="441" outputs="value:353.value" />
+        <Node _name="Unbundle By Name" uid="462" uid_parent="441" fields="Indicator?" inputs="input cluster:322.value" />
+        <Node _name="Event Data Node" uid="444" uid_parent="441" fields="Source,Type,Time,VIRef" />
+      </CaseFrame>
+      <CaseFrame selector=" Exec State Change " uid="479" uid_parent="265">
+        <Tunnel _id="In1" uid="298" uid_parent="479" outputs="value:298.value" />
+        <Tunnel _id="Out1" uid="305" uid_parent="479" inputs="value:298.value" />
+        <Tunnel _id="Out2" uid="315" uid_parent="479" />
+        <Tunnel _id="In3" uid="323" uid_parent="479" outputs="value:323.value" />
+        <Tunnel _id="In4" uid="331" uid_parent="479" outputs="value:331.value" />
+        <Tunnel _id="Out4" uid="339" uid_parent="479" inputs="value:331.value" />
+        <Tunnel _id="Out3" uid="347" uid_parent="479" inputs="value:1445.output cluster" />
+        <Tunnel _id="In2" uid="354" uid_parent="479" outputs="value:354.value" />
+        <Constant _name="State Changed?" type="bool" uid="1491" uid_parent="479" value="true" outputs="value:1491.value" />
+        <Node _name="Unbundle By Name" uid="517" uid_parent="479" fields="Run Mode?" inputs="input cluster:323.value" />
+        <Node _name="Event Data Node" uid="481" uid_parent="479" fields="Source,Type,Time,VIRef" />
+        <Node _name="Bundle By Name" uid="1445" uid_parent="479" fields="State Changed?" inputs="input cluster:354.value,State Changed?:1491.value" outputs="output cluster:1445.output cluster" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="299" uid_parent="265" outputs="value:299.value" />
+      <Tunnel _id="Out2" uid="308" uid_parent="265" cond="true" outputs="value:308.value" />
+      <Tunnel _id="Out4" uid="333" uid_parent="265" outputs="value:333.value" />
+      <Tunnel _id="Out3" uid="340" uid_parent="265" outputs="value:340.value" />
+    </Structure>
+    <Tunnel _id="In1" uid="220" uid_parent="217" inputs="value:45.value" outputs="value:220.value" />
+    <ShiftReg uid="214" uid_parent="217">
+      <Left uid="215" uid_parent="214" inputs="value:16.value" outputs="value:215.value" />
+      <Right uid="209" uid_parent="214" outputs="value:209.value" inputs="value:299.value" />
+    </ShiftReg>
+    <ShiftReg uid="223" uid_parent="217">
+      <Left uid="227" uid_parent="223" inputs="value:373.value" outputs="value:227.value" />
+      <Right uid="225" uid_parent="223" outputs="value:225.value" inputs="value:333.value" />
+    </ShiftReg>
+    <ShiftReg uid="234" uid_parent="217">
+      <Left uid="236" uid_parent="234" inputs="value:773.value" outputs="value:236.value" />
+      <Right uid="246" uid_parent="234" outputs="value:246.value" inputs="value:340.value" />
+    </ShiftReg>
+    <Condition uid="251" uid_parent="217" value="stop" inputs="value:308.value" />
+  </Structure>
+  <!-- vi2aixml: signal 530 touches an unread terminal -->
+</VI>

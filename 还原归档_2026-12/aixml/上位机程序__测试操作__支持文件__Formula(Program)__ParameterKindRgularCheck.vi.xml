@@ -1,0 +1,51 @@
+<VI _name="ParameterKindRgularCheck.vi" description="">
+  <Indicator _name="ErroOut" type="cluster{bool.status,int32.code,string.source}" uid="868" uid_parent="root" value="[false,500000,]" conIdx="15" connection="recommended" inputs="value:2583.value" />
+  <Control _name="≤Œ ˝√˚≥∆" type="array{string.≤Œ ˝¿‡–Õ 2}" uid="822" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:822.value" />
+  <Control _name="ErroIn" type="cluster{bool.status,int32.code,string.source}" uid="1879" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:1879.value" />
+  <Structure _name="Case Structure" uid="1770" uid_parent="root" selectin="1879.value">
+    <Tunnel _id="In1" uid="2595" uid_parent="1770" inputs="value:822.value" />
+    <CaseFrame selector="No Error" uid="1785" uid_parent="1770" selectout="">
+      <Tunnel _id="Out1" uid="2582" uid_parent="1785" inputs="value:2909.value" />
+      <Tunnel _id="In1" uid="2594" uid_parent="1785" outputs="value:2594.value" />
+      <Structure _name="For Loop" uid="865" uid_parent="1785" count="" maxin="" maxout="">
+        <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="2063" uid_parent="865" value="^[Mm\5D[Aa\5D[Tt\5D[Hh\5D|^[Aa\5D[Ii\5D" />
+        <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="5362" uid_parent="865" value="\\b[Dd\5D[Cc\5D\\w*[Ii\5D[Nn\5D" />
+        <Structure _name="Case Structure" uid="21" uid_parent="865" selectin="">
+          <Tunnel _id="In1" uid="1925" uid_parent="21" />
+          <CaseFrame selector="Default" uid="3272" uid_parent="21" selectout="">
+            <Tunnel _id="Out1" uid="3298" uid_parent="3272" inputs="value:682.output cluster" />
+            <Tunnel _id="In1" uid="1922" uid_parent="3272" outputs="value:1922.value" />
+            <Tunnel _id="Out2" uid="979" uid_parent="3272" inputs="value:682.output cluster" />
+            <Constant _name="code" type="int32" uid="2529" uid_parent="3272" value="500000" outputs="value:2529.value" />
+            <Constant _name="¥ÌŒÛ ‰≥ˆ" type="cluster{bool.status,int32.code,string.source}" uid="2468" uid_parent="3272" value="[true,0,]" outputs="value:2468.value" />
+            <Constant type="string" uid="2456" uid_parent="3272" value="ÐÅºÅID¡°²ÎÊýÀàÐÍ¡±ÓÐÎó¡£ÐÅºÅIDÖ»ÄÜÊÇ¡°AI[a-zA-Z_\5D¡±»ò¡°Math[a-zA-Z_\5D¡±¡£" outputs="value:2456.value" />
+            <Constant _name="≥§∂»£®◊”◊÷∑˚¥Æ≥§∂»£©" type="int32" uid="1270" uid_parent="3272" value="8" outputs="value:1270.value" />
+            <Constant _name="∆´“∆¡ø(0)" type="int32" uid="719" uid_parent="3272" value="10" outputs="value:719.value" />
+            <Node _name="Bundle By Name" uid="682" uid_parent="3272" fields="code,source" outputs="output cluster:682.output cluster" inputs="input cluster:2468.value,code:2529.value,source:695.result string" />
+            <Node _name="Replace Substring" uid="695" uid_parent="3272" inputs="length:1270.value,offset:719.value,substring:1922.value,string:2456.value" outputs="result string:695.result string" />
+          </CaseFrame>
+          <CaseFrame selector="0.." uid="177" uid_parent="21" selectout="">
+            <Tunnel _id="Out1" uid="3297" uid_parent="177" inputs="value:53.value" />
+            <Tunnel _id="In1" uid="1918" uid_parent="177" />
+            <Tunnel _id="Out2" uid="983" uid_parent="177" inputs="value:53.value" />
+            <Constant _name="¥ÌŒÛ ‰≥ˆ" type="cluster{bool.status,int32.code,string.source}" uid="53" uid_parent="177" value="[false,0,]" outputs="value:53.value" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="3299" uid_parent="21" outputs="value:3299.value" />
+          <Tunnel _id="Out2" uid="987" uid_parent="21" outputs="value:987.value" />
+        </Structure>
+        <Tunnel _id="Out1" uid="2909" uid_parent="865" outputs="value:2909.value" inputs="value:3299.value" />
+        <Tunnel _id="In1" uid="2932" uid_parent="865" mode="index" inputs="value:2594.value" />
+        <Condition uid="953" uid_parent="865" value="stop" inputs="value:987.value" />
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="1779" uid_parent="1770" selectout="1779.value">
+      <Tunnel _id="Out1" uid="1804" uid_parent="1779" inputs="value:1779.value" />
+      <Tunnel _id="In1" uid="2593" uid_parent="1779" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="2583" uid_parent="1770" outputs="value:2583.value" />
+  </Structure>
+  <!-- vi2aixml: diagram node of class xNode (uid 198) not read -->
+  <!-- vi2aixml: signal 56 touches an unread terminal -->
+  <!-- vi2aixml: signal 3322 touches an unread terminal -->
+  <!-- vi2aixml: signal 2756 touches an unread terminal -->
+</VI>

@@ -1,0 +1,35 @@
+<VI _name="创建TDMS.vi" description="">
+  <Constant _name="≤Ÿ◊˜(0\3Aopen)" type="uint16{open,open or create,create or replace,create,open (read-only)}" uid="349" uid_parent="root" value="2" outputs="value:349.value" />
+  <Constant _name="Ω˚”√ª∫≥Â£ø(T)" type="bool" uid="424" uid_parent="root" value="false" outputs="value:424.value" />
+  <Indicator _name="tdmsŒƒº˛ ‰≥ˆ" type="?Refnum.TDMSFile" uid="590" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:448.tdms file out" />
+  <Constant _name="Œƒº˛∏Ò Ω∞Ê±æ(2.0)" type="uint16{1.0,2.0}" uid="210" uid_parent="root" value="0" outputs="value:210.value" />
+  <Call uid="119" uid_parent="root" target="¥¥Ω®¥Ê¥¢Œƒº˛º–.vi" outputs="appended path:119.appended path" />
+  <Node _name="Build Path" uid="170" uid_parent="root" outputs="appended path:170.appended path" inputs="name or relative path:599.value,base path:119.appended path" />
+  <Node _name="Diagram Disable Structure" uid="479" uid_parent="root">
+    <Diagram selector=" Disabled " uid="553" uid_parent="479">
+      <Tunnel _id="Out1" uid="597" uid_parent="553" inputs="value:80.concatenated string" />
+      <Constant _name=" ±º‰∏Ò Ω◊÷∑˚¥Æ(%c)" type="string" uid="69" uid_parent="553" value="%Y_%#m_%#d_%Hh_%#Mm_%#Ss" outputs="value:69.value" />
+      <Constant _name="◊÷∑˚¥Æ" type="string" uid="98" uid_parent="553" value=".tdms" outputs="value:98.value" />
+      <Constant _name="◊÷∑˚¥Æ" type="string" uid="110" uid_parent="553" value="422Data" outputs="value:110.value" />
+      <Node _name="Format Date/Time String" uid="43" uid_parent="553" inputs="time format string (%c):69.value" outputs="date/time string:43.date/time string" />
+      <Node _name="Concatenate Strings" uid="80" uid_parent="553" outputs="concatenated string:80.concatenated string" inputs="string:110.value,string:43.date/time string,string:98.value" />
+    </Diagram>
+    <Diagram selector=" Enabled " uid="559" uid_parent="479">
+      <Tunnel _id="Out1" uid="598" uid_parent="559" inputs="value:254.resulting string" />
+      <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="292" uid_parent="559" value="[%s%s\5D%s.tdms" outputs="value:292.value" />
+      <Constant _name="À˜“˝" type="int32" uid="324" uid_parent="559" value="1" outputs="value:324.value" />
+      <Constant _name="À˜“˝" type="int32" uid="336" uid_parent="559" value="0" outputs="value:336.value" />
+      <Constant _name="ÃÊªª»´≤ø£ø(F)" type="bool" uid="400" uid_parent="559" value="true" outputs="value:400.value" />
+      <Constant _name="À—À˜◊÷∑˚¥Æ" type="string" uid="414" uid_parent="559" value=":" outputs="value:414.value" />
+      <Constant _name="À—À˜◊÷∑˚¥Æ" type="string" uid="427" uid_parent="559" value="_" outputs="value:427.value" />
+      <Constant _name="◊÷∑˚¥Æ" type="string" uid="258" uid_parent="559" value="422Data" outputs="value:258.value" />
+      <Node _name="Global Variable" uid="215" uid_parent="559" element="º«¬º√˚≥∆" target="Global.vi" outputs="º«¬º√˚≥∆:215.º«¬º√˚≥∆" />
+      <Node _name="Format Into String" uid="254" uid_parent="559" outputs="resulting string:254.resulting string" inputs="format string:292.value,input 1:258.value,input 2:345.result string,input 3:303.element" />
+      <Node _name="Index Array" uid="303" uid_parent="559" inputs="array:215.º«¬º√˚≥∆,index:324.value,index:336.value" outputs="element:303.element2,element:303.element" />
+      <Node _name="Search and Replace String" uid="345" uid_parent="559" inputs="input string:303.element2,replace all?:400.value,search string:414.value,replace string:427.value" outputs="result string:345.result string" />
+    </Diagram>
+    <Tunnel _id="Out1" uid="599" uid_parent="479" outputs="value:599.value" />
+  </Node>
+  <Node _name="TDMS Open" uid="448" uid_parent="root" inputs="disable buffering (T):424.value,file format version (2.0):210.value,operation (0\3Aopen):349.value,file path:170.appended path" outputs="tdms file out:448.tdms file out" />
+  <!-- vi2aixml: front-panel stdRefNum 'tdmsŒƒº˛\xa0‰≥ˆ': type Refnum.TDMSFile not mapped -->
+</VI>

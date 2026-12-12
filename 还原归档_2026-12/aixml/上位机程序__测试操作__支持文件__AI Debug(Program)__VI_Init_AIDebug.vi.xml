@@ -1,0 +1,42 @@
+<VI _name="VI_Init_AIDebug.vi" description="">
+  <Control _name="VI ‰»Î" type="ref{LV.VI}" uid="65" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:65.value" />
+  <Constant _name="«∞√Ê∞Â¥∞ø⁄\3A«∞√Ê∞Â±ﬂΩÁ" type="cluster{int16.Left,int16.Top,int16.Right,int16.Bottom}" uid="107" uid_parent="root" value="[0,0,0,0]" outputs="value:107.value" />
+  <Indicator _name="VI ‰≥ˆ" type="ref{LV.VI}" uid="229" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:201.reference out" />
+  <Control _name="Table ‰»Î" type="ref{LV.Table}{array.2{string}}" uid="264" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:264.value" />
+  <Constant _name="Position" type="cluster{int32.Left,int32.Top}" uid="461" uid_parent="root" value="[0,0]" outputs="value:461.value" />
+  <Node _name="Property Node" uid="43" uid_parent="root" fields="read+Bounds" type="{LV.Table}" inputs="reference:264.value" outputs="error out:43.error out,Bounds:43.Bounds" />
+  <Node _name="Unbundle By Name" uid="189" uid_parent="root" fields="Width,Height" outputs="Width:189.Width,Height:189.Height" inputs="input cluster:43.Bounds" />
+  <Node _name="Invoke Node" uid="201" uid_parent="root" target="FP.Center" type="{LV.VI}" inputs="reference:686.reference out,error in (no error):1473.value" outputs="reference out:201.reference out" />
+  <Node _name="Diagram Disable Structure" uid="224" uid_parent="root">
+    <Diagram selector=" Disabled " uid="684" uid_parent="224">
+      <Tunnel _id="Out1" uid="704" uid_parent="684" inputs="value:76.reference out" />
+      <Tunnel _id="In1" uid="716" uid_parent="684" outputs="value:716.value" />
+      <Tunnel _id="In2" uid="362" uid_parent="684" outputs="value:362.value" />
+      <Tunnel _id="In3" uid="1321" uid_parent="684" outputs="value:1321.value" />
+      <Tunnel _id="Out2" uid="1373" uid_parent="684" inputs="value:76.error out" />
+      <Node _name="Property Node" uid="76" uid_parent="684" fields="write+Front Panel Window\3APanel Bounds" type="{LV.VI}" outputs="reference out:76.reference out,error out:76.error out" inputs="reference:716.value,error in (no error):1321.value,Front Panel Window\3APanel Bounds:362.value" />
+    </Diagram>
+    <Diagram selector=" Enabled " uid="690" uid_parent="224">
+      <Tunnel _id="Out1" uid="705" uid_parent="690" inputs="value:717.value" />
+      <Tunnel _id="In1" uid="717" uid_parent="690" outputs="value:717.value" />
+      <Tunnel _id="In2" uid="366" uid_parent="690" />
+      <Tunnel _id="In3" uid="1324" uid_parent="690" />
+      <Tunnel _id="Out2" uid="1377" uid_parent="690" />
+    </Diagram>
+    <Tunnel _id="Out1" uid="706" uid_parent="224" outputs="value:706.value" />
+    <Tunnel _id="In1" uid="718" uid_parent="224" inputs="value:65.value" />
+    <Tunnel _id="In2" uid="370" uid_parent="224" inputs="value:282.output cluster" />
+    <Tunnel _id="In3" uid="1328" uid_parent="224" inputs="value:43.error out" />
+    <Tunnel _id="Out2" uid="1381" uid_parent="224" outputs="value:1381.value" />
+  </Node>
+  <Node _name="Bundle By Name" uid="282" uid_parent="root" fields="Right,Bottom" outputs="output cluster:282.output cluster" inputs="input cluster:107.value,Right:189.Width,Bottom:189.Height" />
+  <Node _name="Property Node" uid="686" uid_parent="root" fields="read+Front Panel" type="{LV.VI}" outputs="reference out:686.reference out,error out:686.error out,Front Panel:686.Front Panel" inputs="reference:706.value,error in (no error):1381.value" />
+  <Node _name="Property Node" uid="734" uid_parent="root" fields="read+Panes[]" type="{LV.Panel}" outputs="error out:734.error out,Panes[]:734.Panes[]" inputs="reference:686.Front Panel,error in (no error):686.error out" />
+  <Structure _name="For Loop" uid="756" uid_parent="root" count="" maxin="" maxout="">
+    <Node _name="Property Node" uid="780" uid_parent="756" fields="write+Origin" type="{LV.Pane}" inputs="reference:762.value,error in (no error):1434.value,Origin:760.value" outputs="error out:780.error out" />
+    <Tunnel _id="In1" uid="762" uid_parent="756" mode="index" inputs="value:734.Panes[]" outputs="value:762.value" />
+    <Tunnel _id="In2" uid="1434" uid_parent="756" mode="index" inputs="value:734.error out" outputs="value:1434.value" />
+    <Tunnel _id="Out1" uid="1473" uid_parent="756" outputs="value:1473.value" inputs="value:780.error out" />
+    <Tunnel _id="In3" uid="760" uid_parent="756" mode="index" inputs="value:461.value" outputs="value:760.value" />
+  </Structure>
+</VI>

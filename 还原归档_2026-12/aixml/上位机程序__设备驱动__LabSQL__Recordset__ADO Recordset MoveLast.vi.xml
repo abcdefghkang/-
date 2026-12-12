@@ -1,0 +1,7 @@
+<VI _name="ADO Recordset MoveLast.vi" description="">
+  <Control _name="ADODB._Recordset In" type="ref{ActiveX}" uid="14" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:14.value" />
+  <Indicator _name="ADODB._Recordset Out" type="ref{ActiveX}" uid="22" uid_parent="root" value="" conIdx="14" connection="recommended" inputs="value:226.reference out" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="6" uid_parent="root" value="[false,0,]" conIdx="5" connection="recommended" outputs="value:6.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="11" uid_parent="root" value="[false,0,]" conIdx="19" connection="recommended" inputs="value:226.error out" />
+  <Node _name="Invoke Node" uid="226" uid_parent="root" target="MoveLast" type="{ActiveX}" inputs="reference:14.value,error in (no error):6.value" outputs="reference out:226.reference out,error out:226.error out" />
+</VI>

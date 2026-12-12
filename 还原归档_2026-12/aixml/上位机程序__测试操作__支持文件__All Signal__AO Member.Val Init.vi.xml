@@ -1,0 +1,96 @@
+<VI _name="AO Member.Val Init.vi" description="">
+  <Constant type="ref{LV.Digital}" uid="107" uid_parent="root" value="" outputs="value:107.value" />
+  <Constant type="int32" uid="118" uid_parent="root" value="0" outputs="value:118.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="242" uid_parent="root" value="%u" outputs="value:242.value" />
+  <Constant _name="ƒ¨»œ÷µ 1" type="uint32" uid="254" uid_parent="root" value="0" outputs="value:254.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="295" uid_parent="root" value="%u" outputs="value:295.value" />
+  <Constant _name="ƒ¨»œ÷µ 1" type="uint32" uid="307" uid_parent="root" value="0" outputs="value:307.value" />
+  <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="686" uid_parent="root" value="0" outputs="value:686.value" />
+  <Control _name="Control ‰»Î" type="ref{LV.Control}" uid="801" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:801.value" />
+  <Control _name="–≈∫≈÷µ" type="cluster{string.–≈∫≈÷µ:µ˜’˚,string.–≈∫≈÷µ:◊÷ÃÂ◊÷∫≈,string.–≈∫≈÷µ:æ´∂»,string.–≈∫≈÷µ:∏ﬂ∂»,string.–≈∫≈÷µ:øÌ∂»,string.–≈∫≈÷µ:Ω˚”√}" uid="836" uid_parent="root" value="[,,,,,]" conIdx="7" connection="recommended" outputs="value:836.value" />
+  <Constant _name="±Í ∂∑˚√˚" type="string" uid="1246" uid_parent="root" value="Level" outputs="value:1246.value" />
+  <Constant _name="±Í ∂∑˚√˚" type="string" uid="1321" uid_parent="root" value="2" outputs="value:1321.value" />
+  <Node _name="Property Node" uid="43" uid_parent="root" fields="write+Value" type="{LV.Digital}" inputs="reference:1202.value,Value:118.value" outputs="reference out:43.reference out" />
+  <Node _name="Property Node" uid="65" uid_parent="root" fields="write+FormatString" type="{LV.Digital}" inputs="reference:524.value,FormatString:1070.–≈∫≈÷µ\3Aæ´∂»" outputs="reference out:65.reference out" />
+  <Node _name="To More Specific Class" uid="87" uid_parent="root" outputs="specific class reference:87.specific class reference" inputs="target class:107.value,reference:801.value" />
+  <Node _name="Scan From String" uid="210" uid_parent="root" inputs="format string:242.value,input string:1070.–≈∫≈÷µ\3AøÌ∂»,default value 1:254.value" outputs="error out:210.error out,output 1:210.output 1" />
+  <Node _name="Scan From String" uid="263" uid_parent="root" inputs="format string:295.value,input string:1070.–≈∫≈÷µ\3A◊÷ÃÂ◊÷∫≈,default value 1:307.value" outputs="error out:263.error out,output 1:263.output 1" />
+  <Structure _name="Case Structure" uid="316" uid_parent="root" selectin="1070.–≈∫≈÷µ\3Aµ˜’˚">
+    <Tunnel _id="In1" uid="325" uid_parent="316" inputs="value:43.reference out" />
+    <CaseFrame selector="Default" uid="341" uid_parent="316" selectout="">
+      <Tunnel _id="In1" uid="328" uid_parent="341" outputs="value:328.value" />
+      <Tunnel _id="Out1" uid="335" uid_parent="341" inputs="value:328.value" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;×ó¶ÔÆë&quot;" uid="350" uid_parent="316" selectout="">
+      <Tunnel _id="In1" uid="329" uid_parent="350" outputs="value:329.value" />
+      <Tunnel _id="Out1" uid="336" uid_parent="350" inputs="value:370.reference out" />
+      <Constant _name="Œƒ±æ.µ˜’˚" type="uint16{Left,Center,Right}" uid="359" uid_parent="350" value="0" outputs="value:359.value" />
+      <Node _name="Property Node" uid="370" uid_parent="350" fields="write+NumText.Justify" type="{LV.Digital}" outputs="reference out:370.reference out" inputs="reference:329.value,NumText.Justify:359.value" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;¾ÓÖÐ&quot;" uid="402" uid_parent="316" selectout="">
+      <Tunnel _id="In1" uid="330" uid_parent="402" outputs="value:330.value" />
+      <Tunnel _id="Out1" uid="337" uid_parent="402" inputs="value:422.reference out" />
+      <Constant _name="Œƒ±æ.µ˜’˚" type="uint16{Left,Center,Right}" uid="411" uid_parent="402" value="1" outputs="value:411.value" />
+      <Node _name="Property Node" uid="422" uid_parent="402" fields="write+NumText.Justify" type="{LV.Digital}" outputs="reference out:422.reference out" inputs="reference:330.value,NumText.Justify:411.value" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;ÓÒ¶ÔÆë&quot;" uid="454" uid_parent="316" selectout="">
+      <Tunnel _id="In1" uid="331" uid_parent="454" outputs="value:331.value" />
+      <Tunnel _id="Out1" uid="338" uid_parent="454" inputs="value:474.reference out" />
+      <Constant _name="Œƒ±æ.µ˜’˚" type="uint16{Left,Center,Right}" uid="463" uid_parent="454" value="2" outputs="value:463.value" />
+      <Node _name="Property Node" uid="474" uid_parent="454" fields="write+NumText.Justify" type="{LV.Digital}" outputs="reference out:474.reference out" inputs="reference:331.value,NumText.Justify:463.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="332" uid_parent="316" outputs="value:332.value" />
+  </Structure>
+  <Structure _name="Case Structure" uid="507" uid_parent="root" selectin="263.error out">
+    <Tunnel _id="In1" uid="514" uid_parent="507" inputs="value:263.output 1" />
+    <Tunnel _id="In2" uid="519" uid_parent="507" inputs="value:332.value" />
+    <CaseFrame selector="No Error" uid="531" uid_parent="507" selectout="">
+      <Tunnel _id="In1" uid="517" uid_parent="531" outputs="value:517.value" />
+      <Tunnel _id="In2" uid="522" uid_parent="531" outputs="value:522.value" />
+      <Tunnel _id="Out1" uid="527" uid_parent="531" inputs="value:537.reference out" />
+      <Node _name="Property Node" uid="537" uid_parent="531" fields="write+NumText.FontSize" type="{LV.Digital}" outputs="reference out:537.reference out" inputs="reference:522.value,NumText.FontSize:517.value" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="569" uid_parent="507" selectout="">
+      <Tunnel _id="In1" uid="518" uid_parent="569" />
+      <Tunnel _id="In2" uid="523" uid_parent="569" outputs="value:523.value" />
+      <Tunnel _id="Out1" uid="528" uid_parent="569" inputs="value:523.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="524" uid_parent="507" outputs="value:524.value" />
+  </Structure>
+  <Structure _name="Case Structure" uid="579" uid_parent="root" selectin="210.error out">
+    <Tunnel _id="In1" uid="586" uid_parent="579" inputs="value:65.reference out" />
+    <Tunnel _id="In2" uid="591" uid_parent="579" inputs="value:210.output 1" />
+    <CaseFrame selector="No Error" uid="603" uid_parent="579" selectout="">
+      <Tunnel _id="In1" uid="589" uid_parent="603" outputs="value:589.value" />
+      <Tunnel _id="In2" uid="594" uid_parent="603" outputs="value:594.value" />
+      <Tunnel _id="Out1" uid="599" uid_parent="603" inputs="value:609.reference out" />
+      <Node _name="Property Node" uid="609" uid_parent="603" fields="write+Text Width" type="{LV.Digital}" outputs="reference out:609.reference out" inputs="reference:589.value,Text Width:594.value" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="640" uid_parent="579" selectout="">
+      <Tunnel _id="In1" uid="590" uid_parent="640" outputs="value:590.value" />
+      <Tunnel _id="In2" uid="595" uid_parent="640" />
+      <Tunnel _id="Out1" uid="600" uid_parent="640" inputs="value:590.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="596" uid_parent="579" outputs="value:596.value" />
+  </Structure>
+  <Node _name="Close Reference" uid="650" uid_parent="root" inputs="error in (no error):661.error out,reference:661.reference out" />
+  <Node _name="Property Node" uid="661" uid_parent="root" fields="write+Disabled" type="{LV.Digital}" inputs="reference:596.value,Disabled:686.value" outputs="reference out:661.reference out,error out:661.error out" />
+  <Node _name="Unbundle By Name" uid="1070" uid_parent="root" fields="–≈∫≈÷µ\3Aµ˜’˚,–≈∫≈÷µ\3A◊÷ÃÂ◊÷∫≈,–≈∫≈÷µ\3Aæ´∂»,–≈∫≈÷µ\3A∏ﬂ∂»,–≈∫≈÷µ\3AøÌ∂»,–≈∫≈÷µ\3AΩ˚”√" outputs="–≈∫≈÷µ\3Aµ˜’˚:1070.–≈∫≈÷µ\3Aµ˜’˚,–≈∫≈÷µ\3A◊÷ÃÂ◊÷∫≈:1070.–≈∫≈÷µ\3A◊÷ÃÂ◊÷∫≈,–≈∫≈÷µ\3Aæ´∂»:1070.–≈∫≈÷µ\3Aæ´∂»,–≈∫≈÷µ\3AøÌ∂»:1070.–≈∫≈÷µ\3AøÌ∂»" inputs="input cluster:836.value" />
+  <Node _name="Invoke Node" uid="1259" uid_parent="root" target="Tag.Set Tag" type="{LV.Digital}" outputs="reference out:1259.reference out" inputs="reference:87.specific class reference,TagName:1246.value,Value:1321.value" />
+  <Node _name="Diagram Disable Structure" uid="771" uid_parent="root">
+    <Diagram selector=" Disabled " uid="1170" uid_parent="771">
+      <Tunnel _id="Out1" uid="1200" uid_parent="1170" inputs="value:138.reference out" />
+      <Tunnel _id="In1" uid="1215" uid_parent="1170" outputs="value:1215.value" />
+      <Constant _name="±Í ∂∑˚√˚" type="string" uid="129" uid_parent="1170" value="CtrlType" outputs="value:129.value" />
+      <Constant _name="±Í ∂∑˚√˚" type="string" uid="199" uid_parent="1170" value="Value" outputs="value:199.value" />
+      <Node _name="Invoke Node" uid="138" uid_parent="1170" target="Tag.Set Tag" type="{LV.Digital}" inputs="reference:1215.value,TagName:129.value,Value:199.value" outputs="reference out:138.reference out" />
+    </Diagram>
+    <Diagram selector=" Enabled " uid="1176" uid_parent="771">
+      <Tunnel _id="Out1" uid="1201" uid_parent="1176" inputs="value:1216.value" />
+      <Tunnel _id="In1" uid="1216" uid_parent="1176" outputs="value:1216.value" />
+    </Diagram>
+    <Tunnel _id="Out1" uid="1202" uid_parent="771" outputs="value:1202.value" />
+    <Tunnel _id="In1" uid="1217" uid_parent="771" inputs="value:1259.reference out" />
+  </Node>
+  <!-- vi2aixml: constant 107: value of type Refnum.LVObjCtl not decoded -->
+</VI>

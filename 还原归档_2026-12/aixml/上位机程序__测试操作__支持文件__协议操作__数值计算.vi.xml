@@ -1,0 +1,9 @@
+<VI _name="数值计算.vi" description="">
+  <Indicator _name=" ˝÷µ ‰≥ˆ" type="double" uid="78" uid_parent="root" value="0" conIdx="3" connection="recommended" inputs="value:54.x*y" />
+  <Control _name="∏ﬂŒª" type="uint8" uid="100" uid_parent="root" value="0" conIdx="10" connection="recommended" outputs="value:100.value" />
+  <Control _name="µÕŒª" type="uint8" uid="116" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:116.value" />
+  <Control _name="¡ø∏Ÿ" type="double" uid="260" uid_parent="root" value="0.001" conIdx="8" connection="recommended" outputs="value:260.value" />
+  <Node _name="?primResID 1171" uid="43" uid_parent="root" inputs="?parm1:116.value,?parm2:100.value" outputs="?parmout:43.?parmout" />
+  <Node _name="Multiply" uid="54" uid_parent="root" inputs="y:260.value,x:43.?parmout" outputs="x*y:54.x*y" />
+  <!-- vi2aixml: primitive primResID 1171 has no name in the table -->
+</VI>

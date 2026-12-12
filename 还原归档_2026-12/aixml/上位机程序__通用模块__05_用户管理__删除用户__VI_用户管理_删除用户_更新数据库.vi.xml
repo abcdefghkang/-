@@ -1,0 +1,10 @@
+<VI _name="VI_用户管理_删除用户_更新数据库.vi" description="&lt;b&gt;≥…π¶»∑»œ…æ≥˝∫Û∏¸–¬ ˝æ›ø‚–≈œ¢&lt;/b&gt;\0Aπ¶ƒ‹Àµ√˜£∫±æVI”√”⁄≥…π¶»∑»œ…æ≥˝∫Û∏¸–¬ ˝æ›ø‚–≈œ¢\0A≤Œ ˝Àµ√˜£∫\0A         ‰»Î£∫\0A            ”√ªß√˚£∫¥˝…æ≥˝µƒ”√ªß√˚\0A            ¥ÌŒÛ ‰»Î£∫¥ÌŒÛ ‰»Î\0A         ‰≥ˆ£∫\0A            ¥ÌŒÛ ‰≥ˆ£∫¥ÌŒÛ ‰≥ˆ">
+  <Constant _name=" ˝æ›ø‚√˚≥∆" type="string" uid="488" uid_parent="root" value="DELETE FROM [01_ÓÃ»§¹ÜÀí\5D WHERE ÓÃ»§Ãû = '" outputs="value:488.value" />
+  <Constant _name="◊÷∑˚¥Æ" type="string" uid="534" uid_parent="root" value="'" outputs="value:534.value" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="894" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="974" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:244.error out" />
+  <Control _name="”√ªß√˚" type="string" uid="442" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:442.value" />
+  <Constant _name="Acton" type="uint16{&lt;Open&gt;,&lt;Select&gt;,&lt;Update&gt;,&lt;Close&gt;}" uid="335" uid_parent="root" value="2" outputs="value:335.value" />
+  <Node _name="Concatenate Strings" uid="507" uid_parent="root" outputs="concatenated string:507.concatenated string" inputs="string:488.value,string:442.value,string:534.value" />
+  <Call uid="244" uid_parent="root" target="Action Database(APSC).vi" outputs="À˜“˝ ˝æ›:,error out:244.error out" inputs="√¸¡Ó”Ôæ‰:507.concatenated string,◊™÷√(F):,?:335.value, ˝æ›ø‚¿‡–Õ:,√‹¬Î:" />
+</VI>

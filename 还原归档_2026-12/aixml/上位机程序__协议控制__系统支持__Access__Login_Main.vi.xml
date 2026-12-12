@@ -1,0 +1,18 @@
+<VI _name="Login_Main.vi" description="Independent login module\3A read user table from cache and verify credentials.">
+  <Control _name="UserName" type="string" uid="20009" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:20009.value" />
+  <Control _name="Password" type="string" uid="20021" uid_parent="root" value="" conIdx="10" connection="recommended" outputs="value:20021.value" />
+  <Indicator _name="OK" type="bool" uid="20031" uid_parent="root" value="false" conIdx="1" connection="recommended" inputs="value:40.OK" />
+  <Indicator _name="RowIndex" type="int32" uid="4" uid_parent="root" value="0" conIdx="2" connection="recommended" inputs="value:40.RowIndex" />
+  <Indicator _name="Right" type="string" uid="5" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:52.element" />
+  <Constant _name="w" type="bool" uid="20063" uid_parent="root" value="false" outputs="value:20063.value" />
+  <Constant _name="k" type="string" uid="11" uid_parent="root" value="DB_USER_TABLE" outputs="value:11.value" />
+  <Constant _name="c1" type="int32" uid="20080" uid_parent="root" value="1" outputs="value:20080.value" />
+  <Constant _name="c2" type="int32" uid="20089" uid_parent="root" value="2" outputs="value:20089.value" />
+  <Constant _name="c3" type="int32" uid="50" uid_parent="root" value="3" outputs="value:50.value" />
+  <Call uid="20124" uid_parent="root" target="Cache2D.vi" inputs="value data:,key:11.value,write?:20063.value" outputs="result data:20124.result data" />
+  <Node _name="Index Array" uid="20156" uid_parent="root" dimensions="2" inputs="array:20124.result data,disabled index (row):,index (col):20080.value" outputs="subarray:20156.subarray" />
+  <Node _name="Index Array" uid="23" uid_parent="root" dimensions="2" inputs="array:20124.result data,disabled index (row):,index (col):20089.value" outputs="subarray:23.subarray" />
+  <Node _name="Index Array" uid="51" uid_parent="root" dimensions="2" inputs="array:20124.result data,disabled index (row):,index (col):50.value" outputs="subarray:51.subarray" />
+  <Call uid="40" uid_parent="root" target="Login_Check.vi" inputs="Password:20021.value,UserName:20009.value,Passwords:23.subarray,UserNames:20156.subarray" outputs="OK:40.OK,RowIndex:40.RowIndex" />
+  <Node _name="Index Array" uid="52" uid_parent="root" inputs="array:51.subarray,index:40.RowIndex" outputs="element:52.element" />
+</VI>

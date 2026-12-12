@@ -1,0 +1,18 @@
+<VI _name="路径处理.vi" description="">
+  <Control _name="µ±«∞VI¬∑æ∂" type="path" uid="43" uid_parent="root" value="" conIdx="1" connection="recommended" outputs="value:43.value" />
+  <Indicator _name="stripped path" type="path" uid="142" uid_parent="root" value="" conIdx="0" connection="recommended" inputs="value:92.value" />
+  <Node _name="Property Node" uid="63" uid_parent="root" fields="read+Application\3AKind" type="{LV.Application}" outputs="Application\3AKind:63.Application\3AKind" />
+  <Structure _name="Case Structure" uid="85" uid_parent="root" selectin="63.Application\3AKind">
+    <Tunnel _id="In1" uid="97" uid_parent="85" inputs="value:43.value" />
+    <CaseFrame selector="&quot;Development System&quot;\2C Default" uid="104" uid_parent="85" selectout="">
+      <Tunnel _id="Out1" uid="95" uid_parent="104" inputs="value:100.value" />
+      <Tunnel _id="In1" uid="100" uid_parent="104" outputs="value:100.value" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;Run Time System&quot;" uid="113" uid_parent="85" selectout="">
+      <Tunnel _id="Out1" uid="96" uid_parent="113" inputs="value:119.stripped path" />
+      <Tunnel _id="In1" uid="101" uid_parent="113" outputs="value:101.value" />
+      <Node _name="Strip Path" uid="119" uid_parent="113" outputs="stripped path:119.stripped path" inputs="path:101.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="92" uid_parent="85" outputs="value:92.value" />
+  </Structure>
+</VI>

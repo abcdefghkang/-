@@ -1,0 +1,11 @@
+<VI _name="VI_用户管理_修改密码_重置其他控件.vi" description="&lt;b&gt;µ•ª˜÷ÿ÷√∞¥≈•∫Û÷¥––µƒ∂Ø◊˜&lt;/b&gt;\0Aπ¶ƒ‹Àµ√˜£∫±æVI”√”⁄‘⁄–ﬁ∏ƒ√‹¬ÎΩÁ√Êµ•ª˜÷ÿ÷√∞¥≈•∫Û÷¥––µƒ∂Ø◊˜£¨«Âø’ΩÁ√Ê–≈œ¢µΩƒ¨»œ\0A≤Œ ˝Àµ√˜£∫\0A         ‰»Î£∫\0A            m”√ªßπ‹¿Ì_–ﬁ∏ƒ√‹¬Î£∫–ﬁ∏ƒ√‹¬ÎΩÁ√Êøÿº˛“˝”√£¨”√”⁄ªÒ»°∫Õ…Ë÷√ΩÁ√Ê–≈œ¢\0A            ¥ÌŒÛ ‰»Î£∫¥ÌŒÛ ‰»Î\0A         ‰≥ˆ£∫\0A            ¥ÌŒÛ ‰≥ˆ£∫¥ÌŒÛ ‰≥ˆ">
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="617" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:617.value" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="694" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:6025.error out" />
+  <Constant type="string" uid="3017" uid_parent="root" value="" outputs="value:3017.value" />
+  <Control _name="m”√ªßπ‹¿Ì_–ﬁ∏ƒ√‹¬Î" type="cluster{ref{LV.String}.–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ,ref{LV.ComboBox}.–ﬁ∏ƒ√‹¬Î”√ªß√˚,ref{LV.String}.–ﬁ∏ƒ√‹¬Î√‹¬Î,ref{LV.String}.–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î,ref{LV.Boolean}{bool}.–ﬁ∏ƒ√‹¬ÎÕÍ≥…,ref{LV.Boolean}{bool}.–ﬁ∏ƒ√‹¬Î÷ÿ÷√}" uid="1121" uid_parent="root" value="[,,,,,]" conIdx="11" connection="recommended" outputs="value:1121.value" />
+  <Node _name="Unbundle By Name" uid="2995" uid_parent="root" fields="–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ,–ﬁ∏ƒ√‹¬Î√‹¬Î,–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î" outputs="–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ:2995.–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ,–ﬁ∏ƒ√‹¬Î√‹¬Î:2995.–ﬁ∏ƒ√‹¬Î√‹¬Î,–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î:2995.–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î" inputs="input cluster:1121.value" />
+  <Node _name="Property Node" uid="4296" uid_parent="root" fields="write+Value" type="{LV.String}" inputs="reference:2995.–ﬁ∏ƒ√‹¬Î√‹¬Î,error in (no error):617.value,Value:3017.value" outputs="error out:4296.error out" />
+  <Node _name="Property Node" uid="5804" uid_parent="root" fields="write+Value" type="{LV.String}" inputs="reference:2995.–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î,error in (no error):617.value,Value:3017.value" outputs="error out:5804.error out" />
+  <Node _name="Merge Errors" uid="6025" uid_parent="root" outputs="error out:6025.error out" inputs="error in:1088.error out,error in:4296.error out,error in:5804.error out" />
+  <Node _name="Property Node" uid="1088" uid_parent="root" fields="write+Value" type="{LV.String}" outputs="error out:1088.error out" inputs="reference:2995.–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ,error in (no error):617.value,Value:3017.value" />
+</VI>

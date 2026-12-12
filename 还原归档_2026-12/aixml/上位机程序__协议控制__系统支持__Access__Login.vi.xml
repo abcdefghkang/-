@@ -1,0 +1,20 @@
+<VI _name="Login.vi" description="Login entry\3A read user table from global cache and verify credentials.">
+  <Control _name="UserName" type="string" uid="20009" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:20009.value" />
+  <Control _name="Password" type="string" uid="20021" uid_parent="root" value="" conIdx="10" connection="recommended" outputs="value:20021.value" />
+  <Control _name="error in" type="cluster{bool.status,int32.code,string.source}" uid="6" uid_parent="root" value="[false,0,]" conIdx="7" connection="recommended" outputs="value:6.value" />
+  <Indicator _name="OK" type="bool" uid="20097" uid_parent="root" value="false" conIdx="1" connection="recommended" inputs="value:40.OK" />
+  <Indicator _name="RowIndex" type="int32" uid="4" uid_parent="root" value="0" conIdx="2" connection="recommended" inputs="value:40.RowIndex" />
+  <Indicator _name="Right" type="string" uid="5" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:52.element" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="20185" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:6.value" />
+  <Constant _name="w" type="bool" uid="20194" uid_parent="root" value="false" outputs="value:20194.value" />
+  <Constant _name="k" type="string" uid="11" uid_parent="root" value="DB_USER_TABLE" outputs="value:11.value" />
+  <Constant _name="c1" type="int32" uid="20211" uid_parent="root" value="1" outputs="value:20211.value" />
+  <Constant _name="c2" type="int32" uid="20220" uid_parent="root" value="2" outputs="value:20220.value" />
+  <Constant _name="c3" type="int32" uid="50" uid_parent="root" value="3" outputs="value:50.value" />
+  <Call uid="20255" uid_parent="root" target="Cache2D.vi" inputs="value data:,key:11.value,write?:20194.value" outputs="result data:20255.result data" />
+  <Node _name="Index Array" uid="20287" uid_parent="root" dimensions="2" inputs="array:20255.result data,disabled index (row):,index (col):20211.value" outputs="subarray:20287.subarray" />
+  <Node _name="Index Array" uid="23" uid_parent="root" dimensions="2" inputs="array:20255.result data,disabled index (row):,index (col):20220.value" outputs="subarray:23.subarray" />
+  <Node _name="Index Array" uid="51" uid_parent="root" dimensions="2" inputs="array:20255.result data,disabled index (row):,index (col):50.value" outputs="subarray:51.subarray" />
+  <Call uid="40" uid_parent="root" target="Login_Check.vi" inputs="Password:20021.value,UserName:20009.value,Passwords:23.subarray,UserNames:20287.subarray" outputs="OK:40.OK,RowIndex:40.RowIndex" />
+  <Node _name="Index Array" uid="52" uid_parent="root" inputs="array:51.subarray,index:40.RowIndex" outputs="element:52.element" />
+</VI>

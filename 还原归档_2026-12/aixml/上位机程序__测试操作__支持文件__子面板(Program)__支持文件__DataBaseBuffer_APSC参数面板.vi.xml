@@ -1,0 +1,49 @@
+<VI _name="DataBaseBuffer_APSC参数面板.vi" description="">
+  <Indicator _name="–≈∫≈√˚≥∆∏¥±æ" type="array{string.◊÷∑˚¥Æ}" uid="212" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:277.value" />
+  <Indicator _name="∞Âø®∫≈∏¥±æ" type="array{string.◊÷∑˚¥Æ}" uid="92" uid_parent="root" value="[]" conIdx="8" connection="recommended" inputs="value:288.value" />
+  <Indicator _name="Õ®µ¿∫≈∏¥±æ" type="array{string.◊÷∑˚¥Æ}" uid="198" uid_parent="root" value="[]" conIdx="10" connection="recommended" inputs="value:646.value" />
+  <Indicator _name="–≈∫≈÷˜ID∏¥±æ" type="array{string.◊÷∑˚¥Æ}" uid="970" uid_parent="root" value="[]" conIdx="6" connection="recommended" inputs="value:1544.value" />
+  <Indicator _name="µ•Œª∏¥±æ" type="array{string.◊÷∑˚¥Æ}" uid="1366" uid_parent="root" value="[]" conIdx="15" connection="recommended" inputs="value:1678.value" />
+  <Indicator _name="æ´∂»∏¥±æ" type="array{string.◊÷∑˚¥Æ}" uid="1709" uid_parent="root" value="[]" conIdx="14" connection="recommended" inputs="value:1799.value" />
+  <Structure _name="While Loop" uid="43" uid_parent="root" count="">
+    <Constant type="bool" uid="70" uid_parent="43" value="true" outputs="value:70.value" />
+    <Control _name="Write_Enable?(F)" type="bool" uid="95" uid_parent="43" value="false" conIdx="2" connection="recommended" outputs="value:95.value" />
+    <Control _name="–≈∫≈√˚≥∆" type="array{string.◊÷∑˚¥Æ}" uid="140" uid_parent="43" value="[]" conIdx="0" connection="recommended" outputs="value:140.value" />
+    <Control _name="∞Âø®∫≈" type="array{string.◊÷∑˚¥Æ}" uid="71" uid_parent="43" value="[]" conIdx="7" connection="recommended" outputs="value:71.value" />
+    <Control _name="Õ®µ¿∫≈" type="array{string.◊÷∑˚¥Æ}" uid="603" uid_parent="43" value="[]" conIdx="9" connection="recommended" outputs="value:603.value" />
+    <Control _name="–≈∫≈÷˜ID" type="array{string.◊÷∑˚¥Æ}" uid="1492" uid_parent="43" value="[]" conIdx="5" connection="recommended" outputs="value:1492.value" />
+    <Control _name="µ•Œª" type="array{string.◊÷∑˚¥Æ}" uid="1640" uid_parent="43" value="[]" conIdx="11" connection="recommended" outputs="value:1640.value" />
+    <Control _name="æ´∂»" type="array{string.◊÷∑˚¥Æ}" uid="1761" uid_parent="43" value="[]" conIdx="12" connection="recommended" outputs="value:1761.value" />
+    <Node _name="Select" uid="656" uid_parent="43" inputs="f:649.value,s:95.value,t:603.value" outputs="s? t\3Af:656.s? t\3Af" />
+    <Node _name="Select" uid="210" uid_parent="43" inputs="f:285.value,s:95.value,t:71.value" outputs="s? t\3Af:210.s? t\3Af" />
+    <Node _name="Select" uid="541" uid_parent="43" inputs="f:274.value,s:95.value,t:140.value" outputs="s? t\3Af:541.s? t\3Af" />
+    <Node _name="Select" uid="1558" uid_parent="43" inputs="f:1547.value,s:95.value,t:1492.value" outputs="s? t\3Af:1558.s? t\3Af" />
+    <Node _name="Select" uid="1688" uid_parent="43" inputs="f:1681.value,s:95.value,t:1640.value" outputs="s? t\3Af:1688.s? t\3Af" />
+    <Node _name="Select" uid="1809" uid_parent="43" inputs="f:1802.value,s:95.value,t:1761.value" outputs="s? t\3Af:1809.s? t\3Af" />
+    <ShiftReg uid="90" uid_parent="43">
+      <Left uid="274" uid_parent="90" outputs="value:274.value" />
+      <Right uid="277" uid_parent="90" outputs="value:277.value" inputs="value:541.s? t\3Af" />
+    </ShiftReg>
+    <ShiftReg uid="96" uid_parent="43">
+      <Left uid="285" uid_parent="96" outputs="value:285.value" />
+      <Right uid="288" uid_parent="96" outputs="value:288.value" inputs="value:210.s? t\3Af" />
+    </ShiftReg>
+    <ShiftReg uid="640" uid_parent="43">
+      <Left uid="649" uid_parent="640" outputs="value:649.value" />
+      <Right uid="646" uid_parent="640" outputs="value:646.value" inputs="value:656.s? t\3Af" />
+    </ShiftReg>
+    <ShiftReg uid="1542" uid_parent="43">
+      <Left uid="1547" uid_parent="1542" outputs="value:1547.value" />
+      <Right uid="1544" uid_parent="1542" outputs="value:1544.value" inputs="value:1558.s? t\3Af" />
+    </ShiftReg>
+    <ShiftReg uid="1672" uid_parent="43">
+      <Left uid="1681" uid_parent="1672" outputs="value:1681.value" />
+      <Right uid="1678" uid_parent="1672" outputs="value:1678.value" inputs="value:1688.s? t\3Af" />
+    </ShiftReg>
+    <ShiftReg uid="1793" uid_parent="43">
+      <Left uid="1802" uid_parent="1793" outputs="value:1802.value" />
+      <Right uid="1799" uid_parent="1793" outputs="value:1799.value" inputs="value:1809.s? t\3Af" />
+    </ShiftReg>
+    <Condition uid="63" uid_parent="43" value="stop" inputs="value:70.value" />
+  </Structure>
+</VI>

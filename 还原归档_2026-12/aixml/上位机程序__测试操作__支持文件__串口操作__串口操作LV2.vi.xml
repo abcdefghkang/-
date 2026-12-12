@@ -1,0 +1,110 @@
+<VI _name="串口操作LV2.vi" description="">
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="43" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:43.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="117" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:576.value" />
+  <Control _name="Action" type="uint16{Int,Write,Read,Close}" uid="189" uid_parent="root" value="0" conIdx="7" connection="recommended" outputs="value:189.value" />
+  <Control _name="–¥»Îª∫≥Â«¯" type="string" uid="867" uid_parent="root" value="" conIdx="9" connection="recommended" outputs="value:867.value" />
+  <Structure _name="Case Structure" uid="473" uid_parent="root" selectin="43.value">
+    <Tunnel _id="In1" uid="685" uid_parent="473" inputs="value:189.value" />
+    <Tunnel _id="In2" uid="1091" uid_parent="473" inputs="value:867.value" />
+    <CaseFrame selector="No Error" uid="487" uid_parent="473" selectout="487.value">
+      <Tunnel _id="Out1" uid="568" uid_parent="487" inputs="value:1074.value" />
+      <Tunnel _id="In1" uid="677" uid_parent="487" outputs="value:677.value" />
+      <Tunnel _id="In2" uid="1084" uid_parent="487" outputs="value:1084.value" />
+      <Structure _name="While Loop" uid="694" uid_parent="487" count="">
+        <Constant type="bool" uid="790" uid_parent="694" value="true" outputs="value:790.value" />
+        <Structure _name="Case Structure" uid="820" uid_parent="694" selectin="766.value">
+          <Tunnel _id="In1" uid="1007" uid_parent="820" inputs="value:746.value" />
+          <Tunnel _id="In2" uid="1157" uid_parent="820" inputs="value:976.value" />
+          <Tunnel _id="In3" uid="1181" uid_parent="820" inputs="value:1071.value" />
+          <Tunnel _id="In4" uid="1049" uid_parent="820" inputs="value:1068.value" />
+          <CaseFrame selector="&quot;Int&quot;\2C Default" uid="828" uid_parent="820" selectout="">
+            <Tunnel _id="Out1" uid="953" uid_parent="828" inputs="value:874.VISA resource name out" />
+            <Tunnel _id="In1" uid="999" uid_parent="828" outputs="value:999.value" />
+            <Tunnel _id="Out2" uid="1048" uid_parent="828" inputs="value:874.error out" />
+            <Tunnel _id="In2" uid="1149" uid_parent="828" />
+            <Tunnel _id="In3" uid="1173" uid_parent="828" />
+            <Tunnel _id="In4" uid="1030" uid_parent="828" />
+            <Constant _name="data bits (8)" type="uint16" uid="1335" uid_parent="828" value="8" outputs="value:1335.value" />
+            <Constant _name="parity (0\3Anone)" type="uint16{None,Odd,Even,Mark,Space}" uid="1390" uid_parent="828" value="0" outputs="value:1390.value" />
+            <Constant _name="stop bits (10\3A 1 bit)" type="uint16" uid="1449" uid_parent="828" value="10" outputs="value:1449.value" />
+            <Constant _name="Enable Termination&#10;Char (T)" type="bool" uid="1471" uid_parent="828" value="false" outputs="value:1471.value" />
+            <Control _name="VISA resource name" type="ref{Visa.Instr}" uid="1333" uid_parent="828" value="" conIdx="11" connection="recommended" outputs="value:1333.value" />
+            <Control _name="baud rate (9600)" type="uint32" uid="1401" uid_parent="828" value="9600" conIdx="10" connection="recommended" outputs="value:1401.value" />
+            <Call uid="874" uid_parent="828" adapt="true" instance="VISA Configure Serial Port (Instr).vi" target="VISA Configure Serial Port" inputs="VISA resource name:1333.value,timeout (10sec):,termination char&#10;(0xA = '\5Cn' = LF) :,Enable Termination&#10;Char (T):1471.value,baud rate (9600):1401.value,data bits (8):1335.value,parity (0\3Anone):1390.value,error in (no error):999.value,stop bits (10\3A 1 bit):1449.value,flow control (0\3Anone):" outputs="VISA resource name out:874.VISA resource name out,error out:874.error out" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Write&quot;" uid="834" uid_parent="820" selectout="">
+            <Tunnel _id="Out1" uid="957" uid_parent="834" inputs="value:1022.VISA resource name out" />
+            <Tunnel _id="In1" uid="1003" uid_parent="834" />
+            <Tunnel _id="Out2" uid="1052" uid_parent="834" inputs="value:1022.error out" />
+            <Tunnel _id="In2" uid="1153" uid_parent="834" outputs="value:1153.value" />
+            <Tunnel _id="In3" uid="1177" uid_parent="834" outputs="value:1177.value" />
+            <Tunnel _id="In4" uid="1034" uid_parent="834" outputs="value:1034.value" />
+            <Node _name="VISA Write" uid="1022" uid_parent="834" inputs="error in (no error):1177.value,write buffer:1034.value,VISA resource name:1153.value" outputs="error out:1022.error out,VISA resource name out:1022.VISA resource name out" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Read&quot;" uid="262" uid_parent="820" selectout="">
+            <Tunnel _id="Out1" uid="269" uid_parent="262" inputs="value:631.value" />
+            <Tunnel _id="In1" uid="272" uid_parent="262" />
+            <Tunnel _id="Out2" uid="275" uid_parent="262" inputs="value:664.value" />
+            <Tunnel _id="In2" uid="278" uid_parent="262" outputs="value:278.value" />
+            <Tunnel _id="In3" uid="281" uid_parent="262" outputs="value:281.value" />
+            <Tunnel _id="In4" uid="1038" uid_parent="262" />
+            <Node _name="Property Node" uid="291" uid_parent="262" fields="read+Serial Settings\3ANumber of Bytes at Serial Port" type="{Visa.Instr}" outputs="reference out:291.reference out,error out:291.error out,Serial Settings\3ANumber of Bytes at Serial Port:291.Serial Settings\3ANumber of Bytes at Serial Port" inputs="reference:278.value,error in (no error):281.value" />
+            <Node _name="Greater Than 0?" uid="344" uid_parent="262" inputs="x:291.Serial Settings\3ANumber of Bytes at Serial Port" outputs="x &gt; 0?:344.x &gt; 0?" />
+            <Structure _name="Case Structure" uid="372" uid_parent="262" selectin="344.x &gt; 0?">
+              <Tunnel _id="In1" uid="467" uid_parent="372" inputs="value:291.reference out" />
+              <Tunnel _id="In2" uid="543" uid_parent="372" inputs="value:291.error out" />
+              <Tunnel _id="In3" uid="592" uid_parent="372" inputs="value:291.Serial Settings\3ANumber of Bytes at Serial Port" />
+              <CaseFrame selector="False" uid="380" uid_parent="372" selectout="">
+                <Tunnel _id="In1" uid="459" uid_parent="380" outputs="value:459.value" />
+                <Tunnel _id="In2" uid="535" uid_parent="380" outputs="value:535.value" />
+                <Tunnel _id="In3" uid="582" uid_parent="380" />
+                <Tunnel _id="Out1" uid="623" uid_parent="380" inputs="value:459.value" />
+                <Tunnel _id="Out2" uid="656" uid_parent="380" inputs="value:535.value" />
+              </CaseFrame>
+              <CaseFrame selector="True" uid="386" uid_parent="372" selectout="">
+                <Tunnel _id="In1" uid="463" uid_parent="386" outputs="value:463.value" />
+                <Tunnel _id="In2" uid="539" uid_parent="386" outputs="value:539.value" />
+                <Tunnel _id="In3" uid="587" uid_parent="386" outputs="value:587.value" />
+                <Tunnel _id="Out1" uid="627" uid_parent="386" inputs="value:408.VISA resource name out" />
+                <Tunnel _id="Out2" uid="660" uid_parent="386" inputs="value:408.error out" />
+                <Indicator _name="∂¡»°ª∫≥Â«¯" type="string" uid="1115" uid_parent="386" value="" conIdx="1" connection="recommended" inputs="value:408.read buffer" />
+                <Node _name="VISA Read" uid="408" uid_parent="386" outputs="error out:408.error out,read buffer:408.read buffer,VISA resource name out:408.VISA resource name out" inputs="error in (no error):539.value,byte count:587.value,VISA resource name:463.value" />
+              </CaseFrame>
+              <Tunnel _id="Out1" uid="631" uid_parent="372" outputs="value:631.value" />
+              <Tunnel _id="Out2" uid="664" uid_parent="372" outputs="value:664.value" />
+            </Structure>
+          </CaseFrame>
+          <CaseFrame selector="&quot;Close&quot;" uid="729" uid_parent="820" selectout="">
+            <Tunnel _id="Out1" uid="736" uid_parent="729" />
+            <Tunnel _id="In1" uid="739" uid_parent="729" />
+            <Tunnel _id="Out2" uid="745" uid_parent="729" />
+            <Tunnel _id="In2" uid="752" uid_parent="729" outputs="value:752.value" />
+            <Tunnel _id="In3" uid="755" uid_parent="729" outputs="value:755.value" />
+            <Tunnel _id="In4" uid="1043" uid_parent="729" />
+            <Node _name="VISA Close" uid="773" uid_parent="729" inputs="error in (no error):755.value,VISA resource name:752.value" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="961" uid_parent="820" cond="true" outputs="value:961.value" />
+          <Tunnel _id="Out2" uid="1056" uid_parent="820" cond="true" outputs="value:1056.value" />
+        </Structure>
+        <Tunnel _id="In1" uid="746" uid_parent="694" inputs="value:487.value" outputs="value:746.value" />
+        <Tunnel _id="In2" uid="766" uid_parent="694" inputs="value:677.value" outputs="value:766.value" />
+        <Tunnel _id="In3" uid="1068" uid_parent="694" inputs="value:1084.value" outputs="value:1068.value" />
+        <ShiftReg uid="969" uid_parent="694">
+          <Left uid="976" uid_parent="969" outputs="value:976.value" />
+          <Right uid="979" uid_parent="969" inputs="value:961.value" />
+        </ShiftReg>
+        <ShiftReg uid="1064" uid_parent="694">
+          <Left uid="1071" uid_parent="1064" outputs="value:1071.value" />
+          <Right uid="1074" uid_parent="1064" outputs="value:1074.value" inputs="value:1056.value" />
+        </ShiftReg>
+        <Condition uid="713" uid_parent="694" value="stop" inputs="value:790.value" />
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="481" uid_parent="473" selectout="481.value">
+      <Tunnel _id="Out1" uid="572" uid_parent="481" inputs="value:481.value" />
+      <Tunnel _id="In1" uid="681" uid_parent="481" />
+      <Tunnel _id="In2" uid="1087" uid_parent="481" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="576" uid_parent="473" outputs="value:576.value" />
+  </Structure>
+</VI>

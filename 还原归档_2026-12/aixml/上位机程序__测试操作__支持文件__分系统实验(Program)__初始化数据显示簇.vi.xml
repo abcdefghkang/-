@@ -1,0 +1,164 @@
+<VI _name="初始化数据显示簇.vi" description="">
+  <Control _name="–≈∫≈√˚≥∆" type="array{string.÷µ}" uid="515" uid_parent="root" value="[]" conIdx="7" connection="recommended" outputs="value:515.value" />
+  <Control _name="–≈∫≈æ´∂»" type="array{string.÷µ}" uid="550" uid_parent="root" value="[]" conIdx="11" connection="recommended" outputs="value:550.value" />
+  <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="1896" uid_parent="root" value="1" outputs="value:1896.value" />
+  <Control _name="Cluster Refnum In" type="ref{LV.Cluster}" uid="689" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:689.value" />
+  <Indicator _name="Cluster Refnum Out" type="ref{LV.Cluster}" uid="1135" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:3871.reference out" />
+  <Constant _name="◊‘∂Øµ˜’˚¥Û–°" type="uint32" uid="3806" uid_parent="root" value="0" outputs="value:3806.value" />
+  <Constant _name="◊‘∂Øµ˜’˚¥Û–°" type="uint32" uid="3903" uid_parent="root" value="0" outputs="value:3903.value" />
+  <Node _name="Property Node" uid="70" uid_parent="root" fields="write+Disabled" type="{LV.Cluster}" outputs="reference out:70.reference out,error out:70.error out" inputs="reference:689.value,Disabled:1896.value" />
+  <Structure _name="For Loop" uid="98" uid_parent="root" count="98.value" maxin="" maxout="">
+    <Constant type="ref{LV.Cluster}" uid="1617" uid_parent="98" value="" outputs="value:1617.value" />
+    <Structure _name="Case Structure" uid="2629" uid_parent="98" selectin="98.value">
+      <Tunnel _id="In1" uid="4005" uid_parent="2629" inputs="value:1363.specific class reference" />
+      <Tunnel _id="In2" uid="4111" uid_parent="2629" inputs="value:3384.value" />
+      <Tunnel _id="In3" uid="2576" uid_parent="2629" inputs="value:110.value" />
+      <Tunnel _id="In4" uid="4161" uid_parent="2629" inputs="value:114.value" />
+      <Tunnel _id="In5" uid="3045" uid_parent="2629" inputs="value:3634.value" />
+      <CaseFrame selector="..0" uid="2644" uid_parent="2629" selectout="2644.value">
+        <Tunnel _id="In1" uid="4001" uid_parent="2644" outputs="value:4001.value" />
+        <Tunnel _id="In2" uid="4107" uid_parent="2644" outputs="value:4107.value" />
+        <Tunnel _id="In3" uid="2572" uid_parent="2644" outputs="value:2572.value" />
+        <Tunnel _id="In4" uid="4157" uid_parent="2644" outputs="value:4157.value" />
+        <Tunnel _id="Out1" uid="2790" uid_parent="2644" inputs="value:1542.reference out" />
+        <Tunnel _id="Out2" uid="4759" uid_parent="2644" inputs="value:2572.value" />
+        <Tunnel _id="Out3" uid="3245" uid_parent="2644" inputs="value:4157.value" />
+        <Tunnel _id="Out4" uid="3729" uid_parent="2644" inputs="value:1542.Master Bounds Rect" />
+        <Tunnel _id="In5" uid="1467" uid_parent="2644" />
+        <Tunnel _id="Out5" uid="1604" uid_parent="2644" inputs="value:1542.Master Bounds Rect" />
+        <Tunnel _id="Out6" uid="2585" uid_parent="2644" inputs="value:2644.value" />
+        <Node _name="Property Node" uid="4026" uid_parent="2644" fields="write+Position" type="{LV.Cluster}" outputs="reference out:4026.reference out,error out:4026.error out" inputs="reference:4001.value,Position:4490.output cluster" />
+        <Node _name="Unbundle By Name" uid="4236" uid_parent="2644" fields="Left,Top" outputs="Left:4236.Left,Top:4236.Top" inputs="input cluster:4107.value" />
+        <Node _name="Expression Node" uid="4248" uid_parent="2644" text="X+10" outputs="output:4248.output" inputs="input:4236.Top" />
+        <Node _name="Expression Node" uid="4401" uid_parent="2644" text="X+5" outputs="output:4401.output" inputs="input:4236.Left" />
+        <Node _name="Bundle" uid="4490" uid_parent="2644" outputs="output cluster:4490.output cluster" inputs="Left:4401.output,Top:4248.output" />
+        <Node _name="Property Node" uid="1542" uid_parent="2644" fields="read+Master Bounds Rect" type="{LV.Cluster}" outputs="reference out:1542.reference out,Master Bounds Rect:1542.Master Bounds Rect" inputs="reference:4026.reference out,error in (no error):4026.error out" />
+      </CaseFrame>
+      <CaseFrame selector="1..12\2C 14.." uid="1320" uid_parent="2629" selectout="1320.value">
+        <Tunnel _id="In1" uid="1909" uid_parent="1320" outputs="value:1909.value" />
+        <Tunnel _id="In2" uid="1912" uid_parent="1320" outputs="value:1912.value" />
+        <Tunnel _id="In3" uid="1915" uid_parent="1320" outputs="value:1915.value" />
+        <Tunnel _id="In4" uid="1968" uid_parent="1320" outputs="value:1968.value" />
+        <Tunnel _id="Out1" uid="1971" uid_parent="1320" inputs="value:5259.reference out" />
+        <Tunnel _id="Out2" uid="1974" uid_parent="1320" inputs="value:1915.value" />
+        <Tunnel _id="Out3" uid="1977" uid_parent="1320" inputs="value:1968.value" />
+        <Tunnel _id="Out4" uid="1980" uid_parent="1320" inputs="value:3031.value" />
+        <Tunnel _id="In5" uid="3031" uid_parent="1320" outputs="value:3031.value" />
+        <Tunnel _id="Out5" uid="1611" uid_parent="1320" inputs="value:5259.Master Bounds Rect" />
+        <Tunnel _id="Out6" uid="2589" uid_parent="1320" inputs="value:1320.value" />
+        <Node _name="Property Node" uid="1990" uid_parent="1320" fields="write+Position" type="{LV.Cluster}" outputs="reference out:1990.reference out,error out:1990.error out" inputs="reference:1909.value,Position:5246.output cluster" />
+        <Node _name="Unbundle By Name" uid="5216" uid_parent="1320" fields="Left,Bottom" outputs="Left:5216.Left,Bottom:5216.Bottom" inputs="input cluster:1912.value" />
+        <Node _name="Expression Node" uid="5228" uid_parent="1320" text="X-4" outputs="output:5228.output" inputs="input:5216.Bottom" />
+        <Node _name="Expression Node" uid="5237" uid_parent="1320" text="X+0" outputs="output:5237.output" inputs="input:5216.Left" />
+        <Node _name="Bundle" uid="5246" uid_parent="1320" outputs="output cluster:5246.output cluster" inputs="Left:5237.output,Bottom:5228.output" />
+        <Node _name="Property Node" uid="5259" uid_parent="1320" fields="read+Master Bounds Rect" type="{LV.Cluster}" outputs="reference out:5259.reference out,Master Bounds Rect:5259.Master Bounds Rect" inputs="reference:1990.reference out,error in (no error):1990.error out" />
+      </CaseFrame>
+      <CaseFrame selector="13" uid="3255" uid_parent="2629" selectout="3255.value">
+        <Tunnel _id="In1" uid="3263" uid_parent="3255" outputs="value:3263.value" />
+        <Tunnel _id="In2" uid="3269" uid_parent="3255" />
+        <Tunnel _id="In3" uid="3272" uid_parent="3255" outputs="value:3272.value" />
+        <Tunnel _id="In4" uid="3275" uid_parent="3255" outputs="value:3275.value" />
+        <Tunnel _id="Out1" uid="3279" uid_parent="3255" inputs="value:4464.reference out" />
+        <Tunnel _id="Out2" uid="3282" uid_parent="3255" inputs="value:3272.value" />
+        <Tunnel _id="Out3" uid="3287" uid_parent="3255" inputs="value:3275.value" />
+        <Tunnel _id="Out4" uid="3291" uid_parent="3255" inputs="value:4464.Master Bounds Rect" />
+        <Tunnel _id="In5" uid="3037" uid_parent="3255" outputs="value:3037.value" />
+        <Tunnel _id="Out5" uid="1619" uid_parent="3255" inputs="value:4464.Master Bounds Rect" />
+        <Tunnel _id="Out6" uid="2596" uid_parent="3255" inputs="value:3255.value" />
+        <Node _name="Property Node" uid="3300" uid_parent="3255" fields="write+Position" type="{LV.Cluster}" outputs="reference out:3300.reference out,error out:3300.error out" inputs="reference:3263.value,Position:4450.output cluster" />
+        <Node _name="Unbundle By Name" uid="3333" uid_parent="3255" fields="Right,Top" inputs="input cluster:3037.value" outputs="Right:3333.Right,Top:3333.Top" />
+        <Node _name="Expression Node" uid="3356" uid_parent="3255" text="X+0" outputs="output:3356.output" inputs="input:3333.Top" />
+        <Node _name="Expression Node" uid="3800" uid_parent="3255" text="X+5" outputs="output:3800.output" inputs="input:3333.Right" />
+        <Node _name="Bundle" uid="4450" uid_parent="3255" outputs="output cluster:4450.output cluster" inputs="Right:3800.output,Top:3356.output" />
+        <Node _name="Property Node" uid="4464" uid_parent="3255" fields="read+Master Bounds Rect" type="{LV.Cluster}" outputs="reference out:4464.reference out,Master Bounds Rect:4464.Master Bounds Rect" inputs="reference:3300.reference out,error in (no error):3300.error out" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="2794" uid_parent="2629" outputs="value:2794.value" />
+      <Tunnel _id="Out2" uid="4762" uid_parent="2629" outputs="value:4762.value" />
+      <Tunnel _id="Out3" uid="3249" uid_parent="2629" outputs="value:3249.value" />
+      <Tunnel _id="Out4" uid="3733" uid_parent="2629" outputs="value:3733.value" />
+      <Tunnel _id="Out5" uid="1625" uid_parent="2629" outputs="value:1625.value" />
+      <Tunnel _id="Out6" uid="2601" uid_parent="2629" outputs="value:2601.value" />
+    </Structure>
+    <Node _name="To More Specific Class" uid="1363" uid_parent="98" inputs="target class:1617.value,reference:2327.value" outputs="specific class reference:1363.specific class reference" />
+    <Node _name="Property Node" uid="893" uid_parent="98" fields="read+Controls[]" type="{LV.Cluster}" outputs="Controls[]:893.Controls[]" inputs="reference:2794.value" />
+    <Structure _name="For Loop" uid="2547" uid_parent="98" count="2547.value" maxin="" maxout="">
+      <Structure _name="Case Structure" uid="2055" uid_parent="2547" selectin="2547.value">
+        <Tunnel _id="In1" uid="2116" uid_parent="2055" inputs="value:2008.value" />
+        <Tunnel _id="In2" uid="2610" uid_parent="2055" inputs="value:2590.value" />
+        <Tunnel _id="In3" uid="3385" uid_parent="2055" inputs="value:2862.value" />
+        <Tunnel _id="In4" uid="4198" uid_parent="2055" inputs="value:4175.value" />
+        <CaseFrame selector="0\2C Default" uid="2063" uid_parent="2055" selectout="">
+          <Tunnel _id="In1" uid="2108" uid_parent="2063" outputs="value:2108.value" />
+          <Tunnel _id="In2" uid="2602" uid_parent="2063" outputs="value:2602.value" />
+          <Tunnel _id="Out1" uid="2822" uid_parent="2063" inputs="value:2702.Master Bounds Rect" />
+          <Tunnel _id="In3" uid="3378" uid_parent="2063" />
+          <Tunnel _id="In4" uid="4190" uid_parent="2063" />
+          <Constant type="ref{LV.String}" uid="2281" uid_parent="2063" value="" outputs="value:2281.value" />
+          <Node _name="To More Specific Class" uid="2180" uid_parent="2063" outputs="specific class reference:2180.specific class reference" inputs="target class:2281.value,reference:2108.value" />
+          <Node _name="Property Node" uid="1470" uid_parent="2063" fields="write+Value" type="{LV.String}" outputs="reference out:1470.reference out,error out:1470.error out" inputs="reference:2180.specific class reference,Value:2602.value" />
+          <Node _name="Property Node" uid="2702" uid_parent="2063" fields="read+Master Bounds Rect" type="{LV.String}" outputs="Master Bounds Rect:2702.Master Bounds Rect" inputs="reference:1470.reference out,error in (no error):1470.error out" />
+        </CaseFrame>
+        <CaseFrame selector="1" uid="2069" uid_parent="2055" selectout="">
+          <Tunnel _id="In1" uid="2112" uid_parent="2069" outputs="value:2112.value" />
+          <Tunnel _id="In2" uid="2606" uid_parent="2069" />
+          <Tunnel _id="Out1" uid="2827" uid_parent="2069" inputs="value:3382.value" />
+          <Tunnel _id="In3" uid="3382" uid_parent="2069" outputs="value:3382.value" />
+          <Tunnel _id="In4" uid="4194" uid_parent="2069" outputs="value:4194.value" />
+          <Constant _name=" ˝÷µ" type="ref{LV.Digital}{double}" uid="1415" uid_parent="2069" value="" outputs="value:1415.value" />
+          <Node _name="To More Specific Class" uid="2897" uid_parent="2069" outputs="specific class reference:2897.specific class reference" inputs="target class:1415.value,reference:2112.value" />
+          <Node _name="Property Node" uid="2970" uid_parent="2069" fields="write+Position\3ALeft,write+Position\3ATop" type="{LV.Digital}" outputs="reference out:2970.reference out,error out:2970.error out" inputs="reference:2897.specific class reference,Position\3ALeft:3553.output,Position\3ATop:3707.output" />
+          <Node _name="Unbundle By Name" uid="3337" uid_parent="2069" fields="Right,Top" inputs="input cluster:3382.value" outputs="Right:3337.Right,Top:3337.Top" />
+          <Node _name="Expression Node" uid="3553" uid_parent="2069" text="X+0" outputs="output:3553.output" inputs="input:3337.Right" />
+          <Node _name="Expression Node" uid="3707" uid_parent="2069" text="X+0" outputs="output:3707.output" inputs="input:3337.Top" />
+          <Structure _name="Case Structure" uid="237" uid_parent="2069" selectin="3115.empty?">
+            <Tunnel _id="In1" uid="3067" uid_parent="237" inputs="value:2970.reference out" />
+            <Tunnel _id="In2" uid="3079" uid_parent="237" inputs="value:2970.error out" />
+            <Tunnel _id="In3" uid="3091" uid_parent="237" inputs="value:4194.value" />
+            <CaseFrame selector="False" uid="3044" uid_parent="237" selectout="">
+              <Tunnel _id="In1" uid="3066" uid_parent="3044" outputs="value:3066.value" />
+              <Tunnel _id="In2" uid="3078" uid_parent="3044" outputs="value:3078.value" />
+              <Tunnel _id="In3" uid="3090" uid_parent="3044" outputs="value:3090.value" />
+              <Node _name="Property Node" uid="105" uid_parent="3044" fields="write+FormatString" type="{LV.Digital}" inputs="reference:3066.value,error in (no error):3078.value,FormatString:3090.value" />
+            </CaseFrame>
+            <CaseFrame selector="True" uid="3038" uid_parent="237" selectout="">
+              <Tunnel _id="In1" uid="3065" uid_parent="3038" />
+              <Tunnel _id="In2" uid="3077" uid_parent="3038" />
+              <Tunnel _id="In3" uid="3089" uid_parent="3038" />
+            </CaseFrame>
+          </Structure>
+          <Node _name="Empty String/Path?" uid="3115" uid_parent="2069" inputs="string/path:4194.value" outputs="empty?:3115.empty?" />
+        </CaseFrame>
+        <Tunnel _id="Out1" uid="2833" uid_parent="2055" outputs="value:2833.value" />
+      </Structure>
+      <Tunnel _id="In1" uid="2008" uid_parent="2547" mode="index" inputs="value:893.Controls[]" outputs="value:2008.value" />
+      <Tunnel _id="In2" uid="2590" uid_parent="2547" mode="index" inputs="value:2471.element" outputs="value:2590.value" />
+      <Tunnel _id="In3" uid="4175" uid_parent="2547" mode="index" inputs="value:2513.element" outputs="value:4175.value" />
+      <ShiftReg uid="2855" uid_parent="2547">
+        <Left uid="2862" uid_parent="2855" outputs="value:2862.value" />
+        <Right uid="2865" uid_parent="2855" inputs="value:2833.value" />
+      </ShiftReg>
+    </Structure>
+    <Node _name="Index Array" uid="2471" uid_parent="98" inputs="array:4762.value,index:2601.value" outputs="element:2471.element" />
+    <Node _name="Index Array" uid="2513" uid_parent="98" outputs="element:2513.element" inputs="array:3249.value,index:2601.value" />
+    <Tunnel _id="In1" uid="110" uid_parent="98" inputs="value:515.value" outputs="value:110.value" />
+    <Tunnel _id="In2" uid="114" uid_parent="98" inputs="value:550.value" outputs="value:114.value" />
+    <Tunnel _id="In3" uid="2327" uid_parent="98" mode="index" inputs="value:1737.Controls[]" outputs="value:2327.value" />
+    <Tunnel _id="Out1" uid="4023" uid_parent="98" outputs="value:4023.value" inputs="value:4046.value" />
+    <Tunnel _id="In4" uid="4046" uid_parent="98" mode="index" inputs="value:1737.reference out" outputs="value:4046.value" />
+    <ShiftReg uid="3601" uid_parent="98">
+      <Left uid="3634" uid_parent="3601" outputs="value:3634.value" />
+      <Right uid="3637" uid_parent="3601" inputs="value:3733.value" />
+    </ShiftReg>
+    <ShiftReg uid="883" uid_parent="98">
+      <Left uid="3384" uid_parent="883" inputs="value:3410.Master Bounds Rect" outputs="value:3384.value" />
+      <Right uid="3393" uid_parent="883" inputs="value:1625.value" />
+    </ShiftReg>
+  </Structure>
+  <Node _name="Property Node" uid="1737" uid_parent="root" fields="read+Controls[]" type="{LV.Cluster}" outputs="reference out:1737.reference out,Controls[]:1737.Controls[]" inputs="reference:3410.reference out" />
+  <Node _name="Property Node" uid="3410" uid_parent="root" fields="read+Master Bounds Rect" type="{LV.Cluster}" inputs="reference:2399.reference out" outputs="reference out:3410.reference out,Master Bounds Rect:3410.Master Bounds Rect" />
+  <Node _name="Property Node" uid="2399" uid_parent="root" fields="write+Auto Sizing" type="{LV.Cluster}" inputs="reference:70.reference out,error in (no error):70.error out,Auto Sizing:3806.value" outputs="reference out:2399.reference out" />
+  <Node _name="Property Node" uid="3871" uid_parent="root" fields="write+Auto Sizing" type="{LV.Cluster}" outputs="reference out:3871.reference out" inputs="reference:4023.value,Auto Sizing:3903.value" />
+  <!-- vi2aixml: constant 1617: value of type Refnum.LVObjCtl not decoded -->
+  <!-- vi2aixml: constant 2281: value of type Refnum.LVObjCtl not decoded -->
+  <!-- vi2aixml: constant 1415: value of type Refnum.LVObjCtl not decoded -->
+</VI>

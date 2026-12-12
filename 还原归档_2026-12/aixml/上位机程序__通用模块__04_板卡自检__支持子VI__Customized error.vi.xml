@@ -1,0 +1,25 @@
+<VI _name="Customized error.vi" description="∏˘æ›¥ÌŒÛ¥˙¬Î£¨¥” ˝æ›ø‚À˜“˝◊‘∂®“Âµƒ¥ÌŒÛ–≈œ¢°£">
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="43" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:43.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="117" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:886.value" />
+  <Indicator _name="User defined errors" type="cluster{bool.status,int32.code,string.source}" uid="1120" uid_parent="root" value="[false,0,]" conIdx="3" connection="recommended" inputs="value:1575.value" />
+  <Control _name="Code" type="uint32" uid="552" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:552.value" />
+  <Structure _name="Case Structure" uid="750" uid_parent="root" selectin="43.value">
+    <Tunnel _id="In1" uid="1147" uid_parent="750" inputs="value:951.decimal integer string" />
+    <Tunnel _id="In2" uid="1343" uid_parent="750" inputs="value:552.value" />
+    <CaseFrame selector="No Error" uid="764" uid_parent="750" selectout="">
+      <Tunnel _id="Out1" uid="878" uid_parent="764" />
+      <Tunnel _id="Out2" uid="1567" uid_parent="764" />
+      <Tunnel _id="In1" uid="1124" uid_parent="764" />
+      <Tunnel _id="In2" uid="1335" uid_parent="764" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="758" uid_parent="750" selectout="758.value">
+      <Tunnel _id="Out1" uid="882" uid_parent="758" inputs="value:758.value" />
+      <Tunnel _id="Out2" uid="1571" uid_parent="758" inputs="value:758.value" />
+      <Tunnel _id="In1" uid="1135" uid_parent="758" />
+      <Tunnel _id="In2" uid="1339" uid_parent="758" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="886" uid_parent="750" cond="true" outputs="value:886.value" />
+    <Tunnel _id="Out2" uid="1575" uid_parent="750" cond="true" outputs="value:1575.value" />
+  </Structure>
+  <Node _name="Number To Decimal String" uid="951" uid_parent="root" inputs="number:552.value" outputs="decimal integer string:951.decimal integer string" />
+</VI>

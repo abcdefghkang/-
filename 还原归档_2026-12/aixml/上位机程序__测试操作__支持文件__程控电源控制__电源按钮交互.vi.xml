@@ -1,0 +1,67 @@
+<VI _name="电源按钮交互.vi" description="">
+  <Control _name="µÁ—π" type="double" uid="3848" uid_parent="root" value="0" conIdx="9" connection="recommended" outputs="value:" />
+  <Control _name="µÁ‘¥∞¥≈•“˝”√" type="ref{LV.Boolean}{bool}" uid="217" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:217.value" />
+  <Control _name="Main" type="?TypeDef" uid="5055" uid_parent="root" value="" conIdx="7" connection="recommended" outputs="value:5055.value" />
+  <Structure _name="Case Structure" uid="43" uid_parent="root" selectin="660.Value">
+    <Tunnel _id="In1" uid="55" uid_parent="43" inputs="value:5055.value" />
+    <Tunnel _id="In2" uid="4118" uid_parent="43" inputs="value:660.reference out" />
+    <CaseFrame selector="False" uid="62" uid_parent="43" selectout="">
+      <Tunnel _id="In1" uid="58" uid_parent="62" outputs="value:58.value" />
+      <Tunnel _id="In2" uid="4116" uid_parent="62" outputs="value:4116.value" />
+      <Constant _name="œ˚œ¢" type="string" uid="71" uid_parent="62" value="ÊÇ·ñ¸ø²úÆ·ÏÂµç£¿" outputs="value:71.value" />
+      <Node _name="Two Button Dialog" uid="80" uid_parent="62" outputs="T button?:80.T button?" inputs="message:71.value" />
+      <Structure _name="Case Structure" uid="94" uid_parent="62" selectin="80.T button?">
+        <Tunnel _id="In1" uid="101" uid_parent="94" inputs="value:58.value" />
+        <Tunnel _id="In2" uid="4058" uid_parent="94" inputs="value:4116.value" />
+        <CaseFrame selector="False" uid="108" uid_parent="94" selectout="">
+          <Tunnel _id="In1" uid="104" uid_parent="108" />
+          <Tunnel _id="In2" uid="4056" uid_parent="108" outputs="value:4056.value" />
+          <Constant _name="Action" type="uint16{Int,Update,Update_Sys_State}" uid="117" uid_parent="108" value="2" outputs="value:117.value" />
+          <Constant _name="œµÕ≥◊¥Ã¨" type="string" uid="131" uid_parent="108" value="ÓÃ»§È¡Ïû¿ØÖÆÆ÷ÏÂµç" outputs="value:131.value" />
+          <Constant _name="APSCµÁ‘¥" type="bool" uid="143" uid_parent="108" value="true" outputs="value:143.value" />
+          <Call uid="150" uid_parent="108" target="State bar≤Ÿ◊˜.vi" inputs="Õ®—∂◊¥Ã¨:,œµÕ≥◊¥Ã¨:131.value,error in (no error):,Action:117.value,StatusBar:" outputs="error out:" />
+          <Node _name="Property Node" uid="195" uid_parent="108" fields="write+Value" type="{LV.Boolean}" inputs="reference:4056.value,Value:143.value" />
+        </CaseFrame>
+        <CaseFrame selector="True" uid="242" uid_parent="94" selectout="">
+          <Tunnel _id="In1" uid="105" uid_parent="242" />
+          <Tunnel _id="In2" uid="4057" uid_parent="242" />
+        </CaseFrame>
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="True" uid="997" uid_parent="43" selectout="997.value">
+      <Tunnel _id="In1" uid="59" uid_parent="997" outputs="value:59.value" />
+      <Tunnel _id="In2" uid="4117" uid_parent="997" outputs="value:4117.value" />
+      <Constant _name="œ˚œ¢" type="string" uid="1006" uid_parent="997" value="ÊÇ·ñ´ò¿ª28V¹©µç£¿" outputs="value:1006.value" />
+      <Node _name="Two Button Dialog" uid="1015" uid_parent="997" inputs="message:1006.value" outputs="T button?:1015.T button?" />
+      <Structure _name="Case Structure" uid="1029" uid_parent="997" selectin="1015.T button?">
+        <Tunnel _id="In1" uid="1036" uid_parent="1029" inputs="value:997.value" />
+        <Tunnel _id="In2" uid="1046" uid_parent="1029" inputs="value:59.value" />
+        <Tunnel _id="In3" uid="4110" uid_parent="1029" inputs="value:4117.value" />
+        <CaseFrame selector="False" uid="1053" uid_parent="1029" selectout="">
+          <Tunnel _id="In1" uid="1039" uid_parent="1053" />
+          <Tunnel _id="In2" uid="1049" uid_parent="1053" />
+          <Tunnel _id="In3" uid="4108" uid_parent="1053" outputs="value:4108.value" />
+          <Constant _name="28Vπ©µÁ" type="bool" uid="1062" uid_parent="1053" value="false" outputs="value:1062.value" />
+          <Constant _name="Action" type="uint16{Int,Update,Update_Sys_State}" uid="1072" uid_parent="1053" value="2" outputs="value:1072.value" />
+          <Constant _name="œµÕ≥◊¥Ã¨" type="string" uid="1086" uid_parent="1053" value="ÓÃ»§È¡Ïû¿ØÖÆÆ÷ÉÏµç" outputs="value:1086.value" />
+          <Call uid="1123" uid_parent="1053" target="State bar≤Ÿ◊˜.vi" inputs="Õ®—∂◊¥Ã¨:,œµÕ≥◊¥Ã¨:1086.value,error in (no error):,Action:1072.value,StatusBar:" outputs="error out:" />
+          <Node _name="Property Node" uid="1101" uid_parent="1053" fields="write+Value" type="{LV.Boolean}" inputs="reference:4108.value,Value:1062.value" />
+        </CaseFrame>
+        <CaseFrame selector="True" uid="1171" uid_parent="1029" selectout="">
+          <Tunnel _id="In1" uid="1040" uid_parent="1171" />
+          <Tunnel _id="In2" uid="1050" uid_parent="1171" />
+          <Tunnel _id="In3" uid="4109" uid_parent="1171" />
+        </CaseFrame>
+      </Structure>
+    </CaseFrame>
+  </Structure>
+  <Node _name="Property Node" uid="660" uid_parent="root" fields="read+Value" type="{LV.Boolean}" outputs="reference out:660.reference out,Value:660.Value" inputs="reference:217.value" />
+  <!-- vi2aixml: front-panel typeDef 'Main': type TypeDef not mapped -->
+  <!-- vi2aixml: diagram node of class sequence (uid 248) not read -->
+  <!-- vi2aixml: diagram node of class sequence (uid 1177) not read -->
+  <!-- vi2aixml: Control 'µÁ—π': its terminal was not found on a walked diagram -->
+  <!-- vi2aixml: signal 4051 touches an unread terminal -->
+  <!-- vi2aixml: signal 984 touches an unread terminal -->
+  <!-- vi2aixml: signal 4103 touches an unread terminal -->
+  <!-- vi2aixml: signal 1846 touches an unread terminal -->
+</VI>

@@ -1,0 +1,15 @@
+<VI _name="读取电压电流.vi" description="">
+  <Constant _name="GEN Addr" type="int16" uid="134" uid_parent="root" value="6" outputs="value:134.value" />
+  <Indicator _name="Output Voltage" type="double" uid="314" uid_parent="root" value="0" conIdx="2" connection="recommended" inputs="value:49.Output Voltage" />
+  <Indicator _name="Output Current" type="double" uid="373" uid_parent="root" value="0" conIdx="1" connection="recommended" inputs="value:95.Output Current" />
+  <Control _name="error" type="cluster{bool.status,int32.code,string.source}" uid="512" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:512.value" />
+  <Control _name="VISA" type="ref{Visa.Serial Instr}" uid="616" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:616.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="867" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:861.error out" />
+  <Indicator _name="VISA out" type="ref{Visa.Serial Instr}" uid="1460" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:95.VISA out" />
+  <Constant _name="Mask" type="uint16" uid="328" uid_parent="root" value="16" outputs="value:328.value" />
+  <Call uid="49" uid_parent="root" target="GENser Meas Output Voltage.vi" inputs="GEN Addr:134.value,error:512.value,VISA:221.?parm3" outputs="error out:49.error out,Output Voltage:49.Output Voltage,VISA out:49.VISA out" />
+  <Call uid="95" uid_parent="root" target="GENser Meas Output Current.vi" outputs="error out:95.error out,Output Current:95.Output Current,VISA out:95.VISA out" inputs="GEN Addr:134.value,error:49.error out,VISA:49.VISA out" />
+  <Call uid="861" uid_parent="root" target="Clear Errors.vi" inputs="error in (no error):95.error out,specific error code to clear (0\3A all):" outputs="error out:861.error out,specific error cleared?:" />
+  <Node _name="?primResID 2302" uid="221" uid_parent="root" outputs="?parm3:221.?parm3" inputs="?parm10:328.value,?parm11:616.value" />
+  <!-- vi2aixml: primitive primResID 2302 has no name in the table -->
+</VI>

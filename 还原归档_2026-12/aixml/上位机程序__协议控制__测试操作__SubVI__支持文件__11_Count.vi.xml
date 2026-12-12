@@ -1,0 +1,10 @@
+<VI _name="11_Count.vi" description="">
+  <Control _name="Main" type="?TypeDef" uid="2555" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:2555.value" />
+  <Indicator _name="Main 2" type="?TypeDef" uid="9428" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:2555.value" />
+  <Node _name="Unbundle By Name" uid="1595" uid_parent="root" fields="—≠ª∑º∆ ˝" inputs="input cluster:2555.value" outputs="—≠ª∑º∆ ˝:1595.—≠ª∑º∆ ˝" />
+  <Node _name="Property Node" uid="1637" uid_parent="root" fields="read+Value" type="{LV.Digital}" outputs="reference out:1637.reference out,Value:1637.Value" inputs="reference:1595.—≠ª∑º∆ ˝" />
+  <Node _name="Increment" uid="2014" uid_parent="root" outputs="x+1:2014.x+1" inputs="x:1637.Value" />
+  <Node _name="Property Node" uid="1972" uid_parent="root" fields="write+Value" type="{LV.Digital}" inputs="reference:1637.reference out,Value:2014.x+1" />
+  <!-- vi2aixml: front-panel typeDef 'Main 2': type TypeDef not mapped -->
+  <!-- vi2aixml: front-panel typeDef 'Main': type TypeDef not mapped -->
+</VI>

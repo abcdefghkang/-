@@ -1,0 +1,43 @@
+<VI _name="H转字符.vi" description="">
+  <Control _name=" Æ¡˘Ω¯÷∆◊÷∑˚¥Æ" type="string" uid="43" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:43.value" />
+  <Indicator _name="’˝≥£œ‘ æ◊÷∑˚¥Æ" type="string" uid="71" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:109.value" />
+  <Constant _name=" Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ" type="string" uid="345" uid_parent="root" value="" outputs="value:345.value" />
+  <Node _name="String To Byte Array" uid="85" uid_parent="root" outputs="unsigned byte array:85.unsigned byte array" inputs="string:43.value" />
+  <Structure _name="For Loop" uid="94" uid_parent="root" count="94.value" maxin="" maxout="">
+    <Constant _name="y" type="int32" uid="129" uid_parent="94" value="2" outputs="value:129.value" />
+    <Node _name="Number To Hexadecimal String" uid="138" uid_parent="94" outputs="hex integer string:138.hex integer string" inputs="?parm2:100.value" />
+    <Node _name="Concatenate Strings" uid="149" uid_parent="94" inputs="string:111.value,string:184.value,string:246.value" outputs="concatenated string:149.concatenated string" />
+    <Node _name="String Length" uid="164" uid_parent="94" outputs="length:164.length" inputs="string:138.hex integer string" />
+    <Structure _name="Case Structure" uid="172" uid_parent="94" selectin="164.length">
+      <Tunnel _id="In1" uid="179" uid_parent="172" inputs="value:138.hex integer string" />
+      <CaseFrame selector="0\2C Default" uid="191" uid_parent="172" selectout="">
+        <Tunnel _id="In1" uid="182" uid_parent="191" outputs="value:182.value" />
+        <Tunnel _id="Out1" uid="187" uid_parent="191" inputs="value:182.value" />
+      </CaseFrame>
+      <CaseFrame selector="1" uid="200" uid_parent="172" selectout="">
+        <Tunnel _id="In1" uid="183" uid_parent="200" outputs="value:183.value" />
+        <Tunnel _id="Out1" uid="188" uid_parent="200" inputs="value:217.concatenated string" />
+        <Constant type="string" uid="209" uid_parent="200" value="0" outputs="value:209.value" />
+        <Node _name="Concatenate Strings" uid="217" uid_parent="200" outputs="concatenated string:217.concatenated string" inputs="string:209.value,string:183.value" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="184" uid_parent="172" outputs="value:184.value" />
+    </Structure>
+    <Structure _name="Case Structure" uid="239" uid_parent="94" selectin="296.x-y*floor(x/y)">
+      <CaseFrame selector="0\2C Default" uid="253" uid_parent="239" selectout="">
+        <Tunnel _id="Out1" uid="249" uid_parent="253" inputs="value:262.value" />
+        <Constant _name=" Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ" type="string" uid="262" uid_parent="253" value="" outputs="value:262.value" />
+      </CaseFrame>
+      <CaseFrame selector="1" uid="274" uid_parent="239" selectout="">
+        <Tunnel _id="Out1" uid="250" uid_parent="274" inputs="value:283.value" />
+        <Constant _name=" Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ" type="string" uid="283" uid_parent="274" value=" " outputs="value:283.value" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="246" uid_parent="239" outputs="value:246.value" />
+    </Structure>
+    <Node _name="Quotient &amp; Remainder" uid="296" uid_parent="94" outputs="x-y*floor(x/y):296.x-y*floor(x/y)" inputs="y:129.value,x:94.value" />
+    <Tunnel _id="In1" uid="100" uid_parent="94" mode="index" inputs="value:85.unsigned byte array" outputs="value:100.value" />
+    <ShiftReg uid="107" uid_parent="94">
+      <Left uid="111" uid_parent="107" inputs="value:345.value" outputs="value:111.value" />
+      <Right uid="109" uid_parent="107" outputs="value:109.value" inputs="value:149.concatenated string" />
+    </ShiftReg>
+  </Structure>
+</VI>

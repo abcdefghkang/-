@@ -1,0 +1,30 @@
+<VI _name="VI_用户管理_检索所有可用用户.vi" description="&lt;b&gt;ºÏÀ˜À˘”–”√ªß–≈œ¢&lt;/b&gt;\0Aπ¶ƒ‹Àµ√˜£∫±æVI”√”⁄¥” ˝æ›ø‚÷–ºÏÀ˜À˘”–”√ªß–≈œ¢\0A≤Œ ˝Àµ√˜£∫\0A         ‰»Î£∫\0A            ¥ÌŒÛ ‰»Î£∫¥ÌŒÛ ‰»Î\0A         ‰≥ˆ£∫\0A            À˘”–”√ªßµƒ»´≤ø–≈œ¢£∫ ˝æ›ø‚÷–ºÏÀ˜µΩµƒÀ˘”–”√ªßµƒ»´≤ø–≈œ¢\0A            ”√ªß√˚£∫ ˝æ›ø‚÷–ºÏÀ˜µΩµƒÀ˘”–”√ªß√˚–≈œ¢\0A            ”√ªß√‹¬Î£∫ ˝æ›ø‚÷–ºÏÀ˜µΩµƒÀ˘”–”√ªß√‹¬Î–≈œ¢\0A            ”√ªß»®œﬁ£∫ ˝æ›ø‚÷–ºÏÀ˜µΩµƒÀ˘”–”√ªß»®œﬁ–≈œ¢\0A            ◊Ó∫Û“ª¥Œµ«¬º ±º‰£∫ ˝æ›ø‚÷–ºÏÀ˜µΩµƒÀ˘”–”√ªß◊Ó∫Û“ª¥Œµ«¬º ±º‰–≈œ¢\0A            µ«¬º¥Œ ˝£∫ ˝æ›ø‚÷–ºÏÀ˜µΩµƒÀ˘”–”√ªßµ«¬º¥Œ ˝–≈œ¢\0A            ¥ÌŒÛ ‰≥ˆ£∫¥ÌŒÛ ‰≥ˆ">
+  <Indicator _name="”√ªß√˚" type="array{string.String}" uid="226" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:146.subarray6" />
+  <Indicator _name="”√ªß»®œﬁ" type="array{string.String}" uid="258" uid_parent="root" value="[]" conIdx="8" connection="recommended" inputs="value:146.subarray5" />
+  <Indicator _name="◊Ó∫Û“ª¥Œµ«¬Ω ±º‰" type="array{string.String}" uid="296" uid_parent="root" value="[]" conIdx="10" connection="recommended" inputs="value:146.subarray4" />
+  <Indicator _name="”√ªß√‹¬Î" type="array{string.String}" uid="328" uid_parent="root" value="[]" conIdx="6" connection="recommended" inputs="value:146.subarray3" />
+  <Constant _name="DB_”√ªßπ‹¿Ì" type="uint16{À˜“˝,”√ªß√˚,”√ªß√‹¬Î,”√ªß»®œﬁ,◊Ó∫Û“ª¥Œµ«¬Ω ±º‰,µ«¬Ω¥Œ ˝}" uid="388" uid_parent="root" value="1" outputs="value:388.value" />
+  <Constant _name="DB_”√ªßπ‹¿Ì" type="uint16{À˜“˝,”√ªß√˚,”√ªß√‹¬Î,”√ªß»®œﬁ,◊Ó∫Û“ª¥Œµ«¬Ω ±º‰,µ«¬Ω¥Œ ˝}" uid="560" uid_parent="root" value="2" outputs="value:560.value" />
+  <Constant _name="DB_”√ªßπ‹¿Ì" type="uint16{À˜“˝,”√ªß√˚,”√ªß√‹¬Î,”√ªß»®œﬁ,◊Ó∫Û“ª¥Œµ«¬Ω ±º‰,µ«¬Ω¥Œ ˝}" uid="629" uid_parent="root" value="4" outputs="value:629.value" />
+  <Constant _name="DB_”√ªßπ‹¿Ì" type="uint16{À˜“˝,”√ªß√˚,”√ªß√‹¬Î,”√ªß»®œﬁ,◊Ó∫Û“ª¥Œµ«¬Ω ±º‰,µ«¬Ω¥Œ ˝}" uid="658" uid_parent="root" value="3" outputs="value:658.value" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="2400" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:2400.value" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="2481" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:706.error out" />
+  <Constant _name="DB_”√ªßπ‹¿Ì" type="uint16{À˜“˝,”√ªß√˚,”√ªß√‹¬Î,”√ªß»®œﬁ,◊Ó∫Û“ª¥Œµ«¬Ω ±º‰,µ«¬Ω¥Œ ˝}" uid="406" uid_parent="root" value="5" outputs="value:406.value" />
+  <Indicator _name="µ«¬Ω¥Œ ˝" type="array{int32.String}" uid="325" uid_parent="root" value="[]" conIdx="14" connection="recommended" inputs="value:830.number" />
+  <Indicator _name="À˘”–”√ªßµƒ»´≤ø–≈œ¢" type="array.2{string.String}" uid="1662" uid_parent="root" value="[]" conIdx="3" connection="recommended" inputs="value:601.À˜“˝ ˝æ›" />
+  <Constant _name="Command Text" type="string" uid="588" uid_parent="root" value="select * from [01_ÓÃ»§¹ÜÀí\5D " outputs="value:588.value" />
+  <Constant _name="DB_”√ªßπ‹¿Ì" type="uint16{À˜“˝,”√ªß√˚,”√ªß√‹¬Î,”√ªß»®œﬁ,◊Ó∫Û“ª¥Œµ«¬Ω ±º‰,µ«¬Ω¥Œ ˝}" uid="536" uid_parent="root" value="0" outputs="value:536.value" />
+  <Indicator _name="◊” ˝◊È" type="array{string.String}" uid="429" uid_parent="root" value="[]" inputs="value:" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="1356" uid_parent="root" value="%d" outputs="value:1356.value" />
+  <Indicator _name="–Ú∫≈" type="int32" uid="1429" uid_parent="root" value="0" conIdx="2" connection="recommended" inputs="value:1376.x+1" />
+  <Constant _name="Acton" type="uint16{&lt;Open&gt;,&lt;Select&gt;,&lt;Update&gt;,&lt;Close&gt;}" uid="742" uid_parent="root" value="1" outputs="value:742.value" />
+  <Node _name="Index Array" uid="146" uid_parent="root" dimensions="2" outputs="subarray:146.subarray6,subarray:146.subarray3,subarray:146.subarray4,subarray:146.subarray5,subarray:146.subarray2,subarray:146.subarray" inputs="array:601.À˜“˝ ˝æ›,disabled index (row):,index (col):388.value,disabled index (row):,index (col):560.value,disabled index (row):,index (col):629.value,disabled index (row):,index (col):658.value,disabled index (row):,index (col):406.value,disabled index (row):,index (col):536.value" />
+  <Node _name="Decimal String To Number" uid="830" uid_parent="root" outputs="number:830.number" inputs="string:146.subarray2" />
+  <Call uid="601" uid_parent="root" target="Action Database(APSC).vi" inputs="√¸¡Ó”Ôæ‰:588.value,◊™÷√(F):,?:742.value, ˝æ›ø‚¿‡–Õ:,√‹¬Î:" outputs="À˜“˝ ˝æ›:601.À˜“˝ ˝æ›,error out:601.error out" />
+  <Node _name="Merge Errors" uid="706" uid_parent="root" inputs="error in:601.error out,error in:2400.value" outputs="error out:706.error out" />
+  <Node _name="Array Size" uid="1050" uid_parent="root" outputs="size(s):1050.size(s)" inputs="array:146.subarray" />
+  <Node _name="Index Array" uid="961" uid_parent="root" outputs="element:961.element" inputs="array:146.subarray,index:1100.x-1" />
+  <Node _name="Decrement" uid="1100" uid_parent="root" outputs="x-1:1100.x-1" inputs="x:1050.size(s)" />
+  <Node _name="Scan From String" uid="1309" uid_parent="root" outputs="output 1:1309.output 1" inputs="format string:1356.value,input string:961.element" />
+  <Node _name="Increment" uid="1376" uid_parent="root" outputs="x+1:1376.x+1" inputs="x:1309.output 1" />
+</VI>

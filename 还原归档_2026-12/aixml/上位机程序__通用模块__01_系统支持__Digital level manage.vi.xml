@@ -1,0 +1,59 @@
+<VI _name="Digital level manage.vi" description="">
+  <Control _name="T write/F get" type="bool" uid="49" uid_parent="root" value="false" conIdx="11" connection="recommended" outputs="value:49.value" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="113" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:113.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="185" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:631.value" />
+  <Control _name="Digital level in" type="cluster{double.Low level,double.high level 1,double.high level 2}" uid="1395" uid_parent="root" value="[0,0,0]" conIdx="10" connection="recommended" outputs="value:1395.value" />
+  <Indicator _name="Digital level out" type="cluster{double.Low level,double.high level 1,double.high level 2}" uid="1624" uid_parent="root" value="[0,0,0]" conIdx="2" connection="recommended" inputs="value:1753.value" />
+  <Structure _name="Case Structure" uid="565" uid_parent="root" selectin="113.value">
+    <Tunnel _id="In1" uid="1109" uid_parent="565" inputs="value:49.value" />
+    <Tunnel _id="In2" uid="1764" uid_parent="565" inputs="value:1395.value" />
+    <CaseFrame selector="No Error" uid="579" uid_parent="565" selectout="579.value">
+      <Tunnel _id="Out1" uid="623" uid_parent="579" inputs="value:2004.value" />
+      <Tunnel _id="In1" uid="1102" uid_parent="579" outputs="value:1102.value" />
+      <Tunnel _id="Out2" uid="1745" uid_parent="579" inputs="value:1928.value" />
+      <Tunnel _id="In2" uid="1762" uid_parent="579" outputs="value:1762.value" />
+      <Structure _name="While Loop" uid="716" uid_parent="579" count="">
+        <Constant type="bool" uid="1016" uid_parent="716" value="true" outputs="value:1016.value" />
+        <Structure _name="Case Structure" uid="1041" uid_parent="716" selectin="1091.value">
+          <Tunnel _id="In1" uid="1858" uid_parent="1041" inputs="value:1872.value" />
+          <Tunnel _id="In2" uid="1961" uid_parent="1041" inputs="value:1925.value" />
+          <Tunnel _id="In3" uid="2033" uid_parent="1041" inputs="value:2040.value" />
+          <CaseFrame selector="False" uid="1049" uid_parent="1041" selectout="">
+            <Tunnel _id="In1" uid="1850" uid_parent="1049" />
+            <Tunnel _id="Out1" uid="1902" uid_parent="1049" inputs="value:1954.value" />
+            <Tunnel _id="In2" uid="1954" uid_parent="1049" outputs="value:1954.value" />
+            <Tunnel _id="Out2" uid="2014" uid_parent="1049" inputs="value:2031.value" />
+            <Tunnel _id="In3" uid="2031" uid_parent="1049" outputs="value:2031.value" />
+          </CaseFrame>
+          <CaseFrame selector="True" uid="1055" uid_parent="1041" selectout="">
+            <Tunnel _id="In1" uid="1854" uid_parent="1055" outputs="value:1854.value" />
+            <Tunnel _id="Out1" uid="1906" uid_parent="1055" inputs="value:1854.value" />
+            <Tunnel _id="In2" uid="1957" uid_parent="1055" />
+            <Tunnel _id="Out2" uid="2018" uid_parent="1055" inputs="value:2032.value" />
+            <Tunnel _id="In3" uid="2032" uid_parent="1055" outputs="value:2032.value" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="1910" uid_parent="1041" outputs="value:1910.value" />
+          <Tunnel _id="Out2" uid="2022" uid_parent="1041" outputs="value:2022.value" />
+        </Structure>
+        <Tunnel _id="In1" uid="1091" uid_parent="716" inputs="value:1102.value" outputs="value:1091.value" />
+        <Tunnel _id="In2" uid="1872" uid_parent="716" inputs="value:1762.value" outputs="value:1872.value" />
+        <Tunnel _id="Out1" uid="2004" uid_parent="716" outputs="value:2004.value" inputs="value:2022.value" />
+        <Tunnel _id="In3" uid="2040" uid_parent="716" inputs="value:579.value" outputs="value:2040.value" />
+        <ShiftReg uid="1918" uid_parent="716">
+          <Left uid="1925" uid_parent="1918" outputs="value:1925.value" />
+          <Right uid="1928" uid_parent="1918" outputs="value:1928.value" inputs="value:1910.value" />
+        </ShiftReg>
+        <Condition uid="1009" uid_parent="716" value="stop" inputs="value:1016.value" />
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="573" uid_parent="565" selectout="573.value">
+      <Tunnel _id="Out1" uid="627" uid_parent="573" inputs="value:573.value" />
+      <Tunnel _id="In1" uid="1105" uid_parent="573" />
+      <Tunnel _id="Out2" uid="1749" uid_parent="573" inputs="value:1769.value" />
+      <Tunnel _id="In2" uid="1763" uid_parent="573" />
+      <Constant _name="Digital level in" type="cluster{double.Low level,double.high level 1,double.high level 2}" uid="1769" uid_parent="573" value="[0,0,0]" outputs="value:1769.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="631" uid_parent="565" outputs="value:631.value" />
+    <Tunnel _id="Out2" uid="1753" uid_parent="565" outputs="value:1753.value" />
+  </Structure>
+</VI>

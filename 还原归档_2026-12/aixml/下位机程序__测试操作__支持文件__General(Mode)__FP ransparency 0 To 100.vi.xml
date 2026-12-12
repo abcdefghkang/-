@@ -1,0 +1,15 @@
+<VI _name="FP ransparency 0 To 100.vi" description="">
+  <Constant type="int32" uid="149" uid_parent="root" value="101" outputs="value:149.value" />
+  <Control _name="VI ‰»Î" type="ref{LV.VI}" uid="157" uid_parent="root" value="" conIdx="0" connection="required" outputs="value:157.value" />
+  <Structure _name="For Loop" uid="43" uid_parent="root" count="43.value" maxin="149.value" maxout="">
+    <Constant _name="milliseconds to wait" type="uint32" uid="79" uid_parent="43" value="10" outputs="value:79.value" />
+    <Node _name="To Unsigned Byte Integer" uid="88" uid_parent="43" outputs="unsigned 8bit integer:88.unsigned 8bit integer" inputs="number:43.value" />
+    <Node _name="Wait (ms)" uid="96" uid_parent="43" inputs="milliseconds to wait:79.value" />
+    <Node _name="Property Node" uid="104" uid_parent="43" fields="write+FP\3ATransparency" type="{LV.VI}" inputs="reference:49.value,error in (no error):59.value,FP\3ATransparency:88.unsigned 8bit integer" outputs="reference out:104.reference out" />
+    <Tunnel _id="In1" uid="49" uid_parent="43" mode="index" inputs="value:168.reference out" outputs="value:49.value" />
+    <Tunnel _id="Out1" uid="55" uid_parent="43" outputs="value:55.value" inputs="value:104.reference out" />
+    <Tunnel _id="In2" uid="59" uid_parent="43" mode="index" inputs="value:168.error out" outputs="value:59.value" />
+  </Structure>
+  <Node _name="Property Node" uid="168" uid_parent="root" fields="read+Front Panel" type="{LV.VI}" outputs="reference out:168.reference out,error out:168.error out" inputs="reference:157.value" />
+  <Node _name="Close Reference" uid="222" uid_parent="root" inputs="reference:55.value" />
+</VI>

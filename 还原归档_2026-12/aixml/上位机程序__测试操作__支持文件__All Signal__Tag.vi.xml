@@ -1,0 +1,256 @@
+<VI _name="Tag.vi" description="">
+  <Control _name="Cluster ‰»Î" type="ref{LV.Cluster}" uid="263" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:263.value" />
+  <Indicator _name="Cluster ‰≥ˆ" type="ref{LV.Cluster}" uid="6427" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:6336.value" />
+  <Control _name="Auto FP" type="cluster{string.»Ìº˛ID,string.À˘ Ù…Ë±∏,string.–≈∫≈√˚≥∆,uint16{AI,DI,AO,DO,SysMath,Other}.Signal Type,path.◊‘∂®“Âøÿº˛¬∑æ∂,string.∞Âø®∫≈(str),string.Õ®µ¿∫≈(str),int32.∞Âø®∫≈,int32.Õ®µ¿∫≈,int32.¥ÿƒ⁄À˜“˝,bool.¡Ì∆“ª¡–,cluster{string.–≈∫≈√˚≥∆:µ˜’˚,string.–≈∫≈√˚≥∆:◊÷ÃÂ◊÷∫≈,string.–≈∫≈√˚≥∆:øÿº˛∏ﬂ∂»,string.–≈∫≈√˚≥∆:øÿº˛øÌ∂»}.Member.Signame,cluster{string.µ•Œª[0]:÷µ,string.µ•Œª[0]:µ˜’˚,string.µ•Œª[0]:◊÷ÃÂ◊÷∫≈,string.µ•Œª[0]:øÿº˛∏ﬂ∂»,string.µ•Œª[0]:øÿº˛øÌ∂»}.Member.Unit[0],cluster{string.µ•Œª[1]:÷µ,string.µ•Œª[1]:µ˜’˚,string.µ•Œª[1]:◊÷ÃÂ◊÷∫≈,string.µ•Œª[1]:øÿº˛∏ﬂ∂»,string.µ•Œª[1]:øÿº˛øÌ∂»}.Member.Unit[1],cluster{string.–≈∫≈÷µ:µ˜’˚,string.–≈∫≈÷µ:◊÷ÃÂ◊÷∫≈,string.–≈∫≈÷µ:æ´∂»,string.–≈∫≈÷µ:∏ﬂ∂»,string.–≈∫≈÷µ:øÌ∂»,string.–≈∫≈÷µ:Ω˚”√}.Member.SigValue}" uid="1329" uid_parent="root" value="[,,,0,,,,0,0,0,false,[,,,],[,,,,],[,,,,],[,,,,,]]" conIdx="11" connection="recommended" outputs="value:1329.value" />
+  <Node _name="Property Node" uid="43" uid_parent="root" fields="read+Controls[]" type="{LV.Cluster}" outputs="reference out:43.reference out,Controls[]:43.Controls[]" inputs="reference:263.value" />
+  <Node _name="Diagram Disable Structure" uid="5942" uid_parent="root">
+    <Diagram selector=" Disabled " uid="5954" uid_parent="5942">
+      <Constant _name="◊÷ÃÂ" type="cluster{string.Font Name:,int16.Size,bool.Strikeout?,bool.Italic?,bool.Underline?,bool.Outline?,bool.Shadow?,bool.Bold?}" uid="2630" uid_parent="5954" value="[App Font,0,false,false,false,false,false,false]" outputs="value:2630.value" />
+      <Constant _name="desired font(Application)" type="uint16{User-specified Font,Application Font,System Font,Dialog Font}" uid="3294" uid_parent="5954" value="0" outputs="value:3294.value" />
+      <Structure _name="For Loop" uid="6865" uid_parent="5954" count="" maxin="" maxout="">
+        <Call uid="7638" uid_parent="6865" target="Get Text Rect.vi" inputs="alignment(left\2C top):,desired font(Application):3479.value,origin(0\2C0):,text:,text orientation:,[user-specified font]:8632.output cluster" outputs="rect:7638.rect" />
+        <Node _name="Unbundle By Name" uid="7677" uid_parent="6865" fields="right,left" outputs="right:7677.right,left:7677.left" inputs="input cluster:7638.rect" />
+        <Node _name="Subtract" uid="7696" uid_parent="6865" outputs="x-y:7696.x-y" inputs="y:7677.left,x:7677.right" />
+        <Node _name="Bundle By Name" uid="8632" uid_parent="6865" fields="Size" inputs="input cluster:5696.value" outputs="output cluster:8632.output cluster" />
+        <Tunnel _id="Out1" uid="7615" uid_parent="6865" mode="index" outputs="value:7615.value" inputs="value:7696.x-y" />
+        <Tunnel _id="In1" uid="3479" uid_parent="6865" mode="index" inputs="value:3294.value" outputs="value:3479.value" />
+        <Tunnel _id="In2" uid="5696" uid_parent="6865" mode="index" inputs="value:2630.value" outputs="value:5696.value" />
+      </Structure>
+      <Node _name="Array Max &amp; Min" uid="7750" uid_parent="5954" inputs="array:7615.value" />
+    </Diagram>
+    <Diagram selector=" Enabled " uid="5960" uid_parent="5942" />
+  </Node>
+  <Node _name="Unbundle By Name" uid="3918" uid_parent="root" fields="–≈∫≈√˚≥∆,Member.Signame,Member.SigValue,Member.Unit[0],Member.Unit[1]," outputs="–≈∫≈√˚≥∆:3918.–≈∫≈√˚≥∆,Member.Signame:3918.Member.Signame,Member.SigValue:3918.Member.SigValue,Member.Unit[0]:3918.Member.Unit[0],Member.Unit[1]:3918.Member.Unit[1],:3918." inputs="input cluster:1329.value" />
+  <Structure _name="Case Structure" uid="258" uid_parent="root" selectin="3918.">
+    <Tunnel _id="In1" uid="491" uid_parent="258" inputs="value:43.Controls[]" />
+    <Tunnel _id="In2" uid="3299" uid_parent="258" inputs="value:3918.Member.Signame" />
+    <Tunnel _id="In3" uid="1038" uid_parent="258" inputs="value:3918.Member.SigValue" />
+    <Tunnel _id="In4" uid="2685" uid_parent="258" inputs="value:3918.Member.Unit[0]" />
+    <Tunnel _id="In5" uid="6314" uid_parent="258" inputs="value:3918.Member.Unit[1]" />
+    <Tunnel _id="In6" uid="6355" uid_parent="258" inputs="value:43.reference out" />
+    <Tunnel _id="In7" uid="1421" uid_parent="258" inputs="value:3918.–≈∫≈√˚≥∆" />
+    <CaseFrame selector="Default" uid="464" uid_parent="258" selectout="">
+      <Tunnel _id="In1" uid="489" uid_parent="464" />
+      <Tunnel _id="In2" uid="3283" uid_parent="464" />
+      <Tunnel _id="In3" uid="1007" uid_parent="464" />
+      <Tunnel _id="In4" uid="2670" uid_parent="464" />
+      <Tunnel _id="In5" uid="6310" uid_parent="464" />
+      <Tunnel _id="Out1" uid="6316" uid_parent="464" inputs="value:6350.value" />
+      <Tunnel _id="In6" uid="6350" uid_parent="464" outputs="value:6350.value" />
+      <Tunnel _id="In7" uid="1400" uid_parent="464" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;AI&quot;\2C &quot;SysMath&quot;" uid="470" uid_parent="258" selectout="">
+      <Tunnel _id="In1" uid="490" uid_parent="470" outputs="value:490.value" />
+      <Tunnel _id="In2" uid="3287" uid_parent="470" outputs="value:3287.value" />
+      <Tunnel _id="In3" uid="1011" uid_parent="470" outputs="value:1011.value" />
+      <Tunnel _id="In4" uid="2674" uid_parent="470" outputs="value:2674.value" />
+      <Tunnel _id="In5" uid="6311" uid_parent="470" outputs="value:6311.value" />
+      <Tunnel _id="Out1" uid="6320" uid_parent="470" inputs="value:6351.value" />
+      <Tunnel _id="In6" uid="6351" uid_parent="470" outputs="value:6351.value" />
+      <Tunnel _id="In7" uid="1404" uid_parent="470" outputs="value:1404.value" />
+      <Structure _name="For Loop" uid="65" uid_parent="470" count="65.value" maxin="" maxout="">
+        <Structure _name="Case Structure" uid="3008" uid_parent="65" selectin="65.value">
+          <Tunnel _id="In1" uid="3809" uid_parent="3008" inputs="value:71.value" />
+          <Tunnel _id="In2" uid="3823" uid_parent="3008" inputs="value:3313.value" />
+          <Tunnel _id="In3" uid="1093" uid_parent="3008" inputs="value:1066.value" />
+          <Tunnel _id="In4" uid="2643" uid_parent="3008" inputs="value:2657.value" />
+          <Tunnel _id="In5" uid="6344" uid_parent="3008" inputs="value:6330.value" />
+          <Tunnel _id="In6" uid="2166" uid_parent="3008" inputs="value:2141.value" />
+          <CaseFrame selector="0\2C Default" uid="3753" uid_parent="3008" selectout="">
+            <Tunnel _id="In1" uid="3808" uid_parent="3753" outputs="value:3808.value" />
+            <Tunnel _id="In2" uid="3822" uid_parent="3753" outputs="value:3822.value" />
+            <Tunnel _id="In3" uid="1080" uid_parent="3753" />
+            <Tunnel _id="In4" uid="2631" uid_parent="3753" />
+            <Tunnel _id="In5" uid="6341" uid_parent="3753" />
+            <Tunnel _id="In6" uid="2154" uid_parent="3753" outputs="value:2154.value" />
+            <Call uid="6" uid_parent="3753" target="Member.Name Init.vi" inputs="Control ‰»Î:3808.value,–≈∫≈√˚≥∆:2154.value,–≈∫≈√˚≥∆:3822.value" />
+          </CaseFrame>
+          <CaseFrame selector="1" uid="3747" uid_parent="3008" selectout="">
+            <Tunnel _id="In1" uid="3807" uid_parent="3747" outputs="value:3807.value" />
+            <Tunnel _id="In2" uid="3821" uid_parent="3747" />
+            <Tunnel _id="In3" uid="1084" uid_parent="3747" outputs="value:1084.value" />
+            <Tunnel _id="In4" uid="2635" uid_parent="3747" />
+            <Tunnel _id="In5" uid="6342" uid_parent="3747" />
+            <Tunnel _id="In6" uid="2158" uid_parent="3747" />
+            <Call uid="8" uid_parent="3747" target="AI Member.Val Init.vi" inputs="Control ‰»Î:3807.value,–≈∫≈÷µ:1084.value" />
+          </CaseFrame>
+          <CaseFrame selector="2" uid="1361" uid_parent="3008" selectout="">
+            <Tunnel _id="In1" uid="1368" uid_parent="1361" outputs="value:1368.value" />
+            <Tunnel _id="In2" uid="1371" uid_parent="1361" />
+            <Tunnel _id="In3" uid="1089" uid_parent="1361" />
+            <Tunnel _id="In4" uid="2639" uid_parent="1361" outputs="value:2639.value" />
+            <Tunnel _id="In5" uid="6343" uid_parent="1361" />
+            <Tunnel _id="In6" uid="2162" uid_parent="1361" />
+            <Call uid="1073" uid_parent="1361" target="AI Member.Unit Init.vi" inputs="Control ‰»Î:1368.value,µ•Œª[0]:2639.value" />
+          </CaseFrame>
+        </Structure>
+        <Tunnel _id="In1" uid="71" uid_parent="65" mode="index" inputs="value:490.value" outputs="value:71.value" />
+        <Tunnel _id="In2" uid="3313" uid_parent="65" mode="index" inputs="value:3287.value" outputs="value:3313.value" />
+        <Tunnel _id="In3" uid="1066" uid_parent="65" mode="index" inputs="value:1011.value" outputs="value:1066.value" />
+        <Tunnel _id="In4" uid="2657" uid_parent="65" mode="index" inputs="value:2674.value" outputs="value:2657.value" />
+        <Tunnel _id="In5" uid="6330" uid_parent="65" mode="index" inputs="value:6311.value" outputs="value:6330.value" />
+        <Tunnel _id="In6" uid="2141" uid_parent="65" mode="index" inputs="value:1404.value" outputs="value:2141.value" />
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="&quot;AO&quot;" uid="8604" uid_parent="258" selectout="">
+      <Tunnel _id="In1" uid="8611" uid_parent="8604" outputs="value:8611.value" />
+      <Tunnel _id="In2" uid="8614" uid_parent="8604" outputs="value:8614.value" />
+      <Tunnel _id="In3" uid="8623" uid_parent="8604" outputs="value:8623.value" />
+      <Tunnel _id="In4" uid="8626" uid_parent="8604" outputs="value:8626.value" />
+      <Tunnel _id="In5" uid="8641" uid_parent="8604" outputs="value:8641.value" />
+      <Tunnel _id="Out1" uid="8675" uid_parent="8604" inputs="value:8678.value" />
+      <Tunnel _id="In6" uid="8678" uid_parent="8604" outputs="value:8678.value" />
+      <Tunnel _id="In7" uid="1408" uid_parent="8604" outputs="value:1408.value" />
+      <Structure _name="For Loop" uid="8685" uid_parent="8604" count="8685.value" maxin="" maxout="">
+        <Structure _name="Case Structure" uid="8792" uid_parent="8685" selectin="8685.value">
+          <Tunnel _id="In1" uid="8800" uid_parent="8792" inputs="value:8691.value" />
+          <Tunnel _id="In2" uid="8806" uid_parent="8792" inputs="value:8697.value" />
+          <Tunnel _id="In3" uid="8824" uid_parent="8792" inputs="value:8715.value" />
+          <Tunnel _id="In4" uid="8830" uid_parent="8792" inputs="value:8721.value" />
+          <Tunnel _id="In5" uid="8854" uid_parent="8792" inputs="value:8745.value" />
+          <Tunnel _id="In6" uid="2270" uid_parent="8792" inputs="value:2284.value" />
+          <CaseFrame selector="0\2C Default" uid="8915" uid_parent="8792" selectout="">
+            <Tunnel _id="In1" uid="8803" uid_parent="8915" outputs="value:8803.value" />
+            <Tunnel _id="In2" uid="8809" uid_parent="8915" outputs="value:8809.value" />
+            <Tunnel _id="In3" uid="8827" uid_parent="8915" />
+            <Tunnel _id="In4" uid="8833" uid_parent="8915" />
+            <Tunnel _id="In5" uid="8857" uid_parent="8915" />
+            <Tunnel _id="In6" uid="2259" uid_parent="8915" outputs="value:2259.value" />
+            <Call uid="2389" uid_parent="8915" target="Member.Name Init.vi" inputs="Control ‰»Î:8803.value,–≈∫≈√˚≥∆:2259.value,–≈∫≈√˚≥∆:8809.value" />
+          </CaseFrame>
+          <CaseFrame selector="1" uid="9979" uid_parent="8792" selectout="">
+            <Tunnel _id="In1" uid="8804" uid_parent="9979" outputs="value:8804.value" />
+            <Tunnel _id="In2" uid="8810" uid_parent="9979" />
+            <Tunnel _id="In3" uid="8828" uid_parent="9979" outputs="value:8828.value" />
+            <Tunnel _id="In4" uid="8834" uid_parent="9979" />
+            <Tunnel _id="In5" uid="8858" uid_parent="9979" />
+            <Tunnel _id="In6" uid="2262" uid_parent="9979" />
+            <Call uid="9" uid_parent="9979" target="AO Member.Val Init.vi" inputs="Control ‰»Î:8804.value,–≈∫≈÷µ:8828.value" />
+          </CaseFrame>
+          <CaseFrame selector="2" uid="11434" uid_parent="8792" selectout="">
+            <Tunnel _id="In1" uid="8805" uid_parent="11434" outputs="value:8805.value" />
+            <Tunnel _id="In2" uid="8811" uid_parent="11434" />
+            <Tunnel _id="In3" uid="8829" uid_parent="11434" />
+            <Tunnel _id="In4" uid="8835" uid_parent="11434" outputs="value:8835.value" />
+            <Tunnel _id="In5" uid="8859" uid_parent="11434" />
+            <Tunnel _id="In6" uid="2266" uid_parent="11434" />
+            <Call uid="11" uid_parent="11434" target="AO Member.Unit[0] Init.vi" inputs="Control ‰»Î:8805.value,µ•Œª[0]:8835.value" />
+          </CaseFrame>
+        </Structure>
+        <Tunnel _id="In1" uid="8691" uid_parent="8685" mode="index" inputs="value:8611.value" outputs="value:8691.value" />
+        <Tunnel _id="In2" uid="8697" uid_parent="8685" mode="index" inputs="value:8614.value" outputs="value:8697.value" />
+        <Tunnel _id="In3" uid="8715" uid_parent="8685" mode="index" inputs="value:8623.value" outputs="value:8715.value" />
+        <Tunnel _id="In4" uid="8721" uid_parent="8685" mode="index" inputs="value:8626.value" outputs="value:8721.value" />
+        <Tunnel _id="In5" uid="8745" uid_parent="8685" mode="index" inputs="value:8641.value" outputs="value:8745.value" />
+        <Tunnel _id="In6" uid="2284" uid_parent="8685" mode="index" inputs="value:1408.value" outputs="value:2284.value" />
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="&quot;DI&quot;" uid="878" uid_parent="258" selectout="">
+      <Tunnel _id="In1" uid="885" uid_parent="878" outputs="value:885.value" />
+      <Tunnel _id="In2" uid="3291" uid_parent="878" outputs="value:3291.value" />
+      <Tunnel _id="In3" uid="1020" uid_parent="878" outputs="value:1020.value" />
+      <Tunnel _id="In4" uid="2677" uid_parent="878" outputs="value:2677.value" />
+      <Tunnel _id="In5" uid="6312" uid_parent="878" outputs="value:6312.value" />
+      <Tunnel _id="Out1" uid="6324" uid_parent="878" inputs="value:6352.value" />
+      <Tunnel _id="In6" uid="6352" uid_parent="878" outputs="value:6352.value" />
+      <Tunnel _id="In7" uid="1412" uid_parent="878" outputs="value:1412.value" />
+      <Structure _name="For Loop" uid="892" uid_parent="878" count="892.value" maxin="" maxout="">
+        <Structure _name="Case Structure" uid="1857" uid_parent="892" selectin="892.value">
+          <Tunnel _id="In1" uid="1919" uid_parent="1857" inputs="value:898.value" />
+          <Tunnel _id="In2" uid="8933" uid_parent="1857" inputs="value:8948.value" />
+          <Tunnel _id="In3" uid="1338" uid_parent="1857" inputs="value:9245.value" />
+          <Tunnel _id="In4" uid="1358" uid_parent="1857" inputs="value:9291.value" />
+          <Tunnel _id="In5" uid="1899" uid_parent="1857" inputs="value:1942.value" />
+          <Tunnel _id="In6" uid="2715" uid_parent="1857" inputs="value:2694.value" />
+          <CaseFrame selector="0\2C Default" uid="1877" uid_parent="1857" selectout="">
+            <Tunnel _id="In1" uid="1917" uid_parent="1877" outputs="value:1917.value" />
+            <Tunnel _id="In2" uid="8926" uid_parent="1877" outputs="value:8926.value" />
+            <Tunnel _id="In3" uid="1331" uid_parent="1877" />
+            <Tunnel _id="In4" uid="1348" uid_parent="1877" />
+            <Tunnel _id="In5" uid="1865" uid_parent="1877" />
+            <Tunnel _id="In6" uid="2707" uid_parent="1877" outputs="value:2707.value" />
+            <Call uid="557" uid_parent="1877" target="Member.Name Init.vi" inputs="Control ‰»Î:1917.value,–≈∫≈√˚≥∆:2707.value,–≈∫≈√˚≥∆:8926.value" />
+          </CaseFrame>
+          <CaseFrame selector="1" uid="1883" uid_parent="1857" selectout="">
+            <Tunnel _id="In1" uid="1918" uid_parent="1883" outputs="value:1918.value" />
+            <Tunnel _id="In2" uid="8929" uid_parent="1883" />
+            <Tunnel _id="In3" uid="1334" uid_parent="1883" outputs="value:1334.value" />
+            <Tunnel _id="In4" uid="1353" uid_parent="1883" outputs="value:1353.value" />
+            <Tunnel _id="In5" uid="1873" uid_parent="1883" outputs="value:1873.value" />
+            <Tunnel _id="In6" uid="2711" uid_parent="1883" />
+            <Call uid="13" uid_parent="1883" target="DI Member.Val Init.vi" inputs="Control ‰»Î:1918.value,–≈∫≈÷µ:1334.value,µ•Œª[0]:1353.value,µ•Œª[1]:1873.value" />
+          </CaseFrame>
+        </Structure>
+        <Tunnel _id="In1" uid="898" uid_parent="892" mode="index" inputs="value:885.value" outputs="value:898.value" />
+        <Tunnel _id="In2" uid="8948" uid_parent="892" mode="index" inputs="value:3291.value" outputs="value:8948.value" />
+        <Tunnel _id="In3" uid="9245" uid_parent="892" mode="index" inputs="value:1020.value" outputs="value:9245.value" />
+        <Tunnel _id="In4" uid="9291" uid_parent="892" mode="index" inputs="value:2677.value" outputs="value:9291.value" />
+        <Tunnel _id="In5" uid="1942" uid_parent="892" mode="index" inputs="value:6312.value" outputs="value:1942.value" />
+        <Tunnel _id="In6" uid="2694" uid_parent="892" mode="index" inputs="value:1412.value" outputs="value:2694.value" />
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="&quot;DO&quot;" uid="5416" uid_parent="258" selectout="">
+      <Tunnel _id="In1" uid="5426" uid_parent="5416" outputs="value:5426.value" />
+      <Tunnel _id="In2" uid="5430" uid_parent="5416" outputs="value:5430.value" />
+      <Tunnel _id="In3" uid="5450" uid_parent="5416" outputs="value:5450.value" />
+      <Tunnel _id="In4" uid="5456" uid_parent="5416" outputs="value:5456.value" />
+      <Tunnel _id="In5" uid="5469" uid_parent="5416" outputs="value:5469.value" />
+      <Tunnel _id="Out1" uid="6332" uid_parent="5416" inputs="value:6353.value" />
+      <Tunnel _id="In6" uid="6353" uid_parent="5416" outputs="value:6353.value" />
+      <Tunnel _id="In7" uid="1417" uid_parent="5416" outputs="value:1417.value" />
+      <Structure _name="For Loop" uid="5507" uid_parent="5416" count="5507.value" maxin="" maxout="">
+        <Structure _name="Case Structure" uid="5608" uid_parent="5507" selectin="5507.value">
+          <Tunnel _id="In1" uid="5615" uid_parent="5608" inputs="value:5513.value" />
+          <Tunnel _id="In2" uid="5621" uid_parent="5608" inputs="value:5529.value" />
+          <Tunnel _id="In3" uid="5627" uid_parent="5608" inputs="value:5537.value" />
+          <Tunnel _id="In4" uid="5633" uid_parent="5608" inputs="value:5546.value" />
+          <Tunnel _id="In5" uid="6760" uid_parent="5608" inputs="value:5552.value" />
+          <Tunnel _id="In6" uid="1972" uid_parent="5608" inputs="value:1986.value" />
+          <CaseFrame selector="0\2C Default" uid="10262" uid_parent="5608" selectout="">
+            <Tunnel _id="In1" uid="5618" uid_parent="10262" outputs="value:5618.value" />
+            <Tunnel _id="In2" uid="5625" uid_parent="10262" outputs="value:5625.value" />
+            <Tunnel _id="In3" uid="5630" uid_parent="10262" />
+            <Tunnel _id="In4" uid="5637" uid_parent="10262" />
+            <Tunnel _id="In5" uid="9421" uid_parent="10262" />
+            <Tunnel _id="In6" uid="1957" uid_parent="10262" outputs="value:1957.value" />
+            <Call uid="1566" uid_parent="10262" target="Member.Name Init.vi" inputs="Control ‰»Î:5618.value,–≈∫≈√˚≥∆:1957.value,–≈∫≈√˚≥∆:5625.value" />
+          </CaseFrame>
+          <CaseFrame selector="1" uid="11249" uid_parent="5608" selectout="">
+            <Tunnel _id="In1" uid="5620" uid_parent="11249" outputs="value:5620.value" />
+            <Tunnel _id="In2" uid="5626" uid_parent="11249" />
+            <Tunnel _id="In3" uid="5631" uid_parent="11249" />
+            <Tunnel _id="In4" uid="5638" uid_parent="11249" outputs="value:5638.value" />
+            <Tunnel _id="In5" uid="9699" uid_parent="11249" />
+            <Tunnel _id="In6" uid="1960" uid_parent="11249" />
+            <Call uid="1044" uid_parent="11249" target="DO Member.Unit[0] Init.vi" inputs="Control ‰»Î:5620.value,µ•Œª[0]:5638.value" />
+          </CaseFrame>
+          <CaseFrame selector="2" uid="8218" uid_parent="5608" selectout="">
+            <Tunnel _id="In1" uid="8225" uid_parent="8218" outputs="value:8225.value" />
+            <Tunnel _id="In2" uid="8228" uid_parent="8218" />
+            <Tunnel _id="In3" uid="8231" uid_parent="8218" outputs="value:8231.value" />
+            <Tunnel _id="In4" uid="8234" uid_parent="8218" />
+            <Tunnel _id="In5" uid="8237" uid_parent="8218" />
+            <Tunnel _id="In6" uid="1964" uid_parent="8218" />
+            <Call uid="14" uid_parent="8218" target="DO Member.Val Init.vi" inputs="Control ‰»Î:8225.value,–≈∫≈÷µ:8231.value" />
+          </CaseFrame>
+          <CaseFrame selector="3" uid="5138" uid_parent="5608" selectout="">
+            <Tunnel _id="In1" uid="5567" uid_parent="5138" outputs="value:5567.value" />
+            <Tunnel _id="In2" uid="5576" uid_parent="5138" />
+            <Tunnel _id="In3" uid="5585" uid_parent="5138" />
+            <Tunnel _id="In4" uid="5594" uid_parent="5138" />
+            <Tunnel _id="In5" uid="5599" uid_parent="5138" outputs="value:5599.value" />
+            <Tunnel _id="In6" uid="1968" uid_parent="5138" />
+            <Call uid="814" uid_parent="5138" target="DO Member.Unit[1] Init.vi" inputs="Control ‰»Î:5567.value,µ•Œª[0]:5599.value" />
+          </CaseFrame>
+        </Structure>
+        <Tunnel _id="In1" uid="5513" uid_parent="5507" mode="index" inputs="value:5426.value" outputs="value:5513.value" />
+        <Tunnel _id="In2" uid="5529" uid_parent="5507" mode="index" inputs="value:5430.value" outputs="value:5529.value" />
+        <Tunnel _id="In3" uid="5537" uid_parent="5507" mode="index" inputs="value:5450.value" outputs="value:5537.value" />
+        <Tunnel _id="In4" uid="5546" uid_parent="5507" mode="index" inputs="value:5456.value" outputs="value:5546.value" />
+        <Tunnel _id="In5" uid="5552" uid_parent="5507" mode="index" inputs="value:5469.value" outputs="value:5552.value" />
+        <Tunnel _id="In6" uid="1986" uid_parent="5507" mode="index" inputs="value:1417.value" outputs="value:1986.value" />
+      </Structure>
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="6336" uid_parent="258" outputs="value:6336.value" />
+  </Structure>
+</VI>

@@ -1,0 +1,40 @@
+<VI _name="Lv2Global_YeYaFuZai.vi" description="">
+  <Control _name="–¥»Î(F)£ø" type="bool" uid="739" uid_parent="root" value="false" conIdx="2" connection="recommended" outputs="value:739.value" />
+  <Control _name="DI" type="array{bool.≤º∂˚}" uid="332" uid_parent="root" value="[]" conIdx="9" connection="recommended" outputs="value:332.value" />
+  <Control _name="DO" type="array{bool.≤º∂˚}" uid="1517" uid_parent="root" value="[]" conIdx="11" connection="recommended" outputs="value:1517.value" />
+  <Indicator _name="DI∏±±æ" type="array{bool.≤º∂˚}" uid="645" uid_parent="root" value="[]" conIdx="10" connection="recommended" inputs="value:989.value" />
+  <Control _name="AI" type="array{double. ˝÷µ ‰»Îøÿº˛ 2}" uid="1071" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:1071.value" />
+  <Indicator _name="AI" type="array{double. ˝÷µ ‰»Îøÿº˛ 2}" uid="1382" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:1119.value" />
+  <Indicator _name="DO∏±±æ" type="array{bool.≤º∂˚}" uid="1718" uid_parent="root" value="[]" conIdx="15" connection="recommended" inputs="value:280.value" />
+  <Control _name="AO" type="array{double. ˝÷µ ‰»Îøÿº˛ 2}" uid="1988" uid_parent="root" value="[]" conIdx="5" connection="recommended" outputs="value:1988.value" />
+  <Indicator _name="AO∏±±æ" type="array{double. ˝÷µ ‰»Îøÿº˛ 2}" uid="154" uid_parent="root" value="[]" conIdx="6" connection="recommended" inputs="value:2047.value" />
+  <Structure _name="While Loop" uid="43" uid_parent="root" count="">
+    <Constant type="bool" uid="1192" uid_parent="43" value="false" outputs="value:1192.value" />
+    <Node _name="Select" uid="997" uid_parent="43" inputs="f:1116.value,s:191.value,t:983.value" outputs="s? t\3Af:997.s? t\3Af" />
+    <Node _name="Select" uid="289" uid_parent="43" inputs="f:284.value,s:191.value,t:276.value" outputs="s? t\3Af:289.s? t\3Af" />
+    <Node _name="Select" uid="214" uid_parent="43" inputs="f:986.value,s:191.value,t:278.value" outputs="s? t\3Af:214.s? t\3Af" />
+    <Node _name="Select" uid="2055" uid_parent="43" inputs="f:2050.value,s:191.value,t:2041.value" outputs="s? t\3Af:2055.s? t\3Af" />
+    <Tunnel _id="In1" uid="191" uid_parent="43" inputs="value:739.value" outputs="value:191.value" />
+    <Tunnel _id="In2" uid="278" uid_parent="43" inputs="value:332.value" outputs="value:278.value" />
+    <Tunnel _id="In3" uid="276" uid_parent="43" inputs="value:1517.value" outputs="value:276.value" />
+    <Tunnel _id="In4" uid="983" uid_parent="43" inputs="value:1071.value" outputs="value:983.value" />
+    <Tunnel _id="In5" uid="2041" uid_parent="43" inputs="value:1988.value" outputs="value:2041.value" />
+    <ShiftReg uid="979" uid_parent="43">
+      <Left uid="986" uid_parent="979" outputs="value:986.value" />
+      <Right uid="989" uid_parent="979" outputs="value:989.value" inputs="value:214.s? t\3Af" />
+    </ShiftReg>
+    <ShiftReg uid="277" uid_parent="43">
+      <Left uid="284" uid_parent="277" outputs="value:284.value" />
+      <Right uid="280" uid_parent="277" outputs="value:280.value" inputs="value:289.s? t\3Af" />
+    </ShiftReg>
+    <ShiftReg uid="1109" uid_parent="43">
+      <Left uid="1116" uid_parent="1109" outputs="value:1116.value" />
+      <Right uid="1119" uid_parent="1109" outputs="value:1119.value" inputs="value:997.s? t\3Af" />
+    </ShiftReg>
+    <ShiftReg uid="2045" uid_parent="43">
+      <Left uid="2050" uid_parent="2045" outputs="value:2050.value" />
+      <Right uid="2047" uid_parent="2045" outputs="value:2047.value" inputs="value:2055.s? t\3Af" />
+    </ShiftReg>
+    <Condition uid="64" uid_parent="43" inputs="value:1192.value" />
+  </Structure>
+</VI>

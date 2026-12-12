@@ -1,0 +1,380 @@
+<VI _name="08_DataUpdate.vi" description="">
+  <Control _name="√∂æŸ" type="uint16{4B,4C}" uid="3612" uid_parent="root" value="0" conIdx="8" connection="recommended" outputs="value:3612.value" />
+  <Control _name="Data" type="cluster{array{bool}.π ’œ◊÷,array{bool}.◊¥Ã¨◊÷,array{double}.ƒ£ƒ‚¡ø,array{uint8}.∞¸Õ∑–≈œ¢,uint16.—≠ª∑π ’œ¬Î,bool.HMC¬Î±Í ∂,array{bool.≤º∂˚}.HMC¬Î}" uid="1916" uid_parent="root" value="[[],[],[],[],0,false,[]]" conIdx="9" connection="recommended" outputs="value:1916.value" />
+  <Control _name="Main" type="?TypeDef" uid="5062" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:5062.value" />
+  <Indicator _name="Main 2" type="?TypeDef" uid="13233" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:5062.value" />
+  <Control _name="∏Ωº” ˝æ›∂Œ&lt;RIU4B&gt;" type="cluster{string.Œƒ±æ,uint32. ˝÷µ}" uid="10999" uid_parent="root" value="[,0]" outputs="value:" />
+  <Node _name="Unbundle By Name" uid="3191" uid_parent="root" fields="π ’œ◊÷,◊¥Ã¨◊÷,ƒ£ƒ‚¡ø,∞¸Õ∑–≈œ¢,HMC¬Î,HMC¬Î±Í ∂,—≠ª∑π ’œ¬Î" outputs="π ’œ◊÷:3191.π ’œ◊÷,◊¥Ã¨◊÷:3191.◊¥Ã¨◊÷,ƒ£ƒ‚¡ø:3191.ƒ£ƒ‚¡ø,∞¸Õ∑–≈œ¢:3191.∞¸Õ∑–≈œ¢,HMC¬Î:3191.HMC¬Î,HMC¬Î±Í ∂:3191.HMC¬Î±Í ∂,—≠ª∑π ’œ¬Î:3191.—≠ª∑π ’œ¬Î" inputs="input cluster:1916.value" />
+  <Node _name="Diagram Disable Structure" uid="7842" uid_parent="root">
+    <Diagram selector=" Disabled " uid="7872" uid_parent="7842" label="∞¥’’—°œÓø®∏¸–¬£¨4B∫Õ4C∫Û√Ê ˝æ›”¶”√ ±£¨∫ÛÃ®ΩÁ√Êµƒƒ£ƒ‚¡ø°¢◊¥Ã¨◊÷°¢π ’œ◊÷∂º «æ…µƒ ˝æ›°£">
+      <Tunnel _id="In1" uid="7908" uid_parent="7872" outputs="value:7908.value" />
+      <Tunnel _id="In2" uid="7924" uid_parent="7872" outputs="value:7924.value" />
+      <Tunnel _id="In3" uid="7936" uid_parent="7872" outputs="value:7936.value" />
+      <Tunnel _id="In4" uid="7950" uid_parent="7872" outputs="value:7950.value" />
+      <Tunnel _id="In5" uid="7966" uid_parent="7872" outputs="value:7966.value" />
+      <Tunnel _id="In6" uid="7984" uid_parent="7872" outputs="value:7984.value" />
+      <Tunnel _id="In7" uid="8006" uid_parent="7872" outputs="value:8006.value" />
+      <Tunnel _id="In8" uid="8019" uid_parent="7872" outputs="value:8019.value" />
+      <Tunnel _id="In9" uid="8033" uid_parent="7872" outputs="value:8033.value" />
+      <Tunnel _id="Out1" uid="4281" uid_parent="7872" />
+      <Node _name="Unbundle By Name" uid="63" uid_parent="7872" fields="—°œÓø®" inputs="input cluster:7984.value" outputs="—°œÓø®:63.—°œÓø®" />
+      <Node _name="Property Node" uid="293" uid_parent="7872" fields="read+Value" type="{LV.TabControl}" outputs="Value:293.Value" inputs="reference:63.—°œÓø®" />
+      <Structure _name="Case Structure" uid="3247" uid_parent="7872" selectin="8006.value">
+        <Tunnel _id="In1" uid="4092" uid_parent="3247" inputs="value:293.Value" />
+        <Tunnel _id="In2" uid="4106" uid_parent="3247" inputs="value:7984.value" />
+        <Tunnel _id="In3" uid="4127" uid_parent="3247" inputs="value:7908.value" />
+        <Tunnel _id="In4" uid="4142" uid_parent="3247" inputs="value:8019.value" />
+        <Tunnel _id="In5" uid="4154" uid_parent="3247" inputs="value:8033.value" />
+        <Tunnel _id="In6" uid="4168" uid_parent="3247" inputs="value:7924.value" />
+        <Tunnel _id="In7" uid="5539" uid_parent="3247" inputs="value:7936.value" />
+        <Tunnel _id="In8" uid="5819" uid_parent="3247" inputs="value:7950.value" />
+        <Tunnel _id="In9" uid="6370" uid_parent="3247" inputs="value:7966.value" />
+        <CaseFrame selector="&quot;4B&quot;\2C Default" uid="4065" uid_parent="3247" selectout="">
+          <Tunnel _id="In1" uid="4091" uid_parent="4065" outputs="value:4091.value" />
+          <Tunnel _id="In2" uid="4105" uid_parent="4065" outputs="value:4105.value" />
+          <Tunnel _id="In3" uid="4126" uid_parent="4065" outputs="value:4126.value" />
+          <Tunnel _id="In4" uid="4141" uid_parent="4065" outputs="value:4141.value" />
+          <Tunnel _id="In5" uid="4153" uid_parent="4065" outputs="value:4153.value" />
+          <Tunnel _id="In6" uid="4166" uid_parent="4065" outputs="value:4166.value" />
+          <Tunnel _id="In7" uid="5524" uid_parent="4065" outputs="value:5524.value" />
+          <Tunnel _id="In8" uid="5810" uid_parent="4065" outputs="value:5810.value" />
+          <Tunnel _id="In9" uid="6357" uid_parent="4065" outputs="value:6357.value" />
+          <Structure _name="Case Structure" uid="960" uid_parent="4065" selectin="4091.value">
+            <Tunnel _id="In1" uid="2564" uid_parent="960" inputs="value:4105.value" />
+            <Tunnel _id="In2" uid="3018" uid_parent="960" inputs="value:4126.value" />
+            <Tunnel _id="In3" uid="3113" uid_parent="960" inputs="value:4141.value" />
+            <Tunnel _id="In4" uid="3685" uid_parent="960" inputs="value:4153.value" />
+            <Tunnel _id="In5" uid="4029" uid_parent="960" inputs="value:4166.value" />
+            <Tunnel _id="In6" uid="5677" uid_parent="960" inputs="value:5524.value" />
+            <Tunnel _id="In7" uid="5793" uid_parent="960" inputs="value:5810.value" />
+            <Tunnel _id="In8" uid="6342" uid_parent="960" inputs="value:6357.value" />
+            <CaseFrame selector="&quot;RIU4C_√¸¡Ó”Îƒ£ƒ‚¡ø&quot;\2C Default" uid="3699" uid_parent="960" selectout="">
+              <Tunnel _id="In1" uid="3706" uid_parent="3699" />
+              <Tunnel _id="In2" uid="3710" uid_parent="3699" />
+              <Tunnel _id="In3" uid="3713" uid_parent="3699" />
+              <Tunnel _id="In4" uid="3720" uid_parent="3699" />
+              <Tunnel _id="In5" uid="3727" uid_parent="3699" />
+              <Tunnel _id="In6" uid="5613" uid_parent="3699" />
+              <Tunnel _id="In7" uid="5725" uid_parent="3699" />
+              <Tunnel _id="In8" uid="6269" uid_parent="3699" />
+            </CaseFrame>
+            <CaseFrame selector="&quot;RIU4B_√¸¡Ó”Îƒ£ƒ‚¡ø&quot;" uid="1091" uid_parent="960" selectout="">
+              <Tunnel _id="In1" uid="2554" uid_parent="1091" outputs="value:2554.value" />
+              <Tunnel _id="In2" uid="3002" uid_parent="1091" outputs="value:3002.value" />
+              <Tunnel _id="In3" uid="3104" uid_parent="1091" />
+              <Tunnel _id="In4" uid="3674" uid_parent="1091" />
+              <Tunnel _id="In5" uid="4014" uid_parent="1091" outputs="value:4014.value" />
+              <Tunnel _id="In6" uid="5623" uid_parent="1091" />
+              <Tunnel _id="In7" uid="5734" uid_parent="1091" />
+              <Tunnel _id="In8" uid="6277" uid_parent="1091" />
+              <Constant _name="À˜“˝" type="int32" uid="185" uid_parent="1091" value="0" outputs="value:185.value" />
+              <Constant _name="À˜“˝" type="int32" uid="1270" uid_parent="1091" value="6" outputs="value:1270.value" />
+              <Node _name="Property Node" uid="2844" uid_parent="1091" fields="write+APSCƒ£ƒ‚¡ø∂¡" type="{LV.Control}" inputs="reference:4102.œ‘ æƒ£ƒ‚¡ø,APSCƒ£ƒ‚¡ø∂¡:3002.value" />
+              <Node _name="Property Node" uid="3709" uid_parent="1091" fields="write+APSC∞¸Õ∑–≈œ¢(1B)" type="{LV.Control}" inputs="reference:4102.APSC∞¸Õ∑–≈œ¢,APSC∞¸Õ∑–≈œ¢(1B):2722.output cluster" />
+              <Node _name="Property Node" uid="3748" uid_parent="1091" fields="write+Value" type="{LV.String}" inputs="reference:4102. ˝æ›∞¸»∑»œ◊÷,Value:5585.string" />
+              <Node _name="Index Array" uid="2562" uid_parent="1091" outputs="element:2562.element2,element:2562.element3,element:2562.element4,element:2562.element5,element:2562.element" inputs="array:4014.value,index:185.value,index:,index:,index:,index:1270.value" />
+              <Node _name="Bundle" uid="2722" uid_parent="1091" outputs="output cluster:2722.output cluster" inputs="element:2562.element2,element:2562.element3,element:2562.element4,element:2562.element5" />
+              <Node _name="Unbundle By Name" uid="4102" uid_parent="1091" fields="œ‘ æƒ£ƒ‚¡ø,APSC∞¸Õ∑–≈œ¢, ˝æ›∞¸»∑»œ◊÷" outputs="œ‘ æƒ£ƒ‚¡ø:4102.œ‘ æƒ£ƒ‚¡ø,APSC∞¸Õ∑–≈œ¢:4102.APSC∞¸Õ∑–≈œ¢, ˝æ›∞¸»∑»œ◊÷:4102. ˝æ›∞¸»∑»œ◊÷" inputs="input cluster:2554.value" />
+              <Node _name="Byte Array To String" uid="5585" uid_parent="1091" outputs="string:5585.string" inputs="unsigned byte array:5602.appended array" />
+              <Node _name="Build Array" uid="5602" uid_parent="1091" inputs="element:2562.element" outputs="appended array:5602.appended array" />
+            </CaseFrame>
+            <CaseFrame selector="&quot;RIU4B_π ’œ◊÷&quot;" uid="1118" uid_parent="960" selectout="">
+              <Tunnel _id="In1" uid="2558" uid_parent="1118" outputs="value:2558.value" />
+              <Tunnel _id="In2" uid="3013" uid_parent="1118" />
+              <Tunnel _id="In3" uid="3110" uid_parent="1118" outputs="value:3110.value" />
+              <Tunnel _id="In4" uid="3678" uid_parent="1118" />
+              <Tunnel _id="In5" uid="4021" uid_parent="1118" />
+              <Tunnel _id="In6" uid="5627" uid_parent="1118" />
+              <Tunnel _id="In7" uid="5740" uid_parent="1118" />
+              <Tunnel _id="In8" uid="6282" uid_parent="1118" />
+              <Node _name="Property Node" uid="3039" uid_parent="1118" fields="write+APSCπ ’œ◊÷(1B) (2)" type="{LV.Control}" inputs="reference:3144.APSCπ ’œ◊÷(1B)“˝”√æ‰±˙,APSCπ ’œ◊÷(1B) (2):3110.value" />
+              <Node _name="Unbundle By Name" uid="3144" uid_parent="1118" fields="APSCπ ’œ◊÷(1B)“˝”√æ‰±˙" outputs="APSCπ ’œ◊÷(1B)“˝”√æ‰±˙:3144.APSCπ ’œ◊÷(1B)“˝”√æ‰±˙" inputs="input cluster:2558.value" />
+            </CaseFrame>
+            <CaseFrame selector="&quot;RIU4B_◊¥Ã¨◊÷&quot;" uid="3340" uid_parent="960" selectout="">
+              <Tunnel _id="In1" uid="3357" uid_parent="3340" outputs="value:3357.value" />
+              <Tunnel _id="In2" uid="3361" uid_parent="3340" />
+              <Tunnel _id="In3" uid="3364" uid_parent="3340" />
+              <Tunnel _id="In4" uid="3682" uid_parent="3340" outputs="value:3682.value" />
+              <Tunnel _id="In5" uid="4025" uid_parent="3340" />
+              <Tunnel _id="In6" uid="5637" uid_parent="3340" />
+              <Tunnel _id="In7" uid="5748" uid_parent="3340" />
+              <Tunnel _id="In8" uid="6293" uid_parent="3340" />
+              <Node _name="Unbundle By Name" uid="3419" uid_parent="3340" fields="APSC◊¥Ã¨◊÷(1B)“˝”√æ‰±˙" outputs="APSC◊¥Ã¨◊÷(1B)“˝”√æ‰±˙:3419.APSC◊¥Ã¨◊÷(1B)“˝”√æ‰±˙" inputs="input cluster:3357.value" />
+              <Node _name="Property Node" uid="3487" uid_parent="3340" fields="write+APSC◊¥Ã¨◊÷(1B)" type="{LV.Control}" inputs="reference:3419.APSC◊¥Ã¨◊÷(1B)“˝”√æ‰±˙,APSC◊¥Ã¨◊÷(1B):3682.value" />
+            </CaseFrame>
+            <CaseFrame selector="&quot;RIU4B_HMC¬Î&quot;" uid="3539" uid_parent="960" selectout="">
+              <Tunnel _id="In1" uid="3546" uid_parent="3539" outputs="value:3546.value" />
+              <Tunnel _id="In2" uid="3554" uid_parent="3539" />
+              <Tunnel _id="In3" uid="3558" uid_parent="3539" />
+              <Tunnel _id="In4" uid="3562" uid_parent="3539" />
+              <Tunnel _id="In5" uid="3569" uid_parent="3539" />
+              <Tunnel _id="In6" uid="5641" uid_parent="3539" outputs="value:5641.value" />
+              <Tunnel _id="In7" uid="5753" uid_parent="3539" outputs="value:5753.value" />
+              <Tunnel _id="In8" uid="6298" uid_parent="3539" />
+              <Node _name="Unbundle By Name" uid="4712" uid_parent="3539" fields="—≠ª∑π ’œ¬Î(1B)&lt;4B&gt;" outputs="—≠ª∑π ’œ¬Î(1B)&lt;4B&gt;:4712.—≠ª∑π ’œ¬Î(1B)&lt;4B&gt;" inputs="input cluster:3546.value" />
+              <Node _name="Property Node" uid="5153" uid_parent="3539" fields="write+HMC¬Î (2),write+ ˝æ›∞¸±Í ∂(1B)" type="{LV.Control}" inputs="reference:4712.—≠ª∑π ’œ¬Î(1B)&lt;4B&gt;,HMC¬Î (2):5641.value, ˝æ›∞¸±Í ∂(1B):5753.value" />
+            </CaseFrame>
+            <CaseFrame selector="&quot;—≠ª∑π ’œ¬Î&quot;" uid="3770" uid_parent="960" selectout="">
+              <Tunnel _id="In1" uid="3792" uid_parent="3770" outputs="value:3792.value" />
+              <Tunnel _id="In2" uid="3795" uid_parent="3770" />
+              <Tunnel _id="In3" uid="3796" uid_parent="3770" />
+              <Tunnel _id="In4" uid="3799" uid_parent="3770" />
+              <Tunnel _id="In5" uid="3801" uid_parent="3770" />
+              <Tunnel _id="In6" uid="5662" uid_parent="3770" />
+              <Tunnel _id="In7" uid="5781" uid_parent="3770" />
+              <Tunnel _id="In8" uid="6329" uid_parent="3770" outputs="value:6329.value" />
+              <Node _name="Unbundle By Name" uid="5911" uid_parent="3770" fields="EVETN ˝æ›∞¸(1B)&lt;4B&gt;" outputs="EVETN ˝æ›∞¸(1B)&lt;4B&gt;:5911.EVETN ˝æ›∞¸(1B)&lt;4B&gt;" inputs="input cluster:3792.value" />
+              <Node _name="Property Node" uid="6031" uid_parent="3770" fields="write+—≠ª∑π ’œ¬Î(1B) " type="{LV.Control}" inputs="reference:5911.EVETN ˝æ›∞¸(1B)&lt;4B&gt;,—≠ª∑π ’œ¬Î(1B) :6329.value" />
+            </CaseFrame>
+            <CaseFrame selector="&quot;EVENT ˝æ›∞¸&quot;" uid="3807" uid_parent="960" selectout="">
+              <Tunnel _id="In1" uid="3831" uid_parent="3807" outputs="value:3831.value" />
+              <Tunnel _id="In2" uid="3834" uid_parent="3807" />
+              <Tunnel _id="In3" uid="3838" uid_parent="3807" />
+              <Tunnel _id="In4" uid="3842" uid_parent="3807" />
+              <Tunnel _id="In5" uid="3845" uid_parent="3807" />
+              <Tunnel _id="In6" uid="5673" uid_parent="3807" />
+              <Tunnel _id="In7" uid="5786" uid_parent="3807" />
+              <Tunnel _id="In8" uid="6333" uid_parent="3807" />
+              <Constant _name="Action" type="uint16{Add,Get}" uid="6586" uid_parent="3807" value="1" outputs="value:6586.value" />
+              <Call uid="6473" uid_parent="3807" target="4B EVENT Buffer.vi" outputs="error out:,data:6473.data,&lt;4B&gt;EVENT data_out:" inputs="error in (no error):,&lt;4B&gt;EVENT data_in:,Action:6586.value" />
+              <Node _name="Unbundle By Name" uid="6687" uid_parent="3807" fields="Õ®—∂◊¥Ã¨(RIU4B)" outputs="Õ®—∂◊¥Ã¨(RIU4B):6687.Õ®—∂◊¥Ã¨(RIU4B)" inputs="input cluster:3831.value" />
+              <Node _name="Property Node" uid="6900" uid_parent="3807" fields="write+EVENT ˝æ›∞¸" type="{LV.Control}" inputs="reference:6687.Õ®—∂◊¥Ã¨(RIU4B),EVENT ˝æ›∞¸:6473.data" />
+            </CaseFrame>
+          </Structure>
+        </CaseFrame>
+        <CaseFrame selector="&quot;4C&quot;" uid="4378" uid_parent="3247" selectout="">
+          <Tunnel _id="In1" uid="4387" uid_parent="4378" outputs="value:4387.value" />
+          <Tunnel _id="In2" uid="4390" uid_parent="4378" outputs="value:4390.value" />
+          <Tunnel _id="In3" uid="4394" uid_parent="4378" outputs="value:4394.value" />
+          <Tunnel _id="In4" uid="4398" uid_parent="4378" outputs="value:4398.value" />
+          <Tunnel _id="In5" uid="4401" uid_parent="4378" outputs="value:4401.value" />
+          <Tunnel _id="In6" uid="4404" uid_parent="4378" outputs="value:4404.value" />
+          <Tunnel _id="In7" uid="5532" uid_parent="4378" outputs="value:5532.value" />
+          <Tunnel _id="In8" uid="5815" uid_parent="4378" outputs="value:5815.value" />
+          <Tunnel _id="In9" uid="6363" uid_parent="4378" outputs="value:6363.value" />
+          <Structure _name="Case Structure" uid="3559" uid_parent="4378" selectin="4387.value">
+            <Tunnel _id="In1" uid="3579" uid_parent="3559" inputs="value:4390.value" />
+            <Tunnel _id="In2" uid="3589" uid_parent="3559" inputs="value:4394.value" />
+            <Tunnel _id="In3" uid="3600" uid_parent="3559" inputs="value:4398.value" />
+            <Tunnel _id="In4" uid="3609" uid_parent="3559" inputs="value:4401.value" />
+            <Tunnel _id="In5" uid="3633" uid_parent="3559" inputs="value:4404.value" />
+            <Tunnel _id="In6" uid="8478" uid_parent="3559" inputs="value:5532.value" />
+            <Tunnel _id="In7" uid="8563" uid_parent="3559" inputs="value:5815.value" />
+            <Tunnel _id="In8" uid="8910" uid_parent="3559" inputs="value:6363.value" />
+            <CaseFrame selector="&quot;RIU4B_√¸¡Ó”Îƒ£ƒ‚¡ø&quot;\2C Default" uid="3987" uid_parent="3559" selectout="">
+              <Tunnel _id="In1" uid="3583" uid_parent="3987" />
+              <Tunnel _id="In2" uid="3594" uid_parent="3987" />
+              <Tunnel _id="In3" uid="3604" uid_parent="3987" />
+              <Tunnel _id="In4" uid="3615" uid_parent="3987" />
+              <Tunnel _id="In5" uid="3637" uid_parent="3987" />
+              <Tunnel _id="In6" uid="8439" uid_parent="3987" />
+              <Tunnel _id="In7" uid="8524" uid_parent="3987" />
+              <Tunnel _id="In8" uid="8871" uid_parent="3987" />
+            </CaseFrame>
+            <CaseFrame selector="&quot;RIU4C_√¸¡Ó”Îƒ£ƒ‚¡ø&quot;" uid="3648" uid_parent="3559" selectout="">
+              <Tunnel _id="In1" uid="3582" uid_parent="3648" outputs="value:3582.value" />
+              <Tunnel _id="In2" uid="3592" uid_parent="3648" outputs="value:3592.value" />
+              <Tunnel _id="In3" uid="3603" uid_parent="3648" />
+              <Tunnel _id="In4" uid="3614" uid_parent="3648" />
+              <Tunnel _id="In5" uid="3636" uid_parent="3648" outputs="value:3636.value" />
+              <Tunnel _id="In6" uid="8443" uid_parent="3648" />
+              <Tunnel _id="In7" uid="8528" uid_parent="3648" />
+              <Tunnel _id="In8" uid="8875" uid_parent="3648" />
+              <Constant _name="À˜“˝" type="int32" uid="3658" uid_parent="3648" value="0" outputs="value:3658.value" />
+              <Constant _name="À˜“˝" type="int32" uid="3675" uid_parent="3648" value="6" outputs="value:3675.value" />
+              <Node _name="Property Node" uid="3688" uid_parent="3648" fields="write+APSCƒ£ƒ‚¡ø∂¡" type="{LV.Control}" inputs="reference:3905.œ‘ æƒ£ƒ‚¡ø(4C),APSCƒ£ƒ‚¡ø∂¡:3592.value" />
+              <Node _name="Property Node" uid="3731" uid_parent="3648" fields="write+APSC∞¸Õ∑–≈œ¢(1B)" type="{LV.Control}" inputs="reference:3905.APSC∞¸Õ∑–≈œ¢(4C),APSC∞¸Õ∑–≈œ¢(1B):3844.output cluster" />
+              <Node _name="Property Node" uid="3766" uid_parent="3648" fields="write+Value" type="{LV.String}" inputs="reference:3905. ˝æ›∞¸»∑»œ◊÷&lt;4C&gt;,Value:3401.string" />
+              <Node _name="Index Array" uid="3794" uid_parent="3648" outputs="element:3794.element5,element:3794.element4,element:3794.element3,element:3794.element2,element:3794.element" inputs="array:3636.value,index:3658.value,index:,index:,index:,index:3675.value" />
+              <Node _name="Bundle" uid="3844" uid_parent="3648" inputs="element:3794.element5,element:3794.element4,element:3794.element3,element:3794.element2" outputs="output cluster:3844.output cluster" />
+              <Node _name="Unbundle By Name" uid="3905" uid_parent="3648" fields="œ‘ æƒ£ƒ‚¡ø(4C),APSC∞¸Õ∑–≈œ¢(4C), ˝æ›∞¸»∑»œ◊÷&lt;4C&gt;" inputs="input cluster:3582.value" outputs="œ‘ æƒ£ƒ‚¡ø(4C):3905.œ‘ æƒ£ƒ‚¡ø(4C),APSC∞¸Õ∑–≈œ¢(4C):3905.APSC∞¸Õ∑–≈œ¢(4C), ˝æ›∞¸»∑»œ◊÷&lt;4C&gt;:3905. ˝æ›∞¸»∑»œ◊÷&lt;4C&gt;" />
+              <Node _name="Byte Array To String" uid="3401" uid_parent="3648" outputs="string:3401.string" inputs="unsigned byte array:5220.appended array" />
+              <Node _name="Build Array" uid="5220" uid_parent="3648" outputs="appended array:5220.appended array" inputs="element:3794.element" />
+            </CaseFrame>
+            <CaseFrame selector="&quot;RIU4C_π ’œ◊÷&quot;" uid="4396" uid_parent="3559" selectout="">
+              <Tunnel _id="In1" uid="3586" uid_parent="4396" outputs="value:3586.value" />
+              <Tunnel _id="In2" uid="3596" uid_parent="4396" />
+              <Tunnel _id="In3" uid="3606" uid_parent="4396" outputs="value:3606.value" />
+              <Tunnel _id="In4" uid="3617" uid_parent="4396" />
+              <Tunnel _id="In5" uid="3640" uid_parent="4396" />
+              <Tunnel _id="In6" uid="8447" uid_parent="4396" />
+              <Tunnel _id="In7" uid="8532" uid_parent="4396" />
+              <Tunnel _id="In8" uid="8879" uid_parent="4396" />
+              <Node _name="Property Node" uid="4407" uid_parent="4396" fields="write+APSCπ ’œ◊÷(1B) (2)" type="{LV.Control}" inputs="reference:4438.APSCπ ’œ◊÷(4C),APSCπ ’œ◊÷(1B) (2):3606.value" />
+              <Node _name="Unbundle By Name" uid="4438" uid_parent="4396" fields="APSCπ ’œ◊÷(4C)" inputs="input cluster:3586.value" outputs="APSCπ ’œ◊÷(4C):4438.APSCπ ’œ◊÷(4C)" />
+            </CaseFrame>
+            <CaseFrame selector="&quot;RIU4C_◊¥Ã¨◊÷&quot;" uid="4521" uid_parent="3559" selectout="">
+              <Tunnel _id="In1" uid="3588" uid_parent="4521" outputs="value:3588.value" />
+              <Tunnel _id="In2" uid="3599" uid_parent="4521" />
+              <Tunnel _id="In3" uid="3608" uid_parent="4521" />
+              <Tunnel _id="In4" uid="3630" uid_parent="4521" outputs="value:3630.value" />
+              <Tunnel _id="In5" uid="3642" uid_parent="4521" />
+              <Tunnel _id="In6" uid="8451" uid_parent="4521" />
+              <Tunnel _id="In7" uid="8536" uid_parent="4521" />
+              <Tunnel _id="In8" uid="8883" uid_parent="4521" />
+              <Node _name="Property Node" uid="4530" uid_parent="4521" fields="write+APSC◊¥Ã¨◊÷(1B)" type="{LV.Control}" inputs="reference:4561.APSC◊¥Ã¨◊÷(4C),APSC◊¥Ã¨◊÷(1B):3630.value" />
+              <Node _name="Unbundle By Name" uid="4561" uid_parent="4521" fields="APSC◊¥Ã¨◊÷(4C)" inputs="input cluster:3588.value" outputs="APSC◊¥Ã¨◊÷(4C):4561.APSC◊¥Ã¨◊÷(4C)" />
+            </CaseFrame>
+            <CaseFrame selector="&quot;RIU4C_HMC¬Î&quot;" uid="7587" uid_parent="3559" selectout="">
+              <Tunnel _id="In1" uid="7601" uid_parent="7587" outputs="value:7601.value" />
+              <Tunnel _id="In2" uid="7604" uid_parent="7587" />
+              <Tunnel _id="In3" uid="7611" uid_parent="7587" />
+              <Tunnel _id="In4" uid="7622" uid_parent="7587" />
+              <Tunnel _id="In5" uid="7626" uid_parent="7587" />
+              <Tunnel _id="In6" uid="8455" uid_parent="7587" outputs="value:8455.value" />
+              <Tunnel _id="In7" uid="8540" uid_parent="7587" outputs="value:8540.value" />
+              <Tunnel _id="In8" uid="8887" uid_parent="7587" />
+              <Node _name="Unbundle By Name" uid="7772" uid_parent="7587" fields="—≠ª∑π ’œ¬Î(1B)&lt;4C&gt;" outputs="—≠ª∑π ’œ¬Î(1B)&lt;4C&gt;:7772.—≠ª∑π ’œ¬Î(1B)&lt;4C&gt;" inputs="input cluster:7601.value" />
+              <Node _name="Property Node" uid="7957" uid_parent="7587" fields="write+HMC¬Î (2),write+ ˝æ›∞¸±Í ∂(1B)" type="{LV.Control}" inputs="reference:7772.—≠ª∑π ’œ¬Î(1B)&lt;4C&gt;,HMC¬Î (2):8455.value, ˝æ›∞¸±Í ∂(1B):8540.value" />
+            </CaseFrame>
+            <CaseFrame selector="&quot;—≠ª∑π ’œ¬Î&quot;" uid="7635" uid_parent="3559" selectout="">
+              <Tunnel _id="In1" uid="7648" uid_parent="7635" outputs="value:7648.value" />
+              <Tunnel _id="In2" uid="7649" uid_parent="7635" />
+              <Tunnel _id="In3" uid="7652" uid_parent="7635" />
+              <Tunnel _id="In4" uid="7653" uid_parent="7635" />
+              <Tunnel _id="In5" uid="7654" uid_parent="7635" />
+              <Tunnel _id="In6" uid="8458" uid_parent="7635" />
+              <Tunnel _id="In7" uid="8543" uid_parent="7635" />
+              <Tunnel _id="In8" uid="8891" uid_parent="7635" outputs="value:8891.value" />
+              <Node _name="Unbundle By Name" uid="8596" uid_parent="7635" fields="EVETN ˝æ›∞¸(1B)&lt;4C&gt;" outputs="EVETN ˝æ›∞¸(1B)&lt;4C&gt;:8596.EVETN ˝æ›∞¸(1B)&lt;4C&gt;" inputs="input cluster:7648.value" />
+              <Node _name="Property Node" uid="8683" uid_parent="7635" fields="write+—≠ª∑π ’œ¬Î(1B) " type="{LV.Control}" inputs="reference:8596.EVETN ˝æ›∞¸(1B)&lt;4C&gt;,—≠ª∑π ’œ¬Î(1B) :8891.value" />
+            </CaseFrame>
+            <CaseFrame selector="&quot;EVENT ˝æ›∞¸&quot;" uid="7659" uid_parent="3559" selectout="">
+              <Tunnel _id="In1" uid="7670" uid_parent="7659" outputs="value:7670.value" />
+              <Tunnel _id="In2" uid="7671" uid_parent="7659" />
+              <Tunnel _id="In3" uid="7672" uid_parent="7659" />
+              <Tunnel _id="In4" uid="7673" uid_parent="7659" />
+              <Tunnel _id="In5" uid="7674" uid_parent="7659" />
+              <Tunnel _id="In6" uid="8462" uid_parent="7659" />
+              <Tunnel _id="In7" uid="8547" uid_parent="7659" />
+              <Tunnel _id="In8" uid="8894" uid_parent="7659" />
+              <Constant _name="Action" type="uint16{Add,Get}" uid="9144" uid_parent="7659" value="1" outputs="value:9144.value" />
+              <Node _name="Unbundle By Name" uid="8945" uid_parent="7659" fields="Õ®—∂◊¥Ã¨(RIU4C)" outputs="Õ®—∂◊¥Ã¨(RIU4C):8945.Õ®—∂◊¥Ã¨(RIU4C)" inputs="input cluster:7670.value" />
+              <Call uid="9071" uid_parent="7659" target="4C EVENT Buffer.vi" outputs="error out:,data:9071.data,&lt;4C&gt;EVENT data_out:" inputs="error in (no error):,&lt;4C&gt;EVENT data_in:,Action:9144.value" />
+              <Node _name="Property Node" uid="9239" uid_parent="7659" fields="write+EVENT ˝æ›∞¸" type="{LV.Control}" inputs="reference:8945.Õ®—∂◊¥Ã¨(RIU4C),EVENT ˝æ›∞¸:9071.data" />
+            </CaseFrame>
+          </Structure>
+        </CaseFrame>
+      </Structure>
+    </Diagram>
+    <Diagram selector=" Enabled " uid="8086" uid_parent="7842" label="Õ¨∆⁄»´≤ø“ª∆∏¸–¬À˘”–ΩÁ√Ê÷µ">
+      <Tunnel _id="In1" uid="8094" uid_parent="8086" outputs="value:8094.value" />
+      <Tunnel _id="In2" uid="8099" uid_parent="8086" outputs="value:8099.value" />
+      <Tunnel _id="In3" uid="8102" uid_parent="8086" outputs="value:8102.value" />
+      <Tunnel _id="In4" uid="8106" uid_parent="8086" outputs="value:8106.value" />
+      <Tunnel _id="In5" uid="8109" uid_parent="8086" outputs="value:8109.value" />
+      <Tunnel _id="In6" uid="8112" uid_parent="8086" outputs="value:8112.value" />
+      <Tunnel _id="In7" uid="8116" uid_parent="8086" outputs="value:8116.value" />
+      <Tunnel _id="In8" uid="8119" uid_parent="8086" outputs="value:8119.value" />
+      <Tunnel _id="In9" uid="8125" uid_parent="8086" outputs="value:8125.value" />
+      <Tunnel _id="Out1" uid="4285" uid_parent="8086" inputs="value:8116.value" />
+      <Control _name="Œ¨ª§√¸¡Ó" type="string" uid="7156" uid_parent="8086" value="" conIdx="6" connection="recommended" outputs="value:7156.value" />
+      <Control _name=" ˝æ›∞¸»∑»œ◊÷" type="uint8" uid="13825" uid_parent="8086" value="0" conIdx="4" connection="recommended" outputs="value:13825.value" />
+      <Structure _name="Case Structure" uid="8169" uid_parent="8086" selectin="8116.value">
+        <Tunnel _id="In1" uid="8181" uid_parent="8169" inputs="value:8112.value" />
+        <Tunnel _id="In2" uid="8187" uid_parent="8169" inputs="value:8094.value" />
+        <Tunnel _id="In3" uid="8194" uid_parent="8169" inputs="value:8119.value" />
+        <Tunnel _id="In4" uid="8202" uid_parent="8169" inputs="value:8125.value" />
+        <Tunnel _id="In5" uid="8210" uid_parent="8169" inputs="value:8099.value" />
+        <Tunnel _id="In6" uid="8217" uid_parent="8169" inputs="value:8102.value" />
+        <Tunnel _id="In7" uid="8222" uid_parent="8169" inputs="value:8106.value" />
+        <Tunnel _id="In8" uid="8227" uid_parent="8169" inputs="value:8109.value" />
+        <Tunnel _id="In9" uid="13732" uid_parent="8169" inputs="value:7156.value" />
+        <Tunnel _id="In10" uid="14327" uid_parent="8169" inputs="value:13825.value" />
+        <CaseFrame selector="&quot;4B&quot;\2C Default" uid="8236" uid_parent="8169" selectout="">
+          <Tunnel _id="In1" uid="8184" uid_parent="8236" />
+          <Tunnel _id="In2" uid="8192" uid_parent="8236" />
+          <Tunnel _id="In3" uid="8199" uid_parent="8236" />
+          <Tunnel _id="In4" uid="8206" uid_parent="8236" />
+          <Tunnel _id="In5" uid="8214" uid_parent="8236" />
+          <Tunnel _id="In6" uid="8220" uid_parent="8236" />
+          <Tunnel _id="In7" uid="8225" uid_parent="8236" />
+          <Tunnel _id="In8" uid="8230" uid_parent="8236" />
+          <Tunnel _id="In9" uid="13723" uid_parent="8236" />
+          <Tunnel _id="In10" uid="14320" uid_parent="8236" />
+        </CaseFrame>
+        <CaseFrame selector="&quot;4C&quot;" uid="9145" uid_parent="8169" selectout="">
+          <Tunnel _id="In1" uid="8185" uid_parent="9145" />
+          <Tunnel _id="In2" uid="8193" uid_parent="9145" />
+          <Tunnel _id="In3" uid="8201" uid_parent="9145" />
+          <Tunnel _id="In4" uid="8207" uid_parent="9145" />
+          <Tunnel _id="In5" uid="8215" uid_parent="9145" />
+          <Tunnel _id="In6" uid="8221" uid_parent="9145" />
+          <Tunnel _id="In7" uid="8226" uid_parent="9145" />
+          <Tunnel _id="In8" uid="8231" uid_parent="9145" />
+          <Tunnel _id="In9" uid="13728" uid_parent="9145" />
+          <Tunnel _id="In10" uid="14323" uid_parent="9145" />
+        </CaseFrame>
+      </Structure>
+    </Diagram>
+    <Tunnel _id="In1" uid="7910" uid_parent="7842" inputs="value:3191.ƒ£ƒ‚¡ø" />
+    <Tunnel _id="In2" uid="7926" uid_parent="7842" inputs="value:3191.∞¸Õ∑–≈œ¢" />
+    <Tunnel _id="In3" uid="7938" uid_parent="7842" inputs="value:3191.HMC¬Î" />
+    <Tunnel _id="In4" uid="7952" uid_parent="7842" inputs="value:3191.HMC¬Î±Í ∂" />
+    <Tunnel _id="In5" uid="7970" uid_parent="7842" inputs="value:3191.—≠ª∑π ’œ¬Î" />
+    <Tunnel _id="In6" uid="7986" uid_parent="7842" inputs="value:5062.value" />
+    <Tunnel _id="In7" uid="8008" uid_parent="7842" inputs="value:3612.value" />
+    <Tunnel _id="In8" uid="8021" uid_parent="7842" inputs="value:3191.π ’œ◊÷" />
+    <Tunnel _id="In9" uid="8036" uid_parent="7842" inputs="value:3191.◊¥Ã¨◊÷" />
+    <Tunnel _id="Out1" uid="4290" uid_parent="7842" outputs="value:4290.value" />
+  </Node>
+  <Node _name="Diagram Disable Structure" uid="7116" uid_parent="root">
+    <Diagram selector=" Disabled " uid="7128" uid_parent="7116">
+      <Tunnel _id="In1" uid="7161" uid_parent="7128" outputs="value:7161.value" />
+      <Tunnel _id="In2" uid="7177" uid_parent="7128" outputs="value:7177.value" />
+      <Tunnel _id="In3" uid="7191" uid_parent="7128" outputs="value:7191.value" />
+      <Structure _name="Case Structure" uid="3876" uid_parent="7128" selectin="7191.value">
+        <Tunnel _id="In1" uid="3973" uid_parent="3876" inputs="value:7161.value" />
+        <Tunnel _id="In2" uid="3997" uid_parent="3876" inputs="value:7177.value" />
+        <CaseFrame selector="&quot;4B&quot;\2C Default" uid="3895" uid_parent="3876" selectout="">
+          <Tunnel _id="In1" uid="3971" uid_parent="3895" outputs="value:3971.value" />
+          <Tunnel _id="In2" uid="3996" uid_parent="3895" outputs="value:3996.value" />
+          <Constant _name="À˜“˝" type="int32" uid="3540" uid_parent="3895" value="2" outputs="value:3540.value" />
+          <Constant _name="À˜“˝" type="int32" uid="4298" uid_parent="3895" value="1" outputs="value:4298.value" />
+          <Constant _name="data_in" type="cluster{bool.APU∆∂Ø÷–,double.APU◊™ÀŸ}" uid="3555" uid_parent="3895" value="[false,0]" outputs="value:3555.value" />
+          <Constant _name="Action" type="uint16{Init,Write,Read}" uid="4622" uid_parent="3895" value="1" outputs="value:4622.value" />
+          <Call uid="3552" uid_parent="3895" target="µÁª˙∆∂Ø◊¥Ã¨_LV2.vi" inputs="error in (no error):,data_in:4365.output cluster,Action:4622.value" outputs="error out:,data_out:" />
+          <Node _name="Index Array" uid="3553" uid_parent="3895" outputs="element:3553.element" inputs="array:3971.value,index:3540.value" />
+          <Node _name="Index Array" uid="4187" uid_parent="3895" outputs="element:4187.element" inputs="array:3996.value,index:4298.value" />
+          <Node _name="Bundle By Name" uid="4365" uid_parent="3895" fields="APU∆∂Ø÷–,APU◊™ÀŸ" outputs="output cluster:4365.output cluster" inputs="input cluster:3555.value,APU∆∂Ø÷–:4187.element,APU◊™ÀŸ:3553.element" />
+        </CaseFrame>
+        <CaseFrame selector="&quot;4C&quot;" uid="3889" uid_parent="3876" selectout="">
+          <Tunnel _id="In1" uid="3970" uid_parent="3889" />
+          <Tunnel _id="In2" uid="3995" uid_parent="3889" />
+        </CaseFrame>
+      </Structure>
+    </Diagram>
+    <Diagram selector=" Enabled " uid="7138" uid_parent="7116">
+      <Tunnel _id="In1" uid="7162" uid_parent="7138" />
+      <Tunnel _id="In2" uid="7178" uid_parent="7138" />
+      <Tunnel _id="In3" uid="7192" uid_parent="7138" />
+    </Diagram>
+    <Tunnel _id="In1" uid="7163" uid_parent="7116" inputs="value:3191.ƒ£ƒ‚¡ø" />
+    <Tunnel _id="In2" uid="7180" uid_parent="7116" inputs="value:3191.◊¥Ã¨◊÷" />
+    <Tunnel _id="In3" uid="7193" uid_parent="7116" inputs="value:4290.value" />
+  </Node>
+  <!-- vi2aixml: front-panel typeDef 'Main 2': type TypeDef not mapped -->
+  <!-- vi2aixml: front-panel typeDef 'Main': type TypeDef not mapped -->
+  <!-- vi2aixml: diagram node of class sequence (uid 10480) not read -->
+  <!-- vi2aixml: diagram node of class sequence (uid 10660) not read -->
+  <!-- vi2aixml: signal 14312 touches an unread terminal -->
+  <!-- vi2aixml: signal 13713 touches an unread terminal -->
+  <!-- vi2aixml: signal 9098 touches an unread terminal -->
+  <!-- vi2aixml: signal 9107 touches an unread terminal -->
+  <!-- vi2aixml: signal 9116 touches an unread terminal -->
+  <!-- vi2aixml: signal 9121 touches an unread terminal -->
+  <!-- vi2aixml: signal 9125 touches an unread terminal -->
+  <!-- vi2aixml: signal 9128 touches an unread terminal -->
+  <!-- vi2aixml: signal 9132 touches an unread terminal -->
+  <!-- vi2aixml: signal 9136 touches an unread terminal -->
+  <!-- vi2aixml: signal 3074 touches an unread terminal -->
+  <!-- vi2aixml: signal 2817 touches an unread terminal -->
+  <!-- vi2aixml: signal 10050 touches an unread terminal -->
+  <!-- vi2aixml: signal 10055 touches an unread terminal -->
+  <!-- vi2aixml: signal 10061 touches an unread terminal -->
+  <!-- vi2aixml: signal 10064 touches an unread terminal -->
+  <!-- vi2aixml: signal 10068 touches an unread terminal -->
+  <!-- vi2aixml: signal 10075 touches an unread terminal -->
+  <!-- vi2aixml: signal 10081 touches an unread terminal -->
+  <!-- vi2aixml: signal 10089 touches an unread terminal -->
+</VI>

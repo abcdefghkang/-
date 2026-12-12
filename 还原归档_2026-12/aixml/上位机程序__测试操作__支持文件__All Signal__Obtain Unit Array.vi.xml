@@ -1,0 +1,13 @@
+<VI _name="Obtain Unit Array.vi" description="">
+  <Control _name="Signal Type" type="array{uint16{AI,DI,AO,DO,SysMath,Other}.Signal Type}" uid="996" uid_parent="root" value="[]" conIdx="11" connection="recommended" outputs="value:996.value" />
+  <Control _name="Unit" type="array{string}" uid="1453" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:1453.value" />
+  <Indicator _name="Unit[0]" type="array{string}" uid="1860" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:1793.value" />
+  <Indicator _name="Unit[1]" type="array{string}" uid="1931" uid_parent="root" value="[]" conIdx="15" connection="recommended" inputs="value:1832.value" />
+  <Structure _name="For Loop" uid="233" uid_parent="root" count="" maxin="" maxout="">
+    <Call uid="67" uid_parent="233" target="Obtain Unit.vi" outputs="Unit[0]:67.Unit[0],Unit[1]:67.Unit[1]" inputs="Unit:1629.value,Signal Type:1201.value" />
+    <Tunnel _id="In1" uid="1201" uid_parent="233" mode="index" inputs="value:996.value" outputs="value:1201.value" />
+    <Tunnel _id="In2" uid="1629" uid_parent="233" mode="index" inputs="value:1453.value" outputs="value:1629.value" />
+    <Tunnel _id="Out1" uid="1793" uid_parent="233" mode="index" outputs="value:1793.value" inputs="value:67.Unit[0]" />
+    <Tunnel _id="Out2" uid="1832" uid_parent="233" mode="index" outputs="value:1832.value" inputs="value:67.Unit[1]" />
+  </Structure>
+</VI>

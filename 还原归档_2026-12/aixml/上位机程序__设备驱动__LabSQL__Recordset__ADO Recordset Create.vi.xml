@@ -1,0 +1,7 @@
+<VI _name="ADO Recordset Create.vi" description="">
+  <Control _name="ADODB._Recordset" type="ref{ActiveX}" uid="15" uid_parent="root" value="" outputs="value:15.value" />
+  <Indicator _name="ADODB._Recordset Out" type="ref{ActiveX}" uid="23" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:106.Automation Refnum" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="7" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:7.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="12" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:106.error out" />
+  <Node _name="Automation Open" uid="106" uid_parent="root" inputs="?parm8:7.value,Automation Refnum:15.value" outputs="error out:106.error out,Automation Refnum:106.Automation Refnum" />
+</VI>

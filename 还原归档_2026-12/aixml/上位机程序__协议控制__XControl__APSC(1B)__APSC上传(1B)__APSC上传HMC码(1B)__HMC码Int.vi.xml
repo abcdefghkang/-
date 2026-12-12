@@ -1,0 +1,16 @@
+<VI _name="HMC¬Î.xctl:HMC码Int.vi" description="">
+  <Indicator _name="Current State" type="cluster{array.2{string.◊÷∑˚¥Æ}.HMC¬Î0 ˝æ›–≈œ¢,array.2{string.◊÷∑˚¥Æ}.HMC¬Î1 ˝æ›–≈œ¢,uint32{œ‘ æ»´≤ø,œ‘ æπ ’œ}.HMC¬Î0 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;,uint32{œ‘ æ»´≤ø,œ‘ æπ ’œ}.HMC¬Î1 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;,array{bool.≤º∂˚}.HMC¬Î,bool.HMC¬Î ˝æ›±Í ∂}" uid="15" uid_parent="root" value="[[],[],0,0,[],false]" conIdx="2" connection="recommended" inputs="value:153.output cluster" />
+  <Control _name="Previous Version" type="cluster{uint16.Major,uint16.Minor,uint16.Fix,uint16.Build}" uid="154" uid_parent="root" value="[0,0,0,0]" conIdx="5" connection="recommended" outputs="value:154.value" />
+  <Control _name="Previous State" type="variant" uid="141" uid_parent="root" value="" conIdx="4" connection="recommended" outputs="value:" />
+  <Control _name="Default Indicator State" type="cluster{array.2{string.◊÷∑˚¥Æ}.HMC¬Î0 ˝æ›–≈œ¢,array.2{string.◊÷∑˚¥Æ}.HMC¬Î1 ˝æ›–≈œ¢,uint32{œ‘ æ»´≤ø,œ‘ æπ ’œ}.HMC¬Î0 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;,uint32{œ‘ æ»´≤ø,œ‘ æπ ’œ}.HMC¬Î1 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;,array{bool.≤º∂˚}.HMC¬Î,bool.HMC¬Î ˝æ›±Í ∂}" uid="14" uid_parent="root" value="[[],[],0,0,[],false]" outputs="value:14.value" />
+  <Control _name="Container State" type="cluster{bool.Indicator?,bool.Run Mode?,ref{LV.Control}. Refnum}" uid="47" uid_parent="root" value="[false,false,]" conIdx="3" connection="recommended" outputs="value:47.value" />
+  <Control _name="Default Control State" type="cluster{array.2{string.◊÷∑˚¥Æ}.HMC¬Î0 ˝æ›–≈œ¢,array.2{string.◊÷∑˚¥Æ}.HMC¬Î1 ˝æ›–≈œ¢,uint32{œ‘ æ»´≤ø,œ‘ æπ ’œ}.HMC¬Î0 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;,uint32{œ‘ æ»´≤ø,œ‘ æπ ’œ}.HMC¬Î1 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;,array{bool.≤º∂˚}.HMC¬Î,bool.HMC¬Î ˝æ›±Í ∂}" uid="404" uid_parent="root" value="[[],[],0,0,[],false]" outputs="value:404.value" />
+  <Constant _name="Numeric" type="array.2{string.◊÷∑˚¥Æ}" uid="221" uid_parent="root" value="[]" outputs="value:221.value" />
+  <Constant _name="HMC¬Î0 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;" type="uint32{œ‘ æ»´≤ø,œ‘ æπ ’œ}" uid="121" uid_parent="root" value="0" outputs="value:121.value" />
+  <Constant _name="HMC¬Î0÷µ" type="array{bool.≤º∂˚}" uid="673" uid_parent="root" value="[]" outputs="value:673.value" />
+  <Constant _name="HMC¬Î ˝æ›±Í ∂" type="bool" uid="794" uid_parent="root" value="false" outputs="value:794.value" />
+  <Node _name="Unbundle By Name" uid="440" uid_parent="root" fields="Indicator?" outputs="Indicator?:440.Indicator?" inputs="input cluster:47.value" />
+  <Node _name="Select" uid="426" uid_parent="root" outputs="s? t\3Af:426.s? t\3Af" inputs="f:404.value,s:440.Indicator?,t:14.value" />
+  <Call uid="441" uid_parent="root" target="Version To Dotted String.vi" inputs="Version:154.value" outputs="String Version:" />
+  <Node _name="Bundle By Name" uid="153" uid_parent="root" fields="HMC¬Î0 ˝æ›–≈œ¢,HMC¬Î1 ˝æ›–≈œ¢,HMC¬Î0 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;,HMC¬Î1 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;,HMC¬Î,HMC¬Î ˝æ›±Í ∂" inputs="input cluster:426.s? t\3Af,HMC¬Î0 ˝æ›–≈œ¢:221.value,HMC¬Î1 ˝æ›–≈œ¢:221.value,HMC¬Î0 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;:121.value,HMC¬Î1 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;:121.value,HMC¬Î:673.value,HMC¬Î ˝æ›±Í ∂:794.value" outputs="output cluster:153.output cluster" />
+</VI>

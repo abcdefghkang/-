@@ -1,0 +1,88 @@
+<VI _name="打包握手报文.vi" description="">
+  <Constant _name="y" type="int32" uid="85" uid_parent="root" value="2" outputs="value:85.value" />
+  <Indicator _name="ø’œ– ±±®Œƒ" type="string" uid="2392" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:2370.string" />
+  <Constant type="string" uid="962" uid_parent="root" value="ªU\00\13Ë\00\16\00\00\00\00\00\00\00\00\00\00\00\00" outputs="value:962.value" />
+  <Structure _name="For Loop" uid="65" uid_parent="root" count="65.value" maxin="" maxout="">
+    <Structure _name="Case Structure" uid="144" uid_parent="65" selectin="65.value">
+      <Tunnel _id="In1" uid="152" uid_parent="144" inputs="value:1901.value" />
+      <Tunnel _id="In2" uid="164" uid_parent="144" inputs="value:88.value" />
+      <Tunnel _id="In3" uid="965" uid_parent="144" inputs="value:794.value" />
+      <CaseFrame selector="Default" uid="172" uid_parent="144" selectout="">
+        <Tunnel _id="In1" uid="155" uid_parent="172" />
+        <Tunnel _id="Out1" uid="161" uid_parent="172" inputs="value:167.value" />
+        <Tunnel _id="In2" uid="167" uid_parent="172" outputs="value:167.value" />
+        <Tunnel _id="Out2" uid="3249" uid_parent="172" inputs="value:927.value" />
+        <Tunnel _id="In3" uid="927" uid_parent="172" outputs="value:927.value" />
+      </CaseFrame>
+      <CaseFrame selector="0" uid="181" uid_parent="144" selectout="">
+        <Tunnel _id="In1" uid="156" uid_parent="181" outputs="value:156.value" />
+        <Tunnel _id="Out1" uid="162" uid_parent="181" inputs="value:156.value" />
+        <Tunnel _id="In2" uid="168" uid_parent="181" />
+        <Tunnel _id="Out2" uid="3253" uid_parent="181" inputs="value:156.value" />
+        <Tunnel _id="In3" uid="932" uid_parent="181" />
+      </CaseFrame>
+      <CaseFrame selector="1" uid="2829" uid_parent="144" selectout="">
+        <Tunnel _id="In1" uid="2836" uid_parent="2829" outputs="value:2836.value" />
+        <Tunnel _id="Out1" uid="2839" uid_parent="2829" inputs="value:2855.x .xor. y?" />
+        <Tunnel _id="In2" uid="2842" uid_parent="2829" outputs="value:2842.value" />
+        <Tunnel _id="Out2" uid="3257" uid_parent="2829" inputs="value:1417.x+y" />
+        <Tunnel _id="In3" uid="938" uid_parent="2829" outputs="value:938.value" />
+        <Node _name="Exclusive Or" uid="2855" uid_parent="2829" inputs="y:2842.value,x:2836.value" outputs="x .xor. y?:2855.x .xor. y?" />
+        <Node _name="Add" uid="1417" uid_parent="2829" inputs="y:2836.value,x:938.value" outputs="x+y:1417.x+y" />
+      </CaseFrame>
+      <CaseFrame selector="2" uid="2594" uid_parent="144" selectout="">
+        <Tunnel _id="In1" uid="2601" uid_parent="2594" outputs="value:2601.value" />
+        <Tunnel _id="Out1" uid="2604" uid_parent="2594" inputs="value:2691.x .xor. y?" />
+        <Tunnel _id="In2" uid="2607" uid_parent="2594" outputs="value:2607.value" />
+        <Tunnel _id="Out2" uid="3261" uid_parent="2594" inputs="value:356.x+y" />
+        <Tunnel _id="In3" uid="944" uid_parent="2594" outputs="value:944.value" />
+        <Node _name="Exclusive Or" uid="2691" uid_parent="2594" inputs="y:2607.value,x:2601.value" outputs="x .xor. y?:2691.x .xor. y?" />
+        <Node _name="Add" uid="356" uid_parent="2594" inputs="y:2601.value,x:944.value" outputs="x+y:356.x+y" />
+      </CaseFrame>
+      <CaseFrame selector="3..16" uid="190" uid_parent="144" selectout="">
+        <Tunnel _id="In1" uid="157" uid_parent="190" outputs="value:157.value" />
+        <Tunnel _id="Out1" uid="163" uid_parent="190" inputs="value:196.x .xor. y?" />
+        <Tunnel _id="In2" uid="169" uid_parent="190" outputs="value:169.value" />
+        <Tunnel _id="Out2" uid="3265" uid_parent="190" inputs="value:548.x+y" />
+        <Tunnel _id="In3" uid="955" uid_parent="190" outputs="value:955.value" />
+        <Node _name="Exclusive Or" uid="196" uid_parent="190" inputs="y:169.value,x:157.value" outputs="x .xor. y?:196.x .xor. y?" />
+        <Node _name="Add" uid="548" uid_parent="190" outputs="x+y:548.x+y" inputs="y:157.value,x:955.value" />
+      </CaseFrame>
+      <CaseFrame selector="17" uid="1506" uid_parent="144" selectout="">
+        <Tunnel _id="In1" uid="1513" uid_parent="1506" />
+        <Tunnel _id="Out1" uid="1516" uid_parent="1506" inputs="value:1519.value" />
+        <Tunnel _id="In2" uid="1519" uid_parent="1506" outputs="value:1519.value" />
+        <Tunnel _id="Out2" uid="3269" uid_parent="1506" inputs="value:990.x+y" />
+        <Tunnel _id="In3" uid="961" uid_parent="1506" outputs="value:961.value" />
+        <Node _name="Add" uid="990" uid_parent="1506" outputs="x+y:990.x+y" inputs="y:1519.value,x:961.value" />
+      </CaseFrame>
+      <CaseFrame selector="18" uid="1474" uid_parent="144" selectout="">
+        <Tunnel _id="In1" uid="1492" uid_parent="1474" />
+        <Tunnel _id="Out1" uid="1495" uid_parent="1474" inputs="value:1498.value" />
+        <Tunnel _id="In2" uid="1498" uid_parent="1474" outputs="value:1498.value" />
+        <Tunnel _id="Out2" uid="1505" uid_parent="1474" inputs="value:987.x-y" />
+        <Tunnel _id="In3" uid="1509" uid_parent="1474" outputs="value:1509.value" />
+        <Constant type="uint8" uid="966" uid_parent="1474" value="0" outputs="value:966.value" />
+        <Node _name="Subtract" uid="987" uid_parent="1474" outputs="x-y:987.x-y" inputs="y:1509.value,x:966.value" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="158" uid_parent="144" outputs="value:158.value" />
+      <Tunnel _id="Out2" uid="3273" uid_parent="144" outputs="value:3273.value" />
+    </Structure>
+    <Tunnel _id="In1" uid="1901" uid_parent="65" mode="index" inputs="value:1632.unsigned byte array" outputs="value:1901.value" />
+    <ShiftReg uid="84" uid_parent="65">
+      <Left uid="88" uid_parent="84" outputs="value:88.value" />
+      <Right uid="86" uid_parent="84" outputs="value:86.value" inputs="value:158.value" />
+    </ShiftReg>
+    <ShiftReg uid="777" uid_parent="65">
+      <Left uid="794" uid_parent="777" outputs="value:794.value" />
+      <Right uid="804" uid_parent="777" outputs="value:804.value" inputs="value:3273.value" />
+    </ShiftReg>
+  </Structure>
+  <Node _name="String To Byte Array" uid="1632" uid_parent="root" inputs="string:962.value" outputs="unsigned byte array:1632.unsigned byte array" />
+  <Node _name="Replace Array Subset" uid="1882" uid_parent="root" inputs="array:1632.unsigned byte array,new element/subarray:86.value,index:1993.x-y" outputs="output array:1882.output array" />
+  <Node _name="Array Size" uid="1881" uid_parent="root" outputs="size(s):1881.size(s)" inputs="array:1632.unsigned byte array" />
+  <Node _name="Subtract" uid="1993" uid_parent="root" outputs="x-y:1993.x-y" inputs="y:85.value,x:1881.size(s)" />
+  <Node _name="Increment" uid="2198" uid_parent="root" outputs="x+1:2198.x+1" inputs="x:1993.x-y" />
+  <Node _name="Replace Array Subset" uid="80" uid_parent="root" outputs="output array:80.output array" inputs="array:1882.output array,new element/subarray:804.value,index:2198.x+1" />
+  <Node _name="Byte Array To String" uid="2370" uid_parent="root" outputs="string:2370.string" inputs="unsigned byte array:80.output array" />
+</VI>

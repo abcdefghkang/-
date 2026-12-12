@@ -1,0 +1,38 @@
+<VI _name="Create board status.vi" description="∏˘æ› ‰»Îµƒ∞Âø®∫≈∞Âø®ID“‘º∞æﬂÃÂµƒ¥ÌŒÛ–≈œ¢…˙≥…Ã· æ°£">
+  <Indicator _name="Result out" type="string" uid="126" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:578.value" />
+  <Control _name="Board Address" type="uint8" uid="141" uid_parent="root" value="0" conIdx="10" connection="recommended" outputs="value:141.value" />
+  <Control _name="◊÷∑˚¥Æ ‰»Î" type="string" uid="160" uid_parent="root" value="" conIdx="9" connection="recommended" outputs="value:160.value" />
+  <Control _name="Board number" type="int32" uid="187" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:187.value" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="270" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:270.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="342" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:683.value" />
+  <Structure _name="Case Structure" uid="530" uid_parent="root" selectin="270.value">
+    <Tunnel _id="In1" uid="590" uid_parent="530" inputs="value:141.value" />
+    <Tunnel _id="In2" uid="604" uid_parent="530" inputs="value:160.value" />
+    <Tunnel _id="In3" uid="620" uid_parent="530" inputs="value:187.value" />
+    <CaseFrame selector="No Error" uid="544" uid_parent="530" selectout="544.value">
+      <Tunnel _id="Out1" uid="577" uid_parent="544" inputs="value:65.concatenated string" />
+      <Tunnel _id="In1" uid="589" uid_parent="544" outputs="value:589.value" />
+      <Tunnel _id="In2" uid="603" uid_parent="544" outputs="value:603.value" />
+      <Tunnel _id="In3" uid="619" uid_parent="544" outputs="value:619.value" />
+      <Tunnel _id="Out2" uid="675" uid_parent="544" inputs="value:544.value" />
+      <Constant type="string" uid="46" uid_parent="544" value="°å¿¨Í¨µÀÎª£º " outputs="value:46.value" />
+      <Constant _name="◊÷∑˚¥Æ" type="string" uid="92" uid_parent="544" value="£¬" outputs="value:92.value" />
+      <Constant _name="◊÷∑˚¥Æ" type="string" uid="104" uid_parent="544" value="µØÖ·Îª£º" outputs="value:104.value" />
+      <Constant _name="◊÷∑˚¥Æ" type="string" uid="1046" uid_parent="544" value="£¬" outputs="value:1046.value" />
+      <Constant _name="◊÷∑˚¥Æ" type="string" uid="1027" uid_parent="544" value="¡£" outputs="value:1027.value" />
+      <Node _name="Number To Decimal String" uid="54" uid_parent="544" inputs="number:619.value" outputs="decimal integer string:54.decimal integer string" />
+      <Node _name="Concatenate Strings" uid="65" uid_parent="544" inputs="string:46.value,string:54.decimal integer string,string:92.value,string:104.value,string:113.hex integer string,string:1046.value,string:603.value,string:1027.value" outputs="concatenated string:65.concatenated string" />
+      <Node _name="Number To Hexadecimal String" uid="113" uid_parent="544" outputs="hex integer string:113.hex integer string" inputs="?parm2:589.value" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="538" uid_parent="530" selectout="538.value">
+      <Tunnel _id="Out1" uid="576" uid_parent="538" inputs="value:702.value" />
+      <Tunnel _id="In1" uid="588" uid_parent="538" />
+      <Tunnel _id="In2" uid="602" uid_parent="538" />
+      <Tunnel _id="In3" uid="618" uid_parent="538" />
+      <Tunnel _id="Out2" uid="679" uid_parent="538" inputs="value:538.value" />
+      <Constant type="string" uid="702" uid_parent="538" value="" outputs="value:702.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="578" uid_parent="530" outputs="value:578.value" />
+    <Tunnel _id="Out2" uid="683" uid_parent="530" outputs="value:683.value" />
+  </Structure>
+</VI>

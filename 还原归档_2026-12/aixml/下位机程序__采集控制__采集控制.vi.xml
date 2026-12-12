@@ -1,0 +1,22 @@
+<VI _name="采集控制.vi" description="">
+  <Control _name="¥ÌŒÛ ‰»Î" type="cluster{bool.status,int32.code,string.source}" uid="1776" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:1776.value" />
+  <Control _name="œ˚œ¢∂”¡– ‰»Î" type="cluster{ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Listen,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Send,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Receive,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Answer,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Query,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.DAQ,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.Log}" uid="1859" uid_parent="root" value="[,,,,,,]" conIdx="0" connection="recommended" outputs="value:1859.value" />
+  <Structure _name="Case Structure" uid="2405" uid_parent="root" selectin="1776.value">
+    <Tunnel _id="In1" uid="2420" uid_parent="2405" inputs="value:1859.value" />
+    <CaseFrame selector="No Error" uid="2428" uid_parent="2405" selectout="">
+      <Tunnel _id="In1" uid="2424" uid_parent="2428" outputs="value:2424.value" />
+      <Node _name="Unbundle By Name" uid="5030" uid_parent="2428" fields="Log,DAQ" inputs="input cluster:2424.value" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="5048" uid_parent="2405" selectout="">
+      <Tunnel _id="In1" uid="2425" uid_parent="5048" />
+    </CaseFrame>
+  </Structure>
+  <!-- vi2aixml: diagram node of class xDataNode (uid 11597) not read -->
+  <!-- vi2aixml: diagram node of class xDataNode (uid 11797) not read -->
+  <!-- vi2aixml: diagram node of class timeLoop (uid 2945) not read -->
+  <!-- vi2aixml: signal 12947 touches an unread terminal -->
+  <!-- vi2aixml: signal 12943 touches an unread terminal -->
+  <!-- vi2aixml: signal 11425 touches an unread terminal -->
+  <!-- vi2aixml: signal 5039 touches an unread terminal -->
+  <!-- vi2aixml: signal 5045 touches an unread terminal -->
+</VI>
