@@ -1,0 +1,926 @@
+{
+ "ok": 174,
+ "broken": [
+  "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC上传(1B)\\APSC上传HMC码(1B)\\HMC码State.ctl",
+  "上位机程序\\协议控制\\协议解析\\03_ReadConfige.vi",
+  "上位机程序\\协议控制\\测试操作\\SubVI\\支持文件\\06_DataDisplay.vi",
+  "上位机程序\\协议控制\\测试操作\\SubVI\\支持文件\\12_4BMessageSend.vi",
+  "上位机程序\\协议控制\\测试操作\\SubVI\\支持文件\\422ReceiveALL.vi",
+  "上位机程序\\协议控制\\系统支持\\Control\\MainCtl.ctl",
+  "上位机程序\\测试操作\\支持文件\\存储状态监控.vi",
+  "上位机程序\\测试操作\\电子控制器协议版本选择.vi"
+ ],
+ "unopen": [],
+ "rows": [
+  {
+   "rel": "上位机程序\\429通信\\0c064.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\429通信\\429 GenNumber.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\429通信\\DateToBoolArray.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\429通信\\神州飞航429_88\\AEC429_PCI_88S3\\VIs\\Enable Timer Mode.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\429通信\\神州飞航429_88\\AEC429_PCI_88S3\\VIs\\Inner Trigger Enable.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\429通信\\神州飞航429_88\\AEC429_PCI_88S3\\VIs\\Reset Tx FIFO.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\429通信\\神州飞航429_88\\AEC429_PCI_88S3\\VIs\\Rx Read.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\429通信\\神州飞航429_88\\AEC429_PCI_88S3\\VIs\\Set Inner Trigger Period.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\429通信\\神州飞航429_88\\AEC429_PCI_88S3\\VIs\\Set Trigger Depth.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\429通信\\神州飞航429_88\\AEC429_PCI_88S3\\VIs\\Start Label Filter.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\429通信\\神州飞航429_88\\AEC429_PCI_88S3\\VIs\\Tx Start.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\429通信\\神州飞航429_88\\Init429_88.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC上传(1B)\\APSC上传EVENT数据包(1B)\\EVENT数据包(1B)\\EVENT数据包(1B) Write.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC上传(1B)\\APSC上传EVENT数据包(1B)\\EVETN数据包(1B) State.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC上传(1B)\\APSC上传HMC码(1B)\\HMC码State.ctl",
+   "state": 0,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC上传(1B)\\APSC上传包头信息(1B)\\APSC包头信息(1B)\\APSC包头信息(1B)  Write.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC上传(1B)\\APSC上传包头信息(1B)\\包头信息 State(1B).ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC上传(1B)\\APSC上传循环故障码(1B)\\循环故障码(1B) State.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC上传(1B)\\APSC上传故障字(1B)\\APSC故障字(1B)\\故障字标题名称 Read.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC上传(1B)\\APSC上传故障字(1B)\\故障字State(1B).ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC上传(1B)\\APSC上传模拟量(1B)\\模拟量Faced(1B).vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC上传(1B)\\APSC上传状态字(1B)\\APSC状态字(1B)\\APSC状态字(1B) Write.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC上传(1B)\\APSC上传状态字(1B)\\状态字State(1B).ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC有效字1(1B)\\APSC有效字1\\APSC有效字1 Write.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC有效字1(1B)\\有效字1 State(1B).ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC有效字1(1B)\\有效字值\\有效字值 Read.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC有效字2(1B)\\APSC有效字2\\APSC有效字2 Write.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC有效字2(1B)\\有效字2 State(1B).ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC有效字2(1B)\\有效字2值\\有效字2值  Read.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC模拟量(1B)\\APSC模拟量 Faced(1B).vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC模拟量(1B)\\APSC模拟量信号名称\\APSC模拟量信号名称read.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC模拟量(1B)\\APSC模拟量偏移\\APSC模拟量偏移 Read.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC运行命令字(1B)\\APS命令字偏移\\APS命令字偏移 Write.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC运行命令字(1B)\\命令字 State.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC运行命令字(1B)\\命令字触发(1B)\\命令字触发 Read.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC通讯故障字(1B)\\通讯故障字 Faced(1B).vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC通讯故障字(1B)\\通讯故障字信号名称\\通讯故障字信号名称读取.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC通讯故障字(1B)\\通讯故障字偏移\\通讯故障字偏移 Write.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC飞机状态字(1B)\\飞机状态字 Data(1B).ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC飞机状态字(1B)\\飞机状态字信号名称\\飞机状态字信号名称write.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\APSC飞机状态字(1B)\\飞机状态字偏移\\飞机状态字偏移 Write.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\RIU4B发送报文(1B)\\RIU4B发送  Faced(1B).vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\RIU4B发送报文(1B)\\RIU4B发送报文(1B)\\RIU4B发送报文(1B) Write.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\发送值.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\设置APS系统及关键LRU\\WriteLRUState.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\设置APS系统及关键LRU\\设置APSLRU命令字偏移\\设置APSLRU命令字偏移 Write.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\读取APS系统及关键LRU\\ReadLRUData.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\读取APS系统及关键LRU\\ReadLRUuInit.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\XControl\\APSC(1B)\\APSC控制(1B)\\读取APS系统及关键LRU\\读取APSLRU命令字偏移\\读取APSLRU命令字偏移 Write.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\协议解析\\03_ReadConfige.vi",
+   "state": 0,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\测试操作\\HexToNormalString.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\测试操作\\SubVI\\AccessReadAll.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\测试操作\\SubVI\\支持文件\\06_DataDisplay.vi",
+   "state": 0,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\测试操作\\SubVI\\支持文件\\12_4BMessageSend.vi",
+   "state": 0,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\测试操作\\SubVI\\支持文件\\422ReceiveALL.vi",
+   "state": 0,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\测试操作\\SubVI\\支持文件\\TMDS存储\\03_RecCommandValue.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\测试操作\\SubVI\\支持文件\\TMDS存储\\07_校验计算.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\测试操作\\SubVI\\资源配置路径(子VI).vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\系统支持\\Access\\Access Link.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\系统支持\\Access\\AccessReadAll.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\系统支持\\Control\\MainCtl.ctl",
+   "state": 0,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\系统支持\\R协议重排.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\系统支持\\TDK GENH-40-19-1P200\\28V程控电源\\Ctrl_程控电源GEN40-19_电压电流设置.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\系统支持\\Word_LabVIEW.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\系统支持\\循环故障码信息索引.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\系统支持\\模拟量信号名称索引.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\协议控制\\系统支持\\起动电机串口_LV2.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\产品参数曲线.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\光盾模块\\光盾控制组包.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Action(Mode)\\Action States.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\All Signal\\AI Member.Val Init.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\All Signal\\AutoFP.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\All Signal\\DO Member.Unit[0] Init.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\All Signal\\Diagram(Mode).vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\All Signal\\Member.Name Init.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\All Signal\\Obtain Ctrl Refnum & Index.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\All Signal\\Obtain User Ctrl Path.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\CSV文件生成器(APSC)\\Generate CSV File(DI).vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\CSV文件生成器(APSC)\\Generate Order Num(DI).vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\CSV文件生成器(APSC)\\Generate SigID(DI).vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\CSV文件生成器(APSC)\\Obtain Board Resource(DI).vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Convert VIs(Mode)\\Str Array To DBL Array.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Convert VIs(Mode)\\Str To DBL.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Convert VIs(Mode)\\Str YorT Array To Bool Array.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Formula(Program)\\Analysis_UsrDefinedFun.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Formula(Program)\\GetVariableIndex_StdFun.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Formula(Program)\\LV2G_PXI_AICfg.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Formula(Program)\\ParameterOK.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Formula(Program)\\UsrDefCtrl_FormulaType.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Formula(Program)\\_StrArrToULStrArr.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\General(Mode)\\Calculate Signal Index.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\General(Mode)\\FP ransparency 0 To 100.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\General(Mode)\\Obain Monitor Info.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\General(Mode)\\Obtain File Path.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\General(Mode)\\ShutDownByRemote.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\General(Mode)\\X乘以Y的N次方.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Ini File VIs(Mode)\\Cfg_GetSystem.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Ini File VIs(Mode)\\Sys_INI_Init.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Log File\\Action Log File States.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Main Parameter\\Lv2g Main Parameter.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Max Line Value\\Action Max Line Value.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Sys Msg VIs(Mode)\\02.Del Q Element.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Sys Msg VIs(Mode)\\03.Dequeue Message.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\Tools Bar(Program)\\Tools Bar Init.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\XYGraph VIs(Program)\\Action XYGraph States.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\XYGraph VIs(Program)\\XYGraph Init.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\串口\\串口解析\\COM Msg Parity Check.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\串口\\串口调试助手(单)\\串口调试助手.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\串口\\串口调试助手(双)\\UpDateMsg.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\串口\\串口调试助手(双)\\数组排序.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\分系统实验(Program)\\初始化数据显示簇.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\分系统实验(Program)\\缓冲区[XYGraph].vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\协议操作\\CTL\\接收内容解析簇.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\协议操作\\Pd_LV2Global_APSCWorkingCMDWorld.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\协议操作\\丢失帧计数_4B.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\协议操作\\创建TDMS.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\协议操作\\命令解析.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\协议操作\\打包握手报文.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\协议操作\\改变标题.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\协议操作\\数据库连接字符串.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\协议操作\\校验和1.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\协议操作\\维护数据包解析.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\协议操作\\表格颜色.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\协议操作\\附加数据段标题更新.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\复合数值显示\\[属性写入]数值颜色.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\复合数值显示\\[属性写入]闪烁.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\复合数值显示\\[属性读取]数值颜色.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\复合数值显示\\[属性读取]闪烁.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\复合数值显示\\复合数值控件控件背景色属性.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\复合数值显示\\复合数值显示\\状态.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\复合数值显示\\方法.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\子面板(Program)\\支持文件\\DataBaseBuffer_燃油供给设备.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\子面板(Program)\\支持文件\\初始化AO控件_应辅液压.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\子面板(Program)\\支持文件\\初始化DO控件_应辅液压.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\子面板(Program)\\支持文件\\初始化获得AI_Value引用_应辅液压.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\子面板(Program)\\支持文件\\初始化获得DO_Value引用_应辅液压.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\子面板(Program)\\燃油供给设备.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\存储状态监控.vi",
+   "state": 0,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\支持文件\\程控电源控制\\电源输出 (子VI).vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\测试操作\\电子控制器协议版本选择.vi",
+   "state": 0,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\设备驱动\\LabSQL\\Command\\ADO Command Create.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\设备驱动\\LabSQL\\Command\\ADO Command Get Parameters.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\设备驱动\\LabSQL\\Command\\ADO Command Set Stored Procedure Text.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\设备驱动\\LabSQL\\Connection\\ADO Connection Commit Transaction.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\设备驱动\\LabSQL\\Connection\\ADO Connection Open.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\设备驱动\\LabSQL\\Recordset\\ADO Fields Get Count.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\设备驱动\\LabSQL\\Recordset\\ADO Recordset Cache Size.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\设备驱动\\LabSQL\\Recordset\\ADO Recordset EOF.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\设备驱动\\LabSQL\\Recordset\\ADO Recordset MoveFirst.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\设备驱动\\LabSQL\\Recordset\\ADO Recordset RecordCount.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\通用模块\\01_系统支持\\Write log.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\通用模块\\01_系统支持\\自定义控件\\Ctrl_用户管理_用户权限.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\通用模块\\02_启动界面\\Start up VI.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\通用模块\\04_板卡自检\\支持子VI\\HW validation\\HW validation dynmaic.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\通用模块\\04_板卡自检\\支持控件\\validation status.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\通用模块\\05_用户管理\\SubVIs\\更新登陆次数以及时间.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\通用模块\\05_用户管理\\修改密码\\VI_用户管理_修改密码_设置用户名.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\通用模块\\05_用户管理\\删除用户\\VI_用户管理_删除用户_设置删除用户表格.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\通用模块\\05_用户管理\\增加用户\\VI_用户管理_增加用户_重置其他控件.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\采集控制\\支持文件\\Bus Protocol VIs\\01.TCP VIs\\01.TCP Msg Cluster.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\采集控制\\支持文件\\Bus Protocol VIs\\01.TCP VIs\\03.PackMsg[TCP].vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "上位机程序\\采集控制\\支持文件\\Send Msg Pack.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\测试操作\\TCP Query.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\测试操作\\支持文件\\Bus Protocol VIs\\01.TCP VIs\\01.TCP Msg.CmdType.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\测试操作\\支持文件\\Bus Protocol VIs\\01.TCP VIs\\03.PackMsg[TCP].vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\测试操作\\支持文件\\Convert VIs(Mode)\\Precision Format String.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\测试操作\\支持文件\\Convert VIs(Mode)\\Str Array To U8 Array.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\测试操作\\支持文件\\Convert VIs(Mode)\\Str To U8.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\测试操作\\支持文件\\General(Mode)\\Calculate Signal Index.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\测试操作\\支持文件\\General(Mode)\\FP ransparency 0 To 100.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\测试操作\\支持文件\\General(Mode)\\Obain Monitor Info.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\测试操作\\支持文件\\General(Mode)\\Obtain File Path.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\测试操作\\支持文件\\General(Mode)\\SigName(Unit).vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\测试操作\\支持文件\\Ini File VIs(Mode)\\Action Config Ini.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\测试操作\\支持文件\\Sys Msg VIs\\01.Message Cluster.ctl",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\测试操作\\支持文件\\Sys Msg VIs\\03.Dequeue Message.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\采集控制\\支持文件\\AI任务配置.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\采集控制\\支持文件\\AO任务批量配置.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\采集控制\\支持文件\\DI任务批量配置.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\采集控制\\支持文件\\DO任务配置.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\采集控制\\支持文件\\数据转换.vi",
+   "state": 1,
+   "err": ""
+  },
+  {
+   "rel": "下位机程序\\采集控制\\数据保存.vi",
+   "state": 1,
+   "err": ""
+  }
+ ]
+}
