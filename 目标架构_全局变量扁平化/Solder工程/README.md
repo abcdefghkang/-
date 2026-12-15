@@ -32,6 +32,20 @@ Solder 打开时会去找这些文件，找不到就崩。现在：
 
 官方校验结果：`hierarchy errors = 0`、`globalVariableErrors = 0`、`subvi nodes = 0`、两个 `.ovi` 的 schema errors 均为 0，用官方 reader + buildHierarchy + 工程加载全流程验证通过。
 
+## 第三个崩溃源：前面板 toExponential（VI 打不开的真正原因）
+
+工程能打开、树里能看到文件，但双击 VI 打不开——是因为 Solder 打开一个 VI 会同时开「框图」和「前面板」两个窗口，**前面板渲染崩溃**导致整个 VI 起不来。报错：
+
+```
+TypeError: value.toExponential is not a function
+  at formatSignificant (core/model/types.mjs)
+  at textoValor → drawObject (front-panel.mjs)
+```
+
+根因：生成脚本里 `node()` 对结构内节点误写了 `layout.panel` 坐标，reader 于是给 `index-array`/`call-library` 等**结构内节点**也赋了 `panel` 属性，前面板把它们当控件画；其中数字类型节点拿到对象值（如 path 值 `{kind,components}`），`formatear()` 调用 `toExponential` 就崩。
+
+修复：`node()` 不再给结构内节点写 `layout.panel`；前面板现在只剩 5 个合法控件。实测两个 VI 的框图 + 前面板四个窗口全部渲染成功、无 JS 错误。
+
 ## 边界
 
 - 这些框图是**架构演示**，不要求运行；`AppCacheDll.dll` 节点只看外形，不要求本机真有该 DLL；图上可能有红色断线标记，属正常。

@@ -46,8 +46,8 @@ def node(name, typ, x, y, label=None, config=None, body=None, container=None, vi
     if w is not None: L["w"] = w
     if h is not None: L["h"] = h
     lay[name] = L
-    if body is not None:
-        pan[name] = {"x": x, "y": y, "label": {"text": label or ""}}
+    # 结构内节点绝不能写进 layout.panel：reader 会给它们赋 panel 属性，
+    # 前面板渲染时把它们当控件画，数字类型节点拿到非数字值 → toExponential 崩溃。
     return n
 
 def wire(a, b, body=None, bends=None):
