@@ -107,7 +107,7 @@
     <g>
       <rect class="bx" x="250" y="146" width="190" height="60" fill="#ffffff" stroke="#c9d4e8"/>
       <text class="tt" x="345" y="170" text-anchor="middle" fill="#1f2430">协议控制 / 测试操作</text>
-      <text class="ss" x="345" y="190" text-anchor="middle" fill="#5b6472">APSC控制 · RIU · 校准</text>
+      <text class="ss" x="345" y="190" text-anchor="middle" fill="#5b6472">被测产品控制 · RIU · 校准</text>
     </g>
     <g>
       <rect class="bx" x="40" y="226" width="190" height="60" fill="#fdf0ec" stroke="#e0563b"/>
@@ -195,14 +195,14 @@
       <h4>上位机（程序生成规范：产品测控软件.exe）</h4>
       <ul>
         <li>入口 <code>系统初始化.vi</code>：欢迎动画、检查 ini/数据库、注册码验证（当前临时禁用）、登录</li>
-        <li>动态启动 5 个子 VI：TCP Receive / TCP Send / TCP Q&amp;A / 协议控制 MainVI / APSC参数显示</li>
+        <li>动态启动 5 个子 VI：TCP Receive / TCP Send / TCP Q&amp;A / 协议控制 MainVI / 被测产品参数显示</li>
         <li><code>429通信/</code>：ARINC429 总线收发与 APU 飞附数据解析组帧</li>
-        <li><code>协议控制/</code>：RIU 总线、APSC/RIU4B 报文、XControl 人机界面、注册码 DLL</li>
-        <li>校准程序：<code>系统校准(APSC).vi</code>（独立 EXE），AI/AO 通道 K/B 系数拟合</li>
+        <li><code>协议控制/</code>：RIU 总线、被测产品/RIU4B 报文、XControl 人机界面、注册码 DLL</li>
+        <li>校准程序：<code>系统校准(被测产品).vi</code>（独立 EXE），AI/AO 通道 K/B 系数拟合</li>
       </ul>
     </div>
     <div class="cardbox">
-      <h4>下位机（NI-PXIe8840 RT，APSC_IOServerApp.rtexe）</h4>
+      <h4>下位机（NI-PXIe8840 RT，被测产品_IOServerApp.rtexe）</h4>
       <ul>
         <li>入口 <code>MainVI.vi</code>：开机自启，调度循环 + 消息队列</li>
         <li><code>测试操作/</code>：TCP Answer / Listen / Query / Receive / Send 与上位机通信</li>
@@ -254,7 +254,7 @@
     <div class="step"><div class="d">3</div><div class="c"><b>批量采集</b><span>AI批量采集 / DI批量采集 循环 Read，按 CSV 的校准 K/B、传感器量程把电压换算成转速等工程量。</span></div></div>
     <div class="step"><div class="d">4</div><div class="c"><b>打包回传</b><span>TCP Send 经 PackMsg[TCP] 组帧 + Msg Parity Check 校验，通过 192.168.0.200:6001 发给上位机。</span></div></div>
     <div class="step"><div class="d">5</div><div class="c"><b>上位机接收</b><span>TCP Receive / TCP Q&amp;A 的接收线程 Dequeue 消息，按报文字段分发。</span></div></div>
-    <div class="step"><div class="d">6</div><div class="c"><b>显示与入库</b><span>APSC参数显示 / XY 曲线实时刷新，Action Database(APSC) 把数据写入 TestData.mdb，并按"可见/保存"标志筛选。</span></div></div>
+    <div class="step"><div class="d">6</div><div class="c"><b>显示与入库</b><span>被测产品参数显示 / XY 曲线实时刷新，Action Database(被测产品) 把数据写入 TestData.mdb，并按"可见/保存"标志筛选。</span></div></div>
     <div class="step"><div class="d">7</div><div class="c"><b>控制下发（反向）</b><span>界面按钮 → DO/AO 输出任务 → Dev6 驱动阀/指示灯/ATS 电磁铁；控制命令也可经 TCP 下发由下位机执行。</span></div></div>
   </div>
 </section>

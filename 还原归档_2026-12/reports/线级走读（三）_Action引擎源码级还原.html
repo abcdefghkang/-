@@ -74,8 +74,8 @@ lvkit generate <dir> -o out
 <table>
 <thead><tr><th>族</th><th>成员</th><th>作用</th></tr></thead>
 <tbody>
-<tr><td>数据动作</td><td><code>Action Data(Acq/APSC/Dev/The)</code></td><td>按信号类型从 TestResource 缓冲取/存 AI/DI/AO/DO/SysMath</td></tr>
-<tr><td>数据库动作</td><td><code>Action Database(Acq/APSC/Dev/THE)</code></td><td>Open / Select / Update / Close 四动作门面</td></tr>
+<tr><td>数据动作</td><td><code>Action Data(Acq/被测产品/Dev/The)</code></td><td>按信号类型从 TestResource 缓冲取/存 AI/DI/AO/DO/SysMath</td></tr>
+<tr><td>数据库动作</td><td><code>Action Database(Acq/被测产品/Dev/THE)</code></td><td>Open / Select / Update / Close 四动作门面</td></tr>
 <tr><td>DB 底层</td><td><code>DB Init</code> <code>DB CMD</code> <code>DB Close</code> <code>DB Connection String</code></td><td>ADO 连接、执行、取表、拼连接串</td></tr>
 <tr><td>资源</td><td><code>Lv2g TestResource(*)</code>、<code>Lv2g Board Resource(*)</code></td><td>测试资源表 / 板卡资源表（内存结构）</td></tr>
 <tr><td>资源筛选</td><td><code>Board Type Sifted(*)</code>、<code>Test Resource Type Sifts</code>、<code>Test Resource SysType Sifts</code>、<code>Test Resource Cluster</code></td><td>按板卡类型/信号类型/系统类型分组</td></tr>
@@ -108,7 +108,7 @@ def _formula_calculate_gk__gb_96(*, SImax, SImin, AImax, AImin):        # 帧 "A
 <p>反向（AO）用 96 号帧：<code>Gk=(AImax-AImin)/(SImax-SImin)</code>，即把工程值折算回输出码，与 AI 互为倒数关系。</p>
 
 <h2 class="sec" id="d">4　数据库动作：一个门面四个动作</h2>
-<pre>def action_databaseapsc(*, 命令语句='select * from [测试资源]', 转置=False,
+<pre>def action_database被测产品(*, 命令语句='select * from [测试资源]', 转置=False,
                         acton: int=0, 数据库类型: int=0, 密码=''):
     match acton:
         case 0:  # Open
@@ -124,7 +124,7 @@ def _formula_calculate_gk__gb_96(*, SImax, SImin, AImax, AImin):        # 帧 "A
 <table>
 <thead><tr><th>变体</th><th>INI 段（Section）</th><th>用途</th></tr></thead>
 <tbody>
-<tr><td><code>Action Database(APSC)</code></td><td><code>产品运转测控PC</code></td><td>产品试验主库</td></tr>
+<tr><td><code>Action Database(被测产品)</code></td><td><code>产品运转测控PC</code></td><td>产品试验主库</td></tr>
 <tr><td><code>Action Database(Dev)</code></td><td><code>设备运转测控PC</code> / <code>产品运转测控PC</code></td><td>设备库，双段回退</td></tr>
 <tr><td><code>Action Database(Acq)</code></td><td><code>试验管理PC</code></td><td>采集/试验管理</td></tr>
 <tr><td><code>Action Database(THE)</code></td><td><code>The PC</code></td><td>当前机（调试）</td></tr>
@@ -135,8 +135,8 @@ Driver={Microsoft Access Driver (*.mdb)};Dbq=%s;Pwd=%s               # *.mdb</pr
 <p><code>DB CMD</code> 的三件套：<code>ADO Connection Execute</code> → <code>SQL Fetch Data (GetString)</code> → <code>ADO Recordset Destroy</code>；<code>return_data=False</code> 时走 Execute 后立即销毁，不取表。</p>
 
 <h2 class="sec" id="e">5　数据缓冲与全局量：不是硬件 IO</h2>
-<pre>def action_dataapsc(*, ai_in=0.0, di_in=False, ao_out=0.0, do_in=False, 信号类型: int=0, …):
-    tr = lv2g_testresourceapsc(action=0)          # 取整张测试资源表
+<pre>def action_data被测产品(*, ai_in=0.0, di_in=False, ao_out=0.0, do_in=False, 信号类型: int=0, …):
+    tr = lv2g_testresource被测产品(action=0)          # 取整张测试资源表
     match 信号类型:                                # AI=0 DI=1 AO=2 DO=3 SysMath=4 Other=5
         case ...: 返回 tr.test_resource{ai,di,ao,do,sysmath}[索引]</pre>
 <p>关键结论：<b>Action Data 只读写内存里的 Test Resource 表</b>，真正的硬件访问在采集循环（RT 侧 DAQmx）与 429/串口驱动里。所以上位机每帧只是「从缓冲取值 → 组帧」。</p>
@@ -169,14 +169,14 @@ Driver={Microsoft Access Driver (*.mdb)};Dbq=%s;Pwd=%s               # *.mdb</pr
 <table>
 <thead><tr><th>VI</th><th>AIXML 给出</th><th>describe 给出</th><th>合并结论</th></tr></thead>
 <tbody>
-<tr><td><code>Lv2g TestResource(APSC/Dev/Acq/The)</code></td><td>SQL、Case 分支、41 元素初值</td><td>While+First Call?、节点类型、端子连线</td><td>常驻缓冲：首次调用查库装载，之后 Read/Update</td></tr>
+<tr><td><code>Lv2g TestResource(被测产品/Dev/Acq/The)</code></td><td>SQL、Case 分支、41 元素初值</td><td>While+First Call?、节点类型、端子连线</td><td>常驻缓冲：首次调用查库装载，之后 Read/Update</td></tr>
 <tr><td><code>Test Resource Type Sifts</code></td><td>—（无常量）</td><td>仅 <code>Unbundle</code>+<code>Bundle By Name</code></td><td>按 <code>信号类型</code> 过滤出 5 套表（AI/DI/AO/DO/SysMath）</td></tr>
 <tr><td><code>Test Resource SysType Sifts</code></td><td>7 个中文帧标签</td><td>同样只有拆/装簇</td><td>按 <code>系统类型</code> 分 7 类（见下）</td></tr>
 <tr><td><code>Test Resource Cluster</code> / <code>Sifted Cluster</code></td><td>无框图</td><td><code>body</code> 为空</td><td><b>纯 .ctl 类型定义</b>，无逻辑</td></tr>
 </tbody></table>
 
 <h3>8.1　TestResource 的真实数据源</h3>
-<pre>Select * from [04 软件信息查询总表] order by 软件ID ;   ← 仅 (APSC) 带 order by
+<pre>Select * from [04 软件信息查询总表] order by 软件ID ;   ← 仅 (被测产品) 带 order by
 初始值：41 个空串的二维数组（每行 41 列）</pre>
 <p>装载后逐行做：<code>Precision Format String</code> → <code>Obtain Signal Type Array</code> → <code>Calculate Gk &amp; Gb</code> → <code>Calulate Kk &amp; Bb</code> → <code>DBL Array To Str Array</code> → <code>Obtain Signal Index</code> → <code>Bundle By Name</code> → <code>Test Resource Type Sifts</code> ×5。<br>
 也就是说：<b>这张 41 列的「软件信息查询总表」才是运行期信号表的真身</b>，前面 §3 的 Gk/Gb/Kk/Bb 就是在装载时一次算好、缓存在这里的。</p>

@@ -13,15 +13,15 @@
 
 APS（Auxiliary Power System，辅助动力系统）起动系统试验台的产品测控软件：
 
-- 通过 **ARINC 429** 总线与产品（APSC 控制器 / 电子控制器）交联；
+- 通过 **ARINC 429** 总线与产品（被测产品 控制器 / 电子控制器）交联；
 - 采集/模拟 APU 相关模拟量、离散量（AI / DI / AO / DO）；
-- 支持两套通信协议：**J4900-2019-A（44 条信号）** 与 **2034 全电台（47 条信号）**；
+- 支持两套通信协议：**J4900-V1-A（44 条信号）** 与 **V2 全电台（47 条信号）**；
 - 具备试验状态监视、故障字/状态字位监视、HMC 码、循环故障码、EVENT 数据包、
   参数曲线、系统校准、APS 系统命令与关键 LRU 读取等界面。
 
 > 备注（2026-12 更正）：**1B / 4B / 4C 不是废弃代号**，而是工程内真实并存、界面可切换的协议版本之一。
 > 实测共 7 套：**全 / 1B / 128 / 20A / 20A_C / 2A / 090**；数据库 `协议信号解析定义表` 按 MsgID 100–601 分版本存 1869 条信号。
-> 2019 / 2034 是外部文档对 **ARINC429** 部分的另行编号，与 422 侧的版本号是两套体系。详见 `还原归档_2026-12/`。
+> V1 / V2 是外部文档对 **ARINC429** 部分的另行编号，与 422 侧的版本号是两套体系。详见 `还原归档_2026-12/`。
 
 ---
 
@@ -55,7 +55,7 @@ previews/ 界面截图（按原 LabVIEW 面板还原后的效果）
 | 文档 | 内容 |
 |---|---|
 | `docs/01_系统架构.md` | 原工程目录、模块划分、数据流、启动链路 |
-| `docs/02_数据与协议.md` | 两个数据库、140 条信号、2019/2034 协议信号表、故障码/HMC 表 |
+| `docs/02_数据与协议.md` | 两个数据库、140 条信号、V1/V2 协议信号表、故障码/HMC 表 |
 | `docs/03_界面规格与还原.md` | 1920×1080 规格、五个主界面 + 登录/版本/启动、原面板布局与比例 |
 | `docs/04_逆向方法与工具.md` | 如何从 `.vi` / `.ctl` 提取前面板（pylabview、FPHb、坐标变换、Facade） |
 | `docs/05_重构实现说明.md` | C# 代码结构、变量总线、模拟引擎、TabControl 十页、登录模式 |
@@ -75,7 +75,7 @@ python build/build_x86.py src/00_Common.cs src/01_Init.cs src/02_Login.cs \
   src/03_Board.cs src/04_Curve.cs src/05_Calib.cs src/06_Main.cs \
   src/07_Arinc429.cs src/08_Protocol.cs src/09_SignalPanel.cs \
   src/13_FaithfulUI.cs src/14_FaithfulMain.cs src/15_SimEngine.cs \
-  -o bin/产品测控软件.exe --main ApscTest.FaithfulProgram
+  -o bin/产品测控软件.exe --main ProductCtrl.FaithfulProgram
 ```
 
 运行 `bin/产品测控软件.exe`：
@@ -90,7 +90,7 @@ python build/build_x86.py src/00_Common.cs src/01_Init.cs src/02_Login.cs \
 ## 5. 当前状态（概览）
 
 - 五个主界面 + 登录/版本选择已用 C# 重画，主界面按 1920×1080 设计；
-- RIU 界面为 **真 TabControl 十页**（2019/2034 各四页 + 循环故障码 + EVENT）；
+- RIU 界面为 **真 TabControl 十页**（V1/V2 各四页 + 循环故障码 + EVENT）；
 - 故障字页 5×24、状态字页 4×24 已按原 Facade 外观与真实条目还原；
-- 协议信号已切换到 `429_signals_master.csv`（2019 + 2034 共 91 条）；
+- 协议信号已切换到 `429_signals_master.csv`（V1 + V2 共 91 条）；
 - 待办：电机参数簇内部、部分页签逐控件对位、实时采集联调。详见 `docs/06_进度与遗留.md`。

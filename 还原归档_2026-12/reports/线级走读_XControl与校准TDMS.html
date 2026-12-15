@@ -80,7 +80,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;color:v
 <pre>[节点] Cluster To Array  cluster←Event Data Node(924)
 [节点] Boolean Array To Number  Boolean array←Cluster To Array(1635)
 [节点] Type Cast  x←Boolean Array To Number(1537), type←0STR(1521)
-[节点] Bundle By Name(APSC有效字1,值)  input cluster←Tunnel(776), APSC有效字1←Cluster To Array(1635), 值←Type Cast(1493)</pre>
+[节点] Bundle By Name(被测产品有效字1,值)  input cluster←Tunnel(776), 被测产品有效字1←Cluster To Array(1635), 值←Type Cast(1493)</pre>
 <p>这四行就是“32 个位 → 一个 U16”的全部实现。公式节点（Formula Node）的文本不在 AIXML 里，我另用 <code>readRSRC -x</code> 导出 BDHb 原始 XML，从 <code>&lt;formula&gt;&lt;text&gt;</code> 取出原文。</p>
 <div class="note"><b>三个工具各补一块</b>：AIXML 给连线与分支；BDHb 给公式原文与图形资源；lvkit 补 AIXML 里 <code>target="?"</code> 的未解析调用（校准 VI 里有 21 处）。三者合起来才做到“不靠猜”。</div>
 
@@ -101,15 +101,15 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;color:v
 </table>
 
 <h3 id="x2">1.2　属性读写的数据通路：只有一步</h3>
-<p><code>APSC模拟量 Write.vi</code> 与 <code>APSC有效字1 Write.vi</code> 的完整框图都只有一个节点：</p>
-<pre>[VI] APSC模拟量 Write.vi
+<p><code>被测产品模拟量 Write.vi</code> 与 <code>被测产品有效字1 Write.vi</code> 的完整框图都只有一个节点：</p>
+<pre>[VI] 被测产品模拟量 Write.vi
   [控件] Value            type=array{double.数值}
-  [控件] Display State In  type=cluster{array{double}.APSC模拟量(1B)}
-  [节点] Bundle By Name(APSC模拟量(1B))  input cluster←Display State In, APSC模拟量(1B)←Value
+  [控件] Display State In  type=cluster{array{double}.被测产品模拟量(1B)}
+  [节点] Bundle By Name(被测产品模拟量(1B))  input cluster←Display State In, 被测产品模拟量(1B)←Value
   [控件] Display State Out …</pre>
-<pre>[VI] APSC有效字1 Write.vi
+<pre>[VI] 被测产品有效字1 Write.vi
   [控件] Value            type=array{bool.布尔}
-  [节点] Bundle By Name(APSC有效字1)  input cluster←Display State In, APSC有效字1←Value</pre>
+  [节点] Bundle By Name(被测产品有效字1)  input cluster←Display State In, 被测产品有效字1←Value</pre>
 <p>结论：<b>XControl 的属性写入没有任何算法</b>，只是把值塞进“显示状态簇”的对应字段；真正的渲染由外观 VI 在 Display State Change 帧里完成。这意味着<strong>协议值到界面的映射完全由 State.ctl 的字段名决定</strong>，改字段名等于改协议绑定。</p>
 
 <h3 id="x3">1.3　<code>有效字1 Faced(1B).vi</code> 全帧走读</h3>
@@ -123,7 +123,7 @@ While Loop (uid 217)
    ├─ 帧 "有效字1&lt;RIU4B&gt;": Value Change      ★ 核心
    │    Event Data Node(NewVal) → Cluster To Array → Boolean Array To Number
    │    → Type Cast(type=空字符串常量 0STR) → U16 数值
-   │    → Bundle By Name(APSC有效字1, 值) 写入 Display State Out
+   │    → Bundle By Name(被测产品有效字1, 值) 写入 Display State Out
    │    → Bundle By Name(State Changed?) = true
    │    → Generate User Event(user event=&lt;有效字触发&gt;, data="有效字触发")
    └─ 帧 "Display State Change"
@@ -139,9 +139,9 @@ While Loop (uid 217)
 <table>
 <thead><tr><th>XControl</th><th>State.ctl 字段树</th><th>含义</th></tr></thead>
 <tbody>
-<tr><td>APSC运行命令字</td><td><code>值</code>；<code>命令字信息{APS系统运行命令, 命令码, CTL标题}</code>；<code>更新命令码{命令字, 命令码}</code></td><td>当前命令码 + 下拉列表内容 + 待更新命令码（三态）</td></tr>
-<tr><td>APSC上传EVENT数据包</td><td><code>EVENT_data</code></td><td>整帧字符串，直接显示</td></tr>
-<tr><td>APSC上传HMC码</td><td><code>HMC码0数据信息</code>、<code>HMC码1数据信息</code>、<code>HMC码0数据包故障筛选&lt;4B&gt;</code>、<code>HMC码1数据包故障筛选&lt;4B&gt;</code>、<code>HMC码</code>、<code>HMC码数据标识</code></td><td>两套 50 字节位图 + 各自的故障筛选掩码 + 原始数据标识</td></tr>
+<tr><td>被测产品运行命令字</td><td><code>值</code>；<code>命令字信息{APS系统运行命令, 命令码, CTL标题}</code>；<code>更新命令码{命令字, 命令码}</code></td><td>当前命令码 + 下拉列表内容 + 待更新命令码（三态）</td></tr>
+<tr><td>被测产品上传EVENT数据包</td><td><code>EVENT_data</code></td><td>整帧字符串，直接显示</td></tr>
+<tr><td>被测产品上传HMC码</td><td><code>HMC码0数据信息</code>、<code>HMC码1数据信息</code>、<code>HMC码0数据包故障筛选&lt;4B&gt;</code>、<code>HMC码1数据包故障筛选&lt;4B&gt;</code>、<code>HMC码</code>、<code>HMC码数据标识</code></td><td>两套 50 字节位图 + 各自的故障筛选掩码 + 原始数据标识</td></tr>
 </tbody>
 </table>
 <p>故障筛选 <code>&lt;4B&gt;</code> 的存在说明：HMC 控件不只是“显示 400 个位”，还按 4B 帧做<b>掩码筛选</b>（只高亮本帧上报的故障）。</p>
@@ -163,13 +163,13 @@ While Loop (uid 217)
 <h2 class="sec" id="c">2　系统校准</h2>
 
 <h3 id="c1">2.1　入口与页签</h3>
-<p><code>系统校准(APSC).vi</code> 是独立 EXE（生成规范“APSC校准”）的唯一顶层 VI，面板 1187×646。页签由 <code>uint32{AI,DI,AO,DO}</code> 枚举驱动（AI=0、DI=1、AO=2、DO=3），四页各有一套“信号信息表 + 线性拟合表 + 原系数/新系数”。</p>
+<p><code>系统校准(被测产品).vi</code> 是独立 EXE（生成规范“被测产品校准”）的唯一顶层 VI，面板 1187×646。页签由 <code>uint32{AI,DI,AO,DO}</code> 枚举驱动（AI=0、DI=1、AO=2、DO=3），四页各有一套“信号信息表 + 线性拟合表 + 原系数/新系数”。</p>
 
 <h3 id="c2">2.2　内部构件统计（AIXML 实测）</h3>
 <table><thead><tr><th>构件</th><th>数量</th><th>说明</th></tr></thead><tbody>
 <tr><td>节点总数</td><td class="n">1075</td><td>lvkit 统计，单 VI 内规模最大的业务 VI 之一</td></tr>
-<tr><td><code>Lv2g TestResource(APSC).vi</code></td><td class="n">23</td><td>与 RT 侧交换资源（通道配置/系数下发）</td></tr>
-<tr><td><code>Fun Global(APSC).vi</code></td><td class="n">10</td><td>全局变量读写（当前信号、页签、路径）</td></tr>
+<tr><td><code>Lv2g TestResource(被测产品).vi</code></td><td class="n">23</td><td>与 RT 侧交换资源（通道配置/系数下发）</td></tr>
+<tr><td><code>Fun Global(被测产品).vi</code></td><td class="n">10</td><td>全局变量读写（当前信号、页签、路径）</td></tr>
 <tr><td><b>Formula Node</b></td><td class="n">7</td><td>全部内容为 <code>y =K*x+b;</code></td></tr>
 <tr><td>Open / Close VI Reference</td><td class="n">9 / 9</td><td>动态调用 <code>采集控制\采集控制.vi</code> 取实时采样</td></tr>
 <tr><td>Index Array / Search 1D Array</td><td class="n">89 / 16</td><td>按信号 ID 在表格中定位</td></tr>
@@ -193,7 +193,7 @@ While Loop (uid 217)
 ⑥ 新 K/B 写回：
      · 局部变量 AI/AO 新系数K/B → 表格
      · 数据库（软件配置表/校准配置）持久化
-     · Lv2g TestResource(APSC) 下发 RT，让实时值立刻用新系数
+     · Lv2g TestResource(被测产品) 下发 RT，让实时值立刻用新系数
 ⑦ 板卡/通道越界 → 弹“数据库板卡通道有误！” / “数据库板卡号有误！”</div>
 
 <h3 id="c4">2.4　数学：标准最小二乘 + 一次线性变换</h3>
@@ -229,7 +229,7 @@ K = Σ(x_i-x̄)(y_i-ȳ) / Σ(x_i-x̄)²        B = ȳ - K·x̄
 <p>线级扫描（22 个常量，无子VI）还原出完整的文件结构：</p>
 <table><thead><tr><th>层级</th><th>实测值</th></tr></thead><tbody>
 <tr><td>文件名</td><td><code>[RIU%s]%s，%02d）.tdms</code>；时间戳格式 <code>%Y_%m_%d_%Hh%Mm%Ss</code>；根目录常量 <code>D:\</code>；后缀 <code>.tdms</code></td></tr>
-<tr><td>文件属性</td><td><code>APSC与RIU通信数据</code>（描述）</td></tr>
+<tr><td>文件属性</td><td><code>被测产品与RIU通信数据</code>（描述）</td></tr>
 <tr><td>组（Group）</td><td><code>RIU4B接收值</code>、<code>RIU4C接收值</code>（字符串数组）</td></tr>
 <tr><td>通道（Channel）</td><td>按信号批量建：每个信号一个通道，属性写 <code>传感器Min</code> / <code>传感器Max</code> / <code>信号100%</code></td></tr>
 <tr><td>特殊通道</td><td><code>Event数据包</code>、<code>控制器总线数据缓存</code>（整帧字符串落盘，便于事后重放）</td></tr>
@@ -268,10 +268,10 @@ K = Σ(x_i-x̄)(y_i-ȳ) / Σ(x_i-x̄)²        B = ȳ - K·x̄
 <h2 class="sec" id="z">4　结论：还原到什么程度</h2>
 <table><thead><tr><th>模块</th><th>走读深度</th><th>是否还有黑盒</th></tr></thead><tbody>
 <tr><td>XControl（32 个 / 114 VI）</td><td><b>结构级 + 关键线级</b>：六件套模式、写属性单步 Bundle、Faced 四帧、位→U16→用户事件链路、State 契约全部确定</td><td>仅剩“各控件 32 个布尔的具体排列顺序”（需逐控件看 Faced 前面板，AIXML 不含控件顺序）</td></tr>
-<tr><td>系统校准</td><td><b>算法级闭环</b>：最小二乘线性拟合 + <code>y=Kx+b</code>，流程 7 步、19 处校验文案、25 类局部变量全部落地</td><td>剩 <code>Lv2g TestResource(APSC).vi</code> 内部的下发报文格式（属 TCP 资源协议，需另走读）</td></tr>
+<tr><td>系统校准</td><td><b>算法级闭环</b>：最小二乘线性拟合 + <code>y=Kx+b</code>，流程 7 步、19 处校验文案、25 类局部变量全部落地</td><td>剩 <code>Lv2g TestResource(被测产品).vi</code> 内部的下发报文格式（属 TCP 资源协议，需另走读）</td></tr>
 <tr><td>TDMS</td><td><b>线级闭环</b>：建文件（组/通道/属性/命名）、双校验算法（逐条节点）、RT 状态机 6 帧、筛选标志 Y</td><td>无；仅文件头 <code>文件头信息存储.vi</code> 的簇字段映射未逐字段展开</td></tr>
 </tbody></table>
-<div class="note"><b>回答“搞完没有”</b>：XControl 内部、校准、TDMS 三条线的<b>算法与数据流已 100% 可复述、可重写</b>；剩下的黑盒只有两处且都很小：① 各 XControl 布尔控件的物理排列顺序（纯界面细节，看 Faced 前面板即可）；② <code>Lv2g TestResource(APSC).vi</code> 的 TCP 资源报文格式。这两处不影响“理解项目”，但会影响“像素级复刻界面”和“脱离原 RT 运行”。</div>
+<div class="note"><b>回答“搞完没有”</b>：XControl 内部、校准、TDMS 三条线的<b>算法与数据流已 100% 可复述、可重写</b>；剩下的黑盒只有两处且都很小：① 各 XControl 布尔控件的物理排列顺序（纯界面细节，看 Faced 前面板即可）；② <code>Lv2g TestResource(被测产品).vi</code> 的 TCP 资源报文格式。这两处不影响“理解项目”，但会影响“像素级复刻界面”和“脱离原 RT 运行”。</div>
 
 <footer>证据文件：<code>14_AIXML\</code>（836 份，含上述 VI）；公式原文来自 <code>cal_BDHb.xml</code>；未解析调用名由 <code>01_VI清单.csv</code>/<code>nodes</code> 补全。</footer>
 </main>

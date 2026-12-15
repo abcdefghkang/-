@@ -70,7 +70,7 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding-top:14px;color:v
 <tr><td>板卡资源定义行数</td><td class="n">9</td><td class="n">9</td><td class="pass">PASS</td></tr>
 <tr><td>429 收发配置常量</td><td class="n">4 / 8</td><td class="n">4 / 8</td><td class="pass">PASS（常量级）</td></tr>
 <tr><td>MsgID 有效分组</td><td class="n">12</td><td class="n">12 + 1 空行</td><td class="pass">PASS</td></tr>
-<tr><td><code>xctl</code> 内成员 VI</td><td class="n">114</td><td class="n">58 目录内 + 其余在 <code>APSC上传</code></td><td class="pass">PASS（口径见 §4）</td></tr>
+<tr><td><code>xctl</code> 内成员 VI</td><td class="n">114</td><td class="n">58 目录内 + 其余在 <code>被测产品上传</code></td><td class="pass">PASS（口径见 §4）</td></tr>
 <tr><td>Action 引擎成员</td><td class="n">46</td><td class="n">46</td><td class="pass">PASS</td></tr>
 </tbody></table>
 
@@ -86,7 +86,7 @@ footer{margin-top:50px;border-top:1px solid var(--line);padding-top:14px;color:v
 <table>
 <thead><tr><th>现象</th><th>解释</th></tr></thead>
 <tbody>
-<tr><td><code>.xctl</code> 只有 17 个，但“32 个 XControl”</td><td>17 是<b>类型文件数</b>；“32”是界面上的<b>实例数</b>。成员 VI 114 个分布在各自 <code>.xctl</code> 目录（<code>APSC控制</code> 58 个 + <code>APSC上传</code> 等）</td></tr>
+<tr><td><code>.xctl</code> 只有 17 个，但“32 个 XControl”</td><td>17 是<b>类型文件数</b>；“32”是界面上的<b>实例数</b>。成员 VI 114 个分布在各自 <code>.xctl</code> 目录（<code>被测产品控制</code> 58 个 + <code>被测产品上传</code> 等）</td></tr>
 <tr><td>MsgID 实测 13 组</td><td>12 组有效 + <b>1 行空 MsgID</b>（<code>K1016 平台软件版本</code>，偏移 72，属字典脏数据）</td></tr>
 <tr><td><code>ALL Sig</code> / <code>Motor</code> / <code>RTMain</code> 几何控件为 0</td><td>这三个面板是<b>运行时动态生成</b>（<code>Auto FP Conf</code> 按 <code>[01 通道维护界面查询]</code> 建控件），静态文件里本来就没有控件</td></tr>
 <tr><td>IO 表板卡为 Dev1/Dev4/Dev5</td><td>来自 CSV（旧台架）；数据库/RT INI 为 Dev5/Dev6/Dev7（PXIe-1082）。<b>两套编号并存</b>，现场以数据库为准</td></tr>

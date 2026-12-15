@@ -95,7 +95,7 @@ OK（bool） + RowIndex（int32，-1 为失败）
 <ul>
 <li>新 VI 已部署到工程正式目录：<code>上位机程序\协议控制\系统支持\Access\</code>（Sys_DB_Init / Login_Main / Login_Check / Login_E2E / Cache2D / ASCII 版 Access 副本）与 <code>上位机程序\通用模块\03_用户登录\</code>（Login_Check）、<code>配置全局\</code>（Glo_配置缓存2D）、<code>Ini File VIs(Mode)\</code>（Sys_INI_Init / ReadIni / Cache2D）。</li>
 <li>工程 <code>.lvproj</code> 使用虚拟文件夹映射磁盘目录（协议控制、通用模块均为 Container），新文件自动纳入，无需手工编辑工程文件。</li>
-<li>工程描述读取 errorCode 0，无 missingFiles，两个目标（我的电脑、NI-PXIe8840-APSC）完好。</li>
+<li>工程描述读取 errorCode 0，无 missingFiles，两个目标（我的电脑、NI-PXIe8840-被测产品）完好。</li>
 <li>修改前已完整备份原 Access 目录：<code>Access_备份_20261212</code>。</li>
 </ul>
 
@@ -117,7 +117,7 @@ OK（bool） + RowIndex（int32，-1 为失败）
 <tr><th>缓存 key</th><th>实测内容</th></tr>
 <tr><td><code>INI_SECTION</code></td><td>系统信息、信号配置文件路径、数据存储路径、模拟量采集任务、模拟量输出任务、离散量采集任务、离散量输出任务（7 个 section）</td></tr>
 <tr><td><code>INI_KEY</code></td><td>目标机名称/IP/端口、AI·DI·AO·DO·Math 正则、System Tag、4 个 CSV 路径、TDMS 路径、各采集任务名…</td></tr>
-<tr><td><code>INI_VALUE_STRING</code></td><td>APSC / 192.168.0.200 / 6001 / 5 个正则 / C:\TestConfigFile\… / Dev7/ai0:31 / Dev5·Dev6 port 配置… 全部与 SysConfig.ini 一致</td></tr>
+<tr><td><code>INI_VALUE_STRING</code></td><td>被测产品 / 192.168.0.200 / 6001 / 5 个正则 / C:\TestConfigFile\… / Dev7/ai0:31 / Dev5·Dev6 port 配置… 全部与 SysConfig.ini 一致</td></tr>
 <tr><td><code>INI_VALUE_HEX</code></td><td>含二进制字节；读取工具序列化时报 0x19 非法 XML 字符，属工具显示限制，非 VI 问题</td></tr>
 </table>
 <p class="small">结论：INI 配置全局化彻底验证通过——所有 INI 值在初始化时一次性读入全局缓存。</p>
@@ -125,7 +125,7 @@ OK（bool） + RowIndex（int32，-1 为失败）
 <h3>6.2 配置读取模块样板 <span class="ok">通过</span></h3>
 <ul>
 <li><code>Cfg_GetSystem.vi</code>（<code>Ini File VIs(Mode)\</code>）：读缓存 <code>INI_VALUE_STRING</code> → Index Array 取第 0 行（系统信息）→ 按固定列拆出 TargetName(0)、TargetIP(1)、Port(2)、AI_Regex(3)、DI_Regex(4)、DO_Regex(6)、Math_Regex(7)，全部 string 输出。</li>
-<li><code>Cfg_E2E.vi</code>（测试样例）：Frame0 = Sys_INI_Init 写缓存，Frame1 = Cfg_GetSystem 读缓存。实测输出 <b>APSC / 192.168.0.200 / 6001 / 4 个正则</b> 全部正确。</li>
+<li><code>Cfg_E2E.vi</code>（测试样例）：Frame0 = Sys_INI_Init 写缓存，Frame1 = Cfg_GetSystem 读缓存。实测输出 <b>被测产品 / 192.168.0.200 / 6001 / 4 个正则</b> 全部正确。</li>
 </ul>
 <p class="small">意义：这验证了「初始化读配置到缓存 → 独立模块从缓存取配置」的完整架构模式，是板卡监测 / 曲线图 / 计量校准模块独立化的可复用样板。板卡自检所需的板卡识别正则（AI/DI/DO/Math）正是从这里取。</p>
 
