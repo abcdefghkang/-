@@ -1,0 +1,194 @@
+{
+ "version": "1.0",
+ "title": "界面刷新循环",
+ "width": 960,
+ "height": 430,
+ "items": [
+  {
+   "id": "v",
+   "type": "terminal",
+   "dir": "control",
+   "label": "实时_模拟量只读值",
+   "dtype": "array_dbl",
+   "x": 20,
+   "y": 48,
+   "w": 165,
+   "h": 42
+  },
+  {
+   "id": "rw",
+   "type": "terminal",
+   "dir": "control",
+   "label": "实时_模拟量读写值",
+   "dtype": "array_dbl",
+   "x": 20,
+   "y": 142,
+   "w": 165,
+   "h": 42
+  },
+  {
+   "id": "st",
+   "type": "terminal",
+   "dir": "control",
+   "label": "停止",
+   "dtype": "bool",
+   "x": 20,
+   "y": 236,
+   "w": 96,
+   "h": 38
+  },
+  {
+   "id": "z",
+   "type": "constant",
+   "dtype": "int",
+   "value": "0",
+   "x": 80,
+   "y": 340
+  },
+  {
+   "id": "f1",
+   "type": "structure",
+   "subtype": "while",
+   "x": 225,
+   "y": 35,
+   "w": 310,
+   "h": 340
+  },
+  {
+   "id": "n1",
+   "type": "node",
+   "icon": "index_array",
+   "label": "Index Array",
+   "x": 270,
+   "y": 100
+  },
+  {
+   "id": "n2",
+   "type": "node",
+   "icon": "replace_subset",
+   "label": "Replace Array Subset",
+   "x": 385,
+   "y": 95
+  },
+  {
+   "id": "o1",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "通道0当前值",
+   "dtype": "dbl",
+   "x": 605,
+   "y": 95,
+   "w": 150,
+   "h": 42
+  },
+  {
+   "id": "o2",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "写回数组",
+   "dtype": "array_dbl",
+   "x": 605,
+   "y": 215,
+   "w": 150,
+   "h": 42
+  }
+ ],
+ "wires": [
+  {
+   "from": {
+    "item": "v",
+    "port": "value"
+   },
+   "to": {
+    "item": "n1",
+    "port": "array"
+   },
+   "dtype": "array_dbl",
+   "id": "w39"
+  },
+  {
+   "from": {
+    "item": "z",
+    "port": "value"
+   },
+   "to": {
+    "item": "n1",
+    "port": "index"
+   },
+   "dtype": "int",
+   "id": "w40"
+  },
+  {
+   "from": {
+    "item": "z",
+    "port": "value"
+   },
+   "to": {
+    "item": "n2",
+    "port": "index"
+   },
+   "dtype": "int",
+   "id": "w41"
+  },
+  {
+   "from": {
+    "item": "rw",
+    "port": "value"
+   },
+   "to": {
+    "item": "n2",
+    "port": "array"
+   },
+   "dtype": "array_dbl",
+   "id": "w42"
+  },
+  {
+   "from": {
+    "item": "n1",
+    "port": "element"
+   },
+   "to": {
+    "item": "n2",
+    "port": "new element/subarray"
+   },
+   "dtype": "dbl",
+   "id": "w43"
+  },
+  {
+   "from": {
+    "item": "n1",
+    "port": "element"
+   },
+   "to": {
+    "item": "o1",
+    "port": "value"
+   },
+   "dtype": "dbl",
+   "id": "w44"
+  },
+  {
+   "from": {
+    "item": "n2",
+    "port": "output array"
+   },
+   "to": {
+    "item": "o2",
+    "port": "value"
+   },
+   "dtype": "array_dbl",
+   "id": "w45"
+  },
+  {
+   "from": {
+    "item": "st",
+    "port": "value"
+   },
+   "to": {
+    "item": "f1",
+    "port": "stop"
+   },
+   "dtype": "bool",
+   "id": "w46"
+  }
+ ]
+}

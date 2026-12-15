@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LVBlockStudio · LabVIEW 风格程序框图绘制引擎</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#eef1f4;color:#1f2933;font:13px/1.5 "Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif}
+body.export-mode{background:#fff;overflow:hidden}
+body.export-mode #top, body.export-mode #side, body.export-mode #insp, body.export-mode #hint{display:none!important}
+body.export-mode #main{display:block;overflow:visible;padding:0}
+body.export-mode #stageWrap{border:0;box-shadow:none;margin:0}
+body.export-mode #stage{display:block}
+#top{height:46px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#1e293b;color:#fff;white-space:nowrap;overflow-x:auto}
+#top .brand{font-weight:700;font-size:14px;letter-spacing:.3px;margin-right:6px}
+#top .brand small{font-weight:400;opacity:.65;margin-left:5px;font-size:11px}
+#top button,#top select,#top label.btn{background:#334155;color:#e2e8f0;border:1px solid #475569;border-radius:4px;padding:4px 9px;font-size:12px;cursor:pointer}
+#top button:hover,#top label.btn:hover{background:#475569}
+#top button.on{background:#1864ab;border-color:#3b82f6;color:#fff}
+#top .sep{width:1px;height:22px;background:#475569;margin:0 2px}
+#main{display:flex;height:calc(100% - 46px)}
+#side{width:170px;background:#fff;border-right:1px solid #d8dee6;overflow:auto;padding:8px 8px 20px;flex:none}
+#insp{width:238px;background:#fff;border-left:1px solid #d8dee6;overflow:auto;padding:10px 10px 20px;flex:none}
+#center{flex:1;overflow:auto;padding:16px;position:relative;min-width:0}
+#stageWrap{display:inline-block;background:#fff;border:1px solid #cbd5e1;box-shadow:0 2px 10px rgba(15,23,42,.08);min-width:100%}
+#stage{display:block;background:#fff;user-select:none}
+#hint{position:fixed;left:182px;bottom:6px;color:#64748b;font-size:11.5px;background:rgba(255,255,255,.88);padding:2px 8px;border-radius:4px;pointer-events:none}
+.side-h{font-size:11px;color:#64748b;font-weight:700;letter-spacing:.4px;margin:10px 4px 4px;text-transform:uppercase}
+.side-h:first-child{margin-top:0}
+.pal{display:flex;flex-direction:column;gap:3px}
+.pal button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:#f8fafc;border:1px solid #dde3ea;border-radius:4px;padding:4px 6px;font-size:12px;cursor:pointer;color:#1f2933}
+.pal button:hover{background:#eaf3ff;border-color:#93c5fd}
+.pal .g{width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid #94a3b8;border-radius:2px;background:#fff;font-size:11px;font-weight:700}
+.pal .g.str{border-color:#ff00ff;background:#ffe0ff}
+.pal .g.num{border-color:#0000ff;background:#dff1ff}
+.pal .g.bool{border-color:#008000;background:#dfffe0}
+.pal .g.glob{border-color:#e8590c;background:#fff4e6;color:#e8590c}
+.insp-row{margin:7px 0}
+.insp-row label{display:block;font-size:11px;color:#64748b;margin-bottom:2px}
+.insp-row input,.insp-row select,.insp-row textarea{width:100%;border:1px solid #cbd5e1;border-radius:4px;padding:4px 6px;font-size:12px;font-family:inherit;background:#fff}
+.insp-row textarea{height:58px;resize:vertical}
+.insp-title{font-weight:700;font-size:13px;margin:0 0 6px;padding-bottom:5px;border-bottom:1px solid #e2e8f0}
+.insp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btn-danger{background:#fff5f5;border:1px solid #ffa8a8;color:#c92a2a;border-radius:4px;padding:5px 8px;cursor:pointer;width:100%;margin-top:10px}
+.mini-help{font-size:11px;color:#64748b;line-height:1.6;margin-top:8px}
+textarea#jsonBox{display:none}
+</style>
+</head>
+<body>
+<div id="top">
+  <span class="brand">LVBlockStudio<small>LabVIEW 框图绘制引擎 v1.0</small></span>
+  <button id="btnSelect" class="on" title="选择 / 拖动 (V)">选择</button>
+  <button id="btnConnect" title="连线模式 (C)：拖端口到端口">连线</button>
+  <span class="sep"></span>
+  <select id="selExample" title="载入示例场景"><option value="">载入示例…</option></select>
+  <label class="btn" for="fileImport">导入 JSON</label><input id="fileImport" type="file" accept=".json,application/json" style="display:none">
+  <button id="btnSaveJson">导出 JSON</button>
+  <button id="btnExportSvg">导出 SVG</button>
+  <button id="btnExportPng">导出 PNG (2x)</button>
+  <span class="sep"></span>
+  <button id="btnUndo" title="Ctrl+Z">撤销</button>
+  <button id="btnRedo" title="Ctrl+Y">重做</button>
+  <button id="btnDelete" title="Delete">删除选中</button>
+  <span class="sep"></span>
+  <select id="selZoom"><option value="0.75">75%</option><option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select>
+  <button id="btnClear">清空</button>
+</div>
+<div id="main">
+  <aside id="side">
+    <div class="side-h">结构 Structure</div>
+    <div class="pal">
+      <button data-add="struct:for"><span class="g" style="border-color:#787878">For</span>For Loop</button>
+      <button data-add="struct:while"><span class="g" style="border-color:#787878">Wi</span>While Loop</button>
+      <button data-add="struct:case"><span class="g" style="border-color:#787878">?</span>Case Structure</button>
+      <button data-add="struct:event"><span class="g" style="border-color:#787878">Ev</span>Event Structure</button>
+      <button data-add="struct:sequence"><span class="g" style="border-color:#787878">▤</span>Flat Sequence</button>
+    </div>
+    <div class="side-h">端子 / 变量</div>
+    <div class="pal">
+      <button data-add="terminal:control"><span class="g str">abc</span>控件端子(输入)</button>
+      <button data-add="terminal:indicator"><span class="g num">1.2</span>指示器端子(输出)</button>
+      <button data-add="constant"><span class="g num">#</span>常量 Constant</button>
+      <button data-add="global:read"><span class="g glob">G</span>全局变量·读</button>
+      <button data-add="global:write"><span class="g glob">G</span>全局变量·写</button>
+    </div>
+    <div class="side-h">节点 Nodes</div>
+    <div class="pal" id="nodePal"></div>
+    <div class="side-h">其他</div>
+    <div class="pal">
+      <button data-add="text"><span class="g">T</span>文字注释</button>
+    </div>
+  </aside>
+  <section id="center"><div id="stageWrap"><svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg></div></section>
+  <aside id="insp"><div class="insp-title">属性</div><div id="inspBody"><p class="mini-help">点选一个元素查看/编辑属性。<br>连接线：切到「连线」后从端口拖到端口。</p></div></aside>
+</div>
+<div id="hint">拖动=移动 · 双击=改标签 · 连线模式拖端口 · Delete=删除 · Ctrl+Z=撤销 · 右侧属性可改类型/坐标/文字</div>
+<textarea id="jsonBox"></textarea>
+<script>
+/* ============================================================
+   LVBlockStudio v1.0 — single file LabVIEW-like block diagram studio
+   Scene JSON schema: see README_API.md
+   Programmatic API: window.LVBlocks
+   ============================================================ */
+(function(){
+"use strict";
+const SVGNS="http://www.w3.org/2000/svg";
+const FONT="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif";
+
+const DT={
+  dbl:{label:"DBL 浮点",color:"#FF8C00",fill:"#FFFDD0",badge:"1.23",wire:2},
+  int:{label:"整数 I32/U32",color:"#0000FF",fill:"#DCEFFF",badge:"#",wire:2},
+  bool:{label:"布尔 Boolean",color:"#008000",fill:"#DDFFDD",badge:"TF",wire:2},
+  string:{label:"字符串 String",color:"#FF00FF",fill:"#FFE2FF",badge:"abc",wire:2},
+  path:{label:"路径 Path",color:"#008080",fill:"#D8FFFF",badge:"path",wire:2},
+  err:{label:"错误簇 Error",color:"#B06000",fill:"#FFF0C0",badge:"err",wire:3},
+  ref:{label:"引用 Refnum",color:"#007A3D",fill:"#D8FFE8",badge:"ref",wire:2.2},
+  ref_vi:{label:"VI 引用",color:"#007A3D",fill:"#D8FFE8",badge:"VI",wire:2.2},
+  array_dbl:{label:"DBL 数组 [1D]",color:"#FF8C00",fill:"#FFFDD0",badge:"[1.23]",wire:3.6},
+  array_int:{label:"整数数组 [1D]",color:"#0000FF",fill:"#DCEFFF",badge:"[#]",wire:3.6},
+  array_bool:{label:"布尔数组 [1D]",color:"#008000",fill:"#DDFFDD",badge:"[TF]",wire:3.6},
+  array_string:{label:"字符串数组 [1D]",color:"#FF00FF",fill:"#FFE2FF",badge:"[abc]",wire:3.6},
+  array2d_string:{label:"2D 字符串数组（表）",color:"#FF00FF",fill:"#FFE2FF",badge:"[abc]²",wire:4.6},
+  cluster_error:{label:"错误簇 (3 元素)",color:"#B06000",fill:"#FFF0C0",badge:"err",wire:3},
+  variant:{label:"Variant",color:"#B06000",fill:"#FFF0C0",badge:"var",wire:2.4}
+};
+const ALIAS={double:"dbl",float:"dbl",i32:"int",u32:"int",int32:"int",uint32:"int",integer:"int",boolean:"bool",str:"string",array_double:"array_dbl","array{string}":"array_string","array{bool}":"array_bool","array{int32}":"array_int",array2d:"array2d_string",table:"array2d_string"};
+function normDT(t){ if(!t) return "dbl"; if(DT[t]) return t; if(ALIAS[t]) return ALIAS[t]; return "dbl"; }
+function DTX(t){ return DT[normDT(t)]; }
+
+/* ---------- node icon library: 30x30 LabVIEW-like tiles ---------- */
+const NODE_PORTS={
+  index_array:[["array","left",0.30],["index","left",0.74],["element","right",0.50]],
+  build_array:[["array","left",0.30],["element","left",0.72],["appended array","right",0.50]],
+  replace_subset:[["array","left",0.24],["index","left",0.50],["new element/subarray","left",0.78],["output array","right",0.50]],
+  search_1d:[["array","left",0.32],["element","left",0.72],["index","right",0.50]],
+  equal:[["x","left",0.32],["y","left",0.72],["result","right",0.50]],
+  not_equal:[["x","left",0.32],["y","left",0.72],["result","right",0.50]],
+  and:[["x","left",0.32],["y","left",0.72],["result","right",0.50]],
+  or:[["x","left",0.32],["y","left",0.72],["result","right",0.50]],
+  greater:[["x","left",0.32],["y","left",0.72],["result","right",0.50]],
+  increment:[["x","left",0.50],["x+1","right",0.50]],
+  add:[["x","left",0.32],["y","left",0.72],["x+y","right",0.50]],
+  array_size:[["array","left",0.45],["size","right",0.50]],
+  property:[["reference","left",0.32],["value","right",0.45],["error","right",0.80]],
+  invoke:[["reference","left",0.32],["error","right",0.50]],
+  call_vi:[["input","left",0.35],["output","right",0.50],["error out","right",0.78]],
+  read_key:[["config ref","left",0.32],["key","left",0.72],["value","right",0.45]],
+  open_config:[["path","left",0.32],["config ref","right",0.45]],
+  close_config:[["config ref","left",0.32],["error out","right",0.50]],
+  concat:[["string","left",0.35],["concatenated","right",0.50]],
+  format:[["format","left",0.30],["value","left",0.70],["result","right",0.50]],
+  wait_ms:[["ms","left",0.40],["timer","right",0.50]],
+  build_waveform:[["Y","left",0.35],["dt","bottom",0.50],["waveform","right",0.50]],
+  unbundle:[["input cluster","left",0.50],["field","right",0.50]],
+  select:[["t?","left",0.25],["s?","left",0.50],["f?","left",0.75],["result","right",0.50]]
+};
+function glyph(icon){
+  switch(icon){
+    case "index_array": return '<rect x="5" y="5" width="20" height="20" rx="1" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/><rect x="8" y="8" width="4" height="4" fill="#64748b"/><rect x="15" y="8" width="4" height="4" fill="#64748b"/><rect x="8" y="15" width="4" height="4" fill="#64748b"/><rect x="15" y="15" width="4" height="4" fill="#f97316"/><path d="M22 17 h4 M24 15 l2 2 l-2 2" stroke="#1d4ed8" stroke-width="1.5" fill="none"/>';
+    case "build_array": return '<rect x="8" y="6" width="12" height="4" fill="#60a5fa"/><rect x="6" y="13" width="16" height="4" fill="#60a5fa"/><rect x="10" y="20" width="10" height="4" fill="#f97316"/>';
+    case "replace_subset": return '<rect x="5" y="8" width="20" height="14" rx="1" fill="#e2e8f0" stroke="#64748b"/><rect x="8" y="11" width="4" height="4" fill="#64748b"/><rect x="14" y="11" width="4" height="4" fill="#64748b"/><rect x="8" y="17" width="4" height="4" fill="#f97316"/><path d="M16 18 l5 5 M21 18 l-5 5" stroke="#dc2626" stroke-width="1.4"/>';
+    case "search_1d": return '<circle cx="13" cy="13" r="6" fill="#e0f2fe" stroke="#1d4ed8" stroke-width="1.6"/><path d="M17.5 17.5 L24 24" stroke="#1d4ed8" stroke-width="2"/><rect x="10" y="11" width="2" height="2" fill="#1d4ed8"/><rect x="13.5" y="11" width="2" height="2" fill="#1d4ed8"/>';
+    case "equal": return '<text x="15" y="20" text-anchor="middle" font-size="18" font-weight="700" fill="#111">=</text>';
+    case "not_equal": return '<text x="15" y="20" text-anchor="middle" font-size="17" font-weight="700" fill="#111">≠</text>';
+    case "and": return '<text x="15" y="21" text-anchor="middle" font-size="17" font-weight="700" fill="#111">∧</text>';
+    case "or": return '<text x="15" y="21" text-anchor="middle" font-size="17" font-weight="700" fill="#111">∨</text>';
+    case "greater": return '<text x="15" y="20" text-anchor="middle" font-size="17" font-weight="700" fill="#111">&gt;</text>';
+    case "increment": return '<text x="15" y="19" text-anchor="middle" font-size="10" font-weight="700" fill="#111">x+1</text>';
+    case "add": return '<text x="15" y="20" text-anchor="middle" font-size="17" font-weight="700" fill="#111">+</text>';
+    case "array_size": return '<text x="15" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#111">s<tspan font-size="9">n</tspan></text>';
+    case "property": return '<circle cx="15" cy="15" r="5.5" fill="none" stroke="#334155" stroke-width="2"/><circle cx="15" cy="15" r="2" fill="#334155"/><path d="M15 4v3M15 23v3M4 15h3M23 15h3M7.2 7.2l2.2 2.2M20.6 20.6l2.2 2.2M22.8 7.2l-2.2 2.2M9.4 20.6l-2.2 2.2" stroke="#334155" stroke-width="1.6"/>';
+    case "invoke": return '<polygon points="9,6 24,15 9,24" fill="#2563eb"/><rect x="11" y="8" width="4" height="14" fill="#93c5fd" opacity=".8"/>';
+    case "call_vi": return '<rect x="5" y="7" width="20" height="16" rx="1.5" fill="#fff7ed" stroke="#c2410c"/><text x="15" y="19" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a3412">VI</text><circle cx="7" cy="10" r="1.4" fill="#1d4ed8"/><circle cx="7" cy="20" r="1.4" fill="#1d4ed8"/><circle cx="23" cy="15" r="1.4" fill="#1d4ed8"/>';
+    case "read_key": return '<text x="15" y="20" text-anchor="middle" font-size="10" font-weight="700" fill="#111">KEY</text>';
+    case "open_config": return '<rect x="4" y="8" width="22" height="16" rx="1" fill="#fff7ed" stroke="#c2410c"/><path d="M4 11h9l2 3h11" fill="none" stroke="#c2410c"/><text x="16" y="21" text-anchor="middle" font-size="7.5" font-weight="700" fill="#9a3412">INI</text>';
+    case "close_config": return '<rect x="5" y="7" width="20" height="16" rx="1" fill="#f1f5f9" stroke="#475569"/><path d="M11 15h8M15 11l4 4-4 4" fill="none" stroke="#334155" stroke-width="1.6"/>';
+    case "concat": return '<text x="15" y="20" text-anchor="middle" font-size="10" font-weight="700" fill="#111">abc→</text>';
+    case "format": return '<text x="15" y="19" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111">%f→s</text>';
+    case "wait_ms": return '<text x="15" y="20" text-anchor="middle" font-size="10" font-weight="700" fill="#111">20ms</text>';
+    case "build_waveform": return '<path d="M4 16 Q8 6 12 15 T20 15 T27 12" fill="none" stroke="#1d4ed8" stroke-width="1.8"/><path d="M4 21h24" stroke="#64748b" stroke-width="1"/>';
+    case "unbundle": return '<rect x="6" y="6" width="8" height="18" fill="#dbeafe" stroke="#1d4ed8"/><text x="20" y="19" text-anchor="middle" font-size="11" font-weight="700" fill="#111">→</text>';
+    case "select": return '<text x="15" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#111">? :</text>';
+    default: return '<text x="15" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">ƒ</text>';
+  }
+}
+const NODE_LIB={
+  index_array:"Index Array",build_array:"Build Array",replace_subset:"Replace Array Subset",search_1d:"Search 1D Array",
+  equal:"Equal?",not_equal:"Not Equal?",and:"And",or:"Or",greater:"Greater?",increment:"Increment",add:"Add",
+  array_size:"Array Size",property:"Property Node",invoke:"Invoke Node",call_vi:"Run VI / Call VI",
+  read_key:"Read Key.vi",open_config:"Open Config Data.vi",close_config:"Close Config Data.vi",
+  concat:"Concatenate Strings",format:"Format Into String",wait_ms:"Wait (ms)",build_waveform:"Build Waveform",
+  unbundle:"Unbundle By Name",select:"Select"
+};
+
+/* ---------- state ---------- */
+let scene={version:"1.0",title:"未命名场景",width:1000,height:620,items:[],wires:[]};
+let svg,layers={},sel=null,mode="select",zoom=1;
+let drag=null,pendingWire=null,tempWireEl=null;
+let undoStack=[],redoStack=[];
+let idSeq=1;
+
+function nextId(prefix){ let id; do{ id=prefix+(idSeq++); }while(findItem(id)||scene.wires.some(w=>w.id===id)); return id; }
+function findItem(id){ return scene.items.find(i=>i.id===id); }
+function normEndpoint(ep){ if(!ep) return null; if(Array.isArray(ep)) return {item:ep[0],port:ep[1]}; if(typeof ep==="string"){ const p=ep.split(":"); return {item:p[0],port:p[1]||"value"}; } return {item:ep.item,port:ep.port||"value"}; }
+function snapshot(){ return JSON.stringify(scene); }
+function pushUndo(){ undoStack.push(snapshot()); if(undoStack.length>60) undoStack.shift(); redoStack=[]; }
+function undo(){ if(!undoStack.length) return; redoStack.push(snapshot()); scene=JSON.parse(undoStack.pop()); sel=null; render(); renderInspector(); }
+function redo(){ if(!redoStack.length) return; undoStack.push(snapshot()); scene=JSON.parse(redoStack.pop()); sel=null; render(); renderInspector(); }
+
+/* ---------- geometry ---------- */
+function itemSize(it){
+  if(it.type==="node") return {w:30,h:30};
+  if(it.type==="constant"){ const w=it.w||Math.max(28,Math.round(String(it.value??"").length*8+16)); return {w:w,h:it.h||24}; }
+  if(it.type==="terminal"||it.type==="global"){ const w=it.w||Math.max(70,Math.round(String(it.label||"").length*13+46)); return {w:w,h:it.h||38}; }
+  if(it.type==="structure") return {w:it.w||400,h:it.h||220};
+  if(it.type==="text") return {w:it.w||Math.max(40,it.label.length*13),h:it.h||18};
+  return {w:it.w||120,h:it.h||40};
+}
+function defaultPortSide(it,port){
+  if(it.type==="node"){ const defs=NODE_PORTS[it.icon]||[["in","left",0.5],["out","right",0.5]]; const d=defs.find(p=>p[0]===port); return d?d[1]:"right"; }
+  if(it.type==="structure"){ if(it.subtype==="while"&&port==="stop") return "right"; return "right"; }
+  if(it.type==="terminal") return it.dir==="indicator" ? "left" : "right";
+  if(it.type==="global") return it.mode==="write" ? "left" : "right";
+  if(it.type==="constant") return "right";
+  return "right";
+}
+function portPos(it,port){
+  const sz=itemSize(it);
+  if(it.type==="structure" && it.subtype==="while" && port==="stop"){
+    return {x:it.x+sz.w-14,y:it.y+sz.h-14,side:"left"};
+  }
+  if(it.type==="node"){
+    const defs=NODE_PORTS[it.icon]||[["in","left",0.5],["out","right",0.5]];
+    const d=defs.find(p=>p[0]===port);
+    if(d){
+      const side=d[1],f=d[2];
+      if(side==="left") return {x:it.x,y:it.y+sz.h*f,side};
+      if(side==="right") return {x:it.x+sz.w,y:it.y+sz.h*f,side};
+      if(side==="top") return {x:it.x+sz.w*f,y:it.y,side};
+      if(side==="bottom") return {x:it.x+sz.w*f,y:it.y+sz.h,side};
+    }
+    return {x:it.x+sz.w,y:it.y+sz.h/2,side:"right"};
+  }
+  const side=defaultPortSide(it,port);
+  if(side==="left") return {x:it.x,y:it.y+sz.h/2,side};
+  if(side==="right") return {x:it.x+sz.w,y:it.y+sz.h/2,side};
+  if(side==="top") return {x:it.x+sz.w/2,y:it.y,side};
+  return {x:it.x+sz.w/2,y:it.y+sz.h,side};
+}
+function getPorts(item){
+  const it=typeof item==="string"?findItem(item):item; if(!it) return [];
+  if(it.type==="node"){
+    const defs=NODE_PORTS[it.icon]||[["in","left",0.5],["out","right",0.5]];
+    return defs.map(d=>{ const p=portPos(it,d[0]); return {name:d[0],side:d[1],x:p.x,y:p.y}; });
+  }
+  if(it.type==="structure"){
+    if(it.subtype==="while"){ const p=portPos(it,"stop"); return [{name:"stop",side:"left",x:p.x,y:p.y}]; }
+    return [];
+  }
+  if(it.type==="terminal"||it.type==="global"||it.type==="constant"){
+    const p=portPos(it,"value"); return [{name:"value",side:p.side,x:p.x,y:p.y}];
+  }
+  return [];
+}
+function inferDtype(a,b){
+  const ia=findItem(a.item), ib=findItem(b.item);
+  if(ia && ia.dtype) return normDT(ia.dtype);
+  if(ib && ib.dtype) return normDT(ib.dtype);
+  return "dbl";
+}
+function routeWire(w){
+  if(w.points && w.points.length>=2) return w.points.map(p=>Array.isArray(p)?{x:p[0],y:p[1]}:{x:p.x,y:p.y});
+  const a=normEndpoint(w.from), b=normEndpoint(w.to);
+  const ia=findItem(a.item), ib=findItem(b.item);
+  if(!ia||!ib) return [];
+  const sp=portPos(ia,a.port), tp=portPos(ib,b.port);
+  const d=12;
+  const ext=(p)=>{ if(p.side==="right") return {x:p.x+d,y:p.y}; if(p.side==="left") return {x:p.x-d,y:p.y}; if(p.side==="top") return {x:p.x,y:p.y-d}; return {x:p.x,y:p.y+d}; };
+  const so=ext(sp), ti=ext(tp);
+  const hs=(sp.side==="right"||sp.side==="left"), ht=(tp.side==="right"||tp.side==="left");
+  if(hs&&ht&&((sp.side==="right"&&tp.side==="left")||(sp.side==="left"&&tp.side==="right"))||(hs&&ht&&Math.abs(sp.x-tp.x)>40)){
+    const mx=Math.round((so.x+ti.x)/2);
+    return [{x:sp.x,y:sp.y},so,{x:mx,y:so.y},{x:mx,y:ti.y},ti,{x:tp.x,y:tp.y}];
+  }
+  if(!hs&&!ht){ const my=Math.round((so.y+ti.y)/2); return [{x:sp.x,y:sp.y},so,{x:so.x,y:my},{x:ti.x,y:my},ti,{x:tp.x,y:tp.y}]; }
+  return [{x:sp.x,y:sp.y},so,{x:ti.x,y:so.y},ti,{x:tp.x,y:tp.y}];
+}
+
+/* ---------- SVG helpers ---------- */
+function mk(tag,attrs,parent){
+  const e=document.createElementNS(SVGNS,tag);
+  if(attrs) for(const k in attrs){ if(attrs[k]!==undefined&&attrs[k]!==null) e.setAttribute(k,attrs[k]); }
+  if(parent) parent.appendChild(e);
+  return e;
+}
+function elText(parent,x,y,str,opts){
+  opts=opts||{};
+  const t=mk("text",{x:x,y:y,"text-anchor":opts.anchor||"middle","dominant-baseline":"central",
+    "font-family":FONT,"font-size":opts.size||12,"font-weight":opts.weight||"400","fill":opts.fill||"#111827",
+    "pointer-events":"none"},parent);
+  t.textContent=str; return t;
+}
+function truncLabel(str,maxW,size){
+  const per=size*0.95; const max=Math.max(2,Math.floor(maxW/per));
+  if(str.length<=max) return str; return str.slice(0,Math.max(1,max-1))+"…";
+}
+
+/* ---------- item renderers ---------- */
+function renderStructure(g,it){
+  const w=it.w||400,h=it.h||220;
+  const grp=mk("g",{"data-item":it.id,class:"item struct"},g);
+  mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"#ffffff",stroke:"#ffffff","stroke-width":0},grp);
+  const frame=mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"none",stroke:"#787878","stroke-width":1.6},grp);
+  // hit border
+  mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"none",stroke:"transparent","stroke-width":10,"pointer-events":"stroke"},grp);
+  const sub=it.subtype||"for";
+  if(sub==="for"||sub==="while"){
+    // N top-left (For only)
+    if(sub==="for"){
+      mk("rect",{x:it.x+5,y:it.y+5,width:15,height:15,fill:"#0000FF"},grp);
+      elText(grp,it.x+12.5,it.y+13,"N",{size:9.5,weight:"700",fill:"#fff"});
+    }
+    // i bottom-left
+    mk("rect",{x:it.x+5,y:it.y+h-20,width:15,height:15,fill:"#0000FF"},grp);
+    elText(grp,it.x+12.5,it.y+h-12,"i",{size:9.5,weight:"700",fill:"#fff"});
+    if(sub==="while"){
+      mk("circle",{cx:it.x+w-14,cy:it.y+h-14,r:7,fill:"#ffffff",stroke:"#e00000","stroke-width":2},grp);
+      mk("rect",{x:it.x+w-17,cy:0,y:it.y+h-17,width:6,height:6,fill:"#e00000"},grp);
+    }
+  } else if(sub==="case"||sub==="event"){
+    // page stack tabs top right
+    for(let i=2;i>=1;i--) mk("path",{d:`M ${it.x+w-18-i*7} ${it.y-4-i*2} h 12 v 7 h -12`,fill:"#fff",stroke:"#787878","stroke-width":1},grp);
+    const sel=it.selector || (sub==="event" ? "事件分支" : "True");
+    const tw=Math.max(46,String(sel).length*8.2+22);
+    const lx=it.x+8, ly=it.y-9;
+    mk("rect",{x:lx,y:ly,width:tw,height:18,rx:1.5,fill:"#D8F8F8",stroke:"#5b7db1","stroke-width":1},grp);
+    mk("path",{d:`M ${lx+tw-13} ${ly+6} l 3.5 5 l 3.5 -5`,fill:"none",stroke:"#334155","stroke-width":1.2},grp);
+    elText(grp,lx+tw/2-5,ly+9.5,truncLabel(String(sel),tw-24,10.5),{size:10.5,weight:"600"});
+  } else if(sub==="sequence"){
+    mk("rect",{x:it.x-3,y:it.y-3,width:w+6,height:h+6,rx:2,fill:"none",stroke:"#787878","stroke-width":1},grp);
+  }
+  if(it.comment){
+    elText(grp,it.x+28,it.y+16,String(it.comment),{anchor:"start",size:11,fill:"#475569"});
+  }
+  if(sel&&sel.kind==="item"&&sel.id===it.id){
+    mk("rect",{x:it.x-4,y:it.y-4,width:w+8,height:h+8,fill:"none",stroke:"#1864ab","stroke-width":1, "stroke-dasharray":"4 3","pointer-events":"none"},g);
+  }
+  return grp;
+}
+function renderNode(g,it){
+  const icon=it.icon||"call_vi"; const label=it.label!==undefined?it.label:(NODE_LIB[icon]||icon);
+  const grp=mk("g",{"data-item":it.id,class:"item node"},g);
+  const x=it.x,y=it.y;
+  mk("rect",{x:x,y:y,width:30,height:30,rx:1.5,fill:"#FFFBD6",stroke:"#4b5563","stroke-width":1.1},grp);
+  const inner=mk("g",{transform:`translate(${x},${y})`},grp);
+  inner.innerHTML=glyph(icon);
+  if(label){
+    const t=elText(grp,x+15,y+42,String(label),{size:11.2,fill:"#111827"});
+    if(String(label).length>14) t.setAttribute("font-size","10");
+  }
+  if(sel&&sel.kind==="item"&&sel.id===it.id){
+    mk("rect",{x:x-4,y:y-4,width:38,height:38,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
+  }
+  return grp;
+}
+function renderTerminal(g,it){
+  const dt=DTX(it.dtype),sz=itemSize(it);
+  const grp=mk("g",{"data-item":it.id,class:"item terminal"},g);
+  mk("rect",{x:it.x,y:it.y,width:sz.w,height:sz.h,rx:2,fill:it.dir==="control"?dt.fill:"#ffffff",stroke:dt.color,"stroke-width":2.2},grp);
+  const label=String(it.label||"");
+  const bw=Math.min(58,Math.round(dt.badge.length*6.8+12));
+  if(it.dir==="control"){
+    mk("path",{d:`M ${it.x} ${it.y} L ${it.x+6} ${it.y+sz.h/2} L ${it.x} ${it.y+sz.h} Z`,fill:dt.color},grp);
+  }
+  const maxW=sz.w-bw-16;
+  const fs=Math.min(13,Math.max(10,Math.floor(maxW/Math.max(4,label.length*0.95))));
+  elText(grp,it.x+sz.w/2-bw/2+3,it.y+sz.h/2+0.5,truncLabel(label,maxW,fs),{size:fs,weight:"600",fill:"#111827"});
+  mk("rect",{x:it.x+sz.w-bw-5,y:it.y+sz.h/2-8,width:bw,height:16,rx:1.5,fill:"#ffffff",stroke:dt.color,"stroke-width":1},grp);
+  elText(grp,it.x+sz.w-bw/2-5,it.y+sz.h/2+0.3,truncLabel(dt.badge,bw-4,8),{size:8,weight:"600",fill:dt.color});
+  if(sel&&sel.kind==="item"&&sel.id===it.id) mk("rect",{x:it.x-4,y:it.y-4,width:sz.w+8,height:sz.h+8,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
+  return grp;
+}
+function renderConstant(g,it){
+  const sz=itemSize(it),dt=DTX(it.dtype);
+  const grp=mk("g",{"data-item":it.id,class:"item constant"},g);
+  mk("rect",{x:it.x,y:it.y,width:sz.w,height:sz.h,rx:1.5,fill:"#ffffff",stroke:dt.color,"stroke-width":1.5},grp);
+  const txt=String(it.value!==undefined?it.value:(it.label!==undefined?it.label:"0"));
+  elText(grp,it.x+sz.w/2,it.y+sz.h/2+0.5,txt,{size:11.5,weight:"600",fill:dt.color});
+  if(sel&&sel.kind==="item"&&sel.id===it.id) mk("rect",{x:it.x-4,y:it.y-4,width:sz.w+8,height:sz.h+8,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
+  return grp;
+}
+function renderGlobal(g,it){
+  const dt=DTX(it.dtype),sz=itemSize(it);
+  const grp=mk("g",{"data-item":it.id,class:"item global"},g);
+  mk("rect",{x:it.x,y:it.y,width:sz.w,height:sz.h,rx:2,fill:"#FFF9F2",stroke:"#E8590C","stroke-width":1.8},grp);
+  mk("rect",{x:it.x+4,y:it.y+sz.h/2-8,width:16,height:16,rx:1.5,fill:"#E8590C"},grp);
+  elText(grp,it.x+12,it.y+sz.h/2+0.2,"G",{size:9.5,weight:"700",fill:"#fff"});
+  const txt=String(it.label||"全局变量");
+  elText(grp,it.x+22+(sz.w-26)/2,it.y+sz.h/2-6,truncLabel(txt,sz.w-28,12),{size:12,weight:"600",fill:"#7c2d12"});
+  elText(grp,it.x+22+(sz.w-26)/2,it.y+sz.h/2+8,(it.mode==="write"?"写 · ":"读 · ")+dt.label,{size:8.8,fill:"#b45309"});
+  if(sel&&sel.kind==="item"&&sel.id===it.id) mk("rect",{x:it.x-4,y:it.y-4,width:sz.w+8,height:sz.h+8,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
+  return grp;
+}
+function renderText(g,it){
+  const grp=mk("g",{"data-item":it.id,class:"item text"},g);
+  const lines=String(it.label||"").split("\n");
+  let y=it.y;
+  lines.forEach(ln=>{ elText(grp,it.x,y+10,ln,{anchor:"start",size:it.size||12,fill:it.color||"#475569"}); y+=(it.size||12)+5; });
+  if(sel&&sel.kind==="item"&&sel.id===it.id){
+    const w=itemSize(it).w,h=y-it.y+2;
+    mk("rect",{x:it.x-3,y:it.y-2,width:w+6,height:h+4,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
+  }
+  return grp;
+}
+
+/* ---------- wires and tunnels ---------- */
+function renderWire(g,w){
+  const pts=routeWire(w); if(pts.length<2) return;
+  const dt=DTX(w.dtype||inferDtype(normEndpoint(w.from)||{},normEndpoint(w.to)||{}));
+  const col=dt.color,sw=w.width||dt.wire;
+  const grp=mk("g",{"data-wire":w.id,class:"wire"},g);
+  const d=pts.map((p,i)=>(i?"L":"M")+" "+p.x+" "+p.y).join(" ");
+  mk("path",{d:d,fill:"none",stroke:col,"stroke-width":sw,"stroke-linejoin":"round","stroke-linecap":"round","pointer-events":"none"},grp);
+  mk("path",{d:d,fill:"none",stroke:"transparent","stroke-width":Math.max(10,sw+8),"pointer-events":"stroke",style:"cursor:pointer"},grp);
+  if(sel&&sel.kind==="wire"&&sel.id===w.id){
+    mk("path",{d:d,fill:"none",stroke:"#1864ab","stroke-width":sw+4,opacity:.32,"pointer-events":"none"},grp);
+  }
+  return {pts,col};
+}
+function drawTunnels(g,wiresGeom){
+  const frames=scene.items.filter(i=>i.type==="structure");
+  const seen=new Set();
+  wiresGeom.forEach(wg=>{
+    if(!wg) return;
+    const {pts,col}=wg;
+    for(let i=0;i<pts.length-1;i++){
+      const a=pts[i],b=pts[i+1];
+      frames.forEach(fr=>{
+        const x=fr.x,y=fr.y,w=fr.w,h=fr.h;
+        let hits=[];
+        if(a.x===b.x && a.x>x+2 && a.x<x+w-2){
+          [y,y+h].forEach(by=>{ if((a.y<by&&b.y>by)||(a.y>by&&b.y<by)) hits.push([a.x,by]); });
+        } else if(a.y===b.y && a.y>y+2 && a.y<y+h-2){
+          [x,x+w].forEach(bx=>{ if((a.x<bx&&b.x>bx)||(a.x>bx&&b.x<bx)) hits.push([bx,a.y]); });
+        }
+        hits.forEach(([hx,hy])=>{
+          const k=Math.round(hx)+","+Math.round(hy);
+          if(seen.has(k)) return; seen.add(k);
+          mk("rect",{x:hx-4,y:hy-4,width:8,height:8,fill:"#ffffff",stroke:col,"stroke-width":1.3,"pointer-events":"none"},g);
+        });
+      });
+    }
+  });
+}
+
+/* ---------- full render ---------- */
+function render(){
+  svg=document.getElementById("stage");
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const W=scene.width||1000,H=scene.height||620;
+  svg.setAttribute("width",Math.round(W*zoom)); svg.setAttribute("height",Math.round(H*zoom));
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const bg=mk("g",{id:"layer-bg"},svg); mk("rect",{x:0,y:0,width:W,height:H,fill:"#ffffff"},bg);
+  const lg=mk("g",{id:"layer-struct"},svg);
+  const lw=mk("g",{id:"layer-wires"},svg);
+  const lt=mk("g",{id:"layer-tunnels"},svg);
+  const li=mk("g",{id:"layer-items"},svg);
+  const lo=mk("g",{id:"layer-overlay","pointer-events":"none"},svg);
+  // structures behind items
+  scene.items.filter(i=>i.type==="structure").forEach(it=>renderStructure(lg,it));
+  // wires
+  const geoms=[];
+  scene.wires.forEach(w=>{ geoms.push(renderWire(lw,w)); });
+  drawTunnels(lt,geoms);
+  // other items
+  scene.items.filter(i=>i.type!=="structure").forEach(it=>{
+    if(it.type==="node") renderNode(li,it);
+    else if(it.type==="terminal") renderTerminal(li,it);
+    else if(it.type==="constant") renderConstant(li,it);
+    else if(it.type==="global") renderGlobal(li,it);
+    else if(it.type==="text") renderText(li,it);
+  });
+  // ports overlay in connect mode
+  if(mode==="connect"){
+    const po=mk("g",{id:"ports"},lo); po.setAttribute("pointer-events","all");
+    scene.items.forEach(it=>{
+      getPorts(it).forEach(p=>{
+        mk("circle",{cx:p.x,cy:p.y,r:7,fill:"rgba(24,100,171,.22)",stroke:"#1864ab","stroke-width":1.4,"data-port-item":it.id,"data-port-name":p.name,style:"cursor:crosshair"},po);
+      });
+    });
+  }
+  if(drag && drag.moved){
+    // simple status nothing
+  }
+}
+function renderAll(){ render(); renderInspector(); }
+
+/* ---------- inspector ---------- */
+function renderInspector(){
+  const body=document.getElementById("inspBody");
+  if(!sel){ body.innerHTML='<p class="mini-help">点选一个元素查看/编辑属性。<br>连接线：切到「连线」后从端口拖到端口。</p>'; return; }
+  if(sel.kind==="wire"){
+    const w=scene.wires.find(x=>x.id===sel.id); if(!w){body.innerHTML="";return;}
+    body.innerHTML=`<div class="insp-title">连线 ${w.id}</div>
+      <div class="insp-row"><label>数据类型</label><select id="iWdtype">${Object.keys(DT).map(k=>`<option value="${k}" ${normDT(w.dtype)===k?"selected":""}>${DT[k].label}</option>`).join("")}</select></div>
+      <div class="insp-row"><label>起点 item:port</label><input id="iWfrom" value='${JSON.stringify(w.from)}'></div>
+      <div class="insp-row"><label>终点 item:port</label><input id="iWto" value='${JSON.stringify(w.to)}'></div>
+      <div class="insp-row"><label>自定义拐点 points（JSON数组，可留空自动布线）</label><textarea id="iWpoints" placeholder="[]">${w.points?JSON.stringify(w.points):""}</textarea></div>
+      <button class="btn-danger" id="iWdel">删除连线</button>`;
+    document.getElementById("iWdtype").onchange=e=>{pushUndo();w.dtype=e.target.value;render();};
+    document.getElementById("iWfrom").onchange=e=>{try{pushUndo();w.from=JSON.parse(e.target.value);render();}catch(_){}};
+    document.getElementById("iWto").onchange=e=>{try{pushUndo();w.to=JSON.parse(e.target.value);render();}catch(_){}};
+    document.getElementById("iWpoints").onchange=e=>{try{const v=e.target.value.trim();pushUndo();w.points=v?JSON.parse(v):undefined;delete w.points;if(v)w.points=JSON.parse(v);render();}catch(_){}};
+    document.getElementById("iWdel").onclick=()=>deleteSel();
+    return;
+  }
+  const it=findItem(sel.id); if(!it){body.innerHTML="";return;}
+  const sz=itemSize(it);
+  let h=`<div class="insp-title">${it.type} · ${it.id}</div>`;
+  if(it.type==="text"){
+    h+=`<div class="insp-row"><label>文字</label><textarea id="iLabel">${escHtml(it.label||"")}</textarea></div>
+        <div class="insp-row"><label>字号</label><input id="iSize" type="number" value="${it.size||12}"></div>`;
+  } else {
+    h+=`<div class="insp-row"><label>${it.type==="constant"?"值 / 标签":"标签 label"}</label><input id="iLabel" value="${escHtml(it.label!==undefined?it.label:"")}"></div>`;
+  }
+  if(it.type==="constant") h+=`<div class="insp-row"><label>值 value</label><input id="iValue" value="${escHtml(it.value!==undefined?it.value:"")}"></div>`;
+  if(["terminal","constant","global","node","structure"].includes(it.type)&&it.type!=="structure"){
+    h+=`<div class="insp-row"><label>数据类型 dtype</label><select id="iDtype">${Object.keys(DT).map(k=>`<option value="${k}" ${normDT(it.dtype)===k?"selected":""}>${DT[k].label}</option>`).join("")}</select></div>`;
+  }
+  if(it.type==="terminal") h+=`<div class="insp-row"><label>方向 dir</label><select id="iDir"><option value="control" ${it.dir!=="indicator"?"selected":""}>control 输入(输出端口在右)</option><option value="indicator" ${it.dir==="indicator"?"selected":""}>indicator 输出(输入端口在左)</option></select></div>`;
+  if(it.type==="global") h+=`<div class="insp-row"><label>读写 mode</label><select id="iMode"><option value="read" ${it.mode!=="write"?"selected":""}>read 读(输出在右)</option><option value="write" ${it.mode==="write"?"selected":""}>write 写(输入在左)</option></select></div>`;
+  if(it.type==="node") h+=`<div class="insp-row"><label>图标 icon</label><select id="iIcon">${Object.keys(NODE_LIB).map(k=>`<option value="${k}" ${it.icon===k?"selected":""}>${NODE_LIB[k]}</option>`).join("")}</select></div>`;
+  if(it.type==="structure"){
+    h+=`<div class="insp-row"><label>结构 subtype</label><select id="iSub">${["for","while","case","event","sequence"].map(k=>`<option value="${k}" ${it.subtype===k?"selected":""}>${k}</option>`).join("")}</select></div>
+        <div class="insp-row"><label>选择器/分支 selector（Case/Event）</label><input id="iSelector" value="${escHtml(it.selector||"")}"></div>`;
+  }
+  h+=`<div class="insp-grid"><div class="insp-row"><label>x</label><input id="iX" type="number" value="${it.x}"></div>
+      <div class="insp-row"><label>y</label><input id="iY" type="number" value="${it.y}"></div>
+      <div class="insp-row"><label>w</label><input id="iW" type="number" value="${sz.w}"></div>
+      <div class="insp-row"><label>h</label><input id="iH" type="number" value="${sz.h}"></div></div>`;
+  if(it.type==="structure") h+=`<div class="insp-row"><label>注释 comment</label><input id="iComment" value="${escHtml(it.comment||"")}"></div>`;
+  h+=`<button class="btn-danger" id="iDel">删除选中元素</button>`;
+  body.innerHTML=h;
+  const bind=(id,fn)=>{const e=document.getElementById(id); if(e) e.onchange=()=>{pushUndo();fn(e.value);render();renderInspector();};};
+  bind("iLabel",v=>{ if(it.type==="text") it.label=v; else it.label=v; });
+  bind("iValue",v=>it.value=v);
+  bind("iDtype",v=>it.dtype=v);
+  bind("iDir",v=>it.dir=v);
+  bind("iMode",v=>it.mode=v);
+  bind("iIcon",v=>{it.icon=v; if(!it.label||Object.values(NODE_LIB).includes(it.label)) it.label=NODE_LIB[v];});
+  bind("iSub",v=>it.subtype=v);
+  bind("iSelector",v=>it.selector=v);
+  bind("iX",v=>it.x=Number(v)||0);
+  bind("iY",v=>it.y=Number(v)||0);
+  bind("iW",v=>it.w=Number(v)||20);
+  bind("iH",v=>it.h=Number(v)||20);
+  bind("iComment",v=>it.comment=v);
+  bind("iSize",v=>it.size=Number(v)||12);
+  document.getElementById("iDel").onclick=()=>deleteSel();
+}
+function escHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ---------- editing actions ---------- */
+function deleteSel(){
+  if(!sel) return; pushUndo();
+  if(sel.kind==="item"){ scene.items=scene.items.filter(i=>i.id!==sel.id); scene.wires=scene.wires.filter(w=>{ const a=normEndpoint(w.from),b=normEndpoint(w.to); return a.item!==sel.id&&b.item!==sel.id; }); }
+  else if(sel.kind==="wire") scene.wires=scene.wires.filter(w=>w.id!==sel.id);
+  sel=null; renderAll();
+}
+function addItemToScene(item){
+  pushUndo();
+  if(!item.id) item.id=nextId(item.type==="structure"?"f":(item.type==="node"?"n":(item.type==="wire"?"w":(item.type==="global"?"g":"t"))));
+  if(item.type==="node"&&!item.label) item.label=NODE_LIB[item.icon]||item.icon;
+  if(item.x===undefined) item.x=60; if(item.y===undefined) item.y=60;
+  scene.items.push(item); sel={kind:"item",id:item.id}; renderAll(); return item;
+}
+function addWireObj(w){
+  if(!w.from||!w.to) return null;
+  const a=normEndpoint(w.from),b=normEndpoint(w.to);
+  if(a.item===b.item) return null;
+  pushUndo();
+  if(!w.id) w.id=nextId("w");
+  w.from=a; w.to=b; w.dtype=normDT(w.dtype||inferDtype(a,b));
+  scene.wires.push(w); sel={kind:"wire",id:w.id}; renderAll(); return w;
+}
+
+/* ---------- pointer interaction ---------- */
+function svgPoint(evt){
+  const r=svg.getBoundingClientRect();
+  return {x:(evt.clientX-r.left)/zoom,y:(evt.clientY-r.top)/zoom};
+}
+function onPointerDown(evt){
+  const t=evt.target;
+  if(mode==="connect"){
+    if(t.dataset && t.dataset.portItem){
+      pendingWire={item:t.dataset.portItem,port:t.dataset.portName};
+      evt.preventDefault();
+      return;
+    }
+  }
+  const itemEl=t.closest ? t.closest("[data-item]") : null;
+  if(itemEl && !(t.closest&&t.closest("[data-port-item]"))){
+    const id=itemEl.getAttribute("data-item"); const it=findItem(id); if(!it) return;
+    sel={kind:"item",id}; renderAll();
+    const p=svgPoint(evt);
+    drag={id,ox:p.x-it.x,oy:p.y-it.y,moved:false};
+    evt.preventDefault(); return;
+  }
+  const wireEl=t.closest ? t.closest("[data-wire]") : null;
+  if(wireEl){ sel={kind:"wire",id:wireEl.getAttribute("data-wire")}; renderAll(); return; }
+  sel=null; renderAll();
+}
+function onPointerMove(evt){
+  if(pendingWire){
+    const p=svgPoint(evt);
+    const ov=document.getElementById("layer-overlay"); if(!ov) return;
+    if(tempWireEl && tempWireEl.parentNode) tempWireEl.parentNode.removeChild(tempWireEl);
+    const it=findItem(pendingWire.item); const sp=it?portPos(it,pendingWire.port):p;
+    const col=DTX(it?it.dtype:"dbl").color;
+    tempWireEl=mk("line",{x1:sp.x,y1:sp.y,x2:p.x,y2:p.y,stroke:col,"stroke-width":2,"stroke-dasharray":"4 3","pointer-events":"none"},ov);
+    return;
+  }
+  if(drag){
+    const it=findItem(drag.id); if(!it) return;
+    const p=svgPoint(evt);
+    let nx=Math.round(p.x-drag.ox), ny=Math.round(p.y-drag.oy);
+    if(!evt.altKey){ nx=Math.round(nx/8)*8; ny=Math.round(ny/8)*8; }
+    if(nx!==it.x||ny!==it.y){
+      if(!drag.moved) pushUndo();
+      it.x=nx; it.y=ny; drag.moved=true; render();
+    }
+  }
+}
+function onPointerUp(evt){
+  if(pendingWire){
+    const t=evt.target;
+    if(t.dataset && t.dataset.portItem){
+      const to={item:t.dataset.portItem,port:t.dataset.portName};
+      if(to.item!==pendingWire.item){
+        const src=findItem(pendingWire.item), dst=findItem(to.item);
+        const d1=src?src.dtype:null, d2=dst?dst.dtype:null;
+        let dt=d1||d2||"dbl";
+        if(src&&dst&&src.type==="node"&&(src.icon==="equal"||src.icon==="and"||src.icon==="greater"||src.icon==="not_equal")) dt="bool";
+        addWireObj({from:pendingWire,to:to,dtype:dt});
+      }
+    }
+    pendingWire=null; if(tempWireEl&&tempWireEl.parentNode) tempWireEl.parentNode.removeChild(tempWireEl); tempWireEl=null; render();
+    return;
+  }
+  if(drag){ drag=null; renderAll(); }
+}
+
+/* ---------- toolbar / palette ---------- */
+const ADD_DEFS={
+  "struct:for":{type:"structure",subtype:"for",selector:"",x:0,y:0,w:460,h:220},
+  "struct:while":{type:"structure",subtype:"while",selector:"",x:0,y:0,w:460,h:220},
+  "struct:case":{type:"structure",subtype:"case",selector:"True",x:0,y:0,w:460,h:220},
+  "struct:event":{type:"structure",subtype:"event",selector:"事件分支",x:0,y:0,w:460,h:220},
+  "struct:sequence":{type:"structure",subtype:"sequence",selector:"",x:0,y:0,w:460,h:220},
+  "terminal:control":{type:"terminal",dir:"control",label:"控件输入",dtype:"string",w:100,h:38},
+  "terminal:indicator":{type:"terminal",dir:"indicator",label:"指示输出",dtype:"dbl",w:100,h:38},
+  "constant":{type:"constant",value:"0",dtype:"int"},
+  "global:read":{type:"global",mode:"read",label:"全局变量",dtype:"array2d_string",w:170,h:42},
+  "global:write":{type:"global",mode:"write",label:"全局变量",dtype:"array2d_string",w:170,h:42},
+  "text":{type:"text",label:"注释文字",size:12}
+};
+function addAtCenter(def){
+  const center=document.getElementById("center");
+  const x=Math.round((center.scrollLeft+center.clientWidth/2)/zoom-60);
+  const y=Math.round((center.scrollTop+center.clientHeight/2)/zoom-20);
+  const obj=JSON.parse(JSON.stringify(def));
+  obj.x=x; obj.y=y;
+  if(obj.type==="structure" && (obj.w||0)===0){ obj.w=460; obj.h=220; }
+  addItemToScene(obj);
+}
+function selectMode(m){ mode=m; document.getElementById("btnSelect").classList.toggle("on",m==="select"); document.getElementById("btnConnect").classList.toggle("on",m==="connect"); render(); }
+
+/* ---------- export / import / api ---------- */
+function cleanSvgString(){
+  const W=scene.width||1000,H=scene.height||620;
+  render();
+  const clone=svg.cloneNode(true);
+  clone.setAttribute("width",W); clone.setAttribute("height",H);
+  clone.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const ov=clone.querySelector("#layer-overlay"); if(ov) ov.remove();
+  clone.setAttribute("xmlns",SVGNS);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(clone);
+}
+function download(name,blob){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function exportSVGFile(name){ download((name||"diagram")+".svg",new Blob([cleanSvgString()],{type:"image/svg+xml;charset=utf-8"})); }
+function exportPNGFile(name,scale,cb){
+  scale=scale||2; const W=scene.width||1000,H=scene.height||620;
+  const svgStr=cleanSvgString(); const blob=new Blob([svgStr],{type:"image/svg+xml;charset=utf-8"});
+  const url=URL.createObjectURL(blob); const img=new Image();
+  img.onload=function(){
+    const cv=document.createElement("canvas"); cv.width=Math.round(W*scale); cv.height=Math.round(H*scale);
+    const ctx=cv.getContext("2d"); ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.drawImage(img,0,0,cv.width,cv.height);
+    URL.revokeObjectURL(url);
+    cv.toBlob(b=>{ if(cb) cb(cv); else download((name||"diagram")+".png",b); },"image/png");
+  };
+  img.onerror=function(){ URL.revokeObjectURL(url); if(cb) cb(null); };
+  img.src=url;
+}
+function setScene(sc){
+  if(typeof sc==="string") sc=JSON.parse(sc);
+  scene=Object.assign({version:"1.0",title:"",width:1000,height:620,items:[],wires:[]},JSON.parse(JSON.stringify(sc)));
+  scene.items.forEach(it=>{ if(!it.id) it.id=nextId("x"); });
+  scene.wires.forEach(w=>{ if(!w.id) w.id=nextId("w"); if(w.from) w.from=normEndpoint(w.from); if(w.to) w.to=normEndpoint(w.to); });
+  idSeq=Math.max(idSeq,1);
+  sel=null; undoStack=[]; redoStack=[]; renderAll();
+  window.dispatchEvent(new CustomEvent("lvblocks:change",{detail:{scene}}));
+}
+function getScene(){ return JSON.parse(JSON.stringify(scene)); }
+
+const API={
+  version:"1.0",
+  DT,NODE_LIB,NODE_PORTS,
+  getScene, setScene, load:setScene,
+  clear(){ setScene({version:"1.0",title:"",width:scene.width,height:scene.height,items:[],wires:[]}); },
+  add(item){ return addItemToScene(item); },
+  addWire(w){ return addWireObj(w); },
+  update(id,patch){ const it=findItem(id); if(!it) return null; pushUndo(); Object.assign(it,patch); render(); return it; },
+  remove(id){ sel={kind:"item",id}; deleteSel(); },
+  getPorts, listDtypes(){return Object.keys(DT);}, listIcons(){return Object.keys(NODE_LIB);},
+  render, exportSVG:cleanSvgString, exportSVGFile, exportPNGFile,
+  examples(){ return Object.keys(EXAMPLES); }, loadExample(name){ if(EXAMPLES[name]) setScene(JSON.parse(JSON.stringify(EXAMPLES[name]))); },
+  undo,redo,deleteSel
+};
+window.LVBlocks=API;
+
+/* ---------- examples (our transformed project diagrams) ---------- */
+const EXAMPLES={
+"界面索引刷新":{
+ version:"1.0",title:"界面索引刷新",width:960,height:420,items:[
+  {id:"t1",type:"terminal",dir:"control",label:"表_00 信号总表",dtype:"array2d_string",x:20,y:36,w:160,h:42},
+  {id:"f1",type:"structure",subtype:"for",x:205,y:85,w:440,h:235,comment:"For Loop 行 i（自动索引）"},
+  {id:"n1",type:"node",icon:"index_array",label:"Index Array",x:250,y:130},
+  {id:"c1",type:"constant",dtype:"int",value:"2",x:405,y:132},
+  {id:"n2",type:"node",icon:"index_array",label:"Index Array",x:250,y:225},
+  {id:"c2",type:"constant",dtype:"int",value:"6",x:405,y:228},
+  {id:"i1",type:"terminal",dir:"indicator",label:"实时_模拟量只读名称",dtype:"array_string",x:700,y:135,w:200,h:42},
+  {id:"i2",type:"terminal",dir:"indicator",label:"AImax数组",dtype:"array_string",x:700,y:228,w:200,h:42},
+  {id:"t2",type:"terminal",dir:"control",label:"实时_模拟量只读值",dtype:"array_dbl",x:20,y:350,w:160,h:42},
+  {id:"c0",type:"constant",dtype:"int",value:"0",x:220,y:348},
+  {id:"n3",type:"node",icon:"index_array",label:"Index Array",x:315,y:345},
+  {id:"i3",type:"terminal",dir:"indicator",label:"通道0当前值",dtype:"dbl",x:470,y:345,w:150,h:42}
+ ],wires:[
+  {from:["t1","value"],to:["n1","array"],dtype:"array2d_string"},
+  {from:["t1","value"],to:["n2","array"],dtype:"array2d_string"},
+  {from:["c1","value"],to:["n1","index"],dtype:"int"},
+  {from:["c2","value"],to:["n2","index"],dtype:"int"},
+  {from:["n1","element"],to:["i1","value"],dtype:"string"},
+  {from:["n2","element"],to:["i2","value"],dtype:"string"},
+  {from:["t2","value"],to:["n3","array"],dtype:"array_dbl"},
+  {from:["c0","value"],to:["n3","index"],dtype:"int"},
+  {from:["n3","element"],to:["i3","value"],dtype:"dbl"}
+ ]
+},
+"配置分区读取":{
+ version:"1.0",title:"配置分区读取",width:960,height:320,items:[
+  {id:"t1",type:"terminal",dir:"control",label:"配置_系统信息",dtype:"array2d_string",x:20,y:70,w:170,h:42},
+  {id:"f1",type:"structure",subtype:"for",x:225,y:65,w:430,h:195},
+  {id:"n1",type:"node",icon:"index_array",label:"Index Array",x:255,y:120},
+  {id:"c1",type:"constant",dtype:"int",value:"0",x:390,y:122},
+  {id:"n2",type:"node",icon:"index_array",label:"Index Array",x:255,y:200},
+  {id:"c2",type:"constant",dtype:"int",value:"1",x:390,y:202},
+  {id:"i1",type:"terminal",dir:"indicator",label:"键列表",dtype:"array_string",x:705,y:110,w:160,h:42},
+  {id:"i2",type:"terminal",dir:"indicator",label:"值列表",dtype:"array_string",x:705,y:200,w:160,h:42},
+  {id:"tx",type:"text",label:"行 = [键, 值]；Col 0 → 键，Col 1 → 值",x:230,y:285,size:12}
+ ],wires:[
+  {from:["t1","value"],to:["n1","array"],dtype:"array2d_string"},
+  {from:["t1","value"],to:["n2","array"],dtype:"array2d_string"},
+  {from:["c1","value"],to:["n1","index"],dtype:"int"},
+  {from:["c2","value"],to:["n2","index"],dtype:"int"},
+  {from:["n1","element"],to:["i1","value"],dtype:"string"},
+  {from:["n2","element"],to:["i2","value"],dtype:"string"}
+ ]
+},
+"用户登录校验":{
+ version:"1.0",title:"用户登录校验",width:960,height:460,items:[
+  {id:"u",type:"terminal",dir:"control",label:"用户名",dtype:"string",x:24,y:38,w:96,h:38},
+  {id:"p",type:"terminal",dir:"control",label:"密码",dtype:"string",x:24,y:100,w:96,h:38},
+  {id:"tab",type:"terminal",dir:"control",label:"表_01_用户管理",dtype:"array2d_string",x:14,y:335,w:165,h:44},
+  {id:"f1",type:"structure",subtype:"for",x:205,y:105,w:455,h:315},
+  {id:"c1",type:"constant",dtype:"int",value:"1",x:225,y:150},
+  {id:"c2",type:"constant",dtype:"int",value:"2",x:225,y:215},
+  {id:"c3",type:"constant",dtype:"int",value:"3",x:225,y:300},
+  {id:"n1",type:"node",icon:"index_array",label:"Index Array",x:300,y:145},
+  {id:"n2",type:"node",icon:"index_array",label:"Index Array",x:300,y:210},
+  {id:"n3",type:"node",icon:"index_array",label:"Index Array",x:300,y:295},
+  {id:"e1",type:"node",icon:"equal",label:"Equal?",x:420,y:145},
+  {id:"e2",type:"node",icon:"equal",label:"Equal?",x:420,y:225},
+  {id:"an",type:"node",icon:"and",label:"And",x:520,y:185},
+  {id:"o1",type:"terminal",dir:"indicator",label:"匹配结果",dtype:"array_bool",x:720,y:140,w:170,h:42},
+  {id:"o2",type:"terminal",dir:"indicator",label:"用户权限列",dtype:"array_string",x:720,y:285,w:170,h:42}
+ ],wires:[
+  {from:["u","value"],to:["e1","x"],dtype:"string"},
+  {from:["p","value"],to:["e2","x"],dtype:"string"},
+  {from:["tab","value"],to:["n1","array"],dtype:"array2d_string"},
+  {from:["tab","value"],to:["n2","array"],dtype:"array2d_string"},
+  {from:["tab","value"],to:["n3","array"],dtype:"array2d_string"},
+  {from:["c1","value"],to:["n1","index"],dtype:"int"},
+  {from:["c2","value"],to:["n2","index"],dtype:"int"},
+  {from:["c3","value"],to:["n3","index"],dtype:"int"},
+  {from:["n1","element"],to:["e1","y"],dtype:"string"},
+  {from:["n2","element"],to:["e2","y"],dtype:"string"},
+  {from:["e1","result"],to:["an","x"],dtype:"bool"},
+  {from:["e2","result"],to:["an","y"],dtype:"bool"},
+  {from:["an","result"],to:["o1","value"],dtype:"bool"},
+  {from:["n3","element"],to:["o2","value"],dtype:"string"}
+ ]
+},
+"界面刷新循环":{
+ version:"1.0",title:"界面刷新循环",width:960,height:430,items:[
+  {id:"v",type:"terminal",dir:"control",label:"实时_模拟量只读值",dtype:"array_dbl",x:20,y:48,w:165,h:42},
+  {id:"rw",type:"terminal",dir:"control",label:"实时_模拟量读写值",dtype:"array_dbl",x:20,y:142,w:165,h:42},
+  {id:"st",type:"terminal",dir:"control",label:"停止",dtype:"bool",x:20,y:236,w:96,h:38},
+  {id:"z",type:"constant",dtype:"int",value:"0",x:80,y:340},
+  {id:"f1",type:"structure",subtype:"while",x:225,y:35,w:310,h:340},
+  {id:"n1",type:"node",icon:"index_array",label:"Index Array",x:270,y:100},
+  {id:"n2",type:"node",icon:"replace_subset",label:"Replace Array Subset",x:385,y:95},
+  {id:"o1",type:"terminal",dir:"indicator",label:"通道0当前值",dtype:"dbl",x:605,y:95,w:150,h:42},
+  {id:"o2",type:"terminal",dir:"indicator",label:"写回数组",dtype:"array_dbl",x:605,y:215,w:150,h:42}
+ ],wires:[
+  {from:["v","value"],to:["n1","array"],dtype:"array_dbl"},
+  {from:["z","value"],to:["n1","index"],dtype:"int"},
+  {from:["z","value"],to:["n2","index"],dtype:"int"},
+  {from:["rw","value"],to:["n2","array"],dtype:"array_dbl"},
+  {from:["n1","element"],to:["n2","new element/subarray"],dtype:"dbl"},
+  {from:["n1","element"],to:["o1","value"],dtype:"dbl"},
+  {from:["n2","output array"],to:["o2","value"],dtype:"array_dbl"},
+  {from:["st","value"],to:["f1","stop"],dtype:"bool"}
+ ]
+}
+};
+
+/* ---------- init UI ---------- */
+function initUI(){
+  svg=document.getElementById("stage");
+  // node palette
+  const np=document.getElementById("nodePal");
+  Object.keys(NODE_LIB).forEach(k=>{
+    const b=document.createElement("button"); b.dataset.add="node:"+k;
+    b.innerHTML='<span class="g">'+(k==="equal"?"=":k==="and"?"∧":k==="property"?"⚙":k==="invoke"?"▶":k==="call_vi"?"VI":"ƒ")+'</span>'+NODE_LIB[k];
+    np.appendChild(b);
+  });
+  // example select
+  const selEx=document.getElementById("selExample");
+  Object.keys(EXAMPLES).forEach(n=>{ const o=document.createElement("option"); o.value=n; o.textContent=n+"（内置示例）"; selEx.appendChild(o); });
+  selEx.onchange=()=>{ if(selEx.value){ setScene(JSON.parse(JSON.stringify(EXAMPLES[selEx.value]))); selEx.value=""; } };
+  // palette clicks
+  document.getElementById("side").addEventListener("click",e=>{
+    const b=e.target.closest("button[data-add]"); if(!b) return;
+    const key=b.dataset.add;
+    if(key.startsWith("node:")) addItemToScene({type:"node",icon:key.slice(5),label:NODE_LIB[key.slice(5)],x:80,y:60});
+    else if(ADD_DEFS[key]) addAtCenter(ADD_DEFS[key]);
+  });
+  document.getElementById("btnSelect").onclick=()=>selectMode("select");
+  document.getElementById("btnConnect").onclick=()=>selectMode("connect");
+  document.getElementById("btnDelete").onclick=()=>deleteSel();
+  document.getElementById("btnUndo").onclick=undo; document.getElementById("btnRedo").onclick=redo;
+  document.getElementById("btnClear").onclick=()=>{ if(confirm("清空当前场景？")) setScene({version:"1.0",title:"",width:scene.width,height:scene.height,items:[],wires:[]}); };
+  document.getElementById("btnSaveJson").onclick=()=>download((scene.title||"scene")+".json",new Blob([JSON.stringify(getScene(),null,2)],{type:"application/json"}));
+  document.getElementById("btnExportSvg").onclick=()=>exportSVGFile(scene.title||"diagram");
+  document.getElementById("btnExportPng").onclick=()=>exportPNGFile(scene.title||"diagram",2);
+  document.getElementById("fileImport").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ setScene(JSON.parse(r.result)); }catch(err){ alert("JSON 解析失败："+err.message); } }; r.readAsText(f,"utf-8"); e.target.value=""; };
+  document.getElementById("selZoom").onchange=e=>{ zoom=parseFloat(e.target.value); render(); };
+  document.addEventListener("keydown",e=>{
+    const tag=(e.target.tagName||"").toLowerCase();
+    if(tag==="input"||tag==="textarea"||tag==="select") return;
+    if(e.key==="Delete"||e.key==="Backspace"){ deleteSel(); e.preventDefault(); }
+    else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){ e.shiftKey?redo():undo(); e.preventDefault(); }
+    else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){ redo(); e.preventDefault(); }
+    else if(e.key.toLowerCase()==="v"){ selectMode("select"); }
+    else if(e.key.toLowerCase()==="c"){ selectMode("connect"); }
+    else if(e.key==="Escape"){ pendingWire=null; sel=null; renderAll(); }
+  });
+  svg.addEventListener("pointerdown",onPointerDown);
+  window.addEventListener("pointermove",onPointerMove);
+  window.addEventListener("pointerup",onPointerUp);
+  svg.addEventListener("dblclick",e=>{
+    const itemEl=e.target.closest?e.target.closest("[data-item]"):null;
+    if(!itemEl) return;
+    const it=findItem(itemEl.getAttribute("data-item")); if(!it) return;
+    const cur=it.type==="constant"?(it.value!==undefined?it.value:""):(it.label||"");
+    const v=prompt("修改标签/值：",cur);
+    if(v!==null){ pushUndo(); if(it.type==="constant") it.value=v; else it.label=v; renderAll(); }
+  });
+  window.addEventListener("message",ev=>{
+    if(ev.data && ev.data.type==="lvblocks:load"){ try{ setScene(ev.data.scene); ev.source.postMessage({type:"lvblocks:loaded",ok:true},"*"); }catch(e){ ev.source.postMessage({type:"lvblocks:loaded",ok:false,error:String(e)},"*"); } }
+    if(ev.data && ev.data.type==="lvblocks:get"){ ev.source.postMessage({type:"lvblocks:scene",scene:getScene()},"*"); }
+  });
+  // load scene from injected / URL / storage
+  let initial=null;
+  if(window.__LV_SCENE__) initial=window.__LV_SCENE__;
+  else { const m=location.search.match(/[?&]scene=([^&]+)/); if(m){ try{ initial=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))); }catch(_){} } }
+  if(window.__LV_EXPORT__){ document.body.classList.add("export-mode"); document.getElementById("top").style.display="none"; document.getElementById("hint").style.display="none"; }
+  if(initial) setScene(initial); else setScene(JSON.parse(JSON.stringify(EXAMPLES["界面索引刷新"])));
+  window.dispatchEvent(new CustomEvent("lvblocks:ready",{detail:{api:API}}));
+}
+document.addEventListener("DOMContentLoaded",function(){
+  if(!document.getElementById("stage")) return;
+  initUI();
+});
+})();
+</script>
+</body>
+</html>

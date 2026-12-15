@@ -1,0 +1,314 @@
+{
+ "version": "1.0",
+ "title": "用户登录校验",
+ "width": 960,
+ "height": 460,
+ "items": [
+  {
+   "id": "u",
+   "type": "terminal",
+   "dir": "control",
+   "label": "用户名",
+   "dtype": "string",
+   "x": 24,
+   "y": 38,
+   "w": 96,
+   "h": 38
+  },
+  {
+   "id": "p",
+   "type": "terminal",
+   "dir": "control",
+   "label": "密码",
+   "dtype": "string",
+   "x": 24,
+   "y": 100,
+   "w": 96,
+   "h": 38
+  },
+  {
+   "id": "tab",
+   "type": "terminal",
+   "dir": "control",
+   "label": "表_01_用户管理",
+   "dtype": "array2d_string",
+   "x": 14,
+   "y": 335,
+   "w": 165,
+   "h": 44
+  },
+  {
+   "id": "f1",
+   "type": "structure",
+   "subtype": "for",
+   "x": 205,
+   "y": 105,
+   "w": 455,
+   "h": 315
+  },
+  {
+   "id": "c1",
+   "type": "constant",
+   "dtype": "int",
+   "value": "1",
+   "x": 225,
+   "y": 150
+  },
+  {
+   "id": "c2",
+   "type": "constant",
+   "dtype": "int",
+   "value": "2",
+   "x": 225,
+   "y": 215
+  },
+  {
+   "id": "c3",
+   "type": "constant",
+   "dtype": "int",
+   "value": "3",
+   "x": 225,
+   "y": 300
+  },
+  {
+   "id": "n1",
+   "type": "node",
+   "icon": "index_array",
+   "label": "Index Array",
+   "x": 300,
+   "y": 145
+  },
+  {
+   "id": "n2",
+   "type": "node",
+   "icon": "index_array",
+   "label": "Index Array",
+   "x": 300,
+   "y": 210
+  },
+  {
+   "id": "n3",
+   "type": "node",
+   "icon": "index_array",
+   "label": "Index Array",
+   "x": 300,
+   "y": 295
+  },
+  {
+   "id": "e1",
+   "type": "node",
+   "icon": "equal",
+   "label": "Equal?",
+   "x": 420,
+   "y": 145
+  },
+  {
+   "id": "e2",
+   "type": "node",
+   "icon": "equal",
+   "label": "Equal?",
+   "x": 420,
+   "y": 225
+  },
+  {
+   "id": "an",
+   "type": "node",
+   "icon": "and",
+   "label": "And",
+   "x": 520,
+   "y": 185
+  },
+  {
+   "id": "o1",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "匹配结果",
+   "dtype": "array_bool",
+   "x": 720,
+   "y": 140,
+   "w": 170,
+   "h": 42
+  },
+  {
+   "id": "o2",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "用户权限列",
+   "dtype": "array_string",
+   "x": 720,
+   "y": 285,
+   "w": 170,
+   "h": 42
+  }
+ ],
+ "wires": [
+  {
+   "from": {
+    "item": "u",
+    "port": "value"
+   },
+   "to": {
+    "item": "e1",
+    "port": "x"
+   },
+   "dtype": "string",
+   "id": "w25"
+  },
+  {
+   "from": {
+    "item": "p",
+    "port": "value"
+   },
+   "to": {
+    "item": "e2",
+    "port": "x"
+   },
+   "dtype": "string",
+   "id": "w26"
+  },
+  {
+   "from": {
+    "item": "tab",
+    "port": "value"
+   },
+   "to": {
+    "item": "n1",
+    "port": "array"
+   },
+   "dtype": "array2d_string",
+   "id": "w27"
+  },
+  {
+   "from": {
+    "item": "tab",
+    "port": "value"
+   },
+   "to": {
+    "item": "n2",
+    "port": "array"
+   },
+   "dtype": "array2d_string",
+   "id": "w28"
+  },
+  {
+   "from": {
+    "item": "tab",
+    "port": "value"
+   },
+   "to": {
+    "item": "n3",
+    "port": "array"
+   },
+   "dtype": "array2d_string",
+   "id": "w29"
+  },
+  {
+   "from": {
+    "item": "c1",
+    "port": "value"
+   },
+   "to": {
+    "item": "n1",
+    "port": "index"
+   },
+   "dtype": "int",
+   "id": "w30"
+  },
+  {
+   "from": {
+    "item": "c2",
+    "port": "value"
+   },
+   "to": {
+    "item": "n2",
+    "port": "index"
+   },
+   "dtype": "int",
+   "id": "w31"
+  },
+  {
+   "from": {
+    "item": "c3",
+    "port": "value"
+   },
+   "to": {
+    "item": "n3",
+    "port": "index"
+   },
+   "dtype": "int",
+   "id": "w32"
+  },
+  {
+   "from": {
+    "item": "n1",
+    "port": "element"
+   },
+   "to": {
+    "item": "e1",
+    "port": "y"
+   },
+   "dtype": "string",
+   "id": "w33"
+  },
+  {
+   "from": {
+    "item": "n2",
+    "port": "element"
+   },
+   "to": {
+    "item": "e2",
+    "port": "y"
+   },
+   "dtype": "string",
+   "id": "w34"
+  },
+  {
+   "from": {
+    "item": "e1",
+    "port": "result"
+   },
+   "to": {
+    "item": "an",
+    "port": "x"
+   },
+   "dtype": "bool",
+   "id": "w35"
+  },
+  {
+   "from": {
+    "item": "e2",
+    "port": "result"
+   },
+   "to": {
+    "item": "an",
+    "port": "y"
+   },
+   "dtype": "bool",
+   "id": "w36"
+  },
+  {
+   "from": {
+    "item": "an",
+    "port": "result"
+   },
+   "to": {
+    "item": "o1",
+    "port": "value"
+   },
+   "dtype": "bool",
+   "id": "w37"
+  },
+  {
+   "from": {
+    "item": "n3",
+    "port": "element"
+   },
+   "to": {
+    "item": "o2",
+    "port": "value"
+   },
+   "dtype": "string",
+   "id": "w38"
+  }
+ ]
+}

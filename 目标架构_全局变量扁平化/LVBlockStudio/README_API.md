@@ -1,0 +1,251 @@
+# LVBlockStudio · LabVIEW 风格程序框图绘制引擎 v1.0
+
+一个**独立、可离线运行**的 LabVIEW 风格程序框图绘制软件（单文件 HTML + JS，无外部依赖）。
+它不依赖 LabVIEW，也不生成 VI；只负责把“场景 JSON”画成 LabVIEW 2018 视觉规范的框图（PNG / SVG），
+并**预留了完整的程序化接口**，后续 AI 只需写 JSON 或调用 JS API / CLI 就能批量出图。
+
+---
+
+## 1. 目录
+
+```text
+LVBlockStudio/
+├─ lvblockstudio.html        # 绘制引擎 + 编辑器（双击打开即可用）
+├─ tools/lvblocks.py         # CLI：JSON → PNG / SVG（AI 批处理入口）
+├─ examples/
+│  ├─ 01_界面索引刷新.json
+│  ├─ 02_配置分区读取.json
+│  ├─ 03_用户登录校验.json
+│  └─ 04_界面刷新循环.json
+├─ exports/                  # CLI 实测导出的 PNG / SVG
+│  ├─ 01_界面索引刷新.png …
+│  └─ 04_界面刷新循环.svg
+└─ README_API.md             # 本文件：场景格式 / JS API / CLI / AI 接入
+```
+
+打开方式：直接双击 `lvblockstudio.html`（Edge / Chrome / Chromium，推荐 1920 宽屏）。
+
+---
+
+## 2. 界面怎么用
+
+- **左侧面板**：点按钮即添加元素 —— 结构（For/While/Case/Event/Flat Sequence）、端子、常量、全局变量（读/写）、节点（Index Array / Build Array / Replace Array Subset / Equal? / And / Property Node / Invoke Node / Read Key 等 27 个），文字注释。
+- **选择模式 (V)**：点选元素；拖动移动（8 px 网格对齐；按住 Alt 可 1 px 自由拖）；双击改标签/常量值；Delete 删除；右侧属性面板可改标签、数据类型、方向、坐标、宽高、结构类型/选择器/注释。
+- **连线模式 (C)**：所有元素的端口出现蓝色圆点；从一个端口拖到另一个端口即可连线（自动直角路由；数据类型默认由源元素推断）。
+- **连线属性**：点选一条连线，可改数据类型、起点/终点、自定义拐点 `points`、删除。
+- **撤销/重做**：Ctrl+Z / Ctrl+Y，工具栏按钮。
+- **文件**：载入示例、导入 JSON、导出 JSON、导出 SVG、导出 PNG(2x)、缩放 75%–200%。
+- **视觉规范（LabVIEW 2018）**：橙 DBL / 蓝整数 / 绿布尔 / 粉字符串 / 青路径 / 棕黄错误簇 / 紫引用；线宽 2 px 标量、3.6 px 一维数组、4.6 px 二维表；For Loop 左上蓝 `N` 左下蓝 `i`；While Loop `i` + 右下红色停止端子；Case/Event 浅青选择器标签；结构边框细灰；跨边框导线自动画隧道小方块；控件/指示器为彩色厚边+类型徽标的端子；节点为 30×30 图标瓦片+下方标签。
+
+---
+
+## 3. 场景 JSON 格式（AI 出图的主接口）
+
+一个场景 = 一张框图。**坐标为场景像素坐标（左上原点，x 向右，y 向下）**；元素平铺在 `items`，连线在 `wires`。
+
+```json
+{
+  "version": "1.0",
+  "title": "界面索引刷新",
+  "width": 960,
+  "height": 420,
+  "items": [ ... ],
+  "wires": [ ... ]
+}
+```
+
+### 3.1 元素 item 公共字段
+
+| 字段 | 说明 |
+|---|---|
+| `id` | 唯一 ID（省略时自动生成；连线用它引用） |
+| `type` | `terminal` / `constant` / `global` / `node` / `structure` / `text` |
+| `x`,`y` | 左上角坐标（`node` 为 30×30 图标瓦片左上；标签自动画在下方 y+42） |
+| `label` | 端子/节点/全局变量的显示文字（`constant` 用 `value`） |
+| `dtype` | 数据类型键，见 3.4（`node` 可带，用于属性显示/推断连线颜色；`constant/terminal/global` 必填） |
+
+### 3.2 各 type 专属字段
+
+**terminal（前面板端子）**
+```json
+{"id":"t1","type":"terminal","dir":"control","label":"表_00 信号总表","dtype":"array2d_string",
+ "x":20,"y":36,"w":160,"h":42}
+```
+- `dir`: `control`（控件/输入，端口在右，左侧有小三角）或 `indicator`（指示器/输出，端口在左）
+- `w,h` 可省略（按标签长度估算）；端口名固定 `value`。
+
+**constant（常量）**
+```json
+{"id":"c1","type":"constant","dtype":"int","value":"2","x":405,"y":132}
+```
+- `value` 可为字符串/数字；`w,h` 省略时自动按字符数。端口名 `value`，固定从右侧出。
+
+**global（全局变量节点）**
+```json
+{"id":"g1","type":"global","mode":"read","label":"配置_系统信息","dtype":"array2d_string","x":20,"y":150,"w":170,"h":42}
+```
+- `mode`: `read`（端口在右，输出）或 `write`（端口在左，输入，显示“写 · …”）
+- 橙色边框 + `G` 徽标；端口名 `value`。
+
+**node（函数 / 子VI 节点）**
+```json
+{"id":"n1","type":"node","icon":"index_array","label":"Index Array","x":250,"y":130}
+```
+- `icon` 见 3.5；`label` 默认取节点库中文/英文名，标签自动居中显示在瓦片下方。
+- 端口名由 icon 固定（可用 `LVBlocks.getPorts(item)` 或 3.5 表查询）。
+
+**structure（结构框）**
+```json
+{"id":"f1","type":"structure","subtype":"for","x":205,"y":85,"w":440,"h":235,
+ "comment":"For Loop 行 i（自动索引）"}
+```
+- `subtype`: `for` / `while` / `case` / `event` / `sequence`
+- `selector`: Case/Event 顶部的选择器文字（如 `"True"`、`"\"Idle\", Default"`、`"菜单选择"`）
+- `comment`: 结构框左上内部注释（可选，画在 N 右边）
+- For/While 提供端口：`while` 的 `stop` 端口（右下红圆，可接布尔停止线）；For/While 内部元素照常按场景坐标放置，跨结构边框的连线自动产生隧道方块。
+
+**text（文字注释）**
+```json
+{"id":"tx","type":"text","label":"列索引：0 ID · 1 用户名","x":40,"y":400,"size":12,"color":"#475569"}
+```
+- `label` 支持 `\n` 换行；`size` 默认 12。
+
+### 3.3 连线 wire 格式
+
+```json
+{"id":"w1","from":["t1","value"],"to":["n1","array"],"dtype":"array2d_string"}
+```
+- `from`/`to`：`[itemId, portName]` 或 `"itemId:portName"`；端点必须是元素 id + 3.5 表中的端口名。
+- `dtype`：决定导线颜色与粗细（见 3.4）；省略时按源/目标元素的 `dtype` 推断。
+- `points`（可选）：自定义正交拐点数组 `[[x,y],[x,y],...]`（覆盖自动路由；含端点）。自动路由为 LabVIEW 式直角折线：水平端口间取中值 x 走 Z 线，其余走 L 线。
+- 同一端口可连多条 wire（分支）；跨结构边框自动绘制隧道小方块（8×8 白底、线色描边）。
+- 节点多端口（如 `replace_subset` 有 `array/index/new element/subarray/output array`）必须写对端口名。
+
+### 3.4 数据类型 dtype
+
+| dtype | 含义 | 导线颜色 | 线宽 | 端子/常量填充 | 徽标 |
+|---|---|---|---|---|---|
+| `dbl` | DBL 浮点 | `#FF8C00` | 2 | `#FFFDD0` | 1.23 |
+| `int` | 整数 I32/U32 | `#0000FF` | 2 | `#DCEFFF` | # |
+| `bool` | 布尔 | `#008000` | 2 | `#DDFFDD` | TF |
+| `string` | 字符串 | `#FF00FF` | 2 | `#FFE2FF` | abc |
+| `path` | 路径 | `#008080` | 2 | `#D8FFFF` | path |
+| `err` / `cluster_error` | 错误簇（3 元素） | `#B06000` | 3 | `#FFF0C0` | err |
+| `ref` / `ref_vi` | 引用 / VI 引用 | `#007A3D` | 2.2 | `#D8FFE8` | ref / VI |
+| `array_dbl` | DBL 一维数组 | `#FF8C00` | 3.6 | `#FFFDD0` | [1.23] |
+| `array_int` | 整数一维数组 | `#0000FF` | 3.6 | `#DCEFFF` | [#] |
+| `array_bool` | 布尔一维数组 | `#008000` | 3.6 | `#DDFFDD` | [TF] |
+| `array_string` | 字符串一维数组 | `#FF00FF` | 3.6 | `#FFE2FF` | [abc] |
+| `array2d_string` | 二维字符串数组（表） | `#FF00FF` | 4.6 | `#FFE2FF` | [abc]² |
+| `variant` | Variant | `#B06000` | 2.4 | `#FFF0C0` | var |
+
+别名：`double/float→dbl`、`i32/u32/int32/uint32/integer→int`、`boolean→bool`、`str→string`、`array{double}→array_dbl`、`array{string}→array_string`、`array{bool}→array_bool`、`array2d/table→array2d_string`。未知值回退 `dbl`。
+
+### 3.5 节点 icon 与端口名
+
+| icon | 显示名 | 输入端口（side） | 输出端口 |
+|---|---|---|---|
+| `index_array` | Index Array | `array`(左.30) `index`(左.74) | `element` |
+| `build_array` | Build Array | `array`(左.30) `element`(左.72) | `appended array` |
+| `replace_subset` | Replace Array Subset | `array`(左.24) `index`(左.50) `new element/subarray`(左.78) | `output array` |
+| `search_1d` | Search 1D Array | `array`(左.32) `element`(左.72) | `index` |
+| `equal` / `not_equal` / `and` / `or` / `greater` / `add` / `select` | 比较/逻辑/算术 | `x`(左.32) `y`(左.72)（`select` 为 `t?`/`s?`/`f?`） | `result` |
+| `increment` | Increment | `x` | `x+1` |
+| `array_size` | Array Size | `array` | `size` |
+| `property` | Property Node | `reference`(左.32) | `value`(右.45) `error`(右.80) |
+| `invoke` | Invoke Node | `reference`(左.32) | `error` |
+| `call_vi` | Run VI / Call VI | `input` | `output` `error out` |
+| `read_key` | Read Key.vi | `config ref` `key` | `value` |
+| `open_config` | Open Config Data.vi | `path` | `config ref` |
+| `close_config` | Close Config Data.vi | `config ref` | `error out` |
+| `concat` | Concatenate Strings | `string` | `concatenated` |
+| `format` | Format Into String | `format` `value` | `result` |
+| `wait_ms` | Wait (ms) | `ms` | `timer` |
+| `build_waveform` | Build Waveform | `Y` `dt`(底.50) | `waveform` |
+| `unbundle` | Unbundle By Name | `input cluster` | `field` |
+
+端口说明：`side` 左/右/上/下，小数表示在线宽/高度方向的比例位置；节点瓦片固定 30×30，标签在 y+42。`getPorts(item)` 返回 `[{name,side,x,y}]`（场景坐标锚点）。
+
+---
+
+## 4. 程序化 API（`window.LVBlocks`）
+
+页面加载后 `window.LVBlocks` 可用；`window` 会派发 `lvblocks:ready` / `lvblocks:change` 事件。
+
+```js
+LVBlocks.version                      // "1.0"
+LVBlocks.getScene()                   // 返回当前场景 JSON 深拷贝
+LVBlocks.setScene(scene) / load(scene)// 载入 JSON 对象或字符串并重绘
+LVBlocks.clear()                      // 清空 items/wires
+LVBlocks.add(item)                    // 添加一个元素；自动生成 id 并选中 → 返回 item
+LVBlocks.addWire({from,to,dtype,points}) // 添加连线 → 返回 wire
+LVBlocks.update(id, patch)            // 修改元素属性并重绘（如 {label:"新标签", x:100}）
+LVBlocks.remove(id)                   // 删除元素及其所有连线
+LVBlocks.getPorts(itemOrId)           // 端口列表及锚点坐标
+LVBlocks.listDtypes() / listIcons()   // 可用类型 / 图标
+LVBlocks.examples()                   // 内置示例名数组
+LVBlocks.loadExample(name)            // 载入内置示例
+LVBlocks.exportSVG()                  // 返回含 XML 声明的完整 SVG 字符串
+LVBlocks.exportSVGFile(name)          // 浏览器下载 .svg
+LVBlocks.exportPNGFile(name, scale, cb) // 浏览器下载 PNG（scale=2 默认）
+LVBlocks.undo() / redo() / deleteSel()
+LVBlocks.DT / NODE_LIB / NODE_PORTS  // 元数据常量
+```
+
+**外部加载场景（三种方式）**
+1. 向页面注入全局：`window.__LV_SCENE__ = {…scene…}`（脚本在页面脚本前执行即可）。
+2. URL 参数：`lvblockstudio.html?scene=<base64(encodeURIComponent(JSON))>`。
+3. `window.postMessage`：
+```js
+iframe.contentWindow.postMessage({type:"lvblocks:load", scene}, "*");
+// 页面回发 → {type:"lvblocks:loaded", ok:true}
+// 查询 → {type:"lvblocks:get"} 回发 {type:"lvblocks:scene", scene}
+```
+
+**无头导出模式**：`window.__LV_EXPORT__ = true; window.__LV_SCENE__ = scene;`
+页面隐藏工具栏/侧栏/属性栏，仅 1:1 输出场景画布（CLI 即用此模式）。
+
+**典型 AI 用法**
+```js
+LVBlocks.clear();
+const t=LVBlocks.add({type:"terminal",dir:"control",label:"表_00 信号总表",dtype:"array2d_string",x:20,y:36,w:160,h:42});
+const f=LVBlocks.add({type:"structure",subtype:"for",x:205,y:85,w:440,h:235,comment:"For Loop 行 i"});
+const n=LVBlocks.add({type:"node",icon:"index_array",x:250,y:130});
+LVBlocks.addWire({from:[t.id,"value"],to:[n.id,"array"],dtype:"array2d_string"});
+console.log(LVBlocks.exportSVG());
+```
+
+---
+
+## 5. CLI（AI / 脚本批处理）
+
+```bash
+cd LVBlockStudio
+python tools/lvblocks.py examples/01_界面索引刷新.json exports/out.png --scale 2
+python tools/lvblocks.py examples/01_界面索引刷新.json exports/out.svg
+python tools/lvblocks.py --print-examples
+```
+- 自动寻找 Edge / Chrome；找不到时 `--browser <exe路径>`；自定义应用路径 `--app`。
+- PNG：无头打开 `lvblockstudio.html`（注入 `__LV_SCENE__` + `__LV_EXPORT__`），按场景 `width×height` × `--scale` 截图。
+- SVG：无头调用 `LVBlocks.exportSVG()` 提取完整 `<svg>` 标记（内嵌字体名，不含外链资源）。
+- 退出码 0 成功；输出文件即场景完整画布（白底，无编辑器 UI）。
+
+---
+
+## 6. AI 出图约定（建议写入新的系统提示）
+
+1. 只产出 `更新/完整 scene JSON`，不直接改 HTML。
+2. 先规划坐标：建议画布宽 960 / 高 240–460；端子放左/右，结构框包住内部元素；节点瓦片 30×30 + 标签 12 px 高，垂直间距 ≥ 60。
+3. 结构坐标先于内部元素：先 `structure`，再把 `node/constant` 放其内部并保持 `x,y` 落在框内（隧道自动生成）。
+4. 连线用 `[itemId, portName]`；端口名见 3.5；线型 `dtype` 与源元素一致；需要精确绕线时写 `points`。
+5. 每生成一版就 `python tools/lvblocks.py scene.json out.png` 并查看 PNG 自检：文字重叠、超出画布、端口未连。
+6. 命名规范：`表_00 信号总表` / `配置_*` / `实时_*` / `状态_*` / `控件引用`；全局变量用 `type:"global"`（读 `mode:"read"` / 写 `mode:"write"`）。
+7. 同一张模板图可代表多个模块；出图后在图外（HTML/文档）标注“本图代表的模块（VI 文件名）”即可（见 `改造后项目_程序框图` 的用法）。
+
+## 7. 当前边界
+
+- 这是**独立绘制的 LabVIEW 风格引擎**，不是 LabVIEW 本身；图标为 SVG 矢量近似（非 NI 原版位图），结构 chrome/线色/端子类型色/隧道/N-i 端子/选择器按 LabVIEW 2018 规范实现。
+- 不支持真实 LV 语义/编译/运行；不解析 `.vi`。
+- 结构内元素不随结构自动群组移动；需要整体移动时改坐标或后续扩展。
+- 不提供多帧 Case 的画页堆叠/翻页导出（只画当前选择器标签）；需要多帧可复制 scene 改 `selector` 出多张。
+- 如需新增节点图标/端口：在 `lvblockstudio.html` 的 `NODE_LIB`、`NODE_PORTS`、`glyph()` 增补，或通过 CSS/SVG 扩展（接口已稳定）。

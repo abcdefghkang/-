@@ -1,0 +1,164 @@
+{
+ "version": "1.0",
+ "title": "配置分区读取",
+ "width": 960,
+ "height": 320,
+ "items": [
+  {
+   "id": "t1",
+   "type": "terminal",
+   "dir": "control",
+   "label": "配置_系统信息",
+   "dtype": "array2d_string",
+   "x": 20,
+   "y": 70,
+   "w": 170,
+   "h": 42
+  },
+  {
+   "id": "f1",
+   "type": "structure",
+   "subtype": "for",
+   "x": 225,
+   "y": 65,
+   "w": 430,
+   "h": 195
+  },
+  {
+   "id": "n1",
+   "type": "node",
+   "icon": "index_array",
+   "label": "Index Array",
+   "x": 255,
+   "y": 120
+  },
+  {
+   "id": "c1",
+   "type": "constant",
+   "dtype": "int",
+   "value": "0",
+   "x": 390,
+   "y": 122
+  },
+  {
+   "id": "n2",
+   "type": "node",
+   "icon": "index_array",
+   "label": "Index Array",
+   "x": 255,
+   "y": 200
+  },
+  {
+   "id": "c2",
+   "type": "constant",
+   "dtype": "int",
+   "value": "1",
+   "x": 390,
+   "y": 202
+  },
+  {
+   "id": "i1",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "键列表",
+   "dtype": "array_string",
+   "x": 705,
+   "y": 110,
+   "w": 160,
+   "h": 42
+  },
+  {
+   "id": "i2",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "值列表",
+   "dtype": "array_string",
+   "x": 705,
+   "y": 200,
+   "w": 160,
+   "h": 42
+  },
+  {
+   "id": "tx",
+   "type": "text",
+   "label": "行 = [键, 值]；Col 0 → 键，Col 1 → 值",
+   "x": 230,
+   "y": 285,
+   "size": 12
+  }
+ ],
+ "wires": [
+  {
+   "from": {
+    "item": "t1",
+    "port": "value"
+   },
+   "to": {
+    "item": "n1",
+    "port": "array"
+   },
+   "dtype": "array2d_string",
+   "id": "w19"
+  },
+  {
+   "from": {
+    "item": "t1",
+    "port": "value"
+   },
+   "to": {
+    "item": "n2",
+    "port": "array"
+   },
+   "dtype": "array2d_string",
+   "id": "w20"
+  },
+  {
+   "from": {
+    "item": "c1",
+    "port": "value"
+   },
+   "to": {
+    "item": "n1",
+    "port": "index"
+   },
+   "dtype": "int",
+   "id": "w21"
+  },
+  {
+   "from": {
+    "item": "c2",
+    "port": "value"
+   },
+   "to": {
+    "item": "n2",
+    "port": "index"
+   },
+   "dtype": "int",
+   "id": "w22"
+  },
+  {
+   "from": {
+    "item": "n1",
+    "port": "element"
+   },
+   "to": {
+    "item": "i1",
+    "port": "value"
+   },
+   "dtype": "string",
+   "id": "w23"
+  },
+  {
+   "from": {
+    "item": "n2",
+    "port": "element"
+   },
+   "to": {
+    "item": "i2",
+    "port": "value"
+   },
+   "dtype": "string",
+   "id": "w24"
+  }
+ ]
+}

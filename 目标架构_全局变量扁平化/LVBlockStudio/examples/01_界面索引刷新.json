@@ -1,0 +1,231 @@
+{
+ "version": "1.0",
+ "title": "界面索引刷新",
+ "width": 960,
+ "height": 420,
+ "items": [
+  {
+   "id": "t1",
+   "type": "terminal",
+   "dir": "control",
+   "label": "表_00 信号总表",
+   "dtype": "array2d_string",
+   "x": 20,
+   "y": 36,
+   "w": 160,
+   "h": 42
+  },
+  {
+   "id": "f1",
+   "type": "structure",
+   "subtype": "for",
+   "x": 205,
+   "y": 85,
+   "w": 440,
+   "h": 235,
+   "comment": "For Loop 行 i（自动索引）"
+  },
+  {
+   "id": "n1",
+   "type": "node",
+   "icon": "index_array",
+   "label": "Index Array",
+   "x": 250,
+   "y": 130
+  },
+  {
+   "id": "c1",
+   "type": "constant",
+   "dtype": "int",
+   "value": "2",
+   "x": 405,
+   "y": 132
+  },
+  {
+   "id": "n2",
+   "type": "node",
+   "icon": "index_array",
+   "label": "Index Array",
+   "x": 250,
+   "y": 225
+  },
+  {
+   "id": "c2",
+   "type": "constant",
+   "dtype": "int",
+   "value": "6",
+   "x": 405,
+   "y": 228
+  },
+  {
+   "id": "i1",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "实时_模拟量只读名称",
+   "dtype": "array_string",
+   "x": 700,
+   "y": 135,
+   "w": 200,
+   "h": 42
+  },
+  {
+   "id": "i2",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "AImax数组",
+   "dtype": "array_string",
+   "x": 700,
+   "y": 228,
+   "w": 200,
+   "h": 42
+  },
+  {
+   "id": "t2",
+   "type": "terminal",
+   "dir": "control",
+   "label": "实时_模拟量只读值",
+   "dtype": "array_dbl",
+   "x": 20,
+   "y": 350,
+   "w": 160,
+   "h": 42
+  },
+  {
+   "id": "c0",
+   "type": "constant",
+   "dtype": "int",
+   "value": "0",
+   "x": 220,
+   "y": 348
+  },
+  {
+   "id": "n3",
+   "type": "node",
+   "icon": "index_array",
+   "label": "Index Array",
+   "x": 315,
+   "y": 345
+  },
+  {
+   "id": "i3",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "通道0当前值",
+   "dtype": "dbl",
+   "x": 470,
+   "y": 345,
+   "w": 150,
+   "h": 42
+  }
+ ],
+ "wires": [
+  {
+   "from": {
+    "item": "t1",
+    "port": "value"
+   },
+   "to": {
+    "item": "n1",
+    "port": "array"
+   },
+   "dtype": "array2d_string",
+   "id": "w10"
+  },
+  {
+   "from": {
+    "item": "t1",
+    "port": "value"
+   },
+   "to": {
+    "item": "n2",
+    "port": "array"
+   },
+   "dtype": "array2d_string",
+   "id": "w11"
+  },
+  {
+   "from": {
+    "item": "c1",
+    "port": "value"
+   },
+   "to": {
+    "item": "n1",
+    "port": "index"
+   },
+   "dtype": "int",
+   "id": "w12"
+  },
+  {
+   "from": {
+    "item": "c2",
+    "port": "value"
+   },
+   "to": {
+    "item": "n2",
+    "port": "index"
+   },
+   "dtype": "int",
+   "id": "w13"
+  },
+  {
+   "from": {
+    "item": "n1",
+    "port": "element"
+   },
+   "to": {
+    "item": "i1",
+    "port": "value"
+   },
+   "dtype": "string",
+   "id": "w14"
+  },
+  {
+   "from": {
+    "item": "n2",
+    "port": "element"
+   },
+   "to": {
+    "item": "i2",
+    "port": "value"
+   },
+   "dtype": "string",
+   "id": "w15"
+  },
+  {
+   "from": {
+    "item": "t2",
+    "port": "value"
+   },
+   "to": {
+    "item": "n3",
+    "port": "array"
+   },
+   "dtype": "array_dbl",
+   "id": "w16"
+  },
+  {
+   "from": {
+    "item": "c0",
+    "port": "value"
+   },
+   "to": {
+    "item": "n3",
+    "port": "index"
+   },
+   "dtype": "int",
+   "id": "w17"
+  },
+  {
+   "from": {
+    "item": "n3",
+    "port": "element"
+   },
+   "to": {
+    "item": "i3",
+    "port": "value"
+   },
+   "dtype": "dbl",
+   "id": "w18"
+  }
+ ]
+}
