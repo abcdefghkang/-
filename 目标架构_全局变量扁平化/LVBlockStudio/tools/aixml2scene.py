@@ -322,9 +322,9 @@ class Converter:
         if len(disp) > 34:
             disp = disp[:32] + "…"
         iid = self.nid("c")
-        w = max(34, int(round(tw(disp, 12.0) * 1.08 + 26)))
+        w = max(30, int(round(tw(disp, 10.0) + 16)))
         item = {"id": iid, "type": "constant", "dtype": dtype, "value": val, "display": disp,
-                "label": pretty_port(name), "x": 0, "y": 0, "w": w, "h": 24}
+                "label": pretty_port(name), "x": 0, "y": 0, "w": w, "h": 20}
         if len(val) > 28 or (val.startswith("[") and len(val) > 34):
             item["tip"] = name + " = " + val if name else val
         self.add_item(item, container)
@@ -338,9 +338,9 @@ class Converter:
         typ = dec(c.attrib.get("type", ""))
         dtype = map_dtype(typ)
         iid = self.nid("t")
-        w = max(70, min(230, int(round(tw(name, 12) + 62))))
+        w = max(52, min(150, int(round(tw(name, 10.5) + 30))))
         item = {"id": iid, "type": "terminal", "dir": direction, "label": name, "dtype": dtype,
-                "x": 0, "y": 0, "w": w, "h": 38}
+                "x": 0, "y": 0, "w": w, "h": 24}
         self.add_item(item, container)
         self.port_dtype[(iid, "value")] = dtype
         for (port, sig) in parse_pairs(self.attrib_plain(c, "inputs")):
@@ -370,9 +370,9 @@ class Converter:
         outs = [(p, s) for (p, s) in parse_pairs(self.attrib_plain(c, "outputs")) if s]
         mode = "write" if (ins and not outs) else ("read" if (outs and not ins) else "write")
         iid = self.nid("g")
-        w = max(110, min(230, int(round(tw(elem, 12) + 62))))
+        w = max(90, min(160, int(round(tw(elem, 10.5) + 30))))
         item = {"id": iid, "type": "global", "mode": mode, "label": elem, "dtype": "bool",
-                "x": 0, "y": 0, "w": w, "h": 42}
+                "x": 0, "y": 0, "w": w, "h": 26}
         self.add_item(item, container)
         if mode == "write":
             for (port, sig) in ins:
@@ -416,7 +416,7 @@ class Converter:
         iid = self.nid("n")
         glyph, gsize = GLYPH.get(name, ("ƒ", 15))
         label = name or "Node"
-        w, h = 30, 30
+        w, h = 28, 28
         if name == "Static VI Reference" and target:
             label = "Static VI Reference\n" + target
         elif name == "Invoke Node" and target:
@@ -518,11 +518,11 @@ class Converter:
                 return (w, h)
             lines = [l for l in str(it.get("label", "")).split("\n") if l != ""] if it.get("label") else []
             lw = max([tw(l, 10.8) for l in lines] + [0])
-            return (max(w, int(round(lw)) + 8), h + (14 * len(lines) + 8 if lines else 0))
+            return (max(w, int(round(lw)) + 6), h + (12 * len(lines) + 6 if lines else 0))
         if t == "constant":
             return (it.get("w", 30), it.get("h", 24))
         if t in ("terminal", "global"):
-            return (it.get("w", 120), it.get("h", 40))
+            return (it.get("w", 80), it.get("h", 24))
         return (it.get("w", 40), it.get("h", 20))
 
     # ---------------- layout
@@ -570,7 +570,7 @@ class Converter:
             self.layout_root(kids)
             return
 
-        self.arrange(cid, kids, ROW_GAP=16, COL_GAP=48, pad_top=0)
+        self.arrange(cid, kids, ROW_GAP=12, COL_GAP=40, pad_top=0)
 
         # container bbox
         if kids:
@@ -713,7 +713,7 @@ class Converter:
         main_w = main_h = 0
         if main:
             self.local["__rootmain__"] = {}
-            self.arrange("__rootmain__", main, ROW_GAP=20, COL_GAP=48)
+            self.arrange("__rootmain__", main, ROW_GAP=14, COL_GAP=40)
             loc = self.local["__rootmain__"]
             for k in main:
                 self.local["root"][k] = loc[k]

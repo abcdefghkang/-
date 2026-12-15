@@ -108,20 +108,20 @@ const SVGNS="http://www.w3.org/2000/svg";
 const FONT="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif";
 
 const DT={
-  dbl:{label:"DBL 浮点",color:"#FF8C00",fill:"#FFFDD0",badge:"1.23",wire:2},
-  int:{label:"整数 I32/U32",color:"#0000FF",fill:"#DCEFFF",badge:"#",wire:2},
-  bool:{label:"布尔 Boolean",color:"#008000",fill:"#DDFFDD",badge:"TF",wire:2},
-  string:{label:"字符串 String",color:"#FF00FF",fill:"#FFE2FF",badge:"abc",wire:2},
-  path:{label:"路径 Path",color:"#008080",fill:"#D8FFFF",badge:"path",wire:2},
-  err:{label:"错误簇 Error",color:"#B06000",fill:"#FFF0C0",badge:"err",wire:3},
-  ref:{label:"引用 Refnum",color:"#007A3D",fill:"#D8FFE8",badge:"ref",wire:2.2},
-  ref_vi:{label:"VI 引用",color:"#007A3D",fill:"#D8FFE8",badge:"VI",wire:2.2},
-  array_dbl:{label:"DBL 数组 [1D]",color:"#FF8C00",fill:"#FFFDD0",badge:"[1.23]",wire:3.6},
-  array_int:{label:"整数数组 [1D]",color:"#0000FF",fill:"#DCEFFF",badge:"[#]",wire:3.6},
-  array_bool:{label:"布尔数组 [1D]",color:"#008000",fill:"#DDFFDD",badge:"[TF]",wire:3.6},
-  array_string:{label:"字符串数组 [1D]",color:"#FF00FF",fill:"#FFE2FF",badge:"[abc]",wire:3.6},
-  array2d_string:{label:"2D 字符串数组（表）",color:"#FF00FF",fill:"#FFE2FF",badge:"[abc]²",wire:4.6},
-  cluster_error:{label:"错误簇 (3 元素)",color:"#B06000",fill:"#FFF0C0",badge:"err",wire:3},
+  dbl:{label:"DBL 浮点",color:"#FF8C00",fill:"#FFFDD0",badge:"1.23",wire:1.5},
+  int:{label:"整数 I32/U32",color:"#0000FF",fill:"#DCEFFF",badge:"#",wire:1.5},
+  bool:{label:"布尔 Boolean",color:"#008000",fill:"#DDFFDD",badge:"TF",wire:1.5},
+  string:{label:"字符串 String",color:"#FF00FF",fill:"#FFE2FF",badge:"abc",wire:1.5},
+  path:{label:"路径 Path",color:"#008080",fill:"#D8FFFF",badge:"pth",wire:1.5},
+  err:{label:"错误簇 Error",color:"#B06000",fill:"#FFF0C0",badge:"err",wire:2.2},
+  ref:{label:"引用 Refnum",color:"#007A3D",fill:"#D8FFE8",badge:"ref",wire:1.6},
+  ref_vi:{label:"VI 引用",color:"#007A3D",fill:"#D8FFE8",badge:"VI",wire:1.6},
+  array_dbl:{label:"DBL 数组 [1D]",color:"#FF8C00",fill:"#FFFDD0",badge:"[1.2]",wire:2.8},
+  array_int:{label:"整数数组 [1D]",color:"#0000FF",fill:"#DCEFFF",badge:"[#]",wire:2.8},
+  array_bool:{label:"布尔数组 [1D]",color:"#008000",fill:"#DDFFDD",badge:"[TF]",wire:2.8},
+  array_string:{label:"字符串数组 [1D]",color:"#FF00FF",fill:"#FFE2FF",badge:"[a]",wire:2.8},
+  array2d_string:{label:"2D 字符串数组（表）",color:"#FF00FF",fill:"#FFE2FF",badge:"[a]²",wire:3.4},
+  cluster_error:{label:"错误簇 (3 元素)",color:"#B06000",fill:"#FFF0C0",badge:"err",wire:2.2},
   variant:{label:"Variant",color:"#B06000",fill:"#FFF0C0",badge:"var",wire:2.4}
 };
 const ALIAS={double:"dbl",float:"dbl",i32:"int",u32:"int",int32:"int",uint32:"int",integer:"int",boolean:"bool",str:"string",array_double:"array_dbl","array{string}":"array_string","array{bool}":"array_bool","array{int32}":"array_int",array2d:"array2d_string",table:"array2d_string"};
@@ -217,8 +217,8 @@ function constText(it){ return String(it.display!==undefined?it.display:(it.valu
 function nodeLabelLines(it){ if(it.type!=="node"||it.labelBelow===false) return []; return String(it.label||"").split("\n"); }
 function itemSize(it){
   if(it.type==="node") return {w:it.w||30,h:it.h||30};
-  if(it.type==="constant"){ const lines=constText(it).split("\n"); const maxc=Math.max.apply(null,lines.map(l=>l.length)); const w=it.w||Math.max(28,Math.round(maxc*8+16)); return {w:w,h:it.h||Math.max(24,lines.length*16+10)}; }
-  if(it.type==="terminal"||it.type==="global"){ const w=it.w||Math.max(70,Math.round(String(it.label||"").length*13+46)); return {w:w,h:it.h||38}; }
+  if(it.type==="constant"){ const lines=constText(it).split("\n"); const maxc=Math.max.apply(null,lines.map(l=>l.length)); const w=it.w||Math.max(26,Math.round(maxc*6.6+14)); return {w:w,h:it.h||Math.max(20,lines.length*14+8)}; }
+  if(it.type==="terminal"||it.type==="global"){ const w=it.w||Math.max(52,Math.round(String(it.label||"").length*8+28)); return {w:w,h:it.h||24}; }
   if(it.type==="structure") return {w:it.w||400,h:it.h||220};
   if(it.type==="text") return {w:it.w||Math.max(40,it.label.length*13),h:it.h||18};
   return {w:it.w||120,h:it.h||40};
@@ -346,7 +346,7 @@ function renderStructure(g,it){
   const grp=mk("g",{"data-item":it.id,class:"item struct"},g);
   const sub=it.subtype||"for";
   mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"#ffffff",stroke:"#ffffff","stroke-width":0},grp);
-  const usedSkin=drawRealSkin(grp,it,sub);
+  const usedSkin=(it.skin===true || scene.skins===true) && drawRealSkin(grp,it,sub);
   if(!usedSkin){
     if(sub==="sequence"){
       mk("rect",{x:it.x-2,y:it.y-2,width:w+4,height:h+4,rx:1,fill:"none",stroke:"#6b7280","stroke-width":1.3},grp);
@@ -425,7 +425,7 @@ function renderNode(g,it){
   } else if(label){
     const lines=String(label).split("\n");
     lines.forEach((ln,i)=>{
-      elText(grp,x+w/2,y+h+12+i*14,String(ln),{size:(String(ln).length>14?10.2:11.2),fill:"#111827"});
+      elText(grp,x+w/2,y+h+11+i*12,String(ln),{size:(String(ln).length>14?8.8:9.8),fill:"#111827"});
     });
   }
   if(sel&&sel.kind==="item"&&sel.id===it.id){
@@ -438,15 +438,15 @@ function renderTerminal(g,it){
   const grp=mk("g",{"data-item":it.id,class:"item terminal"},g);
   mk("rect",{x:it.x,y:it.y,width:sz.w,height:sz.h,rx:2,fill:it.dir==="control"?dt.fill:"#ffffff",stroke:dt.color,"stroke-width":2.2},grp);
   const label=String(it.label||"");
-  const bw=Math.min(58,Math.round(dt.badge.length*6.8+12));
+  const bw=Math.min(34,Math.round(dt.badge.length*4.6+9));
   if(it.dir==="control"){
     mk("path",{d:`M ${it.x} ${it.y} L ${it.x+6} ${it.y+sz.h/2} L ${it.x} ${it.y+sz.h} Z`,fill:dt.color},grp);
   }
   const maxW=sz.w-bw-16;
-  const fs=Math.min(13,Math.max(10,Math.floor(maxW/Math.max(4,label.length*0.95))));
-  elText(grp,it.x+sz.w/2-bw/2+3,it.y+sz.h/2+0.5,truncLabel(label,maxW,fs),{size:fs,weight:"600",fill:"#111827"});
-  mk("rect",{x:it.x+sz.w-bw-5,y:it.y+sz.h/2-8,width:bw,height:16,rx:1.5,fill:"#ffffff",stroke:dt.color,"stroke-width":1},grp);
-  elText(grp,it.x+sz.w-bw/2-5,it.y+sz.h/2+0.3,truncLabel(dt.badge,bw-4,8),{size:8,weight:"600",fill:dt.color});
+  const fs=Math.min(10.5,Math.max(8,Math.floor(maxW/Math.max(4,label.length*0.9))));
+  elText(grp,it.x+sz.w/2-bw/2+2,it.y+sz.h/2+0.3,truncLabel(label,maxW,fs),{size:fs,weight:"600",fill:"#111827"});
+  mk("rect",{x:it.x+sz.w-bw-4,y:it.y+sz.h/2-6,width:bw,height:12,rx:1,fill:"#ffffff",stroke:dt.color,"stroke-width":0.9},grp);
+  elText(grp,it.x+sz.w-bw/2-4,it.y+sz.h/2+0.2,truncLabel(dt.badge,bw-3,7.5),{size:7.5,weight:"600",fill:dt.color});
   if(sel&&sel.kind==="item"&&sel.id===it.id) mk("rect",{x:it.x-4,y:it.y-4,width:sz.w+8,height:sz.h+8,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
   return grp;
 }
@@ -456,7 +456,7 @@ function renderConstant(g,it){
   mk("rect",{x:it.x,y:it.y,width:sz.w,height:sz.h,rx:1.5,fill:"#ffffff",stroke:dt.color,"stroke-width":1.5},grp);
   const lines=constText(it).split("\n"), lh=16;
   const y0=it.y+sz.h/2+0.5-(lines.length-1)*lh/2;
-  lines.forEach((ln,i)=>elText(grp,it.x+sz.w/2,y0+i*lh,ln,{size:it.fs||11.5,weight:"600",fill:dt.color}));
+  lines.forEach((ln,i)=>elText(grp,it.x+sz.w/2,y0+i*lh,ln,{size:it.fs||10,weight:"600",fill:dt.color}));
   if(it.tip) { const tt=mk("title",{},grp); tt.textContent=String(it.tip); }
   if(sel&&sel.kind==="item"&&sel.id===it.id) mk("rect",{x:it.x-4,y:it.y-4,width:sz.w+8,height:sz.h+8,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
   return grp;
@@ -468,8 +468,8 @@ function renderGlobal(g,it){
   mk("rect",{x:it.x+4,y:it.y+sz.h/2-8,width:16,height:16,rx:1.5,fill:"#E8590C"},grp);
   elText(grp,it.x+12,it.y+sz.h/2+0.2,"G",{size:9.5,weight:"700",fill:"#fff"});
   const txt=String(it.label||"全局变量");
-  elText(grp,it.x+22+(sz.w-26)/2,it.y+sz.h/2-6,truncLabel(txt,sz.w-28,12),{size:12,weight:"600",fill:"#7c2d12"});
-  elText(grp,it.x+22+(sz.w-26)/2,it.y+sz.h/2+8,(it.mode==="write"?"写 · ":"读 · ")+dt.label,{size:8.8,fill:"#b45309"});
+  elText(grp,it.x+22+(sz.w-26)/2,it.y+sz.h/2-6,truncLabel(txt,sz.w-28,10),{size:10,weight:"600",fill:"#7c2d12"});
+  elText(grp,it.x+22+(sz.w-26)/2,it.y+sz.h/2+8,(it.mode==="write"?"写 · ":"读 · ")+dt.label,{size:7.5,fill:"#b45309"});
   if(sel&&sel.kind==="item"&&sel.id===it.id) mk("rect",{x:it.x-4,y:it.y-4,width:sz.w+8,height:sz.h+8,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
   return grp;
 }
@@ -732,11 +732,11 @@ const ADD_DEFS={
   "struct:event":{type:"structure",subtype:"event",selector:"事件分支",x:0,y:0,w:460,h:220},
   "struct:sequence":{type:"structure",subtype:"sequence",selector:"",x:0,y:0,w:460,h:220},
   "struct:timed":{type:"structure",subtype:"timed",selector:"",x:0,y:0,w:460,h:220},
-  "terminal:control":{type:"terminal",dir:"control",label:"控件输入",dtype:"string",w:100,h:38},
-  "terminal:indicator":{type:"terminal",dir:"indicator",label:"指示输出",dtype:"dbl",w:100,h:38},
+  "terminal:control":{type:"terminal",dir:"control",label:"控件输入",dtype:"string",w:68,h:38},
+  "terminal:indicator":{type:"terminal",dir:"indicator",label:"指示输出",dtype:"dbl",w:68,h:38},
   "constant":{type:"constant",value:"0",dtype:"int"},
-  "global:read":{type:"global",mode:"read",label:"全局变量",dtype:"array2d_string",w:170,h:42},
-  "global:write":{type:"global",mode:"write",label:"全局变量",dtype:"array2d_string",w:170,h:42},
+  "global:read":{type:"global",mode:"read",label:"全局变量",dtype:"array2d_string",w:115,h:42},
+  "global:write":{type:"global",mode:"write",label:"全局变量",dtype:"array2d_string",w:115,h:42},
   "text":{type:"text",label:"注释文字",size:12}
 };
 function addAtCenter(def){
@@ -810,18 +810,18 @@ window.LVBlocks=API;
 const EXAMPLES={
 "界面索引刷新":{
  version:"1.0",title:"界面索引刷新",width:960,height:420,items:[
-  {id:"t1",type:"terminal",dir:"control",label:"表_00 信号总表",dtype:"array2d_string",x:20,y:36,w:160,h:42},
+  {id:"t1",type:"terminal",dir:"control",label:"表_00 信号总表",dtype:"array2d_string",x:20,y:36,w:108,h:42},
   {id:"f1",type:"structure",subtype:"for",x:205,y:85,w:440,h:235,comment:"For Loop 行 i（自动索引）"},
   {id:"n1",type:"node",icon:"index_array",label:"Index Array",x:250,y:130},
   {id:"c1",type:"constant",dtype:"int",value:"2",x:405,y:132},
   {id:"n2",type:"node",icon:"index_array",label:"Index Array",x:250,y:225},
   {id:"c2",type:"constant",dtype:"int",value:"6",x:405,y:228},
-  {id:"i1",type:"terminal",dir:"indicator",label:"实时_模拟量只读名称",dtype:"array_string",x:700,y:135,w:200,h:42},
-  {id:"i2",type:"terminal",dir:"indicator",label:"AImax数组",dtype:"array_string",x:700,y:228,w:200,h:42},
-  {id:"t2",type:"terminal",dir:"control",label:"实时_模拟量只读值",dtype:"array_dbl",x:20,y:350,w:160,h:42},
+  {id:"i1",type:"terminal",dir:"indicator",label:"实时_模拟量只读名称",dtype:"array_string",x:700,y:135,w:136,h:42},
+  {id:"i2",type:"terminal",dir:"indicator",label:"AImax数组",dtype:"array_string",x:700,y:228,w:136,h:42},
+  {id:"t2",type:"terminal",dir:"control",label:"实时_模拟量只读值",dtype:"array_dbl",x:20,y:350,w:108,h:42},
   {id:"c0",type:"constant",dtype:"int",value:"0",x:220,y:348},
   {id:"n3",type:"node",icon:"index_array",label:"Index Array",x:315,y:345},
-  {id:"i3",type:"terminal",dir:"indicator",label:"通道0当前值",dtype:"dbl",x:470,y:345,w:150,h:42}
+  {id:"i3",type:"terminal",dir:"indicator",label:"通道0当前值",dtype:"dbl",x:470,y:345,w:102,h:42}
  ],wires:[
   {from:["t1","value"],to:["n1","array"],dtype:"array2d_string"},
   {from:["t1","value"],to:["n2","array"],dtype:"array2d_string"},
@@ -836,14 +836,14 @@ const EXAMPLES={
 },
 "配置分区读取":{
  version:"1.0",title:"配置分区读取",width:960,height:320,items:[
-  {id:"t1",type:"terminal",dir:"control",label:"配置_系统信息",dtype:"array2d_string",x:20,y:70,w:170,h:42},
+  {id:"t1",type:"terminal",dir:"control",label:"配置_系统信息",dtype:"array2d_string",x:20,y:70,w:115,h:42},
   {id:"f1",type:"structure",subtype:"for",x:225,y:65,w:430,h:195},
   {id:"n1",type:"node",icon:"index_array",label:"Index Array",x:255,y:120},
   {id:"c1",type:"constant",dtype:"int",value:"0",x:390,y:122},
   {id:"n2",type:"node",icon:"index_array",label:"Index Array",x:255,y:200},
   {id:"c2",type:"constant",dtype:"int",value:"1",x:390,y:202},
-  {id:"i1",type:"terminal",dir:"indicator",label:"键列表",dtype:"array_string",x:705,y:110,w:160,h:42},
-  {id:"i2",type:"terminal",dir:"indicator",label:"值列表",dtype:"array_string",x:705,y:200,w:160,h:42},
+  {id:"i1",type:"terminal",dir:"indicator",label:"键列表",dtype:"array_string",x:705,y:110,w:108,h:42},
+  {id:"i2",type:"terminal",dir:"indicator",label:"值列表",dtype:"array_string",x:705,y:200,w:108,h:42},
   {id:"tx",type:"text",label:"行 = [键, 值]；Col 0 → 键，Col 1 → 值",x:230,y:285,size:12}
  ],wires:[
   {from:["t1","value"],to:["n1","array"],dtype:"array2d_string"},
@@ -856,9 +856,9 @@ const EXAMPLES={
 },
 "用户登录校验":{
  version:"1.0",title:"用户登录校验",width:960,height:460,items:[
-  {id:"u",type:"terminal",dir:"control",label:"用户名",dtype:"string",x:24,y:38,w:96,h:38},
-  {id:"p",type:"terminal",dir:"control",label:"密码",dtype:"string",x:24,y:100,w:96,h:38},
-  {id:"tab",type:"terminal",dir:"control",label:"表_01_用户管理",dtype:"array2d_string",x:14,y:335,w:165,h:44},
+  {id:"u",type:"terminal",dir:"control",label:"用户名",dtype:"string",x:24,y:38,w:65,h:38},
+  {id:"p",type:"terminal",dir:"control",label:"密码",dtype:"string",x:24,y:100,w:65,h:38},
+  {id:"tab",type:"terminal",dir:"control",label:"表_01_用户管理",dtype:"array2d_string",x:14,y:335,w:112,h:44},
   {id:"f1",type:"structure",subtype:"for",x:205,y:105,w:455,h:315},
   {id:"c1",type:"constant",dtype:"int",value:"1",x:225,y:150},
   {id:"c2",type:"constant",dtype:"int",value:"2",x:225,y:215},
@@ -869,8 +869,8 @@ const EXAMPLES={
   {id:"e1",type:"node",icon:"equal",label:"Equal?",x:420,y:145},
   {id:"e2",type:"node",icon:"equal",label:"Equal?",x:420,y:225},
   {id:"an",type:"node",icon:"and",label:"And",x:520,y:185},
-  {id:"o1",type:"terminal",dir:"indicator",label:"匹配结果",dtype:"array_bool",x:720,y:140,w:170,h:42},
-  {id:"o2",type:"terminal",dir:"indicator",label:"用户权限列",dtype:"array_string",x:720,y:285,w:170,h:42}
+  {id:"o1",type:"terminal",dir:"indicator",label:"匹配结果",dtype:"array_bool",x:720,y:140,w:115,h:42},
+  {id:"o2",type:"terminal",dir:"indicator",label:"用户权限列",dtype:"array_string",x:720,y:285,w:115,h:42}
  ],wires:[
   {from:["u","value"],to:["e1","x"],dtype:"string"},
   {from:["p","value"],to:["e2","x"],dtype:"string"},
@@ -890,15 +890,15 @@ const EXAMPLES={
 },
 "界面刷新循环":{
  version:"1.0",title:"界面刷新循环",width:960,height:430,items:[
-  {id:"v",type:"terminal",dir:"control",label:"实时_模拟量只读值",dtype:"array_dbl",x:20,y:48,w:165,h:42},
-  {id:"rw",type:"terminal",dir:"control",label:"实时_模拟量读写值",dtype:"array_dbl",x:20,y:142,w:165,h:42},
-  {id:"st",type:"terminal",dir:"control",label:"停止",dtype:"bool",x:20,y:236,w:96,h:38},
+  {id:"v",type:"terminal",dir:"control",label:"实时_模拟量只读值",dtype:"array_dbl",x:20,y:48,w:112,h:42},
+  {id:"rw",type:"terminal",dir:"control",label:"实时_模拟量读写值",dtype:"array_dbl",x:20,y:142,w:112,h:42},
+  {id:"st",type:"terminal",dir:"control",label:"停止",dtype:"bool",x:20,y:236,w:65,h:38},
   {id:"z",type:"constant",dtype:"int",value:"0",x:80,y:340},
   {id:"f1",type:"structure",subtype:"while",x:225,y:35,w:310,h:340},
   {id:"n1",type:"node",icon:"index_array",label:"Index Array",x:270,y:100},
   {id:"n2",type:"node",icon:"replace_subset",label:"Replace Array Subset",x:385,y:95},
-  {id:"o1",type:"terminal",dir:"indicator",label:"通道0当前值",dtype:"dbl",x:605,y:95,w:150,h:42},
-  {id:"o2",type:"terminal",dir:"indicator",label:"写回数组",dtype:"array_dbl",x:605,y:215,w:150,h:42}
+  {id:"o1",type:"terminal",dir:"indicator",label:"通道0当前值",dtype:"dbl",x:605,y:95,w:102,h:42},
+  {id:"o2",type:"terminal",dir:"indicator",label:"写回数组",dtype:"array_dbl",x:605,y:215,w:102,h:42}
  ],wires:[
   {from:["v","value"],to:["n1","array"],dtype:"array_dbl"},
   {from:["z","value"],to:["n1","index"],dtype:"int"},

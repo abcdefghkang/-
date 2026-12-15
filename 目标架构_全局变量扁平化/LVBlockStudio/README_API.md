@@ -46,6 +46,7 @@ LVBlockStudio/
 - **撤销/重做**：Ctrl+Z / Ctrl+Y，工具栏按钮。
 - **文件**：载入示例、导入 JSON、导出 JSON、导出 SVG、导出 PNG(2x)、缩放 75%–200%。
 - **视觉规范（LabVIEW 2018）**：橙 DBL / 蓝整数 / 绿布尔 / 粉字符串 / 青路径 / 棕黄错误簇 / 紫引用；线宽 2 px 标量、3.6 px 一维数组、4.6 px 二维表；For Loop 左上蓝 `N` 左下蓝 `i`；While Loop `i` + 右下红色停止端子；Case/Event 浅青选择器标签；结构边框细灰；跨边框导线自动画隧道小方块；控件/指示器为彩色厚边+类型徽标的端子；节点为 30×30 图标瓦片+下方标签。
+- **紧凑模式（默认）**：端子高 24px、标签 8–10.5px、徽标 7.5px、连线 1.5–3.4px，贴近真实 LabVIEW 的比例；结构外框默认用 SVG 绘制。
 
 ---
 
@@ -306,7 +307,7 @@ python tools/lvblocks.py examples/my_shell.json exports/my_shell.png --scale 2
 | `while` | `模板_界面刷新循环.vi` 的 While Loop | 蓝色 `i`、红色停止端子、橙色隧道 |
 | `timed` | 主界面的 Timed Loop | 蓝色外框、左上角计时配置面板（ms/dt/周期） |
 
-皮肤以 base64 data URI 嵌在单文件 `lvblockstudio.html` 中，SVG/PNG 导出自带资源、无需外部文件；同时保留 `assets/skins/*.png` 可直接查看。渲染使用 **九宫格切片**：边框厚度固定，不随框大小变形；`for/while` 的 N/i/停止端子与 `case/event` 的选择器标签用 SVG 叠加，仍可编辑。
+**默认关闭**：真实皮肤以 base64 data URI 嵌在单文件 `lvblockstudio.html` 中，SVG/PNG 导出自带资源、无需外部文件；同时保留 `assets/skins/*.png` 可直接查看。渲染使用 **九宫格切片**：边框厚度固定，不随框大小变形；`for/while` 的 N/i/停止端子与 `case/event` 的选择器标签用 SVG 叠加，仍可编辑。要在某个结构或整张场景启用真实皮肤，给结构加 `"skin":true`，或在场景顶层加 `"skins":true`；默认不启用，避免字体比例不协调。
 
 重新生成皮肤：
 
@@ -317,7 +318,25 @@ python tools/extract_skins.py     # 需要 assets/source/ 里的 LabVIEW 原生�
 `examples/06_真实结构皮肤展示.json` / `exports/06_真实结构皮肤展示.png` 展示 6 种结构；`exports/06_真实结构皮肤展示_预览.html` 可打开后直接拖动编辑。AIXML 转换器已把 `Timed Loop` 映射为 `subtype:"timed"`。
 
 
-## 9. 当前边界
+---
+
+## 9. 外部工具备选（GitHub 搜索结果）
+
+如果你更想让 AI 直接产出可被 LabVIEW 打开的真实 VI，而不是“画出像 LabVIEW 的图”，这些项目更合适：
+
+| 项目 | 能力 | 地址 |
+|---|---|---|
+| LVGPT | LLM 写 JSON/YAML graph IR → 生成 LabVIEW VI XML | https://github.com/wyxfhb/LVGPT |
+| labview-mcp | AI 通过 MCP 直接创建/编辑/运行真实 VI（本机已装同类工具） | https://github.com/Zuehlke/labview-mcp |
+| lvkit | 无 LabVIEW 解析 .vi，渲染忠实 SVG 框图，带 MCP | https://github.com/pragmatest-dev/lvkit |
+| Solder | 开源 LabVIEW 克隆编辑器（ fron panel + block diagram，AGPL） | https://github.com/anlaco/solder |
+| LabSpace | LabVIEW 风格类型化框图编辑器，浏览器可运行 | https://github.com/wieslawsoltes/LabSpace |
+| draw.io MCP | 通用 AI 画图 MCP，可导出 .drawio/PNG/SVG，但没有 LabVIEW 节点语义 | https://github.com/jgraph/drawio-mcp |
+
+结论：**要真正生成 VI** 用 LVGPT/labview-mcp + LabVIEW 渲染；**要 AI 口述后给可编辑示意图** 继续用本工具（或 draw.io MCP）。
+
+
+## 10. 当前边界
 
 - 这是**独立绘制的 LabVIEW 风格引擎**，不是 LabVIEW 本身；图标为 SVG 矢量近似（非 NI 原版位图），结构 chrome/线色/端子类型色/隧道/N-i 端子/选择器按 LabVIEW 2018 规范实现。
 - 不支持真实 LV 语义/编译/运行；不解析 `.vi`。
