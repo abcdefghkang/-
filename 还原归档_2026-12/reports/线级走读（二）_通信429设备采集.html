@@ -122,7 +122,7 @@ SELECT *FROM [协议信号解析定义表] WHERE MsgID = '…' AND 信号名称 
 <tr><td class="n">F0591</td><td>飞机状态字</td><td class="n">8</td><td class="n">208</td><td class="n">26</td><td class="n">1</td></tr>
 <tr><td class="n">F0592/F0593</td><td>左发转速 / 右发转速</td><td class="n">16+16</td><td class="n">216 / 232</td><td class="n">27–30</td><td class="n">10</td></tr>
 <tr><td class="n">F0594–F0598</td><td>气压高度 / 马赫数 / 校准空速 / 俯仰角 / 横滚角</td><td class="n">16×5</td><td class="n">248–312</td><td class="n">31–41</td><td class="n">1 / 1000 / 10 / 10 / 10</td></tr>
-<tr><td class="n">F0599/F0600</td><td>高压空气瓶（左）压力 / APS 气瓶余量</td><td class="n">16+16</td><td class="n">328 / 344</td><td class="n">41–44</td><td class="n">10</td></tr>
+<tr><td class="n">F0599/F0600</td><td>高压空气瓶（左）压力 / 被测系统 气瓶余量</td><td class="n">16+16</td><td class="n">328 / 344</td><td class="n">41–44</td><td class="n">10</td></tr>
 <tr><td class="n">F0601–F0603</td><td>日 / 月 / 年（低位）</td><td class="n">8×3</td><td class="n">360 / 376 / 384</td><td class="n">45–48</td><td class="n">0.1 / 1 / 1</td></tr>
 <tr><td class="n">F0931</td><td>年（高位）</td><td class="n">8</td><td class="n">384</td><td class="n">48</td><td class="n">1</td></tr>
 <tr><td class="n">F0932</td><td><b>时/分/秒（32 位打包）</b></td><td class="n">32</td><td class="n">392</td><td class="n">49–52</td><td class="n">1</td></tr>
@@ -272,7 +272,7 @@ for i, ctrl in enumerate(controls):
 <thead><tr><th>来源</th><th>内容</th><th>归属</th></tr></thead>
 <tbody>
 <tr><td>XControl <code>模拟量&lt;RIU4B&gt;</code> 簇</td><td>左/右发转速、气压高度、马赫数、校准空速、俯仰角、横滚角、高压气瓶压力、气量、瓶温、大气总温、飞行海拔 —— <b>12 个飞行参数</b></td><td><b>RIU4B 帧</b>（4B，飞行参数，源自 429）</td></tr>
-<tr><td><code>协议信号解析定义表</code> MsgID=200 模拟量</td><td>APU/EPU 转速温度压力、滑油、铁磁颗粒、IPU 振动、ATS/AMAD、进气排气门、被测产品 内温 —— <b>39 个遥测量</b></td><td><b>被测产品 4B 帧</b>（发动机附件系统自身状态）</td></tr>
+<tr><td><code>协议信号解析定义表</code> MsgID=200 模拟量</td><td>通道A/通道B 转速温度压力、滑油、铁磁颗粒、IPU 振动、ATS/AMAD、进气排气门、被测产品 内温 —— <b>39 个遥测量</b></td><td><b>被测产品 4B 帧</b>（发动机附件系统自身状态）</td></tr>
 </tbody></table>
 <p>两者字段名<b>零重叠</b>，确认是两条不同的报文通道。初版把二者混在一句“1B 模拟量”里，容易误解，此处更正为：<b>“4B”是设备名（被测产品 与 RIU 各有一条 4B 帧），不是帧长</b>。</p>
 

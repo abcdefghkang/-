@@ -62,7 +62,7 @@
 <header>
   <h1>产品测控软件 — 代码与设备连接汇报</h1>
   <div class="meta">工程：产品测控软件.lvproj · LabVIEW 2018（32 位）· 编制：西安翔迅科技有限责任公司 · 汇报日期：2026-12-11</div>
-  <div class="tagline">一套 APU/APS 起动系统试验台的上下位机测控程序：Windows 上位机负责人机交互、协议与 429 总线，PXIe RT 下位机负责实时采集与输出，两者通过 TCP 通信。</div>
+  <div class="tagline">一套 通道A/被测系统起动系统试验台的上下位机测控程序：Windows 上位机负责人机交互、协议与 429 总线，PXIe RT 下位机负责实时采集与输出，两者通过 TCP 通信。</div>
 </header>
 
 <div class="metrics">
@@ -196,7 +196,7 @@
       <ul>
         <li>入口 <code>系统初始化.vi</code>：欢迎动画、检查 ini/数据库、注册码验证（当前临时禁用）、登录</li>
         <li>动态启动 5 个子 VI：TCP Receive / TCP Send / TCP Q&amp;A / 协议控制 MainVI / 被测产品参数显示</li>
-        <li><code>429通信/</code>：ARINC429 总线收发与 APU 飞附数据解析组帧</li>
+        <li><code>429通信/</code>：ARINC429 总线收发与 通道A 飞附数据解析组帧</li>
         <li><code>协议控制/</code>：RIU 总线、被测产品/RIU4B 报文、XControl 人机界面、注册码 DLL</li>
         <li>校准程序：<code>系统校准(被测产品).vi</code>（独立 EXE），AI/AO 通道 K/B 系数拟合</li>
       </ul>
@@ -233,7 +233,7 @@
     <tbody>
       <tr><td>1</td><td><b>PXI 模拟量采集卡</b><br><span class="pill p-green">DAQmx</span></td><td>NI-DAQmx 驱动</td><td><code>Dev7/ai0:31</code></td><td>32 路 AI（转速、位置、电流、电压），传感器 0–5V / 4–20mA 归一化</td></tr>
       <tr><td>2</td><td><b>PXI 离散量板卡</b><br><span class="pill p-green">DAQmx</span></td><td>NI-DAQmx 驱动</td><td><code>Dev6/port0-7</code><br><code>Dev5/port0-7</code></td><td>DI 96 路（28V/28VGND 状态、阀位反馈、滑油告警）；DO 32 路（24V 指示灯 + 28V 控制 + T/D 切换）</td></tr>
-      <tr><td>3</td><td><b>ARINC429 总线卡</b><br><span class="pill p-coral">429 总线</span></td><td>PCI 板卡 + DLL</td><td>神州飞航 AEC429-PCI-S3/88S3<br><code>AEC429D6.lvlib</code></td><td>多通道收发的 ARINC429 航空总线，解析 APU/飞附故障字、传动数据；上位机直驱 Open/Reset/SetCfg/RxRead/TxWrite</td></tr>
+      <tr><td>3</td><td><b>ARINC429 总线卡</b><br><span class="pill p-coral">429 总线</span></td><td>PCI 板卡 + DLL</td><td>神州飞航 AEC429-PCI-S3/88S3<br><code>AEC429D6.lvlib</code></td><td>多通道收发的 ARINC429 航空总线，解析 通道A/飞附故障字、传动数据；上位机直驱 Open/Reset/SetCfg/RxRead/TxWrite</td></tr>
       <tr><td>4</td><td><b>起动电机</b><br><span class="pill p-amber">串口</span></td><td>VISA 串口</td><td><code>起动电机串口_LV2.vi</code></td><td>RS-422/485 串口收发，配合"电机起停状态_LV2 / 电机启停状态_LV2"做起动控制与数据解析</td></tr>
       <tr><td>5</td><td><b>28V 程控电源</b><br><span class="pill p-amber">串口</span></td><td>VISA 串口 + GPIB 风格命令</td><td>TDK Lambda <code>GENH-40-19-1P200</code><br><code>GENser</code> 库</td><td>初始化、本地/远程切换、设电压/电流限、输出开关、回读电压电流，用于被测件供电</td></tr>
       <tr><td>6</td><td><b>422 接收设备</b><br><span class="pill p-amber">串口</span></td><td>VISA 串口</td><td><code>422Receive(全)000.vi</code></td><td>另一路串口接收，配奇偶校验 <code>Msg Parity Check</code></td></tr>
