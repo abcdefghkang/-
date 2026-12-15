@@ -1,0 +1,17 @@
+{
+ "source_project": "C:/Users/heiyashi/Desktop/新建文件夹 (2)\\产品测控软件2\\产品测控软件 - 副本",
+ "vi": "下位机程序\\采集控制\\采集控制.vi",
+ "md5": "73c82ef7379c685588582b4b52d603a6",
+ "read_method": "LabVIEW 2018 ActiveX Print.VI To HTML (lvai_render_diagrams, backend=pylabview); 顶层框图采集控制d.png 左上角配置节点放大",
+ "timed_loop_config": {
+  "timing_source": "1 kHz (1 ms tick)",
+  "period_dt_ms": 20,
+  "third_field": 65535,
+  "fourth_field_priority": 2
+ },
+ "evidence_images": [
+  "data/rt_timeloop_config.png",
+  "data/rt_acq_diagram_full.png"
+ ],
+ "correction": "BDHb StateData 的 0x3E8(1000) 是 1 kHz 时钟源，不是循环周期；实际 dt=20 ms。"
+}
