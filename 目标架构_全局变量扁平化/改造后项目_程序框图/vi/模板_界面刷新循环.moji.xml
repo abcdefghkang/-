@@ -1,0 +1,19 @@
+<VI _name="ƒ£∞Â_ΩÁ√ÊÀ¢–¬—≠ª∑.vi" description="ΩÁ√Ê‘À––—≠ª∑£∫While Loop ƒ⁄∞¥À˜“˝ 0 »° µ ± ˝◊È °˙ Õ®µ¿0µ±«∞÷µ£ªReplace Array Subset –¥ªÿ  µ ±_ƒ£ƒ‚¡ø∂¡–¥÷µ£ªÕ£÷πøÿ÷∆ Loop Ãıº˛°£">
+  <Control _name=" µ ±_ƒ£ƒ‚¡ø÷ª∂¡÷µ" type="array{double}" uid="1" uid_parent="root" value="[]" outputs="value:1.value" />
+  <Control _name=" µ ±_ƒ£ƒ‚¡ø∂¡–¥÷µ" type="array{double}" uid="2" uid_parent="root" value="[]" outputs="value:2.value" />
+  <Control _name="Õ£÷π" type="bool" uid="3" uid_parent="root" value="false" outputs="value:3.value" />
+  <Indicator _name="Õ®µ¿0µ±«∞÷µ" type="double" uid="4" uid_parent="root" inputs="value:last" value="0" />
+  <Indicator _name="–¥ªÿ ˝◊È" type="array{double}" uid="5" uid_parent="root" inputs="value:outArr" value="[]" />
+  <Constant _name="Zero" type="int32" uid="10" uid_parent="root" value="0" outputs="value:zero" />
+  <Structure _name="While Loop" count="" uid="100" uid_parent="root">
+    <Tunnel _id="In1" uid="101" uid_parent="100" inputs="value:1.value" outputs="value:arr" />
+    <Tunnel _id="In2" uid="102" uid_parent="100" inputs="value:2.value" outputs="value:rw" />
+    <Tunnel _id="In3" uid="103" uid_parent="100" inputs="value:3.value" outputs="value:st" />
+    <Tunnel _id="In4" uid="104" uid_parent="100" inputs="value:zero" outputs="value:z" />
+    <Condition uid="105" uid_parent="100" inputs="value:st" value="stop" />
+    <Node _name="Index Array" uid="110" uid_parent="100" inputs="array:arr,index:z" outputs="element:v0" />
+    <Node _name="Replace Array Subset" uid="111" uid_parent="100" inputs="array:rw,index:z,new element/subarray:v0" outputs="output array:innerArr" />
+    <Tunnel _id="Out1" uid="120" uid_parent="100" inputs="value:v0" outputs="value:last" />
+    <Tunnel _id="Out2" uid="121" uid_parent="100" inputs="value:innerArr" outputs="value:outArr" />
+  </Structure>
+</VI>

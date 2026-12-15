@@ -1,0 +1,14 @@
+<VI _name="模板_配置分区读取.vi" description="配置分区：INI 分区 2D 字符串表（行=[键,值]）→ For Loop 行 i → Index Array 列 0/1 → 键列表/值列表。">
+  <Control _name="配置_系统信息" type="array.2{string}" uid="1" uid_parent="root" value="[]" outputs="value:1.value" />
+  <Indicator _name="键列表" type="array{string}" uid="2" uid_parent="root" inputs="value:keys" value="[]" />
+  <Indicator _name="值列表" type="array{string}" uid="3" uid_parent="root" inputs="value:vals" value="[]" />
+  <Structure _name="For Loop" count="" maxin="" maxout="" uid="100" uid_parent="root">
+    <Tunnel _id="In1" uid="101" uid_parent="100" mode="index" inputs="value:1.value" outputs="value:row" />
+    <Constant _name="ColKey" type="int32" uid="110" uid_parent="100" value="0" outputs="value:k" />
+    <Constant _name="ColVal" type="int32" uid="111" uid_parent="100" value="1" outputs="value:v" />
+    <Node _name="Index Array" uid="120" uid_parent="100" inputs="array:row,index:k" outputs="element:key" />
+    <Node _name="Index Array" uid="121" uid_parent="100" inputs="array:row,index:v" outputs="element:val" />
+    <Tunnel _id="Out1" uid="130" uid_parent="100" mode="index" inputs="value:key" outputs="value:keys" />
+    <Tunnel _id="Out2" uid="131" uid_parent="100" mode="index" inputs="value:val" outputs="value:vals" />
+  </Structure>
+</VI>
