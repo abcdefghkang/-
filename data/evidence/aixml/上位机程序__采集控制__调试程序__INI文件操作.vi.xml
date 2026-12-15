@@ -1,0 +1,26 @@
+<VI _name="INI文件操作.vi" description="">
+  <Control _name="configuration file path" type="path" uid="109" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:109.value" />
+  <Indicator _name="key names" type="array.2{string.String}" uid="724" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:714.value" />
+  <Call uid="43" uid_parent="root" target="NI_LVConfig.lvlib:Open Config Data.vi" outputs="error out:43.error out,file created?:,refnum:43.refnum" inputs="error in (no error):,create file if necessary (T):,configuration file path:109.value" />
+  <Call uid="177" uid_parent="root" target="NI_LVConfig.lvlib:Close Config Data.vi" inputs="error in (no error):587.value,write file if changed (T):,refnum:573.value" outputs="error out:,file path:" />
+  <Call uid="269" uid_parent="root" target="NI_LVConfig.lvlib:Get Section Names.vi" outputs="error out:269.error out,section names:269.section names,refnum out:269.refnum out" inputs="error in (no error):43.error out,refnum:43.refnum" />
+  <Structure _name="For Loop" uid="48" uid_parent="root" count="" maxin="" maxout="">
+    <Call uid="223" uid_parent="48" target="NI_LVConfig.lvlib:Get Key Names.vi" inputs="section:625.value,error in (no error):560.value,refnum:547.value" outputs="error out:223.error out,key names:223.key names,section exists?:,refnum out:223.refnum out" />
+    <Structure _name="For Loop" uid="1172" uid_parent="48" count="" maxin="" maxout="">
+      <Call uid="955" uid_parent="1172" adapt="true" instance="NI_LVConfig.lvlib:Read Key (String).vi" target="NI_LVConfig.lvlib:Read Key.vi" outputs="error out:955.error out,value:955.value,found?:,refnum out:955.refnum out" inputs="read raw string? (F):,section:1357.value,error in (no error):1292.value,default value:,key:1256.value,refnum:1243.value" />
+      <Tunnel _id="In1" uid="1243" uid_parent="1172" mode="index" inputs="value:223.refnum out" outputs="value:1243.value" />
+      <Tunnel _id="In2" uid="1256" uid_parent="1172" mode="index" inputs="value:223.key names" outputs="value:1256.value" />
+      <Tunnel _id="In3" uid="1292" uid_parent="1172" mode="index" inputs="value:223.error out" outputs="value:1292.value" />
+      <Tunnel _id="In4" uid="1357" uid_parent="1172" mode="index" inputs="value:625.value" outputs="value:1357.value" />
+      <Tunnel _id="Out1" uid="1396" uid_parent="1172" outputs="value:1396.value" inputs="value:955.refnum out" />
+      <Tunnel _id="Out2" uid="1419" uid_parent="1172" mode="index" outputs="value:1419.value" inputs="value:955.value" />
+      <Tunnel _id="Out3" uid="1471" uid_parent="1172" outputs="value:1471.value" inputs="value:955.error out" />
+    </Structure>
+    <Tunnel _id="In1" uid="547" uid_parent="48" mode="index" inputs="value:269.refnum out" outputs="value:547.value" />
+    <Tunnel _id="In2" uid="560" uid_parent="48" mode="index" inputs="value:269.error out" outputs="value:560.value" />
+    <Tunnel _id="Out1" uid="573" uid_parent="48" outputs="value:573.value" inputs="value:1396.value" />
+    <Tunnel _id="Out2" uid="587" uid_parent="48" outputs="value:587.value" inputs="value:1471.value" />
+    <Tunnel _id="In3" uid="625" uid_parent="48" mode="index" inputs="value:269.section names" outputs="value:625.value" />
+    <Tunnel _id="Out3" uid="714" uid_parent="48" mode="index" outputs="value:714.value" inputs="value:1419.value" />
+  </Structure>
+</VI>

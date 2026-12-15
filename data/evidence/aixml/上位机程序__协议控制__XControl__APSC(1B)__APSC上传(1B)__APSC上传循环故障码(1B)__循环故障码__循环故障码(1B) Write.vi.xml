@@ -1,0 +1,9 @@
+<VI _name="—≠ª∑π ’œ¬Î(1B).xctl:循环故障码(1B) Write.vi" description="">
+  <Control _name="Container State" type="cluster{bool.Indicator?,bool.Run Mode?,ref{LV.Control}. Refnum}" uid="49" uid_parent="root" value="[false,false,]" conIdx="6" connection="recommended" outputs="value:" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="120" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:233.value" />
+  <Control _name="Value" type="uint16" uid="272" uid_parent="root" value="0" conIdx="5" connection="recommended" outputs="value:272.value" />
+  <Control _name="Display State In" type="cluster{uint16.Numeric,array.2{string.◊÷∑˚¥Æ}.—≠ª∑π ’œ¬Î–≈œ¢}" uid="238" uid_parent="root" value="[0,[]]" conIdx="7" connection="recommended" outputs="value:238.value" />
+  <Indicator _name="Display State Out" type="cluster{uint16.Numeric,array.2{string.◊÷∑˚¥Æ}.—≠ª∑π ’œ¬Î–≈œ¢}" uid="45" uid_parent="root" value="[0,[]]" conIdx="3" connection="recommended" inputs="value:454.output cluster" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="233" uid_parent="root" value="[false,0,]" conIdx="4" connection="recommended" outputs="value:233.value" />
+  <Node _name="Bundle By Name" uid="454" uid_parent="root" fields="Numeric" outputs="output cluster:454.output cluster" inputs="input cluster:238.value,Numeric:272.value" />
+</VI>

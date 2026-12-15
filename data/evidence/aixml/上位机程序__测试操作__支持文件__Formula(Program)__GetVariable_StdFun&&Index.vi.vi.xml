@@ -1,0 +1,32 @@
+<VI _name="GetVariable_StdFun&amp;&amp;Index.vi.vi" description="">
+  <Control _name="π´ Ω◊÷∑˚¥Æ" type="string" uid="1596" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:1596.value" />
+  <Indicator _name="‘ÀÀ„∑˚" type="array{string.π´ Ω◊÷∑˚¥Æ}" uid="1611" uid_parent="root" value="[]" inputs="value:586.value" />
+  <Indicator _name="≤Œ ˝◊÷∑˚" type="array{string}" uid="1676" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:549.value" />
+  <Indicator _name="ErrorOut" type="cluster{bool.status,int32.code,string.source}" uid="888" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:561.value" />
+  <Indicator _name="≤Œ ˝(≤ª∫¨≥£¡ø)" type="array{string.π´ Ω◊÷∑˚¥Æ}" uid="1020" uid_parent="root" value="[]" conIdx="6" connection="recommended" inputs="value:573.value" />
+  <Control _name="ErrorIn" type="cluster{bool.status,int32.code,string.source}" uid="507" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:507.value" />
+  <Structure _name="Case Structure" uid="225" uid_parent="root" selectin="507.value">
+    <Tunnel _id="In1" uid="599" uid_parent="225" inputs="value:1596.value" />
+    <CaseFrame selector="No Error" uid="521" uid_parent="225" selectout="521.value">
+      <Tunnel _id="Out1" uid="548" uid_parent="521" inputs="value:6.≤Œ ˝(∞¸∫¨≥£¡ø)" />
+      <Tunnel _id="Out2" uid="560" uid_parent="521" inputs="value:108.ErrorOut" />
+      <Tunnel _id="Out3" uid="572" uid_parent="521" inputs="value:6.≤Œ ˝(≤ª∫¨≥£¡ø)" />
+      <Tunnel _id="Out4" uid="585" uid_parent="521" inputs="value:6.‘ÀÀ„∑˚" />
+      <Tunnel _id="In1" uid="598" uid_parent="521" outputs="value:598.value" />
+      <Call uid="43" uid_parent="521" target="GetVariableIndex_StdFun.vi" inputs="π´ Ω:598.value" outputs="∆ º ˝◊È:43.∆ º ˝◊È,Ω· ¯ ˝◊È:43.Ω· ¯ ˝◊È" />
+      <Call uid="6" uid_parent="521" target="GetVariable_StdFun.vi" outputs="≤Œ ˝(∞¸∫¨≥£¡ø):6.≤Œ ˝(∞¸∫¨≥£¡ø),≤Œ ˝(≤ª∫¨≥£¡ø):6.≤Œ ˝(≤ª∫¨≥£¡ø),‘ÀÀ„∑˚:6.‘ÀÀ„∑˚" inputs="∆ º ˝◊È:43.∆ º ˝◊È,π´ Ω◊÷∑˚¥Æ:598.value,Ω· ¯ ˝◊È:43.Ω· ¯ ˝◊È" />
+      <Call uid="108" uid_parent="521" target="Prameter&amp;&amp;OperatorCheck_StdFun.vi" inputs="≤Œ ˝(≤ª∫¨≥£¡ø):6.≤Œ ˝(≤ª∫¨≥£¡ø),‘ÀÀ„∑˚:6.‘ÀÀ„∑˚,π´ Ω◊÷∑˚¥Æ:598.value,ErrorIn:521.value" outputs="ErrorOut:108.ErrorOut" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="515" uid_parent="225" selectout="515.value">
+      <Tunnel _id="Out1" uid="547" uid_parent="515" />
+      <Tunnel _id="Out2" uid="559" uid_parent="515" inputs="value:515.value" />
+      <Tunnel _id="Out3" uid="571" uid_parent="515" />
+      <Tunnel _id="Out4" uid="584" uid_parent="515" />
+      <Tunnel _id="In1" uid="597" uid_parent="515" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="549" uid_parent="225" cond="true" outputs="value:549.value" />
+    <Tunnel _id="Out2" uid="561" uid_parent="225" outputs="value:561.value" />
+    <Tunnel _id="Out3" uid="573" uid_parent="225" cond="true" outputs="value:573.value" />
+    <Tunnel _id="Out4" uid="586" uid_parent="225" cond="true" outputs="value:586.value" />
+  </Structure>
+</VI>

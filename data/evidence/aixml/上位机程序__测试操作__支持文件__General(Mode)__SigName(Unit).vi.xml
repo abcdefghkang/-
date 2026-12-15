@@ -1,0 +1,7 @@
+<VI _name="SigName(Unit).vi" description="">
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="71" uid_parent="root" value="%s(%s)" outputs="value:71.value" />
+  <Control _name="Signal Name" type="string" uid="104" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:104.value" />
+  <Control _name="Unit" type="string" uid="123" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:123.value" />
+  <Indicator _name="Line Name" type="string" uid="149" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:43.resulting string" />
+  <Node _name="Format Into String" uid="43" uid_parent="root" outputs="resulting string:43.resulting string" inputs="format string:71.value,input 1:104.value,input 2:123.value" />
+</VI>

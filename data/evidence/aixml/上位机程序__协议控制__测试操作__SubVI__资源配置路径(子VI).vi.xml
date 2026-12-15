@@ -1,0 +1,58 @@
+<VI _name="资源配置路径(子VI).vi" description="">
+  <Control _name="path" type="path" uid="196" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:196.value" />
+  <Indicator _name="Œƒº˛¬∑æ∂" type="path" uid="221" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:656.value" />
+  <Control _name="¥ÌŒÛ ‰»Î£®Œﬁ¥ÌŒÛ£©" type="cluster{bool.status,int32.code,string.source}" uid="267" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:267.value" />
+  <Indicator _name="¥ÌŒÛ ‰≥ˆ" type="cluster{bool.status,int32.code,string.source}" uid="187" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:642.value" />
+  <Control _name="≤∑÷º∞ ˝" type="int32" uid="575" uid_parent="root" value="0" conIdx="7" connection="recommended" outputs="value:575.value" />
+  <Indicator _name="Œƒº˛º–¬∑æ∂ " type="path" uid="414" uid_parent="root" value="" conIdx="2" connection="recommended" inputs="value:407.value" />
+  <Structure _name="Case Structure" uid="462" uid_parent="root" selectin="267.value">
+    <Tunnel _id="In1" uid="616" uid_parent="462" inputs="value:196.value" />
+    <Tunnel _id="In2" uid="668" uid_parent="462" inputs="value:575.value" />
+    <CaseFrame selector="No Error" uid="574" uid_parent="462" selectout="574.value">
+      <Tunnel _id="In1" uid="615" uid_parent="574" outputs="value:615.value" />
+      <Tunnel _id="Out1" uid="641" uid_parent="574" inputs="value:76.error out" />
+      <Tunnel _id="Out2" uid="655" uid_parent="574" inputs="value:754.appended path" />
+      <Tunnel _id="In2" uid="667" uid_parent="574" outputs="value:667.value" />
+      <Tunnel _id="Out3" uid="399" uid_parent="574" inputs="value:54.appended path" />
+      <Control _name="◊ ‘¥√˚≥∆" type="string" uid="728" uid_parent="574" value="×ÊÔ´ÅäÖÃ.accdb" conIdx="10" connection="recommended" outputs="value:728.value" />
+      <Node _name="Build Path" uid="54" uid_parent="574" outputs="appended path:54.appended path" inputs="name or relative path:115.value,base path:385.value" />
+      <Node _name="Property Node" uid="76" uid_parent="574" fields="read+Application\3AKind" type="{LV.Application}" inputs="error in (no error):574.value" outputs="error out:76.error out,Application\3AKind:76.Application\3AKind" />
+      <Structure _name="Case Structure" uid="98" uid_parent="574" selectin="76.Application\3AKind">
+        <Tunnel _id="In1" uid="110" uid_parent="98" inputs="value:615.value" />
+        <CaseFrame selector="&quot;Development System&quot;\2C Default" uid="122" uid_parent="98" selectout="">
+          <Tunnel _id="Out1" uid="108" uid_parent="122" inputs="value:113.value" />
+          <Tunnel _id="In1" uid="113" uid_parent="122" outputs="value:113.value" />
+          <Tunnel _id="Out2" uid="118" uid_parent="122" inputs="value:951.value" />
+          <Control _name="À˘‘⁄Œƒº˛º–√˚" type="string" uid="951" uid_parent="122" value="×ÊÔ´ÅäÖÃ" conIdx="9" connection="recommended" outputs="value:951.value" />
+        </CaseFrame>
+        <CaseFrame selector="&quot;Run Time System&quot;" uid="146" uid_parent="98" selectout="">
+          <Tunnel _id="Out1" uid="109" uid_parent="146" inputs="value:164.stripped path" />
+          <Tunnel _id="In1" uid="114" uid_parent="146" outputs="value:114.value" />
+          <Tunnel _id="Out2" uid="119" uid_parent="146" inputs="value:155.value" />
+          <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="155" uid_parent="146" value="data" outputs="value:155.value" />
+          <Node _name="Strip Path" uid="164" uid_parent="146" outputs="stripped path:164.stripped path" inputs="path:114.value" />
+        </CaseFrame>
+        <Tunnel _id="Out1" uid="105" uid_parent="98" outputs="value:105.value" />
+        <Tunnel _id="Out2" uid="115" uid_parent="98" outputs="value:115.value" />
+      </Structure>
+      <Node _name="Build Path" uid="754" uid_parent="574" inputs="name or relative path:728.value,base path:54.appended path" outputs="appended path:754.appended path" />
+      <Structure _name="For Loop" uid="301" uid_parent="574" count="" maxin="667.value" maxout="">
+        <Node _name="Strip Path" uid="43" uid_parent="301" outputs="stripped path:43.stripped path" inputs="path:383.value" />
+        <ShiftReg uid="373" uid_parent="301">
+          <Left uid="383" uid_parent="373" inputs="value:105.value" outputs="value:383.value" />
+          <Right uid="385" uid_parent="373" outputs="value:385.value" inputs="value:43.stripped path" />
+        </ShiftReg>
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="567" uid_parent="462" selectout="567.value">
+      <Tunnel _id="In1" uid="614" uid_parent="567" outputs="value:614.value" />
+      <Tunnel _id="Out1" uid="640" uid_parent="567" inputs="value:567.value" />
+      <Tunnel _id="Out2" uid="654" uid_parent="567" inputs="value:614.value" />
+      <Tunnel _id="In2" uid="666" uid_parent="567" />
+      <Tunnel _id="Out3" uid="403" uid_parent="567" inputs="value:614.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="642" uid_parent="462" outputs="value:642.value" />
+    <Tunnel _id="Out2" uid="656" uid_parent="462" outputs="value:656.value" />
+    <Tunnel _id="Out3" uid="407" uid_parent="462" outputs="value:407.value" />
+  </Structure>
+</VI>

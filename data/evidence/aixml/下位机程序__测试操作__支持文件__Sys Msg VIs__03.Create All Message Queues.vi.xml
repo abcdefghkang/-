@@ -1,0 +1,67 @@
+<VI _name="03.Create All Message Queues.vi" description="±æVI”√”⁄¥¥Ω®”¶”√≥Ã–ÚÀ˘–ËµƒÀ˘”–œ˚œ¢∂”¡–°£»Á”¶”√≥Ã–Ú–Ë“™¡Ω∏ˆ“‘…œœ˚œ¢∂”¡–£¨ø…”“º¸µ•ª˜…œ√Êµƒ°∞œ˚œ¢∂”¡–°±≥£¡ø≤¢—°‘Ò°∞¥Úø™◊‘∂®“Â¿‡–Õ°±£¨Ω´–¬µƒœ˚œ¢∂”¡–ÃÌº”÷¡∏√◊‘∂®“Â¿‡–Õ£¨»ª∫ÛÕ®π˝±æVIΩ¯––≥ı ºªØ°£ ">
+  <Control _name="error in (no error)" type="cluster{bool.◊¥Ã¨,int32.¥˙¬Î,string.‘¥}" uid="697" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:697.value" />
+  <Indicator _name="œ˚œ¢∂”¡– ‰≥ˆ" type="cluster{ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Listen,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Send,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Receive,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Answer,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Query,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.DAQ,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.Log}" uid="651" uid_parent="root" value="[,,,,,,]" conIdx="4" connection="recommended" inputs="value:1055.value" />
+  <Indicator _name="error out" type="cluster{bool.◊¥Ã¨,int32.¥˙¬Î,string.‘¥}" uid="764" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:1040.value" />
+  <Structure _name="Case Structure" uid="245" uid_parent="root" selectin="697.value">
+    <CaseFrame selector="No Error" uid="989" uid_parent="245" selectout="989.value">
+      <Tunnel _id="Out1" uid="1039" uid_parent="989" inputs="value:2041.value" />
+      <Tunnel _id="Out2" uid="1054" uid_parent="989" inputs="value:2726.value" />
+      <Structure _name="While Loop" uid="1893" uid_parent="989" count="">
+        <Structure _name="Case Structure" uid="2126" uid_parent="1893" selectin="2204.First Call?\3A T/F">
+          <Tunnel _id="In1" uid="2260" uid_parent="2126" inputs="value:2085.value" />
+          <Tunnel _id="In2" uid="2758" uid_parent="2126" inputs="value:2723.value" />
+          <CaseFrame selector="False" uid="2135" uid_parent="2126" selectout="">
+            <Tunnel _id="Out1" uid="2198" uid_parent="2135" inputs="value:2750.value" />
+            <Tunnel _id="Out2" uid="2225" uid_parent="2135" inputs="value:2258.value" />
+            <Tunnel _id="In1" uid="2258" uid_parent="2135" outputs="value:2258.value" />
+            <Tunnel _id="In2" uid="2750" uid_parent="2135" outputs="value:2750.value" />
+            <Tunnel _id="Out3" uid="2834" uid_parent="2135" />
+          </CaseFrame>
+          <CaseFrame selector="True" uid="2144" uid_parent="2126" selectout="">
+            <Tunnel _id="Out1" uid="2199" uid_parent="2144" inputs="value:563.output cluster" />
+            <Tunnel _id="Out2" uid="2226" uid_parent="2144" inputs="value:1935.error out" />
+            <Tunnel _id="In1" uid="2259" uid_parent="2144" outputs="value:2259.value" />
+            <Tunnel _id="In2" uid="2754" uid_parent="2144" />
+            <Tunnel _id="Out3" uid="2838" uid_parent="2144" inputs="value:2912.value" />
+            <Constant _name="Message" type="string" uid="212" uid_parent="2144" value="Initialize" outputs="value:212.value" />
+            <Constant _name="œ˚œ¢∂”¡– ‰≥ˆ" type="cluster{ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Listen,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Send,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Receive,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Answer,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.TCP Query,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.DAQ,ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}.Log}" uid="520" uid_parent="2144" value="[,,,,,,]" outputs="value:520.value" />
+            <Constant type="bool" uid="2912" uid_parent="2144" value="true" outputs="value:2912.value" />
+            <Node _name="Bundle By Name" uid="563" uid_parent="2144" fields="TCP Listen,TCP Send,TCP Receive,TCP Answer,TCP Query,DAQ,Log" inputs="input cluster:520.value,TCP Listen:302.œ˚œ¢∂”¡–∏±±æ,TCP Send:391.œ˚œ¢∂”¡–∏±±æ,TCP Receive:458.œ˚œ¢∂”¡–∏±±æ,TCP Answer:1839.œ˚œ¢∂”¡–∏±±æ,TCP Query:1750.œ˚œ¢∂”¡–∏±±æ,DAQ:847.œ˚œ¢∂”¡–∏±±æ,Log:159.œ˚œ¢∂”¡–∏±±æ" outputs="output cluster:563.output cluster" />
+            <Node _name="Merge Errors" uid="1935" uid_parent="2144" inputs="error in:302.error out,error in:391.error out,error in:458.error out,error in:1839.error out,error in:1750.error out,error in:847.error out,error in:159.error out" outputs="error out:1935.error out" />
+            <Call uid="78" uid_parent="2144" target="02.Obtain Message Queue.vi" inputs="error in (no error):2259.value" outputs="œ˚œ¢∂”¡–:78.œ˚œ¢∂”¡–,error out:78.error out" />
+            <Call uid="302" uid_parent="2144" target="03.Enqueue Message.vi" inputs="œ˚œ¢∂”¡–:78.œ˚œ¢∂”¡–,œ˚œ¢:212.value,œ˚œ¢ ˝æ›:,error in (no error):78.error out,”≈œ»œ˚œ¢£ø(F):" outputs="œ˚œ¢∂”¡–∏±±æ:302.œ˚œ¢∂”¡–∏±±æ,error out:302.error out" />
+            <Call uid="423" uid_parent="2144" target="02.Obtain Message Queue.vi" inputs="error in (no error):2259.value" outputs="œ˚œ¢∂”¡–:423.œ˚œ¢∂”¡–,error out:423.error out" />
+            <Call uid="391" uid_parent="2144" target="03.Enqueue Message.vi" inputs="œ˚œ¢∂”¡–:423.œ˚œ¢∂”¡–,œ˚œ¢:212.value,œ˚œ¢ ˝æ›:,error in (no error):423.error out,”≈œ»œ˚œ¢£ø(F):" outputs="œ˚œ¢∂”¡–∏±±æ:391.œ˚œ¢∂”¡–∏±±æ,error out:391.error out" />
+            <Call uid="463" uid_parent="2144" target="02.Obtain Message Queue.vi" inputs="error in (no error):2259.value" outputs="œ˚œ¢∂”¡–:463.œ˚œ¢∂”¡–,error out:463.error out" />
+            <Call uid="458" uid_parent="2144" target="03.Enqueue Message.vi" inputs="œ˚œ¢∂”¡–:463.œ˚œ¢∂”¡–,œ˚œ¢:212.value,œ˚œ¢ ˝æ›:,error in (no error):463.error out,”≈œ»œ˚œ¢£ø(F):" outputs="œ˚œ¢∂”¡–∏±±æ:458.œ˚œ¢∂”¡–∏±±æ,error out:458.error out" />
+            <Call uid="226" uid_parent="2144" target="02.Obtain Message Queue.vi" inputs="error in (no error):2259.value" outputs="œ˚œ¢∂”¡–:226.œ˚œ¢∂”¡–,error out:226.error out" />
+            <Call uid="1839" uid_parent="2144" target="03.Enqueue Message.vi" inputs="œ˚œ¢∂”¡–:226.œ˚œ¢∂”¡–,œ˚œ¢:212.value,œ˚œ¢ ˝æ›:,error in (no error):226.error out,”≈œ»œ˚œ¢£ø(F):" outputs="œ˚œ¢∂”¡–∏±±æ:1839.œ˚œ¢∂”¡–∏±±æ,error out:1839.error out" />
+            <Call uid="1668" uid_parent="2144" target="02.Obtain Message Queue.vi" inputs="error in (no error):2259.value" outputs="œ˚œ¢∂”¡–:1668.œ˚œ¢∂”¡–,error out:1668.error out" />
+            <Call uid="1750" uid_parent="2144" target="03.Enqueue Message.vi" inputs="œ˚œ¢∂”¡–:1668.œ˚œ¢∂”¡–,œ˚œ¢:212.value,œ˚œ¢ ˝æ›:,error in (no error):1668.error out,”≈œ»œ˚œ¢£ø(F):" outputs="œ˚œ¢∂”¡–∏±±æ:1750.œ˚œ¢∂”¡–∏±±æ,error out:1750.error out" />
+            <Call uid="713" uid_parent="2144" target="02.Obtain Message Queue.vi" inputs="error in (no error):2259.value" outputs="œ˚œ¢∂”¡–:713.œ˚œ¢∂”¡–,error out:713.error out" />
+            <Call uid="847" uid_parent="2144" target="03.Enqueue Message.vi" inputs="œ˚œ¢∂”¡–:713.œ˚œ¢∂”¡–,œ˚œ¢:212.value,œ˚œ¢ ˝æ›:,error in (no error):713.error out,”≈œ»œ˚œ¢£ø(F):" outputs="œ˚œ¢∂”¡–∏±±æ:847.œ˚œ¢∂”¡–∏±±æ,error out:847.error out" />
+            <Call uid="86" uid_parent="2144" target="02.Obtain Message Queue.vi" outputs="œ˚œ¢∂”¡–:86.œ˚œ¢∂”¡–,error out:86.error out" inputs="error in (no error):2259.value" />
+            <Call uid="159" uid_parent="2144" target="03.Enqueue Message.vi" outputs="œ˚œ¢∂”¡–∏±±æ:159.œ˚œ¢∂”¡–∏±±æ,error out:159.error out" inputs="œ˚œ¢∂”¡–:86.œ˚œ¢∂”¡–,œ˚œ¢:212.value,œ˚œ¢ ˝æ›:,error in (no error):86.error out,”≈œ»œ˚œ¢£ø(F):" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="2200" uid_parent="2126" outputs="value:2200.value" />
+          <Tunnel _id="Out2" uid="2228" uid_parent="2126" outputs="value:2228.value" />
+          <Tunnel _id="Out3" uid="2842" uid_parent="2126" cond="true" outputs="value:2842.value" />
+        </Structure>
+        <Node _name="First Call?" uid="2204" uid_parent="1893" outputs="First Call?\3A T/F:2204.First Call?\3A T/F" />
+        <Tunnel _id="Out1" uid="2041" uid_parent="1893" outputs="value:2041.value" inputs="value:2228.value" />
+        <Tunnel _id="In1" uid="2085" uid_parent="1893" inputs="value:989.value" outputs="value:2085.value" />
+        <ShiftReg uid="1712" uid_parent="1893">
+          <Left uid="2723" uid_parent="1712" outputs="value:2723.value" />
+          <Right uid="2726" uid_parent="1712" outputs="value:2726.value" inputs="value:2200.value" />
+        </ShiftReg>
+        <Condition uid="1927" uid_parent="1893" value="stop" inputs="value:2842.value" />
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="983" uid_parent="245" selectout="983.value">
+      <Tunnel _id="Out1" uid="1038" uid_parent="983" inputs="value:983.value" />
+      <Tunnel _id="Out2" uid="1053" uid_parent="983" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="1040" uid_parent="245" outputs="value:1040.value" />
+    <Tunnel _id="Out2" uid="1055" uid_parent="245" cond="true" outputs="value:1055.value" />
+  </Structure>
+</VI>

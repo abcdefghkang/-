@@ -1,0 +1,236 @@
+<VI _name="用户管理.vi" description="&lt;b&gt;≤‚ ‘π¶ƒ‹£∫”√ªßπ‹¿Ì∂‘ª∞øÚ°£&lt;/b&gt;\0A≤Œ ˝Àµ√˜£∫\0A         ‰»Î£∫\0A            \0A         ‰≥ˆ£∫">
+  <Node _name="Diagram Disable Structure" uid="176" uid_parent="root">
+    <Diagram selector=" Disabled " uid="993" uid_parent="176">
+      <Control _name="∑µªÿ" type="bool" style="latched" uid="281" uid_parent="993" value="false" outputs="value:" />
+      <Control _name="‘ˆº””√ªß√˚" type="string" uid="340" uid_parent="993" value="" outputs="value:" />
+      <Control _name="‘ˆº”√‹¬Î" type="string" uid="352" uid_parent="993" value="" outputs="value:" />
+      <Control _name="‘ˆº”»∑»œ√‹¬Î" type="string" uid="369" uid_parent="993" value="" outputs="value:" />
+      <Control _name="»®œﬁ" type="string" uid="384" uid_parent="993" value="²âÊÔÔ±" outputs="value:" />
+      <Indicator _name="‘ˆº”œ˚œ¢Ã· æ" type="string" uid="412" uid_parent="993" value="" inputs="value:" />
+      <Indicator _name="…æ≥˝œ˚œ¢Ã· æ" type="string" uid="696" uid_parent="993" value="" inputs="value:" />
+      <Control _name="…æ≥˝”√ªß±Ì∏Ò" type="int32" uid="708" uid_parent="993" value="0" outputs="value:" />
+      <Control _name="–ﬁ∏ƒ√‹¬Î√‹¬Î" type="string" uid="1545" uid_parent="993" value="" outputs="value:" />
+      <Control _name="–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î" type="string" uid="1563" uid_parent="993" value="" outputs="value:" />
+      <Control _name="–ﬁ∏ƒ√‹¬Î”√ªß√˚" type="string" uid="1615" uid_parent="993" value="" outputs="value:" />
+      <Indicator _name="–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ" type="string" uid="1642" uid_parent="993" value="" inputs="value:" />
+      <Control _name="—°œÓø®øÿº˛" type="uint32{‘ˆº””√ªß,…æ≥˝”√ªß,–ﬁ∏ƒ√‹¬Î,≤Èø¥”√ªß}" uid="109" uid_parent="993" value="3" outputs="value:" />
+      <Control _name="≤Èø¥”√ªß±Ì∏Ò" type="int32" uid="5495" uid_parent="993" value="0" outputs="value:" />
+      <Structure _name="While Loop" uid="2868" uid_parent="993" count="">
+        <Constant type="int32" uid="2895" uid_parent="2868" value="100" />
+        <Structure _name="Event Structure" uid="2903" uid_parent="2868">
+          <CaseFrame selector=" Timeout " uid="2955" uid_parent="2903">
+            <Tunnel _id="Out1" uid="2932" uid_parent="2955" />
+            <Node _name="Event Data Node" uid="2961" uid_parent="2955" fields="Source,Type,Time" />
+          </CaseFrame>
+          <CaseFrame selector=" &quot;‘ˆº””√ªß&quot;\2C &quot;…æ≥˝”√ªß&quot;\2C &quot;–ﬁ∏ƒ√‹¬Î&quot;\3A Value Change " uid="2976" uid_parent="2903">
+            <Tunnel _id="Out1" uid="2933" uid_parent="2976" />
+            <Control _name="‘ˆº””√ªß" type="bool" style="latched" uid="238" uid_parent="2976" value="false" outputs="value:" />
+            <Control _name="–ﬁ∏ƒ√‹¬Î" type="bool" style="latched" uid="358" uid_parent="2976" value="false" outputs="value:" />
+            <Control _name="…æ≥˝”√ªß" type="bool" style="latched" uid="324" uid_parent="2976" value="false" outputs="value:" />
+            <Constant type="uint32" uid="212" uid_parent="2976" value="0" outputs="value:212.value" />
+            <Constant type="uint32" uid="465" uid_parent="2976" value="16711680" outputs="value:465.value" />
+            <Node _name="Event Data Node" uid="2982" uid_parent="2976" fields="Source,Type,Time,CtlRef,OldVal,NewVal" outputs="CtlRef:2982.CtlRef" />
+            <Node _name="Local Variable" uid="4404" uid_parent="2976" element="—°œÓø®øÿº˛" inputs="—°œÓø®øÿº˛:5019.value" />
+            <Structure _name="Case Structure" uid="4811" uid_parent="2976" selectin="4845.Label.Text">
+              <Tunnel _id="In1" uid="311" uid_parent="4811" inputs="value:212.value" />
+              <Tunnel _id="In2" uid="554" uid_parent="4811" inputs="value:465.value" />
+              <CaseFrame selector="&quot;¼Ù&quot;\2C Default" uid="4819" uid_parent="4811" selectout="" label="">
+                <Tunnel _id="Out1" uid="5011" uid_parent="4819" inputs="value:2821.value" />
+                <Tunnel _id="Out2" uid="263" uid_parent="4819" inputs="value:309.value" />
+                <Tunnel _id="In1" uid="309" uid_parent="4819" outputs="value:309.value" />
+                <Tunnel _id="Out3" uid="433" uid_parent="4819" inputs="value:309.value" />
+                <Tunnel _id="Out4" uid="535" uid_parent="4819" inputs="value:309.value" />
+                <Tunnel _id="In2" uid="552" uid_parent="4819" />
+                <Constant _name="—°œÓø®øÿº˛" type="uint32{‘ˆº””√ªß,…æ≥˝”√ªß,–ﬁ∏ƒ√‹¬Î,≤Èø¥”√ªß}" uid="2821" uid_parent="4819" value="3" outputs="value:2821.value" />
+              </CaseFrame>
+              <CaseFrame selector="&quot;Ôö¼ÓÓÃ»§&quot;" uid="4825" uid_parent="4811" selectout="" label="…Ë÷√øÿº˛—’…´£®Ωˆπ‹¿Ì‘±ø…‘ˆº”£©">
+                <Tunnel _id="Out1" uid="5015" uid_parent="4825" inputs="value:2849.value" />
+                <Tunnel _id="Out2" uid="267" uid_parent="4825" inputs="value:310.value" />
+                <Tunnel _id="In1" uid="310" uid_parent="4825" outputs="value:310.value" />
+                <Tunnel _id="Out3" uid="437" uid_parent="4825" inputs="value:310.value" />
+                <Tunnel _id="Out4" uid="539" uid_parent="4825" inputs="value:553.value" />
+                <Tunnel _id="In2" uid="553" uid_parent="4825" outputs="value:553.value" />
+                <Constant _name="—°œÓø®øÿº˛" type="uint32{‘ˆº””√ªß,…æ≥˝”√ªß,–ﬁ∏ƒ√‹¬Î,≤Èø¥”√ªß}" uid="2849" uid_parent="4825" value="0" outputs="value:2849.value" />
+              </CaseFrame>
+              <CaseFrame selector="&quot;É¾³ýÓÃ»§&quot;" uid="585" uid_parent="4811" selectout="" label="…Ë÷√øÿº˛—’…´£¨≤¢…Ë÷√…æ≥˝”√ªß±Ì∏Ò£®Ωˆπ‹¿Ì‘±ø……æ≥˝£©">
+                <Tunnel _id="Out1" uid="593" uid_parent="585" inputs="value:3035.value" />
+                <Tunnel _id="Out2" uid="596" uid_parent="585" inputs="value:608.value" />
+                <Tunnel _id="In1" uid="599" uid_parent="585" outputs="value:599.value" />
+                <Tunnel _id="Out3" uid="602" uid_parent="585" inputs="value:599.value" />
+                <Tunnel _id="Out4" uid="605" uid_parent="585" inputs="value:599.value" />
+                <Tunnel _id="In2" uid="608" uid_parent="585" outputs="value:608.value" />
+                <Constant _name="—°œÓø®øÿº˛" type="uint32{‘ˆº””√ªß,…æ≥˝”√ªß,–ﬁ∏ƒ√‹¬Î,≤Èø¥”√ªß}" uid="3035" uid_parent="585" value="1" outputs="value:3035.value" />
+                <Node _name="Property Node" uid="1471" uid_parent="585" fields="write+Item Names" link="…æ≥˝”√ªß±Ì∏Ò" type="{LV.MulticolumnListbox}" inputs="Item Names:2819.…æ≥˝”√ªß±Ì∏Ò" />
+                <Call uid="2819" uid_parent="585" target="VI_”√ªßπ‹¿Ì_…æ≥˝”√ªß_…Ë÷√…æ≥˝”√ªß±Ì∏Ò.vi" outputs="…æ≥˝”√ªß±Ì∏Ò:2819.…æ≥˝”√ªß±Ì∏Ò,¥ÌŒÛ ‰≥ˆ:" inputs="¥ÌŒÛ ‰»Î£®Œﬁ¥ÌŒÛ£©:" />
+              </CaseFrame>
+              <CaseFrame selector="&quot;ÐÞ¸ÄÃÜÂë&quot;" uid="839" uid_parent="4811" selectout="" label="…Ë÷√øÿº˛—’…´£¨≤¢…Ë÷√”√ªß√˚\0A£®Ωˆø…–ﬁ∏ƒµ«¬Ω”√ªßµƒ√‹¬Î£©">
+                <Tunnel _id="Out1" uid="846" uid_parent="839" inputs="value:3162.value" />
+                <Tunnel _id="Out2" uid="849" uid_parent="839" inputs="value:852.value" />
+                <Tunnel _id="In1" uid="852" uid_parent="839" outputs="value:852.value" />
+                <Tunnel _id="Out3" uid="855" uid_parent="839" inputs="value:861.value" />
+                <Tunnel _id="Out4" uid="858" uid_parent="839" inputs="value:852.value" />
+                <Tunnel _id="In2" uid="861" uid_parent="839" outputs="value:861.value" />
+                <Constant _name="—°œÓø®øÿº˛" type="uint32{‘ˆº””√ªß,…æ≥˝”√ªß,–ﬁ∏ƒ√‹¬Î,≤Èø¥”√ªß}" uid="3162" uid_parent="839" value="2" outputs="value:3162.value" />
+                <Node _name="Property Node" uid="1799" uid_parent="839" fields="write+Strings [],write+Value" link="–ﬁ∏ƒ√‹¬Î”√ªß√˚" type="{LV.ComboBox}" inputs="Strings []:3369.À˘”–”√ªß√˚,Value:3369.µ±«∞”√ªß√˚" />
+                <Call uid="3369" uid_parent="839" target="VI_”√ªßπ‹¿Ì_–ﬁ∏ƒ√‹¬Î_…Ë÷√”√ªß√˚.vi" outputs="À˘”–”√ªß√˚:3369.À˘”–”√ªß√˚,µ±«∞”√ªß√˚:3369.µ±«∞”√ªß√˚" />
+              </CaseFrame>
+              <Tunnel _id="Out1" uid="5019" uid_parent="4811" outputs="value:5019.value" />
+              <Tunnel _id="Out2" uid="271" uid_parent="4811" outputs="value:271.value" />
+              <Tunnel _id="Out3" uid="441" uid_parent="4811" outputs="value:441.value" />
+              <Tunnel _id="Out4" uid="543" uid_parent="4811" outputs="value:543.value" />
+            </Structure>
+            <Node _name="Property Node" uid="4845" uid_parent="2976" fields="read+Label.Text" type="{LV.Boolean}" outputs="Label.Text:4845.Label.Text" inputs="reference:2982.CtlRef" />
+            <Node _name="Property Node" uid="75" uid_parent="2976" fields="write+Caption.TextColor" link="‘ˆº””√ªß" type="{LV.Boolean}" inputs="Caption.TextColor:543.value" />
+            <Node _name="Property Node" uid="105" uid_parent="2976" fields="write+Caption.TextColor" link="…æ≥˝”√ªß" type="{LV.Boolean}" inputs="Caption.TextColor:271.value" />
+            <Node _name="Property Node" uid="110" uid_parent="2976" fields="write+Caption.TextColor" link="–ﬁ∏ƒ√‹¬Î" type="{LV.Boolean}" inputs="Caption.TextColor:441.value" />
+          </CaseFrame>
+          <CaseFrame selector=" Value Change " uid="3081" uid_parent="2903">
+            <Tunnel _id="Out1" uid="2934" uid_parent="3081" />
+            <Constant _name="m”√ªßπ‹¿Ì_–ﬁ∏ƒ√‹¬Î" type="cluster{ref{LV.String}.–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ,ref{LV.ComboBox}.–ﬁ∏ƒ√‹¬Î”√ªß√˚,ref{LV.String}.–ﬁ∏ƒ√‹¬Î√‹¬Î,ref{LV.String}.–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î,ref{LV.Boolean}{bool}.–ﬁ∏ƒ√‹¬ÎÕÍ≥…,ref{LV.Boolean}{bool}.–ﬁ∏ƒ√‹¬Î÷ÿ÷√}" uid="88" uid_parent="3081" value="[,,,,,]" outputs="value:88.value" />
+            <Control _name="–ﬁ∏ƒ√‹¬ÎÕÍ≥…" type="bool" uid="2423" uid_parent="3081" value="false" outputs="value:" />
+            <Constant _name="write to Log" type="string" uid="2120" uid_parent="3081" value="ÐÞ¸ÄÓÃ»§ÃÜÂë¡£" outputs="value:2120.value" />
+            <Node _name="Event Data Node" uid="3087" uid_parent="3081" fields="Source,Type,Time,CtlRef,OldVal,NewVal" />
+            <Call uid="4094" uid_parent="3081" target="VI_”√ªßπ‹¿Ì_–ﬁ∏ƒ√‹¬Î_–ﬁ∏ƒ√‹¬ÎÕÍ≥….vi" inputs="Error In:,?:485.output cluster" outputs="Error Out:" />
+            <Node _name="Bundle By Name" uid="485" uid_parent="3081" fields="–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ,–ﬁ∏ƒ√‹¬Î”√ªß√˚,–ﬁ∏ƒ√‹¬Î√‹¬Î,–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î" inputs="input cluster:88.value,–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ:627.–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ,–ﬁ∏ƒ√‹¬Î”√ªß√˚:771.–ﬁ∏ƒ√‹¬Î”√ªß√˚,–ﬁ∏ƒ√‹¬Î√‹¬Î:834.–ﬁ∏ƒ√‹¬Î√‹¬Î,–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î:907.–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î" outputs="output cluster:485.output cluster" />
+            <Node _name="VI Server Reference" uid="627" uid_parent="3081" element="–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ" outputs="–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ:627.–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ" />
+            <Node _name="VI Server Reference" uid="771" uid_parent="3081" element="–ﬁ∏ƒ√‹¬Î”√ªß√˚" outputs="–ﬁ∏ƒ√‹¬Î”√ªß√˚:771.–ﬁ∏ƒ√‹¬Î”√ªß√˚" />
+            <Node _name="VI Server Reference" uid="834" uid_parent="3081" element="–ﬁ∏ƒ√‹¬Î√‹¬Î" outputs="–ﬁ∏ƒ√‹¬Î√‹¬Î:834.–ﬁ∏ƒ√‹¬Î√‹¬Î" />
+            <Node _name="VI Server Reference" uid="907" uid_parent="3081" element="–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î" outputs="–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î:907.–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î" />
+            <Call uid="645" uid_parent="3081" target="Write log.vi" inputs="±Íº« ‘—È ±º‰:,write to Log:2120.value" />
+            <Structure _name="Flat Sequence Frame" uid="4974" uid_parent="3081">
+              <Diagram uid="4984" uid_parent="4974">
+                <Constant _name="µ»¥˝ ±º‰£®∫¡√Î£©" type="uint32" uid="4993" uid_parent="4984" value="500" outputs="value:4993.value" />
+                <Node _name="Wait (ms)" uid="5002" uid_parent="4984" inputs="milliseconds to wait:4993.value" />
+                <Tunnel _id="In1" uid="5094" uid_parent="4984" />
+              </Diagram>
+              <Diagram uid="5021" uid_parent="4974">
+                <Constant _name="—°œÓø®øÿº˛" type="uint32{‘ˆº””√ªß,…æ≥˝”√ªß,–ﬁ∏ƒ√‹¬Î,≤Èø¥”√ªß}" uid="5030" uid_parent="5021" value="3" outputs="value:5030.value" />
+                <Node _name="Local Variable" uid="5045" uid_parent="5021" element="—°œÓø®øÿº˛" inputs="—°œÓø®øÿº˛:5030.value" />
+              </Diagram>
+            </Structure>
+          </CaseFrame>
+          <CaseFrame selector=" Value Change " uid="3186" uid_parent="2903">
+            <Tunnel _id="Out1" uid="2935" uid_parent="3186" />
+            <Control _name="–ﬁ∏ƒ√‹¬Î÷ÿ÷√" type="bool" uid="1535" uid_parent="3186" value="false" outputs="value:" />
+            <Constant _name="m”√ªßπ‹¿Ì_–ﬁ∏ƒ√‹¬Î" type="cluster{ref{LV.String}.–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ,ref{LV.ComboBox}.–ﬁ∏ƒ√‹¬Î”√ªß√˚,ref{LV.String}.–ﬁ∏ƒ√‹¬Î√‹¬Î,ref{LV.String}.–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î,ref{LV.Boolean}{bool}.–ﬁ∏ƒ√‹¬ÎÕÍ≥…,ref{LV.Boolean}{bool}.–ﬁ∏ƒ√‹¬Î÷ÿ÷√}" uid="1246" uid_parent="3186" value="[,,,,,]" outputs="value:1246.value" />
+            <Node _name="Event Data Node" uid="3192" uid_parent="3186" fields="Source,Type,Time,CtlRef,OldVal,NewVal" />
+            <Node _name="Bundle By Name" uid="1331" uid_parent="3186" fields="–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ,–ﬁ∏ƒ√‹¬Î”√ªß√˚,–ﬁ∏ƒ√‹¬Î√‹¬Î,–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î" outputs="output cluster:1331.output cluster" inputs="input cluster:1246.value,–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ:1355.–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ,–ﬁ∏ƒ√‹¬Î”√ªß√˚:1368.–ﬁ∏ƒ√‹¬Î”√ªß√˚,–ﬁ∏ƒ√‹¬Î√‹¬Î:1388.–ﬁ∏ƒ√‹¬Î√‹¬Î,–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î:1400.–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î" />
+            <Node _name="VI Server Reference" uid="1355" uid_parent="3186" element="–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ" outputs="–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ:1355.–ﬁ∏ƒ√‹¬Îœ˚œ¢Ã· æ" />
+            <Node _name="VI Server Reference" uid="1368" uid_parent="3186" element="–ﬁ∏ƒ√‹¬Î”√ªß√˚" outputs="–ﬁ∏ƒ√‹¬Î”√ªß√˚:1368.–ﬁ∏ƒ√‹¬Î”√ªß√˚" />
+            <Node _name="VI Server Reference" uid="1388" uid_parent="3186" element="–ﬁ∏ƒ√‹¬Î√‹¬Î" outputs="–ﬁ∏ƒ√‹¬Î√‹¬Î:1388.–ﬁ∏ƒ√‹¬Î√‹¬Î" />
+            <Node _name="VI Server Reference" uid="1400" uid_parent="3186" element="–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î" outputs="–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î:1400.–ﬁ∏ƒ√‹¬Î»∑»œ√‹¬Î" />
+            <Call uid="1682" uid_parent="3186" target="VI_”√ªßπ‹¿Ì_–ﬁ∏ƒ√‹¬Î_÷ÿ÷√∆‰À˚øÿº˛.vi" outputs="Error Out:1682.Error Out" inputs="Error In:,?:1331.output cluster" />
+            <Structure _name="Flat Sequence Frame" uid="5130" uid_parent="3186">
+              <Diagram uid="5140" uid_parent="5130">
+                <Constant _name="µ»¥˝ ±º‰£®∫¡√Î£©" type="uint32" uid="5149" uid_parent="5140" value="500" outputs="value:5149.value" />
+                <Node _name="Wait (ms)" uid="5159" uid_parent="5140" inputs="milliseconds to wait:5149.value" />
+                <Tunnel _id="In1" uid="5232" uid_parent="5140" inputs="value:1682.Error Out" />
+              </Diagram>
+              <Diagram uid="5174" uid_parent="5130">
+                <Constant _name="—°œÓø®øÿº˛" type="uint32{‘ˆº””√ªß,…æ≥˝”√ªß,–ﬁ∏ƒ√‹¬Î,≤Èø¥”√ªß}" uid="5183" uid_parent="5174" value="3" outputs="value:5183.value" />
+                <Node _name="Local Variable" uid="5194" uid_parent="5174" element="—°œÓø®øÿº˛" inputs="—°œÓø®øÿº˛:5183.value" />
+              </Diagram>
+            </Structure>
+          </CaseFrame>
+          <CaseFrame selector=" Value Change " uid="3431" uid_parent="2903">
+            <Tunnel _id="Out1" uid="2936" uid_parent="3431" />
+            <Constant _name="m”√ªßπ‹¿Ì_‘ˆº””√ªß" type="cluster{ref{LV.String}.‘ˆº”œ˚œ¢Ã· æ,ref{LV.String}.‘ˆº””√ªß√˚,ref{LV.String}.‘ˆº”√‹¬Î,ref{LV.String}.‘ˆº”»∑»œ√‹¬Î,ref{LV.ComboBox}.»®œﬁ,ref{LV.Boolean}{bool}.‘ˆº”ÕÍ≥…,ref{LV.Boolean}{bool}.‘ˆº”÷ÿ÷√}" uid="2462" uid_parent="3431" value="[,,,,,,]" outputs="value:2462.value" />
+            <Control _name="‘ˆº”ÕÍ≥…" type="bool" uid="2160" uid_parent="3431" value="false" outputs="value:" />
+            <Constant _name="write to Log" type="string" uid="2300" uid_parent="3431" value="Ôö¼ÓÓÃ»§£º" outputs="value:2300.value" />
+            <Constant _name="◊÷∑˚¥Æ" type="string" uid="3996" uid_parent="3431" value="¡£" outputs="value:3996.value" />
+            <Node _name="Event Data Node" uid="3446" uid_parent="3431" fields="Source,Type,Time,CtlRef,OldVal,NewVal" />
+            <Call uid="2331" uid_parent="3431" target="VI_”√ªßπ‹¿Ì_‘ˆº””√ªß_‘ˆº””√ªßÕÍ≥….vi" inputs="Error In:,?:2730.output cluster" outputs="Error Out:" />
+            <Node _name="VI Server Reference" uid="2703" uid_parent="3431" element="‘ˆº”œ˚œ¢Ã· æ" outputs="‘ˆº”œ˚œ¢Ã· æ:2703.‘ˆº”œ˚œ¢Ã· æ" />
+            <Node _name="Bundle By Name" uid="2730" uid_parent="3431" fields="‘ˆº”œ˚œ¢Ã· æ,‘ˆº””√ªß√˚,‘ˆº”√‹¬Î,‘ˆº”»∑»œ√‹¬Î,»®œﬁ" inputs="input cluster:2462.value,‘ˆº”œ˚œ¢Ã· æ:2703.‘ˆº”œ˚œ¢Ã· æ,‘ˆº””√ªß√˚:3052.‘ˆº””√ªß√˚,‘ˆº”√‹¬Î:3139.‘ˆº”√‹¬Î,‘ˆº”»∑»œ√‹¬Î:3230.‘ˆº”»∑»œ√‹¬Î,»®œﬁ:3516.»®œﬁ" outputs="output cluster:2730.output cluster" />
+            <Node _name="VI Server Reference" uid="3052" uid_parent="3431" element="‘ˆº””√ªß√˚" outputs="‘ˆº””√ªß√˚:3052.‘ˆº””√ªß√˚" />
+            <Node _name="VI Server Reference" uid="3139" uid_parent="3431" element="‘ˆº”√‹¬Î" outputs="‘ˆº”√‹¬Î:3139.‘ˆº”√‹¬Î" />
+            <Node _name="VI Server Reference" uid="3230" uid_parent="3431" element="‘ˆº”»∑»œ√‹¬Î" outputs="‘ˆº”»∑»œ√‹¬Î:3230.‘ˆº”»∑»œ√‹¬Î" />
+            <Node _name="VI Server Reference" uid="3516" uid_parent="3431" element="»®œﬁ" outputs="»®œﬁ:3516.»®œﬁ" />
+            <Call uid="2232" uid_parent="3431" target="Write log.vi" inputs="±Íº« ‘—È ±º‰:,write to Log:1436.concatenated string" />
+            <Node _name="Concatenate Strings" uid="1436" uid_parent="3431" inputs="string:2300.value,string:1024.Value,string:3996.value" outputs="concatenated string:1436.concatenated string" />
+            <Node _name="Property Node" uid="1024" uid_parent="3431" fields="read+Value" type="{LV.String}" outputs="Value:1024.Value" inputs="reference:3052.‘ˆº””√ªß√˚" />
+            <Structure _name="Flat Sequence Frame" uid="4330" uid_parent="3431">
+              <Diagram uid="4521" uid_parent="4330">
+                <Constant _name="µ»¥˝ ±º‰£®∫¡√Î£©" type="uint32" uid="4711" uid_parent="4521" value="500" outputs="value:4711.value" />
+                <Node _name="Wait (ms)" uid="4633" uid_parent="4521" inputs="milliseconds to wait:4711.value" />
+                <Tunnel _id="In1" uid="4421" uid_parent="4521" />
+              </Diagram>
+              <Diagram uid="4340" uid_parent="4330">
+                <Constant _name="—°œÓø®øÿº˛" type="uint32{‘ˆº””√ªß,…æ≥˝”√ªß,–ﬁ∏ƒ√‹¬Î,≤Èø¥”√ªß}" uid="3948" uid_parent="4340" value="3" outputs="value:3948.value" />
+                <Node _name="Local Variable" uid="3879" uid_parent="4340" element="—°œÓø®øÿº˛" inputs="—°œÓø®øÿº˛:3948.value" />
+                <Node _name="Property Node" uid="2099" uid_parent="4340" fields="write+Item Names" link="≤Èø¥”√ªß±Ì∏Ò" type="{LV.MulticolumnListbox}" inputs="Item Names:2139.”√ªß–≈œ¢" />
+                <Call uid="2139" uid_parent="4340" target="VI_”√ªßπ‹¿Ì_≤Èø¥”√ªß_≤Èø¥”√ªß–≈œ¢.vi" outputs="”√ªß–≈œ¢:2139.”√ªß–≈œ¢" />
+              </Diagram>
+            </Structure>
+          </CaseFrame>
+          <CaseFrame selector=" Value Change " uid="5756" uid_parent="2903">
+            <Tunnel _id="Out1" uid="5763" uid_parent="5756" />
+            <Constant _name="m”√ªßπ‹¿Ì_‘ˆº””√ªß" type="cluster{ref{LV.String}.‘ˆº”œ˚œ¢Ã· æ,ref{LV.String}.‘ˆº””√ªß√˚,ref{LV.String}.‘ˆº”√‹¬Î,ref{LV.String}.‘ˆº”»∑»œ√‹¬Î,ref{LV.ComboBox}.»®œﬁ,ref{LV.Boolean}{bool}.‘ˆº”ÕÍ≥…,ref{LV.Boolean}{bool}.‘ˆº”÷ÿ÷√}" uid="5918" uid_parent="5756" value="[,,,,,,]" outputs="value:5918.value" />
+            <Control _name="‘ˆº”÷ÿ÷√" type="bool" uid="1960" uid_parent="5756" value="false" outputs="value:" />
+            <Node _name="Event Data Node" uid="5781" uid_parent="5756" fields="Source,Type,Time,CtlRef,OldVal,NewVal" />
+            <Node _name="VI Server Reference" uid="5847" uid_parent="5756" element="‘ˆº”œ˚œ¢Ã· æ" outputs="‘ˆº”œ˚œ¢Ã· æ:5847.‘ˆº”œ˚œ¢Ã· æ" />
+            <Node _name="Bundle By Name" uid="5855" uid_parent="5756" fields="‘ˆº”œ˚œ¢Ã· æ,‘ˆº””√ªß√˚,‘ˆº”√‹¬Î,‘ˆº”»∑»œ√‹¬Î,»®œﬁ" outputs="output cluster:5855.output cluster" inputs="input cluster:5918.value,‘ˆº”œ˚œ¢Ã· æ:5847.‘ˆº”œ˚œ¢Ã· æ,‘ˆº””√ªß√˚:5883.‘ˆº””√ªß√˚,‘ˆº”√‹¬Î:5891.‘ˆº”√‹¬Î,‘ˆº”»∑»œ√‹¬Î:5899.‘ˆº”»∑»œ√‹¬Î,»®œﬁ:5907.»®œﬁ" />
+            <Node _name="VI Server Reference" uid="5883" uid_parent="5756" element="‘ˆº””√ªß√˚" outputs="‘ˆº””√ªß√˚:5883.‘ˆº””√ªß√˚" />
+            <Node _name="VI Server Reference" uid="5891" uid_parent="5756" element="‘ˆº”√‹¬Î" outputs="‘ˆº”√‹¬Î:5891.‘ˆº”√‹¬Î" />
+            <Node _name="VI Server Reference" uid="5899" uid_parent="5756" element="‘ˆº”»∑»œ√‹¬Î" outputs="‘ˆº”»∑»œ√‹¬Î:5899.‘ˆº”»∑»œ√‹¬Î" />
+            <Node _name="VI Server Reference" uid="5907" uid_parent="5756" element="»®œﬁ" outputs="»®œﬁ:5907.»®œﬁ" />
+            <Call uid="6093" uid_parent="5756" target="VI_”√ªßπ‹¿Ì_‘ˆº””√ªß_÷ÿ÷√∆‰À˚øÿº˛.vi" inputs="Error In:,?:5855.output cluster" outputs="Error Out:" />
+          </CaseFrame>
+          <CaseFrame selector=" Value Change " uid="1670" uid_parent="2903">
+            <Tunnel _id="Out1" uid="1677" uid_parent="1670" />
+            <Control _name="…æ≥˝»∑∂®" type="bool" uid="1560" uid_parent="1670" value="false" outputs="value:" />
+            <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="207" uid_parent="1670" value="0" outputs="value:207.value" />
+            <Constant _name="write to Log" type="string" uid="3739" uid_parent="1670" value="É¾³ýÓÃ»§£º" outputs="value:3739.value" />
+            <Constant _name="◊÷∑˚¥Æ" type="string" uid="4070" uid_parent="1670" value="¡£" outputs="value:4070.value" />
+            <Node _name="Event Data Node" uid="1714" uid_parent="1670" fields="Source,Type,Time,CtlRef,OldVal,NewVal" />
+            <Call uid="1821" uid_parent="1670" target="VI_”√ªßπ‹¿Ì_…æ≥˝”√ªß_…æ≥˝»∑∂®.vi" inputs="…æ≥˝œ˚œ¢Ã· æ:1661.…æ≥˝œ˚œ¢Ã· æ,…æ≥˝”√ªß±Ì∏Ò:1564.…æ≥˝”√ªß±Ì∏Ò,”√ªß√˚:3653.element,Error In:1928.error out" outputs="Error Out:" />
+            <Node _name="VI Server Reference" uid="1564" uid_parent="1670" element="…æ≥˝”√ªß±Ì∏Ò" outputs="…æ≥˝”√ªß±Ì∏Ò:1564.…æ≥˝”√ªß±Ì∏Ò" />
+            <Node _name="VI Server Reference" uid="1661" uid_parent="1670" element="…æ≥˝œ˚œ¢Ã· æ" outputs="…æ≥˝œ˚œ¢Ã· æ:1661.…æ≥˝œ˚œ¢Ã· æ" />
+            <Node _name="Property Node" uid="1928" uid_parent="1670" fields="read+Item Names,read+Value" type="{LV.MulticolumnListbox}" outputs="error out:1928.error out,Item Names:1928.Item Names,Value:1928.Value" inputs="reference:1564.…æ≥˝”√ªß±Ì∏Ò" />
+            <Node _name="Index Array" uid="3653" uid_parent="1670" dimensions="2" outputs="element:3653.element" inputs="array:1928.Item Names,index (row):1928.Value,index (col):207.value" />
+            <Call uid="3679" uid_parent="1670" target="Write log.vi" inputs="±Íº« ‘—È ±º‰:,write to Log:3750.concatenated string" />
+            <Node _name="Concatenate Strings" uid="3750" uid_parent="1670" inputs="string:3739.value,string:3653.element,string:4070.value" outputs="concatenated string:3750.concatenated string" />
+            <Structure _name="Flat Sequence Frame" uid="5255" uid_parent="1670">
+              <Diagram uid="5265" uid_parent="5255">
+                <Constant _name="µ»¥˝ ±º‰£®∫¡√Î£©" type="uint32" uid="5274" uid_parent="5265" value="500" outputs="value:5274.value" />
+                <Node _name="Wait (ms)" uid="5283" uid_parent="5265" inputs="milliseconds to wait:5274.value" />
+                <Tunnel _id="In1" uid="5357" uid_parent="5265" />
+              </Diagram>
+              <Diagram uid="5298" uid_parent="5255">
+                <Constant _name="—°œÓø®øÿº˛" type="uint32{‘ˆº””√ªß,…æ≥˝”√ªß,–ﬁ∏ƒ√‹¬Î,≤Èø¥”√ªß}" uid="5307" uid_parent="5298" value="3" outputs="value:5307.value" />
+                <Node _name="Local Variable" uid="5318" uid_parent="5298" element="—°œÓø®øÿº˛" inputs="—°œÓø®øÿº˛:5307.value" />
+                <Node _name="Property Node" uid="2081" uid_parent="5298" fields="write+Item Names" link="≤Èø¥”√ªß±Ì∏Ò" type="{LV.MulticolumnListbox}" inputs="Item Names:2132.”√ªß–≈œ¢" />
+                <Call uid="2132" uid_parent="5298" target="VI_”√ªßπ‹¿Ì_≤Èø¥”√ªß_≤Èø¥”√ªß–≈œ¢.vi" outputs="”√ªß–≈œ¢:2132.”√ªß–≈œ¢" />
+              </Diagram>
+            </Structure>
+          </CaseFrame>
+          <CaseFrame selector=" &quot;∑µªÿ&quot;\3A Value Change " uid="2202" uid_parent="2903">
+            <Tunnel _id="Out1" uid="2219" uid_parent="2202" inputs="value:2328.value" />
+            <Constant type="bool" uid="2328" uid_parent="2202" value="true" outputs="value:2328.value" />
+            <Node _name="Event Data Node" uid="2250" uid_parent="2202" fields="Source,Type,Time,CtlRef,OldVal,NewVal" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="2929" uid_parent="2903" cond="true" outputs="value:2929.value" />
+        </Structure>
+        <Tunnel _id="In1" uid="3048" uid_parent="2868" />
+        <Tunnel _id="Out1" uid="1663" uid_parent="2868" outputs="value:1663.value" inputs="value:2929.value" />
+        <Condition uid="2890" uid_parent="2868" value="stop" inputs="value:2929.value" />
+      </Structure>
+      <Structure _name="Flat Sequence Frame" uid="1752" uid_parent="993" label="≤Ÿ◊˜ÕÍ±œ">
+        <Constant _name="«∞√Ê∞Â¥∞ø⁄\3A◊¥Ã¨" type="uint32{Invalid,Standard,Closed,Hidden,Minimized,Maximized}" uid="1779" uid_parent="1752" value="2" outputs="value:1779.value" />
+        <Node _name="VI Server Reference" uid="1792" uid_parent="1752" type="{LV.VI}" outputs="±æVI:1792.±æVI" />
+        <Node _name="Property Node" uid="1804" uid_parent="1752" fields="write+Front Panel Window\3AState" type="{LV.VI}" inputs="reference:1792.±æVI,Front Panel Window\3AState:1779.value" />
+        <Tunnel _id="In1" uid="1936" uid_parent="1752" inputs="value:1663.value" />
+      </Structure>
+    </Diagram>
+    <Diagram selector=" Enabled " uid="1000" uid_parent="176" />
+  </Node>
+  <!-- vi2aixml: diagram node of class sequence (uid 4505) not read -->
+  <!-- vi2aixml: signal 3054 touches an unread terminal -->
+  <!-- vi2aixml: signal 3485 touches an unread terminal -->
+  <!-- vi2aixml: signal 5101 touches an unread terminal -->
+  <!-- vi2aixml: signal 959 touches an unread terminal -->
+  <!-- vi2aixml: signal 4422 touches an unread terminal -->
+  <!-- vi2aixml: signal 4374 touches an unread terminal -->
+  <!-- vi2aixml: signal 5381 touches an unread terminal -->
+  <!-- vi2aixml: signal 5360 touches an unread terminal -->
+</VI>

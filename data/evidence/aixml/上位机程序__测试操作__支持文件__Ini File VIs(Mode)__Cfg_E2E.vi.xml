@@ -1,0 +1,17 @@
+<VI _name="Cfg_E2E.vi" description="E2E test config module.">
+  <Structure _name="Flat Sequence Frame" uid="100" uid_parent="root">
+    <Diagram uid="20044" uid_parent="100">
+      <Call uid="20152" uid_parent="20044" target="Sys_INI_Init.vi" />
+    </Diagram>
+    <Diagram uid="20047" uid_parent="100">
+      <Indicator _name="TargetName" type="string" uid="201" uid_parent="20047" value="" conIdx="1" connection="recommended" inputs="value:20211.TargetName" />
+      <Indicator _name="TargetIP" type="string" uid="202" uid_parent="20047" value="" conIdx="2" connection="recommended" inputs="value:20211.TargetIP" />
+      <Indicator _name="Port" type="string" uid="203" uid_parent="20047" value="" conIdx="3" connection="recommended" inputs="value:20211.Port" />
+      <Indicator _name="AI_Regex" type="string" uid="204" uid_parent="20047" value="" conIdx="4" connection="recommended" inputs="value:20211.AI_Regex" />
+      <Indicator _name="DI_Regex" type="string" uid="205" uid_parent="20047" value="" conIdx="5" connection="recommended" inputs="value:20211.DI_Regex" />
+      <Indicator _name="DO_Regex" type="string" uid="206" uid_parent="20047" value="" conIdx="6" connection="recommended" inputs="value:20211.DO_Regex" />
+      <Indicator _name="Math_Regex" type="string" uid="207" uid_parent="20047" value="" conIdx="7" connection="recommended" inputs="value:20211.Math_Regex" />
+      <Call uid="20211" uid_parent="20047" target="Cfg_GetSystem.vi" outputs="TargetName:20211.TargetName,TargetIP:20211.TargetIP,Port:20211.Port,AI_Regex:20211.AI_Regex,DI_Regex:20211.DI_Regex,DO_Regex:20211.DO_Regex,Math_Regex:20211.Math_Regex" />
+    </Diagram>
+  </Structure>
+</VI>

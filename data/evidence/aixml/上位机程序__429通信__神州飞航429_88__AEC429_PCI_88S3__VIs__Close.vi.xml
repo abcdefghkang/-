@@ -1,0 +1,13 @@
+<VI _name="AEC429D6.lvlib:Close.vi" description="\0D\0D\0DDLL BOOL __stdcall AEC429D6_Close (HDEVICE hAEC429D6);">
+  <Indicator _name="function return" type="int32" uid="43" uid_parent="root" value="0" conIdx="2" connection="recommended" inputs="value:" />
+  <Indicator _name="hAEC429D6 out" type="uint32" uid="44" uid_parent="root" value="0" conIdx="3" connection="recommended" inputs="value:" />
+  <Control _name="hAEC429D6" type="uint32" uid="45" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="46" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="47" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:" />
+  <!-- vi2aixml: diagram node of class extFunc (uid 48) not read -->
+  <!-- vi2aixml: signal 254 touches an unread terminal -->
+  <!-- vi2aixml: signal 251 touches an unread terminal -->
+  <!-- vi2aixml: signal 248 touches an unread terminal -->
+  <!-- vi2aixml: signal 245 touches an unread terminal -->
+  <!-- vi2aixml: signal 242 touches an unread terminal -->
+</VI>

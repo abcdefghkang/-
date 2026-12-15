@@ -1,0 +1,93 @@
+<VI _name="Action Log File.vi" description="">
+  <Control _name="Action" type="uint16{Init,Write,Read,Close}" uid="1049" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:1049.value" />
+  <Structure _name="While Loop" uid="43" uid_parent="root" count="">
+    <Structure _name="Case Structure" uid="63" uid_parent="43" selectin="132.First Call?\3A T/F">
+      <Tunnel _id="In1" uid="75" uid_parent="63" inputs="value:45.value" />
+      <Tunnel _id="In2" uid="996" uid_parent="63" inputs="value:948.value" />
+      <CaseFrame selector="False" uid="82" uid_parent="63" selectout="">
+        <Tunnel _id="Out1" uid="73" uid_parent="82" />
+        <Tunnel _id="In1" uid="78" uid_parent="82" outputs="value:78.value" />
+        <Tunnel _id="Out2" uid="894" uid_parent="82" inputs="value:1770.value" />
+        <Tunnel _id="In2" uid="988" uid_parent="82" outputs="value:988.value" />
+        <Structure _name="Case Structure" uid="88" uid_parent="82" selectin="78.value">
+          <Tunnel _id="In1" uid="1066" uid_parent="88" inputs="value:988.value" />
+          <CaseFrame selector="&quot;Init&quot;\2C Default" uid="482" uid_parent="88" selectout="">
+            <Tunnel _id="In1" uid="1058" uid_parent="482" outputs="value:1058.value" />
+            <Tunnel _id="Out1" uid="1758" uid_parent="482" inputs="value:3313.value" />
+            <Structure _name="Case Structure" uid="2813" uid_parent="482" selectin="3484.NaN/Path/Refnum?">
+              <Tunnel _id="In1" uid="3554" uid_parent="2813" inputs="value:1058.value" />
+              <CaseFrame selector="False" uid="3253" uid_parent="2813" selectout="">
+                <Tunnel _id="Out1" uid="3311" uid_parent="3253" inputs="value:3546.value" />
+                <Tunnel _id="In1" uid="3546" uid_parent="3253" outputs="value:3546.value" />
+              </CaseFrame>
+              <CaseFrame selector="True" uid="3259" uid_parent="2813" selectout="">
+                <Tunnel _id="Out1" uid="3312" uid_parent="3259" inputs="value:92.refnum out" />
+                <Tunnel _id="In1" uid="3550" uid_parent="3259" />
+                <Constant _name="≤Ÿ◊˜(0\3Aopen)" type="uint16{open,replace,create,open or create,replace or create,replace or create with confirmation}" uid="2259" uid_parent="3259" value="4" outputs="value:2259.value" />
+                <Constant _name="Key" type="string" uid="2343" uid_parent="3259" value="¸ùÄ¿Â¼" outputs="value:2343.value" />
+                <Constant _name="Section" type="string" uid="2355" uid_parent="3259" value="ÊÔÑéÈÕÖ¾ÎÄ¼þ" outputs="value:2355.value" />
+                <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="2548" uid_parent="3259" value="%s\\\\%s.txt" outputs="value:2548.value" />
+                <Node _name="Open/Create/Replace File" uid="92" uid_parent="3259" outputs="refnum out:92.refnum out" inputs="operation (0\3Aopen):2259.value,file path (use dialog):2558.path" />
+                <Call uid="2278" uid_parent="3259" target="Action Config Ini.vi" outputs="String:2278.String,HexString:" inputs="Section:2355.value,Key:2343.value" />
+                <Call uid="2365" uid_parent="3259" target="Creat Folder.vi" outputs="¬∑æ∂ ‰≥ˆ:2365.¬∑æ∂ ‰≥ˆ" inputs="¬∑æ∂ ‰»Î:2433.path" />
+                <Node _name="String To Path" uid="2433" uid_parent="3259" inputs="string:2278.String" outputs="path:2433.path" />
+                <Call uid="2446" uid_parent="3259" target="Obtain Time String.vi" outputs="ƒÍ-‘¬-»’  ±\3A∑÷\3A√Î.∫¡√Î:,ƒÍ-‘¬-»’- ±-∑÷-√Î:2446.ƒÍ-‘¬-»’- ±-∑÷-√Î" />
+                <Node _name="Path To String" uid="2506" uid_parent="3259" outputs="string:2506.string" inputs="path:2365.¬∑æ∂ ‰≥ˆ" />
+                <Node _name="Format Into String" uid="2514" uid_parent="3259" outputs="resulting string:2514.resulting string" inputs="format string:2548.value,input 1:2506.string,input 2:2446.ƒÍ-‘¬-»’- ±-∑÷-√Î" />
+                <Node _name="String To Path" uid="2558" uid_parent="3259" outputs="path:2558.path" inputs="string:2514.resulting string" />
+              </CaseFrame>
+              <Tunnel _id="Out1" uid="3313" uid_parent="2813" outputs="value:3313.value" />
+            </Structure>
+            <Node _name="Not A Number/Path/Refnum?" uid="3484" uid_parent="482" inputs="number/path/refnum:1058.value" outputs="NaN/Path/Refnum?:3484.NaN/Path/Refnum?" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Read&quot;" uid="97" uid_parent="88" selectout="">
+            <Tunnel _id="In1" uid="1050" uid_parent="97" outputs="value:1050.value" />
+            <Tunnel _id="Out1" uid="1762" uid_parent="97" inputs="value:1050.value" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Write&quot;" uid="1700" uid_parent="88" selectout="">
+            <Tunnel _id="In1" uid="1708" uid_parent="1700" outputs="value:1708.value" />
+            <Tunnel _id="Out1" uid="1727" uid_parent="1700" inputs="value:1708.value" />
+            <Control _name="Write Text" type="string" uid="843" uid_parent="1700" value="" conIdx="0" connection="recommended" outputs="value:843.value" />
+            <Node _name="Write to Text File" uid="765" uid_parent="1700" inputs="text:843.value,file (use dialog):1708.value" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Close&quot;" uid="456" uid_parent="88" selectout="">
+            <Tunnel _id="In1" uid="463" uid_parent="456" outputs="value:463.value" />
+            <Tunnel _id="Out1" uid="466" uid_parent="456" inputs="value:571.value" />
+            <Constant _name="refnum out" type="?Refnum.ByteStream" uid="571" uid_parent="456" value="" outputs="value:571.value" />
+            <Node _name="Close File" uid="473" uid_parent="456" inputs="refnum:463.value" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="1770" uid_parent="88" outputs="value:1770.value" />
+        </Structure>
+      </CaseFrame>
+      <CaseFrame selector="True" uid="113" uid_parent="63" selectout="">
+        <Tunnel _id="Out1" uid="74" uid_parent="113" inputs="value:122.value" />
+        <Tunnel _id="In1" uid="79" uid_parent="113" />
+        <Tunnel _id="Out2" uid="898" uid_parent="113" inputs="value:1035.refnum out" />
+        <Tunnel _id="In2" uid="992" uid_parent="113" />
+        <Constant type="bool" uid="122" uid_parent="113" value="true" outputs="value:122.value" />
+        <Constant _name="≤Ÿ◊˜(0\3Aopen)" type="uint16{open,replace,create,open or create,replace or create,replace or create with confirmation}" uid="1128" uid_parent="113" value="4" outputs="value:1128.value" />
+        <Constant _name="Key" type="string" uid="1251" uid_parent="113" value="ÊÔÑéÈÕÖ¾Ä¿Â¼" outputs="value:1251.value" />
+        <Constant _name="Section" type="string" uid="1268" uid_parent="113" value="ÏµÍ³ÐÅÏ¢" outputs="value:1268.value" />
+        <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="1438" uid_parent="113" value="%s\\\\%s.txt" outputs="value:1438.value" />
+        <Node _name="Open/Create/Replace File" uid="1035" uid_parent="113" outputs="refnum out:1035.refnum out" inputs="operation (0\3Aopen):1128.value,file path (use dialog):1448.path" />
+        <Call uid="1164" uid_parent="113" target="Action Config Ini.vi" outputs="String:1164.String,HexString:" inputs="Section:1268.value,Key:1251.value" />
+        <Call uid="1280" uid_parent="113" target="Creat Folder.vi" outputs="¬∑æ∂ ‰≥ˆ:1280.¬∑æ∂ ‰≥ˆ" inputs="¬∑æ∂ ‰»Î:1337.path" />
+        <Node _name="String To Path" uid="1337" uid_parent="113" inputs="string:1164.String" outputs="path:1337.path" />
+        <Call uid="1346" uid_parent="113" target="Obtain Time String.vi" outputs="ƒÍ-‘¬-»’  ±\3A∑÷\3A√Î.∫¡√Î:,ƒÍ-‘¬-»’- ±-∑÷-√Î:1346.ƒÍ-‘¬-»’- ±-∑÷-√Î" />
+        <Node _name="Path To String" uid="1399" uid_parent="113" outputs="string:1399.string" inputs="path:1280.¬∑æ∂ ‰≥ˆ" />
+        <Node _name="Format Into String" uid="1409" uid_parent="113" outputs="resulting string:1409.resulting string" inputs="format string:1438.value,input 1:1399.string,input 2:1346.ƒÍ-‘¬-»’- ±-∑÷-√Î" />
+        <Node _name="String To Path" uid="1448" uid_parent="113" outputs="path:1448.path" inputs="string:1409.resulting string" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="70" uid_parent="63" cond="true" outputs="value:70.value" />
+      <Tunnel _id="Out2" uid="902" uid_parent="63" outputs="value:902.value" />
+    </Structure>
+    <Node _name="First Call?" uid="132" uid_parent="43" outputs="First Call?\3A T/F:132.First Call?\3A T/F" />
+    <Tunnel _id="In1" uid="45" uid_parent="43" inputs="value:1049.value" outputs="value:45.value" />
+    <ShiftReg uid="940" uid_parent="43">
+      <Left uid="948" uid_parent="940" outputs="value:948.value" />
+      <Right uid="951" uid_parent="940" inputs="value:902.value" />
+    </ShiftReg>
+    <Condition uid="61" uid_parent="43" value="stop" inputs="value:70.value" />
+  </Structure>
+  <!-- vi2aixml: constant 571: value of type Refnum.ByteStream not decoded -->
+</VI>

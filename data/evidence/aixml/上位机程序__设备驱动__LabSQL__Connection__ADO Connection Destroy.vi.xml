@@ -1,0 +1,6 @@
+<VI _name="ADO Connection Destroy.vi" description="">
+  <Control _name="ADODB._Connection In" type="ref{ActiveX}" uid="14" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:14.value" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="7" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:7.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="11" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:192.error out" />
+  <Node _name="Close Reference" uid="192" uid_parent="root" inputs="error in (no error):7.value,reference:14.value" outputs="error out:192.error out" />
+</VI>

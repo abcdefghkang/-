@@ -1,0 +1,45 @@
+<VI _name="0c064.vi" description="">
+  <Indicator _name="date-≤º∂˚ ˝◊È" type="array{bool}" uid="612" uid_parent="root" value="[]" conIdx="3" connection="recommended" inputs="value:4101.output array" />
+  <Control _name="—°œÓø®øÿº˛" type="uint32{»’∆⁄}" uid="824" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:" />
+  <Indicator _name="»∑∂®£ø" type="bool" uid="5284" uid_parent="root" value="false" conIdx="0" connection="recommended" inputs="value:5276.value" />
+  <Control _name="ARINC429AÕ®—∂∂™ ß" type="bool" uid="1194" uid_parent="root" value="false" outputs="value:1194.value" />
+  <Control _name="ø’÷–|µÿ√Ê" type="uint16{ø’÷–,µÿ√Ê}" uid="1240" uid_parent="root" value="0" outputs="value:1240.value" />
+  <Control _name="ARINC429BÕ®—∂∂™ ß" type="bool" uid="2337" uid_parent="root" value="false" outputs="value:2337.value" />
+  <Control _name="ARINC429Õ®—∂∂™ ß" type="bool" uid="2446" uid_parent="root" value="false" outputs="value:2446.value" />
+  <Constant type="array{bool}" uid="3898" uid_parent="root" value="[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]" outputs="value:3898.value" />
+  <Constant _name="À˜“˝" type="int32" uid="4133" uid_parent="root" value="0" outputs="value:4133.value" />
+  <Constant _name="À˜“˝" type="int32" uid="4182" uid_parent="root" value="13" outputs="value:4182.value" />
+  <Constant _name="À˜“˝" type="int32" uid="4294" uid_parent="root" value="14" outputs="value:4294.value" />
+  <Constant _name="À˜“˝" type="int32" uid="4333" uid_parent="root" value="15" outputs="value:4333.value" />
+  <Structure _name="Event Structure" uid="4292" uid_parent="root">
+    <CaseFrame selector=" Timeout " uid="4300" uid_parent="4292">
+      <Tunnel _id="Out1" uid="5268" uid_parent="4300" />
+      <Node _name="Event Data Node" uid="4321" uid_parent="4300" fields="Source,Type,Time" />
+    </CaseFrame>
+    <CaseFrame selector=" &quot;»∑∂®∞¥≈•&quot;\3A Value Change " uid="5146" uid_parent="4292">
+      <Tunnel _id="Out1" uid="5272" uid_parent="5146" inputs="value:5251.value" />
+      <Control _name="»∑∂®∞¥≈•" type="bool" style="latched" uid="4918" uid_parent="5146" value="false" outputs="value:" />
+      <Constant type="bool" uid="5251" uid_parent="5146" value="true" outputs="value:5251.value" />
+      <Node _name="Event Data Node" uid="5162" uid_parent="5146" fields="Source" />
+    </CaseFrame>
+    <CaseFrame selector=" &quot;»°œ˚∞¥≈•&quot;\3A Value Change " uid="5345" uid_parent="4292">
+      <Tunnel _id="Out1" uid="5352" uid_parent="5345" inputs="value:5401.value" />
+      <Constant type="bool" uid="5401" uid_parent="5345" value="false" outputs="value:5401.value" />
+      <Control _name="»°œ˚∞¥≈•" type="bool" style="latched" uid="4946" uid_parent="5345" value="false" outputs="value:" />
+      <Node _name="Event Data Node" uid="5364" uid_parent="5345" fields="Source" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="5276" uid_parent="4292" cond="true" outputs="value:5276.value" />
+  </Structure>
+  <Structure _name="Case Structure" uid="3784" uid_parent="root" selectin="1240.value">
+    <CaseFrame selector="&quot;ø’÷–&quot;\2C Default" uid="3792" uid_parent="3784" selectout="">
+      <Tunnel _id="Out1" uid="3850" uid_parent="3792" inputs="value:3833.value" />
+      <Constant type="bool" uid="3833" uid_parent="3792" value="false" outputs="value:3833.value" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;µÿ√Ê&quot;" uid="3798" uid_parent="3784" selectout="">
+      <Tunnel _id="Out1" uid="3854" uid_parent="3798" inputs="value:3866.value" />
+      <Constant type="bool" uid="3866" uid_parent="3798" value="true" outputs="value:3866.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="3858" uid_parent="3784" outputs="value:3858.value" />
+  </Structure>
+  <Node _name="Replace Array Subset" uid="4101" uid_parent="root" dimensions="7" outputs="output array:4101.output array" inputs="array:3898.value,new element/subarray:3858.value,index (row):4133.value,disabled index (col):1194.value,disabled index (col):4182.value,disabled index (col):2337.value,disabled index (col):4294.value,disabled index (col):2446.value,disabled index (col):4333.value" />
+</VI>

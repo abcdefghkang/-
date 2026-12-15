@@ -1,0 +1,50 @@
+<VI _name="15_通讯状态监控.vi" description="">
+  <Control _name="4B/4C±®Œƒ" type="string" uid="100" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:100.value" />
+  <Constant _name="y" type="string" uid="203" uid_parent="root" value="" outputs="value:203.value" />
+  <Control _name="4B/4Cº∆ ˝" type="int32" uid="422" uid_parent="root" value="0" conIdx="9" connection="recommended" outputs="value:422.value" />
+  <Indicator _name="4B/4Cº∆ ˝" type="int32" uid="602" uid_parent="root" value="0" conIdx="1" connection="recommended" inputs="value:594.value" />
+  <Node _name="Equal?" uid="162" uid_parent="root" outputs="x = y?:162.x = y?" inputs="y:203.value,x:100.value" />
+  <Structure _name="Case Structure" uid="260" uid_parent="root" selectin="162.x = y?">
+    <Tunnel _id="In1" uid="538" uid_parent="260" inputs="value:422.value" />
+    <CaseFrame selector="False" uid="268" uid_parent="260" selectout="">
+      <Tunnel _id="In1" uid="530" uid_parent="268" outputs="value:530.value" />
+      <Tunnel _id="Out1" uid="586" uid_parent="268" inputs="value:340.value" />
+      <Structure _name="Case Structure" uid="329" uid_parent="268" selectin="530.value">
+        <CaseFrame selector="Default" uid="347" uid_parent="329" selectout="347.value">
+          <Tunnel _id="Out1" uid="343" uid_parent="347" inputs="value:353.x-1" />
+          <Node _name="Decrement" uid="353" uid_parent="347" inputs="x:347.value" outputs="x-1:353.x-1" />
+        </CaseFrame>
+        <CaseFrame selector="0" uid="367" uid_parent="329" selectout="367.value">
+          <Tunnel _id="Out1" uid="344" uid_parent="367" inputs="value:367.value" />
+        </CaseFrame>
+        <Tunnel _id="Out1" uid="340" uid_parent="329" outputs="value:340.value" />
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="True" uid="274" uid_parent="260" selectout="">
+      <Tunnel _id="In1" uid="534" uid_parent="274" outputs="value:534.value" />
+      <Tunnel _id="Out1" uid="590" uid_parent="274" inputs="value:60.value" />
+      <Structure _name="Case Structure" uid="49" uid_parent="274" selectin="534.value">
+        <CaseFrame selector="0\2C Default" uid="67" uid_parent="49" selectout="67.value">
+          <Tunnel _id="Out1" uid="63" uid_parent="67" inputs="value:73.x+1" />
+          <Node _name="Increment" uid="73" uid_parent="67" inputs="x:67.value" outputs="x+1:73.x+1" />
+        </CaseFrame>
+        <CaseFrame selector="6" uid="87" uid_parent="49" selectout="87.value">
+          <Tunnel _id="Out1" uid="64" uid_parent="87" inputs="value:87.value" />
+        </CaseFrame>
+        <Tunnel _id="Out1" uid="60" uid_parent="49" outputs="value:60.value" />
+      </Structure>
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="594" uid_parent="260" outputs="value:594.value" />
+  </Structure>
+  <Structure _name="Case Structure" uid="689" uid_parent="root" selectin="594.value">
+    <CaseFrame selector="Default" uid="718" uid_parent="689" selectout="" />
+    <CaseFrame selector="0" uid="724" uid_parent="689" selectout="">
+      <Constant _name="Ω” ’π ’œ&lt;RIU4B&gt;" type="bool" uid="733" uid_parent="724" value="false" outputs="value:733.value" />
+      <Node _name="Local Variable" uid="1177" uid_parent="724" element="Õ®—∂◊¥Ã¨" inputs="Õ®—∂◊¥Ã¨:733.value" />
+    </CaseFrame>
+    <CaseFrame selector="6.." uid="749" uid_parent="689" selectout="">
+      <Constant _name="Ω” ’π ’œ&lt;RIU4B&gt;" type="bool" uid="758" uid_parent="749" value="true" outputs="value:758.value" />
+      <Indicator _name="Õ®—∂◊¥Ã¨" type="bool" uid="704" uid_parent="749" value="false" conIdx="6" connection="recommended" inputs="value:758.value" />
+    </CaseFrame>
+  </Structure>
+</VI>

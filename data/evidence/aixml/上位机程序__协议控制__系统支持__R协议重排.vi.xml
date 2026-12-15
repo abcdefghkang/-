@@ -1,0 +1,27 @@
+<VI _name="R协议重排.vi" description="">
+  <Constant type="string" uid="212" uid_parent="root" value="Ä£ÄâÁ¿" outputs="value:212.value" />
+  <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="235" uid_parent="root" value="11" outputs="value:235.value" />
+  <Indicator _name="R–≠“È ‰≥ˆ" type="array.2{string}" uid="246" uid_parent="root" value="[]" conIdx="3" connection="recommended" inputs="value:58.value" />
+  <Control _name="R–≠“È ‰»Î" type="array.2{string}" uid="287" uid_parent="root" value="[]" conIdx="10" connection="recommended" outputs="value:287.value" />
+  <Control _name="ƒ£ƒ‚¡ø" type="array.2{string}" uid="343" uid_parent="root" value="[]" conIdx="11" connection="recommended" outputs="value:343.value" />
+  <Structure _name="For Loop" uid="43" uid_parent="root" count="43.value" maxin="" maxout="">
+    <Node _name="Replace Array Subset" uid="81" uid_parent="43" dimensions="2" inputs="array:60.value,new element/subarray:49.value,index (row):99.x+y" outputs="output array:81.output array" />
+    <Node _name="Add" uid="99" uid_parent="43" inputs="y:43.value,x:64.value" outputs="x+y:99.x+y" />
+    <Tunnel _id="In1" uid="49" uid_parent="43" mode="index" inputs="value:343.value" outputs="value:49.value" />
+    <Tunnel _id="In2" uid="64" uid_parent="43" mode="index" inputs="value:220.element" outputs="value:64.value" />
+    <ShiftReg uid="56" uid_parent="43">
+      <Left uid="60" uid_parent="56" inputs="value:287.value" outputs="value:60.value" />
+      <Right uid="58" uid_parent="56" outputs="value:58.value" inputs="value:81.output array" />
+    </ShiftReg>
+  </Structure>
+  <Node _name="Index Array" uid="130" uid_parent="root" dimensions="2" outputs="subarray:130.subarray" inputs="array:287.value,disabled index (row):,index (col):235.value" />
+  <Structure _name="For Loop" uid="145" uid_parent="root" count="145.value" maxin="" maxout="">
+    <Constant _name="y" type="int32" uid="687" uid_parent="145" value="-1" outputs="value:687.value" />
+    <Node _name="Match Pattern" uid="77" uid_parent="145" outputs="offset past match:77.offset past match" inputs="string:151.value,regular expression:157.value" />
+    <Node _name="Not Equal?" uid="749" uid_parent="145" outputs="x != y?:749.x != y?" inputs="y:687.value,x:77.offset past match" />
+    <Tunnel _id="In1" uid="151" uid_parent="145" mode="index" inputs="value:130.subarray" outputs="value:151.value" />
+    <Tunnel _id="In2" uid="157" uid_parent="145" mode="index" inputs="value:212.value" outputs="value:157.value" />
+    <Tunnel _id="Out1" uid="163" uid_parent="145" mode="index" outputs="value:163.value" cond="749.x != y?" inputs="value:145.value" />
+  </Structure>
+  <Node _name="Index Array" uid="220" uid_parent="root" inputs="array:163.value,index:" outputs="element:220.element" />
+</VI>

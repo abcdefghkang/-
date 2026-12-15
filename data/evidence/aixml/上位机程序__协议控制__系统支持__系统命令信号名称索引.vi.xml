@@ -1,0 +1,27 @@
+<VI _name="系统命令信号名称索引.vi" description="">
+  <Constant _name="SQL query" type="string" uid="241" uid_parent="root" value="SELECT *FROM [Ð­Òé°æ±¾¼ÓÔØ\5D ;" outputs="value:241.value" />
+  <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="268" uid_parent="root" value="1" outputs="value:268.value" />
+  <Constant _name="SQL query" type="string" uid="468" uid_parent="root" value="SELECT *FROM [APSÏµÍ³ÔËÐÐÃüÁî±í\5D WHERE Ð­Òé°æ±¾ = '" outputs="value:468.value" />
+  <Constant _name="SQL query" type="string" uid="501" uid_parent="root" value="' AND ËùÊôÉè±¸ = '" outputs="value:501.value" />
+  <Constant _name="SQL query" type="string" uid="513" uid_parent="root" value="' ORDER BY ID;" outputs="value:513.value" />
+  <Control _name="À˘ Ù…Ë±∏" type="string" uid="49" uid_parent="root" value="×ó·¢×ªËÙ" conIdx="11" connection="recommended" outputs="value:49.value" />
+  <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="540" uid_parent="root" value="1" outputs="value:540.value" />
+  <Indicator _name="◊” ˝◊È" type="array{string}" uid="75" uid_parent="root" value="[]" conIdx="3" connection="recommended" inputs="value:621.output array" />
+  <Constant _name="À˜“˝" type="int32" uid="1054" uid_parent="root" value="0" outputs="value:1054.value" />
+  <Constant type="string" uid="520" uid_parent="root" value="Ô¤Áô" outputs="value:520.value" />
+  <Constant _name="Œ¨ ˝¥Û–°" type="int32" uid="576" uid_parent="root" value="38" outputs="value:576.value" />
+  <Constant _name="À˜“˝" type="int32" uid="678" uid_parent="root" value="0" outputs="value:678.value" />
+  <Call uid="110" uid_parent="root" target="Access Link.vi" outputs="error out:110.error out,AccessData out:110.AccessData out" inputs="error in:,AccessData:" />
+  <Call uid="150" uid_parent="root" target="Access Read ALL.vi" outputs="error out:150.error out,AccessData out:150.AccessData out,AllData:150.AllData" inputs="error in:110.error out,AccessData:228.output cluster" />
+  <Call uid="189" uid_parent="root" target="Access Close.vi" inputs="error in:416.error out,AccessData:416.AccessData out" outputs="error out:,AccessData out:" />
+  <Node _name="Bundle By Name" uid="228" uid_parent="root" fields="SQL query" inputs="input cluster:110.AccessData out,SQL query:241.value" outputs="output cluster:228.output cluster" />
+  <Node _name="Index Array" uid="250" uid_parent="root" dimensions="2" outputs="element:250.element" inputs="array:150.AllData,disabled index (row):,index (col):268.value" />
+  <Node _name="Index Array" uid="277" uid_parent="root" outputs="element:277.element" inputs="array:250.element,index:" />
+  <Call uid="416" uid_parent="root" target="Access Read ALL.vi" inputs="error in:150.error out,AccessData:455.output cluster" outputs="error out:416.error out,AccessData out:416.AccessData out,AllData:416.AllData" />
+  <Node _name="Bundle By Name" uid="455" uid_parent="root" fields="SQL query" inputs="input cluster:150.AccessData out,SQL query:477.concatenated string" outputs="output cluster:455.output cluster" />
+  <Node _name="Concatenate Strings" uid="477" uid_parent="root" inputs="string:468.value,string:277.element,string:501.value,string:49.value,string:513.value" outputs="concatenated string:477.concatenated string" />
+  <Node _name="Index Array" uid="522" uid_parent="root" dimensions="2" outputs="element:522.element" inputs="array:416.AllData,disabled index (row):,index (col):540.value" />
+  <Node _name="Delete From Array" uid="982" uid_parent="root" outputs="array w/ subset deleted:982.array w/ subset deleted" inputs="array:522.element,index:1054.value" />
+  <Node _name="Initialize Array" uid="318" uid_parent="root" outputs="initialized array:318.initialized array" inputs="element:520.value,dimension size:576.value" />
+  <Node _name="Replace Array Subset" uid="621" uid_parent="root" outputs="output array:621.output array" inputs="array:318.initialized array,new element/subarray:982.array w/ subset deleted,index:678.value" />
+</VI>

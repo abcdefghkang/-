@@ -1,0 +1,119 @@
+<VI _name="电源输出 (子VI).vi" description="">
+  <Control _name=" ‰≥ˆµÁ—π(V)" type="ref{LV.Digital}{double}" uid="685" uid_parent="root" value="" conIdx="3" connection="recommended" outputs="value:685.value" />
+  <Control _name="Digital ‰»Î" type="ref{LV.Digital}{double}" uid="705" uid_parent="root" value="" conIdx="2" connection="recommended" outputs="value:705.value" />
+  <Control _name="¥Æø⁄∫≈" type="ref{Visa.Instr}" uid="743" uid_parent="root" value="" conIdx="1" connection="recommended" outputs="value:743.value" />
+  <Control _name="≤º∂˚" type="bool" uid="773" uid_parent="root" value="false" conIdx="0" connection="recommended" outputs="value:773.value" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="934" uid_parent="root" value="[false,0,]" conIdx="4" connection="recommended" outputs="value:934.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="1010" uid_parent="root" value="[false,0,]" conIdx="10" connection="recommended" inputs="value:2589.value" />
+  <Structure _name="Case Structure" uid="730" uid_parent="root" selectin="934.value">
+    <Tunnel _id="In1" uid="1764" uid_parent="730" inputs="value:705.value" />
+    <Tunnel _id="In2" uid="1776" uid_parent="730" inputs="value:685.value" />
+    <Tunnel _id="In3" uid="1788" uid_parent="730" inputs="value:743.value" />
+    <Tunnel _id="In4" uid="1800" uid_parent="730" inputs="value:773.value" />
+    <CaseFrame selector="No Error" uid="1743" uid_parent="730" selectout="1743.value">
+      <Tunnel _id="In1" uid="1763" uid_parent="1743" outputs="value:1763.value" />
+      <Tunnel _id="In2" uid="1775" uid_parent="1743" outputs="value:1775.value" />
+      <Tunnel _id="In3" uid="1787" uid_parent="1743" outputs="value:1787.value" />
+      <Tunnel _id="In4" uid="1799" uid_parent="1743" outputs="value:1799.value" />
+      <Tunnel _id="Out1" uid="2581" uid_parent="1743" inputs="value:2607.value" />
+      <Structure _name="Case Structure" uid="43" uid_parent="1743" selectin="1799.value">
+        <Tunnel _id="In1" uid="50" uid_parent="43" inputs="value:1787.value" />
+        <Tunnel _id="In2" uid="55" uid_parent="43" inputs="value:1775.value" />
+        <Tunnel _id="In3" uid="60" uid_parent="43" inputs="value:1763.value" />
+        <Tunnel _id="In4" uid="1936" uid_parent="43" inputs="value:1743.value" />
+        <CaseFrame selector="False" uid="67" uid_parent="43" selectout="">
+          <Tunnel _id="In1" uid="53" uid_parent="67" outputs="value:53.value" />
+          <Tunnel _id="In2" uid="58" uid_parent="67" outputs="value:58.value" />
+          <Tunnel _id="In3" uid="63" uid_parent="67" outputs="value:63.value" />
+          <Tunnel _id="In4" uid="1929" uid_parent="67" outputs="value:1929.value" />
+          <Tunnel _id="Out1" uid="2599" uid_parent="67" inputs="value:1929.value" />
+          <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="76" uid_parent="67" value="0" outputs="value:76.value" />
+          <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="90" uid_parent="67" value="0" outputs="value:90.value" />
+          <Node _name="Property Node" uid="217" uid_parent="67" fields="write+Disabled" type="{LV.Digital}" inputs="reference:58.value,Disabled:76.value" />
+          <Node _name="Property Node" uid="239" uid_parent="67" fields="write+Disabled" type="{LV.Digital}" inputs="reference:63.value,Disabled:90.value" />
+          <Structure _name="Flat Sequence Frame" uid="261" uid_parent="67">
+            <Diagram uid="109" uid_parent="261">
+              <Constant _name="≤Ÿ◊˜¬Î" type="uint16{Init,SetOVP,SetPC,SetVolt,OutOn,OutOff}" uid="118" uid_parent="109" value="5" outputs="value:118.value" />
+              <Call uid="129" uid_parent="109" target="PowerCTR.vi" inputs="≤Ÿ◊˜¬Î:118.value,¥Æø⁄∫≈:103.value" outputs="Res:" />
+              <Tunnel _id="In1" uid="103" uid_parent="109" inputs="value:53.value" outputs="value:103.value" />
+            </Diagram>
+            <Diagram uid="178" uid_parent="261">
+              <Constant _name="µ»¥˝ ±º‰£®∫¡√Î£©" type="uint32" uid="187" uid_parent="178" value="300" outputs="value:187.value" />
+              <Node _name="Wait (ms)" uid="196" uid_parent="178" inputs="milliseconds to wait:187.value" />
+            </Diagram>
+            <Diagram uid="211" uid_parent="261" />
+          </Structure>
+        </CaseFrame>
+        <CaseFrame selector="True" uid="278" uid_parent="43" selectout="">
+          <Tunnel _id="In1" uid="54" uid_parent="278" outputs="value:54.value" />
+          <Tunnel _id="In2" uid="59" uid_parent="278" outputs="value:59.value" />
+          <Tunnel _id="In3" uid="64" uid_parent="278" outputs="value:64.value" />
+          <Tunnel _id="In4" uid="1933" uid_parent="278" outputs="value:1933.value" />
+          <Tunnel _id="Out1" uid="2603" uid_parent="278" inputs="value:2459.value" />
+          <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="287" uid_parent="278" value="2" outputs="value:287.value" />
+          <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="301" uid_parent="278" value="2" outputs="value:301.value" />
+          <Node _name="Property Node" uid="312" uid_parent="278" fields="read+Value,write+Disabled" type="{LV.Digital}" outputs="error out:312.error out,Value:312.Value" inputs="reference:59.value,error in (no error):1933.value,Disabled:287.value" />
+          <Node _name="Property Node" uid="340" uid_parent="278" fields="read+Value,write+Disabled" type="{LV.Digital}" outputs="error out:340.error out,Value:340.Value" inputs="reference:64.value,error in (no error):312.error out,Disabled:301.value" />
+          <Structure _name="Flat Sequence Frame" uid="1941" uid_parent="278">
+            <Diagram uid="396" uid_parent="1941">
+              <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="405" uid_parent="396" value="PV %.1f\\0D" outputs="value:405.value" />
+              <Node _name="Format Into String" uid="414" uid_parent="396" outputs="resulting string:414.resulting string,error out:414.error out" inputs="format string:405.value,error in:2413.value,input 1:2302.value" />
+              <Node _name="VISA Write" uid="436" uid_parent="396" outputs="error out:436.error out" inputs="error in (no error):414.error out,write buffer:414.resulting string,VISA resource name:2309.value" />
+              <Tunnel _id="In1" uid="2302" uid_parent="396" inputs="value:312.Value" outputs="value:2302.value" />
+              <Tunnel _id="In2" uid="2309" uid_parent="396" inputs="value:54.value" outputs="value:2309.value" />
+              <Tunnel _id="Out1" uid="2316" uid_parent="396" outputs="value:2316.value" inputs="value:2309.value" />
+              <Tunnel _id="In3" uid="2378" uid_parent="396" inputs="value:340.Value" outputs="value:2378.value" />
+              <Tunnel _id="Out2" uid="2385" uid_parent="396" outputs="value:2385.value" inputs="value:2378.value" />
+              <Tunnel _id="In4" uid="2413" uid_parent="396" inputs="value:340.error out" outputs="value:2413.value" />
+              <Tunnel _id="Out3" uid="2421" uid_parent="396" outputs="value:2421.value" inputs="value:436.error out" />
+            </Diagram>
+            <Diagram uid="468" uid_parent="1941">
+              <Constant _name="µ»¥˝ ±º‰£®∫¡√Î£©" type="uint32" uid="477" uid_parent="468" value="100" outputs="value:477.value" />
+              <Node _name="Wait (ms)" uid="486" uid_parent="468" inputs="milliseconds to wait:477.value" />
+              <Tunnel _id="In1" uid="2324" uid_parent="468" inputs="value:2316.value" outputs="value:2324.value" />
+              <Tunnel _id="Out1" uid="2333" uid_parent="468" outputs="value:2333.value" inputs="value:2324.value" />
+              <Tunnel _id="In2" uid="2392" uid_parent="468" inputs="value:2385.value" outputs="value:2392.value" />
+              <Tunnel _id="Out2" uid="2399" uid_parent="468" outputs="value:2399.value" inputs="value:2392.value" />
+              <Tunnel _id="Out3" uid="2172" uid_parent="468" outputs="value:2172.value" inputs="value:2196.value" />
+              <Tunnel _id="In3" uid="2196" uid_parent="468" inputs="value:2421.value" outputs="value:2196.value" />
+            </Diagram>
+            <Diagram uid="497" uid_parent="1941">
+              <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="506" uid_parent="497" value="PC %.1f\\0D" outputs="value:506.value" />
+              <Node _name="Format Into String" uid="515" uid_parent="497" outputs="resulting string:515.resulting string,error out:515.error out" inputs="format string:506.value,error in:2125.value,input 1:2406.value" />
+              <Node _name="VISA Write" uid="537" uid_parent="497" outputs="error out:537.error out" inputs="error in (no error):515.error out,write buffer:515.resulting string,VISA resource name:2341.value" />
+              <Tunnel _id="In1" uid="2341" uid_parent="497" inputs="value:2333.value" outputs="value:2341.value" />
+              <Tunnel _id="Out1" uid="2348" uid_parent="497" outputs="value:2348.value" inputs="value:2341.value" />
+              <Tunnel _id="In2" uid="2406" uid_parent="497" inputs="value:2399.value" outputs="value:2406.value" />
+              <Tunnel _id="In3" uid="2125" uid_parent="497" inputs="value:2172.value" outputs="value:2125.value" />
+              <Tunnel _id="Out2" uid="2503" uid_parent="497" outputs="value:2503.value" inputs="value:537.error out" />
+            </Diagram>
+            <Diagram uid="569" uid_parent="1941">
+              <Constant _name="µ»¥˝ ±º‰£®∫¡√Î£©" type="uint32" uid="578" uid_parent="569" value="100" outputs="value:578.value" />
+              <Node _name="Wait (ms)" uid="587" uid_parent="569" inputs="milliseconds to wait:578.value" />
+              <Tunnel _id="In1" uid="2356" uid_parent="569" inputs="value:2348.value" outputs="value:2356.value" />
+              <Tunnel _id="Out1" uid="2363" uid_parent="569" outputs="value:2363.value" inputs="value:2356.value" />
+              <Tunnel _id="Out2" uid="2482" uid_parent="569" outputs="value:2482.value" inputs="value:2492.value" />
+              <Tunnel _id="In2" uid="2492" uid_parent="569" inputs="value:2503.value" outputs="value:2492.value" />
+            </Diagram>
+            <Diagram uid="598" uid_parent="1941">
+              <Constant _name="≤Ÿ◊˜¬Î" type="uint16{Init,SetOVP,SetPC,SetVolt,OutOn,OutOff}" uid="607" uid_parent="598" value="4" outputs="value:607.value" />
+              <Call uid="618" uid_parent="598" target="PowerCTR.vi" inputs="≤Ÿ◊˜¬Î:607.value,¥Æø⁄∫≈:2371.value" outputs="Res:" />
+              <Tunnel _id="In1" uid="2371" uid_parent="598" inputs="value:2363.value" outputs="value:2371.value" />
+              <Tunnel _id="Out1" uid="2459" uid_parent="598" outputs="value:2459.value" inputs="value:2469.value" />
+              <Tunnel _id="In2" uid="2469" uid_parent="598" inputs="value:2482.value" outputs="value:2469.value" />
+            </Diagram>
+          </Structure>
+        </CaseFrame>
+        <Tunnel _id="Out1" uid="2607" uid_parent="43" outputs="value:2607.value" />
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="1737" uid_parent="730" selectout="1737.value">
+      <Tunnel _id="In1" uid="1762" uid_parent="1737" />
+      <Tunnel _id="In2" uid="1774" uid_parent="1737" />
+      <Tunnel _id="In3" uid="1786" uid_parent="1737" />
+      <Tunnel _id="In4" uid="1798" uid_parent="1737" />
+      <Tunnel _id="Out1" uid="2585" uid_parent="1737" inputs="value:1737.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="2589" uid_parent="730" outputs="value:2589.value" />
+  </Structure>
+</VI>

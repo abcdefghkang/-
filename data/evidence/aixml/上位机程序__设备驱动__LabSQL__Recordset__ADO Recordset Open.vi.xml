@@ -1,0 +1,12 @@
+<VI _name="ADO Recordset Open.vi" description="">
+  <Control _name="ADODB._Recordset In" type="ref{ActiveX}" uid="14" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:14.value" />
+  <Indicator _name="ADODB._Recordset Out" type="ref{ActiveX}" uid="22" uid_parent="root" value="" conIdx="14" connection="recommended" inputs="value:247.reference out" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="6" uid_parent="root" value="[false,0,]" conIdx="5" connection="recommended" outputs="value:6.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="11" uid_parent="root" value="[false,0,]" conIdx="19" connection="recommended" inputs="value:247.error out" />
+  <Control _name="ADODB._Connection In" type="ref{ActiveX}" uid="103" uid_parent="root" value="" conIdx="1" connection="recommended" outputs="value:103.value" />
+  <Control _name="CursorType" type="int32" items="adOpenUnspecified,adOpenForwardOnly,adOpenKeyset,adOpenDynamic,adOpenStatic" style="Ring" uid="76" uid_parent="root" value="-1" conIdx="2" connection="recommended" outputs="value:76.value" />
+  <Control _name="LockType" type="int32" items="adLockUnspecified,adLockReadOnly,adLockPessimistic,adLockOptimistic,adLockBatchOptimistic" style="Ring" uid="85" uid_parent="root" value="-1" conIdx="3" connection="recommended" outputs="value:85.value" />
+  <Control _name="Options" type="int32" uid="95" uid_parent="root" value="0" conIdx="4" connection="recommended" outputs="value:95.value" />
+  <Control _name="Command Text" type="string" uid="108" uid_parent="root" value="" conIdx="7" connection="recommended" outputs="value:108.value" />
+  <Node _name="Invoke Node" uid="247" uid_parent="root" target="Open" type="{ActiveX}" outputs="reference out:247.reference out,error out:247.error out" inputs="reference:14.value,error in (no error):6.value,Source:108.value,ActiveConnection:103.value,CursorType:76.value,LockType:85.value,Options:95.value" />
+</VI>

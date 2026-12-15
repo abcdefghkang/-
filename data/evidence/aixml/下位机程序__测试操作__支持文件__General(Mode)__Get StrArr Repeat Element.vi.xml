@@ -1,0 +1,84 @@
+<VI _name="Get StrArr Repeat Element.vi" description="∏√VI”√”⁄µ√µΩ“ª∏ˆ◊÷∑˚¥Æ ˝◊È÷–÷ÿ∏¥µƒ‘™Àÿº∞∆‰À˜“˝°£\0Aø…“‘”√”⁄øÏÀŸ’“≥ˆ ˝æ›ø‚¿Ô÷ÿ∏¥µƒ–≈∫≈√˚≥∆°¢–≈∫≈ID£ª\0A¥Ê¥¢Œƒº˛ ±÷ÿ∏¥µƒ–≈∫≈√˚≥∆µ»µÿ∑Ω°£">
+  <Indicator _name="÷ÿ∏¥‘™Àÿº∞∆‰À˜“˝ ˝◊È" type="array{cluster{string.‘™Àÿ,array{int32}.À˜“˝}.÷ÿ∏¥‘™Àÿº∞∆‰À˜“˝}" uid="418" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:1213.value" />
+  <Control _name="◊÷∑˚¥Æ ˝◊È" type="array{string. }" uid="73" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:73.value" />
+  <Structure _name="While Loop" uid="2375" uid_parent="root" count="2375.value">
+    <Structure _name="For Loop" uid="2520" uid_parent="2375" count="2520.value" maxin="" maxout="">
+      <Node _name="Not Equal?" uid="2575" uid_parent="2520" inputs="y:2520.value,x:2538.value" outputs="x != y?:2575.x != y?" />
+      <Structure _name="Case Structure" uid="2586" uid_parent="2520" selectin="2575.x != y?">
+        <Tunnel _id="In1" uid="2593" uid_parent="2586" inputs="value:2526.value" />
+        <Tunnel _id="In2" uid="2598" uid_parent="2586" inputs="value:2532.value" />
+        <CaseFrame selector="False" uid="2615" uid_parent="2586" selectout="">
+          <Tunnel _id="In1" uid="2596" uid_parent="2615" />
+          <Tunnel _id="In2" uid="2601" uid_parent="2615" outputs="value:2601.value" />
+          <Tunnel _id="Out1" uid="2606" uid_parent="2615" inputs="value:2624.value" />
+          <Tunnel _id="Out2" uid="2611" uid_parent="2615" inputs="value:2601.value" />
+          <Constant type="bool" uid="2624" uid_parent="2615" value="false" outputs="value:2624.value" />
+        </CaseFrame>
+        <CaseFrame selector="True" uid="2636" uid_parent="2586" selectout="">
+          <Tunnel _id="In1" uid="2597" uid_parent="2636" outputs="value:2597.value" />
+          <Tunnel _id="In2" uid="2602" uid_parent="2636" outputs="value:2602.value" />
+          <Tunnel _id="Out1" uid="2607" uid_parent="2636" inputs="value:2642.x = y?" />
+          <Tunnel _id="Out2" uid="2612" uid_parent="2636" inputs="value:2602.value" />
+          <Node _name="Equal?" uid="2642" uid_parent="2636" inputs="y:2602.value,x:2597.value" outputs="x = y?:2642.x = y?" />
+        </CaseFrame>
+        <Tunnel _id="Out1" uid="2603" uid_parent="2586" outputs="value:2603.value" />
+        <Tunnel _id="Out2" uid="2608" uid_parent="2586" cond="true" outputs="value:2608.value" />
+      </Structure>
+      <Tunnel _id="In1" uid="2526" uid_parent="2520" mode="index" inputs="value:2392.value" outputs="value:2526.value" />
+      <Tunnel _id="In2" uid="2532" uid_parent="2520" mode="index" inputs="value:2808.element" outputs="value:2532.value" />
+      <Tunnel _id="In3" uid="2538" uid_parent="2520" mode="index" inputs="value:2375.value" outputs="value:2538.value" />
+      <Tunnel _id="Out1" uid="2544" uid_parent="2520" mode="index" outputs="value:2544.value" inputs="value:2520.value" cond="2603.value" />
+      <Tunnel _id="Out2" uid="2554" uid_parent="2520" outputs="value:2554.value" inputs="value:2608.value" />
+      <Tunnel _id="Out3" uid="2558" uid_parent="2520" mode="index" outputs="value:2558.value" inputs="value:2526.value" />
+    </Structure>
+    <Node _name="Empty Array?" uid="2686" uid_parent="2375" inputs="array:2544.value" outputs="empty?:2686.empty?" />
+    <Node _name="Not" uid="2694" uid_parent="2375" outputs=".not. x?:2694..not. x?" inputs="x:2686.empty?" />
+    <Structure _name="For Loop" uid="2715" uid_parent="2375" count="2715.value" maxin="" maxout="">
+      <Constant _name="≥§∂»" type="int32" uid="2750" uid_parent="2715" value="1" outputs="value:2750.value" />
+      <Node _name="Delete From Array" uid="2759" uid_parent="2715" inputs="array:2732.value,length:2750.value,index:2777.x-y" outputs="array w/ subset deleted:2759.array w/ subset deleted" />
+      <Node _name="Subtract" uid="2777" uid_parent="2715" outputs="x-y:2777.x-y" inputs="y:2715.value,x:2721.value" />
+      <Tunnel _id="In1" uid="2721" uid_parent="2715" mode="index" inputs="value:2544.value" outputs="value:2721.value" />
+      <ShiftReg uid="2728" uid_parent="2715">
+        <Left uid="2732" uid_parent="2728" inputs="value:2558.value" outputs="value:2732.value" />
+        <Right uid="2730" uid_parent="2728" outputs="value:2730.value" inputs="value:2759.array w/ subset deleted" />
+      </ShiftReg>
+    </Structure>
+    <Node _name="Index Array" uid="2808" uid_parent="2375" inputs="array:2392.value,index:2375.value" outputs="element:2808.element" />
+    <Node _name="Array Size" uid="2820" uid_parent="2375" inputs="array:2730.value" outputs="size(s):2820.size(s)" />
+    <Node _name="Decrement" uid="2828" uid_parent="2375" outputs="x-1:2828.x-1" inputs="x:2820.size(s)" />
+    <Node _name="Equal?" uid="2836" uid_parent="2375" inputs="y:2828.x-1,x:2375.value" outputs="x = y?:2836.x = y?" />
+    <Structure _name="Case Structure" uid="578" uid_parent="2375" selectin="2694..not. x?">
+      <Tunnel _id="In1" uid="2119" uid_parent="578" inputs="value:1678.value" />
+      <Tunnel _id="In2" uid="2198" uid_parent="578" inputs="value:2554.value" />
+      <CaseFrame selector="False" uid="1709" uid_parent="578" selectout="1709.value">
+        <Tunnel _id="In1" uid="1815" uid_parent="1709" />
+        <Tunnel _id="In2" uid="781" uid_parent="1709" />
+        <Tunnel _id="Out1" uid="370" uid_parent="1709" />
+        <Tunnel _id="Out2" uid="3787" uid_parent="1709" inputs="value:1709.value" />
+      </CaseFrame>
+      <CaseFrame selector="True" uid="1715" uid_parent="578" selectout="1715.value">
+        <Tunnel _id="In1" uid="1887" uid_parent="1715" outputs="value:1887.value" />
+        <Tunnel _id="In2" uid="2192" uid_parent="1715" outputs="value:2192.value" />
+        <Tunnel _id="Out1" uid="382" uid_parent="1715" inputs="value:89.output cluster" />
+        <Tunnel _id="Out2" uid="3791" uid_parent="1715" inputs="value:1715.value" />
+        <Constant _name="÷ÿ∏¥‘™Àÿº∞∆‰À˜“˝" type="cluster{string.‘™Àÿ,array{int32}.À˜“˝}" uid="735" uid_parent="1715" value="[,[0,5,6]]" outputs="value:735.value" />
+        <Structure _name="For Loop" uid="612" uid_parent="1715" count="612.value" maxin="" maxout="">
+          <Node _name="Equal?" uid="1861" uid_parent="612" outputs="x = y?:1861.x = y?" inputs="y:1776.value,x:650.value" />
+          <Tunnel _id="In1" uid="650" uid_parent="612" mode="index" inputs="value:1887.value" outputs="value:650.value" />
+          <Tunnel _id="In2" uid="1776" uid_parent="612" mode="index" inputs="value:2192.value" outputs="value:1776.value" />
+          <Tunnel _id="Out1" uid="1811" uid_parent="612" mode="index" outputs="value:1811.value" cond="1861.x = y?" inputs="value:612.value" />
+        </Structure>
+        <Node _name="Bundle By Name" uid="89" uid_parent="1715" fields="‘™Àÿ,À˜“˝" outputs="output cluster:89.output cluster" inputs="input cluster:735.value,‘™Àÿ:2192.value,À˜“˝:1811.value" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="398" uid_parent="578" cond="true" outputs="value:398.value" />
+      <Tunnel _id="Out2" uid="3795" uid_parent="578" outputs="value:3795.value" />
+    </Structure>
+    <Tunnel _id="In1" uid="1678" uid_parent="2375" inputs="value:73.value" outputs="value:1678.value" />
+    <Tunnel _id="Out1" uid="1213" uid_parent="2375" mode="index" outputs="value:1213.value" cond="3795.value" inputs="value:398.value" />
+    <ShiftReg uid="2388" uid_parent="2375">
+      <Left uid="2392" uid_parent="2388" inputs="value:73.value" outputs="value:2392.value" />
+      <Right uid="2390" uid_parent="2388" inputs="value:2730.value" />
+    </ShiftReg>
+    <Condition uid="2456" uid_parent="2375" value="stop" inputs="value:2836.x = y?" />
+  </Structure>
+</VI>

@@ -1,0 +1,8 @@
+<VI _name="ADO Recordset Find.vi" description="">
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="80" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:214.error out" />
+  <Control _name="error In" type="cluster{bool.status,int32.code,string.source}" uid="32" uid_parent="root" value="[false,0,]" conIdx="4" connection="recommended" outputs="value:32.value" />
+  <Indicator _name="ADODB._Recordset Out" type="ref{ActiveX}" uid="24" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:214.reference out" />
+  <Control _name="Criteria" type="string" uid="15" uid_parent="root" value="" conIdx="6" connection="recommended" outputs="value:15.value" />
+  <Control _name="ADODB._Recordset In" type="ref{ActiveX}" uid="7" uid_parent="root" value="" conIdx="7" connection="recommended" outputs="value:7.value" />
+  <Node _name="Invoke Node" uid="214" uid_parent="root" target="Find" type="{ActiveX}" inputs="reference:7.value,error in (no error):32.value,Criteria:15.value" outputs="reference out:214.reference out,error out:214.error out" />
+</VI>

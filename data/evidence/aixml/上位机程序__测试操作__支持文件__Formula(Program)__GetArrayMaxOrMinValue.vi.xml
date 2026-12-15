@@ -1,0 +1,13 @@
+<VI _name="GetArrayMaxOrMinValue.vi" description="">
+  <Control _name="÷µ ˝◊È" type="array{double. ˝÷µ}" uid="98" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:98.value" />
+  <Control _name="À˜“˝ ˝◊È" type="array{int32. ˝÷µ}" uid="282" uid_parent="root" value="[]" conIdx="11" connection="recommended" outputs="value:282.value" />
+  <Indicator _name="◊Ó¥Û÷µ" type="double" uid="1701" uid_parent="root" value="0" conIdx="4" connection="recommended" inputs="value:378.max value" />
+  <Indicator _name="◊Ó–°÷µ" type="double" uid="626" uid_parent="root" value="0" conIdx="15" connection="recommended" inputs="value:378.min value" />
+  <Structure _name="For Loop" uid="43" uid_parent="root" count="" maxin="" maxout="">
+    <Node _name="Index Array" uid="752" uid_parent="43" outputs="element:752.element" inputs="array:875.value,index:812.value" />
+    <Tunnel _id="In1" uid="812" uid_parent="43" mode="index" inputs="value:282.value" outputs="value:812.value" />
+    <Tunnel _id="In2" uid="875" uid_parent="43" inputs="value:98.value" outputs="value:875.value" />
+    <Tunnel _id="Out1" uid="847" uid_parent="43" mode="index" outputs="value:847.value" inputs="value:752.element" />
+  </Structure>
+  <Node _name="Array Max &amp; Min" uid="378" uid_parent="root" outputs="max value:378.max value,min value:378.min value" inputs="array:847.value" />
+</VI>

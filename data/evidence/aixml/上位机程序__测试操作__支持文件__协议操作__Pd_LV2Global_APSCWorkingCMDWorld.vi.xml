@@ -1,0 +1,114 @@
+<VI _name="Pd_LV2Global_APSCWorkingCMDWorld.vi" description="">
+  <Indicator _name="√¸¡Ó◊÷–≈œ¢. ˝◊È" type="array{cluster{array{string.√¸¡Ó√˚≥∆}.√¸¡Ó√˚≥∆,array{string.√¸¡Ó¬Î}.√¸¡Ó¿‡–Õ,array{string.√¸¡Ó¬Î}.√¸¡Ó¬Î,array{string.CTL±ÍÃ‚}.CTL±ÍÃ‚}. ‰»Î¥ÿ}" uid="1333" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:2780.value" />
+  <Indicator _name="√¸¡Ó◊÷–≈œ¢.¥ÿ" type="cluster{array{string.√¸¡Ó√˚≥∆}.√¸¡Ó√˚≥∆,array{string.√¸¡Ó¬Î}.√¸¡Ó¬Î}" uid="2967" uid_parent="root" value="[[],[]]" conIdx="15" connection="recommended" inputs="value:2907.value" />
+  <Structure _name="While Loop" uid="43" uid_parent="root" count="">
+    <Structure _name="Case Structure" uid="106" uid_parent="43" selectin="135.First Call?\3A T/F">
+      <Tunnel _id="In1" uid="2810" uid_parent="106" inputs="value:2777.value" />
+      <Tunnel _id="In2" uid="2939" uid_parent="106" inputs="value:2904.value" />
+      <CaseFrame selector="False" uid="114" uid_parent="106" selectout="">
+        <Tunnel _id="Out1" uid="267" uid_parent="114" />
+        <Tunnel _id="Out2" uid="2758" uid_parent="114" inputs="value:2803.value" />
+        <Tunnel _id="In1" uid="2803" uid_parent="114" outputs="value:2803.value" />
+        <Tunnel _id="Out3" uid="2877" uid_parent="114" inputs="value:2931.value" />
+        <Tunnel _id="In2" uid="2931" uid_parent="114" outputs="value:2931.value" />
+      </CaseFrame>
+      <CaseFrame selector="True" uid="120" uid_parent="106" selectout="">
+        <Tunnel _id="Out1" uid="271" uid_parent="120" inputs="value:251.value" />
+        <Tunnel _id="Out2" uid="2762" uid_parent="120" inputs="value:1275.value" />
+        <Tunnel _id="In1" uid="2806" uid_parent="120" />
+        <Tunnel _id="Out3" uid="2881" uid_parent="120" inputs="value:287.output cluster" />
+        <Tunnel _id="In2" uid="2935" uid_parent="120" />
+        <Constant type="bool" uid="251" uid_parent="120" value="false" outputs="value:251.value" />
+        <Constant type="array{string.√˚≥∆ªÚœ‡∂‘¬∑æ∂}" uid="1582" uid_parent="120" value="[APSCÔËÐÐÃüÁî×Ö1.csv,¶ÁÈ¡²ÎÊýÐÅÏ¢.csv,ÉèÖÃ²ÎÊýÐÅÏ¢.csv]" outputs="value:1582.value" />
+        <Constant _name=" ‰»Î¥ÿ" type="cluster{array{string.√¸¡Ó√˚≥∆}.√¸¡Ó√˚≥∆,array{string.√¸¡Ó¬Î}.√¸¡Ó¬Î}" uid="1876" uid_parent="120" value="[[],[]]" outputs="value:1876.value" />
+        <Node _name="Current VI's Path" uid="557" uid_parent="120" outputs="path:557.path" />
+        <Node _name="Property Node" uid="623" uid_parent="120" fields="read+Application\3AKind" type="{LV.Application}" outputs="Application\3AKind:623.Application\3AKind" />
+        <Structure _name="Case Structure" uid="645" uid_parent="120" selectin="623.Application\3AKind">
+          <Tunnel _id="In1" uid="657" uid_parent="645" inputs="value:557.path" />
+          <CaseFrame selector="&quot;Development System&quot;\2C Default" uid="669" uid_parent="645" selectout="">
+            <Tunnel _id="Out1" uid="655" uid_parent="669" inputs="value:660.value" />
+            <Tunnel _id="In1" uid="660" uid_parent="669" outputs="value:660.value" />
+            <Tunnel _id="Out2" uid="665" uid_parent="669" inputs="value:678.value" />
+            <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="678" uid_parent="669" value="×ÊÔ´ÅäÖÃ" outputs="value:678.value" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Run Time System&quot;" uid="693" uid_parent="645" selectout="">
+            <Tunnel _id="Out1" uid="656" uid_parent="693" inputs="value:711.stripped path" />
+            <Tunnel _id="In1" uid="661" uid_parent="693" outputs="value:661.value" />
+            <Tunnel _id="Out2" uid="666" uid_parent="693" inputs="value:702.value" />
+            <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="702" uid_parent="693" value="data" outputs="value:702.value" />
+            <Node _name="Strip Path" uid="711" uid_parent="693" outputs="stripped path:711.stripped path" inputs="path:661.value" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="652" uid_parent="645" outputs="value:652.value" />
+          <Tunnel _id="Out2" uid="662" uid_parent="645" outputs="value:662.value" />
+        </Structure>
+        <Node _name="Strip Path" uid="732" uid_parent="120" inputs="path:1696.stripped path" outputs="stripped path:732.stripped path" />
+        <Node _name="Strip Path" uid="743" uid_parent="120" outputs="stripped path:743.stripped path" inputs="path:732.stripped path" />
+        <Node _name="Build Path" uid="754" uid_parent="120" inputs="name or relative path:662.value,base path:837.stripped path" outputs="appended path:754.appended path" />
+        <Node _name="Strip Path" uid="837" uid_parent="120" outputs="stripped path:837.stripped path" inputs="path:743.stripped path" />
+        <Node _name="Strip Path" uid="1696" uid_parent="120" inputs="path:652.value" outputs="stripped path:1696.stripped path" />
+        <Structure _name="For Loop" uid="1179" uid_parent="120" count="1179.value" maxin="" maxout="">
+          <Constant _name=" ‰»Î¥ÿ" type="cluster{array{string.√¸¡Ó√˚≥∆}.√¸¡Ó√˚≥∆,array{string.√¸¡Ó¬Î}.√¸¡Ó¿‡–Õ,array{string.√¸¡Ó¬Î}.√¸¡Ó¬Î,array{string.CTL±ÍÃ‚}.CTL±ÍÃ‚}" uid="1991" uid_parent="1179" value="[[],[],[],[]]" outputs="value:1991.value" />
+          <Constant _name="transpose (no\3AF)" type="bool" uid="193" uid_parent="1179" value="true" outputs="value:193.value" />
+          <Constant _name="delimiter (\\t)" type="string" uid="524" uid_parent="1179" value="\2C" outputs="value:524.value" />
+          <Constant _name="À˜“˝ (––)" type="int32" uid="2314" uid_parent="1179" value="1" outputs="value:2314.value" />
+          <Constant _name="À˜“˝ (––)" type="int32" uid="910" uid_parent="1179" value="1" outputs="value:910.value" />
+          <Constant _name="À˜“˝ (––)" type="int32" uid="933" uid_parent="1179" value="3" outputs="value:933.value" />
+          <Node _name="Build Path" uid="774" uid_parent="1179" inputs="name or relative path:1256.value,base path:1241.value" outputs="appended path:774.appended path" />
+          <Call uid="325" uid_parent="1179" adapt="true" instance="Read From Spreadsheet File (string).vi" target="Read From Spreadsheet File.vi" inputs="delimiter (\5Ct):524.value,transpose (no\3AF):193.value,format (%s):,max characters/row  (no limit\3A0):,start of read offset (chars.\3A0):,number of rows (all\3A-1):,file path (dialog if empty):774.appended path" outputs="EOF?:,mark after read (chars.):,first row:,all rows:325.all rows,new file path (Not A Path if cancelled):" />
+          <Node _name="Index Array" uid="433" uid_parent="1179" dimensions="2" outputs="element:433.element2,element:433.element4,element:433.element,element:433.element3" inputs="array:3071.value,index (row):2314.value,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):" />
+          <Node _name="Bundle By Name" uid="2543" uid_parent="1179" fields="√¸¡Ó√˚≥∆,√¸¡Ó¿‡–Õ,√¸¡Ó¬Î,CTL±ÍÃ‚" inputs="input cluster:1991.value,√¸¡Ó√˚≥∆:433.element2,√¸¡Ó¿‡–Õ:433.element4,√¸¡Ó¬Î:433.element,CTL±ÍÃ‚:433.element3" outputs="output cluster:2543.output cluster" />
+          <Structure _name="Case Structure" uid="315" uid_parent="1179" selectin="1179.value">
+            <Tunnel _id="In1" uid="3057" uid_parent="315" inputs="value:325.all rows" />
+            <CaseFrame selector="1\2C Default" uid="3028" uid_parent="315" selectout="">
+              <Tunnel _id="In1" uid="3056" uid_parent="3028" outputs="value:3056.value" />
+              <Tunnel _id="Out1" uid="3070" uid_parent="3028" inputs="value:245.array w/ subset deleted" />
+              <Tunnel _id="Out2" uid="822" uid_parent="3028" inputs="value:245.array w/ subset deleted" />
+              <Constant _name="≥§∂»" type="int32" uid="243" uid_parent="3028" value="1" outputs="value:243.value" />
+              <Constant _name="À˜“˝ (––)" type="int32" uid="309" uid_parent="3028" value="0" outputs="value:309.value" />
+              <Node _name="Delete From Array" uid="245" uid_parent="3028" outputs="array w/ subset deleted:245.array w/ subset deleted" inputs="array:3056.value,length:243.value,index:309.value" />
+            </CaseFrame>
+            <CaseFrame selector="0" uid="3174" uid_parent="315" selectout="">
+              <Tunnel _id="In1" uid="3181" uid_parent="3174" outputs="value:3181.value" />
+              <Tunnel _id="Out1" uid="3184" uid_parent="3174" inputs="value:3191.array w/ subset deleted" />
+              <Tunnel _id="Out2" uid="826" uid_parent="3174" inputs="value:639.array w/ subset deleted" />
+              <Constant _name="≥§∂»" type="int32" uid="3272" uid_parent="3174" value="2" outputs="value:3272.value" />
+              <Constant _name="À˜“˝ (––)" type="int32" uid="3215" uid_parent="3174" value="0" outputs="value:3215.value" />
+              <Constant _name="≥§∂»" type="int32" uid="710" uid_parent="3174" value="1" outputs="value:710.value" />
+              <Constant _name="À˜“˝ (––)" type="int32" uid="742" uid_parent="3174" value="0" outputs="value:742.value" />
+              <Node _name="Delete From Array" uid="3191" uid_parent="3174" inputs="array:3181.value,length:3272.value,index:3215.value" outputs="array w/ subset deleted:3191.array w/ subset deleted" />
+              <Node _name="Delete From Array" uid="639" uid_parent="3174" outputs="array w/ subset deleted:639.array w/ subset deleted" inputs="array:3181.value,length:710.value,index:742.value" />
+            </CaseFrame>
+            <Tunnel _id="Out1" uid="3071" uid_parent="315" outputs="value:3071.value" />
+            <Tunnel _id="Out2" uid="830" uid_parent="315" outputs="value:830.value" />
+          </Structure>
+          <Structure _name="For Loop" uid="279" uid_parent="1179" count="" maxin="" maxout="">
+            <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="4523" uid_parent="279" value="0x%s" outputs="value:4523.value" />
+            <Node _name="Scan From String" uid="4351" uid_parent="279" inputs="format string:4523.value,input string:4823.value" outputs="output 1:4351.output 1" />
+            <Tunnel _id="Out1" uid="4582" uid_parent="279" mode="index" outputs="value:4582.value" inputs="value:4351.output 1" />
+            <Tunnel _id="In1" uid="4823" uid_parent="279" mode="index" inputs="value:858.element" outputs="value:4823.value" />
+          </Structure>
+          <Node _name="Index Array" uid="858" uid_parent="1179" dimensions="2" outputs="element:858.element2,element:858.element" inputs="array:830.value,index (row):910.value,disabled index (col):,index (row):933.value,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):" />
+          <Tunnel _id="In1" uid="1241" uid_parent="1179" mode="index" inputs="value:754.appended path" outputs="value:1241.value" />
+          <Tunnel _id="In2" uid="1256" uid_parent="1179" mode="index" inputs="value:1582.value" outputs="value:1256.value" />
+          <Tunnel _id="Out1" uid="1275" uid_parent="1179" mode="index" outputs="value:1275.value" inputs="value:2543.output cluster" />
+          <Tunnel _id="Out2" uid="1493" uid_parent="1179" mode="concat" outputs="value:1493.value" inputs="value:858.element2" />
+          <Tunnel _id="Out3" uid="1525" uid_parent="1179" mode="concat" outputs="value:1525.value" inputs="value:4582.value" />
+        </Structure>
+        <Node _name="Bundle By Name" uid="287" uid_parent="120" fields="√¸¡Ó√˚≥∆,√¸¡Ó¬Î" outputs="output cluster:287.output cluster" inputs="input cluster:1876.value,√¸¡Ó√˚≥∆:1493.value,√¸¡Ó¬Î:1525.value" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="275" uid_parent="106" cond="true" outputs="value:275.value" />
+      <Tunnel _id="Out2" uid="2766" uid_parent="106" outputs="value:2766.value" />
+      <Tunnel _id="Out3" uid="2885" uid_parent="106" outputs="value:2885.value" />
+    </Structure>
+    <Node _name="First Call?" uid="135" uid_parent="43" outputs="First Call?\3A T/F:135.First Call?\3A T/F" />
+    <ShiftReg uid="85" uid_parent="43">
+      <Left uid="2777" uid_parent="85" outputs="value:2777.value" />
+      <Right uid="2780" uid_parent="85" outputs="value:2780.value" inputs="value:2766.value" />
+    </ShiftReg>
+    <ShiftReg uid="2897" uid_parent="43">
+      <Left uid="2904" uid_parent="2897" outputs="value:2904.value" />
+      <Right uid="2907" uid_parent="2897" outputs="value:2907.value" inputs="value:2885.value" />
+    </ShiftReg>
+    <Condition uid="64" uid_parent="43" inputs="value:275.value" />
+  </Structure>
+</VI>

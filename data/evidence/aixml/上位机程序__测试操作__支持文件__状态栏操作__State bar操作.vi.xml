@@ -1,0 +1,130 @@
+<VI _name="State bar操作.vi" description="">
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="1297" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:1297.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="1501" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:1561.value" />
+  <Control _name="Õ®—∂◊¥Ã¨" type="cluster{string.œ¬Œªª˙Õ®—∂◊¥Ã¨,string.APSCÕ®—∂◊¥Ã¨}" uid="4933" uid_parent="root" value="[,]" conIdx="6" connection="recommended" outputs="value:4933.value" />
+  <Structure _name="Case Structure" uid="683" uid_parent="root" selectin="1297.value">
+    <Tunnel _id="In1" uid="6409" uid_parent="683" inputs="value:4933.value" />
+    <CaseFrame selector="No Error" uid="1222" uid_parent="683" selectout="1222.value">
+      <Tunnel _id="Out1" uid="1536" uid_parent="1222" inputs="value:1222.value" />
+      <Tunnel _id="In1" uid="6402" uid_parent="1222" outputs="value:6402.value" />
+      <Control _name="Action" type="uint16{Int,Update,Update_Sys_State}" uid="43" uid_parent="1222" value="0" conIdx="9" connection="recommended" outputs="value:43.value" />
+      <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="7125" uid_parent="1222" value="ÏµÍ³×´Ì¬£º%s" outputs="value:7125.value" />
+      <Control _name="œµÕ≥◊¥Ã¨" type="string" uid="4453" uid_parent="1222" value="" conIdx="7" connection="recommended" outputs="value:4453.value" />
+      <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="1268" uid_parent="1222" value="ÏÂÎ»»úÍ¨Ñ¶×´Ì¬£º%s" outputs="value:1268.value" />
+      <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="8352" uid_parent="1222" value="APSCÍ¨Ñ¶×´Ì¬£º%s" outputs="value:8352.value" />
+      <Node _name="Unbundle By Name" uid="5739" uid_parent="1222" fields="œ¬Œªª˙Õ®—∂◊¥Ã¨,APSCÕ®—∂◊¥Ã¨" outputs="œ¬Œªª˙Õ®—∂◊¥Ã¨:5739.œ¬Œªª˙Õ®—∂◊¥Ã¨,APSCÕ®—∂◊¥Ã¨:5739.APSCÕ®—∂◊¥Ã¨" inputs="input cluster:6402.value" />
+      <Node _name="Format Into String" uid="7093" uid_parent="1222" inputs="format string:7125.value,input 1:4453.value" outputs="resulting string:7093.resulting string" />
+      <Node _name="Format Into String" uid="1230" uid_parent="1222" outputs="resulting string:1230.resulting string" inputs="format string:1268.value,input 1:5739.œ¬Œªª˙Õ®—∂◊¥Ã¨" />
+      <Node _name="Format Into String" uid="8320" uid_parent="1222" inputs="format string:8352.value,input 1:5739.APSCÕ®—∂◊¥Ã¨" outputs="resulting string:8320.resulting string" />
+      <Node _name="Diagram Disable Structure" uid="271" uid_parent="1222">
+        <Diagram selector=" Disabled " uid="281" uid_parent="271">
+          <Tunnel _id="In1" uid="695" uid_parent="281" outputs="value:695.value" />
+          <Tunnel _id="In2" uid="707" uid_parent="281" outputs="value:707.value" />
+          <Tunnel _id="In3" uid="719" uid_parent="281" outputs="value:719.value" />
+          <Tunnel _id="In4" uid="732" uid_parent="281" outputs="value:732.value" />
+          <Structure _name="While Loop" uid="2059" uid_parent="281" count="">
+            <Structure _name="Case Structure" uid="139" uid_parent="2059" selectin="2545.value">
+              <Tunnel _id="In1" uid="4970" uid_parent="139" inputs="value:2567.value" />
+              <Tunnel _id="In2" uid="5218" uid_parent="139" inputs="value:2578.value" />
+              <Tunnel _id="In3" uid="6117" uid_parent="139" inputs="value:2589.value" />
+              <Tunnel _id="In4" uid="5707" uid_parent="139" inputs="value:2938.value" />
+              <CaseFrame selector="&quot;Int&quot;\2C Default" uid="147" uid_parent="139" selectout="">
+                <Tunnel _id="In1" uid="4951" uid_parent="147" />
+                <Tunnel _id="In2" uid="5198" uid_parent="147" />
+                <Tunnel _id="In3" uid="6097" uid_parent="147" />
+                <Tunnel _id="Out1" uid="3106" uid_parent="147" inputs="value:2625.reference out" />
+                <Tunnel _id="Out2" uid="4217" uid_parent="147" inputs="value:2769.value" />
+                <Tunnel _id="In4" uid="5687" uid_parent="147" />
+                <Constant type="array{int32}" uid="982" uid_parent="147" value="[0,0,0,0,0]" outputs="value:982.value" />
+                <Constant type="array{double}" uid="1915" uid_parent="147" value="[120,350,350,350,260]" outputs="value:1915.value" />
+                <Constant type="array{string}" uid="2680" uid_parent="147" value="[Èí¼þ°æ±¾ Verision 1.0,ÏÂÎ»»úÍ¨Ñ¶×´Ì¬£ºÒÑ¶Ï¿ªÁ¬½Ó,APSCÍ¨Ñ¶×´Ì¬£ºRIU4BÍ¨Ñ¶ÖÐ¶Ï£»RIU4CÍ¨Ñ¶ÖÐ¶Ï,ÏµÍ³×´Ì¬£º³ÌÐò³õÊ¼»¯...]" outputs="value:2680.value" />
+                <Constant type="bool" uid="2769" uid_parent="147" value="false" outputs="value:2769.value" />
+                <Constant _name=" ±º‰∏Ò Ω◊÷∑˚¥Æ(%c)" type="string" uid="2367" uid_parent="147" value="%Y/%m/%d %H:%M:%S" outputs="value:2367.value" />
+                <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="2403" uid_parent="147" value="ÏµÍ³Ê±¼ä£º%s" outputs="value:2403.value" />
+                <Control _name="StatusBar" type="ref{ActiveX}" uid="1916" uid_parent="147" value="" conIdx="11" connection="recommended" outputs="value:1916.value" />
+                <Structure _name="For Loop" uid="873" uid_parent="147" count="873.value" maxin="" maxout="">
+                  <Node _name="Increment" uid="2511" uid_parent="873" outputs="x+1:2511.x+1" inputs="x:873.value" />
+                  <Node _name="Property Node" uid="648" uid_parent="873" fields="write+Width" type="{ActiveX}" inputs="reference:773.Item,error in (no error):773.error out,Width:2206.value" />
+                  <Node _name="Invoke Node" uid="801" uid_parent="873" target="Add" type="{ActiveX}" inputs="reference:904.value,error in (no error):6558.value,Index:2511.x+1,Text:2849.value,Style:1464.value" outputs="reference out:801.reference out,error out:801.error out" />
+                  <Node _name="Invoke Node" uid="773" uid_parent="873" target="Item" type="{ActiveX}" outputs="error out:773.error out,Item:773.Item" inputs="reference:801.reference out,error in (no error):801.error out,Index:2511.x+1" />
+                  <Tunnel _id="In1" uid="904" uid_parent="873" mode="index" inputs="value:2799.reference out" outputs="value:904.value" />
+                  <Tunnel _id="In2" uid="1464" uid_parent="873" mode="index" inputs="value:982.value" outputs="value:1464.value" />
+                  <Tunnel _id="In3" uid="2206" uid_parent="873" mode="index" inputs="value:1915.value" outputs="value:2206.value" />
+                  <Tunnel _id="In4" uid="2849" uid_parent="873" mode="index" inputs="value:3034.appended array" outputs="value:2849.value" />
+                  <Tunnel _id="In5" uid="6558" uid_parent="873" mode="index" inputs="value:2799.error out" outputs="value:6558.value" />
+                </Structure>
+                <Node _name="Get Date/Time In Seconds" uid="2338" uid_parent="147" outputs="seconds since 1Jan1904:2338.seconds since 1Jan1904" />
+                <Node _name="Format Date/Time String" uid="2350" uid_parent="147" outputs="date/time string:2350.date/time string" inputs="seconds (now):2338.seconds since 1Jan1904,time format string (%c):2367.value" />
+                <Node _name="Format Into String" uid="2378" uid_parent="147" outputs="resulting string:2378.resulting string" inputs="format string:2403.value,input 1:2350.date/time string" />
+                <Node _name="Build Array" uid="3034" uid_parent="147" outputs="appended array:3034.appended array" inputs="array:2680.value,element:2378.resulting string" />
+                <Node _name="Property Node" uid="2625" uid_parent="147" fields="read+Panels" type="{ActiveX}" outputs="reference out:2625.reference out,error out:2625.error out,Panels:2625.Panels" inputs="reference:1916.value" />
+                <Node _name="Invoke Node" uid="2799" uid_parent="147" target="Clear" type="{ActiveX}" inputs="reference:2625.Panels,error in (no error):2625.error out" outputs="reference out:2799.reference out,error out:2799.error out" />
+              </CaseFrame>
+              <CaseFrame selector="&quot;Update_Sys_State&quot;" uid="153" uid_parent="139" selectout="">
+                <Tunnel _id="In1" uid="4955" uid_parent="153" />
+                <Tunnel _id="In2" uid="5202" uid_parent="153" outputs="value:5202.value" />
+                <Tunnel _id="In3" uid="6101" uid_parent="153" />
+                <Tunnel _id="Out1" uid="3110" uid_parent="153" inputs="value:3550.reference out" />
+                <Tunnel _id="Out2" uid="4221" uid_parent="153" />
+                <Tunnel _id="In4" uid="5691" uid_parent="153" outputs="value:5691.value" />
+                <Constant type="int32" uid="4938" uid_parent="153" value="4" outputs="value:4938.value" />
+                <Node _name="Property Node" uid="3550" uid_parent="153" fields="read+Panels" type="{ActiveX}" outputs="reference out:3550.reference out,Panels:3550.Panels" inputs="reference:5691.value" />
+                <Node _name="Property Node" uid="4250" uid_parent="153" fields="write+Text" type="{ActiveX}" inputs="reference:251.Item,Text:5202.value" />
+                <Node _name="Invoke Node" uid="251" uid_parent="153" target="Item" type="{ActiveX}" outputs="Item:251.Item" inputs="reference:3550.Panels,Index:4938.value" />
+              </CaseFrame>
+              <CaseFrame selector="&quot;Update&quot;" uid="298" uid_parent="139" selectout="">
+                <Tunnel _id="In1" uid="582" uid_parent="298" outputs="value:582.value" />
+                <Tunnel _id="In2" uid="608" uid_parent="298" />
+                <Tunnel _id="In3" uid="620" uid_parent="298" outputs="value:620.value" />
+                <Tunnel _id="Out1" uid="641" uid_parent="298" inputs="value:2193.reference out" />
+                <Tunnel _id="Out2" uid="1743" uid_parent="298" />
+                <Tunnel _id="In4" uid="2144" uid_parent="298" outputs="value:2144.value" />
+                <Constant type="array{int32}" uid="2653" uid_parent="298" value="[2,3,5]" outputs="value:2653.value" />
+                <Constant _name=" ±º‰∏Ò Ω◊÷∑˚¥Æ(%c)" type="string" uid="4047" uid_parent="298" value="%Y/%m/%d %H:%M:%S" outputs="value:4047.value" />
+                <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="4083" uid_parent="298" value="ÏµÍ³Ê±¼ä£º%s" outputs="value:4083.value" />
+                <Node _name="Property Node" uid="2193" uid_parent="298" fields="read+Panels" type="{ActiveX}" outputs="reference out:2193.reference out,Panels:2193.Panels" inputs="reference:2144.value" />
+                <Structure _name="For Loop" uid="2422" uid_parent="298" count="" maxin="" maxout="">
+                  <Node _name="Property Node" uid="10630" uid_parent="2422" fields="write+Text" type="{ActiveX}" inputs="reference:926.Item,Text:2488.value" />
+                  <Node _name="Invoke Node" uid="926" uid_parent="2422" target="Item" type="{ActiveX}" outputs="Item:926.Item" inputs="reference:2470.value,Index:3178.value" />
+                  <Tunnel _id="In1" uid="2470" uid_parent="2422" mode="index" inputs="value:2193.Panels" outputs="value:2470.value" />
+                  <Tunnel _id="In2" uid="2488" uid_parent="2422" mode="index" inputs="value:3303.appended array" outputs="value:2488.value" />
+                  <Tunnel _id="In3" uid="3178" uid_parent="2422" mode="index" inputs="value:2653.value" outputs="value:3178.value" />
+                </Structure>
+                <Node _name="Build Array" uid="3303" uid_parent="298" outputs="appended array:3303.appended array" inputs="element:620.value,element:582.value,element:4058.resulting string" />
+                <Node _name="Get Date/Time In Seconds" uid="3992" uid_parent="298" />
+                <Node _name="Format Date/Time String" uid="4004" uid_parent="298" outputs="date/time string:4004.date/time string" inputs="time format string (%c):4047.value" />
+                <Node _name="Format Into String" uid="4058" uid_parent="298" outputs="resulting string:4058.resulting string" inputs="format string:4083.value,input 1:4004.date/time string" />
+              </CaseFrame>
+              <Tunnel _id="Out1" uid="3126" uid_parent="139" outputs="value:3126.value" />
+              <Tunnel _id="Out2" uid="4237" uid_parent="139" cond="true" outputs="value:4237.value" />
+            </Structure>
+            <Tunnel _id="In1" uid="2545" uid_parent="2059" inputs="value:695.value" outputs="value:2545.value" />
+            <Tunnel _id="In2" uid="2567" uid_parent="2059" inputs="value:732.value" outputs="value:2567.value" />
+            <Tunnel _id="In3" uid="2578" uid_parent="2059" inputs="value:707.value" outputs="value:2578.value" />
+            <Tunnel _id="In4" uid="2589" uid_parent="2059" inputs="value:719.value" outputs="value:2589.value" />
+            <ShiftReg uid="2931" uid_parent="2059">
+              <Left uid="2938" uid_parent="2931" outputs="value:2938.value" />
+              <Right uid="2941" uid_parent="2931" inputs="value:3126.value" />
+            </ShiftReg>
+            <Condition uid="2533" uid_parent="2059" inputs="value:4237.value" />
+          </Structure>
+        </Diagram>
+        <Diagram selector=" Enabled " uid="527" uid_parent="271">
+          <Tunnel _id="In1" uid="696" uid_parent="527" />
+          <Tunnel _id="In2" uid="708" uid_parent="527" />
+          <Tunnel _id="In3" uid="720" uid_parent="527" />
+          <Tunnel _id="In4" uid="733" uid_parent="527" />
+        </Diagram>
+        <Tunnel _id="In1" uid="697" uid_parent="271" inputs="value:43.value" />
+        <Tunnel _id="In2" uid="709" uid_parent="271" inputs="value:7093.resulting string" />
+        <Tunnel _id="In3" uid="721" uid_parent="271" inputs="value:1230.resulting string" />
+        <Tunnel _id="In4" uid="734" uid_parent="271" inputs="value:8320.resulting string" />
+      </Node>
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="1204" uid_parent="683" selectout="1204.value">
+      <Tunnel _id="Out1" uid="1548" uid_parent="1204" inputs="value:1204.value" />
+      <Tunnel _id="In1" uid="6405" uid_parent="1204" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="1561" uid_parent="683" outputs="value:1561.value" />
+  </Structure>
+</VI>

@@ -1,0 +1,46 @@
+<VI _name="AI批量采集.vi" description="">
+  <Indicator _name="AI»ŒŒÒ∏±±æ" type="array{ref{GenClassTag.Task.NIDAQ}.task out}" uid="562" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:476.value" />
+  <Indicator _name="AIData" type="array.2{double.Waveform}" uid="699" uid_parent="root" value="[]" conIdx="6" connection="recommended" inputs="value:489.value" />
+  <Control _name="error in" type="cluster{bool.status,int32.code,string.source}" uid="1850" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:1850.value" />
+  <Indicator _name="¥ÌŒÛ ‰≥ˆ" type="cluster{bool.status,int32.code,string.source}" uid="138" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:541.value" />
+  <Control _name="≤…—˘µ„ ˝" type="int32" uid="440" uid_parent="root" value="0" conIdx="5" connection="recommended" outputs="value:440.value" />
+  <Control _name="AI»ŒŒÒ" type="array{ref{GenClassTag.Task.NIDAQ}.task out}" uid="484" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:484.value" />
+  <Structure _name="Case Structure" uid="418" uid_parent="root" selectin="1850.value">
+    <Tunnel _id="In1" uid="635" uid_parent="418" inputs="value:484.value" />
+    <Tunnel _id="In2" uid="665" uid_parent="418" inputs="value:440.value" />
+    <CaseFrame selector="No Error" uid="432" uid_parent="418" selectout="">
+      <Tunnel _id="Out1" uid="475" uid_parent="432" inputs="value:120.value" />
+      <Tunnel _id="Out2" uid="488" uid_parent="432" inputs="value:772.subarray" />
+      <Tunnel _id="Out3" uid="540" uid_parent="432" />
+      <Tunnel _id="In1" uid="628" uid_parent="432" outputs="value:628.value" />
+      <Tunnel _id="In2" uid="658" uid_parent="432" outputs="value:658.value" />
+      <Constant type="int32" uid="702" uid_parent="432" value="999999" outputs="value:702.value" />
+      <Structure _name="For Loop" uid="102" uid_parent="432" count="" maxin="" maxout="">
+        <Constant _name="timeout" type="double" uid="354" uid_parent="102" value="0.050000000000000003" outputs="value:354.value" />
+        <Call uid="176" uid_parent="102" adapt="true" instance="DAQmx Read (Analog 2D DBL NChan NSamp).vi" target="DAQmx Read.vi" inputs="task/channels in:108.value,number of samples per channel:114.value,timeout:354.value,error in:" outputs="task out:176.task out,data:176.data,error out:" />
+        <Node _name="Array Size" uid="335" uid_parent="102" outputs="size(s):335.size(s)" inputs="array:176.data" />
+        <Node _name="Index Array" uid="823" uid_parent="102" outputs="element:823.element" inputs="array:335.size(s),index:,index:" />
+        <Node _name="Max &amp; Min" uid="559" uid_parent="102" inputs="y:683.value,x:823.element" outputs="min(x\2Cy):559.min(x\2Cy)" />
+        <Tunnel _id="In1" uid="108" uid_parent="102" mode="index" inputs="value:628.value" outputs="value:108.value" />
+        <Tunnel _id="In2" uid="114" uid_parent="102" mode="index" inputs="value:658.value" outputs="value:114.value" />
+        <Tunnel _id="Out1" uid="120" uid_parent="102" mode="index" outputs="value:120.value" inputs="value:176.task out" />
+        <Tunnel _id="Out2" uid="633" uid_parent="102" mode="concat" outputs="value:633.value" inputs="value:176.data" />
+        <ShiftReg uid="676" uid_parent="102">
+          <Left uid="683" uid_parent="676" inputs="value:702.value" outputs="value:683.value" />
+          <Right uid="686" uid_parent="676" outputs="value:686.value" inputs="value:559.min(x\2Cy)" />
+        </ShiftReg>
+      </Structure>
+      <Node _name="Array Subset" uid="772" uid_parent="432" dimensions="2" inputs="array:633.value,length:686.value" outputs="subarray:772.subarray" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="426" uid_parent="418" selectout="426.value">
+      <Tunnel _id="Out1" uid="474" uid_parent="426" />
+      <Tunnel _id="Out2" uid="487" uid_parent="426" />
+      <Tunnel _id="Out3" uid="539" uid_parent="426" inputs="value:426.value" />
+      <Tunnel _id="In1" uid="631" uid_parent="426" />
+      <Tunnel _id="In2" uid="661" uid_parent="426" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="476" uid_parent="418" cond="true" outputs="value:476.value" />
+    <Tunnel _id="Out2" uid="489" uid_parent="418" cond="true" outputs="value:489.value" />
+    <Tunnel _id="Out3" uid="541" uid_parent="418" cond="true" outputs="value:541.value" />
+  </Structure>
+</VI>

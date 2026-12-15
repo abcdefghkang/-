@@ -1,0 +1,205 @@
+<VI _name="Action XYGraph.vi" description="">
+  <Control _name="Action" type="uint16{Init,Write,Read,Line Visible,Clear,Line High Light(T),Line High Light(F)}" uid="87" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:87.value" />
+  <Structure _name="While Loop" uid="43" uid_parent="root" count="">
+    <Structure _name="Case Structure" uid="63" uid_parent="43" selectin="132.First Call?\3A T/F">
+      <Tunnel _id="In1" uid="75" uid_parent="63" inputs="value:45.value" />
+      <Tunnel _id="In2" uid="5322" uid_parent="63" inputs="value:1732.value" />
+      <Tunnel _id="In3" uid="817" uid_parent="63" inputs="value:678.value" />
+      <Tunnel _id="In4" uid="2961" uid_parent="63" inputs="value:2785.value" />
+      <CaseFrame selector="False" uid="82" uid_parent="63" selectout="">
+        <Tunnel _id="Out1" uid="73" uid_parent="82" />
+        <Tunnel _id="In1" uid="78" uid_parent="82" outputs="value:78.value" />
+        <Tunnel _id="Out2" uid="5226" uid_parent="82" inputs="value:5264.value" />
+        <Tunnel _id="In2" uid="5315" uid_parent="82" outputs="value:5315.value" />
+        <Tunnel _id="Out3" uid="345" uid_parent="82" inputs="value:3787.value" />
+        <Tunnel _id="In3" uid="809" uid_parent="82" outputs="value:809.value" />
+        <Tunnel _id="Out4" uid="2599" uid_parent="82" inputs="value:2641.value" />
+        <Tunnel _id="In4" uid="2954" uid_parent="82" outputs="value:2954.value" />
+        <Structure _name="Case Structure" uid="88" uid_parent="82" selectin="78.value">
+          <Tunnel _id="In1" uid="5304" uid_parent="88" inputs="value:5315.value" />
+          <Tunnel _id="In2" uid="965" uid_parent="88" inputs="value:809.value" />
+          <Tunnel _id="In3" uid="2943" uid_parent="88" inputs="value:2954.value" />
+          <CaseFrame selector="&quot;Init&quot;\2C Default" uid="482" uid_parent="88" selectout="">
+            <Tunnel _id="Out1" uid="5244" uid_parent="482" inputs="value:1642.value" />
+            <Tunnel _id="In1" uid="1642" uid_parent="482" outputs="value:1642.value" />
+            <Tunnel _id="In2" uid="941" uid_parent="482" outputs="value:941.value" />
+            <Tunnel _id="Out2" uid="3763" uid_parent="482" inputs="value:941.value" />
+            <Tunnel _id="Out3" uid="2617" uid_parent="482" inputs="value:4774.value" />
+            <Tunnel _id="In3" uid="2919" uid_parent="482" />
+            <Constant _name="Plot.Line Width" type="uint8" uid="4774" uid_parent="482" value="1" outputs="value:4774.value" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Read&quot;" uid="97" uid_parent="88" selectout="">
+            <Tunnel _id="Out1" uid="5248" uid_parent="97" inputs="value:1646.value" />
+            <Tunnel _id="In1" uid="1646" uid_parent="97" outputs="value:1646.value" />
+            <Tunnel _id="In2" uid="945" uid_parent="97" outputs="value:945.value" />
+            <Tunnel _id="Out2" uid="3767" uid_parent="97" inputs="value:945.value" />
+            <Tunnel _id="Out3" uid="2621" uid_parent="97" inputs="value:2923.value" />
+            <Tunnel _id="In3" uid="2923" uid_parent="97" outputs="value:2923.value" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Write&quot;" uid="160" uid_parent="88" selectout="">
+            <Tunnel _id="Out1" uid="5256" uid_parent="160" inputs="value:5296.value" />
+            <Tunnel _id="In1" uid="5296" uid_parent="160" outputs="value:5296.value" />
+            <Tunnel _id="In2" uid="949" uid_parent="160" outputs="value:949.value" />
+            <Tunnel _id="Out2" uid="3771" uid_parent="160" inputs="value:949.value" />
+            <Tunnel _id="Out3" uid="2625" uid_parent="160" inputs="value:2927.value" />
+            <Tunnel _id="In3" uid="2927" uid_parent="160" outputs="value:2927.value" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Line Visible&quot;" uid="328" uid_parent="88" selectout="">
+            <Tunnel _id="Out1" uid="407" uid_parent="328" inputs="value:410.value" />
+            <Tunnel _id="In1" uid="410" uid_parent="328" outputs="value:410.value" />
+            <Tunnel _id="In2" uid="953" uid_parent="328" outputs="value:953.value" />
+            <Tunnel _id="Out2" uid="3775" uid_parent="328" inputs="value:953.value" />
+            <Tunnel _id="Out3" uid="2629" uid_parent="328" inputs="value:2931.value" />
+            <Tunnel _id="In3" uid="2931" uid_parent="328" outputs="value:2931.value" />
+            <Constant _name="Action" type="uint16{Init,Write,Read,Choose Line,Line Visible}" uid="587" uid_parent="328" value="4" outputs="value:587.value" />
+            <Call uid="429" uid_parent="328" target="Action XYGraph Line.vi" outputs="Choose Line Info:,≤Œ ˝√˚≥∆:,Line Visible:429.Line Visible" inputs="«˙œﬂÕº¿˝“˝”√:,…´≈Ã“˝”√:,Value:,Action:587.value" />
+            <Structure _name="For Loop" uid="505" uid_parent="328" count="505.value" maxin="" maxout="">
+              <Node _name="Property Node" uid="534" uid_parent="505" fields="write+Active Plot,write+Plot.Visible?" type="{LV.XYGraph}" inputs="reference:517.value,Active Plot:505.value,Plot.Visible?:511.value" />
+              <Tunnel _id="In1" uid="511" uid_parent="505" mode="index" inputs="value:429.Line Visible" outputs="value:511.value" />
+              <Tunnel _id="In2" uid="517" uid_parent="505" mode="index" inputs="value:410.value" outputs="value:517.value" />
+            </Structure>
+          </CaseFrame>
+          <CaseFrame selector="&quot;Clear&quot;" uid="1581" uid_parent="88" selectout="">
+            <Tunnel _id="Out1" uid="1588" uid_parent="1581" inputs="value:1591.value" />
+            <Tunnel _id="In1" uid="1591" uid_parent="1581" outputs="value:1591.value" />
+            <Tunnel _id="In2" uid="957" uid_parent="1581" outputs="value:957.value" />
+            <Tunnel _id="Out2" uid="3779" uid_parent="1581" inputs="value:957.value" />
+            <Tunnel _id="Out3" uid="2633" uid_parent="1581" inputs="value:2935.value" />
+            <Tunnel _id="In3" uid="2935" uid_parent="1581" outputs="value:2935.value" />
+            <Structure _name="Flat Sequence Frame" uid="1442" uid_parent="1581">
+              <Diagram uid="1452" uid_parent="1442">
+                <Constant _name="XYÕº" type="array{cluster{array{double}. ±º‰±Í«©,array{double.new element [write] 2}.≤…—˘ ˝÷µ}}" uid="1845" uid_parent="1452" value="[]" outputs="value:1845.value" />
+                <Node _name="Property Node" uid="1949" uid_parent="1452" fields="write+Value" type="{LV.XYGraph}" inputs="reference:1473.value,Value:1845.value" />
+                <Tunnel _id="In1" uid="1473" uid_parent="1452" inputs="value:1591.value" outputs="value:1473.value" />
+              </Diagram>
+              <Diagram uid="1707" uid_parent="1442">
+                <Constant _name="mode [init\3A0;write\3A1;read\3A2]" type="uint16{initialize,write,read}" uid="1187" uid_parent="1707" value="0" outputs="value:1187.value" />
+                <Constant _name="Data" type="array{double.new element [write] 2}" uid="1075" uid_parent="1707" value="[0,0,0,0,0,0,0,0,0,0]" outputs="value:1075.value" />
+                <Call uid="293" uid_parent="1707" target="ª∫≥Â«¯[XYGraph].vi" inputs="Data:1075.value,Action:1187.value" outputs=" ±º‰±Í«©:,Y÷µBuffer:" />
+              </Diagram>
+            </Structure>
+          </CaseFrame>
+          <CaseFrame selector="&quot;Line High Light(T)&quot;" uid="326" uid_parent="88" selectout="">
+            <Tunnel _id="Out1" uid="336" uid_parent="326" inputs="value:342.value" />
+            <Tunnel _id="In1" uid="342" uid_parent="326" outputs="value:342.value" />
+            <Tunnel _id="In2" uid="348" uid_parent="326" outputs="value:348.value" />
+            <Tunnel _id="Out2" uid="352" uid_parent="326" inputs="value:348.value" />
+            <Tunnel _id="Out3" uid="2637" uid_parent="326" inputs="value:2659.value" />
+            <Tunnel _id="In3" uid="2939" uid_parent="326" outputs="value:2939.value" />
+            <Constant _name="Action" type="uint16{Init,Write,Read,Choose Line,Line Visible}" uid="1281" uid_parent="326" value="2" outputs="value:1281.value" />
+            <Structure _name="Case Structure" uid="646" uid_parent="326" selectin="1269.«˙œﬂÀ˜“˝">
+              <Tunnel _id="In1" uid="664" uid_parent="646" inputs="value:348.value" />
+              <Tunnel _id="In2" uid="687" uid_parent="646" inputs="value:342.value" />
+              <Tunnel _id="In3" uid="3519" uid_parent="646" inputs="value:1269.«˙œﬂÀ˜“˝" />
+              <Tunnel _id="In4" uid="4415" uid_parent="646" inputs="value:2939.value" />
+              <CaseFrame selector="Default" uid="696" uid_parent="646" selectout="">
+                <Tunnel _id="In1" uid="667" uid_parent="696" />
+                <Tunnel _id="In2" uid="692" uid_parent="696" />
+                <Tunnel _id="Out1" uid="2651" uid_parent="696" inputs="value:4407.value" />
+                <Tunnel _id="In3" uid="3511" uid_parent="696" />
+                <Tunnel _id="In4" uid="4407" uid_parent="696" outputs="value:4407.value" />
+              </CaseFrame>
+              <CaseFrame selector="0..9" uid="702" uid_parent="646" selectout="">
+                <Tunnel _id="In1" uid="668" uid_parent="702" outputs="value:668.value" />
+                <Tunnel _id="In2" uid="693" uid_parent="702" outputs="value:693.value" />
+                <Tunnel _id="Out1" uid="2655" uid_parent="702" inputs="value:1151.Plot.Line Width" />
+                <Tunnel _id="In3" uid="3515" uid_parent="702" outputs="value:3515.value" />
+                <Tunnel _id="In4" uid="4411" uid_parent="702" />
+                <Constant _name="Y±Í≥ﬂ.ø…º˚" type="bool" uid="711" uid_parent="702" value="true" outputs="value:711.value" />
+                <Constant _name="«˙œﬂ.œﬂÃıøÌ∂»" type="uint8" uid="721" uid_parent="702" value="4" outputs="value:721.value" />
+                <Constant _name="Y±Í≥ﬂ.ø…º˚" type="bool" uid="733" uid_parent="702" value="false" outputs="value:733.value" />
+                <Constant _name="ªÓ∂ØY±Í≥ﬂ" type="int32" uid="743" uid_parent="702" value="0" outputs="value:743.value" />
+                <Node _name="Property Node" uid="752" uid_parent="702" fields="write+ActYScl,write+YScale.Visible" type="{LV.XYGraph}" outputs="reference out:752.reference out" inputs="reference:818.reference out,ActYScl:872.x+1,YScale.Visible:711.value" />
+                <Node _name="Property Node" uid="782" uid_parent="702" fields="write+Plot.Line Width" type="{LV.XYGraph}" inputs="reference:1151.reference out,Plot.Line Width:721.value" />
+                <Node _name="Property Node" uid="818" uid_parent="702" fields="write+ActYScl,write+YScale.Visible" type="{LV.XYGraph}" inputs="reference:693.value,ActYScl:743.value,YScale.Visible:733.value" outputs="reference out:818.reference out" />
+                <Node _name="Increment" uid="872" uid_parent="702" inputs="x:3515.value" outputs="x+1:872.x+1" />
+                <Node _name="Property Node" uid="880" uid_parent="702" fields="read+MasterRect" type="{LV.XYGraph}" inputs="reference:752.reference out" outputs="reference out:880.reference out,MasterRect:880.MasterRect" />
+                <Node _name="Add" uid="908" uid_parent="702" inputs="y:668.value,x:880.MasterRect" outputs="x+y:908.x+y" />
+                <Node _name="Property Node" uid="925" uid_parent="702" fields="write+Plot Bounds" type="{LV.XYGraph}" outputs="reference out:925.reference out" inputs="reference:880.reference out,Plot Bounds:908.x+y" />
+                <Node _name="Property Node" uid="1151" uid_parent="702" fields="write+Active Plot,read+Plot.Line Width" type="{LV.XYGraph}" inputs="reference:925.reference out,Active Plot:3515.value" outputs="reference out:1151.reference out,Plot.Line Width:1151.Plot.Line Width" />
+              </CaseFrame>
+              <Tunnel _id="Out1" uid="2659" uid_parent="646" outputs="value:2659.value" />
+            </Structure>
+            <Call uid="1211" uid_parent="326" target="Action XYGraph Line.vi" outputs="Choose Line Info:1211.Choose Line Info,≤Œ ˝√˚≥∆:,Line Visible:" inputs="«˙œﬂÕº¿˝“˝”√:,…´≈Ã“˝”√:,Value:,Action:1281.value" />
+            <Node _name="Unbundle By Name" uid="1269" uid_parent="326" fields="«˙œﬂÀ˜“˝" inputs="input cluster:1211.Choose Line Info" outputs="«˙œﬂÀ˜“˝:1269.«˙œﬂÀ˜“˝" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Line High Light(F)&quot;" uid="2374" uid_parent="88" selectout="">
+            <Tunnel _id="Out1" uid="2381" uid_parent="2374" inputs="value:2384.value" />
+            <Tunnel _id="In1" uid="2384" uid_parent="2374" outputs="value:2384.value" />
+            <Tunnel _id="In2" uid="2387" uid_parent="2374" outputs="value:2387.value" />
+            <Tunnel _id="Out2" uid="2390" uid_parent="2374" inputs="value:2387.value" />
+            <Tunnel _id="Out3" uid="2393" uid_parent="2374" inputs="value:2396.value" />
+            <Tunnel _id="In3" uid="2396" uid_parent="2374" outputs="value:2396.value" />
+            <Constant _name="Action" type="uint16{Init,Write,Read,Choose Line,Line Visible}" uid="1598" uid_parent="2374" value="2" outputs="value:1598.value" />
+            <Structure _name="Case Structure" uid="2403" uid_parent="2374" selectin="1582.«˙œﬂÀ˜“˝">
+              <Tunnel _id="In1" uid="2410" uid_parent="2403" inputs="value:2387.value" />
+              <Tunnel _id="In2" uid="2415" uid_parent="2403" inputs="value:2384.value" />
+              <Tunnel _id="In3" uid="2425" uid_parent="2403" inputs="value:1582.«˙œﬂÀ˜“˝" />
+              <Tunnel _id="In4" uid="2430" uid_parent="2403" inputs="value:2396.value" />
+              <CaseFrame selector="Default" uid="2437" uid_parent="2403" selectout="">
+                <Tunnel _id="In1" uid="2413" uid_parent="2437" />
+                <Tunnel _id="In2" uid="2418" uid_parent="2437" />
+                <Tunnel _id="In3" uid="2428" uid_parent="2437" />
+                <Tunnel _id="In4" uid="2433" uid_parent="2437" />
+              </CaseFrame>
+              <CaseFrame selector="0..9" uid="2446" uid_parent="2403" selectout="">
+                <Tunnel _id="In1" uid="2414" uid_parent="2446" outputs="value:2414.value" />
+                <Tunnel _id="In2" uid="2419" uid_parent="2446" outputs="value:2419.value" />
+                <Tunnel _id="In3" uid="2429" uid_parent="2446" outputs="value:2429.value" />
+                <Tunnel _id="In4" uid="2434" uid_parent="2446" outputs="value:2434.value" />
+                <Constant _name="Y±Í≥ﬂ.ø…º˚" type="bool" uid="2455" uid_parent="2446" value="true" outputs="value:2455.value" />
+                <Constant _name="Y±Í≥ﬂ.ø…º˚" type="bool" uid="2477" uid_parent="2446" value="false" outputs="value:2477.value" />
+                <Constant _name="ªÓ∂ØY±Í≥ﬂ" type="int32" uid="2487" uid_parent="2446" value="0" outputs="value:2487.value" />
+                <Node _name="Property Node" uid="2496" uid_parent="2446" fields="write+ActYScl,write+YScale.Visible" type="{LV.XYGraph}" inputs="reference:2550.reference out,ActYScl:2487.value,YScale.Visible:2455.value" outputs="reference out:2496.reference out" />
+                <Node _name="Property Node" uid="2550" uid_parent="2446" fields="write+ActYScl,write+YScale.Visible" type="{LV.XYGraph}" inputs="reference:2419.value,ActYScl:2580.x+1,YScale.Visible:2477.value" outputs="reference out:2550.reference out" />
+                <Node _name="Increment" uid="2580" uid_parent="2446" outputs="x+1:2580.x+1" inputs="x:2429.value" />
+                <Node _name="Property Node" uid="2588" uid_parent="2446" fields="read+MasterRect" type="{LV.XYGraph}" inputs="reference:2496.reference out" outputs="reference out:2588.reference out,MasterRect:2588.MasterRect" />
+                <Node _name="Add" uid="2627" uid_parent="2446" inputs="y:2414.value,x:2588.MasterRect" outputs="x+y:2627.x+y" />
+                <Node _name="Property Node" uid="2642" uid_parent="2446" fields="write+Plot Bounds" type="{LV.XYGraph}" outputs="reference out:2642.reference out" inputs="reference:2588.reference out,Plot Bounds:2627.x+y" />
+                <Node _name="Property Node" uid="2675" uid_parent="2446" fields="write+Active Plot,write+Plot.Line Width" type="{LV.XYGraph}" inputs="reference:2642.reference out,Active Plot:2429.value,Plot.Line Width:2434.value" />
+              </CaseFrame>
+            </Structure>
+            <Call uid="1517" uid_parent="2374" target="Action XYGraph Line.vi" outputs="Choose Line Info:1517.Choose Line Info,≤Œ ˝√˚≥∆:,Line Visible:" inputs="«˙œﬂÕº¿˝“˝”√:,…´≈Ã“˝”√:,Value:,Action:1598.value" />
+            <Node _name="Unbundle By Name" uid="1582" uid_parent="2374" fields="«˙œﬂÀ˜“˝" outputs="«˙œﬂÀ˜“˝:1582.«˙œﬂÀ˜“˝" inputs="input cluster:1517.Choose Line Info" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="5264" uid_parent="88" outputs="value:5264.value" />
+          <Tunnel _id="Out2" uid="3787" uid_parent="88" outputs="value:3787.value" />
+          <Tunnel _id="Out3" uid="2641" uid_parent="88" outputs="value:2641.value" />
+        </Structure>
+      </CaseFrame>
+      <CaseFrame selector="True" uid="113" uid_parent="63" selectout="">
+        <Tunnel _id="Out1" uid="74" uid_parent="113" inputs="value:122.value" />
+        <Tunnel _id="In1" uid="79" uid_parent="113" />
+        <Tunnel _id="Out2" uid="5230" uid_parent="113" inputs="value:404.XYGraph Refnum" />
+        <Tunnel _id="In2" uid="5318" uid_parent="113" />
+        <Tunnel _id="Out3" uid="349" uid_parent="113" inputs="value:404.ªÊÕº«¯”Ú±ﬂΩÁ" />
+        <Tunnel _id="In3" uid="813" uid_parent="113" />
+        <Tunnel _id="Out4" uid="2603" uid_parent="113" inputs="value:5593.value" />
+        <Tunnel _id="In4" uid="2957" uid_parent="113" />
+        <Constant type="bool" uid="122" uid_parent="113" value="true" outputs="value:122.value" />
+        <Control _name="XYÕº" type="ref{LV.XYGraph}{array{cluster{array{double}. ±º‰±Í«©,array{double.new element [write] 2}.≤…—˘ ˝÷µ}}}" uid="1624" uid_parent="113" value="" conIdx="0" connection="recommended" outputs="value:1624.value" />
+        <Constant _name="Plot.Line Width" type="uint8" uid="5593" uid_parent="113" value="1" outputs="value:5593.value" />
+        <Call uid="404" uid_parent="113" target="XYGraph Init.vi" inputs="XYGraph Refnum:1624.value" outputs="XYGraph Refnum:404.XYGraph Refnum,ªÊÕº«¯”Ú±ﬂΩÁ:404.ªÊÕº«¯”Ú±ﬂΩÁ" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="70" uid_parent="63" cond="true" outputs="value:70.value" />
+      <Tunnel _id="Out2" uid="5234" uid_parent="63" outputs="value:5234.value" />
+      <Tunnel _id="Out3" uid="353" uid_parent="63" outputs="value:353.value" />
+      <Tunnel _id="Out4" uid="2607" uid_parent="63" outputs="value:2607.value" />
+    </Structure>
+    <Node _name="First Call?" uid="132" uid_parent="43" outputs="First Call?\3A T/F:132.First Call?\3A T/F" />
+    <Tunnel _id="In1" uid="45" uid_parent="43" inputs="value:87.value" outputs="value:45.value" />
+    <ShiftReg uid="1711" uid_parent="43">
+      <Left uid="1732" uid_parent="1711" outputs="value:1732.value" />
+      <Right uid="1735" uid_parent="1711" inputs="value:5234.value" />
+    </ShiftReg>
+    <ShiftReg uid="671" uid_parent="43">
+      <Left uid="678" uid_parent="671" outputs="value:678.value" />
+      <Right uid="681" uid_parent="671" inputs="value:353.value" />
+    </ShiftReg>
+    <ShiftReg uid="2778" uid_parent="43">
+      <Left uid="2785" uid_parent="2778" outputs="value:2785.value" />
+      <Right uid="2788" uid_parent="2778" inputs="value:2607.value" />
+    </ShiftReg>
+    <Condition uid="61" uid_parent="43" inputs="value:70.value" />
+  </Structure>
+</VI>

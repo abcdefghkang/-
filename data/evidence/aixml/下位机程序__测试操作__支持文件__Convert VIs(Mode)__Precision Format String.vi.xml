@@ -1,0 +1,11 @@
+<VI _name="Precision Format String.vi" description="">
+  <Indicator _name="æ´∂».∏Ò ΩªØ◊÷∑˚¥Æ" type="array{string. }" uid="119" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:55.value" />
+  <Control _name="æ´∂»" type="array{string.æ´∂»}" uid="174" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:174.value" />
+  <Control _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="257" uid_parent="root" value="%%9.%sf" conIdx="2" connection="recommended" outputs="value:257.value" />
+  <Structure _name="For Loop" uid="43" uid_parent="root" count="" maxin="" maxout="">
+    <Node _name="Format Into String" uid="680" uid_parent="43" inputs="format string:193.value,input 1:49.value" outputs="resulting string:680.resulting string" />
+    <Tunnel _id="In1" uid="49" uid_parent="43" mode="index" inputs="value:174.value" outputs="value:49.value" />
+    <Tunnel _id="Out1" uid="55" uid_parent="43" mode="index" outputs="value:55.value" inputs="value:680.resulting string" />
+    <Tunnel _id="In2" uid="193" uid_parent="43" mode="index" inputs="value:257.value" outputs="value:193.value" />
+  </Structure>
+</VI>

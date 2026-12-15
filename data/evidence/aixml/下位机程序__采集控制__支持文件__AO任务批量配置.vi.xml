@@ -1,0 +1,30 @@
+<VI _name="AO任务批量配置.vi" description="">
+  <Indicator _name="¥ÌŒÛ ‰≥ˆ" type="cluster{bool.status,int32.code,string.source}" uid="174" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:1021.value" />
+  <Control _name="¥ÌŒÛ ‰»Î£®Œﬁ¥ÌŒÛ£©" type="cluster{bool.status,int32.code,string.source}" uid="343" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:343.value" />
+  <Indicator _name="AO»ŒŒÒ" type="array{ref{GenClassTag.Task.NIDAQ}.AO»ŒŒÒ}" uid="1093" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:1085.value" />
+  <Control _name="ŒÔ¿ÌÕ®µ¿" type="array{tag{14}.ŒÔ¿ÌÕ®µ¿}" uid="1193" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:1193.value" />
+  <Structure _name="Case Structure" uid="717" uid_parent="root" selectin="343.value">
+    <Tunnel _id="In1" uid="831" uid_parent="717" inputs="value:1193.value" />
+    <CaseFrame selector="No Error" uid="810" uid_parent="717" selectout="810.value">
+      <Tunnel _id="In1" uid="830" uid_parent="810" outputs="value:830.value" />
+      <Tunnel _id="Out1" uid="1013" uid_parent="810" inputs="value:731.value" />
+      <Tunnel _id="Out2" uid="1077" uid_parent="810" inputs="value:979.value" />
+      <Structure _name="For Loop" uid="125" uid_parent="810" count="" maxin="" maxout="">
+        <Call uid="43" uid_parent="125" target="AO»ŒŒÒ≈‰÷√.vi" outputs="AO»ŒŒÒ:43.AO»ŒŒÒ,¥ÌŒÛ ‰≥ˆ:43.¥ÌŒÛ ‰≥ˆ" inputs="ŒÔ¿ÌÕ®µ¿:668.value,¥ÌŒÛ ‰»Î£®Œﬁ¥ÌŒÛ£©:728.value" />
+        <Tunnel _id="In1" uid="668" uid_parent="125" mode="index" inputs="value:830.value" outputs="value:668.value" />
+        <Tunnel _id="Out1" uid="979" uid_parent="125" mode="index" outputs="value:979.value" inputs="value:43.AO»ŒŒÒ" />
+        <ShiftReg uid="721" uid_parent="125">
+          <Left uid="728" uid_parent="721" inputs="value:810.value" outputs="value:728.value" />
+          <Right uid="731" uid_parent="721" outputs="value:731.value" inputs="value:43.¥ÌŒÛ ‰≥ˆ" />
+        </ShiftReg>
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="804" uid_parent="717" selectout="">
+      <Tunnel _id="In1" uid="829" uid_parent="804" />
+      <Tunnel _id="Out1" uid="1017" uid_parent="804" />
+      <Tunnel _id="Out2" uid="1081" uid_parent="804" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="1021" uid_parent="717" cond="true" outputs="value:1021.value" />
+    <Tunnel _id="Out2" uid="1085" uid_parent="717" cond="true" outputs="value:1085.value" />
+  </Structure>
+</VI>

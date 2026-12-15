@@ -1,0 +1,21 @@
+<VI _name="界面渐变显示.vi" description="">
+  <Constant _name="—”≥Ÿ«∞√Ê∞Â∏¸–¬" type="bool" uid="96" uid_parent="root" value="false" outputs="value:96.value" />
+  <Control _name="VI ‰»Î" type="ref{LV.VI}" uid="103" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:103.value" />
+  <Constant type="int32" uid="256" uid_parent="root" value="101" outputs="value:256.value" />
+  <Constant _name="«∞√Ê∞Â¥∞ø⁄\3A“‘Õ∏√˜∑Ω Ω‘À––VI" type="bool" uid="267" uid_parent="root" value="true" outputs="value:267.value" />
+  <Node _name="Property Node" uid="43" uid_parent="root" fields="write+FP\3ARunTransparently,read+Front Panel" type="{LV.VI}" outputs="reference out:43.reference out,Front Panel:43.Front Panel" inputs="reference:103.value,FP\3ARunTransparently:267.value" />
+  <Node _name="Property Node" uid="71" uid_parent="root" fields="write+Defer Panel Updates" type="{LV.Panel}" inputs="reference:43.Front Panel,Defer Panel Updates:96.value" outputs="error out:71.error out" />
+  <Structure _name="For Loop" uid="114" uid_parent="root" count="114.value" maxin="256.value" maxout="">
+    <Constant _name="milliseconds to wait" type="uint32" uid="154" uid_parent="114" value="20" outputs="value:154.value" />
+    <Constant _name="x" type="int32" uid="166" uid_parent="114" value="100" outputs="value:166.value" />
+    <Node _name="To Unsigned Byte Integer" uid="175" uid_parent="114" inputs="number:213.x-y" outputs="unsigned 8bit integer:175.unsigned 8bit integer" />
+    <Node _name="Wait (ms)" uid="183" uid_parent="114" inputs="milliseconds to wait:154.value" />
+    <Node _name="Property Node" uid="191" uid_parent="114" fields="write+FP\3ATransparency" type="{LV.VI}" outputs="reference out:191.reference out,error out:191.error out" inputs="reference:130.value,error in (no error):124.value,FP\3ATransparency:175.unsigned 8bit integer" />
+    <Node _name="Subtract" uid="213" uid_parent="114" inputs="y:114.value,x:166.value" outputs="x-y:213.x-y" />
+    <Tunnel _id="Out1" uid="120" uid_parent="114" outputs="value:120.value" inputs="value:191.error out" />
+    <Tunnel _id="In1" uid="124" uid_parent="114" mode="index" inputs="value:71.error out" outputs="value:124.value" />
+    <Tunnel _id="In2" uid="130" uid_parent="114" mode="index" inputs="value:43.reference out" outputs="value:130.value" />
+    <Tunnel _id="Out2" uid="136" uid_parent="114" outputs="value:136.value" inputs="value:191.reference out" />
+  </Structure>
+  <Node _name="Close Reference" uid="274" uid_parent="root" inputs="error in (no error):120.value,reference:136.value" />
+</VI>

@@ -1,0 +1,31 @@
+<VI _name="Access Read ALL.vi" description="">
+  <Control _name="error in" type="cluster{bool.status,int32.code,string.source}" uid="370" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:370.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="590" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:2619.value" />
+  <Control _name="AccessData" type="cluster{string.SQL query,array{variant.Value}.∂¡0––,string.table,variant.Write data,ref{DataLog}{uint32{Connection}.Connection}.Access,int32.N,array{variant.Value}.∂¡N¡–}" uid="266" uid_parent="root" value="[,[],,,,0,[]]" conIdx="11" connection="recommended" outputs="value:266.value" />
+  <Indicator _name="AccessData out" type="cluster{string.SQL query,array{variant.Value}.∂¡0––,string.table,variant.Write data,ref{DataLog}{uint32{Connection}.Connection}.Access,int32.N,array{variant.Value}.∂¡N¡–}" uid="629" uid_parent="root" value="[,[],,,,0,[]]" conIdx="3" connection="recommended" inputs="value:1654.value" />
+  <Indicator _name="AllData" type="array.2{string}" uid="1048" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:1200.value" />
+  <Structure _name="Case Structure" uid="627" uid_parent="root" selectin="370.value">
+    <Tunnel _id="In1" uid="1665" uid_parent="627" inputs="value:266.value" />
+    <CaseFrame selector="No Error" uid="2549" uid_parent="627" selectout="2549.value">
+      <Tunnel _id="Out1" uid="2618" uid_parent="2549" inputs="value:929.error out" />
+      <Tunnel _id="Out2" uid="1646" uid_parent="2549" inputs="value:1663.value" />
+      <Tunnel _id="In1" uid="1663" uid_parent="2549" outputs="value:1663.value" />
+      <Tunnel _id="Out3" uid="1192" uid_parent="2549" inputs="value:313.data" />
+      <Constant type="array.2{string}" uid="714" uid_parent="2549" value="[]" outputs="value:714.value" />
+      <Call uid="49" uid_parent="2549" adapt="true" instance="NI_Database_API.lvlib:Conn Execute.vi" target="NI_Database_API.lvlib:DB Tools Execute Query.vi" inputs="cache size (1):,error in (no error):2549.value,SQL query:1351.SQL query,?:1351." outputs="error out:49.error out,?:49.?" />
+      <Call uid="89" uid_parent="2549" adapt="true" instance="NI_Database_API.lvlib:Rec Fetch Recordset Data (R).vi" target="NI_Database_API.lvlib:DB Tools Fetch Recordset Data.vi" outputs="error out:89.error out,recordset data:89.recordset data,?:89.?" inputs="error in (no error):49.error out,?:49.?" />
+      <Call uid="929" uid_parent="2549" adapt="true" instance="NI_Database_API.lvlib:Rec Destroy - Connection.vi" target="NI_Database_API.lvlib:DB Tools Free Object.vi" outputs="error out:929.error out" inputs="error in (no error):89.error out,?:89.?" />
+      <Node _name="Unbundle By Name" uid="1351" uid_parent="2549" fields=",SQL query" inputs="input cluster:1663.value" outputs=":1351.,SQL query:1351.SQL query" />
+      <Node _name="Variant To Data" uid="313" uid_parent="2549" outputs="data:313.data" inputs="Variant:89.recordset data,type:714.value" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="2543" uid_parent="627" selectout="2543.value">
+      <Tunnel _id="Out1" uid="2617" uid_parent="2543" inputs="value:2543.value" />
+      <Tunnel _id="Out2" uid="1650" uid_parent="2543" inputs="value:1664.value" />
+      <Tunnel _id="In1" uid="1664" uid_parent="2543" outputs="value:1664.value" />
+      <Tunnel _id="Out3" uid="1196" uid_parent="2543" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="2619" uid_parent="627" outputs="value:2619.value" />
+    <Tunnel _id="Out2" uid="1654" uid_parent="627" outputs="value:1654.value" />
+    <Tunnel _id="Out3" uid="1200" uid_parent="627" cond="true" outputs="value:1200.value" />
+  </Structure>
+</VI>

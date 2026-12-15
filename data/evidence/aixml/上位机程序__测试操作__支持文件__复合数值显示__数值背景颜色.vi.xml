@@ -1,0 +1,28 @@
+<VI _name="∏¥∫œ ˝÷µœ‘ æ.xctl:数值背景颜色.vi" description="">
+  <Control _name=" ˝÷µ" type="double" uid="43" uid_parent="root" value="0" conIdx="10" connection="recommended" outputs="value:43.value" />
+  <Control _name="∑∂Œß Ù–‘" type="cluster{double.’˝≥£œ¬œﬁ,double.…œœﬁ∏ÊæØ,double.œ¬œﬁ∏ÊæØ,double.…œœﬁπ ’œ,double.œ¬œﬁπ ’œ}" uid="949" uid_parent="root" value="[70,100,0,120,-10]" conIdx="8" connection="recommended" outputs="value:949.value" />
+  <Indicator _name="—’…´" type="uint32" uid="615" uid_parent="root" value="16776960" conIdx="2" connection="recommended" inputs="value:377.s? t\3Af" />
+  <Control _name=" ˝÷µ—’…´" type="cluster{uint32.π ’œ…´,uint32.∏ÊæØ…´,uint32.’˝≥£…´,uint32.ƒ¨»œ…´}" uid="243" uid_parent="root" value="[16711680,16776960,6618880,13816530]" conIdx="9" connection="recommended" outputs="value:243.value" />
+  <Indicator _name="◊¥Ã¨" type="uint16{π ’œ,∏ÊæØ,’˝≥£,ƒ¨»œ}" uid="628" uid_parent="root" value="0" conIdx="0" connection="recommended" inputs="value:468.s? t\3Af" />
+  <Constant _name="√∂æŸ" type="uint16{π ’œ,∏ÊæØ,’˝≥£,ƒ¨»œ}" uid="485" uid_parent="root" value="0" outputs="value:485.value" />
+  <Constant _name="√∂æŸ" type="uint16{π ’œ,∏ÊæØ,’˝≥£,ƒ¨»œ}" uid="576" uid_parent="root" value="1" outputs="value:576.value" />
+  <Constant _name="√∂æŸ" type="uint16{π ’œ,∏ÊæØ,’˝≥£,ƒ¨»œ}" uid="624" uid_parent="root" value="2" outputs="value:624.value" />
+  <Constant _name="√∂æŸ" type="uint16{π ’œ,∏ÊæØ,’˝≥£,ƒ¨»œ}" uid="679" uid_parent="root" value="3" outputs="value:679.value" />
+  <Node _name="Unbundle By Name" uid="376" uid_parent="root" fields="…œœﬁπ ’œ,…œœﬁ∏ÊæØ,’˝≥£œ¬œﬁ,œ¬œﬁ∏ÊæØ,œ¬œﬁπ ’œ" outputs="…œœﬁπ ’œ:376.…œœﬁπ ’œ,…œœﬁ∏ÊæØ:376.…œœﬁ∏ÊæØ,’˝≥£œ¬œﬁ:376.’˝≥£œ¬œﬁ,œ¬œﬁ∏ÊæØ:376.œ¬œﬁ∏ÊæØ,œ¬œﬁπ ’œ:376.œ¬œﬁπ ’œ" inputs="input cluster:949.value" />
+  <Node _name="Select" uid="1151" uid_parent="root" inputs="f:104.∏ÊæØ…´,s:486.x &gt;= y?,t:104.π ’œ…´" outputs="s? t\3Af:1151.s? t\3Af" />
+  <Node _name="Select" uid="1218" uid_parent="root" inputs="f:104.’˝≥£…´,s:531.x &gt;= y?,t:1151.s? t\3Af" outputs="s? t\3Af:1218.s? t\3Af" />
+  <Node _name="Select" uid="70" uid_parent="root" inputs="f:104.ƒ¨»œ…´,s:1329.x &gt;= y?,t:1218.s? t\3Af" outputs="s? t\3Af:70.s? t\3Af" />
+  <Node _name="Select" uid="196" uid_parent="root" inputs="f:104.∏ÊæØ…´,s:972.x &gt;= y?,t:70.s? t\3Af" outputs="s? t\3Af:196.s? t\3Af" />
+  <Node _name="Greater?" uid="336" uid_parent="root" outputs="x &gt; y?:336.x &gt; y?" inputs="y:376.œ¬œﬁπ ’œ,x:43.value" />
+  <Node _name="Select" uid="377" uid_parent="root" inputs="f:104.π ’œ…´,s:336.x &gt; y?,t:196.s? t\3Af" outputs="s? t\3Af:377.s? t\3Af" />
+  <Node _name="Greater Or Equal?" uid="486" uid_parent="root" outputs="x &gt;= y?:486.x &gt;= y?" inputs="y:376.…œœﬁπ ’œ,x:43.value" />
+  <Node _name="Greater Or Equal?" uid="531" uid_parent="root" outputs="x &gt;= y?:531.x &gt;= y?" inputs="y:376.…œœﬁ∏ÊæØ,x:43.value" />
+  <Node _name="Greater Or Equal?" uid="1329" uid_parent="root" outputs="x &gt;= y?:1329.x &gt;= y?" inputs="y:376.’˝≥£œ¬œﬁ,x:43.value" />
+  <Node _name="Unbundle By Name" uid="104" uid_parent="root" fields="π ’œ…´,∏ÊæØ…´,’˝≥£…´,ƒ¨»œ…´" outputs="π ’œ…´:104.π ’œ…´,∏ÊæØ…´:104.∏ÊæØ…´,’˝≥£…´:104.’˝≥£…´,ƒ¨»œ…´:104.ƒ¨»œ…´" inputs="input cluster:243.value" />
+  <Node _name="Greater Or Equal?" uid="972" uid_parent="root" outputs="x &gt;= y?:972.x &gt;= y?" inputs="y:376.œ¬œﬁ∏ÊæØ,x:43.value" />
+  <Node _name="Select" uid="384" uid_parent="root" inputs="f:576.value,s:486.x &gt;= y?,t:485.value" outputs="s? t\3Af:384.s? t\3Af" />
+  <Node _name="Select" uid="417" uid_parent="root" inputs="f:624.value,s:531.x &gt;= y?,t:384.s? t\3Af" outputs="s? t\3Af:417.s? t\3Af" />
+  <Node _name="Select" uid="432" uid_parent="root" inputs="f:679.value,s:1329.x &gt;= y?,t:417.s? t\3Af" outputs="s? t\3Af:432.s? t\3Af" />
+  <Node _name="Select" uid="454" uid_parent="root" inputs="f:576.value,s:972.x &gt;= y?,t:432.s? t\3Af" outputs="s? t\3Af:454.s? t\3Af" />
+  <Node _name="Select" uid="468" uid_parent="root" outputs="s? t\3Af:468.s? t\3Af" inputs="f:485.value,s:336.x &gt; y?,t:454.s? t\3Af" />
+</VI>

@@ -1,0 +1,104 @@
+<VI _name="New VI.vi" description="">
+  <Control _name="≤Ÿ◊˜(0\3Aopen)" type="uint16{open,create,open or create}" uid="452" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:452.value" />
+  <Indicator _name="VI ‰≥ˆ" type="ref{LV.VI}" uid="485" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:2406.reference out" />
+  <Indicator _name="¥ÌŒÛ ‰≥ˆ" type="cluster{bool.status,int32.code,string.source}" uid="999" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:3063.error out" />
+  <Constant _name="º§ªÓ£ø" type="bool" uid="624" uid_parent="root" value="true" outputs="value:624.value" />
+  <Constant _name="◊¥Ã¨" type="uint32{Invalid,Standard,Closed,Hidden,Minimized,Maximized}" uid="652" uid_parent="root" value="1" outputs="value:652.value" />
+  <Constant _name="Position" type="cluster{int32.Left,int32.Top}" uid="1214" uid_parent="root" value="[0,0]" outputs="value:1214.value" />
+  <Control _name="VI¬∑æ∂" type="string" uid="40" uid_parent="root" value="path:\\\\relative\\²âÊÔ²Ù×÷\\All Signal Debug.vi" conIdx="0" connection="recommended" outputs="value:40.value" />
+  <Constant _name="≥Ã–ÚøÚÕº¥∞ø⁄\3A‘≠µ„" type="cluster{int16.Horizontal,int16.Vertical}" uid="1310" uid_parent="root" value="[0,0]" outputs="value:1310.value" />
+  <Control _name="Config" type="cluster{cluster{int16.Left,int16.Top,int16.Right,int16.Bottom}.◊‘∂®“Â«∞√Ê∞Â±ﬂΩÁ,cluster{int16.Left,int16.Top,int16.Right,int16.Bottom}.≥Ã–ÚøÚÕº¥∞ø⁄±ﬂΩÁ,bool.≥Ã–ÚøÚÕº¥Úø™}" uid="2777" uid_parent="root" value="[[0,0,0,0],[0,0,0,0],true]" conIdx="7" connection="recommended" outputs="value:2777.value" />
+  <Constant _name="Œª÷√" type="cluster{int32.Left,int32.Top}" uid="2024" uid_parent="root" value="[0,0]" outputs="value:2024.value" />
+  <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="2179" uid_parent="root" value="Diagram(Mode).vi" outputs="value:2179.value" />
+  <Structure _name="Case Structure" uid="43" uid_parent="root" selectin="452.value">
+    <Tunnel _id="In1" uid="1346" uid_parent="43" inputs="value:40.value" />
+    <CaseFrame selector="&quot;open&quot;\2C Default" uid="67" uid_parent="43" selectout="">
+      <Tunnel _id="Out1" uid="53" uid_parent="67" inputs="value:97.vi reference" />
+      <Tunnel _id="Out2" uid="63" uid_parent="67" inputs="value:97.error out" />
+      <Tunnel _id="In1" uid="1334" uid_parent="67" outputs="value:1334.value" />
+      <Node _name="Open VI Reference" uid="97" uid_parent="67" inputs="vi path:242.Path" outputs="error out:97.error out,vi reference:97.vi reference" />
+      <Call uid="242" uid_parent="67" target="Obtain File Path.vi" outputs="Path:242.Path,Path(str):" inputs="√˚≥∆ªÚœ‡∂‘¬∑æ∂:1334.value" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;create&quot;" uid="582" uid_parent="43" selectout="">
+      <Tunnel _id="Out1" uid="589" uid_parent="582" inputs="value:604.vi refnum" />
+      <Tunnel _id="Out2" uid="595" uid_parent="582" inputs="value:604.error out" />
+      <Tunnel _id="In1" uid="1338" uid_parent="582" />
+      <Constant _name="—°œÓ" type="uint32" uid="643" uid_parent="582" value="1" outputs="value:643.value" />
+      <Constant _name="VI¿‡–Õ£®±Í◊ºVI£©" type="uint32{invalid VI type,Standard VI,Control VI,Global VI,Polymorphic VI,Configuration VI,SubSystem,Facade VI,Method VI,Statechart Diagram VI}" uid="657" uid_parent="582" value="1" outputs="value:657.value" />
+      <Node _name="New VI" uid="604" uid_parent="582" outputs="error out:604.error out,vi refnum:604.vi refnum" inputs="?parm7:643.value,vi type (standard vi):657.value" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;open or create&quot;" uid="186" uid_parent="43" selectout="">
+      <Tunnel _id="Out1" uid="54" uid_parent="186" inputs="value:199.value" />
+      <Tunnel _id="Out2" uid="64" uid_parent="186" inputs="value:1027.value" />
+      <Tunnel _id="In1" uid="1342" uid_parent="186" outputs="value:1342.value" />
+      <Structure _name="Case Structure" uid="192" uid_parent="186" selectin="398.file or folder exists?">
+        <Tunnel _id="In1" uid="204" uid_parent="192" inputs="value:398.dup path" />
+        <CaseFrame selector="False" uid="211" uid_parent="192" selectout="">
+          <Tunnel _id="Out1" uid="202" uid_parent="211" inputs="value:243.vi refnum" />
+          <Tunnel _id="In1" uid="207" uid_parent="211" />
+          <Tunnel _id="Out2" uid="1019" uid_parent="211" inputs="value:243.error out" />
+          <Constant _name="—°œÓ" type="uint32" uid="220" uid_parent="211" value="1" outputs="value:220.value" />
+          <Constant _name="VI¿‡–Õ£®±Í◊ºVI£©" type="uint32{invalid VI type,Standard VI,Control VI,Global VI,Polymorphic VI,Configuration VI,SubSystem,Facade VI,Method VI,Statechart Diagram VI}" uid="232" uid_parent="211" value="1" outputs="value:232.value" />
+          <Node _name="New VI" uid="243" uid_parent="211" outputs="error out:243.error out,vi refnum:243.vi refnum" inputs="?parm7:220.value,vi type (standard vi):232.value" />
+        </CaseFrame>
+        <CaseFrame selector="True" uid="281" uid_parent="192" selectout="">
+          <Tunnel _id="Out1" uid="203" uid_parent="281" inputs="value:311.vi reference" />
+          <Tunnel _id="In1" uid="208" uid_parent="281" outputs="value:208.value" />
+          <Tunnel _id="Out2" uid="1023" uid_parent="281" inputs="value:311.error out" />
+          <Node _name="Open VI Reference" uid="311" uid_parent="281" outputs="error out:311.error out,vi reference:311.vi reference" inputs="vi path:208.value" />
+        </CaseFrame>
+        <Tunnel _id="Out1" uid="199" uid_parent="192" outputs="value:199.value" />
+        <Tunnel _id="Out2" uid="1027" uid_parent="192" outputs="value:1027.value" />
+      </Structure>
+      <Call uid="398" uid_parent="186" target="Check if File or Folder Exists.vi" inputs="error in (no error):,path:782.Path" outputs="error out:,file or folder exists?:398.file or folder exists?,dup path:398.dup path" />
+      <Call uid="782" uid_parent="186" target="Obtain File Path.vi" inputs="√˚≥∆ªÚœ‡∂‘¬∑æ∂:1342.value" outputs="Path:782.Path,Path(str):" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="50" uid_parent="43" outputs="value:50.value" />
+    <Tunnel _id="Out2" uid="60" uid_parent="43" outputs="value:60.value" />
+  </Structure>
+  <Node _name="Invoke Node" uid="553" uid_parent="root" target="FP.Open" type="{LV.VI}" outputs="reference out:553.reference out" inputs="reference:50.value,error in (no error):60.value,Activate:624.value,State:652.value" />
+  <Node _name="Invoke Node" uid="919" uid_parent="root" target="FP.Center" type="{LV.VI}" outputs="reference out:919.reference out,error out:919.error out" inputs="reference:1050.reference out,error in (no error):1153.value" />
+  <Node _name="Diagram Disable Structure" uid="946" uid_parent="root">
+    <Diagram selector=" Disabled " uid="975" uid_parent="946">
+      <Tunnel _id="Out1" uid="951" uid_parent="975" inputs="value:981.reference out" />
+      <Tunnel _id="In1" uid="956" uid_parent="975" outputs="value:956.value" />
+      <Tunnel _id="In2" uid="961" uid_parent="975" outputs="value:961.value" />
+      <Tunnel _id="Out2" uid="971" uid_parent="975" inputs="value:981.error out" />
+      <Node _name="Property Node" uid="981" uid_parent="975" fields="write+Front Panel Window\3APanel Bounds" type="{LV.VI}" outputs="reference out:981.reference out,error out:981.error out" inputs="reference:956.value,Front Panel Window\3APanel Bounds:961.value" />
+    </Diagram>
+    <Diagram selector=" Enabled " uid="1024" uid_parent="946">
+      <Tunnel _id="Out1" uid="952" uid_parent="1024" inputs="value:957.value" />
+      <Tunnel _id="In1" uid="957" uid_parent="1024" outputs="value:957.value" />
+      <Tunnel _id="In2" uid="962" uid_parent="1024" />
+      <Tunnel _id="Out2" uid="972" uid_parent="1024" />
+    </Diagram>
+    <Tunnel _id="Out1" uid="948" uid_parent="946" outputs="value:948.value" />
+    <Tunnel _id="In1" uid="953" uid_parent="946" inputs="value:553.reference out" />
+    <Tunnel _id="In2" uid="958" uid_parent="946" inputs="value:4338." />
+    <Tunnel _id="Out2" uid="968" uid_parent="946" outputs="value:968.value" />
+  </Node>
+  <Node _name="Property Node" uid="1050" uid_parent="root" fields="read+Front Panel" type="{LV.VI}" outputs="reference out:1050.reference out,error out:1050.error out,Front Panel:1050.Front Panel" inputs="reference:948.value,error in (no error):968.value" />
+  <Node _name="Property Node" uid="1072" uid_parent="root" fields="read+Panes[]" type="{LV.Panel}" outputs="error out:1072.error out,Panes[]:1072.Panes[]" inputs="reference:1050.Front Panel,error in (no error):1050.error out" />
+  <Structure _name="For Loop" uid="1126" uid_parent="root" count="" maxin="" maxout="">
+    <Node _name="Property Node" uid="1174" uid_parent="1126" fields="write+Origin" type="{LV.Pane}" inputs="reference:1141.value,error in (no error):1147.value,Origin:1157.value" outputs="error out:1174.error out" />
+    <Tunnel _id="In1" uid="1141" uid_parent="1126" mode="index" inputs="value:1072.Panes[]" outputs="value:1141.value" />
+    <Tunnel _id="In2" uid="1147" uid_parent="1126" mode="index" inputs="value:1072.error out" outputs="value:1147.value" />
+    <Tunnel _id="Out1" uid="1153" uid_parent="1126" outputs="value:1153.value" inputs="value:1174.error out" />
+    <Tunnel _id="In3" uid="1157" uid_parent="1126" mode="index" inputs="value:1214.value" outputs="value:1157.value" />
+  </Structure>
+  <Node _name="Property Node" uid="912" uid_parent="root" fields="write+Block Diagram Window\3AOpen" type="{LV.VI}" inputs="reference:919.reference out,error in (no error):919.error out,Block Diagram Window\3AOpen:4338.≥Ã–ÚøÚÕº¥Úø™" outputs="reference out:912.reference out,error out:912.error out" />
+  <Node _name="Property Node" uid="1076" uid_parent="root" fields="write+Block Diagram Window\3AOrigin" type="{LV.VI}" outputs="reference out:1076.reference out,error out:1076.error out" inputs="reference:912.reference out,error in (no error):912.error out,Block Diagram Window\3AOrigin:1310.value" />
+  <Node _name="Property Node" uid="1347" uid_parent="root" fields="write+Block Diagram Window\3AWindow Bounds" type="{LV.VI}" outputs="reference out:1347.reference out" inputs="reference:1076.reference out,error in (no error):1076.error out,Block Diagram Window\3AWindow Bounds:4338.?" />
+  <Node _name="Unbundle By Name" uid="4338" uid_parent="root" fields="?,≥Ã–ÚøÚÕº¥Úø™," outputs="?:4338.?,≥Ã–ÚøÚÕº¥Úø™:4338.≥Ã–ÚøÚÕº¥Úø™,:4338." inputs="input cluster:2777.value" />
+  <Node _name="Property Node" uid="1273" uid_parent="root" fields="read+Block Diagram" type="{LV.VI}" outputs="Block Diagram:1273.Block Diagram" inputs="reference:2123.vi reference" />
+  <Node _name="Invoke Node" uid="1934" uid_parent="root" target="Select All" type="{LV.TopLevelDiagram}" inputs="reference:1273.Block Diagram" outputs="reference out:1934.reference out,error out:1934.error out" />
+  <Node _name="Invoke Node" uid="1960" uid_parent="root" target="Copy Selection" type="{LV.TopLevelDiagram}" outputs="reference out:1960.reference out,error out:1960.error out" inputs="reference:1934.reference out,error in (no error):1934.error out" />
+  <Node _name="Invoke Node" uid="1986" uid_parent="root" target="Paste" type="{LV.TopLevelDiagram}" outputs="reference out:1986.reference out,error out:1986.error out" inputs="reference:2406.Block Diagram,error in (no error):2409.error out,?:2024.value" />
+  <Node _name="Open VI Reference" uid="2123" uid_parent="root" outputs="vi reference:2123.vi reference" inputs="vi path:2165.appended path" />
+  <Node _name="Current VI's Path" uid="2149" uid_parent="root" outputs="path:2149.path" />
+  <Node _name="Strip Path" uid="2154" uid_parent="root" inputs="path:2149.path" outputs="stripped path:2154.stripped path" />
+  <Node _name="Build Path" uid="2165" uid_parent="root" inputs="name or relative path:2179.value,base path:2154.stripped path" outputs="appended path:2165.appended path" />
+  <Node _name="Property Node" uid="2406" uid_parent="root" fields="read+Block Diagram" type="{LV.VI}" outputs="reference out:2406.reference out,Block Diagram:2406.Block Diagram" inputs="reference:1347.reference out" />
+  <Node _name="Close Reference" uid="2409" uid_parent="root" outputs="error out:2409.error out" inputs="error in (no error):1960.error out,reference:1960.reference out" />
+  <Node _name="Close Reference" uid="3063" uid_parent="root" outputs="error out:3063.error out" inputs="error in (no error):1986.error out,reference:1986.reference out" />
+</VI>

@@ -1,0 +1,67 @@
+<VI _name="00.字符串转十六进制.vi" description="">
+  <Control _name="◊÷∑˚¥Æ" type="string" uid="49" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:49.value" />
+  <Indicator _name=" Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ" type="string" uid="216" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:220.string" />
+  <FixedConst _name="0STR" uid="41" uid_parent="root" outputs="value:41.value" />
+  <Constant _name="y" type="int32" uid="115" uid_parent="root" value="2" outputs="value:115.value" />
+  <Constant type="array{uint8}" uid="524" uid_parent="root" value="[]" outputs="value:524.value" />
+  <Structure _name="While Loop" uid="59" uid_parent="root" count="59.value">
+    <Constant _name="length (rest)" type="int32" uid="372" uid_parent="59" value="1" outputs="value:372.value" />
+    <FixedConst _name="0STR" uid="136" uid_parent="59" outputs="value:136.value" />
+    <Node _name="String Subset" uid="298" uid_parent="59" outputs="substring:298.substring" inputs="length (rest):372.value,offset (0):59.value,string:142.value" />
+    <Node _name="Equal?" uid="65" uid_parent="59" inputs="y:298.substring,x:136.value" outputs="x = y?:65.x = y?" />
+    <Node _name="Hex Digit?" uid="48" uid_parent="59" inputs="char:298.substring" outputs="hex?:48.hex?" />
+    <Node _name="Select" uid="81" uid_parent="59" inputs="f:136.value,s:48.hex?,t:298.substring" outputs="s? t\3Af:81.s? t\3Af" />
+    <Node _name="Concatenate Strings" uid="47" uid_parent="59" inputs="string:328.value,string:81.s? t\3Af" outputs="concatenated string:47.concatenated string" />
+    <Tunnel _id="In1" uid="142" uid_parent="59" inputs="value:49.value" outputs="value:142.value" />
+    <ShiftReg uid="35" uid_parent="59">
+      <Left uid="328" uid_parent="35" inputs="value:41.value" outputs="value:328.value" />
+      <Right uid="342" uid_parent="35" outputs="value:342.value" inputs="value:47.concatenated string" />
+    </ShiftReg>
+    <Condition uid="267" uid_parent="59" value="stop" inputs="value:65.x = y?" />
+  </Structure>
+  <Node _name="String Length" uid="485" uid_parent="root" outputs="length:485.length" inputs="string:342.value" />
+  <Node _name="Quotient &amp; Remainder" uid="92" uid_parent="root" inputs="y:115.value,x:485.length" outputs="x-y*floor(x/y):92.x-y*floor(x/y)" />
+  <Node _name="Equal To 0?" uid="83" uid_parent="root" outputs="x = 0?:83.x = 0?" inputs="x:92.x-y*floor(x/y)" />
+  <Structure _name="Case Structure" uid="109" uid_parent="root" selectin="83.x = 0?">
+    <Tunnel _id="In1" uid="1065" uid_parent="109" inputs="value:342.value" />
+    <Tunnel _id="In2" uid="1088" uid_parent="109" inputs="value:485.length" />
+    <CaseFrame selector="False" uid="963" uid_parent="109" selectout="">
+      <Tunnel _id="In1" uid="1062" uid_parent="963" outputs="value:1062.value" />
+      <Tunnel _id="In2" uid="1085" uid_parent="963" outputs="value:1085.value" />
+      <Tunnel _id="Out1" uid="1107" uid_parent="963" inputs="value:605.concatenated string" />
+      <Constant _name="offset (0)" type="int32" uid="577" uid_parent="963" value="0" outputs="value:577.value" />
+      <Constant _name="length (rest)" type="int32" uid="108" uid_parent="963" value="1" outputs="value:108.value" />
+      <Constant type="string" uid="696" uid_parent="963" value="0" outputs="value:696.value" />
+      <Node _name="Decrement" uid="471" uid_parent="963" inputs="x:1085.value" outputs="x-1:471.x-1" />
+      <Node _name="String Subset" uid="124" uid_parent="963" inputs="length (rest):108.value,offset (0):471.x-1,string:1062.value" outputs="substring:124.substring" />
+      <Node _name="String Subset" uid="852" uid_parent="963" inputs="length (rest):471.x-1,offset (0):577.value,string:1062.value" outputs="substring:852.substring" />
+      <Node _name="Concatenate Strings" uid="853" uid_parent="963" inputs="string:696.value,string:124.substring" outputs="concatenated string:853.concatenated string" />
+      <Node _name="Concatenate Strings" uid="605" uid_parent="963" outputs="concatenated string:605.concatenated string" inputs="string:852.substring,string:853.concatenated string" />
+    </CaseFrame>
+    <CaseFrame selector="True" uid="560" uid_parent="109" selectout="">
+      <Tunnel _id="In1" uid="1058" uid_parent="560" outputs="value:1058.value" />
+      <Tunnel _id="In2" uid="1081" uid_parent="560" />
+      <Tunnel _id="Out1" uid="1103" uid_parent="560" inputs="value:1058.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="1111" uid_parent="109" outputs="value:1111.value" />
+  </Structure>
+  <Structure _name="While Loop" uid="319" uid_parent="root" count="319.value">
+    <Constant type="int32" uid="169" uid_parent="319" value="2" outputs="value:169.value" />
+    <Constant type="uint8" uid="839" uid_parent="319" value="0" outputs="value:839.value" />
+    <Node _name="Multiply" uid="51" uid_parent="319" inputs="y:169.value,x:319.value" outputs="x*y:51.x*y" />
+    <Node _name="String Subset" uid="855" uid_parent="319" inputs="length (rest):169.value,offset (0):51.x*y,string:77.value" outputs="substring:855.substring" />
+    <Node _name="?primResID 1185" uid="243" uid_parent="319" outputs="?parmout:243.?parmout" inputs="?parm2:839.value,?parm4:855.substring" />
+    <Node _name="Add" uid="456" uid_parent="319" outputs="x+y:456.x+y" inputs="y:169.value,x:51.x*y" />
+    <Node _name="Greater Or Equal?" uid="39" uid_parent="319" outputs="x &gt;= y?:39.x &gt;= y?" inputs="y:413.value,x:456.x+y" />
+    <Node _name="Build Array" uid="36" uid_parent="319" inputs="array:172.value,element:243.?parmout" outputs="appended array:36.appended array" />
+    <Tunnel _id="In1" uid="77" uid_parent="319" inputs="value:1111.value" outputs="value:77.value" />
+    <Tunnel _id="In2" uid="413" uid_parent="319" inputs="value:485.length" outputs="value:413.value" />
+    <ShiftReg uid="72" uid_parent="319">
+      <Left uid="172" uid_parent="72" inputs="value:524.value" outputs="value:172.value" />
+      <Right uid="241" uid_parent="72" outputs="value:241.value" inputs="value:36.appended array" />
+    </ShiftReg>
+    <Condition uid="1041" uid_parent="319" value="stop" inputs="value:39.x &gt;= y?" />
+  </Structure>
+  <Node _name="Byte Array To String" uid="220" uid_parent="root" outputs="string:220.string" inputs="unsigned byte array:241.value" />
+  <!-- vi2aixml: primitive primResID 1185 has no name in the table -->
+</VI>

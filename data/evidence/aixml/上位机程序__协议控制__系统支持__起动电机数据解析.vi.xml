@@ -1,0 +1,38 @@
+<VI _name="起动电机数据解析.vi" description="">
+  <Constant _name="Action" type="uint16{Init,Write,Read,Close}" uid="85" uid_parent="root" value="2" outputs="value:85.value" />
+  <Constant _name="À˜“˝" type="int32" uid="185" uid_parent="root" value="3" outputs="value:185.value" />
+  <Constant type="int32" uid="274" uid_parent="root" value="10" outputs="value:274.value" />
+  <Constant type="int32" uid="296" uid_parent="root" value="10" outputs="value:296.value" />
+  <Constant type="int32" uid="318" uid_parent="root" value="10" outputs="value:318.value" />
+  <Constant type="int32" uid="340" uid_parent="root" value="100" outputs="value:340.value" />
+  <Constant type="int32" uid="362" uid_parent="root" value="1" outputs="value:362.value" />
+  <Constant type="int32" uid="384" uid_parent="root" value="10" outputs="value:384.value" />
+  <Constant _name="Action" type="uint16{Init,Write,Read}" uid="1073" uid_parent="root" value="1" outputs="value:1073.value" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="1116" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:1116.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="1189" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:1116.value" />
+  <Indicator _name="data_out" type="array{double}" uid="1114" uid_parent="root" value="[]" conIdx="2" connection="recommended" inputs="value:392.appended array" />
+  <Call uid="43" uid_parent="root" target="∆∂ØµÁª˙¥Æø⁄_LV2.vi" outputs="error out:43.error out,∂¡»°ª∫≥Â«¯:43.∂¡»°ª∫≥Â«¯" inputs="error in (no error):,–¥»Îª∫≥Â«¯:,Action:85.value" />
+  <Node _name="String To Byte Array" uid="96" uid_parent="root" outputs="unsigned byte array:96.unsigned byte array" inputs="string:43.∂¡»°ª∫≥Â«¯" />
+  <Node _name="Index Array" uid="104" uid_parent="root" inputs="array:96.unsigned byte array,index:185.value,index:,index:,index:,index:,index:,index:,index:,index:,index:,index:,index:" outputs="element:104.element10,element:104.element9,element:104.element12,element:104.element11,element:104.element8,element:104.element7,element:104.element6,element:104.element5,element:104.element4,element:104.element3,element:104.element2,element:104.element" />
+  <Node _name="?primResID 1171" uid="194" uid_parent="root" outputs="?parmout:194.?parmout" inputs="?parm1:104.element9,?parm2:104.element10" />
+  <Node _name="?primResID 1171" uid="205" uid_parent="root" outputs="?parmout:205.?parmout" inputs="?parm1:104.element11,?parm2:104.element12" />
+  <Node _name="?primResID 1171" uid="216" uid_parent="root" outputs="?parmout:216.?parmout" inputs="?parm1:104.element7,?parm2:104.element8" />
+  <Node _name="?primResID 1171" uid="227" uid_parent="root" outputs="?parmout:227.?parmout" inputs="?parm1:104.element5,?parm2:104.element6" />
+  <Node _name="?primResID 1171" uid="238" uid_parent="root" outputs="?parmout:238.?parmout" inputs="?parm1:104.element3,?parm2:104.element4" />
+  <Node _name="?primResID 1171" uid="249" uid_parent="root" outputs="?parmout:249.?parmout" inputs="?parm1:104.element,?parm2:104.element2" />
+  <Node _name="Divide" uid="260" uid_parent="root" outputs="x/y:260.x/y" inputs="y:274.value,x:194.?parmout" />
+  <Node _name="Divide" uid="282" uid_parent="root" outputs="x/y:282.x/y" inputs="y:296.value,x:205.?parmout" />
+  <Node _name="Divide" uid="304" uid_parent="root" outputs="x/y:304.x/y" inputs="y:318.value,x:216.?parmout" />
+  <Node _name="Divide" uid="326" uid_parent="root" outputs="x/y:326.x/y" inputs="y:340.value,x:227.?parmout" />
+  <Node _name="Divide" uid="348" uid_parent="root" outputs="x/y:348.x/y" inputs="y:362.value,x:238.?parmout" />
+  <Node _name="Build Array" uid="392" uid_parent="root" outputs="appended array:392.appended array" inputs="element:260.x/y,element:282.x/y,element:304.x/y,element:326.x/y,element:348.x/y,element:611.x*y" />
+  <Call uid="416" uid_parent="root" target="Clear Errors.vi" inputs="error in (no error):43.error out,specific error code to clear (0\3A all):" outputs="error out:,specific error cleared?:" />
+  <Call uid="1013" uid_parent="root" target="µÁª˙ µ ± ˝æ›_LV2.vi" inputs="error in (no error):,data_in:392.appended array,Action:1073.value" outputs="error out:,data_out:" />
+  <Node _name="Multiply" uid="611" uid_parent="root" outputs="x*y:611.x*y" inputs="y:384.value,x:249.?parmout" />
+  <!-- vi2aixml: primitive primResID 1171 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1171 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1171 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1171 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1171 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1171 has no name in the table -->
+</VI>

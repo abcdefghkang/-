@@ -1,0 +1,84 @@
+<VI _name="VI_文件路径_获取相关路径.vi" description="&lt;b&gt;ªÒ»°œ‡πÿ¬∑æ∂&lt;/b&gt;\0Aπ¶ƒ‹Àµ√˜£∫±æVI”√”⁄ªÒ»°œÓƒø÷–œ‡πÿµƒ¬∑æ∂°£\0A≤Œ ˝Àµ√˜£∫\0A         ‰»Î£∫\0A           œ‡πÿ¬∑æ∂¿‡–Õ£∫∏˘æ›–Ë“™—°‘Ò≤ªÕ¨¿‡–Õµƒ¬∑æ∂\0A         ‰≥ˆ£∫\0A           œ‡πÿ¬∑æ∂£∫∏˘æ›—°‘Òµƒ¿‡–Õ£¨ ‰≥ˆ–Ë“™µƒ¬∑æ∂\0A            ">
+  <Indicator _name="œ‡πÿ¬∑æ∂" type="path" uid="170" uid_parent="root" value="" conIdx="2" connection="recommended" inputs="value:643.appended path" />
+  <Control _name="œ‡πÿ¬∑æ∂¿‡–Õ" type="uint16{MainVI¬∑æ∂,◊‘ºÏVI¬∑æ∂,µ«¬ºVI¬∑æ∂,”√ªßπ‹¿ÌVI¬∑æ∂,»’÷æŒƒº˛¬∑æ∂, ˝æ›ø‚¬∑æ∂}" uid="164" uid_parent="root" value="0" conIdx="10" connection="required" outputs="value:164.value" />
+  <Node _name="Build Path" uid="643" uid_parent="root" inputs="name or relative path:210.value,base path:235.value" outputs="appended path:643.appended path" />
+  <Call uid="446" uid_parent="root" target="VI_Œƒº˛¬∑æ∂_ªÒ»°ƒø¬º.vi" outputs="Error Out:,?:446.?" inputs="Error In:" />
+  <Structure _name="Case Structure" uid="67" uid_parent="root" selectin="164.value">
+    <Tunnel _id="In1" uid="222" uid_parent="67" inputs="value:446.?" />
+    <CaseFrame selector="&quot;MainVI¬∑æ∂&quot;\2C Default" uid="161" uid_parent="67" selectout="">
+      <Tunnel _id="Out1" uid="208" uid_parent="161" inputs="value:683.value" />
+      <Tunnel _id="In1" uid="221" uid_parent="161" outputs="value:221.value" />
+      <Tunnel _id="Out2" uid="234" uid_parent="161" inputs="value:356.”¶”√≥Ã–Úƒø¬º" />
+      <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="683" uid_parent="161" value="MainUI.vi" outputs="value:683.value" />
+      <Node _name="Unbundle By Name" uid="356" uid_parent="161" fields="”¶”√≥Ã–Úƒø¬º" outputs="”¶”√≥Ã–Úƒø¬º:356.”¶”√≥Ã–Úƒø¬º" inputs="input cluster:221.value" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;◊‘ºÏVI¬∑æ∂&quot;" uid="260" uid_parent="67" selectout="">
+      <Tunnel _id="Out1" uid="276" uid_parent="260" inputs="value:340.value" />
+      <Tunnel _id="In1" uid="279" uid_parent="260" outputs="value:279.value" />
+      <Tunnel _id="Out2" uid="303" uid_parent="260" inputs="value:431.appended path" />
+      <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="340" uid_parent="260" value="VI_×Ô¼ì½çÃæ_×Ô¼ì.vi" outputs="value:340.value" />
+      <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="509" uid_parent="260" value="×Ô¼ì½çÃæ" outputs="value:509.value" />
+      <Node _name="Unbundle By Name" uid="312" uid_parent="260" fields="”¶”√≥Ã–Úƒø¬º" outputs="”¶”√≥Ã–Úƒø¬º:312.”¶”√≥Ã–Úƒø¬º" inputs="input cluster:279.value" />
+      <Node _name="Build Path" uid="431" uid_parent="260" inputs="name or relative path:509.value,base path:312.”¶”√≥Ã–Úƒø¬º" outputs="appended path:431.appended path" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;µ«¬ºVI¬∑æ∂&quot;" uid="292" uid_parent="67" selectout="">
+      <Tunnel _id="Out1" uid="377" uid_parent="292" inputs="value:539.value" />
+      <Tunnel _id="In1" uid="387" uid_parent="292" outputs="value:387.value" />
+      <Tunnel _id="Out2" uid="409" uid_parent="292" inputs="value:464.appended path" />
+      <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="539" uid_parent="292" value="VI_ÓÃ»§¹ÜÀí_µÇÂ¼.vi" outputs="value:539.value" />
+      <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="511" uid_parent="292" value="ÓÃ»§¹ÜÀí" outputs="value:511.value" />
+      <Node _name="Unbundle By Name" uid="428" uid_parent="292" fields="”¶”√≥Ã–Úƒø¬º" outputs="”¶”√≥Ã–Úƒø¬º:428.”¶”√≥Ã–Úƒø¬º" inputs="input cluster:387.value" />
+      <Node _name="Build Path" uid="464" uid_parent="292" inputs="name or relative path:511.value,base path:428.”¶”√≥Ã–Úƒø¬º" outputs="appended path:464.appended path" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;”√ªßπ‹¿ÌVI¬∑æ∂&quot;" uid="604" uid_parent="67" selectout="">
+      <Tunnel _id="Out1" uid="611" uid_parent="604" inputs="value:667.value" />
+      <Tunnel _id="In1" uid="614" uid_parent="604" outputs="value:614.value" />
+      <Tunnel _id="Out2" uid="617" uid_parent="604" inputs="value:633.appended path" />
+      <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="667" uid_parent="604" value="VI_ÓÃ»§¹ÜÀí_ÓÃ»§¹ÜÀí.vi" outputs="value:667.value" />
+      <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="648" uid_parent="604" value="ÓÃ»§¹ÜÀí" outputs="value:648.value" />
+      <Node _name="Unbundle By Name" uid="624" uid_parent="604" fields="”¶”√≥Ã–Úƒø¬º" outputs="”¶”√≥Ã–Úƒø¬º:624.”¶”√≥Ã–Úƒø¬º" inputs="input cluster:614.value" />
+      <Node _name="Build Path" uid="633" uid_parent="604" inputs="name or relative path:648.value,base path:624.”¶”√≥Ã–Úƒø¬º" outputs="appended path:633.appended path" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;»’÷æŒƒº˛¬∑æ∂&quot;" uid="155" uid_parent="67" selectout="">
+      <Tunnel _id="Out1" uid="207" uid_parent="155" inputs="value:344.value" />
+      <Tunnel _id="In1" uid="220" uid_parent="155" outputs="value:220.value" />
+      <Tunnel _id="Out2" uid="233" uid_parent="155" inputs="value:214.appended path" />
+      <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="328" uid_parent="155" value="²Ù×÷ÈÕÖ¾" outputs="value:328.value" />
+      <Node _name="Build Path" uid="214" uid_parent="155" outputs="appended path:214.appended path" inputs="name or relative path:328.value,base path:488. ˝æ›±£¥Êƒø¬º" />
+      <Structure _name="While Loop" uid="339" uid_parent="155" count="">
+        <Constant type="bool" uid="372" uid_parent="339" value="true" outputs="value:372.value" />
+        <Structure _name="Case Structure" uid="378" uid_parent="339" selectin="350.value">
+          <Tunnel _id="In1" uid="390" uid_parent="378" inputs="value:346.value" />
+          <CaseFrame selector="False" uid="397" uid_parent="378" selectout="">
+            <Tunnel _id="Out1" uid="388" uid_parent="397" inputs="value:393.value" />
+            <Tunnel _id="In1" uid="393" uid_parent="397" outputs="value:393.value" />
+          </CaseFrame>
+          <CaseFrame selector="True" uid="406" uid_parent="378" selectout="">
+            <Tunnel _id="Out1" uid="389" uid_parent="406" inputs="value:424.date/time string" />
+            <Tunnel _id="In1" uid="394" uid_parent="406" />
+            <Constant _name=" ±º‰∏Ò Ω◊÷∑˚¥Æ(%c)" type="string" uid="415" uid_parent="406" value="%Y-%m-%d %HÊ±%M·Ö%SÃë.txt" outputs="value:415.value" />
+            <Node _name="Format Date/Time String" uid="424" uid_parent="406" outputs="date/time string:424.date/time string" inputs="time format string (%c):415.value" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="385" uid_parent="378" outputs="value:385.value" />
+        </Structure>
+        <Tunnel _id="In1" uid="350" uid_parent="339" inputs="value:473.First Call?\3A T/F" outputs="value:350.value" />
+        <ShiftReg uid="342" uid_parent="339">
+          <Left uid="346" uid_parent="342" outputs="value:346.value" />
+          <Right uid="344" uid_parent="342" outputs="value:344.value" inputs="value:385.value" />
+        </ShiftReg>
+        <Condition uid="367" uid_parent="339" value="stop" inputs="value:372.value" />
+      </Structure>
+      <Node _name="First Call?" uid="473" uid_parent="155" outputs="First Call?\3A T/F:473.First Call?\3A T/F" />
+      <Node _name="Unbundle By Name" uid="488" uid_parent="155" fields=" ˝æ›±£¥Êƒø¬º" inputs="input cluster:220.value" outputs=" ˝æ›±£¥Êƒø¬º:488. ˝æ›±£¥Êƒø¬º" />
+    </CaseFrame>
+    <CaseFrame selector="&quot; ˝æ›ø‚¬∑æ∂&quot;" uid="177" uid_parent="67" selectout="">
+      <Tunnel _id="Out1" uid="251" uid_parent="177" inputs="value:282.value" />
+      <Tunnel _id="In1" uid="254" uid_parent="177" outputs="value:254.value" />
+      <Tunnel _id="Out2" uid="266" uid_parent="177" inputs="value:295.◊ ‘¥≈‰÷√ƒø¬º" />
+      <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="282" uid_parent="177" value="×ÊÔ´ÅäÖÃ.accdb" outputs="value:282.value" />
+      <Node _name="Unbundle By Name" uid="295" uid_parent="177" fields="◊ ‘¥≈‰÷√ƒø¬º" outputs="◊ ‘¥≈‰÷√ƒø¬º:295.◊ ‘¥≈‰÷√ƒø¬º" inputs="input cluster:254.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="210" uid_parent="67" outputs="value:210.value" />
+    <Tunnel _id="Out2" uid="235" uid_parent="67" outputs="value:235.value" />
+  </Structure>
+</VI>

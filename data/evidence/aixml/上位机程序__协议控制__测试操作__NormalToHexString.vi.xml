@@ -1,0 +1,24 @@
+<VI _name="NormalToHexString.vi" description="This VI translate the normal display string to hex display string. The two type string display the same.">
+  <Indicator _name="Hex Display String" type="string" uid="43" uid_parent="root" value="" conIdx="8" connection="recommended" inputs="value:100.value" />
+  <Control _name="Normal Display String" type="string" uid="71" uid_parent="root" value="01" conIdx="7" connection="recommended" outputs="value:71.value" />
+  <Constant _name="String" type="string" uid="246" uid_parent="root" value="" outputs="value:246.value" />
+  <Constant _name="length" type="int32" uid="266" uid_parent="root" value="2" outputs="value:266.value" />
+  <Structure _name="For Loop" uid="85" uid_parent="root" count="85.value" maxin="275.x/y" maxout="">
+    <Constant _name="length (rest)" type="int32" uid="120" uid_parent="85" value="2" outputs="value:120.value" />
+    <Node _name="?primResID 1185" uid="129" uid_parent="85" inputs="?parm4:163.substring" outputs="?parmout:129.?parmout" />
+    <Node _name="Build Array" uid="146" uid_parent="85" outputs="appended array:146.appended array" inputs="element:129.?parmout" />
+    <Node _name="Byte Array To String" uid="155" uid_parent="85" inputs="unsigned byte array:200.unsigned 8bit integer" outputs="string:155.string" />
+    <Node _name="String Subset" uid="163" uid_parent="85" inputs="length (rest):120.value,offset (0):189.x*y,string:91.value" outputs="substring:163.substring" />
+    <Node _name="Concatenate Strings" uid="177" uid_parent="85" outputs="concatenated string:177.concatenated string" inputs="string:102.value,string:155.string" />
+    <Node _name="Multiply" uid="189" uid_parent="85" inputs="y:120.value,x:85.value" outputs="x*y:189.x*y" />
+    <Node _name="To Unsigned Byte Integer" uid="200" uid_parent="85" outputs="unsigned 8bit integer:200.unsigned 8bit integer" inputs="number:146.appended array" />
+    <Tunnel _id="In1" uid="91" uid_parent="85" mode="index" inputs="value:71.value" outputs="value:91.value" />
+    <ShiftReg uid="98" uid_parent="85">
+      <Left uid="102" uid_parent="98" inputs="value:246.value" outputs="value:102.value" />
+      <Right uid="100" uid_parent="98" outputs="value:100.value" inputs="value:177.concatenated string" />
+    </ShiftReg>
+  </Structure>
+  <Node _name="String Length" uid="255" uid_parent="root" outputs="length:255.length" inputs="string:71.value" />
+  <Node _name="Divide" uid="275" uid_parent="root" outputs="x/y:275.x/y" inputs="y:266.value,x:255.length" />
+  <!-- vi2aixml: primitive primResID 1185 has no name in the table -->
+</VI>

@@ -1,0 +1,118 @@
+<VI _name="03.PackMsg[TCP].vi" description="">
+  <Control _name="Data" type="variant" uid="1261" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:1261.value" />
+  <Control _name="SysTag" type="uint8" uid="580" uid_parent="root" value="0" conIdx="0" connection="recommended" outputs="value:580.value" />
+  <Constant _name="‘§÷√ ˝◊ÈªÚ◊÷∑˚¥Æ¥Û–°£ø(T)" type="bool" uid="1172" uid_parent="root" value="false" outputs="value:1172.value" />
+  <Constant _name="‘§÷√ ˝◊ÈªÚ◊÷∑˚¥Æ¥Û–°£ø(T)" type="bool" uid="1182" uid_parent="root" value="false" outputs="value:1182.value" />
+  <Constant _name="Msg Cluster" type="cluster{uint64.Head,uint32.Size,uint8.SysTag,uint8{Register,QueryDiskCapacity,QueryBoardHealth,CtrlOut,AcqCycle,StartLog,StopLog,AddTag,AICheck,AOCheck,CleanDisk}.CmdType,string.Data,uint8.Parity 1,uint8.Parity 2}" uid="2207" uid_parent="root" value="[0,0,0,0,,0,0]" outputs="value:2207.value" />
+  <Indicator _name="BinaryCode[Send]" type="string" uid="485" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:656.data string" />
+  <Control _name="CmdType" type="uint8{Register,QueryDiskCapacity,QueryBoardHealth,CtrlOut,AcqCycle,StartLog,StopLog,AddTag,AICheck,AOCheck,CleanDisk}" uid="483" uid_parent="root" value="3" conIdx="7" connection="recommended" outputs="value:483.value" />
+  <Constant type="uint64" uid="406" uid_parent="root" value="12273975366033730448" outputs="value:406.value" />
+  <Node _name="Bundle By Name" uid="516" uid_parent="root" fields="Head,SysTag,,Data" inputs="input cluster:2207.value,Head:406.value,SysTag:580.value,:483.value,Data:1158.data string" outputs="output cluster:516.output cluster" />
+  <Node _name="Flatten To String" uid="560" uid_parent="root" inputs="?parm10:1172.value,anything:516.output cluster" outputs="data string:560.data string" />
+  <Node _name="String Length" uid="586" uid_parent="root" outputs="length:586.length" inputs="string:560.data string" />
+  <Node _name="Bundle By Name" uid="605" uid_parent="root" fields="Size" inputs="input cluster:516.output cluster,Size:1374.unsigned 32bit integer" outputs="output cluster:605.output cluster" />
+  <Node _name="Flatten To String" uid="616" uid_parent="root" inputs="anything:605.output cluster" outputs="data string:616.data string" />
+  <Node _name="String To Byte Array" uid="640" uid_parent="root" inputs="string:616.data string" outputs="unsigned byte array:640.unsigned byte array" />
+  <Node _name="Flatten To String" uid="656" uid_parent="root" outputs="data string:656.data string" inputs="?parm10:1182.value,anything:1198.output cluster" />
+  <Structure _name="For Loop" uid="687" uid_parent="root" count="687.value" maxin="" maxout="">
+    <Structure _name="Case Structure" uid="758" uid_parent="687" selectin="687.value">
+      <Tunnel _id="In1" uid="775" uid_parent="758" inputs="value:693.value" />
+      <Tunnel _id="In2" uid="790" uid_parent="758" inputs="value:721.value" />
+      <Tunnel _id="In3" uid="800" uid_parent="758" inputs="value:740.value" />
+      <Tunnel _id="In4" uid="805" uid_parent="758" inputs="value:705.value" />
+      <Tunnel _id="In5" uid="810" uid_parent="758" inputs="value:705.value" />
+      <CaseFrame selector="0\2C Default" uid="817" uid_parent="758" selectout="">
+        <Tunnel _id="In1" uid="783" uid_parent="817" outputs="value:783.value" />
+        <Tunnel _id="Out1" uid="788" uid_parent="817" inputs="value:783.value" />
+        <Tunnel _id="In2" uid="793" uid_parent="817" />
+        <Tunnel _id="Out2" uid="798" uid_parent="817" inputs="value:783.value" />
+        <Tunnel _id="In3" uid="803" uid_parent="817" />
+        <Tunnel _id="In4" uid="808" uid_parent="817" />
+        <Tunnel _id="In5" uid="813" uid_parent="817" />
+      </CaseFrame>
+      <CaseFrame selector="1.." uid="826" uid_parent="758" selectout="826.value">
+        <Tunnel _id="In1" uid="784" uid_parent="826" outputs="value:784.value" />
+        <Tunnel _id="Out1" uid="789" uid_parent="826" inputs="value:844.value" />
+        <Tunnel _id="In2" uid="794" uid_parent="826" outputs="value:794.value" />
+        <Tunnel _id="Out2" uid="799" uid_parent="826" inputs="value:849.value" />
+        <Tunnel _id="In3" uid="804" uid_parent="826" outputs="value:804.value" />
+        <Tunnel _id="In4" uid="809" uid_parent="826" outputs="value:809.value" />
+        <Tunnel _id="In5" uid="814" uid_parent="826" outputs="value:814.value" />
+        <Structure _name="Case Structure" uid="832" uid_parent="826" selectin="1074.x = y?">
+          <Tunnel _id="In1" uid="839" uid_parent="832" inputs="value:794.value" />
+          <Tunnel _id="In2" uid="854" uid_parent="832" inputs="value:784.value" />
+          <Tunnel _id="In3" uid="859" uid_parent="832" inputs="value:804.value" />
+          <Tunnel _id="In4" uid="864" uid_parent="832" inputs="value:814.value" />
+          <Tunnel _id="In5" uid="869" uid_parent="832" inputs="value:826.value" />
+          <CaseFrame selector="False" uid="876" uid_parent="832" selectout="">
+            <Tunnel _id="In1" uid="842" uid_parent="876" outputs="value:842.value" />
+            <Tunnel _id="Out1" uid="847" uid_parent="876" inputs="value:915.value" />
+            <Tunnel _id="Out2" uid="852" uid_parent="876" inputs="value:920.value" />
+            <Tunnel _id="In2" uid="857" uid_parent="876" outputs="value:857.value" />
+            <Tunnel _id="In3" uid="862" uid_parent="876" outputs="value:862.value" />
+            <Tunnel _id="In4" uid="867" uid_parent="876" outputs="value:867.value" />
+            <Tunnel _id="In5" uid="872" uid_parent="876" outputs="value:872.value" />
+            <Node _name="Equal?" uid="882" uid_parent="876" outputs="x = y?:882.x = y?" inputs="y:872.value,x:893.output" />
+            <Node _name="Expression Node" uid="893" uid_parent="876" text="X-1" inputs="input:867.value" outputs="output:893.output" />
+            <Structure _name="Case Structure" uid="903" uid_parent="876" selectin="882.x = y?">
+              <Tunnel _id="In1" uid="910" uid_parent="903" inputs="value:842.value" />
+              <Tunnel _id="In2" uid="925" uid_parent="903" inputs="value:857.value" />
+              <Tunnel _id="In3" uid="930" uid_parent="903" inputs="value:862.value" />
+              <CaseFrame selector="False" uid="937" uid_parent="903" selectout="">
+                <Tunnel _id="In1" uid="913" uid_parent="937" outputs="value:913.value" />
+                <Tunnel _id="Out1" uid="918" uid_parent="937" inputs="value:943.x .xor. y?" />
+                <Tunnel _id="Out2" uid="923" uid_parent="937" inputs="value:954.x+y" />
+                <Tunnel _id="In2" uid="928" uid_parent="937" outputs="value:928.value" />
+                <Tunnel _id="In3" uid="933" uid_parent="937" outputs="value:933.value" />
+                <Node _name="Exclusive Or" uid="943" uid_parent="937" inputs="y:913.value,x:928.value" outputs="x .xor. y?:943.x .xor. y?" />
+                <Node _name="Add" uid="954" uid_parent="937" inputs="y:933.value,x:928.value" outputs="x+y:954.x+y" />
+              </CaseFrame>
+              <CaseFrame selector="True" uid="980" uid_parent="903" selectout="">
+                <Tunnel _id="In1" uid="914" uid_parent="980" outputs="value:914.value" />
+                <Tunnel _id="Out1" uid="919" uid_parent="980" inputs="value:914.value" />
+                <Tunnel _id="Out2" uid="924" uid_parent="980" inputs="value:994.x+1" />
+                <Tunnel _id="In2" uid="929" uid_parent="980" />
+                <Tunnel _id="In3" uid="934" uid_parent="980" outputs="value:934.value" />
+                <Node _name="Not" uid="986" uid_parent="980" outputs=".not. x?:986..not. x?" inputs="x:934.value" />
+                <Node _name="Increment" uid="994" uid_parent="980" outputs="x+1:994.x+1" inputs="x:986..not. x?" />
+              </CaseFrame>
+              <Tunnel _id="Out1" uid="915" uid_parent="903" outputs="value:915.value" />
+              <Tunnel _id="Out2" uid="920" uid_parent="903" outputs="value:920.value" />
+            </Structure>
+          </CaseFrame>
+          <CaseFrame selector="True" uid="1042" uid_parent="832" selectout="">
+            <Tunnel _id="In1" uid="843" uid_parent="1042" outputs="value:843.value" />
+            <Tunnel _id="Out1" uid="848" uid_parent="1042" inputs="value:843.value" />
+            <Tunnel _id="Out2" uid="853" uid_parent="1042" inputs="value:1048.x+y" />
+            <Tunnel _id="In2" uid="858" uid_parent="1042" />
+            <Tunnel _id="In3" uid="863" uid_parent="1042" outputs="value:863.value" />
+            <Tunnel _id="In4" uid="868" uid_parent="1042" />
+            <Tunnel _id="In5" uid="873" uid_parent="1042" />
+            <Node _name="Add" uid="1048" uid_parent="1042" inputs="y:863.value,x:843.value" outputs="x+y:1048.x+y" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="844" uid_parent="832" outputs="value:844.value" />
+          <Tunnel _id="Out2" uid="849" uid_parent="832" outputs="value:849.value" />
+        </Structure>
+        <Node _name="Equal?" uid="1074" uid_parent="826" inputs="y:826.value,x:1086.output" outputs="x = y?:1074.x = y?" />
+        <Node _name="Expression Node" uid="1086" uid_parent="826" text="X-2" outputs="output:1086.output" inputs="input:809.value" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="785" uid_parent="758" outputs="value:785.value" />
+      <Tunnel _id="Out2" uid="795" uid_parent="758" outputs="value:795.value" />
+    </Structure>
+    <Tunnel _id="In1" uid="693" uid_parent="687" mode="index" inputs="value:640.unsigned byte array" outputs="value:693.value" />
+    <Tunnel _id="In2" uid="705" uid_parent="687" mode="index" inputs="value:1150.size(s)" outputs="value:705.value" />
+    <ShiftReg uid="716" uid_parent="687">
+      <Left uid="721" uid_parent="716" outputs="value:721.value" />
+      <Right uid="719" uid_parent="716" outputs="value:719.value" inputs="value:785.value" />
+    </ShiftReg>
+    <ShiftReg uid="731" uid_parent="687">
+      <Left uid="740" uid_parent="731" outputs="value:740.value" />
+      <Right uid="738" uid_parent="731" outputs="value:738.value" inputs="value:795.value" />
+    </ShiftReg>
+  </Structure>
+  <Node _name="Array Size" uid="1150" uid_parent="root" outputs="size(s):1150.size(s)" inputs="array:640.unsigned byte array" />
+  <Node _name="Variant To Flattened String" uid="1158" uid_parent="root" inputs="Variant:1261.value" outputs="data string:1158.data string" />
+  <Node _name="Expression Node" uid="1189" uid_parent="root" text="x-8" outputs="output:1189.output" inputs="input:586.length" />
+  <Node _name="Bundle By Name" uid="1198" uid_parent="root" fields="Parity 1,Parity 2" inputs="input cluster:605.output cluster,Parity 1:719.value,Parity 2:738.value" outputs="output cluster:1198.output cluster" />
+  <Node _name="To Unsigned Long Integer" uid="1374" uid_parent="root" inputs="number:1189.output" outputs="unsigned 32bit integer:1374.unsigned 32bit integer" />
+</VI>

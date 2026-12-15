@@ -1,0 +1,40 @@
+<VI _name="Generate Parity.vi" description="π¶ƒ‹£∫≈–∂œ”…UUT∑µªÿ√¸¡Óµƒ–£—È∫Õ «∑Ò’˝»∑£¨≤¢º∆À„–£—È∫Õ ‰≥ˆ°£\0A≤Œ ˝Àµ√˜£∫\0A     ‰»Î£∫\0A         read buffer£∫UUT∑µªÿµƒ√¸¡Ó◊÷∑˚¥Æ£ª\0A     ‰≥ˆ£∫\0A         Ω·π˚£∫–£—È∫Õ≈–∂œΩ·π˚£¨T£∫’˝»∑   F£∫¥ÌŒÛ\0A         –£—È∫Õ≤π¬Î£∫º∆À„read buffer ‰»Î£¨≥˝–£—È◊÷Ω⁄Õ‚À˘”–◊÷Ω⁄¿€º”∫Õµƒ≤π¬Î\0A         –£—È∫Õ‘¥¬Î£∫º∆À„read buffer  ‰»Î£¨≥˝–£—È◊÷Ω⁄Õ‚À˘”–◊÷Ω⁄¿€º”∫Õµƒ‘¥¬Îsss">
+  <Control _name="Message Buffer" type="string" uid="140" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:140.value" />
+  <Control _name="–£—È∫Õ÷÷¿‡" type="uint16{–£—È∫Õ‘¥¬Î,–£—È∫Õ≤π¬Î}" uid="1315" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:1315.value" />
+  <Node _name="String To Byte Array" uid="43" uid_parent="root" outputs="unsigned byte array:43.unsigned byte array" inputs="string:140.value" />
+  <Node _name="Array Size" uid="66" uid_parent="root" inputs="array:43.unsigned byte array" outputs="size(s):66.size(s)" />
+  <Node _name="Decrement" uid="178" uid_parent="root" outputs="x-1:178.x-1" inputs="x:66.size(s)" />
+  <Node _name="Split 1D Array" uid="51" uid_parent="root" inputs="index:178.x-1,array:43.unsigned byte array" outputs="first subarray:51.first subarray" />
+  <Node _name="Add Array Elements" uid="77" uid_parent="root" outputs="sum:77.sum" inputs="numeric array:51.first subarray" />
+  <Structure _name="Case Structure" uid="792" uid_parent="root" selectin="1315.value">
+    <Tunnel _id="In1" uid="845" uid_parent="792" inputs="value:43.unsigned byte array" />
+    <Tunnel _id="In2" uid="857" uid_parent="792" inputs="value:178.x-1" />
+    <Tunnel _id="In3" uid="889" uid_parent="792" inputs="value:77.sum" />
+    <Tunnel _id="In4" uid="1054" uid_parent="792" inputs="value:43.unsigned byte array" />
+    <Tunnel _id="In5" uid="1087" uid_parent="792" inputs="value:178.x-1" />
+    <Tunnel _id="In6" uid="1120" uid_parent="792" inputs="value:77.sum" />
+    <CaseFrame selector="&quot;–£—È∫Õ‘¥¬Î&quot;\2C Default" uid="808" uid_parent="792" selectout="">
+      <Tunnel _id="In1" uid="843" uid_parent="808" />
+      <Tunnel _id="In2" uid="855" uid_parent="808" />
+      <Tunnel _id="In3" uid="887" uid_parent="808" />
+      <Tunnel _id="In4" uid="1047" uid_parent="808" outputs="value:1047.value" />
+      <Tunnel _id="In5" uid="1080" uid_parent="808" outputs="value:1080.value" />
+      <Tunnel _id="In6" uid="1113" uid_parent="808" outputs="value:1113.value" />
+      <Indicator _name="–£—È∫Õ‘¥¬Î" type="string" uid="230" uid_parent="808" value="" conIdx="4" connection="recommended" inputs="value:300.string" />
+      <Node _name="Replace Array Subset" uid="270" uid_parent="808" inputs="array:1047.value,new element/subarray:1113.value,index:1080.value" outputs="output array:270.output array" />
+      <Node _name="Byte Array To String" uid="300" uid_parent="808" outputs="string:300.string" inputs="unsigned byte array:270.output array" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;–£—È∫Õ≤π¬Î&quot;" uid="814" uid_parent="792" selectout="">
+      <Tunnel _id="In1" uid="844" uid_parent="814" outputs="value:844.value" />
+      <Tunnel _id="In2" uid="856" uid_parent="814" outputs="value:856.value" />
+      <Tunnel _id="In3" uid="888" uid_parent="814" outputs="value:888.value" />
+      <Tunnel _id="In4" uid="1050" uid_parent="814" />
+      <Tunnel _id="In5" uid="1083" uid_parent="814" />
+      <Tunnel _id="In6" uid="1116" uid_parent="814" />
+      <Indicator _name="–£—È∫Õ≤π¬Î" type="string" uid="268" uid_parent="814" value="" conIdx="15" connection="recommended" inputs="value:104.string" />
+      <Node _name="Replace Array Subset" uid="151" uid_parent="814" inputs="array:844.value,new element/subarray:154.output,index:856.value" outputs="output array:151.output array" />
+      <Node _name="Byte Array To String" uid="104" uid_parent="814" outputs="string:104.string" inputs="unsigned byte array:151.output array" />
+      <Node _name="Expression Node" uid="154" uid_parent="814" text=" 256-x  " inputs="input:888.value" outputs="output:154.output" />
+    </CaseFrame>
+  </Structure>
+</VI>

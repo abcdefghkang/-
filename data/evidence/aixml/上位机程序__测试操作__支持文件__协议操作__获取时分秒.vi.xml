@@ -1,0 +1,17 @@
+<VI _name="获取时分秒.vi" description="">
+  <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="1416" uid_parent="root" value="-" outputs="value:1416.value" />
+  <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="1451" uid_parent="root" value="-" outputs="value:1451.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="1492" uid_parent="root" value="%d" outputs="value:1492.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="1533" uid_parent="root" value="%d" outputs="value:1533.value" />
+  <Constant _name=" ±º‰∏Ò Ω◊÷∑˚¥Æ(%c)" type="string" uid="1652" uid_parent="root" value="%H-%M-%S%3u" outputs="value:1652.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="2022" uid_parent="root" value="%f" outputs="value:2022.value" />
+  <Constant _name=" ±/∑÷/√Î&lt;RIU4B&gt;" type="cluster{uint32. ±,uint32.∑÷,double.√Î}" uid="810" uid_parent="root" value="[23,25,59]" outputs="value:810.value" />
+  <Indicator _name=" ±/∑÷/√Î" type="cluster{uint32. ±,uint32.∑÷,double.√Î}" uid="608" uid_parent="root" value="[0,0,0]" conIdx="4" connection="recommended" inputs="value:498.output cluster" />
+  <Node _name="Match Pattern" uid="1389" uid_parent="root" inputs="string:1253.date/time string,regular expression:1416.value" outputs="before substring:1389.before substring,after substring:1389.after substring" />
+  <Node _name="Match Pattern" uid="1425" uid_parent="root" outputs="before substring:1425.before substring,after substring:1425.after substring" inputs="string:1389.after substring,regular expression:1451.value" />
+  <Node _name="Scan From String" uid="1460" uid_parent="root" outputs="output 1:1460.output 1" inputs="format string:1492.value,input string:1389.before substring" />
+  <Node _name="Scan From String" uid="1501" uid_parent="root" outputs="output 1:1501.output 1" inputs="format string:1533.value,input string:1425.before substring" />
+  <Node _name="Format Date/Time String" uid="1253" uid_parent="root" outputs="date/time string:1253.date/time string" inputs="time format string (%c):1652.value" />
+  <Node _name="Scan From String" uid="1989" uid_parent="root" outputs="output 1:1989.output 1" inputs="format string:2022.value,input string:1425.after substring" />
+  <Node _name="Bundle By Name" uid="498" uid_parent="root" fields=" ±,∑÷,√Î" outputs="output cluster:498.output cluster" inputs="input cluster:810.value, ±:1460.output 1,∑÷:1501.output 1,√Î:1989.output 1" />
+</VI>

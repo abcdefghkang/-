@@ -1,0 +1,18 @@
+<VI _name="光盾控制组包.vi" description="">
+  <Control _name="“«±Ìµÿ÷∑" type="string" uid="83" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:83.value" />
+  <Control _name="π¶ƒ‹¬Î(03 ∂¡  10 –¥)" type="string" uid="194" uid_parent="root" value="\10" conIdx="10" connection="recommended" outputs="value:194.value" />
+  <Control _name=" ˝÷µ" type="uint16" uid="446" uid_parent="root" value="0" conIdx="8" connection="recommended" outputs="value:446.value" />
+  <Constant _name="y" type="uint16" uid="602" uid_parent="root" value="100" outputs="value:602.value" />
+  <Constant _name=" ◊ºƒ¥Ê∆˜µÿ÷∑" type="string" uid="676" uid_parent="root" value="\00\01" outputs="value:676.value" />
+  <Constant _name="¡¨–¯–¥»Îºƒ¥Ê∆˜∏ˆ ˝" type="string" uid="736" uid_parent="root" value="\00\01" outputs="value:736.value" />
+  <Constant _name=" ˝æ›◊÷Ω⁄ ˝" type="string" uid="808" uid_parent="root" value="\02" outputs="value:808.value" />
+  <Indicator _name="CRC(16)" type="string" uid="872" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:369.CRC(16)" />
+  <Node _name="Multiply" uid="573" uid_parent="root" outputs="x*y:573.x*y" inputs="y:602.value,x:446.value" />
+  <Node _name="Split Number" uid="654" uid_parent="root" outputs="?parm1:654.?parm1,?parm2:654.?parm2" inputs="x:573.x*y" />
+  <Call uid="492" uid_parent="root" target="char to hex.vi" outputs=" Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ:492. Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ" inputs="◊÷∑˚¥Æ:557.hex integer string" />
+  <Call uid="627" uid_parent="root" target="char to hex.vi" outputs=" Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ:627. Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ" inputs="◊÷∑˚¥Æ:925.hex integer string" />
+  <Node _name="Concatenate Strings" uid="665" uid_parent="root" inputs="string:83.value,string:194.value,string:676.value,string:736.value,string:808.value,string:492. Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ,string:627. Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ" outputs="concatenated string:665.concatenated string" />
+  <Call uid="369" uid_parent="root" target="CRC(16).vi" outputs="CRC(16):369.CRC(16)" inputs=" ‰»Î:665.concatenated string" />
+  <Node _name="Number To Hexadecimal String" uid="557" uid_parent="root" outputs="hex integer string:557.hex integer string" inputs="?parm2:654.?parm1" />
+  <Node _name="Number To Hexadecimal String" uid="925" uid_parent="root" outputs="hex integer string:925.hex integer string" inputs="?parm2:654.?parm2" />
+</VI>

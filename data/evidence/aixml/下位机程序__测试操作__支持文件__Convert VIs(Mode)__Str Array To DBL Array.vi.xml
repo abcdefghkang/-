@@ -1,0 +1,31 @@
+<VI _name="Str Array To DBL Array.vi" description="">
+  <Indicator _name="I32Array" type="array{double}" uid="99" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:205.value" />
+  <Control _name="StringArray" type="array{string.String}" uid="149" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:149.value" />
+  <Control _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="182" uid_parent="root" value="%f" conIdx="2" connection="recommended" outputs="value:182.value" />
+  <Structure _name="For Loop" uid="193" uid_parent="root" count="" maxin="" maxout="">
+    <Constant type="string" uid="231" uid_parent="193" value="N/C" outputs="value:231.value" />
+    <Structure _name="Case Structure" uid="239" uid_parent="193" selectin="395.x .or. y?">
+      <Tunnel _id="In1" uid="246" uid_parent="239" inputs="value:199.value" />
+      <Tunnel _id="In2" uid="263" uid_parent="239" inputs="value:211.value" />
+      <CaseFrame selector="False" uid="271" uid_parent="239" selectout="">
+        <Tunnel _id="In1" uid="250" uid_parent="271" outputs="value:250.value" />
+        <Tunnel _id="Out1" uid="259" uid_parent="271" inputs="value:83.DBL" />
+        <Tunnel _id="In2" uid="266" uid_parent="271" outputs="value:266.value" />
+        <Call uid="83" uid_parent="271" target="Str To DBL.vi" inputs="String Input:250.value,∏Ò Ω◊÷∑˚¥Æ:266.value" outputs="DBL:83.DBL" />
+      </CaseFrame>
+      <CaseFrame selector="True" uid="355" uid_parent="239" selectout="">
+        <Tunnel _id="In1" uid="251" uid_parent="355" />
+        <Tunnel _id="Out1" uid="262" uid_parent="355" inputs="value:364.value" />
+        <Tunnel _id="In2" uid="268" uid_parent="355" />
+        <Constant type="double" uid="364" uid_parent="355" value="0" outputs="value:364.value" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="252" uid_parent="239" outputs="value:252.value" />
+    </Structure>
+    <Node _name="Empty String/Path?" uid="376" uid_parent="193" outputs="empty?:376.empty?" inputs="string/path:199.value" />
+    <Node _name="Equal?" uid="384" uid_parent="193" outputs="x = y?:384.x = y?" inputs="y:199.value,x:231.value" />
+    <Node _name="Or" uid="395" uid_parent="193" inputs="y:384.x = y?,x:376.empty?" outputs="x .or. y?:395.x .or. y?" />
+    <Tunnel _id="In1" uid="199" uid_parent="193" mode="index" inputs="value:149.value" outputs="value:199.value" />
+    <Tunnel _id="Out1" uid="205" uid_parent="193" mode="index" outputs="value:205.value" inputs="value:252.value" />
+    <Tunnel _id="In2" uid="211" uid_parent="193" mode="index" inputs="value:182.value" outputs="value:211.value" />
+  </Structure>
+</VI>

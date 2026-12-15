@@ -1,0 +1,30 @@
+<VI _name="0c070.vi" description="">
+  <Indicator _name="date-≤º∂˚ ˝◊È" type="array{bool}" uid="612" uid_parent="root" value="[]" conIdx="3" connection="recommended" inputs="value:4101.output array" />
+  <Control _name="—°œÓø®øÿº˛" type="uint32{»’∆⁄}" uid="824" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:" />
+  <Indicator _name="»∑∂®£ø" type="bool" uid="5284" uid_parent="root" value="false" conIdx="0" connection="recommended" inputs="value:5276.value" />
+  <Control _name="ΩÙº±Õ£≥µ" type="bool" uid="1194" uid_parent="root" value="false" outputs="value:1194.value" />
+  <Control _name="“˝∆¯µ˜Ω⁄∑ß" type="bool" uid="2446" uid_parent="root" value="false" outputs="value:2446.value" />
+  <Constant type="array{bool}" uid="3898" uid_parent="root" value="[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]" outputs="value:3898.value" />
+  <Constant _name="À˜“˝" type="int32" uid="4182" uid_parent="root" value="24" outputs="value:4182.value" />
+  <Constant _name="À˜“˝" type="int32" uid="4294" uid_parent="root" value="21" outputs="value:4294.value" />
+  <Structure _name="Event Structure" uid="4292" uid_parent="root">
+    <CaseFrame selector=" Timeout " uid="4300" uid_parent="4292">
+      <Tunnel _id="Out1" uid="5268" uid_parent="4300" />
+      <Node _name="Event Data Node" uid="4321" uid_parent="4300" fields="Source,Type,Time" />
+    </CaseFrame>
+    <CaseFrame selector=" &quot;»∑∂®∞¥≈•&quot;\3A Value Change " uid="5146" uid_parent="4292">
+      <Tunnel _id="Out1" uid="5272" uid_parent="5146" inputs="value:5251.value" />
+      <Control _name="»∑∂®∞¥≈•" type="bool" style="latched" uid="4918" uid_parent="5146" value="false" outputs="value:" />
+      <Constant type="bool" uid="5251" uid_parent="5146" value="true" outputs="value:5251.value" />
+      <Node _name="Event Data Node" uid="5162" uid_parent="5146" fields="Source" />
+    </CaseFrame>
+    <CaseFrame selector=" &quot;»°œ˚∞¥≈•&quot;\3A Value Change " uid="5345" uid_parent="4292">
+      <Tunnel _id="Out1" uid="5352" uid_parent="5345" inputs="value:5401.value" />
+      <Constant type="bool" uid="5401" uid_parent="5345" value="false" outputs="value:5401.value" />
+      <Control _name="»°œ˚∞¥≈•" type="bool" style="latched" uid="4946" uid_parent="5345" value="false" outputs="value:" />
+      <Node _name="Event Data Node" uid="5364" uid_parent="5345" fields="Source" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="5276" uid_parent="4292" cond="true" outputs="value:5276.value" />
+  </Structure>
+  <Node _name="Replace Array Subset" uid="4101" uid_parent="root" dimensions="3" inputs="array:3898.value,new element/subarray:1194.value,index (row):4182.value,disabled index (col):2446.value,disabled index (col):4294.value" outputs="output array:4101.output array" />
+</VI>

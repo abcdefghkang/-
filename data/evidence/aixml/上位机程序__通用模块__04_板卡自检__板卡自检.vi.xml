@@ -1,0 +1,341 @@
+<VI _name="板卡自检.vi" description="&lt;b&gt;≤‚ ‘π¶ƒ‹£∫œµÕ≥◊‘ºÏ°£&lt;/b&gt;\0A≤Œ ˝Àµ√˜£∫\0A         ‰»Î£∫\0A            \0A         ‰≥ˆ£∫">
+  <Structure _name="While Loop" uid="1177" uid_parent="root" count="">
+    <Constant _name="Aciton" type="uint16{Init,HW validation,Pre exit,Wait for user op,Start up Main,finished}" uid="53" uid_parent="1177" value="5" outputs="value:53.value" />
+    <Structure _name="Case Structure" uid="1352" uid_parent="1177" selectin="2144.value">
+      <Tunnel _id="In1" uid="519" uid_parent="1352" inputs="value:563.value" />
+      <Tunnel _id="In2" uid="760" uid_parent="1352" inputs="value:724.value" />
+      <Tunnel _id="In3" uid="789" uid_parent="1352" inputs="value:663.value" />
+      <CaseFrame selector="&quot;Init&quot;\2C Default" uid="1363" uid_parent="1352" selectout="">
+        <Tunnel _id="In1" uid="511" uid_parent="1363" outputs="value:511.value" />
+        <Tunnel _id="Out1" uid="639" uid_parent="1363" inputs="value:38.Status ‰≥ˆ" />
+        <Tunnel _id="Out2" uid="700" uid_parent="1363" inputs="value:38.MulticolumnListbox ‰≥ˆ" />
+        <Tunnel _id="In2" uid="753" uid_parent="1363" />
+        <Tunnel _id="In3" uid="782" uid_parent="1363" />
+        <Tunnel _id="Out3" uid="1183" uid_parent="1363" inputs="value:38.¥ÌŒÛ ‰≥ˆ" />
+        <Tunnel _id="Out4" uid="1504" uid_parent="1363" inputs="value:1467.value" />
+        <Constant _name="Aciton" type="uint16{Init,HW validation,Pre exit,Wait for user op,Start up Main,finished}" uid="1467" uid_parent="1363" value="1" outputs="value:1467.value" />
+        <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="4125" uid_parent="1363" value="2" outputs="value:4125.value" />
+        <Constant _name="Action" type="uint16{Reset all,Get status,Add Status}" uid="5343" uid_parent="1363" value="0" outputs="value:5343.value" />
+        <Constant _name="Acton" type="uint16{&lt;Open&gt;,&lt;Select&gt;,&lt;Update&gt;,&lt;Close&gt;}" uid="2428" uid_parent="1363" value="0" outputs="value:2428.value" />
+        <Node _name="VI Server Reference" uid="529" uid_parent="1363" element="∂‡¡–¡–±ÌøÚ" outputs="∂‡¡–¡–±ÌøÚ:529.∂‡¡–¡–±ÌøÚ" />
+        <Node _name="VI Server Reference" uid="600" uid_parent="1363" element="Status" outputs="Status:600.Status" />
+        <Call uid="1212" uid_parent="1363" target="Set Busy.vi" outputs="error out:1212.error out,previous cursor ID:" inputs="error in (no error):4991.error out,disable click? (T):,VI reference (current VI):,cursor ID:" />
+        <Node _name="Property Node" uid="3736" uid_parent="1363" fields="write+Disabled" link="rerun" type="{LV.Boolean}" inputs="error in (no error):511.value,Disabled:4125.value" outputs="error out:3736.error out" />
+        <Node _name="Property Node" uid="3962" uid_parent="1363" fields="write+Disabled" link="exit" type="{LV.Boolean}" inputs="error in (no error):511.value,Disabled:4125.value" outputs="error out:3962.error out" />
+        <Node _name="Merge Errors" uid="4991" uid_parent="1363" outputs="error out:4991.error out" inputs="error in:4317.error out,error in:4067.error out,error in:3736.error out,error in:3962.error out" />
+        <Node _name="Property Node" uid="4067" uid_parent="1363" fields="write+Disabled" link="StartMain" type="{LV.Boolean}" inputs="error in (no error):511.value,Disabled:4125.value" outputs="error out:4067.error out" />
+        <Call uid="4317" uid_parent="1363" target="Action Database(APSC).vi" inputs="√¸¡Ó”Ôæ‰:,◊™÷√(F):,?:2428.value, ˝æ›ø‚¿‡–Õ:,√‹¬Î:" outputs="À˜“˝ ˝æ›:,error out:4317.error out" />
+        <Call uid="5144" uid_parent="1363" target="self validation status.vi" outputs="error out:5144.error out,Total status:,Status:" inputs="error in (no error):1212.error out,Index:,Status in:,?:5343.value" />
+        <Call uid="38" uid_parent="1363" target="HW validation Init.vi" inputs="¥ÌŒÛ ‰»Î£®Œﬁ¥ÌŒÛ£©:5144.error out,Status ‰»Î:600.Status,MulticolumnListbox ‰»Î:529.∂‡¡–¡–±ÌøÚ" outputs="¥ÌŒÛ ‰≥ˆ:38.¥ÌŒÛ ‰≥ˆ,Status ‰≥ˆ:38.Status ‰≥ˆ,MulticolumnListbox ‰≥ˆ:38.MulticolumnListbox ‰≥ˆ" />
+      </CaseFrame>
+      <CaseFrame selector="&quot;HW validation&quot;" uid="7197" uid_parent="1352" selectout="">
+        <Tunnel _id="In1" uid="7204" uid_parent="7197" outputs="value:7204.value" />
+        <Tunnel _id="Out1" uid="7207" uid_parent="7197" inputs="value:8.Status ref out" />
+        <Tunnel _id="Out2" uid="7210" uid_parent="7197" inputs="value:8.List ref out" />
+        <Tunnel _id="In2" uid="7213" uid_parent="7197" outputs="value:7213.value" />
+        <Tunnel _id="In3" uid="7216" uid_parent="7197" outputs="value:7216.value" />
+        <Tunnel _id="Out3" uid="7219" uid_parent="7197" inputs="value:8.¥ÌŒÛ ‰≥ˆ" />
+        <Tunnel _id="Out4" uid="7222" uid_parent="7197" inputs="value:7533.value" />
+        <Constant _name="Aciton" type="uint16{Init,HW validation,Pre exit,Wait for user op,Start up Main,finished}" uid="7533" uid_parent="7197" value="2" outputs="value:7533.value" />
+        <Call uid="8" uid_parent="7197" target="HW validation operation.vi" outputs="¥ÌŒÛ ‰≥ˆ:8.¥ÌŒÛ ‰≥ˆ,Status ref out:8.Status ref out,List ref out:8.List ref out" inputs="¥ÌŒÛ ‰»Î£®Œﬁ¥ÌŒÛ£©:7204.value,Status ref in:7216.value,List ref in:7213.value" />
+      </CaseFrame>
+      <CaseFrame selector="&quot;Pre exit&quot;" uid="218" uid_parent="1352" selectout="">
+        <Tunnel _id="In1" uid="247" uid_parent="218" outputs="value:247.value" />
+        <Tunnel _id="Out1" uid="257" uid_parent="218" inputs="value:4985.value" />
+        <Tunnel _id="Out2" uid="275" uid_parent="218" inputs="value:5138.value" />
+        <Tunnel _id="In2" uid="278" uid_parent="218" outputs="value:278.value" />
+        <Tunnel _id="In3" uid="295" uid_parent="218" outputs="value:295.value" />
+        <Tunnel _id="Out3" uid="300" uid_parent="218" inputs="value:1267.error out" />
+        <Tunnel _id="Out4" uid="309" uid_parent="218" inputs="value:3300.value" />
+        <Structure _name="Case Structure" uid="3876" uid_parent="218" selectin="247.value">
+          <Tunnel _id="In1" uid="4655" uid_parent="3876" inputs="value:295.value" />
+          <Tunnel _id="In2" uid="5149" uid_parent="3876" inputs="value:278.value" />
+          <CaseFrame selector="No Error" uid="4622" uid_parent="3876" selectout="4622.value">
+            <Tunnel _id="In1" uid="4654" uid_parent="4622" outputs="value:4654.value" />
+            <Tunnel _id="Out1" uid="4666" uid_parent="4622" inputs="value:4414.value" />
+            <Tunnel _id="Out2" uid="4977" uid_parent="4622" inputs="value:5003.value" />
+            <Tunnel _id="Out3" uid="5130" uid_parent="4622" inputs="value:5885.value" />
+            <Tunnel _id="In2" uid="5147" uid_parent="4622" outputs="value:5147.value" />
+            <Tunnel _id="Out4" uid="3292" uid_parent="4622" inputs="value:3430.value" />
+            <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="2760" uid_parent="4622" value="3" outputs="value:2760.value" />
+            <Structure _name="Case Structure" uid="130" uid_parent="4622" selectin="3595.logical AND">
+              <Tunnel _id="In1" uid="4325" uid_parent="130" inputs="value:4826.error out" />
+              <Tunnel _id="In2" uid="4375" uid_parent="130" inputs="value:4654.value" />
+              <Tunnel _id="In3" uid="5731" uid_parent="130" inputs="value:4826.reference out" />
+              <CaseFrame selector="False" uid="2209" uid_parent="130" selectout="">
+                <Tunnel _id="In1" uid="4298" uid_parent="2209" outputs="value:4298.value" />
+                <Tunnel _id="In2" uid="4366" uid_parent="2209" outputs="value:4366.value" />
+                <Tunnel _id="Out1" uid="4412" uid_parent="2209" inputs="value:5815.error out" />
+                <Tunnel _id="Out2" uid="4995" uid_parent="2209" inputs="value:5829.reference out" />
+                <Tunnel _id="In3" uid="5723" uid_parent="2209" outputs="value:5723.value" />
+                <Tunnel _id="Out3" uid="5877" uid_parent="2209" inputs="value:5723.value" />
+                <Tunnel _id="Out4" uid="3416" uid_parent="2209" inputs="value:3539.value" />
+                <Constant _name="÷µ" type="string" uid="100" uid_parent="2209" value="×Ô¼ìÊ§°Ü£¬Çë¼ì²éÉè±¸......." outputs="value:100.value" />
+                <Constant _name="Aciton" type="uint16{Init,HW validation,Pre exit,Wait for user op,Start up Main,finished}" uid="3539" uid_parent="2209" value="3" outputs="value:3539.value" />
+                <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="5894" uid_parent="2209" value="0" outputs="value:5894.value" />
+                <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="5910" uid_parent="2209" value="0" outputs="value:5910.value" />
+                <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="5291" uid_parent="2209" value="0" outputs="value:5291.value" />
+                <Constant _name="÷µ" type="string" uid="2384" uid_parent="2209" value="×Ô¼ìÊ§°Ü£¬Çë¼ì²éÉè±¸" outputs="value:2384.value" />
+                <Node _name="Property Node" uid="5829" uid_parent="2209" fields="write+Value" type="{LV.String}" inputs="reference:4366.value,error in (no error):4298.value,Value:100.value" outputs="reference out:5829.reference out,error out:5829.error out" />
+                <Node _name="One Button Dialog" uid="359" uid_parent="2209" inputs="message:2384.value" />
+                <Node _name="Property Node" uid="5820" uid_parent="2209" fields="write+Disabled" link="exit" type="{LV.Boolean}" outputs="error out:5820.error out" inputs="error in (no error):1477.error out,Disabled:5910.value" />
+                <Node _name="Property Node" uid="5862" uid_parent="2209" fields="write+Disabled" link="rerun" type="{LV.Boolean}" outputs="error out:5862.error out" inputs="error in (no error):1477.error out,Disabled:5894.value" />
+                <Call uid="1477" uid_parent="2209" target="Clear Errors.vi" outputs="error out:1477.error out,specific error cleared?:" inputs="error in (no error):5829.error out,specific error code to clear (0\3A all):" />
+                <Node _name="Property Node" uid="5167" uid_parent="2209" fields="write+Disabled" link="StartMain" type="{LV.Boolean}" outputs="error out:5167.error out" inputs="error in (no error):1477.error out,Disabled:5291.value" />
+                <Node _name="Merge Errors" uid="5815" uid_parent="2209" inputs="error in:5167.error out,error in:5862.error out,error in:5820.error out" outputs="error out:5815.error out" />
+                <Call uid="5924" uid_parent="2209" target="Write log.vi" inputs="±Íº« ‘—È ±º‰:,write to Log:100.value" />
+              </CaseFrame>
+              <CaseFrame selector="True" uid="3882" uid_parent="130" selectout="">
+                <Tunnel _id="In1" uid="4322" uid_parent="3882" outputs="value:4322.value" />
+                <Tunnel _id="In2" uid="4369" uid_parent="3882" outputs="value:4369.value" />
+                <Tunnel _id="Out1" uid="4413" uid_parent="3882" inputs="value:6432.error out" />
+                <Tunnel _id="Out2" uid="4999" uid_parent="3882" inputs="value:324.reference out" />
+                <Tunnel _id="In3" uid="5727" uid_parent="3882" outputs="value:5727.value" />
+                <Tunnel _id="Out3" uid="5881" uid_parent="3882" inputs="value:5727.value" />
+                <Tunnel _id="Out4" uid="3426" uid_parent="3882" inputs="value:3340.value" />
+                <Constant _name="÷µ" type="string" uid="678" uid_parent="3882" value="×Ô¼ìÍê³É£¬Æô¶¯Ö÷³ÌÐò....." outputs="value:678.value" />
+                <Constant _name="Aciton" type="uint16{Init,HW validation,Pre exit,Wait for user op,Start up Main,finished}" uid="3340" uid_parent="3882" value="5" outputs="value:3340.value" />
+                <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="6303" uid_parent="3882" value="²âÊÔ²Ù×÷\\µç×Ó¿ØÖÆÆ÷Ð­Òé°æ±¾Ñ¡Ôñ.vi" outputs="value:6303.value" />
+                <Constant _name="÷¥––\3A◊¥Ã¨" type="uint32{Bad,Idle,Run top level,Running}" uid="6315" uid_parent="3882" value="1" outputs="value:6315.value" />
+                <Constant _name="◊¥Ã¨" type="uint32{Invalid,Standard,Closed,Hidden,Minimized,Maximized}" uid="6329" uid_parent="3882" value="1" outputs="value:6329.value" />
+                <Constant _name="º§ªÓ£ø" type="bool" uid="6343" uid_parent="3882" value="false" outputs="value:6343.value" />
+                <Node _name="Property Node" uid="324" uid_parent="3882" fields="write+Value" type="{LV.String}" inputs="reference:4369.value,error in (no error):4322.value,Value:678.value" outputs="reference out:324.reference out" />
+                <Call uid="5648" uid_parent="3882" target="Write log.vi" inputs="±Íº« ‘—È ±º‰:,write to Log:678.value" />
+                <Node _name="Current VI's Path" uid="6350" uid_parent="3882" outputs="path:6350.path" />
+                <Node _name="Strip Path" uid="6355" uid_parent="3882" outputs="stripped path:6355.stripped path" inputs="path:6350.path" />
+                <Node _name="Build Path" uid="6366" uid_parent="3882" inputs="name or relative path:6303.value,base path:6659.stripped path" outputs="appended path:6366.appended path" />
+                <Node _name="Open VI Reference" uid="6383" uid_parent="3882" outputs="vi reference:6383.vi reference" inputs="vi path:6366.appended path" />
+                <Node _name="Close Reference" uid="6432" uid_parent="3882" outputs="error out:6432.error out" inputs="error in (no error):6606.error out,reference:6606.reference out" />
+                <Node _name="Property Node" uid="6443" uid_parent="3882" fields="read+Execution\3AState" type="{LV.VI}" outputs="reference out:6443.reference out,error out:6443.error out,Execution\3AState:6443.Execution\3AState" inputs="reference:6383.vi reference" />
+                <Node _name="Equal?" uid="6466" uid_parent="3882" outputs="x = y?:6466.x = y?" inputs="y:6315.value,x:6443.Execution\3AState" />
+                <Structure _name="Case Structure" uid="6485" uid_parent="3882" selectin="6466.x = y?">
+                  <Tunnel _id="In1" uid="6502" uid_parent="6485" inputs="value:6443.reference out" />
+                  <Tunnel _id="In2" uid="6507" uid_parent="6485" inputs="value:6443.error out" />
+                  <CaseFrame selector="False" uid="6514" uid_parent="6485" selectout="">
+                    <Tunnel _id="Out1" uid="6495" uid_parent="6514" inputs="value:6505.value" />
+                    <Tunnel _id="Out2" uid="6500" uid_parent="6514" inputs="value:6510.value" />
+                    <Tunnel _id="In1" uid="6505" uid_parent="6514" outputs="value:6505.value" />
+                    <Tunnel _id="In2" uid="6510" uid_parent="6514" outputs="value:6510.value" />
+                  </CaseFrame>
+                  <CaseFrame selector="True" uid="6526" uid_parent="6485" selectout="">
+                    <Tunnel _id="Out1" uid="6496" uid_parent="6526" inputs="value:6542.reference out" />
+                    <Tunnel _id="Out2" uid="6501" uid_parent="6526" inputs="value:6542.error out" />
+                    <Tunnel _id="In1" uid="6506" uid_parent="6526" outputs="value:6506.value" />
+                    <Tunnel _id="In2" uid="6511" uid_parent="6526" outputs="value:6511.value" />
+                    <Constant _name="Ω· ¯«∞µ»¥˝" type="bool" uid="6535" uid_parent="6526" value="false" outputs="value:6535.value" />
+                    <Node _name="Invoke Node" uid="6542" uid_parent="6526" target="Run VI" type="{LV.VI}" inputs="reference:6506.value,error in (no error):6511.value,Wait until done:6535.value" outputs="reference out:6542.reference out,error out:6542.error out" />
+                  </CaseFrame>
+                  <Tunnel _id="Out1" uid="6492" uid_parent="6485" outputs="value:6492.value" />
+                  <Tunnel _id="Out2" uid="6497" uid_parent="6485" outputs="value:6497.value" />
+                </Structure>
+                <Node _name="Invoke Node" uid="6606" uid_parent="3882" target="FP.Open" type="{LV.VI}" inputs="reference:6492.value,error in (no error):6497.value,Activate:6343.value,State:6329.value" outputs="reference out:6606.reference out,error out:6606.error out" />
+                <Node _name="Strip Path" uid="6648" uid_parent="3882" inputs="path:6355.stripped path" outputs="stripped path:6648.stripped path" />
+                <Node _name="Strip Path" uid="6659" uid_parent="3882" outputs="stripped path:6659.stripped path" inputs="path:6648.stripped path" />
+              </CaseFrame>
+              <Tunnel _id="Out1" uid="4414" uid_parent="130" outputs="value:4414.value" />
+              <Tunnel _id="Out2" uid="5003" uid_parent="130" outputs="value:5003.value" />
+              <Tunnel _id="Out3" uid="5885" uid_parent="130" outputs="value:5885.value" />
+              <Tunnel _id="Out4" uid="3430" uid_parent="130" outputs="value:3430.value" />
+            </Structure>
+            <Node _name="Property Node" uid="4826" uid_parent="4622" fields="read+Item Names" type="{LV.MulticolumnListbox}" outputs="reference out:4826.reference out,error out:4826.error out,Item Names:4826.Item Names" inputs="reference:5147.value,error in (no error):4622.value" />
+            <Node _name="Index Array" uid="5143" uid_parent="4622" dimensions="2" outputs="element:5143.element" inputs="array:4826.Item Names,disabled index (row):,index (col):2760.value" />
+            <Structure _name="For Loop" uid="3088" uid_parent="4622" count="" maxin="" maxout="">
+              <Constant _name="x" type="string" uid="788" uid_parent="3088" value="PASS" outputs="value:788.value" />
+              <Node _name="Equal?" uid="3390" uid_parent="3088" inputs="y:3332.value,x:788.value" outputs="x = y?:3390.x = y?" />
+              <Tunnel _id="In1" uid="3332" uid_parent="3088" mode="index" inputs="value:5143.element" outputs="value:3332.value" />
+              <Tunnel _id="Out1" uid="3541" uid_parent="3088" mode="index" outputs="value:3541.value" inputs="value:3390.x = y?" />
+            </Structure>
+            <Node _name="And Array Elements" uid="3595" uid_parent="4622" outputs="logical AND:3595.logical AND" inputs="Boolean array:3541.value" />
+          </CaseFrame>
+          <CaseFrame selector="Error" uid="4616" uid_parent="3876" selectout="4616.value">
+            <Tunnel _id="In1" uid="4653" uid_parent="4616" outputs="value:4653.value" />
+            <Tunnel _id="Out1" uid="4665" uid_parent="4616" inputs="value:5300.error out" />
+            <Tunnel _id="Out2" uid="4981" uid_parent="4616" inputs="value:4653.value" />
+            <Tunnel _id="Out3" uid="5134" uid_parent="4616" inputs="value:5148.value" />
+            <Tunnel _id="In2" uid="5148" uid_parent="4616" outputs="value:5148.value" />
+            <Tunnel _id="Out4" uid="3296" uid_parent="4616" inputs="value:691.value" />
+            <Constant _name="÷µ" type="string" uid="602" uid_parent="4616" value="×Ô¼ì³ö´í£¬Çë¼ì²éÉè±¸......." outputs="value:602.value" />
+            <Constant _name="Aciton" type="uint16{Init,HW validation,Pre exit,Wait for user op,Start up Main,finished}" uid="691" uid_parent="4616" value="3" outputs="value:691.value" />
+            <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="5635" uid_parent="4616" value="0" outputs="value:5635.value" />
+            <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="5641" uid_parent="4616" value="0" outputs="value:5641.value" />
+            <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="4908" uid_parent="4616" value="0" outputs="value:4908.value" />
+            <Constant _name="÷µ" type="string" uid="2170" uid_parent="4616" value="×Ô¼ì³ö´í£¬Çë¼ì²éÉè±¸£¡" outputs="value:2170.value" />
+            <Node _name="Property Node" uid="528" uid_parent="4616" fields="write+Value" type="{LV.String}" outputs="error out:528.error out" inputs="reference:4653.value,error in (no error):1526.error out,Value:602.value" />
+            <Node _name="One Button Dialog" uid="618" uid_parent="4616" inputs="message:2170.value" />
+            <Call uid="1526" uid_parent="4616" target="Clear Errors.vi" outputs="error out:1526.error out,specific error cleared?:" inputs="error in (no error):4616.value,specific error code to clear (0\3A all):" />
+            <Node _name="Property Node" uid="1587" uid_parent="4616" fields="write+Disabled" link="rerun" type="{LV.Boolean}" inputs="error in (no error):4793.error out,Disabled:5641.value" outputs="error out:1587.error out" />
+            <Node _name="Property Node" uid="5300" uid_parent="4616" fields="write+Disabled" link="exit" type="{LV.Boolean}" inputs="error in (no error):1587.error out,Disabled:5635.value" outputs="error out:5300.error out" />
+            <Call uid="3845" uid_parent="4616" target="Clear Errors.vi" outputs="error out:3845.error out,specific error cleared?:" inputs="error in (no error):528.error out,specific error code to clear (0\3A all):" />
+            <Node _name="Property Node" uid="4793" uid_parent="4616" fields="write+Disabled" link="StartMain" type="{LV.Boolean}" inputs="error in (no error):3845.error out,Disabled:4908.value" outputs="error out:4793.error out" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="4667" uid_parent="3876" outputs="value:4667.value" />
+          <Tunnel _id="Out2" uid="4985" uid_parent="3876" outputs="value:4985.value" />
+          <Tunnel _id="Out3" uid="5138" uid_parent="3876" outputs="value:5138.value" />
+          <Tunnel _id="Out4" uid="3300" uid_parent="3876" outputs="value:3300.value" />
+        </Structure>
+        <Call uid="1267" uid_parent="218" target="Unset Busy.vi" outputs="error out:1267.error out" inputs="error in (no error):4667.value,VI reference (current VI):" />
+      </CaseFrame>
+      <CaseFrame selector="&quot;Wait for user op&quot;" uid="80" uid_parent="1352" selectout="">
+        <Tunnel _id="In1" uid="103" uid_parent="80" outputs="value:103.value" />
+        <Tunnel _id="Out1" uid="107" uid_parent="80" inputs="value:183.value" />
+        <Tunnel _id="Out2" uid="136" uid_parent="80" inputs="value:143.value" />
+        <Tunnel _id="In2" uid="143" uid_parent="80" outputs="value:143.value" />
+        <Tunnel _id="In3" uid="183" uid_parent="80" outputs="value:183.value" />
+        <Tunnel _id="Out3" uid="192" uid_parent="80" inputs="value:103.value" />
+        <Tunnel _id="Out4" uid="197" uid_parent="80" inputs="value:2970.value" />
+        <Constant type="int32" uid="1784" uid_parent="80" value="100" />
+        <Structure _name="Event Structure" uid="2672" uid_parent="80">
+          <CaseFrame selector=" Timeout " uid="2684" uid_parent="2672">
+            <Tunnel _id="Out1" uid="2958" uid_parent="2684" inputs="value:2813.value" />
+            <Constant _name="Aciton" type="uint16{Init,HW validation,Pre exit,Wait for user op,Start up Main,finished}" uid="2813" uid_parent="2684" value="3" outputs="value:2813.value" />
+            <Node _name="Event Data Node" uid="2715" uid_parent="2684" fields="Source,Type,Time" />
+          </CaseFrame>
+          <CaseFrame selector=" &quot;rerun&quot;\3A Value Change " uid="2777" uid_parent="2672">
+            <Tunnel _id="Out1" uid="2789" uid_parent="2777" inputs="value:3087.value" />
+            <Control _name="rerun" type="bool" style="latched" uid="3799" uid_parent="2777" value="false" outputs="value:" />
+            <Constant _name="Aciton" type="uint16{Init,HW validation,Pre exit,Wait for user op,Start up Main,finished}" uid="3087" uid_parent="2777" value="0" outputs="value:3087.value" />
+            <Node _name="Event Data Node" uid="2860" uid_parent="2777" fields="Source,Type,Time,CtlRef,OldVal,NewVal" />
+          </CaseFrame>
+          <CaseFrame selector=" &quot;StartMain&quot;\3A Value Change " uid="4962" uid_parent="2672">
+            <Tunnel _id="Out1" uid="4970" uid_parent="4962" inputs="value:5472.value" />
+            <Control _name="StartMain" type="bool" style="latched" uid="2135" uid_parent="4962" value="false" outputs="value:" />
+            <Constant _name="œ˚œ¢" type="string" uid="5952" uid_parent="4962" value="×Ô¼ìÊ§°Ü£¬È·¶¨Òª½øÈëÖ÷³ÌÐòÂð£¿" outputs="value:5952.value" />
+            <Node _name="Event Data Node" uid="4986" uid_parent="4962" fields="Source,Type,Time,CtlRef,OldVal,NewVal" />
+            <Structure _name="Case Structure" uid="5205" uid_parent="4962" selectin="5792.T button?">
+              <CaseFrame selector="False" uid="5214" uid_parent="5205" selectout="">
+                <Tunnel _id="Out1" uid="5464" uid_parent="5214" inputs="value:5563.value" />
+                <Constant _name="Aciton" type="uint16{Init,HW validation,Pre exit,Wait for user op,Start up Main,finished}" uid="5563" uid_parent="5214" value="3" outputs="value:5563.value" />
+              </CaseFrame>
+              <CaseFrame selector="True" uid="5220" uid_parent="5205" selectout="">
+                <Tunnel _id="Out1" uid="5468" uid_parent="5220" inputs="value:5295.value" />
+                <Constant _name="Aciton" type="uint16{Init,HW validation,Pre exit,Wait for user op,Start up Main,finished}" uid="5295" uid_parent="5220" value="4" outputs="value:5295.value" />
+                <Node _name="Diagram Disable Structure" uid="4581" uid_parent="5220">
+                  <Diagram selector=" Disabled " uid="4596" uid_parent="4581">
+                    <Constant _name="Acton" type="uint16{&lt;Open&gt;,&lt;Select&gt;,&lt;Update&gt;,&lt;Close&gt;}" uid="2625" uid_parent="4596" value="3" outputs="value:2625.value" />
+                    <Call uid="4452" uid_parent="4596" target="Action Database(APSC).vi" inputs="√¸¡Ó”Ôæ‰:,◊™÷√(F):,?:2625.value, ˝æ›ø‚¿‡–Õ:,√‹¬Î:" outputs="À˜“˝ ˝æ›:,error out:" />
+                  </Diagram>
+                  <Diagram selector=" Enabled " uid="4605" uid_parent="4581" />
+                </Node>
+              </CaseFrame>
+              <Tunnel _id="Out1" uid="5472" uid_parent="5205" outputs="value:5472.value" />
+            </Structure>
+            <Node _name="Two Button Dialog" uid="5792" uid_parent="4962" inputs="message:5952.value" outputs="T button?:5792.T button?" />
+          </CaseFrame>
+          <CaseFrame selector=" &quot;exit&quot;\3A Value Change " uid="3149" uid_parent="2672">
+            <Tunnel _id="Out1" uid="3156" uid_parent="3149" inputs="value:3265.value" />
+            <Control _name="exit" type="bool" style="latched" uid="2291" uid_parent="3149" value="false" outputs="value:" />
+            <Constant _name="Aciton" type="uint16{Init,HW validation,Pre exit,Wait for user op,Start up Main,finished}" uid="3265" uid_parent="3149" value="5" outputs="value:3265.value" />
+            <Constant _name="write to Log" type="string" uid="6463" uid_parent="3149" value="ÍË³ö×Ô¼ì³ÌÐò..." outputs="value:6463.value" />
+            <Node _name="Event Data Node" uid="3169" uid_parent="3149" fields="Source,Type,Time,CtlRef,OldVal,NewVal" />
+            <Call uid="6371" uid_parent="3149" target="Write log.vi" inputs="±Íº« ‘—È ±º‰:,write to Log:6463.value" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="2970" uid_parent="2672" cond="true" outputs="value:2970.value" />
+        </Structure>
+      </CaseFrame>
+      <CaseFrame selector="&quot;Start up Main&quot;" uid="395" uid_parent="1352" selectout="">
+        <Tunnel _id="In1" uid="822" uid_parent="395" outputs="value:822.value" />
+        <Tunnel _id="Out1" uid="1041" uid_parent="395" inputs="value:2909.reference out" />
+        <Tunnel _id="Out2" uid="1211" uid_parent="395" inputs="value:1530.value" />
+        <Tunnel _id="In2" uid="1530" uid_parent="395" outputs="value:1530.value" />
+        <Tunnel _id="In3" uid="1550" uid_parent="395" outputs="value:1550.value" />
+        <Tunnel _id="Out3" uid="1710" uid_parent="395" inputs="value:11378.error out" />
+        <Tunnel _id="Out4" uid="1961" uid_parent="395" inputs="value:3955.value" />
+        <Constant _name="Aciton" type="uint16{Init,HW validation,Pre exit,Wait for user op,Start up Main,finished}" uid="3955" uid_parent="395" value="5" outputs="value:3955.value" />
+        <Constant _name="÷µ" type="string" uid="4056" uid_parent="395" value="Æô¶¯Ö÷³ÌÐò......" outputs="value:4056.value" />
+        <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="11278" uid_parent="395" value="²âÊÔ²Ù×÷\\µç×Ó¿ØÖÆÆ÷Ð­Òé°æ±¾Ñ¡Ôñ.vi" outputs="value:11278.value" />
+        <Constant _name="÷¥––\3A◊¥Ã¨" type="uint32{Bad,Idle,Run top level,Running}" uid="11290" uid_parent="395" value="1" outputs="value:11290.value" />
+        <Constant _name="◊¥Ã¨" type="uint32{Invalid,Standard,Closed,Hidden,Minimized,Maximized}" uid="11304" uid_parent="395" value="1" outputs="value:11304.value" />
+        <Constant _name="º§ªÓ£ø" type="bool" uid="11318" uid_parent="395" value="false" outputs="value:11318.value" />
+        <Constant _name="«∞√Ê∞Â¥∞ø⁄\3Aœ‘ æ∆˜" type="uint16" uid="2421" uid_parent="395" value="1" outputs="value:2421.value" />
+        <Node _name="Property Node" uid="2909" uid_parent="395" fields="write+Value" type="{LV.String}" inputs="reference:1550.value,error in (no error):822.value,Value:4056.value" outputs="reference out:2909.reference out" />
+        <Call uid="6126" uid_parent="395" target="Write log.vi" inputs="±Íº« ‘—È ±º‰:,write to Log:4056.value" />
+        <Node _name="Current VI's Path" uid="11325" uid_parent="395" outputs="path:11325.path" />
+        <Node _name="Strip Path" uid="11330" uid_parent="395" outputs="stripped path:11330.stripped path" inputs="path:11325.path" />
+        <Node _name="Build Path" uid="11341" uid_parent="395" inputs="name or relative path:11278.value,base path:5097.stripped path" outputs="appended path:11341.appended path" />
+        <Node _name="Open VI Reference" uid="11352" uid_parent="395" outputs="vi reference:11352.vi reference" inputs="vi path:11341.appended path" />
+        <Node _name="Close Reference" uid="11378" uid_parent="395" inputs="error in (no error):11543.error out,reference:11543.reference out" outputs="error out:11378.error out" />
+        <Node _name="Property Node" uid="11389" uid_parent="395" fields="read+Execution\3AState" type="{LV.VI}" outputs="reference out:11389.reference out,error out:11389.error out,Execution\3AState:11389.Execution\3AState" inputs="reference:11352.vi reference" />
+        <Node _name="Equal?" uid="11411" uid_parent="395" outputs="x = y?:11411.x = y?" inputs="y:11290.value,x:11389.Execution\3AState" />
+        <Structure _name="Case Structure" uid="11422" uid_parent="395" selectin="11411.x = y?">
+          <Tunnel _id="In1" uid="11439" uid_parent="11422" inputs="value:11389.reference out" />
+          <Tunnel _id="In2" uid="11444" uid_parent="11422" inputs="value:11389.error out" />
+          <CaseFrame selector="False" uid="11451" uid_parent="11422" selectout="">
+            <Tunnel _id="Out1" uid="11432" uid_parent="11451" inputs="value:11442.value" />
+            <Tunnel _id="Out2" uid="11437" uid_parent="11451" inputs="value:11447.value" />
+            <Tunnel _id="In1" uid="11442" uid_parent="11451" outputs="value:11442.value" />
+            <Tunnel _id="In2" uid="11447" uid_parent="11451" outputs="value:11447.value" />
+          </CaseFrame>
+          <CaseFrame selector="True" uid="11463" uid_parent="11422" selectout="">
+            <Tunnel _id="Out1" uid="11433" uid_parent="11463" inputs="value:11479.reference out" />
+            <Tunnel _id="Out2" uid="11438" uid_parent="11463" inputs="value:11479.error out" />
+            <Tunnel _id="In1" uid="11443" uid_parent="11463" outputs="value:11443.value" />
+            <Tunnel _id="In2" uid="11448" uid_parent="11463" outputs="value:11448.value" />
+            <Constant _name="Ω· ¯«∞µ»¥˝" type="bool" uid="11472" uid_parent="11463" value="false" outputs="value:11472.value" />
+            <Node _name="Invoke Node" uid="11479" uid_parent="11463" target="Run VI" type="{LV.VI}" inputs="reference:11443.value,error in (no error):11448.value,Wait until done:11472.value" outputs="reference out:11479.reference out,error out:11479.error out" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="11429" uid_parent="11422" outputs="value:11429.value" />
+          <Tunnel _id="Out2" uid="11434" uid_parent="11422" outputs="value:11434.value" />
+        </Structure>
+        <Node _name="Invoke Node" uid="11543" uid_parent="395" target="FP.Open" type="{LV.VI}" outputs="reference out:11543.reference out,error out:11543.error out" inputs="reference:2192.reference out,error in (no error):2192.error out,Activate:11318.value,State:11304.value" />
+        <Node _name="Strip Path" uid="5078" uid_parent="395" inputs="path:11330.stripped path" outputs="stripped path:5078.stripped path" />
+        <Node _name="Strip Path" uid="5097" uid_parent="395" outputs="stripped path:5097.stripped path" inputs="path:5078.stripped path" />
+        <Node _name="Property Node" uid="2192" uid_parent="395" fields="write+FP.Monitor" type="{LV.VI}" outputs="reference out:2192.reference out,error out:2192.error out" inputs="reference:11429.value,error in (no error):11434.value,FP.Monitor:2421.value" />
+      </CaseFrame>
+      <CaseFrame selector="&quot;finished&quot;" uid="1547" uid_parent="1352" selectout="">
+        <Tunnel _id="In1" uid="1554" uid_parent="1547" outputs="value:1554.value" />
+        <Tunnel _id="Out1" uid="1559" uid_parent="1547" inputs="value:3193.value" />
+        <Tunnel _id="Out2" uid="3187" uid_parent="1547" inputs="value:3190.value" />
+        <Tunnel _id="In2" uid="3190" uid_parent="1547" outputs="value:3190.value" />
+        <Tunnel _id="In3" uid="3193" uid_parent="1547" outputs="value:3193.value" />
+        <Tunnel _id="Out3" uid="3196" uid_parent="1547" inputs="value:1612.error out" />
+        <Tunnel _id="Out4" uid="3199" uid_parent="1547" inputs="value:3406.value" />
+        <Constant _name="Aciton" type="uint16{Init,HW validation,Pre exit,Wait for user op,Start up Main,finished}" uid="3406" uid_parent="1547" value="5" outputs="value:3406.value" />
+        <Constant _name="÷µ" type="string" uid="3394" uid_parent="1547" value="ÍË³ö×Ô¼ì....." outputs="value:3394.value" />
+        <Constant _name="«∞√Ê∞Â¥∞ø⁄\3A◊¥Ã¨" type="uint32{Invalid,Standard,Closed,Hidden,Minimized,Maximized}" uid="1592" uid_parent="1547" value="2" outputs="value:1592.value" />
+        <Node _name="Property Node" uid="3206" uid_parent="1547" fields="write+Value" type="{LV.String}" inputs="reference:3193.value,error in (no error):2493.value,Value:3394.value" outputs="error out:3206.error out" />
+        <Node _name="Property Node" uid="1542" uid_parent="1547" fields="write+Front Panel Window\3AState" type="{LV.VI}" inputs="reference:1641.±æVI,error in (no error):3206.error out,Front Panel Window\3AState:1592.value" outputs="reference out:1542.reference out,error out:1542.error out" />
+        <Node _name="Invoke Node" uid="1612" uid_parent="1547" target="Abort VI" type="{LV.VI}" inputs="reference:1542.reference out,error in (no error):1542.error out" outputs="error out:1612.error out" />
+        <Node _name="VI Server Reference" uid="1641" uid_parent="1547" type="{LV.VI}" outputs="±æVI:1641.±æVI" />
+        <Structure _name="Flat Sequence Frame" uid="2339" uid_parent="1547">
+          <Constant _name="µ»¥˝ ±º‰£®∫¡√Î£©" type="uint32" uid="2565" uid_parent="2339" value="10" outputs="value:2565.value" />
+          <Node _name="Wait (ms)" uid="2529" uid_parent="2339" inputs="milliseconds to wait:2565.value" />
+          <Tunnel _id="In1" uid="2410" uid_parent="2339" inputs="value:1554.value" outputs="value:2410.value" />
+          <Tunnel _id="Out1" uid="2493" uid_parent="2339" outputs="value:2493.value" inputs="value:2410.value" />
+        </Structure>
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="647" uid_parent="1352" outputs="value:647.value" />
+      <Tunnel _id="Out2" uid="708" uid_parent="1352" outputs="value:708.value" />
+      <Tunnel _id="Out3" uid="1191" uid_parent="1352" outputs="value:1191.value" />
+      <Tunnel _id="Out4" uid="1512" uid_parent="1352" outputs="value:1512.value" />
+    </Structure>
+    <Node _name="Equal?" uid="106" uid_parent="1177" inputs="y:53.value,x:2144.value" outputs="x = y?:106.x = y?" />
+    <ShiftReg uid="2129" uid_parent="1177">
+      <Left uid="2144" uid_parent="2129" inputs="value:190.value" outputs="value:2144.value" />
+      <Right uid="2147" uid_parent="2129" inputs="value:1512.value" />
+    </ShiftReg>
+    <ShiftReg uid="556" uid_parent="1177">
+      <Left uid="563" uid_parent="556" inputs="value:548.value" outputs="value:563.value" />
+      <Right uid="566" uid_parent="556" inputs="value:1191.value" />
+    </ShiftReg>
+    <ShiftReg uid="656" uid_parent="1177">
+      <Left uid="663" uid_parent="656" outputs="value:663.value" />
+      <Right uid="666" uid_parent="656" inputs="value:647.value" />
+    </ShiftReg>
+    <ShiftReg uid="717" uid_parent="1177">
+      <Left uid="724" uid_parent="717" outputs="value:724.value" />
+      <Right uid="727" uid_parent="717" inputs="value:708.value" />
+    </ShiftReg>
+    <Condition uid="1226" uid_parent="1177" value="stop" inputs="value:106.x = y?" />
+  </Structure>
+  <Structure _name="Flat Sequence Frame" uid="145" uid_parent="root">
+    <Control _name="∂‡¡–¡–±ÌøÚ" type="int32" uid="6" uid_parent="145" value="0" outputs="value:" />
+    <Constant _name="Aciton" type="uint16{Init,HW validation,Pre exit,Wait for user op,Start up Main,finished}" uid="1415" uid_parent="145" value="0" outputs="value:1415.value" />
+    <Control _name="Status" type="string" uid="1707" uid_parent="145" value="" outputs="value:" />
+    <Constant _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="396" uid_parent="145" value="[false,0,]" outputs="value:396.value" />
+    <Node _name="Global Variable" uid="2050" uid_parent="145" element="?" target="Glo_»´æ÷±‰¡ø.vi" outputs="?:2050.?" />
+    <Node _name="Global Variable" uid="2185" uid_parent="145" element="?" target="Glo_»´æ÷±‰¡ø.vi" inputs="?:2050.?" />
+    <Tunnel _id="Out1" uid="190" uid_parent="145" outputs="value:190.value" inputs="value:1415.value" />
+    <Tunnel _id="Out2" uid="548" uid_parent="145" outputs="value:548.value" inputs="value:396.value" />
+  </Structure>
+  <!-- vi2aixml: signal 2166 touches an unread terminal -->
+</VI>

@@ -1,0 +1,11 @@
+<VI _name="表格颜色.vi" description="">
+  <Constant _name="ªÓ∂Øµ•‘™∏Ò\3AªÓ∂Øµ•‘™∏Ò" type="cluster{int32.Row,int32.Column}" uid="74" uid_parent="root" value="[0,-2]" outputs="value:74.value" />
+  <Constant type="uint32" uid="132" uid_parent="root" value="11121611" outputs="value:132.value" />
+  <Constant type="uint32" uid="142" uid_parent="root" value="16448250" outputs="value:142.value" />
+  <Control _name="≤º∂˚" type="bool" uid="168" uid_parent="root" value="false" conIdx="7" connection="recommended" outputs="value:168.value" />
+  <Control _name=" ˝÷µ" type="int32" uid="189" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:189.value" />
+  <Control _name="Table ‰»Î" type="ref{LV.Table}{array.2{string}}" uid="211" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:211.value" />
+  <Node _name="Property Node" uid="43" uid_parent="root" fields="write+Active Cell\3AActive Cell,write+Active Cell\3ACell Background Color" type="{LV.Table}" inputs="reference:211.value,Active Cell\3AActive Cell:119.output cluster,Active Cell\3ACell Background Color:149.s? t\3Af" />
+  <Node _name="Bundle By Name" uid="119" uid_parent="root" fields="Row" inputs="input cluster:74.value,Row:189.value" outputs="output cluster:119.output cluster" />
+  <Node _name="Select" uid="149" uid_parent="root" inputs="f:142.value,s:168.value,t:132.value" outputs="s? t\3Af:149.s? t\3Af" />
+</VI>

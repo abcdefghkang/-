@@ -1,0 +1,170 @@
+<VI _name="Write log.vi" description="">
+  <Control _name="write to Log" type="string" uid="189" uid_parent="root" value="" conIdx="11" connection="required" outputs="value:189.value" />
+  <Structure _name="While Loop" uid="2454" uid_parent="root" count="">
+    <Structure _name="Case Structure" uid="2256" uid_parent="2454" selectin="738.value">
+      <Tunnel _id="In1" uid="2315" uid_parent="2256" inputs="value:1296.value" />
+      <Tunnel _id="In2" uid="1818" uid_parent="2256" inputs="value:1602.value" />
+      <Tunnel _id="In3" uid="724" uid_parent="2256" inputs="value:750.value" />
+      <CaseFrame selector="False" uid="1162" uid_parent="2256" selectout="">
+        <Tunnel _id="In1" uid="1183" uid_parent="1162" outputs="value:1183.value" />
+        <Tunnel _id="Out1" uid="1123" uid_parent="1162" inputs="value:935.value" />
+        <Tunnel _id="Out2" uid="2162" uid_parent="1162" inputs="value:905.value" />
+        <Tunnel _id="Out3" uid="500" uid_parent="1162" inputs="value:713.value" />
+        <Tunnel _id="Out4" uid="1204" uid_parent="1162" inputs="value:1806.value" />
+        <Tunnel _id="In2" uid="1806" uid_parent="1162" outputs="value:1806.value" />
+        <Tunnel _id="Out5" uid="1748" uid_parent="1162" inputs="value:1775.value" />
+        <Tunnel _id="In3" uid="713" uid_parent="1162" outputs="value:713.value" />
+        <Constant type="bool" uid="905" uid_parent="1162" value="true" outputs="value:905.value" />
+        <Constant type="bool" uid="1775" uid_parent="1162" value="false" outputs="value:1775.value" />
+        <Node _name="Not Equal?" uid="610" uid_parent="1162" inputs="y:1183.value,x:713.value" outputs="x != y?:610.x != y?" />
+        <Structure _name="Case Structure" uid="828" uid_parent="1162" selectin="610.x != y?">
+          <Tunnel _id="In1" uid="964" uid_parent="828" inputs="value:1806.value" />
+          <Tunnel _id="In2" uid="1043" uid_parent="828" inputs="value:713.value" />
+          <CaseFrame selector="False" uid="845" uid_parent="828" selectout="">
+            <Tunnel _id="Out1" uid="933" uid_parent="845" inputs="value:814.value" />
+            <Tunnel _id="In1" uid="961" uid_parent="845" />
+            <Tunnel _id="In2" uid="1026" uid_parent="845" />
+            <Constant _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="814" uid_parent="845" value="[false,0,]" outputs="value:814.value" />
+          </CaseFrame>
+          <CaseFrame selector="True" uid="868" uid_parent="828" selectout="">
+            <Tunnel _id="Out1" uid="934" uid_parent="868" inputs="value:951.error out" />
+            <Tunnel _id="In1" uid="962" uid_parent="868" outputs="value:962.value" />
+            <Tunnel _id="In2" uid="1037" uid_parent="868" outputs="value:1037.value" />
+            <FixedConst _name="TAB" uid="3062" uid_parent="868" outputs="value:3062.value" />
+            <FixedConst _name="EOL" uid="748" uid_parent="868" outputs="value:748.value" />
+            <Constant _name="≤Ÿ◊˜(0\3Aopen)" type="uint16{open,replace,create,open or create,replace or create,replace or create with confirmation}" uid="1318" uid_parent="868" value="3" outputs="value:1318.value" />
+            <Constant _name=" ±º‰∏Ò Ω◊÷∑˚¥Æ(%c)" type="string" uid="993" uid_parent="868" value="%H:%M:%S%1u" outputs="value:993.value" />
+            <Control _name="±Íº« ‘—È ±º‰" type="double" uid="932" uid_parent="868" value="-1" conIdx="7" connection="recommended" outputs="value:932.value" />
+            <Constant _name=" ±º‰∏Ò Ω◊÷∑˚¥Æ(%c)" type="string" uid="1961" uid_parent="868" value="%H:%M:%S%1u" outputs="value:1961.value" />
+            <Constant _name="f" type="string" uid="2249" uid_parent="868" value="" outputs="value:2249.value" />
+            <Constant _name="UTC∏Ò Ω" type="bool" uid="757" uid_parent="868" value="true" outputs="value:757.value" />
+            <Node _name="Concatenate Strings" uid="233" uid_parent="868" inputs="string:755.date/time string,string:3062.value,string:1037.value,string:2171.s? t\3Af,string:748.value" outputs="concatenated string:233.concatenated string" />
+            <Node _name="Write to Text File" uid="951" uid_parent="868" outputs="error out:951.error out" inputs="error in:337.?parmout,text:233.concatenated string,file (use dialog):337.?parm3" />
+            <Node _name="?primResID 8073" uid="337" uid_parent="868" inputs="?parm4:325.error out,?parm6:325.size (in bytes),?parm7:325.refnum out" outputs="?parmout:337.?parmout,?parm3:337.?parm3" />
+            <Node _name="Get File Size" uid="325" uid_parent="868" inputs="error in:326.error out,file:326.refnum out" outputs="error out:325.error out,size (in bytes):325.size (in bytes),refnum out:325.refnum out" />
+            <Node _name="Open/Create/Replace File" uid="326" uid_parent="868" inputs="operation (0\3Aopen):1318.value,file path (use dialog):962.value" outputs="error out:326.error out,refnum out:326.refnum out" />
+            <Node _name="Get Date/Time In Seconds" uid="179" uid_parent="868" outputs="seconds since 1Jan1904:179.seconds since 1Jan1904" />
+            <Node _name="Format Date/Time String" uid="755" uid_parent="868" outputs="date/time string:755.date/time string" inputs="seconds (now):179.seconds since 1Jan1904,time format string (%c):993.value" />
+            <Node _name="Format Date/Time String" uid="1898" uid_parent="868" inputs="UTC format:757.value,seconds (now):932.value,time format string (%c):1961.value" outputs="date/time string:1898.date/time string" />
+            <Node _name="Select" uid="2171" uid_parent="868" inputs="f:2249.value,s:214.x .and. y?,t:1898.date/time string" outputs="s? t\3Af:2171.s? t\3Af" />
+            <Node _name="Feedback Node" uid="693" uid_parent="868" inputs="next value:932.value" outputs="previous value:693.previous value" />
+            <Node _name="Not Equal?" uid="749" uid_parent="868" outputs="x != y?:749.x != y?" inputs="y:693.previous value,x:932.value" />
+            <Node _name="Greater Than 0?" uid="2653" uid_parent="868" outputs="x &gt; 0?:2653.x &gt; 0?" inputs="x:932.value" />
+            <Node _name="And" uid="214" uid_parent="868" outputs="x .and. y?:214.x .and. y?" inputs="y:2653.x &gt; 0?,x:749.x != y?" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="935" uid_parent="828" outputs="value:935.value" />
+        </Structure>
+      </CaseFrame>
+      <CaseFrame selector="True" uid="2270" uid_parent="2256" selectout="">
+        <Tunnel _id="In1" uid="2314" uid_parent="2270" />
+        <Tunnel _id="Out1" uid="1111" uid_parent="2270" inputs="value:891.value" />
+        <Tunnel _id="Out2" uid="2158" uid_parent="2270" inputs="value:822.value" />
+        <Tunnel _id="Out3" uid="496" uid_parent="2270" inputs="value:1877.s? t\3Af" />
+        <Tunnel _id="Out4" uid="1181" uid_parent="2270" inputs="value:1250.appended path" />
+        <Tunnel _id="In2" uid="1791" uid_parent="2270" />
+        <Tunnel _id="Out5" uid="1753" uid_parent="2270" inputs="value:770.value" />
+        <Tunnel _id="In3" uid="717" uid_parent="2270" outputs="value:717.value" />
+        <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="615" uid_parent="2270" value="ÊÔÑéÈÕÖ¾" outputs="value:615.value" />
+        <Constant _name="ÃÊªª»´≤ø£ø(F)" type="bool" uid="1145" uid_parent="2270" value="true" outputs="value:1145.value" />
+        <Constant _name="À—À˜◊÷∑˚¥Æ" type="string" uid="1155" uid_parent="2270" value="/" outputs="value:1155.value" />
+        <Constant _name="ÃÊªª◊÷∑˚¥Æ(&quot;&quot;)" type="string" uid="1167" uid_parent="2270" value="_" outputs="value:1167.value" />
+        <Constant _name="◊÷∑˚¥Æ" type="string" uid="1438" uid_parent="2270" value=".log" outputs="value:1438.value" />
+        <Constant type="bool" uid="822" uid_parent="2270" value="false" outputs="value:822.value" />
+        <Constant type="string" uid="404" uid_parent="2270" value="½¨Á¢ÈÕÖ¾ÎÄ¼þ" outputs="value:404.value" />
+        <Constant type="bool" uid="770" uid_parent="2270" value="false" outputs="value:770.value" />
+        <Constant _name="–Ë“™√Î£ø(F)" type="bool" uid="1095" uid_parent="2270" value="true" outputs="value:1095.value" />
+        <Node _name="Build Path" uid="574" uid_parent="2270" inputs="name or relative path:615.value,base path:1488.value" outputs="appended path:574.appended path" />
+        <Node _name="File/Directory Info" uid="650" uid_parent="2270" inputs="path:574.appended path" outputs="error out:650.error out" />
+        <Structure _name="Case Structure" uid="708" uid_parent="2270" selectin="650.error out">
+          <Tunnel _id="In1" uid="779" uid_parent="708" inputs="value:574.appended path" />
+          <CaseFrame selector="No Error" uid="722" uid_parent="708" selectout="722.value">
+            <Tunnel _id="Out1" uid="760" uid_parent="722" inputs="value:777.value" />
+            <Tunnel _id="In1" uid="777" uid_parent="722" outputs="value:777.value" />
+            <Tunnel _id="Out2" uid="883" uid_parent="722" inputs="value:722.value" />
+          </CaseFrame>
+          <CaseFrame selector="Error" uid="716" uid_parent="708" selectout="716.value">
+            <Tunnel _id="Out1" uid="764" uid_parent="716" inputs="value:780.created path" />
+            <Tunnel _id="In1" uid="778" uid_parent="716" outputs="value:778.value" />
+            <Tunnel _id="Out2" uid="887" uid_parent="716" inputs="value:780.error out" />
+            <Node _name="Create Folder" uid="780" uid_parent="716" outputs="error out:780.error out,created path:780.created path" inputs="error in:834.error out,path (use dialog):778.value" />
+            <Call uid="834" uid_parent="716" target="Clear Errors.vi" outputs="error out:834.error out,specific error cleared?:" inputs="error in (no error):716.value,specific error code to clear (0\3A all):" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="768" uid_parent="708" outputs="value:768.value" />
+          <Tunnel _id="Out2" uid="891" uid_parent="708" outputs="value:891.value" />
+        </Structure>
+        <Node _name="Search and Replace String" uid="1104" uid_parent="2270" inputs="input string:1003.date string,replace all?:1145.value,search string:1155.value,replace string:1167.value" outputs="result string:1104.result string" />
+        <Node _name="Build Path" uid="1250" uid_parent="2270" outputs="appended path:1250.appended path" inputs="name or relative path:692.concatenated string,base path:768.value" />
+        <Node _name="Concatenate Strings" uid="692" uid_parent="2270" outputs="concatenated string:692.concatenated string" inputs="string:1104.result string,string:1438.value" />
+        <Node _name="Diagram Disable Structure" uid="1178" uid_parent="2270">
+          <Diagram selector=" Disabled " uid="1423" uid_parent="1178">
+            <Tunnel _id="Out1" uid="1486" uid_parent="1423" inputs="value:2632.value" />
+            <Node _name="Property Node" uid="2566" uid_parent="1423" fields="read+Application\3AKind" type="{LV.Application}" outputs="error out:2566.error out,Application\3AKind:2566.Application\3AKind" />
+            <Structure _name="Case Structure" uid="2602" uid_parent="1423" selectin="2566.Application\3AKind">
+              <Tunnel _id="In1" uid="2612" uid_parent="2602" inputs="value:2566.error out" />
+              <Tunnel _id="In2" uid="2626" uid_parent="2602" inputs="value:2830.path" />
+              <CaseFrame selector="&quot;invalid app kind&quot;\2C Default" uid="2640" uid_parent="2602" selectout="">
+                <Tunnel _id="In1" uid="2616" uid_parent="2640" />
+                <Tunnel _id="In2" uid="2629" uid_parent="2640" outputs="value:2629.value" />
+                <Tunnel _id="Out1" uid="2635" uid_parent="2640" inputs="value:2678.stripped path" />
+                <Node _name="Strip Path" uid="2658" uid_parent="2640" outputs="stripped path:2658.stripped path" inputs="path:2629.value" />
+                <Node _name="Strip Path" uid="2678" uid_parent="2640" inputs="path:2658.stripped path" outputs="stripped path:2678.stripped path" />
+              </CaseFrame>
+              <CaseFrame selector="&quot;Development System&quot;" uid="2704" uid_parent="2602" selectout="">
+                <Tunnel _id="In1" uid="2617" uid_parent="2704" />
+                <Tunnel _id="In2" uid="2630" uid_parent="2704" outputs="value:2630.value" />
+                <Tunnel _id="Out1" uid="2636" uid_parent="2704" inputs="value:2757.appended path" />
+                <Constant _name="√˚≥∆ªÚœ‡∂‘¬∑æ∂" type="string" uid="2713" uid_parent="2704" value="Ó¦ÓÃ³ÌÐò" outputs="value:2713.value" />
+                <Node _name="Strip Path" uid="2723" uid_parent="2704" outputs="stripped path:2723.stripped path" inputs="path:2630.value" />
+                <Node _name="Strip Path" uid="2735" uid_parent="2704" inputs="path:2723.stripped path" outputs="stripped path:2735.stripped path" />
+                <Node _name="Strip Path" uid="2746" uid_parent="2704" outputs="stripped path:2746.stripped path" inputs="path:2735.stripped path" />
+                <Node _name="Build Path" uid="2757" uid_parent="2704" inputs="name or relative path:2713.value,base path:2746.stripped path" outputs="appended path:2757.appended path" />
+              </CaseFrame>
+              <CaseFrame selector="&quot;Run Time System&quot;" uid="2789" uid_parent="2602" selectout="">
+                <Tunnel _id="In1" uid="2618" uid_parent="2789" />
+                <Tunnel _id="In2" uid="2631" uid_parent="2789" outputs="value:2631.value" />
+                <Tunnel _id="Out1" uid="2637" uid_parent="2789" inputs="value:1020.stripped path" />
+                <Node _name="Strip Path" uid="2795" uid_parent="2789" outputs="stripped path:2795.stripped path" inputs="path:2631.value" />
+                <Node _name="Strip Path" uid="2806" uid_parent="2789" outputs="stripped path:2806.stripped path" inputs="path:2795.stripped path" />
+                <Node _name="Strip Path" uid="1020" uid_parent="2789" inputs="path:2806.stripped path" outputs="stripped path:1020.stripped path" />
+              </CaseFrame>
+              <Tunnel _id="Out1" uid="2632" uid_parent="2602" outputs="value:2632.value" />
+            </Structure>
+            <Node _name="Current VI's Path" uid="2830" uid_parent="1423" outputs="path:2830.path" />
+          </Diagram>
+          <Diagram selector=" Enabled " uid="1465" uid_parent="1178">
+            <Tunnel _id="Out1" uid="1487" uid_parent="1465" inputs="value:1310.value" />
+            <Constant type="path" uid="1310" uid_parent="1465" value="F:\\" outputs="value:1310.value" />
+          </Diagram>
+          <Tunnel _id="Out1" uid="1488" uid_parent="1178" outputs="value:1488.value" />
+        </Node>
+        <Node _name="Empty String/Path?" uid="59" uid_parent="2270" inputs="string/path:717.value" outputs="empty?:59.empty?" />
+        <Node _name="Select" uid="1877" uid_parent="2270" inputs="f:717.value,s:59.empty?,t:404.value" outputs="s? t\3Af:1877.s? t\3Af" />
+        <Node _name="Get Date/Time String" uid="1003" uid_parent="2270" outputs="date string:1003.date string" inputs="want seconds? (F):1095.value,seconds (now):1087.seconds since 1Jan1904" />
+        <Node _name="Get Date/Time In Seconds" uid="1087" uid_parent="2270" outputs="seconds since 1Jan1904:1087.seconds since 1Jan1904" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="1146" uid_parent="2256" outputs="value:1146.value" />
+      <Tunnel _id="Out2" uid="2170" uid_parent="2256" outputs="value:2170.value" />
+      <Tunnel _id="Out3" uid="508" uid_parent="2256" outputs="value:508.value" />
+      <Tunnel _id="Out4" uid="1214" uid_parent="2256" outputs="value:1214.value" />
+      <Tunnel _id="Out5" uid="1757" uid_parent="2256" outputs="value:1757.value" />
+    </Structure>
+    <Tunnel _id="Out1" uid="1085" uid_parent="2454" outputs="value:1085.value" inputs="value:1146.value" />
+    <Tunnel _id="In1" uid="750" uid_parent="2454" inputs="value:189.value" outputs="value:750.value" />
+    <ShiftReg uid="1265" uid_parent="2454">
+      <Left uid="1296" uid_parent="1265" outputs="value:1296.value" />
+      <Right uid="1300" uid_parent="1265" inputs="value:508.value" />
+    </ShiftReg>
+    <ShiftReg uid="704" uid_parent="2454">
+      <Left uid="1602" uid_parent="704" outputs="value:1602.value" />
+      <Right uid="1607" uid_parent="704" inputs="value:1214.value" />
+    </ShiftReg>
+    <ShiftReg uid="376" uid_parent="2454">
+      <Left uid="738" uid_parent="376" inputs="value:486.First Call?\3A T/F" outputs="value:738.value" />
+      <Right uid="1634" uid_parent="376" inputs="value:1757.value" />
+    </ShiftReg>
+    <Condition uid="3180" uid_parent="2454" value="stop" inputs="value:2170.value" />
+  </Structure>
+  <Call uid="333" uid_parent="root" target="Clear Errors.vi" inputs="error in (no error):1085.value,specific error code to clear (0\3A all):" outputs="error out:,specific error cleared?:" />
+  <Node _name="First Call?" uid="486" uid_parent="root" outputs="First Call?\3A T/F:486.First Call?\3A T/F" />
+  <!-- vi2aixml: primitive primResID 8073 has no name in the table -->
+</VI>

@@ -1,0 +1,44 @@
+<VI _name="Lv2g Device Type DB buffer.vi" description="">
+  <Indicator _name="≤‚ ‘◊ ‘¥" type="cluster{array{string.◊÷∑˚¥Æ}.–Ú∫≈,array{string.◊÷∑˚¥Æ}.…Ë±∏√˚≥∆,array{string.◊÷∑˚¥Æ}.Page Lable,array{string.◊÷∑˚¥Æ}.Position Left(str),array{string.◊÷∑˚¥Æ}.Position Top(str),array{cluster{int32.Left,int32.Top}.Position}.Position}" uid="11170" uid_parent="root" value="[[],[],[],[],[],[]]" conIdx="4" connection="recommended" inputs="value:591.value" />
+  <Structure _name="While Loop" uid="43" uid_parent="root" count="">
+    <Structure _name="Case Structure" uid="519" uid_parent="43" selectin="3014.First Call?\3A T/F">
+      <Tunnel _id="In1" uid="2846" uid_parent="519" inputs="value:594.value" />
+      <CaseFrame selector="False" uid="2489" uid_parent="519" selectout="">
+        <Tunnel _id="In1" uid="2845" uid_parent="2489" outputs="value:2845.value" />
+        <Tunnel _id="Out1" uid="3762" uid_parent="2489" />
+        <Tunnel _id="Out2" uid="970" uid_parent="2489" inputs="value:2845.value" />
+      </CaseFrame>
+      <CaseFrame selector="True" uid="2483" uid_parent="519" selectout="">
+        <Tunnel _id="In1" uid="2844" uid_parent="2483" />
+        <Tunnel _id="Out1" uid="3759" uid_parent="2483" inputs="value:562.value" />
+        <Tunnel _id="Out2" uid="978" uid_parent="2483" inputs="value:7769.output cluster" />
+        <Constant _name="√¸¡Ó”Ôæ‰" type="string" uid="1208" uid_parent="2483" value="Select * from [01 Device Type\5D" outputs="value:1208.value" />
+        <Constant type="bool" uid="562" uid_parent="2483" value="true" outputs="value:562.value" />
+        <Constant _name="◊™÷√(F)" type="bool" uid="1774" uid_parent="2483" value="true" outputs="value:1774.value" />
+        <Constant _name="Acton" type="uint16{&lt;Open&gt;,&lt;Select&gt;,&lt;Update&gt;,&lt;Close&gt;}" uid="5877" uid_parent="2483" value="1" outputs="value:5877.value" />
+        <Constant _name="≤‚ ‘◊ ‘¥" type="cluster{array{string.◊÷∑˚¥Æ}.–Ú∫≈,array{string.◊÷∑˚¥Æ}.…Ë±∏√˚≥∆,array{string.◊÷∑˚¥Æ}.Page Lable,array{string.◊÷∑˚¥Æ}.Position Left(str),array{string.◊÷∑˚¥Æ}.Position Top(str),array{cluster{int32.Left,int32.Top}.Position}.Position}" uid="1650" uid_parent="2483" value="[[],[],[],[],[],[]]" outputs="value:1650.value" />
+        <Constant _name="Position" type="cluster{int32.Left,int32.Top}" uid="375" uid_parent="2483" value="[10,30]" outputs="value:375.value" />
+        <Call uid="1089" uid_parent="2483" target="Action Database(Dev).vi" inputs="√¸¡Ó”Ôæ‰:1208.value,◊™÷√(F):1774.value,?:5877.value, ˝æ›ø‚¿‡–Õ:,√‹¬Î:" outputs="À˜“˝ ˝æ›:1089.À˜“˝ ˝æ›,error out:" />
+        <Node _name="Index Array" uid="3267" uid_parent="2483" dimensions="2" outputs="element:3267.element3,element:3267.element4,element:3267.element5,element:3267.element2,element:3267.element" inputs="array:1089.À˜“˝ ˝æ›,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):" />
+        <Node _name="Bundle By Name" uid="7769" uid_parent="2483" fields="–Ú∫≈,…Ë±∏√˚≥∆,Page Lable,Position Left(str),Position Top(str),Position" inputs="input cluster:1650.value,–Ú∫≈:3267.element3,…Ë±∏√˚≥∆:3267.element4,Page Lable:3267.element5,Position Left(str):3267.element2,Position Top(str):3267.element,Position:938.value" outputs="output cluster:7769.output cluster" />
+        <Call uid="12014" uid_parent="2483" target="Str Array To I32 Array.vi" outputs="I32Array:12014.I32Array" inputs="StringArray:3267.element2,∏Ò Ω◊÷∑˚¥Æ:" />
+        <Call uid="12116" uid_parent="2483" target="Str Array To I32 Array.vi" outputs="I32Array:12116.I32Array" inputs="StringArray:3267.element,∏Ò Ω◊÷∑˚¥Æ:" />
+        <Structure _name="For Loop" uid="6156" uid_parent="2483" count="" maxin="" maxout="">
+          <Node _name="Bundle By Name" uid="840" uid_parent="6156" fields="Left,Top" outputs="output cluster:840.output cluster" inputs="input cluster:828.value,Left:12427.value,Top:12500.value" />
+          <Tunnel _id="In1" uid="12427" uid_parent="6156" mode="index" inputs="value:12014.I32Array" outputs="value:12427.value" />
+          <Tunnel _id="In2" uid="12500" uid_parent="6156" mode="index" inputs="value:12116.I32Array" outputs="value:12500.value" />
+          <Tunnel _id="In3" uid="828" uid_parent="6156" mode="index" inputs="value:375.value" outputs="value:828.value" />
+          <Tunnel _id="Out1" uid="938" uid_parent="6156" mode="index" outputs="value:938.value" inputs="value:840.output cluster" />
+        </Structure>
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="3766" uid_parent="519" cond="true" outputs="value:3766.value" />
+      <Tunnel _id="Out2" uid="996" uid_parent="519" outputs="value:996.value" />
+    </Structure>
+    <Node _name="First Call?" uid="3014" uid_parent="43" outputs="First Call?\3A T/F:3014.First Call?\3A T/F" />
+    <ShiftReg uid="589" uid_parent="43">
+      <Left uid="594" uid_parent="589" outputs="value:594.value" />
+      <Right uid="591" uid_parent="589" outputs="value:591.value" inputs="value:996.value" />
+    </ShiftReg>
+    <Condition uid="64" uid_parent="43" inputs="value:3766.value" />
+  </Structure>
+</VI>

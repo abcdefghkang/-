@@ -1,0 +1,23 @@
+<VI _name="Obtain Unit.vi" description="">
+  <Indicator _name="Unit[1]" type="string" uid="132" uid_parent="root" value="" conIdx="15" connection="recommended" inputs="value:60.value" />
+  <Indicator _name="Unit[0]" type="string" uid="147" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:55.value" />
+  <Control _name="Unit" type="string" uid="162" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:162.value" />
+  <Control _name="Signal Type" type="uint16{AI,DI,AO,DO,SysMath,Other}" uid="177" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:177.value" />
+  <Structure _name="Case Structure" uid="43" uid_parent="root" selectin="177.value">
+    <Tunnel _id="In1" uid="50" uid_parent="43" inputs="value:162.value" />
+    <CaseFrame selector="&quot;AI&quot;\2C Default" uid="67" uid_parent="43" selectout="">
+      <Tunnel _id="In1" uid="53" uid_parent="67" outputs="value:53.value" />
+      <Tunnel _id="Out1" uid="58" uid_parent="67" inputs="value:53.value" />
+      <Tunnel _id="Out2" uid="63" uid_parent="67" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;DI&quot;\2C &quot;DO&quot;" uid="76" uid_parent="43" selectout="">
+      <Tunnel _id="In1" uid="54" uid_parent="76" outputs="value:54.value" />
+      <Tunnel _id="Out1" uid="59" uid_parent="76" inputs="value:94.before substring" />
+      <Tunnel _id="Out2" uid="64" uid_parent="76" inputs="value:94.after substring" />
+      <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="85" uid_parent="76" value="/" outputs="value:85.value" />
+      <Node _name="Match Pattern" uid="94" uid_parent="76" outputs="before substring:94.before substring,after substring:94.after substring" inputs="string:54.value,regular expression:85.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="55" uid_parent="43" outputs="value:55.value" />
+    <Tunnel _id="Out2" uid="60" uid_parent="43" cond="true" outputs="value:60.value" />
+  </Structure>
+</VI>

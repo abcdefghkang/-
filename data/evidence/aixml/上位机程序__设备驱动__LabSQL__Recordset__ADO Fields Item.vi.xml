@@ -1,0 +1,9 @@
+<VI _name="ADO Fields Item.vi" description="">
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="6" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:6.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="10" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:272.error out" />
+  <Control _name="Fields In" type="ref{ActiveX}" uid="58" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:58.value" />
+  <Indicator _name="Fields Out" type="ref{ActiveX}" uid="67" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:272.reference out" />
+  <Indicator _name="Item Out" type="ref{ActiveX}" uid="73" uid_parent="root" value="" conIdx="2" connection="recommended" inputs="value:272.Item" />
+  <Control _name="Index" type="int32" uid="80" uid_parent="root" value="0" conIdx="10" connection="recommended" outputs="value:80.value" />
+  <Node _name="Invoke Node" uid="272" uid_parent="root" target="Item" type="{ActiveX}" inputs="reference:58.value,error in (no error):6.value,Index:80.value" outputs="reference out:272.reference out,error out:272.error out,Item:272.Item" />
+</VI>

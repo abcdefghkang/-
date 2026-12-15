@@ -1,0 +1,58 @@
+<VI _name="03.LV2G TCP Connections(Acq).vi" description="±£¥Ê÷¡Data Server.viµƒ√ø∏ˆTCP¡¨Ω”µƒπ¶ƒ‹»´æ÷±‰¡øΩ´…˙≥…“˝”√æ‰±˙ ˝◊È°£\0A\0A&lt;B&gt;◊¢£∫&lt;/B&gt;”√”⁄Data &amp; Time Server.viµƒ◊”VI±ÿ–ÎŒª”⁄TCPø‚÷–°£">
+  <Indicator _name=" ˝◊È" type="?Array.Refnum.TCPNetConn" uid="1543" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:95.value" />
+  <Control _name="Action" type="uint16{ªÒ»°‘™Àÿ,»Îºƒ¥Ê∆˜,≥ˆºƒ¥Ê∆˜}" uid="732" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:732.value" />
+  <Structure _name="While Loop" uid="273" uid_parent="root" count="">
+    <Structure _name="Case Structure" uid="266" uid_parent="273" selectin="871.First Call?\3A T/F">
+      <Tunnel _id="In1" uid="918" uid_parent="266" inputs="value:93.value" />
+      <Tunnel _id="In2" uid="1538" uid_parent="266" inputs="value:1552.value" />
+      <CaseFrame selector="False" uid="885" uid_parent="266" selectout="">
+        <Tunnel _id="Out1" uid="905" uid_parent="885" inputs="value:133.value" />
+        <Tunnel _id="In1" uid="917" uid_parent="885" outputs="value:917.value" />
+        <Tunnel _id="In2" uid="1531" uid_parent="885" outputs="value:1531.value" />
+        <Tunnel _id="Out2" uid="148" uid_parent="885" />
+        <Structure _name="Case Structure" uid="61" uid_parent="885" selectin="1531.value">
+          <Tunnel _id="In1" uid="143" uid_parent="61" inputs="value:917.value" />
+          <CaseFrame selector="&quot;ªÒ»°‘™Àÿ&quot;\2C Default" uid="116" uid_parent="61" selectout="">
+            <Tunnel _id="Out1" uid="132" uid_parent="116" inputs="value:142.value" />
+            <Tunnel _id="In1" uid="142" uid_parent="116" outputs="value:142.value" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;»Îºƒ¥Ê∆˜&quot;" uid="113" uid_parent="61" selectout="">
+            <Tunnel _id="Out1" uid="131" uid_parent="113" inputs="value:99.appended array" />
+            <Tunnel _id="In1" uid="140" uid_parent="113" outputs="value:140.value" />
+            <Control _name="new value" type="?Refnum.TCPNetConn" uid="21" uid_parent="113" value="" conIdx="0" connection="recommended" outputs="value:21.value" />
+            <Node _name="Build Array" uid="99" uid_parent="113" inputs="array:140.value,array:21.value" outputs="appended array:99.appended array" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;≥ˆºƒ¥Ê∆˜&quot;" uid="1751" uid_parent="61" selectout="">
+            <Tunnel _id="Out1" uid="1758" uid_parent="1751" inputs="value:1768.array w/ subset deleted" />
+            <Tunnel _id="In1" uid="1761" uid_parent="1751" outputs="value:1761.value" />
+            <Constant _name="≥§∂»" type="int32" uid="331" uid_parent="1751" value="1" outputs="value:331.value" />
+            <Node _name="Delete From Array" uid="1768" uid_parent="1751" inputs="array:1761.value,length:331.value,index:680.index of element" outputs="array w/ subset deleted:1768.array w/ subset deleted" />
+            <Node _name="Local Variable" uid="633" uid_parent="1751" element="new value" outputs="new value:633.new value" />
+            <Node _name="Search 1D Array" uid="680" uid_parent="1751" inputs="element:633.new value,1D array:1761.value" outputs="index of element:680.index of element" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="133" uid_parent="61" outputs="value:133.value" />
+        </Structure>
+      </CaseFrame>
+      <CaseFrame selector="True" uid="879" uid_parent="266" selectout="">
+        <Tunnel _id="Out1" uid="904" uid_parent="879" inputs="value:934.value" />
+        <Tunnel _id="In1" uid="916" uid_parent="879" />
+        <Tunnel _id="In2" uid="1534" uid_parent="879" />
+        <Tunnel _id="Out2" uid="153" uid_parent="879" inputs="value:254.value" />
+        <Constant type="?Array.Refnum.TCPNetConn" uid="934" uid_parent="879" value="" outputs="value:934.value" />
+        <Constant type="bool" uid="254" uid_parent="879" value="true" outputs="value:254.value" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="906" uid_parent="266" outputs="value:906.value" />
+      <Tunnel _id="Out2" uid="160" uid_parent="266" cond="true" outputs="value:160.value" />
+    </Structure>
+    <Node _name="First Call?" uid="871" uid_parent="273" outputs="First Call?\3A T/F:871.First Call?\3A T/F" />
+    <Tunnel _id="In1" uid="1552" uid_parent="273" inputs="value:732.value" outputs="value:1552.value" />
+    <ShiftReg uid="88" uid_parent="273">
+      <Left uid="93" uid_parent="88" outputs="value:93.value" />
+      <Right uid="95" uid_parent="88" outputs="value:95.value" inputs="value:906.value" />
+    </ShiftReg>
+    <Condition uid="79" uid_parent="273" inputs="value:160.value" />
+  </Structure>
+  <!-- vi2aixml: front-panel indArr '\xa0˝◊È': type Array.Refnum.TCPNetConn not mapped -->
+  <!-- vi2aixml: front-panel stdRefNum 'new value': type Refnum.TCPNetConn not mapped -->
+  <!-- vi2aixml: constant 934: value of type Array.Refnum.TCPNetConn not decoded -->
+</VI>

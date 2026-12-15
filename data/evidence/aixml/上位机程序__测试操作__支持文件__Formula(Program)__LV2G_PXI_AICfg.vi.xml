@@ -1,0 +1,89 @@
+<VI _name="LV2G_PXI_AICfg.vi" description="">
+  <Indicator _name="AICfg" type="cluster{array{string.String}.–≈∫≈ID,array{string.String}.–≈∫≈√˚≥∆,array{string.String}.µ•Œª,array{string.String}.∞Âø®∫≈_Str,array{int32.String}.∞Âø®∫≈_I32,array{string.String}.Õ®µ¿∫≈_Str,array{int32.String}.Õ®µ¿∫≈_I32,array{string.String}.AIMax_Str,array{double.String}.AIMax_f64,array{string.String}.AIMin_Str,array{double.String}.AIMin_f64,array{string.String}.¥´∏–∆˜Max_Str,array{double.String}.¥´∏–∆˜Max_f64,array{string.String}.¥´∏–∆˜Min_Str,array{double.String}.¥´∏–∆˜Min_f64,array{string.String}.–£◊ºK_Str,array{double.String}.–£◊ºK_f64,array{string.String}.–£◊ºB_Str,array{double.String}.–£◊ºB_f64,array{string.String}.≤Œ ˝√˚,array{string.String}.π´ Ω,array{double.String}.Gk,array{double.String}.Gb,array{double.String}.Kk,array{double.String}.Bb}" uid="6651" uid_parent="root" value="[[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]" conIdx="4" connection="recommended" inputs="value:1388.value" />
+  <Control _name="Action" type="uint16{&lt;Œﬁ&gt;,&lt;∏¸–¬÷µ&gt;}" uid="8939" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:8939.value" />
+  <Structure _name="While Loop" uid="758" uid_parent="root" count="">
+    <Structure _name="Case Structure" uid="151" uid_parent="758" selectin="1519.First Call?\3A T/F">
+      <Tunnel _id="In1" uid="1492" uid_parent="151" inputs="value:1367.value" />
+      <Tunnel _id="In2" uid="8899" uid_parent="151" inputs="value:8913.value" />
+      <CaseFrame selector="False" uid="218" uid_parent="151" selectout="">
+        <Tunnel _id="Out1" uid="1340" uid_parent="218" inputs="value:9175.value" />
+        <Tunnel _id="In1" uid="1446" uid_parent="218" outputs="value:1446.value" />
+        <Tunnel _id="Out2" uid="1993" uid_parent="218" />
+        <Tunnel _id="In2" uid="8892" uid_parent="218" outputs="value:8892.value" />
+        <Structure _name="Case Structure" uid="8812" uid_parent="218" selectin="8892.value">
+          <Tunnel _id="In1" uid="9128" uid_parent="8812" inputs="value:1446.value" />
+          <CaseFrame selector="&quot;&lt;Œﬁ&gt;&quot;\2C Default" uid="8820" uid_parent="8812" selectout="">
+            <Tunnel _id="In1" uid="9120" uid_parent="8820" outputs="value:9120.value" />
+            <Tunnel _id="Out1" uid="9167" uid_parent="8820" inputs="value:9120.value" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;&lt;∏¸–¬÷µ&gt;&quot;" uid="8826" uid_parent="8812" selectout="">
+            <Tunnel _id="In1" uid="9124" uid_parent="8826" />
+            <Tunnel _id="Out1" uid="9171" uid_parent="8826" inputs="value:2999.output cluster" />
+            <Constant _name="delimiter (\\t)" type="string" uid="2746" uid_parent="8826" value="\2C" outputs="value:2746.value" />
+            <Constant _name="number of rows (all\3A-1)" type="int32" uid="2758" uid_parent="8826" value="-1" outputs="value:2758.value" />
+            <Constant _name="≥§∂»" type="int32" uid="2846" uid_parent="8826" value="1" outputs="value:2846.value" />
+            <Constant _name="À˜“˝ (––)" type="int32" uid="2858" uid_parent="8826" value="0" outputs="value:2858.value" />
+            <Constant _name="À˜“˝ (––)" type="int32" uid="3098" uid_parent="8826" value="6" outputs="value:3098.value" />
+            <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="3581" uid_parent="8826" value="%.3f" outputs="value:3581.value" />
+            <Constant _name="AICfg" type="cluster{array{string.String}.–≈∫≈ID,array{string.String}.–≈∫≈√˚≥∆,array{string.String}.µ•Œª,array{string.String}.∞Âø®∫≈_Str,array{int32.String}.∞Âø®∫≈_I32,array{string.String}.Õ®µ¿∫≈_Str,array{int32.String}.Õ®µ¿∫≈_I32,array{string.String}.AIMax_Str,array{double.String}.AIMax_f64,array{string.String}.AIMin_Str,array{double.String}.AIMin_f64,array{string.String}.¥´∏–∆˜Max_Str,array{double.String}.¥´∏–∆˜Max_f64,array{string.String}.¥´∏–∆˜Min_Str,array{double.String}.¥´∏–∆˜Min_f64,array{string.String}.–£◊ºK_Str,array{double.String}.–£◊ºK_f64,array{string.String}.–£◊ºB_Str,array{double.String}.–£◊ºB_f64,array{string.String}.≤Œ ˝√˚,array{string.String}.π´ Ω,array{double.String}.Gk,array{double.String}.Gb,array{double.String}.Kk,array{double.String}.Bb}" uid="3703" uid_parent="8826" value="[[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]" outputs="value:3703.value" />
+            <Constant _name="transpose (no\3AF)" type="bool" uid="1257" uid_parent="8826" value="true" outputs="value:1257.value" />
+            <Call uid="2773" uid_parent="8826" adapt="true" instance="Read From Spreadsheet File (string).vi" target="Read From Spreadsheet File.vi" inputs="delimiter (\5Ct):2746.value,transpose (no\3AF):1257.value,format (%s):,max characters/row  (no limit\3A0):,start of read offset (chars.\3A0):,number of rows (all\3A-1):2758.value,file path (dialog if empty):6586.ª˘¬∑æ∂" outputs="EOF?:,mark after read (chars.):,first row:,all rows:2773.all rows,new file path (Not A Path if cancelled):" />
+            <Node _name="Delete From Array" uid="2822" uid_parent="8826" inputs="array:2773.all rows,length:2846.value,index:2858.value" outputs="array w/ subset deleted:2822.array w/ subset deleted" />
+            <Node _name="Index Array" uid="2867" uid_parent="8826" dimensions="2" inputs="array:2822.array w/ subset deleted,index (row):3098.value,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):" outputs="element:2867.element6,element:2867.element5,element:2867.element4,element:2867.element3,element:2867.element2,element:2867.element" />
+            <Node _name="Bundle By Name" uid="2999" uid_parent="8826" fields="–£◊ºK_Str,–£◊ºK_f64,–£◊ºB_Str,–£◊ºB_f64,Gk,Gb,Kk,Bb" inputs="input cluster:3703.value,–£◊ºK_Str:2867.element2,–£◊ºK_f64:3473.I32Array,–£◊ºB_Str:2867.element,–£◊ºB_f64:3524.I32Array,Gk:3590.Gk,Gb:3590.Gb,Kk:3642.Kk,Bb:3642.Bb" outputs="output cluster:2999.output cluster" />
+            <Call uid="3221" uid_parent="8826" target="Str Array To DBL Array.vi" outputs="I32Array:3221.I32Array" inputs="StringArray:2867.element6,∏Ò Ω◊÷∑˚¥Æ:3581.value" />
+            <Call uid="3284" uid_parent="8826" target="Str Array To DBL Array.vi" outputs="I32Array:3284.I32Array" inputs="StringArray:2867.element5,∏Ò Ω◊÷∑˚¥Æ:3581.value" />
+            <Call uid="3335" uid_parent="8826" target="Str Array To DBL Array.vi" outputs="I32Array:3335.I32Array" inputs="StringArray:2867.element4,∏Ò Ω◊÷∑˚¥Æ:3581.value" />
+            <Call uid="3392" uid_parent="8826" target="Str Array To DBL Array.vi" outputs="I32Array:3392.I32Array" inputs="StringArray:2867.element3,∏Ò Ω◊÷∑˚¥Æ:3581.value" />
+            <Call uid="3473" uid_parent="8826" target="Str Array To DBL Array.vi" outputs="I32Array:3473.I32Array" inputs="StringArray:2867.element2,∏Ò Ω◊÷∑˚¥Æ:3581.value" />
+            <Call uid="3524" uid_parent="8826" target="Str Array To DBL Array.vi" outputs="I32Array:3524.I32Array" inputs="StringArray:2867.element,∏Ò Ω◊÷∑˚¥Æ:3581.value" />
+            <Call uid="3590" uid_parent="8826" target="Calculate Gk &amp; Gb.vi" outputs="Gk:3590.Gk,Gb:3590.Gb" inputs="AImax:3221.I32Array,AImin:3284.I32Array,SImax:,SImin:3335.I32Array,Signal Type:3392.I32Array" />
+            <Call uid="3642" uid_parent="8826" target="Calulate Kk &amp; Bb.vi" outputs="Kk:3642.Kk,Bb:3642.Bb" inputs="Gk:3590.Gk,Gb:3590.Gb,Jk:3473.I32Array,Jb:3524.I32Array" />
+            <Node _name="Local Variable" uid="6586" uid_parent="8826" element="ª˘¬∑æ∂" outputs="ª˘¬∑æ∂:6586.ª˘¬∑æ∂" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="9175" uid_parent="8812" outputs="value:9175.value" />
+        </Structure>
+      </CaseFrame>
+      <CaseFrame selector="True" uid="366" uid_parent="151" selectout="">
+        <Tunnel _id="Out1" uid="1344" uid_parent="366" inputs="value:62.output cluster" />
+        <Tunnel _id="In1" uid="1459" uid_parent="366" />
+        <Tunnel _id="Out2" uid="1997" uid_parent="366" inputs="value:2005.value" />
+        <Tunnel _id="In2" uid="8895" uid_parent="366" />
+        <Constant _name="delimiter (\\t)" type="string" uid="114" uid_parent="366" value="\2C" outputs="value:114.value" />
+        <Constant _name="number of rows (all\3A-1)" type="int32" uid="380" uid_parent="366" value="-1" outputs="value:380.value" />
+        <Control _name="ª˘¬∑æ∂" type="path" uid="603" uid_parent="366" value="" outputs="value:603.value" />
+        <Constant _name="≥§∂»" type="int32" uid="818" uid_parent="366" value="1" outputs="value:818.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="790" uid_parent="366" value="0" outputs="value:790.value" />
+        <Constant type="bool" uid="2005" uid_parent="366" value="true" outputs="value:2005.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="718" uid_parent="366" value="1" outputs="value:718.value" />
+        <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="988" uid_parent="366" value="Dev%d" outputs="value:988.value" />
+        <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="1788" uid_parent="366" value="%.3f" outputs="value:1788.value" />
+        <Constant _name="AICfg" type="cluster{array{string.String}.–≈∫≈ID,array{string.String}.–≈∫≈√˚≥∆,array{string.String}.µ•Œª,array{string.String}.∞Âø®∫≈_Str,array{int32.String}.∞Âø®∫≈_I32,array{string.String}.Õ®µ¿∫≈_Str,array{int32.String}.Õ®µ¿∫≈_I32,array{string.String}.AIMax_Str,array{double.String}.AIMax_f64,array{string.String}.AIMin_Str,array{double.String}.AIMin_f64,array{string.String}.¥´∏–∆˜Max_Str,array{double.String}.¥´∏–∆˜Max_f64,array{string.String}.¥´∏–∆˜Min_Str,array{double.String}.¥´∏–∆˜Min_f64,array{string.String}.–£◊ºK_Str,array{double.String}.–£◊ºK_f64,array{string.String}.–£◊ºB_Str,array{double.String}.–£◊ºB_f64,array{string.String}.≤Œ ˝√˚,array{string.String}.π´ Ω,array{double.String}.Gk,array{double.String}.Gb,array{double.String}.Kk,array{double.String}.Bb}" uid="1628" uid_parent="366" value="[[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]" outputs="value:1628.value" />
+        <Constant _name="transpose (no\3AF)" type="bool" uid="3130" uid_parent="366" value="true" outputs="value:3130.value" />
+        <Call uid="416" uid_parent="366" adapt="true" instance="Read From Spreadsheet File (string).vi" target="Read From Spreadsheet File.vi" inputs="delimiter (\5Ct):114.value,transpose (no\3AF):3130.value,format (%s):,max characters/row  (no limit\3A0):,start of read offset (chars.\3A0):,number of rows (all\3A-1):380.value,file path (dialog if empty):603.value" outputs="EOF?:,mark after read (chars.):,first row:,all rows:416.all rows,new file path (Not A Path if cancelled):" />
+        <Node _name="Delete From Array" uid="757" uid_parent="366" inputs="array:416.all rows,length:818.value,index:790.value" outputs="array w/ subset deleted:757.array w/ subset deleted" />
+        <Node _name="Index Array" uid="906" uid_parent="366" dimensions="2" inputs="array:757.array w/ subset deleted,index (row):718.value,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):,index (row):,disabled index (col):" outputs="element:906.element13,element:906.element12,element:906.element11,element:906.element10,element:906.element9,element:906.element8,element:906.element7,element:906.element6,element:906.element5,element:906.element4,element:906.element3,element:906.element2,element:906.element" />
+        <Node _name="Bundle By Name" uid="62" uid_parent="366" fields="–≈∫≈ID,–≈∫≈√˚≥∆,µ•Œª,∞Âø®∫≈_Str,∞Âø®∫≈_I32,Õ®µ¿∫≈_Str,Õ®µ¿∫≈_I32,AIMax_Str,AIMax_f64,AIMin_Str,AIMin_f64,¥´∏–∆˜Max_Str,¥´∏–∆˜Max_f64,¥´∏–∆˜Min_Str,¥´∏–∆˜Min_f64,–£◊ºK_Str,–£◊ºK_f64,–£◊ºB_Str,–£◊ºB_f64,≤Œ ˝√˚,π´ Ω,Gk,Gb,Kk,Bb" inputs="input cluster:1628.value,–≈∫≈ID:906.element13,–≈∫≈√˚≥∆:906.element12,µ•Œª:906.element11,∞Âø®∫≈_Str:906.element10,∞Âø®∫≈_I32:871.I32Array,Õ®µ¿∫≈_Str:906.element9,Õ®µ¿∫≈_I32:1323.I32Array,AIMax_Str:906.element8,AIMax_f64:1542.I32Array,AIMin_Str:906.element7,AIMin_f64:403.I32Array,¥´∏–∆˜Max_Str:906.element6,¥´∏–∆˜Max_f64:808.I32Array,¥´∏–∆˜Min_Str:906.element5,¥´∏–∆˜Min_f64:1745.I32Array,–£◊ºK_Str:906.element4,–£◊ºK_f64:2547.I32Array,–£◊ºB_Str:906.element3,–£◊ºB_f64:2613.I32Array,≤Œ ˝√˚:906.element2,π´ Ω:906.element,Gk:692.Gk,Gb:692.Gb,Kk:869.Kk,Bb:869.Bb" outputs="output cluster:62.output cluster" />
+        <Call uid="871" uid_parent="366" target="Str Array To I32 Array.vi" outputs="I32Array:871.I32Array" inputs="StringArray:906.element10,∏Ò Ω◊÷∑˚¥Æ:988.value" />
+        <Call uid="1323" uid_parent="366" target="Str Array To I32 Array.vi" outputs="I32Array:1323.I32Array" inputs="StringArray:906.element9,∏Ò Ω◊÷∑˚¥Æ:" />
+        <Call uid="1542" uid_parent="366" target="Str Array To DBL Array.vi" outputs="I32Array:1542.I32Array" inputs="StringArray:906.element8,∏Ò Ω◊÷∑˚¥Æ:1788.value" />
+        <Call uid="403" uid_parent="366" target="Str Array To DBL Array.vi" outputs="I32Array:403.I32Array" inputs="StringArray:906.element7,∏Ò Ω◊÷∑˚¥Æ:1788.value" />
+        <Call uid="808" uid_parent="366" target="Str Array To DBL Array.vi" outputs="I32Array:808.I32Array" inputs="StringArray:906.element6,∏Ò Ω◊÷∑˚¥Æ:1788.value" />
+        <Call uid="1745" uid_parent="366" target="Str Array To DBL Array.vi" outputs="I32Array:1745.I32Array" inputs="StringArray:906.element5,∏Ò Ω◊÷∑˚¥Æ:1788.value" />
+        <Call uid="2547" uid_parent="366" target="Str Array To DBL Array.vi" outputs="I32Array:2547.I32Array" inputs="StringArray:906.element4,∏Ò Ω◊÷∑˚¥Æ:1788.value" />
+        <Call uid="2613" uid_parent="366" target="Str Array To DBL Array.vi" outputs="I32Array:2613.I32Array" inputs="StringArray:906.element3,∏Ò Ω◊÷∑˚¥Æ:1788.value" />
+        <Call uid="692" uid_parent="366" target="Calculate Gk &amp; Gb.vi" outputs="Gk:692.Gk,Gb:692.Gb" inputs="AImax:1542.I32Array,AImin:403.I32Array,SImax:,SImin:808.I32Array,Signal Type:1745.I32Array" />
+        <Call uid="869" uid_parent="366" target="Calulate Kk &amp; Bb.vi" inputs="Gk:692.Gk,Gb:692.Gb,Jk:2547.I32Array,Jb:2613.I32Array" outputs="Kk:869.Kk,Bb:869.Bb" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="1348" uid_parent="151" outputs="value:1348.value" />
+      <Tunnel _id="Out2" uid="3530" uid_parent="151" cond="true" outputs="value:3530.value" />
+    </Structure>
+    <Node _name="First Call?" uid="1519" uid_parent="758" outputs="First Call?\3A T/F:1519.First Call?\3A T/F" />
+    <Tunnel _id="In1" uid="8913" uid_parent="758" inputs="value:8939.value" outputs="value:8913.value" />
+    <ShiftReg uid="1359" uid_parent="758">
+      <Left uid="1367" uid_parent="1359" outputs="value:1367.value" />
+      <Right uid="1388" uid_parent="1359" outputs="value:1388.value" inputs="value:1348.value" />
+    </ShiftReg>
+    <Condition uid="3061" uid_parent="758" inputs="value:3530.value" />
+  </Structure>
+</VI>

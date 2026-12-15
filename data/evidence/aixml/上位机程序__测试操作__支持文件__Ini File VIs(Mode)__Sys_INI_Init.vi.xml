@@ -1,0 +1,21 @@
+<VI _name="Sys_INI_Init.vi" description="Read all INI configuration into the global cache.">
+  <Structure _name="Flat Sequence Frame" uid="10000" uid_parent="root">
+    <Constant _name="ini path" type="string" uid="11005" uid_parent="10000" value="C:\\Users\\heiyashi\\Desktop\\161\\SysConfig.ini" outputs="value:11005.value" />
+    <Constant _name="empty2d" type="array.2{string}" uid="11002" uid_parent="10000" value="[]" outputs="value:11002.value" />
+    <Constant _name="write" type="bool" uid="11020" uid_parent="10000" value="true" outputs="value:11020.value" />
+    <Constant _name="key" type="string" uid="11021" uid_parent="10000" value="INI_SECTION" outputs="value:11021.value" />
+    <Constant _name="write" type="bool" uid="11024" uid_parent="10000" value="true" outputs="value:11024.value" />
+    <Constant _name="key" type="string" uid="11025" uid_parent="10000" value="INI_KEY" outputs="value:11025.value" />
+    <Constant _name="write" type="bool" uid="11028" uid_parent="10000" value="true" outputs="value:11028.value" />
+    <Constant _name="key" type="string" uid="11029" uid_parent="10000" value="INI_VALUE_STRING" outputs="value:11029.value" />
+    <Constant _name="write" type="bool" uid="11032" uid_parent="10000" value="true" outputs="value:11032.value" />
+    <Constant _name="key" type="string" uid="11033" uid_parent="10000" value="INI_VALUE_HEX" outputs="value:11033.value" />
+    <Call uid="11000" uid_parent="10000" target="ReadIni.vi" inputs="Œƒº˛√˚≥∆:11005.value" outputs="Ini Cluster:11000.Ini Cluster" />
+    <Node _name="Unbundle By Name" uid="11001" uid_parent="10000" fields="Ini.Section,Ini.Key,Ini.Value(String),Ini.Value(HexString)" inputs="input cluster:11000.Ini Cluster" outputs="Ini.Section:11001.Ini.Section,Ini.Key:11001.Ini.Key,Ini.Value(String):11001.Ini.Value(String),Ini.Value(HexString):11001.Ini.Value(HexString)" />
+    <Node _name="Build Array" uid="11003" uid_parent="10000" inputs="array:11002.value,element:11001.Ini.Section" outputs="appended array:11003.appended array" />
+    <Call uid="11026" uid_parent="10000" target="Cache2D.vi" inputs="value data:11001.Ini.Key,key:11025.value,write?:11024.value" outputs="result data:" />
+    <Call uid="11030" uid_parent="10000" target="Cache2D.vi" inputs="value data:11001.Ini.Value(String),key:11029.value,write?:11028.value" outputs="result data:" />
+    <Call uid="11034" uid_parent="10000" target="Cache2D.vi" inputs="value data:11001.Ini.Value(HexString),key:11033.value,write?:11032.value" outputs="result data:" />
+    <Call uid="11022" uid_parent="10000" target="Cache2D.vi" inputs="value data:11003.appended array,key:11021.value,write?:11020.value" outputs="result data:" />
+  </Structure>
+</VI>

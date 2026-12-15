@@ -1,0 +1,9 @@
+<VI _name="VI_文件路径_获取数据库信息.vi" description="&lt;b&gt;ªÒ»° ˝æ›ø‚–≈œ¢&lt;/b&gt;\0Aπ¶ƒ‹Àµ√˜£∫±æVI”√”⁄ªÒ»°access ˝æ›ø‚Œƒº˛¿‡–Õ°¢Œƒº˛¬∑æ∂°¢ ˝æ›ø‚√‹¬Î°£”√ªßπ‹¿Ì≤Ÿ◊˜÷– π”√µΩ ˝æ›ø‚µƒµÿ∑Ω∂ºΩ´ø…“‘ π”√±æVI¿¥ªÒ»° ˝æ›ø‚µƒ–≈œ¢¿¥ÕÍ≥… ˝æ›ø‚≤Ÿ◊˜\0A≤Œ ˝Àµ√˜£∫\0A         ‰»Î£∫\0A         ‰≥ˆ£∫\0A             ˝æ›ø‚¿‡–Õ£∫”√“‘«¯∑÷≤ªÕ¨¿‡–ÕµƒaccessŒƒº˛¿‡–Õ£¨”–*.mdb∫Õ*°£accdb¡Ω÷÷\0A             ˝æ›ø‚¬∑æ∂£∫ ˝æ›ø‚Œƒº˛µƒÕÍ’˚¬∑æ∂\0A             ˝æ›ø‚√‹¬Î£∫ ˝æ›ø‚√‹¬Î">
+  <Indicator _name=" ˝æ›ø‚√‹¬Î" type="string" uid="103" uid_parent="root" value="" conIdx="1" connection="recommended" inputs="value:87.value" />
+  <Indicator _name=" ˝æ›ø‚¿‡–Õ" type="uint16{*.accdb,*.mdb}" uid="144" uid_parent="root" value="0" conIdx="3" connection="recommended" inputs="value:58.value" />
+  <Indicator _name=" ˝æ›ø‚¬∑æ∂" type="path" uid="170" uid_parent="root" value="" conIdx="2" connection="recommended" inputs="value:129.œ‡πÿ¬∑æ∂" />
+  <Constant _name=" ˝æ›ø‚¿‡–Õ" type="uint16{*.accdb,*.mdb}" uid="58" uid_parent="root" value="0" outputs="value:58.value" />
+  <Constant _name=" ˝æ›ø‚√‹¬Î" type="string" uid="87" uid_parent="root" value="" outputs="value:87.value" />
+  <Constant _name="œ‡πÿ¬∑æ∂¿‡–Õ" type="uint16{MainVI¬∑æ∂,◊‘ºÏVI¬∑æ∂,µ«¬ºVI¬∑æ∂,”√ªßπ‹¿ÌVI¬∑æ∂,»’÷æŒƒº˛¬∑æ∂, ˝æ›ø‚¬∑æ∂}" uid="204" uid_parent="root" value="5" outputs="value:204.value" />
+  <Call uid="129" uid_parent="root" target="VI_Œƒº˛¬∑æ∂_ªÒ»°œ‡πÿ¬∑æ∂.vi" outputs="œ‡πÿ¬∑æ∂:129.œ‡πÿ¬∑æ∂" inputs="?:204.value" />
+</VI>

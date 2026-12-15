@@ -1,0 +1,52 @@
+<VI _name="4C EVENT Buffer.vi" description="">
+  <Control _name="&lt;4C&gt;EVENT data_in" type="string" uid="43" uid_parent="root" value="" conIdx="10" connection="recommended" outputs="value:43.value" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="188" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:188.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="260" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:814.value" />
+  <Structure _name="Case Structure" uid="631" uid_parent="root" selectin="188.value">
+    <Tunnel _id="In1" uid="1107" uid_parent="631" inputs="value:43.value" />
+    <CaseFrame selector="No Error" uid="692" uid_parent="631" selectout="692.value">
+      <Tunnel _id="Out1" uid="806" uid_parent="692" inputs="value:692.value" />
+      <Tunnel _id="In1" uid="1100" uid_parent="692" outputs="value:1100.value" />
+      <Control _name="Action" type="uint16{Add,Get}" uid="366" uid_parent="692" value="0" conIdx="11" connection="recommended" outputs="value:366.value" />
+      <Structure _name="While Loop" uid="583" uid_parent="692" count="">
+        <Constant type="bool" uid="614" uid_parent="583" value="false" outputs="value:614.value" />
+        <Structure _name="Case Structure" uid="634" uid_parent="583" selectin="988.value">
+          <Tunnel _id="In1" uid="1075" uid_parent="634" inputs="value:1089.value" />
+          <Tunnel _id="In2" uid="1171" uid_parent="634" inputs="value:1036.value" />
+          <CaseFrame selector="&quot;Add&quot;" uid="648" uid_parent="634" selectout="">
+            <Tunnel _id="In1" uid="1067" uid_parent="648" outputs="value:1067.value" />
+            <Tunnel _id="Out1" uid="1129" uid_parent="648" inputs="value:1067.value" />
+            <Tunnel _id="In2" uid="1164" uid_parent="648" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Get&quot;\2C Default" uid="642" uid_parent="634" selectout="">
+            <Tunnel _id="In1" uid="1071" uid_parent="642" />
+            <Tunnel _id="Out1" uid="1133" uid_parent="642" inputs="value:1168.value" />
+            <Tunnel _id="In2" uid="1168" uid_parent="642" outputs="value:1168.value" />
+            <Indicator _name="&lt;4C&gt;EVENT data_out" type="string" uid="105" uid_parent="642" value="" conIdx="2" connection="recommended" inputs="value:1168.value" />
+            <Indicator _name="data" type="array{string}" uid="187" uid_parent="642" value="[]" conIdx="1" connection="recommended" inputs="value:341.value" />
+            <Node _name="String To Byte Array" uid="317" uid_parent="642" inputs="string:1168.value" outputs="unsigned byte array:317.unsigned byte array" />
+            <Structure _name="For Loop" uid="329" uid_parent="642" count="" maxin="" maxout="">
+              <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="361" uid_parent="329" value="%x" outputs="value:361.value" />
+              <Node _name="Format Into String" uid="371" uid_parent="329" outputs="resulting string:371.resulting string" inputs="format string:361.value,input 1:335.value" />
+              <Tunnel _id="In1" uid="335" uid_parent="329" mode="index" inputs="value:317.unsigned byte array" outputs="value:335.value" />
+              <Tunnel _id="Out1" uid="341" uid_parent="329" mode="index" outputs="value:341.value" inputs="value:371.resulting string" />
+            </Structure>
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="1137" uid_parent="634" outputs="value:1137.value" />
+        </Structure>
+        <Tunnel _id="In1" uid="988" uid_parent="583" inputs="value:366.value" outputs="value:988.value" />
+        <Tunnel _id="In2" uid="1089" uid_parent="583" inputs="value:1100.value" outputs="value:1089.value" />
+        <ShiftReg uid="1029" uid_parent="583">
+          <Left uid="1036" uid_parent="1029" outputs="value:1036.value" />
+          <Right uid="1039" uid_parent="1029" inputs="value:1137.value" />
+        </ShiftReg>
+        <Condition uid="602" uid_parent="583" inputs="value:614.value" />
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="686" uid_parent="631" selectout="686.value">
+      <Tunnel _id="Out1" uid="810" uid_parent="686" inputs="value:686.value" />
+      <Tunnel _id="In1" uid="1103" uid_parent="686" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="814" uid_parent="631" outputs="value:814.value" />
+  </Structure>
+</VI>

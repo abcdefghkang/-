@@ -1,0 +1,12 @@
+<VI _name="AI滤波.vi" description="">
+  <Control _name="AIData" type="array{double}" uid="128" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:128.value" />
+  <Constant _name="y" type="int32" uid="77" uid_parent="root" value="2" outputs="value:77.value" />
+  <Indicator _name="¬À≤®∫Û ˝æ›" type="double" uid="165" uid_parent="root" value="0" conIdx="4" connection="recommended" inputs="value:43.x/y" />
+  <Node _name="Array Max &amp; Min" uid="676" uid_parent="root" inputs="array:128.value" outputs="max value:676.max value,min value:676.min value" />
+  <Node _name="Add Array Elements" uid="1641" uid_parent="root" inputs="numeric array:128.value" outputs="sum:1641.sum" />
+  <Node _name="Add" uid="1664" uid_parent="root" outputs="x+y:1664.x+y" inputs="y:676.min value,x:676.max value" />
+  <Node _name="Subtract" uid="1714" uid_parent="root" outputs="x-y:1714.x-y" inputs="y:1664.x+y,x:1641.sum" />
+  <Node _name="Array Size" uid="1781" uid_parent="root" outputs="size(s):1781.size(s)" inputs="array:128.value" />
+  <Node _name="Subtract" uid="1818" uid_parent="root" outputs="x-y:1818.x-y" inputs="y:77.value,x:1781.size(s)" />
+  <Node _name="Divide" uid="43" uid_parent="root" outputs="x/y:43.x/y" inputs="y:1818.x-y,x:1714.x-y" />
+</VI>

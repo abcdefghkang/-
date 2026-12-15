@@ -1,0 +1,84 @@
+<VI _name="Action Config Ini.vi" description="">
+  <Indicator _name="String" type="string" uid="242" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:1863.value" />
+  <Indicator _name="HexString" type="string" uid="280" uid_parent="root" value="" conIdx="15" connection="recommended" inputs="value:2159.value" />
+  <Control _name="Section" type="string" uid="1524" uid_parent="root" value="" conIdx="0" connection="required" outputs="value:1524.value" />
+  <Control _name="Key" type="string" uid="1603" uid_parent="root" value="" conIdx="11" connection="required" outputs="value:1603.value" />
+  <Structure _name="While Loop" uid="74" uid_parent="root" count="">
+    <Structure _name="Case Structure" uid="184" uid_parent="74" selectin="145.First Call?\3A T/F">
+      <Tunnel _id="In1" uid="1109" uid_parent="184" inputs="value:848.value" />
+      <Tunnel _id="In2" uid="1133" uid_parent="184" inputs="value:918.value" />
+      <Tunnel _id="In3" uid="1157" uid_parent="184" inputs="value:979.value" />
+      <Tunnel _id="In4" uid="1181" uid_parent="184" inputs="value:1040.value" />
+      <Tunnel _id="In5" uid="2234" uid_parent="184" inputs="value:2248.value" />
+      <Tunnel _id="In6" uid="2283" uid_parent="184" inputs="value:2297.value" />
+      <CaseFrame selector="True" uid="192" uid_parent="184" selectout="">
+        <Tunnel _id="Out1" uid="217" uid_parent="192" inputs="value:405.value" />
+        <Tunnel _id="Out2" uid="824" uid_parent="192" inputs="value:657.Ini.Section" />
+        <Tunnel _id="Out3" uid="894" uid_parent="192" inputs="value:657.Ini.Key" />
+        <Tunnel _id="Out4" uid="955" uid_parent="192" inputs="value:657.Ini.Value(String)" />
+        <Tunnel _id="Out5" uid="1016" uid_parent="192" inputs="value:657.Ini.Value(HexString)" />
+        <Tunnel _id="In1" uid="1101" uid_parent="192" />
+        <Tunnel _id="In2" uid="1125" uid_parent="192" />
+        <Tunnel _id="In3" uid="1149" uid_parent="192" />
+        <Tunnel _id="In4" uid="1173" uid_parent="192" />
+        <Tunnel _id="Out6" uid="1993" uid_parent="192" />
+        <Tunnel _id="Out7" uid="2138" uid_parent="192" />
+        <Tunnel _id="In5" uid="2227" uid_parent="192" />
+        <Tunnel _id="In6" uid="2276" uid_parent="192" />
+        <Constant type="bool" uid="405" uid_parent="192" value="true" outputs="value:405.value" />
+        <Constant _name="Œƒº˛√˚≥∆" type="string" uid="262" uid_parent="192" value="C:\\TestConfigFile\\System Config.ini" outputs="value:262.value" />
+        <Node _name="Unbundle By Name" uid="657" uid_parent="192" fields="Ini.Section,Ini.Key,Ini.Value(String),Ini.Value(HexString)" outputs="Ini.Section:657.Ini.Section,Ini.Key:657.Ini.Key,Ini.Value(String):657.Ini.Value(String),Ini.Value(HexString):657.Ini.Value(HexString)" inputs="input cluster:275.Ini Cluster" />
+        <Call uid="275" uid_parent="192" target="Read SysConfig Ini.vi" inputs="Œƒº˛√˚≥∆:262.value" outputs="Ini Cluster:275.Ini Cluster" />
+      </CaseFrame>
+      <CaseFrame selector="False" uid="198" uid_parent="184" selectout="">
+        <Tunnel _id="Out1" uid="218" uid_parent="198" />
+        <Tunnel _id="Out2" uid="828" uid_parent="198" inputs="value:1105.value" />
+        <Tunnel _id="Out3" uid="898" uid_parent="198" inputs="value:1129.value" />
+        <Tunnel _id="Out4" uid="959" uid_parent="198" inputs="value:1153.value" />
+        <Tunnel _id="Out5" uid="1020" uid_parent="198" inputs="value:1177.value" />
+        <Tunnel _id="In1" uid="1105" uid_parent="198" outputs="value:1105.value" />
+        <Tunnel _id="In2" uid="1129" uid_parent="198" outputs="value:1129.value" />
+        <Tunnel _id="In3" uid="1153" uid_parent="198" outputs="value:1153.value" />
+        <Tunnel _id="In4" uid="1177" uid_parent="198" outputs="value:1177.value" />
+        <Tunnel _id="Out6" uid="1997" uid_parent="198" inputs="value:112.element" />
+        <Tunnel _id="Out7" uid="2142" uid_parent="198" inputs="value:153.element" />
+        <Tunnel _id="In5" uid="2231" uid_parent="198" outputs="value:2231.value" />
+        <Tunnel _id="In6" uid="2280" uid_parent="198" outputs="value:2280.value" />
+        <Node _name="Search 1D Array" uid="1452" uid_parent="198" outputs="index of element:1452.index of element" inputs="element:2280.value,1D array:1664.subarray" />
+        <Node _name="Search 1D Array" uid="1473" uid_parent="198" outputs="index of element:1473.index of element" inputs="element:2231.value,1D array:1105.value" />
+        <Node _name="Index Array" uid="1664" uid_parent="198" dimensions="2" inputs="array:1129.value,index (row):1473.index of element,disabled index (col):" outputs="subarray:1664.subarray" />
+        <Node _name="Index Array" uid="112" uid_parent="198" dimensions="2" inputs="array:1153.value,index (row):1473.index of element,index (col):1452.index of element" outputs="element:112.element" />
+        <Node _name="Index Array" uid="153" uid_parent="198" dimensions="2" inputs="array:1177.value,index (row):1473.index of element,index (col):1452.index of element" outputs="element:153.element" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="219" uid_parent="184" cond="true" outputs="value:219.value" />
+      <Tunnel _id="Out2" uid="832" uid_parent="184" outputs="value:832.value" />
+      <Tunnel _id="Out3" uid="902" uid_parent="184" outputs="value:902.value" />
+      <Tunnel _id="Out4" uid="963" uid_parent="184" outputs="value:963.value" />
+      <Tunnel _id="Out5" uid="1024" uid_parent="184" outputs="value:1024.value" />
+      <Tunnel _id="Out6" uid="2001" uid_parent="184" cond="true" outputs="value:2001.value" />
+      <Tunnel _id="Out7" uid="2145" uid_parent="184" cond="true" outputs="value:2145.value" />
+    </Structure>
+    <Node _name="First Call?" uid="145" uid_parent="74" outputs="First Call?\3A T/F:145.First Call?\3A T/F" />
+    <Tunnel _id="Out1" uid="1863" uid_parent="74" outputs="value:1863.value" inputs="value:2001.value" />
+    <Tunnel _id="Out2" uid="2159" uid_parent="74" outputs="value:2159.value" inputs="value:2145.value" />
+    <Tunnel _id="In1" uid="2248" uid_parent="74" inputs="value:1524.value" outputs="value:2248.value" />
+    <Tunnel _id="In2" uid="2297" uid_parent="74" inputs="value:1603.value" outputs="value:2297.value" />
+    <ShiftReg uid="841" uid_parent="74">
+      <Left uid="848" uid_parent="841" outputs="value:848.value" />
+      <Right uid="851" uid_parent="841" inputs="value:832.value" />
+    </ShiftReg>
+    <ShiftReg uid="911" uid_parent="74">
+      <Left uid="918" uid_parent="911" outputs="value:918.value" />
+      <Right uid="921" uid_parent="911" inputs="value:902.value" />
+    </ShiftReg>
+    <ShiftReg uid="972" uid_parent="74">
+      <Left uid="979" uid_parent="972" outputs="value:979.value" />
+      <Right uid="982" uid_parent="972" inputs="value:963.value" />
+    </ShiftReg>
+    <ShiftReg uid="1033" uid_parent="74">
+      <Left uid="1040" uid_parent="1033" outputs="value:1040.value" />
+      <Right uid="1043" uid_parent="1033" inputs="value:1024.value" />
+    </ShiftReg>
+    <Condition uid="93" uid_parent="74" inputs="value:219.value" />
+  </Structure>
+</VI>

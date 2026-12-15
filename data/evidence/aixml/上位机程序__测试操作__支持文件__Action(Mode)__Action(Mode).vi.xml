@@ -1,0 +1,25 @@
+<VI _name="Action(Mode).vi" description="">
+  <Control _name="Action" type="uint16{Init,Write,Read}" uid="302" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:302.value" />
+  <Structure _name="While Loop" uid="43" uid_parent="root" count="">
+    <Structure _name="Case Structure" uid="63" uid_parent="43" selectin="132.First Call?\3A T/F">
+      <Tunnel _id="In1" uid="75" uid_parent="63" inputs="value:45.value" />
+      <CaseFrame selector="False" uid="82" uid_parent="63" selectout="">
+        <Tunnel _id="Out1" uid="73" uid_parent="82" />
+        <Tunnel _id="In1" uid="78" uid_parent="82" outputs="value:78.value" />
+        <Structure _name="Case Structure" uid="88" uid_parent="82" selectin="78.value">
+          <CaseFrame selector="&quot;Read&quot;\2C Default" uid="97" uid_parent="88" selectout="" />
+          <CaseFrame selector="&quot;Write&quot;" uid="103" uid_parent="88" selectout="" />
+        </Structure>
+      </CaseFrame>
+      <CaseFrame selector="True" uid="113" uid_parent="63" selectout="">
+        <Tunnel _id="Out1" uid="74" uid_parent="113" inputs="value:122.value" />
+        <Tunnel _id="In1" uid="79" uid_parent="113" />
+        <Constant type="bool" uid="122" uid_parent="113" value="true" outputs="value:122.value" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="70" uid_parent="63" cond="true" outputs="value:70.value" />
+    </Structure>
+    <Node _name="First Call?" uid="132" uid_parent="43" outputs="First Call?\3A T/F:132.First Call?\3A T/F" />
+    <Tunnel _id="In1" uid="45" uid_parent="43" inputs="value:302.value" outputs="value:45.value" />
+    <Condition uid="61" uid_parent="43" value="stop" inputs="value:70.value" />
+  </Structure>
+</VI>

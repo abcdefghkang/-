@@ -1,0 +1,23 @@
+<VI _name="Analysis_StdFun.vi.vi" description="">
+  <Control _name="º∆À„≤Œ ˝À˜“˝" type="int32" uid="658" uid_parent="root" value="4" conIdx="7" connection="recommended" outputs="value:658.value" />
+  <Indicator _name=" ‰≥ˆπ´ Ω" type="string" uid="1260" uid_parent="root" value="" conIdx="6" connection="recommended" inputs="value:678.value" />
+  <Indicator _name="±‰¡ø√˚À˜“˝" type="array{int32.Œ¨ ˝¥Û–°}" uid="772" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:85.’“µΩµƒÀ˜“˝" />
+  <Control _name="π´ Ω" type="string" uid="678" uid_parent="root" value="T2+T2g+x+999+(9.09+9j+0.98)/xT22_svt001" conIdx="5" connection="recommended" outputs="value:678.value" />
+  <Indicator _name="≤Œ ˝◊÷∑˚" type="array{string.char}" uid="1444" uid_parent="root" value="[]" inputs="value:1766.≤Œ ˝◊÷∑˚" />
+  <Control _name="ErrorIn" type="cluster{bool.status,int32.code,string.source}" uid="1696" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:1696.value" />
+  <Indicator _name="ErroOut" type="cluster{bool.status,int32.code,string.source}" uid="2903" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:85.ErroOut" />
+  <Control _name=" ˝æ›ø‚≤Œ ˝√˚" type="array{string.◊÷∑˚¥Æ}" uid="201" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:201.value" />
+  <Call uid="85" uid_parent="root" target="VariableIsDefined.vi" inputs="∫Ø ˝≤Œ ˝√˚:1766.≤Œ ˝(≤ª∫¨≥£¡ø),∫Ø ˝≤Œ ˝‘⁄ ˝æ›ø‚À˜“˝:658.value,π´ Ω:678.value, ˝æ›ø‚≤Œ ˝√˚:201.value,ErroIn:1766.ErrorOut" outputs="Œ¥’“µΩ≤Œ ˝:,’“µΩµƒÀ˜“˝:85.’“µΩµƒÀ˜“˝,’“µΩ£ø:,ErroOut:85.ErroOut" />
+  <Call uid="1766" uid_parent="root" target="GetVariable_StdFun&amp;&amp;Index.vi.vi" outputs="≤Œ ˝◊÷∑˚:1766.≤Œ ˝◊÷∑˚,≤Œ ˝(≤ª∫¨≥£¡ø):1766.≤Œ ˝(≤ª∫¨≥£¡ø),ErrorOut:1766.ErrorOut" inputs="π´ Ω◊÷∑˚¥Æ:678.value,ErrorIn:1696.value" />
+  <Node _name="Diagram Disable Structure" uid="1923" uid_parent="root">
+    <Diagram selector=" Disabled " uid="1939" uid_parent="1923">
+      <Tunnel _id="In1" uid="1934" uid_parent="1939" outputs="value:1934.value" />
+      <Indicator _name="Œﬁ–ß◊÷∑˚" type="string" uid="1605" uid_parent="1939" value="" inputs="value:1945.string" />
+      <Call uid="1945" uid_parent="1939" target="OperatorCheck.vi" inputs="π´ Ω◊÷∑˚¥Æ:1934.value" outputs="string:1945.string" />
+    </Diagram>
+    <Diagram selector=" Enabled " uid="2000" uid_parent="1923">
+      <Tunnel _id="In1" uid="1935" uid_parent="2000" />
+    </Diagram>
+    <Tunnel _id="In1" uid="1929" uid_parent="1923" inputs="value:678.value" />
+  </Node>
+</VI>

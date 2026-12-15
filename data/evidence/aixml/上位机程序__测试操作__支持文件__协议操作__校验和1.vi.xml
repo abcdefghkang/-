@@ -1,0 +1,65 @@
+<VI _name="校验和1.vi" description="">
+  <Constant _name="Byte4" type="ref{LV.String}" uid="261" uid_parent="root" value="" outputs="value:261.value" />
+  <Indicator _name=" ˝÷µ" type="uint8" uid="437" uid_parent="root" value="0" inputs="value:86.value" />
+  <Control _name="RIU4Bœ‘ æ±®Œƒ" type="ref{LV.Cluster}{cluster{string.Byte0,string.Byte1,string.Byte2,string.Byte3,string.Byte4,string.Byte5,string.Byte6,string.Byte7,string.Byte8,string.Byte9,string.Byte10,string.Byte11,string.Byte12,string.Byte13,string.Byte14,string.Byte15,string.Byte16,string.Byte17,string.Byte18}}" uid="610" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:610.value" />
+  <Indicator _name=" ˝◊È" type="array{string.Value}" uid="460" uid_parent="root" value="[]" inputs="value:436.value" />
+  <Indicator _name=" ˝◊È 2" type="array{uint8}" uid="828" uid_parent="root" value="[]" inputs="value:774.value" />
+  <Indicator _name="RIU4Bœ‘ æ±®Œƒ 2" type="ref{LV.Cluster}{cluster{string.Byte0,string.Byte1,string.Byte2,string.Byte3,string.Byte4,string.Byte5,string.Byte6,string.Byte7,string.Byte8,string.Byte9,string.Byte10,string.Byte11,string.Byte12,string.Byte13,string.Byte14,string.Byte15,string.Byte16,string.Byte17,string.Byte18}}" uid="883" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:610.value" />
+  <Node _name="Property Node" uid="43" uid_parent="root" fields="read+Controls[]" type="{LV.Cluster}" inputs="reference:610.value" outputs="Controls[]:43.Controls[]" />
+  <Structure _name="For Loop" uid="65" uid_parent="root" count="65.value" maxin="" maxout="">
+    <Node _name="Type Cast" uid="103" uid_parent="65" outputs="*(type *) &amp;x:103.*(type *) &amp;x" inputs="x:71.value,type:77.value" />
+    <Node _name="Property Node" uid="114" uid_parent="65" fields="read+Value" type="{LV.String}" outputs="Value:114.Value" inputs="reference:103.*(type *) &amp;x" />
+    <Node _name="String To Byte Array" uid="136" uid_parent="65" inputs="string:114.Value" outputs="unsigned byte array:136.unsigned byte array" />
+    <Structure _name="Case Structure" uid="144" uid_parent="65" selectin="65.value">
+      <Tunnel _id="In1" uid="152" uid_parent="144" inputs="value:217.element" />
+      <Tunnel _id="In2" uid="164" uid_parent="144" inputs="value:88.value" />
+      <Tunnel _id="In3" uid="1560" uid_parent="144" inputs="value:103.*(type *) &amp;x" />
+      <CaseFrame selector="Default" uid="172" uid_parent="144" selectout="">
+        <Tunnel _id="In1" uid="155" uid_parent="172" />
+        <Tunnel _id="Out1" uid="161" uid_parent="172" inputs="value:167.value" />
+        <Tunnel _id="In2" uid="167" uid_parent="172" outputs="value:167.value" />
+        <Tunnel _id="In3" uid="1545" uid_parent="172" />
+        <Tunnel _id="Out2" uid="786" uid_parent="172" />
+      </CaseFrame>
+      <CaseFrame selector="0" uid="181" uid_parent="144" selectout="">
+        <Tunnel _id="In1" uid="156" uid_parent="181" outputs="value:156.value" />
+        <Tunnel _id="Out1" uid="162" uid_parent="181" inputs="value:156.value" />
+        <Tunnel _id="In2" uid="168" uid_parent="181" />
+        <Tunnel _id="In3" uid="1549" uid_parent="181" />
+        <Tunnel _id="Out2" uid="790" uid_parent="181" inputs="value:156.value" />
+      </CaseFrame>
+      <CaseFrame selector="1..16" uid="190" uid_parent="144" selectout="">
+        <Tunnel _id="In1" uid="157" uid_parent="190" outputs="value:157.value" />
+        <Tunnel _id="Out1" uid="163" uid_parent="190" inputs="value:196.x .xor. y?" />
+        <Tunnel _id="In2" uid="169" uid_parent="190" outputs="value:169.value" />
+        <Tunnel _id="In3" uid="1553" uid_parent="190" />
+        <Tunnel _id="Out2" uid="795" uid_parent="190" inputs="value:196.x .xor. y?" />
+        <Node _name="Exclusive Or" uid="196" uid_parent="190" outputs="x .xor. y?:196.x .xor. y?" inputs="y:169.value,x:157.value" />
+      </CaseFrame>
+      <CaseFrame selector="17" uid="1506" uid_parent="144" selectout="">
+        <Tunnel _id="In1" uid="1513" uid_parent="1506" />
+        <Tunnel _id="Out1" uid="1516" uid_parent="1506" inputs="value:1519.value" />
+        <Tunnel _id="In2" uid="1519" uid_parent="1506" outputs="value:1519.value" />
+        <Tunnel _id="In3" uid="1557" uid_parent="1506" outputs="value:1557.value" />
+        <Tunnel _id="Out2" uid="804" uid_parent="1506" />
+        <Indicator _name="–£—È∫Õ1" type="string" uid="974" uid_parent="1506" value="" inputs="value:762.string" />
+        <Indicator _name="–£—È∫Õ1÷µ" type="uint8" uid="936" uid_parent="1506" value="0" inputs="value:1519.value" />
+        <Node _name="Property Node" uid="239" uid_parent="1506" fields="write+Value" type="{LV.String}" inputs="reference:1557.value,Value:762.string" />
+        <Node _name="Byte Array To String" uid="762" uid_parent="1506" outputs="string:762.string" inputs="unsigned byte array:807.appended array" />
+        <Node _name="Build Array" uid="807" uid_parent="1506" inputs="element:1519.value" outputs="appended array:807.appended array" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="158" uid_parent="144" outputs="value:158.value" />
+      <Tunnel _id="Out2" uid="818" uid_parent="144" cond="true" outputs="value:818.value" />
+    </Structure>
+    <Node _name="Index Array" uid="217" uid_parent="65" outputs="element:217.element" inputs="array:136.unsigned byte array,index:" />
+    <Tunnel _id="In1" uid="71" uid_parent="65" mode="index" inputs="value:43.Controls[]" outputs="value:71.value" />
+    <Tunnel _id="In2" uid="77" uid_parent="65" mode="index" inputs="value:261.value" outputs="value:77.value" />
+    <Tunnel _id="Out1" uid="436" uid_parent="65" mode="index" outputs="value:436.value" inputs="value:114.Value" />
+    <Tunnel _id="Out2" uid="774" uid_parent="65" mode="index" outputs="value:774.value" inputs="value:818.value" />
+    <ShiftReg uid="84" uid_parent="65">
+      <Left uid="88" uid_parent="84" outputs="value:88.value" />
+      <Right uid="86" uid_parent="84" outputs="value:86.value" inputs="value:158.value" />
+    </ShiftReg>
+  </Structure>
+  <!-- vi2aixml: constant 261: value of type Refnum.LVObjCtl not decoded -->
+</VI>

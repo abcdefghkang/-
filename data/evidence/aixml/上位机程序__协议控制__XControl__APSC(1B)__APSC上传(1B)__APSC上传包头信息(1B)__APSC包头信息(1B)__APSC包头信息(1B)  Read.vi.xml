@@ -1,0 +1,9 @@
+<VI _name="APSC…œ¥´∞¸Õ∑–≈œ¢(1B).xctl:APSC包头信息(1B)  Read.vi" description="">
+  <Control _name="Container State" type="cluster{bool.Indicator?,bool.Run Mode?,ref{LV.Control}. Refnum}" uid="49" uid_parent="root" value="[false,false,]" conIdx="6" connection="recommended" outputs="value:" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="120" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:385.value" />
+  <Indicator _name="Value" type="cluster{uint8.÷°º∆ ˝◊÷&lt;4B&gt;,uint8.÷°≥§∂»◊÷&lt;4B&gt;,uint8.µÿ÷∑◊÷1&lt;4B&gt;,uint8.µÿ÷∑◊÷2&lt;4B&gt;,string.œµÕ≥π§◊˜ƒ£ Ω∑¥¿°,string.øÿ÷∆∆˜π§◊˜ƒ£ Ω∑¥¿°}" uid="102" uid_parent="root" value="[0,0,0,0,,]" conIdx="2" connection="recommended" inputs="value:34.APSC∞¸Õ∑–≈œ¢" />
+  <Control _name="Display State In" type="cluster{cluster{uint8.÷°º∆ ˝◊÷&lt;4B&gt;,uint8.÷°≥§∂»◊÷&lt;4B&gt;,uint8.µÿ÷∑◊÷1&lt;4B&gt;,uint8.µÿ÷∑◊÷2&lt;4B&gt;,string.œµÕ≥π§◊˜ƒ£ Ω∑¥¿°,string.øÿ÷∆∆˜π§◊˜ƒ£ Ω∑¥¿°}.APSC∞¸Õ∑–≈œ¢}" uid="237" uid_parent="root" value="[[0,0,0,0,,]]" conIdx="7" connection="recommended" outputs="value:237.value" />
+  <Indicator _name="Display State Out" type="cluster{cluster{uint8.÷°º∆ ˝◊÷&lt;4B&gt;,uint8.÷°≥§∂»◊÷&lt;4B&gt;,uint8.µÿ÷∑◊÷1&lt;4B&gt;,uint8.µÿ÷∑◊÷2&lt;4B&gt;,string.œµÕ≥π§◊˜ƒ£ Ω∑¥¿°,string.øÿ÷∆∆˜π§◊˜ƒ£ Ω∑¥¿°}.APSC∞¸Õ∑–≈œ¢}" uid="45" uid_parent="root" value="[[0,0,0,0,,]]" conIdx="3" connection="recommended" inputs="value:237.value" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="385" uid_parent="root" value="[false,0,]" conIdx="4" connection="recommended" outputs="value:385.value" />
+  <Node _name="Unbundle By Name" uid="34" uid_parent="root" fields="APSC∞¸Õ∑–≈œ¢" outputs="APSC∞¸Õ∑–≈œ¢:34.APSC∞¸Õ∑–≈œ¢" inputs="input cluster:237.value" />
+</VI>

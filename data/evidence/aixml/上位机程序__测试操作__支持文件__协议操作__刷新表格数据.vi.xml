@@ -1,0 +1,28 @@
+<VI _name="刷新表格数据.vi" description="">
+  <Control _name="Ω” ’ ˝æ›" type="string" uid="386" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:386.value" />
+  <Control _name="±Ì∏Ò“˝”√" type="ref{LV.ListBox}{int32}" uid="576" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:576.value" />
+  <Node _name="Property Node" uid="43" uid_parent="root" fields="read+Item Names" type="{LV.ListBox}" inputs="reference:576.value" outputs="reference out:43.reference out,Item Names:43.Item Names" />
+  <Node _name="Property Node" uid="75" uid_parent="root" fields="write+Item Names" type="{LV.ListBox}" inputs="reference:43.reference out,Item Names:115.value" />
+  <Structure _name="Case Structure" uid="98" uid_parent="root" selectin="228.size(s)">
+    <Tunnel _id="In1" uid="105" uid_parent="98" inputs="value:216.’˝≥£œ‘ æ◊÷∑˚¥Æ" />
+    <Tunnel _id="In2" uid="110" uid_parent="98" inputs="value:43.Item Names" />
+    <CaseFrame selector="0\2C Default" uid="122" uid_parent="98" selectout="">
+      <Tunnel _id="In1" uid="108" uid_parent="122" outputs="value:108.value" />
+      <Tunnel _id="In2" uid="113" uid_parent="122" outputs="value:113.value" />
+      <Tunnel _id="Out1" uid="118" uid_parent="122" inputs="value:128.appended array" />
+      <Node _name="Build Array" uid="128" uid_parent="122" outputs="appended array:128.appended array" inputs="element:113.value,element:108.value" />
+    </CaseFrame>
+    <CaseFrame selector="50.." uid="149" uid_parent="98" selectout="">
+      <Tunnel _id="In1" uid="109" uid_parent="149" outputs="value:109.value" />
+      <Tunnel _id="In2" uid="114" uid_parent="149" outputs="value:114.value" />
+      <Tunnel _id="Out1" uid="119" uid_parent="149" inputs="value:197.appended array" />
+      <Constant _name="≥§∂»" type="int32" uid="158" uid_parent="149" value="49" outputs="value:158.value" />
+      <Constant _name="À˜“˝" type="int32" uid="170" uid_parent="149" value="1" outputs="value:170.value" />
+      <Node _name="Delete From Array" uid="179" uid_parent="149" outputs="deleted portion:179.deleted portion" inputs="array:114.value,length:158.value,index:170.value" />
+      <Node _name="Build Array" uid="197" uid_parent="149" outputs="appended array:197.appended array" inputs="element:179.deleted portion,element:109.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="115" uid_parent="98" outputs="value:115.value" />
+  </Structure>
+  <Node _name="Array Size" uid="228" uid_parent="root" outputs="size(s):228.size(s)" inputs="array:43.Item Names" />
+  <Call uid="216" uid_parent="root" target=" Æ¡˘Ω¯÷∆◊™◊÷∑˚¥Æ.vi" inputs=" Æ¡˘Ω¯÷∆◊÷∑˚¥Æ:386.value" outputs="’˝≥£œ‘ æ◊÷∑˚¥Æ:216.’˝≥£œ‘ æ◊÷∑˚¥Æ" />
+</VI>

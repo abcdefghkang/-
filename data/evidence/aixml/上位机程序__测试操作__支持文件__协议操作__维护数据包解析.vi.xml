@@ -1,0 +1,25 @@
+<VI _name="维护数据包解析.vi" description="">
+  <Constant _name="À˜“˝" type="int32" uid="157" uid_parent="root" value="2" outputs="value:157.value" />
+  <Constant _name="À˜“˝" type="int32" uid="222" uid_parent="root" value="3" outputs="value:222.value" />
+  <Constant _name="¥ÿ" type="cluster{uint8.÷°º∆ ˝◊÷,uint8.÷°≥§∂»◊÷,uint8.µÿ÷∑◊÷1,uint8.µÿ÷∑◊÷2,array{bool.≤º∂˚}.Õ®—∂∫ÕAPSCπ ’œ◊÷,uint8. ˝æ›∞¸»∑»œ◊÷,string.Œ¨ª§√¸¡Ó”¶¥}" uid="1800" uid_parent="root" value="[0,0,0,0,[],0,]" />
+  <Constant _name="À˜“˝" type="int32" uid="2199" uid_parent="root" value="4" outputs="value:2199.value" />
+  <Constant _name="À˜“˝" type="int32" uid="2225" uid_parent="root" value="5" outputs="value:2225.value" />
+  <Constant _name="À˜“˝" type="int32" uid="2419" uid_parent="root" value="6" outputs="value:2419.value" />
+  <Constant _name="À˜“˝" type="int32" uid="456" uid_parent="root" value="91" outputs="value:456.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="886" uid_parent="root" value="7" outputs="value:886.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="898" uid_parent="root" value="15" outputs="value:898.value" />
+  <Control _name="Ω” ’◊÷∑˚¥Æ" type="string" uid="1719" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:1719.value" />
+  <Constant _name="¥ÿ" type="cluster{uint8.÷°º∆ ˝◊÷,uint8.÷°≥§∂»◊÷,uint8.±£¡Ù◊÷,uint8.÷°º∆ ˝∑¥¿°◊÷,array{bool.≤º∂˚}.Õ®—∂∫ÕAPSCπ ’œ◊÷,uint8. ˝æ›∞¸»∑»œ◊÷,string.Œ¨ª§√¸¡Ó”¶¥}" uid="269" uid_parent="root" value="[0,0,0,0,[],0,]" outputs="value:269.value" />
+  <Indicator _name=" ‰≥ˆ¥ÿ" type="cluster{uint8.÷°º∆ ˝◊÷,uint8.÷°≥§∂»◊÷,uint8.±£¡Ù◊÷,uint8.÷°º∆ ˝∑¥¿°◊÷,array{bool.≤º∂˚}.Õ®—∂∫ÕAPSCπ ’œ◊÷,uint8. ˝æ›∞¸»∑»œ◊÷,string.Œ¨ª§√¸¡Ó”¶¥}" uid="624" uid_parent="root" value="[0,0,0,0,[],0,]" conIdx="4" connection="recommended" inputs="value:2526.output cluster" />
+  <Node _name="String To Byte Array" uid="64" uid_parent="root" inputs="string:1719.value" outputs="unsigned byte array:64.unsigned byte array" />
+  <Node _name="Index Array" uid="75" uid_parent="root" inputs="array:64.unsigned byte array,index:157.value" outputs="element:75.element" />
+  <Node _name="Index Array" uid="200" uid_parent="root" inputs="array:64.unsigned byte array,index:222.value" outputs="element:200.element" />
+  <Node _name="Index Array" uid="2177" uid_parent="root" inputs="array:64.unsigned byte array,index:2199.value" outputs="element:2177.element" />
+  <Node _name="Index Array" uid="2210" uid_parent="root" inputs="array:64.unsigned byte array,index:2225.value" outputs="element:2210.element" />
+  <Node _name="Index Array" uid="2397" uid_parent="root" inputs="array:64.unsigned byte array,index:2419.value" outputs="element:2397.element" />
+  <Node _name="Bundle By Name" uid="2526" uid_parent="root" fields="÷°º∆ ˝◊÷,÷°≥§∂»◊÷,±£¡Ù◊÷,÷°º∆ ˝∑¥¿°◊÷,Õ®—∂∫ÕAPSCπ ’œ◊÷, ˝æ›∞¸»∑»œ◊÷,Œ¨ª§√¸¡Ó”¶¥" outputs="output cluster:2526.output cluster" inputs="input cluster:269.value,÷°º∆ ˝◊÷:75.element,÷°≥§∂»◊÷:200.element,±£¡Ù◊÷:2177.element,÷°º∆ ˝∑¥¿°◊÷:2210.element,Õ®—∂∫ÕAPSCπ ’œ◊÷:235.?parmout, ˝æ›∞¸»∑»œ◊÷:432.element,Œ¨ª§√¸¡Ó”¶¥:826.substring" />
+  <Node _name="?primResID 1814" uid="235" uid_parent="root" outputs="?parmout:235.?parmout" inputs="?parm1:2397.element" />
+  <Node _name="Index Array" uid="432" uid_parent="root" outputs="element:432.element" inputs="array:64.unsigned byte array,index:456.value" />
+  <Node _name="String Subset" uid="826" uid_parent="root" outputs="substring:826.substring" inputs="length (rest):898.value,offset (0):886.value,string:1719.value" />
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+</VI>

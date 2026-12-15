@@ -1,0 +1,23 @@
+<VI _name="∂¡»°APSœµÕ≥º∞πÿº¸LRU.xctl:ReadLRUInit.vi" description="">
+  <Indicator _name="Current State" type="cluster{uint32.Numeric,cluster{array{string.◊÷∑˚¥Æ}.∂¡»°APSœµÕ≥LRU,array{string.◊÷∑˚¥Æ}.√¸¡Ó¬Î,array{string.◊÷∑˚¥Æ}.CTL±ÍÃ‚}.∂¡»°APSœµÕ≥LRU√¸¡Ó,cluster{string.√¸¡Ó◊÷,string.√¸¡Ó¬Î,string.CTL±ÍÃ‚}.∏¸–¬√¸¡Ó¬Î,ref{UserEvent}{string.”––ß◊÷¥•∑¢}.∂¡»°APSœµÕ≥LRU¥•∑¢,cluster{string.≥§∂»,string.∆´“∆,string.÷µ}.∂¡»°APSœµÕ≥LRU∆´“∆}" uid="15" uid_parent="root" value="[0,[[],[],[]],[,,],,[,,]]" conIdx="2" connection="recommended" inputs="value:1131.output cluster" />
+  <Control _name="Previous Version" type="cluster{uint16.Major,uint16.Minor,uint16.Fix,uint16.Build}" uid="154" uid_parent="root" value="[0,0,0,0]" conIdx="5" connection="recommended" outputs="value:154.value" />
+  <Control _name="Previous State" type="variant" uid="141" uid_parent="root" value="" conIdx="4" connection="recommended" outputs="value:" />
+  <Control _name="Default Indicator State" type="cluster{uint32.Numeric,cluster{array{string.◊÷∑˚¥Æ}.∂¡»°APSœµÕ≥LRU,array{string.◊÷∑˚¥Æ}.√¸¡Ó¬Î,array{string.◊÷∑˚¥Æ}.CTL±ÍÃ‚}.∂¡»°APSœµÕ≥LRU√¸¡Ó,cluster{string.√¸¡Ó◊÷,string.√¸¡Ó¬Î,string.CTL±ÍÃ‚}.∏¸–¬√¸¡Ó¬Î,ref{UserEvent}{string.”––ß◊÷¥•∑¢}.∂¡»°APSœµÕ≥LRU¥•∑¢,cluster{string.≥§∂»,string.∆´“∆,string.÷µ}.∂¡»°APSœµÕ≥LRU∆´“∆}" uid="14" uid_parent="root" value="[0,[[],[],[]],[,,],,[,,]]" outputs="value:14.value" />
+  <Control _name="Container State" type="cluster{bool.Indicator?,bool.Run Mode?,ref{LV.Control}. Refnum}" uid="47" uid_parent="root" value="[false,false,]" conIdx="3" connection="recommended" outputs="value:47.value" />
+  <Control _name="Default Control State" type="cluster{uint32.Numeric,cluster{array{string.◊÷∑˚¥Æ}.∂¡»°APSœµÕ≥LRU,array{string.◊÷∑˚¥Æ}.√¸¡Ó¬Î,array{string.◊÷∑˚¥Æ}.CTL±ÍÃ‚}.∂¡»°APSœµÕ≥LRU√¸¡Ó,cluster{string.√¸¡Ó◊÷,string.√¸¡Ó¬Î,string.CTL±ÍÃ‚}.∏¸–¬√¸¡Ó¬Î,ref{UserEvent}{string.”––ß◊÷¥•∑¢}.∂¡»°APSœµÕ≥LRU¥•∑¢,cluster{string.≥§∂»,string.∆´“∆,string.÷µ}.∂¡»°APSœµÕ≥LRU∆´“∆}" uid="404" uid_parent="root" value="[0,[[],[],[]],[,,],,[,,]]" outputs="value:404.value" />
+  <Constant _name="∂¡»°APSœµÕ≥LRU¥•∑¢" type="string" uid="1427" uid_parent="root" value="" outputs="value:1427.value" />
+  <Constant _name="œµÕ≥‘À––√¸¡Ó" type="string" uid="17" uid_parent="root" value="¶ÁÈ¡APSÏµÍ³" outputs="value:17.value" />
+  <Node _name="Unbundle By Name" uid="440" uid_parent="root" fields="Indicator?" outputs="Indicator?:440.Indicator?" inputs="input cluster:47.value" />
+  <Node _name="Select" uid="426" uid_parent="root" outputs="s? t\3Af:426.s? t\3Af" inputs="f:404.value,s:440.Indicator?,t:14.value" />
+  <Call uid="441" uid_parent="root" target="Version To Dotted String.vi" inputs="Version:154.value" outputs="String Version:" />
+  <Node _name="Bundle By Name" uid="1131" uid_parent="root" fields="∏¸–¬√¸¡Ó¬Î,∂¡»°APSœµÕ≥LRU¥•∑¢,∂¡»°APSœµÕ≥LRU∆´“∆,∂¡»°APSœµÕ≥LRU¥•∑¢,≥§∂»,∆´“∆" inputs="input cluster:426.s? t\3Af,∏¸–¬√¸¡Ó¬Î:1452.APS‘À––√¸¡Ó◊÷,∂¡»°APSœµÕ≥LRU¥•∑¢:1349.value,∂¡»°APSœµÕ≥LRU∆´“∆:1452.CTL±ÍÃ‚,∂¡»°APSœµÕ≥LRU¥•∑¢:1438.user event,≥§∂»:1452.≥§∂»,∆´“∆:1452.∆´“∆" outputs="output cluster:1131.output cluster" />
+  <Structure _name="For Loop" uid="1316" uid_parent="root" count="" maxin="" maxout="">
+    <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="1369" uid_parent="1316" value="0x" outputs="value:1369.value" />
+    <Node _name="Match Pattern" uid="1378" uid_parent="1316" inputs="string:1336.value,regular expression:1369.value" outputs="after substring:1378.after substring" />
+    <Call uid="24" uid_parent="1316" target="◊÷∑˚◊™H◊÷∑˚.vi" outputs=" Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ:24. Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ" inputs="◊÷∑˚¥Æ:1378.after substring" />
+    <Tunnel _id="In1" uid="1336" uid_parent="1316" mode="index" inputs="value:1452.√¸¡Ó¬Î" outputs="value:1336.value" />
+    <Tunnel _id="Out1" uid="1349" uid_parent="1316" mode="index" outputs="value:1349.value" inputs="value:24. Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ" />
+  </Structure>
+  <Node _name="Create User Event" uid="1438" uid_parent="root" outputs="user event:1438.user event" inputs="user event datatype:1427.value" />
+  <Call uid="1452" uid_parent="root" target="APS‘À––√¸¡Ó◊÷.vi" inputs="œµÕ≥‘À––√¸¡Ó:17.value" outputs="≥§∂»:1452.≥§∂»,CTL±ÍÃ‚:1452.CTL±ÍÃ‚,√¸¡Ó¬Î:1452.√¸¡Ó¬Î,APS‘À––√¸¡Ó◊÷:1452.APS‘À––√¸¡Ó◊÷,∆´“∆:1452.∆´“∆" />
+</VI>

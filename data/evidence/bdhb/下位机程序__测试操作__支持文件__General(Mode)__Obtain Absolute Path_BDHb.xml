@@ -1,0 +1,708 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SL__rootObject class="oHExt" uid="2">
+  <root class="diag" uid="3">
+    <objFlags>19328</objFlags>
+    <zPlaneList elements="6">
+      <SL__arrayElement class="ctlRefConst" uid="278">
+        <objFlags>4096</objFlags>
+        <termList elements="1">
+          <SL__arrayElement class="term" uid="281">
+            <objFlags>4096</objFlags>
+            <dco class="ctlRefDCO" uid="282">
+              <objFlags>1</objFlags>
+              <typeDesc>TypeID(4)</typeDesc>
+              <termBounds>(0, 0, 21, 112)</termBounds>
+              </dco>
+            </SL__arrayElement>
+          </termList>
+        <label class="label" uid="279">
+          <objFlags>1511754</objFlags>
+          <partID>16</partID>
+          <howGrow>4096</howGrow>
+          <bounds>(-19, 0, 0, 63)</bounds>
+          <image class="Image">
+            <ImageResID>-619</ImageResID>
+            </image>
+          <fgColor>01000000</fgColor>
+          <bgColor>01000000</bgColor>
+          <textRec class="textHair">
+            <mode>82948</mode>
+            <text>"±æ”¶”√≥Ã–Ú"</text>
+            <bgColor>01000000</bgColor>
+            <fr elements="1">
+              <SL__arrayElement class="fontRun">
+                <fontid>1</fontid>
+                </SL__arrayElement>
+              </fr>
+            </textRec>
+          </label>
+        <bounds>(359, 809, 380, 921)</bounds>
+        <shortCount>2</shortCount>
+        <clumpNum>131075</clumpNum>
+        <oMId>001F</oMId>
+        </SL__arrayElement>
+      <SL__arrayElement class="forLoop" uid="233">
+        <objFlags>268435712</objFlags>
+        <termList elements="3">
+          <SL__arrayElement class="term" uid="235">
+            <objFlags>36928</objFlags>
+            <dco class="lMax" uid="236">
+              <termList elements="2">
+                <SL__arrayElement uid="238" />
+                <SL__arrayElement uid="235" />
+                </termList>
+              <typeDesc>TypeID(5)</typeDesc>
+              <dcoFiller>512</dcoFiller>
+              <termBounds>(0, 0, 16, 16)</termBounds>
+              <termBMPs>2</termBMPs>
+              </dco>
+            </SL__arrayElement>
+          <SL__arrayElement class="term" uid="239">
+            <objFlags>4160</objFlags>
+            <dco class="rSR" uid="240">
+              <objFlags>1</objFlags>
+              <termList elements="2">
+                <SL__arrayElement uid="242" />
+                <SL__arrayElement uid="239" />
+                </termList>
+              <typeDesc>TypeID(6)</typeDesc>
+              <termBounds>(42, 111, 54, 127)</termBounds>
+              <termHotPoint>(-4, 0)</termHotPoint>
+              <termBMPs>4</termBMPs>
+              <lsrDCOList elements="1">
+                <SL__arrayElement uid="244" />
+                </lsrDCOList>
+              </dco>
+            </SL__arrayElement>
+          <SL__arrayElement class="term" uid="247">
+            <objFlags>36928</objFlags>
+            <dco class="lSR" uid="244">
+              <termList elements="2">
+                <SL__arrayElement uid="246" />
+                <SL__arrayElement uid="247" />
+                </termList>
+              <typeDesc>TypeID(7)</typeDesc>
+              <termBounds>(42, 0, 54, 16)</termBounds>
+              <termHotPoint>(4, 0)</termHotPoint>
+              <termBMPs>3</termBMPs>
+              <rsrDCO uid="240" />
+              </dco>
+            </SL__arrayElement>
+          </termList>
+        <bounds>(397, 1193, 491, 1320)</bounds>
+        <shortCount>10</shortCount>
+        <clumpNum>393219</clumpNum>
+        <contRect>(398, 1194, 486, 1315)</contRect>
+        <tunnelList elements="0" />
+        <diagramList elements="1">
+          <SL__arrayElement class="diag" uid="250">
+            <zPlaneList elements="2">
+              <SL__arrayElement class="prim" uid="259">
+                <termList elements="3">
+                  <SL__arrayElement class="term" uid="261">
+                    <objFlags>36864</objFlags>
+                    <dco class="parm" uid="262">
+                      <typeDesc>TypeID(8)</typeDesc>
+                      <termBounds>(0, 0, 32, 16)</termBounds>
+                      <primIndex>193</primIndex>
+                      </dco>
+                    </SL__arrayElement>
+                  <SL__arrayElement class="term" uid="264">
+                    <objFlags>4097</objFlags>
+                    <dco class="parm" uid="265">
+                      <objFlags>1</objFlags>
+                      <typeDesc>TypeID(9)</typeDesc>
+                      <termBounds>(0, 16, 16, 32)</termBounds>
+                      <primIndex>193</primIndex>
+                      <parmIndex>1</parmIndex>
+                      </dco>
+                    </SL__arrayElement>
+                  <SL__arrayElement class="term" uid="267">
+                    <objFlags>4097</objFlags>
+                    <dco class="parm" uid="268">
+                      <objFlags>1</objFlags>
+                      <typeDesc>TypeID(10)</typeDesc>
+                      <termBounds>(16, 16, 32, 32)</termBounds>
+                      <primIndex>193</primIndex>
+                      <parmIndex>2</parmIndex>
+                      </dco>
+                    </SL__arrayElement>
+                  </termList>
+                <bounds>(32, 47, 64, 79)</bounds>
+                <shortCount>2</shortCount>
+                <clumpNum>458755</clumpNum>
+                <primResID>1420</primResID>
+                <primIndex>193</primIndex>
+                </SL__arrayElement>
+              <SL__arrayElement uid="256" />
+              </zPlaneList>
+            <nodeList elements="2">
+              <SL__arrayElement class="sRN" uid="254">
+                <objFlags>4096</objFlags>
+                <termList elements="4">
+                  <SL__arrayElement class="term" uid="256">
+                    <objFlags>131392</objFlags>
+                    <dco uid="257" />
+                    </SL__arrayElement>
+                  <SL__arrayElement class="term" uid="238">
+                    <objFlags>131072</objFlags>
+                    <dco uid="236" />
+                    </SL__arrayElement>
+                  <SL__arrayElement class="term" uid="242">
+                    <objFlags>163840</objFlags>
+                    <dco uid="240" />
+                    </SL__arrayElement>
+                  <SL__arrayElement class="term" uid="246">
+                    <objFlags>131072</objFlags>
+                    <dco uid="244" />
+                    </SL__arrayElement>
+                  </termList>
+                <bounds>(-207, -574, -207, -574)</bounds>
+                <shortCount>1</shortCount>
+                <clumpNum>458755</clumpNum>
+                </SL__arrayElement>
+              <SL__arrayElement uid="259" />
+              </nodeList>
+            <signalList elements="2">
+              <SL__arrayElement class="signal" uid="270">
+                <termList elements="2">
+                  <SL__arrayElement uid="264" />
+                  <SL__arrayElement uid="242" />
+                  </termList>
+                <state>1</state>
+                <compressedWireTable>040800001008</compressedWireTable>
+                <lastSignalKind>562</lastSignalKind>
+                </SL__arrayElement>
+              <SL__arrayElement class="signal" uid="273">
+                <termList elements="2">
+                  <SL__arrayElement uid="246" />
+                  <SL__arrayElement uid="261" />
+                  </termList>
+                <state>1</state>
+                <compressedWireTable>0208</compressedWireTable>
+                <lastSignalKind>562</lastSignalKind>
+                </SL__arrayElement>
+              </signalList>
+            <bgColor>00FFFFFF</bgColor>
+            <firstNodeIdx>9</firstNodeIdx>
+            </SL__arrayElement>
+          </diagramList>
+        <loopIndexDCO class="lCnt" uid="257">
+          <termList elements="1">
+            <SL__arrayElement uid="256" />
+            </termList>
+          <typeDesc>TypeID(11)</typeDesc>
+          <termBounds>(73, 1, 89, 17)</termBounds>
+          <termBMPs>1</termBMPs>
+          </loopIndexDCO>
+        <loopLimitDCO uid="236" />
+        <srDCOList elements="1">
+          <SL__arrayElement uid="240" />
+          </srDCOList>
+        <ConditionDCOList elements="0" />
+        <ParForIndexDistribution>00</ParForIndexDistribution>
+        <ParForNumStaticWorkers>00</ParForNumStaticWorkers>
+        <DebuggingEnabled />
+        <OutputInstanceNumberFromP />
+        </SL__arrayElement>
+      <SL__arrayElement class="propNode" uid="210">
+        <objFlags>33559168</objFlags>
+        <termList elements="5">
+          <SL__arrayElement class="term" uid="212">
+            <objFlags>36864</objFlags>
+            <dco class="hGrowCItem" uid="213">
+              <objFlags>65536</objFlags>
+              <typeDesc>TypeID(12)</typeDesc>
+              <termBounds>(0, 0, 9, 13)</termBounds>
+              </dco>
+            </SL__arrayElement>
+          <SL__arrayElement class="term" uid="215">
+            <objFlags>4096</objFlags>
+            <dco class="hGrowCItem" uid="216">
+              <objFlags>262145</objFlags>
+              <typeDesc>TypeID(13)</typeDesc>
+              <termBounds>(0, 53, 9, 66)</termBounds>
+              </dco>
+            </SL__arrayElement>
+          <SL__arrayElement class="term" uid="218">
+            <objFlags>4096</objFlags>
+            <dco class="hGrowCItem" uid="219">
+              <objFlags>131072</objFlags>
+              <typeDesc>TypeID(14)</typeDesc>
+              <termBounds>(9, 0, 18, 13)</termBounds>
+              </dco>
+            </SL__arrayElement>
+          <SL__arrayElement class="term" uid="221">
+            <objFlags>4096</objFlags>
+            <dco class="hGrowCItem" uid="222">
+              <objFlags>524289</objFlags>
+              <typeDesc>TypeID(15)</typeDesc>
+              <termBounds>(9, 53, 18, 66)</termBounds>
+              </dco>
+            </SL__arrayElement>
+          <SL__arrayElement class="term" uid="224">
+            <objFlags>4096</objFlags>
+            <dco class="propItem" uid="225">
+              <objFlags>1</objFlags>
+              <typeDesc>TypeID(16)</typeDesc>
+              <termBounds>(18, 0, 37, 66)</termBounds>
+              <privDataList elements="0" />
+              <propList elements="1">
+                <SL__arrayElement class="propItemInfo" uid="228">
+                  <objFlags>4096</objFlags>
+                  <omidTypeDesc>TypeID(17)</omidTypeDesc>
+                  <dataTypeDesc>TypeID(18)</dataTypeDesc>
+                  <PropItemName>"App.Kind"</PropItemName>
+                  <PropItemCode>3</PropItemCode>
+                  </SL__arrayElement>
+                </propList>
+              </dco>
+            </SL__arrayElement>
+          </termList>
+        <bounds>(365, 911, 403, 977)</bounds>
+        <shortCount>4</shortCount>
+        <clumpNum>131075</clumpNum>
+        <dcoList elements="1">
+          <SL__arrayElement uid="225" />
+          </dcoList>
+        <permDCOList elements="4">
+          <SL__arrayElement uid="213" />
+          <SL__arrayElement uid="216" />
+          <SL__arrayElement uid="219" />
+          <SL__arrayElement uid="222" />
+          </permDCOList>
+        <nodeName>"App"</nodeName>
+        <oMId>001F</oMId>
+        </SL__arrayElement>
+      <SL__arrayElement class="prim" uid="205">
+        <objFlags>512</objFlags>
+        <termList elements="1">
+          <SL__arrayElement class="term" uid="207">
+            <objFlags>4097</objFlags>
+            <dco class="parm" uid="208">
+              <objFlags>1</objFlags>
+              <typeDesc>TypeID(19)</typeDesc>
+              <termBounds>(0, 0, 18, 18)</termBounds>
+              <primIndex>200</primIndex>
+              </dco>
+            </SL__arrayElement>
+          </termList>
+        <bounds>(429, 1159, 461, 1191)</bounds>
+        <shortCount>6</shortCount>
+        <clumpNum>131075</clumpNum>
+        <primResID>1426</primResID>
+        <primIndex>200</primIndex>
+        </SL__arrayElement>
+      <SL__arrayElement class="select" uid="33">
+        <objFlags>268503040</objFlags>
+        <termList elements="2">
+          <SL__arrayElement class="term" uid="97">
+            <objFlags>4231232</objFlags>
+            <dco class="caseSel" uid="99">
+              <termList elements="3">
+                <SL__arrayElement uid="112" />
+                <SL__arrayElement uid="113" />
+                <SL__arrayElement uid="97" />
+                </termList>
+              <typeDesc>TypeID(20)</typeDesc>
+              <termBounds>(20, 0, 32, 8)</termBounds>
+              <termBMPs>5</termBMPs>
+              </dco>
+            </SL__arrayElement>
+          <SL__arrayElement class="term" uid="114">
+            <objFlags>4198464</objFlags>
+            <dco class="selTun" uid="116">
+              <objFlags>2049</objFlags>
+              <termList elements="3">
+                <SL__arrayElement uid="118" />
+                <SL__arrayElement uid="119" />
+                <SL__arrayElement uid="114" />
+                </termList>
+              <typeDesc>TypeID(21)</typeDesc>
+              <termBounds>(36, 193, 45, 202)</termBounds>
+              </dco>
+            </SL__arrayElement>
+          </termList>
+        <bounds>(365, 982, 429, 1184)</bounds>
+        <shortCount>8</shortCount>
+        <clumpNum>131075</clumpNum>
+        <contRect>(371, 988, 423, 1178)</contRect>
+        <tunnelList elements="1">
+          <SL__arrayElement uid="116" />
+          </tunnelList>
+        <diagramList elements="2">
+          <SL__arrayElement class="diag" uid="122">
+            <objFlags>2048</objFlags>
+            <zPlaneList elements="1">
+              <SL__arrayElement uid="135" />
+              </zPlaneList>
+            <nodeList elements="1">
+              <SL__arrayElement class="sRN" uid="129">
+                <objFlags>4096</objFlags>
+                <termList elements="3">
+                  <SL__arrayElement class="term" uid="112">
+                    <objFlags>4325376</objFlags>
+                    <dco uid="99" />
+                    </SL__arrayElement>
+                  <SL__arrayElement class="term" uid="135">
+                    <objFlags>131136</objFlags>
+                    <dco class="bDConstDCO" uid="137">
+                      <typeDesc>TypeID(22)</typeDesc>
+                      <dsw>4096</dsw>
+                      <ddo class="stdNum" uid="141">
+                        <objFlags>397312</objFlags>
+                        <bounds>(30, 173, 51, 187)</bounds>
+                        <partsList elements="4">
+                          <SL__arrayElement class="numLabel" uid="144">
+                            <objFlags>1448242</objFlags>
+                            <partID>10</partID>
+                            <masterPart>9</masterPart>
+                            <howGrow>240</howGrow>
+                            <bounds>(1, 1, 20, 13)</bounds>
+                            <image class="Image">
+                              <ImageResID>-11</ImageResID>
+                              </image>
+                            <fgColor>01000000</fgColor>
+                            <bgColor>00FFFFFF</bgColor>
+                            <textRec class="textHair">
+                              <flags>512</flags>
+                              <mode>8406034</mode>
+                              <bgColor>00FFFFFF</bgColor>
+                              <fr elements="1">
+                                <SL__arrayElement class="fontRun">
+                                  <fontid>1</fontid>
+                                  </SL__arrayElement>
+                                </fr>
+                              </textRec>
+                            <format>"%.0f"</format>
+                            </SL__arrayElement>
+                          <SL__arrayElement class="multiCosm" uid="145">
+                            <objFlags>6458</objFlags>
+                            <partID>15</partID>
+                            <masterPart>9</masterPart>
+                            <howGrow>4104</howGrow>
+                            <bounds>(4, -4, 16, 2)</bounds>
+                            <fgColor>000000FF</fgColor>
+                            <bgColor>00FFFFFF</bgColor>
+                            <table elements="5">
+                              <SL__arrayElement class="Image">
+                                <ImageResID>-2000</ImageResID>
+                                </SL__arrayElement>
+                              <SL__arrayElement class="Image">
+                                <ImageResID>-2001</ImageResID>
+                                </SL__arrayElement>
+                              <SL__arrayElement class="Image">
+                                <ImageResID>-2002</ImageResID>
+                                </SL__arrayElement>
+                              <SL__arrayElement class="Image">
+                                <ImageResID>-2003</ImageResID>
+                                </SL__arrayElement>
+                              <SL__arrayElement class="Image">
+                                <ImageResID>-2095</ImageResID>
+                                </SL__arrayElement>
+                              </table>
+                            </SL__arrayElement>
+                          <SL__arrayElement class="cosm" uid="147">
+                            <objFlags>6451</objFlags>
+                            <partID>9</partID>
+                            <howGrow>240</howGrow>
+                            <bounds>(0, 0, 21, 14)</bounds>
+                            <image class="Image">
+                              <ImageResID>-17</ImageResID>
+                              </image>
+                            <fgColor>000000FF</fgColor>
+                            <bgColor>00FFFFFF</bgColor>
+                            </SL__arrayElement>
+                          <SL__arrayElement class="annex" uid="150">
+                            <partID>66</partID>
+                            <refListLength>0</refListLength>
+                            <hGrowNodeListLength>0</hGrowNodeListLength>
+                            <rsrcID>2005</rsrcID>
+                            </SL__arrayElement>
+                          </partsList>
+                        <typeDesc>TypeID(23)</typeDesc>
+                        <MouseWheelSupport>2</MouseWheelSupport>
+                        </ddo>
+                      <ConstValue>00000004</ConstValue>
+                      </dco>
+                    </SL__arrayElement>
+                  <SL__arrayElement class="term" uid="118">
+                    <objFlags>4358144</objFlags>
+                    <dco uid="116" />
+                    </SL__arrayElement>
+                  </termList>
+                <bounds>(532, -461, 532, -461)</bounds>
+                <shortCount>1</shortCount>
+                <clumpNum>196611</clumpNum>
+                </SL__arrayElement>
+              </nodeList>
+            <signalList elements="1">
+              <SL__arrayElement class="signal" uid="158">
+                <termList elements="2">
+                  <SL__arrayElement uid="135" />
+                  <SL__arrayElement uid="118" />
+                  </termList>
+                <state>33</state>
+                <compressedWireTable>0208</compressedWireTable>
+                <lastSignalKind>16643</lastSignalKind>
+                </SL__arrayElement>
+              </signalList>
+            <bgColor>00FFFFFF</bgColor>
+            <firstNodeIdx>7</firstNodeIdx>
+            </SL__arrayElement>
+          <SL__arrayElement class="diag" uid="164">
+            <objFlags>2048</objFlags>
+            <zPlaneList elements="1">
+              <SL__arrayElement uid="171" />
+              </zPlaneList>
+            <nodeList elements="1">
+              <SL__arrayElement class="sRN" uid="169">
+                <objFlags>4096</objFlags>
+                <termList elements="3">
+                  <SL__arrayElement class="term" uid="113">
+                    <objFlags>4325376</objFlags>
+                    <dco uid="99" />
+                    </SL__arrayElement>
+                  <SL__arrayElement class="term" uid="171">
+                    <objFlags>135232</objFlags>
+                    <dco class="bDConstDCO" uid="172">
+                      <typeDesc>TypeID(24)</typeDesc>
+                      <dsw>4096</dsw>
+                      <ddo class="stdNum" uid="174">
+                        <objFlags>397312</objFlags>
+                        <bounds>(30, 173, 51, 187)</bounds>
+                        <partsList elements="4">
+                          <SL__arrayElement class="numLabel" uid="176">
+                            <objFlags>1448242</objFlags>
+                            <partID>10</partID>
+                            <masterPart>9</masterPart>
+                            <howGrow>240</howGrow>
+                            <bounds>(1, 1, 20, 13)</bounds>
+                            <image class="Image">
+                              <ImageResID>-11</ImageResID>
+                              </image>
+                            <fgColor>01000000</fgColor>
+                            <bgColor>00FFFFFF</bgColor>
+                            <textRec class="textHair">
+                              <flags>512</flags>
+                              <mode>8406034</mode>
+                              <bgColor>00FFFFFF</bgColor>
+                              <fr elements="1">
+                                <SL__arrayElement class="fontRun">
+                                  <fontid>1</fontid>
+                                  </SL__arrayElement>
+                                </fr>
+                              </textRec>
+                            <format>"%.0f"</format>
+                            </SL__arrayElement>
+                          <SL__arrayElement class="multiCosm" uid="177">
+                            <objFlags>6458</objFlags>
+                            <partID>15</partID>
+                            <masterPart>9</masterPart>
+                            <howGrow>4104</howGrow>
+                            <bounds>(4, -4, 16, 2)</bounds>
+                            <fgColor>000000FF</fgColor>
+                            <bgColor>00FFFFFF</bgColor>
+                            <table elements="5">
+                              <SL__arrayElement class="Image">
+                                <ImageResID>-2000</ImageResID>
+                                </SL__arrayElement>
+                              <SL__arrayElement class="Image">
+                                <ImageResID>-2001</ImageResID>
+                                </SL__arrayElement>
+                              <SL__arrayElement class="Image">
+                                <ImageResID>-2002</ImageResID>
+                                </SL__arrayElement>
+                              <SL__arrayElement class="Image">
+                                <ImageResID>-2003</ImageResID>
+                                </SL__arrayElement>
+                              <SL__arrayElement class="Image">
+                                <ImageResID>-2095</ImageResID>
+                                </SL__arrayElement>
+                              </table>
+                            </SL__arrayElement>
+                          <SL__arrayElement class="cosm" uid="178">
+                            <objFlags>6451</objFlags>
+                            <partID>9</partID>
+                            <howGrow>240</howGrow>
+                            <bounds>(0, 0, 21, 14)</bounds>
+                            <image class="Image">
+                              <ImageResID>-17</ImageResID>
+                              </image>
+                            <fgColor>000000FF</fgColor>
+                            <bgColor>00FFFFFF</bgColor>
+                            </SL__arrayElement>
+                          <SL__arrayElement class="annex" uid="179">
+                            <partID>66</partID>
+                            <refListLength>0</refListLength>
+                            <hGrowNodeListLength>0</hGrowNodeListLength>
+                            <rsrcID>2005</rsrcID>
+                            </SL__arrayElement>
+                          </partsList>
+                        <typeDesc>TypeID(25)</typeDesc>
+                        <MouseWheelSupport>2</MouseWheelSupport>
+                        </ddo>
+                      <ConstValue>00000006</ConstValue>
+                      </dco>
+                    </SL__arrayElement>
+                  <SL__arrayElement class="term" uid="119">
+                    <objFlags>4358144</objFlags>
+                    <dco uid="116" />
+                    </SL__arrayElement>
+                  </termList>
+                <bounds>(1509, -787, 1509, -787)</bounds>
+                <shortCount>1</shortCount>
+                <clumpNum>262147</clumpNum>
+                </SL__arrayElement>
+              </nodeList>
+            <signalList elements="1">
+              <SL__arrayElement class="signal" uid="183">
+                <termList elements="2">
+                  <SL__arrayElement uid="171" />
+                  <SL__arrayElement uid="119" />
+                  </termList>
+                <state>33</state>
+                <compressedWireTable>0208</compressedWireTable>
+                <lastSignalKind>16643</lastSignalKind>
+                </SL__arrayElement>
+              </signalList>
+            <bgColor>00FFFFFF</bgColor>
+            <firstNodeIdx>8</firstNodeIdx>
+            </SL__arrayElement>
+          </diagramList>
+        <caseSelDCO uid="99" />
+        <selString class="selLabel" uid="188">
+          <objFlags>2363697</objFlags>
+          <partID>80</partID>
+          <masterPart>9</masterPart>
+          <howGrow>52</howGrow>
+          <bounds>(0, 8, 19, 183)</bounds>
+          <image class="Image">
+            <ImageResID>-11</ImageResID>
+            </image>
+          <bgColor>00FFFFFF</bgColor>
+          <textRec class="textHair">
+            <mode>17665</mode>
+            <text>" "Development System", Default "</text>
+            <bgColor>00FFFFFF</bgColor>
+            <fr elements="1">
+              <SL__arrayElement class="fontRun">
+                <fontid>1</fontid>
+                </SL__arrayElement>
+              </fr>
+            </textRec>
+          <nVisItems>10</nVisItems>
+          </selString>
+        <SelectNRightType>2</SelectNRightType>
+        <SelectRangeArray32 elements="2">
+          <SL__arrayElement class="SelectorRange">
+            <start>1</start>
+            <end>1</end>
+            <startRangeType>0</startRangeType>
+            <endRangeType>0</endRangeType>
+            <diagramIdx>0</diagramIdx>
+            </SL__arrayElement>
+          <SL__arrayElement class="SelectorRange">
+            <start>2</start>
+            <end>2</end>
+            <startRangeType>0</startRangeType>
+            <endRangeType>0</endRangeType>
+            <diagramIdx>1</diagramIdx>
+            </SL__arrayElement>
+          </SelectRangeArray32>
+        <SelectStringArray elements="0" />
+        <SelectSelLabFlags>10DC</SelectSelLabFlags>
+        </SL__arrayElement>
+      <SL__arrayElement uid="203" />
+      </zPlaneList>
+    <nodeList elements="6">
+      <SL__arrayElement class="sRN" uid="7">
+        <objFlags>16384</objFlags>
+        <termList elements="1">
+          <SL__arrayElement class="fPTerm" uid="203">
+            <objFlags>163904</objFlags>
+            <dco uid="201" />
+            <bounds>(437, 1329, 453, 1361)</bounds>
+            <label class="label" uid="204">
+              <objFlags>1507650</objFlags>
+              <partID>16</partID>
+              <howGrow>4096</howGrow>
+              <bounds>(0, 32, 19, 61)</bounds>
+              <image class="Image">
+                <ImageResID>-619</ImageResID>
+                </image>
+              <fgColor>01000000</fgColor>
+              <bgColor>01000000</bgColor>
+              <textRec class="textHair">
+                <flags>32768</flags>
+                <mode>17412</mode>
+                <bgColor>01000000</bgColor>
+                </textRec>
+              </label>
+            </SL__arrayElement>
+          </termList>
+        <bounds>(0, 0, 0, 0)</bounds>
+        <shortCount>1</shortCount>
+        <clumpNum>131075</clumpNum>
+        </SL__arrayElement>
+      <SL__arrayElement uid="33" />
+      <SL__arrayElement uid="205" />
+      <SL__arrayElement uid="210" />
+      <SL__arrayElement uid="233" />
+      <SL__arrayElement uid="278" />
+      </nodeList>
+    <signalList elements="5">
+      <SL__arrayElement class="signal" uid="187">
+        <termList elements="2">
+          <SL__arrayElement uid="239" />
+          <SL__arrayElement uid="203" />
+          </termList>
+        <state>1</state>
+        <compressedWireTable>0208</compressedWireTable>
+        <lastSignalKind>562</lastSignalKind>
+        </SL__arrayElement>
+      <SL__arrayElement class="signal" uid="294">
+        <termList elements="2">
+          <SL__arrayElement uid="281" />
+          <SL__arrayElement uid="212" />
+          </termList>
+        <state>1</state>
+        <compressedWireTable>0208</compressedWireTable>
+        <lastSignalKind>368</lastSignalKind>
+        </SL__arrayElement>
+      <SL__arrayElement class="signal" uid="291">
+        <termList elements="2">
+          <SL__arrayElement uid="224" />
+          <SL__arrayElement uid="97" />
+          </termList>
+        <state>1</state>
+        <compressedWireTable>040801001501</compressedWireTable>
+        <lastSignalKind>263</lastSignalKind>
+        </SL__arrayElement>
+      <SL__arrayElement class="signal" uid="288">
+        <termList elements="2">
+          <SL__arrayElement uid="114" />
+          <SL__arrayElement uid="235" />
+          </termList>
+        <state>1</state>
+        <compressedWireTable>0208</compressedWireTable>
+        <lastSignalKind>259</lastSignalKind>
+        </SL__arrayElement>
+      <SL__arrayElement class="signal" uid="284">
+        <termList elements="2">
+          <SL__arrayElement uid="207" />
+          <SL__arrayElement uid="247" />
+          </termList>
+        <state>1</state>
+        <compressedWireTable>0208</compressedWireTable>
+        <lastSignalKind>562</lastSignalKind>
+        </SL__arrayElement>
+      </signalList>
+    <bgColor>00FFFFFF</bgColor>
+    <firstNodeIdx>1</firstNodeIdx>
+    </root>
+  <pBounds>(276, 823, 578, 1398)</pBounds>
+  <dBounds>(284, 666, 566, 1533)</dBounds>
+  <origin>(329, 116)</origin>
+  <instrStyle>31</instrStyle>
+  </SL__rootObject>

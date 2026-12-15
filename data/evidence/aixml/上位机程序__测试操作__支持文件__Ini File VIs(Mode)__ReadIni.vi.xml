@@ -1,0 +1,111 @@
+<VI _name="ReadIni.vi" description="">
+  <Control _name="Œƒº˛√˚≥∆" type="string" uid="5537" uid_parent="root" value="path:\\\\×ÊÔ´ÅäÖÃ\\System Config.ini" conIdx="0" connection="recommended" outputs="value:5537.value" />
+  <Constant _name="Ini Cluster" type="cluster{array{string.String}.Ini.Section,array.2{string}.Ini.Key,array.2{string.String}.Ini.Value(String),array.2{string.String}.Ini.Value(HexString)}" uid="497" uid_parent="root" value="[[],[],[],[]]" outputs="value:497.value" />
+  <Indicator _name="Ini Cluster" type="cluster{array{string.String}.Ini.Section,array.2{string}.Ini.Key,array.2{string.String}.Ini.Value(String),array.2{string.String}.Ini.Value(HexString)}" uid="1092" uid_parent="root" value="[[],[],[],[]]" conIdx="4" connection="recommended" inputs="value:138.output cluster" />
+  <Call uid="1603" uid_parent="root" target="File is Existent.vi" inputs="Œƒº˛√˚≥∆:5537.value" outputs="¬∑æ∂∏±±æ:1603.¬∑æ∂∏±±æ, «∑Ò¥Ê‘⁄£ø:1603. «∑Ò¥Ê‘⁄£ø" />
+  <Structure _name="Case Structure" uid="2008" uid_parent="root" selectin="1603. «∑Ò¥Ê‘⁄£ø">
+    <Tunnel _id="In1" uid="2596" uid_parent="2008" inputs="value:1603.¬∑æ∂∏±±æ" />
+    <Tunnel _id="In2" uid="8062" uid_parent="2008" inputs="value:5537.value" />
+    <CaseFrame selector="False" uid="2528" uid_parent="2008" selectout="">
+      <Tunnel _id="In1" uid="2593" uid_parent="2528" />
+      <Tunnel _id="In2" uid="8054" uid_parent="2528" outputs="value:8054.value" />
+      <Tunnel _id="Out1" uid="5558" uid_parent="2528" inputs="value:4577.value" />
+      <Tunnel _id="Out2" uid="3656" uid_parent="2528" inputs="value:4515.value" />
+      <Tunnel _id="Out3" uid="3670" uid_parent="2528" inputs="value:4515.value" />
+      <Tunnel _id="Out4" uid="3683" uid_parent="2528" inputs="value:4515.value" />
+      <Constant _name="◊÷∑˚¥Æ" type="string" uid="8166" uid_parent="2528" value=" Not Find!" outputs="value:8166.value" />
+      <Constant type="array{string.String}" uid="4577" uid_parent="2528" value="[]" outputs="value:4577.value" />
+      <Constant type="array.2{string.String}" uid="4515" uid_parent="2528" value="[]" outputs="value:4515.value" />
+      <Node _name="One Button Dialog" uid="7964" uid_parent="2528" inputs="message:7954.concatenated string" />
+      <Node _name="Concatenate Strings" uid="7954" uid_parent="2528" outputs="concatenated string:7954.concatenated string" inputs="string:8054.value,string:8166.value" />
+    </CaseFrame>
+    <CaseFrame selector="True" uid="2546" uid_parent="2008" selectout="">
+      <Tunnel _id="In1" uid="2595" uid_parent="2546" outputs="value:2595.value" />
+      <Tunnel _id="In2" uid="8058" uid_parent="2546" outputs="value:8058.value" />
+      <Tunnel _id="Out1" uid="5562" uid_parent="2546" inputs="value:5080.value" />
+      <Tunnel _id="Out2" uid="5635" uid_parent="2546" inputs="value:5093.value" />
+      <Tunnel _id="Out3" uid="5665" uid_parent="2546" inputs="value:5423.value" />
+      <Tunnel _id="Out4" uid="3688" uid_parent="2546" inputs="value:1898.value" />
+      <Call uid="1725" uid_parent="2546" target="NI_LVConfig.lvlib:Open Config Data.vi" outputs="error out:1725.error out,file created?:,refnum:1725.refnum" inputs="error in (no error):,create file if necessary (T):,configuration file path:2595.value" />
+      <Call uid="1772" uid_parent="2546" target="NI_LVConfig.lvlib:Get Section Names.vi" inputs="error in (no error):1725.error out,refnum:1725.refnum" outputs="error out:,section names:1772.section names,refnum out:1772.refnum out" />
+      <Structure _name="For Loop" uid="3857" uid_parent="2546" count="" maxin="" maxout="">
+        <Call uid="5590" uid_parent="3857" target="NI_LVConfig.lvlib:Get Key Names.vi" outputs="error out:,key names:5590.key names,section exists?:5590.section exists?,refnum out:5590.refnum out" inputs="section:3890.value,error in (no error):,refnum:3903.value" />
+        <Structure _name="Case Structure" uid="5770" uid_parent="3857" selectin="5590.section exists?">
+          <Tunnel _id="In1" uid="5920" uid_parent="5770" inputs="value:5590.key names" />
+          <Tunnel _id="In2" uid="7121" uid_parent="5770" inputs="value:5590.refnum out" />
+          <Tunnel _id="In3" uid="7186" uid_parent="5770" inputs="value:3890.value" />
+          <Tunnel _id="In4" uid="3979" uid_parent="5770" inputs="value:3993.value" />
+          <CaseFrame selector="False" uid="5841" uid_parent="5770" selectout="">
+            <Tunnel _id="In1" uid="5912" uid_parent="5841" />
+            <Tunnel _id="In2" uid="7113" uid_parent="5841" />
+            <Tunnel _id="In3" uid="7178" uid_parent="5841" outputs="value:7178.value" />
+            <Tunnel _id="In4" uid="3971" uid_parent="5841" outputs="value:3971.value" />
+            <Tunnel _id="Out1" uid="5804" uid_parent="5841" inputs="value:1981.value" />
+            <Tunnel _id="Out2" uid="5837" uid_parent="5841" inputs="value:3264.value" />
+            <Tunnel _id="Out3" uid="5312" uid_parent="5841" inputs="value:3051.value" />
+            <Tunnel _id="Out4" uid="5325" uid_parent="5841" inputs="value:3051.value" />
+            <Tunnel _id="Out5" uid="4614" uid_parent="5841" inputs="value:3051.value" />
+            <Tunnel _id="Out6" uid="5436" uid_parent="5841" inputs="value:3264.value" />
+            <Tunnel _id="Out7" uid="5557" uid_parent="5841" inputs="value:3264.value" />
+            <Tunnel _id="Out8" uid="5680" uid_parent="5841" inputs="value:3051.value" />
+            <Constant _name="◊÷∑˚¥Æ" type="string" uid="8517" uid_parent="5841" value=" Not Find!" outputs="value:8517.value" />
+            <Constant _name="◊÷∑˚¥Æ" type="string" uid="3806" uid_parent="5841" value="&quot;" outputs="value:3806.value" />
+            <Constant _name="◊÷∑˚¥Æ" type="string" uid="2023" uid_parent="5841" value="¡·Section =&quot;" outputs="value:2023.value" />
+            <Constant _name="◊÷∑˚¥Æ" type="string" uid="4360" uid_parent="5841" value="¡¶" outputs="value:4360.value" />
+            <Constant type="bool" uid="3051" uid_parent="5841" value="false" outputs="value:3051.value" />
+            <Constant _name="String" type="string" uid="1981" uid_parent="5841" value="" outputs="value:1981.value" />
+            <Constant type="array{string.String}" uid="3264" uid_parent="5841" value="[]" outputs="value:3264.value" />
+            <Node _name="One Button Dialog" uid="3787" uid_parent="5841" inputs="message:3807.concatenated string" />
+            <Node _name="Concatenate Strings" uid="3807" uid_parent="5841" inputs="string:4360.value,string:3971.value,string:2023.value,string:7178.value,string:3806.value,string:8517.value" outputs="concatenated string:3807.concatenated string" />
+          </CaseFrame>
+          <CaseFrame selector="True" uid="5847" uid_parent="5770" selectout="">
+            <Tunnel _id="In1" uid="5916" uid_parent="5847" outputs="value:5916.value" />
+            <Tunnel _id="In2" uid="7117" uid_parent="5847" outputs="value:7117.value" />
+            <Tunnel _id="In3" uid="7182" uid_parent="5847" outputs="value:7182.value" />
+            <Tunnel _id="In4" uid="3975" uid_parent="5847" />
+            <Tunnel _id="Out1" uid="5808" uid_parent="5847" inputs="value:5046.value" />
+            <Tunnel _id="Out2" uid="5862" uid_parent="5847" inputs="value:3137.value" />
+            <Tunnel _id="Out3" uid="5316" uid_parent="5847" inputs="value:5761.value" />
+            <Tunnel _id="Out4" uid="5344" uid_parent="5847" inputs="value:5761.value" />
+            <Tunnel _id="Out5" uid="4618" uid_parent="5847" inputs="value:5761.value" />
+            <Tunnel _id="Out6" uid="5440" uid_parent="5847" inputs="value:4484.value" />
+            <Tunnel _id="Out7" uid="5563" uid_parent="5847" inputs="value:5964.value" />
+            <Tunnel _id="Out8" uid="5686" uid_parent="5847" inputs="value:5761.value" />
+            <Constant type="bool" uid="5761" uid_parent="5847" value="true" outputs="value:5761.value" />
+            <Structure _name="For Loop" uid="6983" uid_parent="5847" count="" maxin="" maxout="">
+              <Call uid="4239" uid_parent="6983" adapt="true" instance="NI_LVConfig.lvlib:Read Key (String).vi" target="NI_LVConfig.lvlib:Read Key.vi" inputs="read raw string? (F):,section:7201.value,error in (no error):,default value:,key:7014.value,refnum:7135.value" outputs="error out:,value:4239.value,found?:4239.found?,refnum out:" />
+              <Call uid="700" uid_parent="6983" target="00.◊÷∑˚¥Æ◊™ Æ¡˘Ω¯÷∆.vi" outputs=" Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ:700. Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ" inputs="◊÷∑˚¥Æ:4239.value" />
+              <Tunnel _id="In1" uid="7014" uid_parent="6983" mode="index" inputs="value:5916.value" outputs="value:7014.value" />
+              <Tunnel _id="In2" uid="7135" uid_parent="6983" mode="index" inputs="value:7117.value" outputs="value:7135.value" />
+              <Tunnel _id="In3" uid="7201" uid_parent="6983" mode="index" inputs="value:7182.value" outputs="value:7201.value" />
+              <Tunnel _id="Out1" uid="3137" uid_parent="6983" mode="index" outputs="value:3137.value" cond="4239.found?" inputs="value:4239.value" />
+              <Tunnel _id="Out2" uid="4484" uid_parent="6983" mode="index" outputs="value:4484.value" inputs="value:7014.value" cond="4239.found?" />
+              <Tunnel _id="Out3" uid="5046" uid_parent="6983" outputs="value:5046.value" inputs="value:7201.value" />
+              <Tunnel _id="Out4" uid="5964" uid_parent="6983" mode="index" outputs="value:5964.value" cond="4239.found?" inputs="value:700. Æ¡˘Ω¯÷∆’˚–Õ◊÷∑˚¥Æ" />
+            </Structure>
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="5812" uid_parent="5770" outputs="value:5812.value" />
+          <Tunnel _id="Out2" uid="5866" uid_parent="5770" outputs="value:5866.value" />
+          <Tunnel _id="Out3" uid="5320" uid_parent="5770" outputs="value:5320.value" />
+          <Tunnel _id="Out4" uid="5348" uid_parent="5770" outputs="value:5348.value" />
+          <Tunnel _id="Out5" uid="5714" uid_parent="5770" outputs="value:5714.value" />
+          <Tunnel _id="Out6" uid="5444" uid_parent="5770" outputs="value:5444.value" />
+          <Tunnel _id="Out7" uid="5567" uid_parent="5770" outputs="value:5567.value" />
+          <Tunnel _id="Out8" uid="5690" uid_parent="5770" outputs="value:5690.value" />
+        </Structure>
+        <Tunnel _id="In1" uid="3890" uid_parent="3857" mode="index" inputs="value:1772.section names" outputs="value:3890.value" />
+        <Tunnel _id="In2" uid="3903" uid_parent="3857" mode="index" inputs="value:1772.refnum out" outputs="value:3903.value" />
+        <Tunnel _id="In3" uid="3993" uid_parent="3857" mode="index" inputs="value:8058.value" outputs="value:3993.value" />
+        <Tunnel _id="Out1" uid="5080" uid_parent="3857" mode="index" outputs="value:5080.value" cond="5320.value" inputs="value:5812.value" />
+        <Tunnel _id="Out2" uid="5093" uid_parent="3857" mode="index" outputs="value:5093.value" cond="5714.value" inputs="value:5866.value" />
+        <Tunnel _id="Out3" uid="1898" uid_parent="3857" mode="index" outputs="value:1898.value" inputs="value:5567.value" cond="5348.value" />
+        <Tunnel _id="Out4" uid="5423" uid_parent="3857" mode="index" outputs="value:5423.value" cond="5690.value" inputs="value:5444.value" />
+      </Structure>
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="5566" uid_parent="2008" outputs="value:5566.value" />
+    <Tunnel _id="Out2" uid="5639" uid_parent="2008" outputs="value:5639.value" />
+    <Tunnel _id="Out3" uid="5671" uid_parent="2008" outputs="value:5671.value" />
+    <Tunnel _id="Out4" uid="5696" uid_parent="2008" outputs="value:5696.value" />
+  </Structure>
+  <Node _name="Bundle By Name" uid="138" uid_parent="root" fields="Ini.Section,Ini.Value(String),Ini.Key,Ini.Value(HexString)" outputs="output cluster:138.output cluster" inputs="input cluster:497.value,Ini.Section:5566.value,Ini.Value(String):5639.value,Ini.Key:5671.value,Ini.Value(HexString):5696.value" />
+</VI>
