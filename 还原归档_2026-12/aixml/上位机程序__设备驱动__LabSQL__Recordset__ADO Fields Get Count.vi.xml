@@ -1,8 +1,0 @@
-<VI _name="ADO Fields Get Count.vi" description="">
-  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="6" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:6.value" />
-  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="10" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:141.error out" />
-  <Control _name="Fields In" type="ref{ActiveX}" uid="58" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:58.value" />
-  <Indicator _name="Fields Out" type="ref{ActiveX}" uid="67" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:141.reference out" />
-  <Indicator _name="Count" type="int32" uid="73" uid_parent="root" value="0" conIdx="2" connection="recommended" inputs="value:141.Count" />
-  <Node _name="Property Node" uid="141" uid_parent="root" fields="read+Count" type="{ActiveX}" outputs="reference out:141.reference out,error out:141.error out,Count:141.Count" inputs="reference:58.value,error in (no error):6.value" />
-</VI>

@@ -1,9 +1,0 @@
-<VI _name="ADO Connection Execute.vi" description="">
-  <Control _name="ADODB._Connection In" type="ref{ActiveX}" uid="104" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:104.value" />
-  <Indicator _name="ADODB._Connection Out" type="ref{ActiveX}" uid="96" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:283.reference out" />
-  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="60" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:60.value" />
-  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="24" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:283.error out" />
-  <Indicator _name="RecordSet" type="ref{ActiveX}" uid="16" uid_parent="root" value="" conIdx="2" connection="recommended" inputs="value:283.Execute" />
-  <Control _name="CommandText" type="string" uid="7" uid_parent="root" value="" conIdx="10" connection="recommended" outputs="value:7.value" />
-  <Node _name="Invoke Node" uid="283" uid_parent="root" target="Execute" type="{ActiveX}" outputs="reference out:283.reference out,error out:283.error out,Execute:283.Execute" inputs="reference:104.value,error in (no error):60.value,CommandText:7.value" />
-</VI>

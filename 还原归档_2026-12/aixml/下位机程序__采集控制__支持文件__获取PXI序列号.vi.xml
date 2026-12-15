@@ -1,7 +1,0 @@
-<VI _name="获取PXI序列号.vi" description="">
-  <Indicator _name="–Ú¡–∫≈" type="string" uid="304" uid_parent="root" value="" inputs="value:272.SerialNum" />
-  <Indicator _name="÷˜NIC\3AMACµÿ÷∑" type="string" uid="175" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:272.MACAddr" />
-  <Node _name="Property Node" uid="272" uid_parent="root" fields="read+SerialNum,read+MACAddr" type="{GenClassTag.System Session.nisyscfg}" outputs="Session out:272.Session out,SerialNum:272.SerialNum,MACAddr:272.MACAddr" inputs="Session out:365.Session out" />
-  <Call uid="365" uid_parent="root" target="nisyscfg.lvlib:Initialize Session.vi" outputs="error out:,Session out:365.Session out" inputs="Password:,Connect Timeout (4000 ms):,User Name:,error in (no error):,Language (Automatic):,Force Property Refresh (T):,Target (localhost):" />
-  <Call uid="487" uid_parent="root" adapt="true" instance="nisyscfg.lvlib:Close (System).vi" target="nisyscfg.lvlib:Close.vi" inputs="error in (no error):,Session in:272.Session out" outputs="error out:" />
-</VI>

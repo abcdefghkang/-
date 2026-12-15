@@ -1,8 +1,0 @@
-<VI _name="DB_UserTest.vi" description="Test reading user table from Access into 2D array.">
-  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="20062" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:23.error out" />
-  <Indicator _name="AllData" type="array.2{string}" uid="14" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:23.AllData" />
-  <Constant _name="sql" type="string" uid="20105" uid_parent="root" value="select * from [01_ÓÃ»§¹ÜÀí\5D" outputs="value:20105.value" />
-  <Call uid="20132" uid_parent="root" target="AccessLink.vi" outputs="error out:20132.error out,AccessData out:20132.AccessData out" inputs="error in:,AccessData:" />
-  <Node _name="Bundle By Name" uid="20163" uid_parent="root" fields="SQL query" inputs="input cluster:20132.AccessData out,SQL query:20105.value" outputs="output cluster:20163.output cluster" />
-  <Call uid="23" uid_parent="root" target="AccessReadAll.vi" outputs="error out:23.error out,AccessData out:,AllData:23.AllData" inputs="error in:20132.error out,AccessData:20163.output cluster" />
-</VI>

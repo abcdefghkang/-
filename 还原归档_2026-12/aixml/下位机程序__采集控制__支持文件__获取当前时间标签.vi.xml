@@ -1,9 +1,0 @@
-<VI _name="获取当前时间标签.vi" description="">
-  <Constant _name=" ±º‰∏Ò Ω◊÷∑˚¥Æ(%c)" type="string" uid="94" uid_parent="root" value="%Y-%m-%d %H:%M:%S%3u" outputs="value:94.value" />
-  <Indicator _name="ƒÍ-‘¬-»’  ±\3A∑÷\3A√Î.∫¡√Î" type="string" uid="43" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:77.date/time string" />
-  <Constant _name=" ±º‰∏Ò Ω◊÷∑˚¥Æ(%c)" type="string" uid="143" uid_parent="root" value="%Y-%m-%d-%H-%M-%S" outputs="value:143.value" />
-  <Indicator _name="ƒÍ-‘¬-»’  ±\3A∑÷\3A√Î" type="string" uid="199" uid_parent="root" value="" conIdx="15" connection="recommended" inputs="value:122.date/time string" />
-  <Node _name="Get Date/Time In Seconds" uid="71" uid_parent="root" outputs="seconds since 1Jan1904:71.seconds since 1Jan1904" />
-  <Node _name="Format Date/Time String" uid="77" uid_parent="root" inputs="seconds (now):71.seconds since 1Jan1904,time format string (%c):94.value" outputs="date/time string:77.date/time string" />
-  <Node _name="Format Date/Time String" uid="122" uid_parent="root" outputs="date/time string:122.date/time string" inputs="seconds (now):71.seconds since 1Jan1904,time format string (%c):143.value" />
-</VI>

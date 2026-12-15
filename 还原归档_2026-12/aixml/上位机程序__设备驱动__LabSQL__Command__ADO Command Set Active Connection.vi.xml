@@ -1,8 +1,0 @@
-<VI _name="ADO Command Set Active Connection.vi" description="">
-  <Control _name="ADODB._Command In" type="ref{ActiveX}" uid="15" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:15.value" />
-  <Indicator _name="ADODB._Command Out" type="ref{ActiveX}" uid="23" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:138.reference out" />
-  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="7" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:7.value" />
-  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="12" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:138.error out" />
-  <Control _name="ADODB._Connection" type="ref{ActiveX}" uid="76" uid_parent="root" value="" conIdx="10" connection="recommended" outputs="value:76.value" />
-  <Node _name="Property Node" uid="138" uid_parent="root" fields="write+ActiveConnection" type="{ActiveX}" inputs="reference:15.value,error in (no error):7.value,ActiveConnection:76.value" outputs="reference out:138.reference out,error out:138.error out" />
-</VI>

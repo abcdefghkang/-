@@ -1,7 +1,0 @@
-<VI _name="File is Existent.vi" description="">
-  <Indicator _name=" «∑Ò¥Ê‘⁄£ø" type="bool" uid="24" uid_parent="root" value="false" conIdx="15" connection="recommended" inputs="value:465.file or folder exists?" />
-  <Indicator _name="¬∑æ∂∏±±æ" type="path" uid="771" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:465.dup path" />
-  <Control _name="Œƒº˛√˚≥∆" type="string" uid="665" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:665.value" />
-  <Call uid="465" uid_parent="root" target="Check if File or Folder Exists.vi" inputs="error in (no error):,path:136.Path" outputs="error out:,file or folder exists?:465.file or folder exists?,dup path:465.dup path" />
-  <Call uid="136" uid_parent="root" target="Obtain File Path.vi" outputs="Path:136.Path,Path(str):" inputs="√˚≥∆ªÚœ‡∂‘¬∑æ∂:665.value" />
-</VI>

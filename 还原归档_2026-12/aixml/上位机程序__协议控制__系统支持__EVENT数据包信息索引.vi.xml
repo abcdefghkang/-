@@ -1,8 +1,0 @@
-<VI _name="EVENT数据包信息索引.vi" description="">
-  <Constant _name="SQL query" type="string" uid="232" uid_parent="root" value="SELECT *FROM [EVENTÊý¾Ý°ü\5D order by ID;" outputs="value:232.value" />
-  <Indicator _name="AllData" type="array.2{string}" uid="43" uid_parent="root" value="[]" conIdx="2" connection="recommended" inputs="value:141.AllData" />
-  <Call uid="101" uid_parent="root" target="Access Link.vi" outputs="error out:101.error out,AccessData out:101.AccessData out" inputs="error in:,AccessData:" />
-  <Call uid="141" uid_parent="root" target="Access Read ALL.vi" outputs="error out:141.error out,AccessData out:141.AccessData out,AllData:141.AllData" inputs="error in:101.error out,AccessData:219.output cluster" />
-  <Call uid="180" uid_parent="root" target="Access Close.vi" inputs="error in:141.error out,AccessData:141.AccessData out" outputs="error out:,AccessData out:" />
-  <Node _name="Bundle By Name" uid="219" uid_parent="root" fields="SQL query" inputs="input cluster:101.AccessData out,SQL query:232.value" outputs="output cluster:219.output cluster" />
-</VI>

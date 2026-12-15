@@ -1,8 +1,0 @@
-<VI _name="ADO Connection Begin Transaction.vi" description="">
-  <Control _name="ADODB._Connection In" type="ref{ActiveX}" uid="15" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:15.value" />
-  <Indicator _name="ADODB._Connection Out" type="ref{ActiveX}" uid="23" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:245.reference out" />
-  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="7" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:7.value" />
-  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="12" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:245.error out" />
-  <Indicator _name="Nesting Level" type="int32" uid="74" uid_parent="root" value="0" conIdx="2" connection="recommended" inputs="value:245.BeginTrans" />
-  <Node _name="Invoke Node" uid="245" uid_parent="root" target="BeginTrans" type="{ActiveX}" outputs="reference out:245.reference out,error out:245.error out,BeginTrans:245.BeginTrans" inputs="reference:15.value,error in (no error):7.value" />
-</VI>

@@ -1,9 +1,0 @@
-<VI _name="APSCƒ£ƒ‚¡ø.xctl:APSC模拟量 Read.vi" description="">
-  <Control _name="Container State" type="cluster{bool.Indicator?,bool.Run Mode?,ref{LV.Control}. Refnum}" uid="49" uid_parent="root" value="[false,false,]" conIdx="6" connection="recommended" outputs="value:" />
-  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="120" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:385.value" />
-  <Indicator _name="Value" type="array{double. ˝÷µ}" uid="41" uid_parent="root" value="[]" conIdx="2" connection="recommended" inputs="value:474.APSCƒ£ƒ‚¡ø(1B)" />
-  <Control _name="Display State In" type="cluster{array{double. ˝÷µ}.APSCƒ£ƒ‚¡ø(1B)}" uid="237" uid_parent="root" value="[[]]" conIdx="7" connection="recommended" outputs="value:237.value" />
-  <Indicator _name="Display State Out" type="cluster{array{double. ˝÷µ}.APSCƒ£ƒ‚¡ø(1B)}" uid="45" uid_parent="root" value="[[]]" conIdx="3" connection="recommended" inputs="value:237.value" />
-  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="385" uid_parent="root" value="[false,0,]" conIdx="4" connection="recommended" outputs="value:385.value" />
-  <Node _name="Unbundle By Name" uid="474" uid_parent="root" fields="APSCƒ£ƒ‚¡ø(1B)" outputs="APSCƒ£ƒ‚¡ø(1B):474.APSCƒ£ƒ‚¡ø(1B)" inputs="input cluster:237.value" />
-</VI>

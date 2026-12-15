@@ -1,8 +1,0 @@
-<VI _name="ADO Recordset Delete Record.vi" description="">
-  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="82" uid_parent="root" value="[false,0,]" conIdx="4" connection="recommended" outputs="value:82.value" />
-  <Control _name="ADODB._Recordset In" type="ref{ActiveX}" uid="74" uid_parent="root" value="" conIdx="7" connection="recommended" outputs="value:74.value" />
-  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="26" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:197.error out" />
-  <Indicator _name="ADODB._Recordset Out" type="ref{ActiveX}" uid="18" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:197.reference out" />
-  <Control _name="AffectRecords" type="int32" items="adAffectCurrent,adAffectGroup,adAffectAll,adAffectAllChapters" style="Ring" uid="7" uid_parent="root" value="1" conIdx="6" connection="recommended" outputs="value:7.value" />
-  <Node _name="Invoke Node" uid="197" uid_parent="root" target="Delete" type="{ActiveX}" inputs="reference:74.value,error in (no error):82.value,AffectRecords:7.value" outputs="reference out:197.reference out,error out:197.error out" />
-</VI>

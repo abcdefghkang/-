@@ -1,9 +1,0 @@
-<VI _name="Str YorT Array To Bool Array.vi" description="">
-  <Control _name="String In" type="array{string.String}" uid="2626" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:2626.value" />
-  <Indicator _name="Bool Array" type="array{bool}" uid="2171" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:2673.value" />
-  <Structure _name="For Loop" uid="2661" uid_parent="root" count="" maxin="" maxout="">
-    <Call uid="58" uid_parent="2661" target="Str YorT Array To Bool.vi" inputs="String:2667.value" outputs="Bool:58.Bool" />
-    <Tunnel _id="In1" uid="2667" uid_parent="2661" mode="index" inputs="value:2626.value" outputs="value:2667.value" />
-    <Tunnel _id="Out1" uid="2673" uid_parent="2661" mode="index" outputs="value:2673.value" inputs="value:58.Bool" />
-  </Structure>
-</VI>

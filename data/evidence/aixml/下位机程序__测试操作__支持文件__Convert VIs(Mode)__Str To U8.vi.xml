@@ -1,7 +1,0 @@
-<VI _name="Str To U8.vi" description="">
-  <Constant _name="ƒ¨»œ÷µ 1" type="uint8" uid="75" uid_parent="root" value="0" outputs="value:75.value" />
-  <Control _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="89" uid_parent="root" value="" conIdx="2" connection="recommended" outputs="value:89.value" />
-  <Indicator _name="U8" type="uint8" uid="104" uid_parent="root" value="0" conIdx="4" connection="recommended" inputs="value:43.output 1" />
-  <Control _name="String Input" type="string" uid="120" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:120.value" />
-  <Node _name="Scan From String" uid="43" uid_parent="root" inputs="format string:89.value,input string:120.value,default value 1:75.value" outputs="output 1:43.output 1" />
-</VI>

@@ -1,8 +1,0 @@
-<VI _name="03.Empty Message.vi" description="∂‘”⁄±Í◊ºœ˚œ¢£¨Ω´œ˚œ¢º”»Î∂”¡–°£∂‘”⁄”≈œ»œ˚œ¢£¨Ω´œ˚œ¢º”»Î∂”¡–µƒÕ∑≤ø°£">
-  <Control _name="error in (no error)" type="cluster{bool.◊¥Ã¨,int32.¥˙¬Î,string.‘¥}" uid="49" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:49.value" />
-  <Indicator _name="error out" type="cluster{bool.◊¥Ã¨,int32.¥˙¬Î,string.‘¥}" uid="117" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:465.error out" />
-  <Control _name="œ˚œ¢∂”¡–" type="ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}" uid="279" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:279.value" />
-  <Indicator _name="œ˚œ¢∂”¡–∏±±æ" type="ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}" uid="387" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:465.queue out" />
-  <Indicator _name=" £”‡‘™Àÿ" type="array{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}" uid="1183" uid_parent="root" value="[]" conIdx="8" connection="recommended" inputs="value:465.?parm9" />
-  <Node _name="Flush Queue" uid="465" uid_parent="root" outputs="queue out:465.queue out,?parm9:465.?parm9,error out:465.error out" inputs="queue:279.value,error in (no error):49.value" />
-</VI>

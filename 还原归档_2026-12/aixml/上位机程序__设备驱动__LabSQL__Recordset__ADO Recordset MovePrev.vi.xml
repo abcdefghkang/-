@@ -1,7 +1,0 @@
-<VI _name="ADO Recordset MovePrev.vi" description="">
-  <Control _name="ADODB._Recordset In" type="ref{ActiveX}" uid="87" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:87.value" />
-  <Indicator _name="ADODB._Recordset Out" type="ref{ActiveX}" uid="79" uid_parent="root" value="" conIdx="14" connection="recommended" inputs="value:218.reference out" />
-  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="43" uid_parent="root" value="[false,0,]" conIdx="5" connection="recommended" outputs="value:43.value" />
-  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="7" uid_parent="root" value="[false,0,]" conIdx="19" connection="recommended" inputs="value:218.error out" />
-  <Node _name="Invoke Node" uid="218" uid_parent="root" target="MovePrevious" type="{ActiveX}" inputs="reference:87.value,error in (no error):43.value" outputs="reference out:218.reference out,error out:218.error out" />
-</VI>

@@ -1,8 +1,0 @@
-<VI _name="ADO Command Get Parameters.vi" description="">
-  <Control _name="ADODB._Command In" type="ref{ActiveX}" uid="14" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:14.value" />
-  <Indicator _name="ADODB._Command Out" type="ref{ActiveX}" uid="22" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:128.reference out" />
-  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="6" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:6.value" />
-  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="11" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:128.error out" />
-  <Indicator _name="Parameters" type="ref{ActiveX}" uid="85" uid_parent="root" value="" conIdx="2" connection="recommended" inputs="value:128.Parameters" />
-  <Node _name="Property Node" uid="128" uid_parent="root" fields="read+Parameters" type="{ActiveX}" outputs="reference out:128.reference out,error out:128.error out,Parameters:128.Parameters" inputs="reference:14.value,error in (no error):6.value" />
-</VI>

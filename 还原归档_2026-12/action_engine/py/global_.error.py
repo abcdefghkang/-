@@ -1,1 +1,0 @@
-# ERROR: 'latin-1' codec can't encode character '\u65f6' in position 0: ordinal not in range(256)

@@ -1,7 +1,0 @@
-<VI _name="DB Close.bin" description="π¶ƒ‹£∫Õ®π˝SQL”Ôæ‰≤È—Ø ˝æ›ø‚\0A≤Œ ˝Àµ√˜£∫\0A     ‰»Î£∫\0A     DSN£∫ ˝æ›‘¥√˚≥∆\0A     SQL Command£∫SQL≤È—Ø”Ôæ‰\0A     ‰≥ˆ£∫\0A      Data£∫SQL≤È—ØΩ·π˚\0A\0A">
-  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="318" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:95.error out" />
-  <Control _name="ADODB._Connection In" type="ref{ActiveX}" uid="37" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:37.value" />
-  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="512" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:512.value" />
-  <Call uid="106" uid_parent="root" target="ADO Connection Close.vi" inputs="error in (no error):512.value,ADODB._Connection In:37.value" outputs="error out:106.error out,ADODB._Connection Out:106.ADODB._Connection Out" />
-  <Call uid="95" uid_parent="root" target="ADO Connection Destroy.vi" outputs="error out:95.error out" inputs="error in (no error):106.error out,ADODB._Connection In:106.ADODB._Connection Out" />
-</VI>

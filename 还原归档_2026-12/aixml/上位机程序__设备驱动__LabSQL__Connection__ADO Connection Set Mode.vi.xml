@@ -1,8 +1,0 @@
-<VI _name="ADO Connection Set Mode.vi" description="">
-  <Control _name="ADODB._Connection In" type="ref{ActiveX}" uid="7" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:7.value" />
-  <Indicator _name="ADODB._Connection Out" type="ref{ActiveX}" uid="19" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:140.reference out" />
-  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="24" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:24.value" />
-  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="50" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:140.error out" />
-  <Control _name="Mode" type="int32" items="adModeUnknown,adModeRead,adModeWrite,adModeReadWrite,adModeShareDenyRead,adModeShareDenyWrite,adModeShareExclusive,adModeShareDenyNone,adModeRecursive" style="Ring" uid="15" uid_parent="root" value="0" conIdx="10" connection="recommended" outputs="value:15.value" />
-  <Node _name="Property Node" uid="140" uid_parent="root" fields="write+Mode" type="{ActiveX}" inputs="reference:7.value,error in (no error):24.value,Mode:15.value" outputs="reference out:140.reference out,error out:140.error out" />
-</VI>

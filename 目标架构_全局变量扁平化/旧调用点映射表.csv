@@ -1,0 +1,43 @@
+﻿编号,阶段,旧VI路径（相对 上位机程序/）,旧调用/读取内容,目标全局端子或改法,备注
+C01,Phase 2,系统初始化.vi,Action Config Ini 读 [系统信息]/[The PC]/[The PXI] 等,删除 Action Config Ini 调用；改为调用 初始配置读取.vi，并直接读 配置_系统信息/配置_ThePC/配置_ThePXI/路径_*,启动链唯一初始化入口
+C02,Phase 2,协议控制/测试操作/ReadUDPConfig.vi,Action Config Ini 读 [进气加热],改为读 配置_进气加热 按行索引,Port/Multi Addr/TTL/Remote IP/Remote Port
+C03,Phase 2,采集控制/TCP Q&A.vi,Action Config Ini 读 [The PC]/[The PXI],改为读 配置_ThePC / 配置_ThePXI 索引取 IP/端口,TCP 问答通信
+C04,Phase 2,采集控制/TCP Send(The).vi,Action Config Ini 读 [The PC]/[The PXI],改为读 配置_ThePC / 配置_ThePXI,同 C03
+C05,Phase 2,测试操作/支持文件/All Signal/Main(FrontPanel).vi,Action Config Ini 读 [All Signal Debug],改为读 配置_AllSignalDebug,All Signal 主面板
+C06,Phase 2,测试操作/支持文件/All Signal/Obtain Tab Config.vi,Action Config Ini 读 [All Signal Debug],改为读 配置_AllSignalDebug,Tab 页签配置
+C07,Phase 2,测试操作/支持文件/Log File/Action Log File.vi,Action Config Ini 读 [系统信息] 试验日志目录,改为读 路径_日志目录,通用日志写入
+C08,Phase 2,测试操作/支持文件/Log File/Action Log File ( 日志 ).vi,同 C07,改为读 路径_日志目录,日志
+C09,Phase 2,测试操作/支持文件/Log File/Action Log File ( 产品参数记录 ).vi,同 C07,改为读 路径_日志目录,产品参数记录
+C10,Phase 2,测试操作/支持文件/Log File/Action Log File ( 软件参数记录 ).vi,同 C07,改为读 路径_日志目录,软件参数记录
+C11,Phase 2,测试操作/支持文件/XYGraph VIs(Program)/XYGraph Init.vi,Action Config Ini 读 [曲线配置信息],改为读 配置_曲线 索引取 Y轴最大/最小缩放系数、X轴显示时长,X/Y 曲线初始化
+C12,Phase 2,测试操作/支持文件/分系统实验(Program)/缓冲区[XYGraph].vi,Action Config Ini 读 [曲线配置信息] 与路径,改为读 配置_曲线 / 路径_*,分系统实验曲线缓冲
+C13,Phase 2,测试操作/支持文件/Ini File VIs(Mode)/Action Config Ini.vi,INI 统一读取包装 VI,冻结：新工程不再调用；由 初始配置读取.vi 取代,旧工程保留不删
+C14,Phase 2,测试操作/支持文件/Ini File VIs(Mode)/Read SysConfig Ini.vi,INI 辅助读取 VI,冻结：同上,旧工程保留不删
+D01,Phase 3,协议控制/系统支持/Access/Access Link.vi,建立数据库连接（路径取 [The PC] 数据库路径）,保留给写路径；连接路径改读 路径_数据库；读路径不再调用,6 个 DB VI 之一
+D02,Phase 3,协议控制/系统支持/Access/Access Close.vi,关闭数据库连接,保留给写路径；读路径不调用,同上
+D03,Phase 3,协议控制/系统支持/Access/Access Read.vi,SELECT * 读单表返回数据,改为按表名读 全局变量:表_<表名> 的 array.2{string} 并按列索引返回；不再执行 SQL,读路径总入口（方案 A 过渡）
+D04,Phase 3,协议控制/系统支持/Access/Access Read ALL.vi,SELECT * 读全表 28 张,改为从全部 表_* 全局端子按表名取；不再执行 SQL,读路径总入口
+D05,Phase 3,协议控制/系统支持/Access/Access Write.vi,INSERT/UPDATE 写库,保留写语义；连接串路径改读 路径_数据库,写路径保留直连
+D06,Phase 3,协议控制/系统支持/Access/Access Write CMD.vi,写命令表,保留写语义；连接串路径改读 路径_数据库,写路径保留直连
+D07,Phase 3,协议控制/系统支持/信号名称索引.vi,Access Read 查信号名称,改为从 表_00 信号总表 / 表_04 软件信息查询总表 按列索引取名称,输出接口不变
+D08,Phase 3,协议控制/系统支持/模拟量信号名称索引.vi,Access Read 查模拟量名称,改为从 表_00 信号总表 名称列索引,输出接口不变
+D09,Phase 3,协议控制/系统支持/系统命令信号名称索引.vi,Access Read 查系统命令名称,改为从 表_01 信号总表/表_04 软件信息查询总表 索引,输出接口不变
+D10,Phase 3,协议控制/系统支持/HMC码信号名称索引.vi,Access Read 查 HMC 码名称,改为从 表_04 软件信息查询总表 索引,输出接口不变
+D11,Phase 3,协议控制/系统支持/循环故障码信息索引.vi,Access Read 查故障码,改为从 表_04 软件信息查询总表 索引,输出接口不变
+D12,Phase 3,协议控制/系统支持/EVENT数据包信息索引.vi,Access Read 查 EVENT 包,改为从 表_04 软件信息查询总表 索引,输出接口不变
+D13,Phase 3,协议控制/协议解析/03_ReadConfige.vi,Access Read/Read ALL 读软件配置,改为从 表_01 软件配置表 / 表_04 软件信息查询总表 索引,协议解析配置来源
+D14,Phase 3,协议控制/测试操作/SubVI/支持文件/队列句柄管理.vi,Access Link/Read 查队列配置,改为从 表_01 软件配置表 索引,队列句柄管理
+D15,Phase 3,测试操作/支持文件/协议操作/产品协议位状态监控buffer.vi,Access Read/Read ALL 查位状态定义,改为从 表_01 信号总表 / 表_00 信号总表 索引,位状态监视缓冲
+D16,Phase 3,测试操作/电子控制器协议版本选择.vi,Access Read/Write/Write CMD 读写版本与协议配置,读改 表_01 软件配置表/表_00 信号总表 索引；写保留 Access Write,版本选择界面（Phase 4 同时改 UI）
+D17,Phase 3,协议控制/XControl/APSC(1B)/APSC控制(1B)/APS运行命令字.vi,Access Link/Read/Read ALL,改为从 表_00 信号总表/表_01 信号总表 索引,APSC XControl
+D18,Phase 3,协议控制/XControl/APSC(1B)/APSC控制(1B)/RIU4B发送报文(1B)/RIU4B发送 Init(1B).vi,Access Link/Read/Read ALL,同上,APSC XControl
+D19,Phase 3,协议控制/XControl/APSC(1B)/APSC控制(1B)/信号偏移.vi,Access Link/Read/Read ALL,同上,APSC XControl
+S01,Phase 5,通用模块/02_启动界面/Start up VI.vi,启动画面后调系统初始化并打开界面,改为：初始配置读取.vi → 用户登录.vi → 主界面.vi,启动链收口
+S02,Phase 5,通用模块/03_用户登录/登录.vi,校验用户/选择模式,改为用户登录.vi：读 表_01_用户管理 索引校验；写 状态_当前用户/状态_用户权限/状态_实时模式,登录
+S03,Phase 4,协议控制/RIU总线_MainVI.vi,产品运转测控主界面（业务+取数+界面混合）,拆为 主界面.vi（壳）+ 试验测控界面.vi（界面）；索引推控件,第一个迁移界面
+S04,Phase 4,测试操作/产品参数监控.vi,参数监控界面,改为 产品参数监控.vi：读 实时_* 与 表_01 控件数值/仪表配置表 索引推控件,独立窗口/子面板
+S05,Phase 4,测试操作/产品参数曲线.vi,参数曲线界面,改为 产品参数曲线.vi：读 实时_总数据/表_01 控件曲线配置表/波形图标选择数组,独立窗口
+S06,Phase 4,测试操作/系统校准(APSC).vi,系统校准界面,改为 系统校准界面.vi：读写 校准_模拟量系数 与 表_01 系统校准配置,独立窗口
+S07,Phase 4,测试操作/起动电机控制.vi,起动电机控制界面,改为 起动电机控制.vi：读 实时_* 与 表_软件配置表 索引,独立窗口
+S08,Phase 4,测试操作/电子控制器协议版本选择.vi,协议版本选择界面,改为 协议版本选择.vi：写 状态_协议版本；表数据读全局,独立窗口
+S09,Phase 4,（旧报警管理/数据回放/文件管理界面）,报警/回放/文件管理界面,改为 报警管理界面.vi / 数据回放界面.vi / 文件管理界面.vi：读 状态_报警/回放_*/路径_*,独立窗口

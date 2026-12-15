@@ -1,9 +1,0 @@
-<VI _name="HMC¬Î.xctl:HMC码(1B) Write.vi" description="">
-  <Control _name="Container State" type="cluster{bool.Indicator?,bool.Run Mode?,ref{LV.Control}. Refnum}" uid="49" uid_parent="root" value="[false,false,]" conIdx="6" connection="recommended" outputs="value:" />
-  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="120" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:233.value" />
-  <Control _name="Value" type="array{bool.≤º∂˚}" uid="642" uid_parent="root" value="[]" conIdx="5" connection="recommended" outputs="value:642.value" />
-  <Control _name="Display State In" type="cluster{array.2{string.◊÷∑˚¥Æ}.HMC¬Î0 ˝æ›–≈œ¢,array.2{string.◊÷∑˚¥Æ}.HMC¬Î1 ˝æ›–≈œ¢,uint32{œ‘ æ»´≤ø,œ‘ æπ ’œ}.HMC¬Î0 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;,uint32{œ‘ æ»´≤ø,œ‘ æπ ’œ}.HMC¬Î1 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;,array{bool.≤º∂˚}.HMC¬Î,bool.HMC¬Î ˝æ›±Í ∂}" uid="238" uid_parent="root" value="[[],[],0,0,[],false]" conIdx="7" connection="recommended" outputs="value:238.value" />
-  <Indicator _name="Display State Out" type="cluster{array.2{string.◊÷∑˚¥Æ}.HMC¬Î0 ˝æ›–≈œ¢,array.2{string.◊÷∑˚¥Æ}.HMC¬Î1 ˝æ›–≈œ¢,uint32{œ‘ æ»´≤ø,œ‘ æπ ’œ}.HMC¬Î0 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;,uint32{œ‘ æ»´≤ø,œ‘ æπ ’œ}.HMC¬Î1 ˝æ›∞¸π ’œ…∏—°&lt;4B&gt;,array{bool.≤º∂˚}.HMC¬Î,bool.HMC¬Î ˝æ›±Í ∂}" uid="45" uid_parent="root" value="[[],[],0,0,[],false]" conIdx="3" connection="recommended" inputs="value:782.output cluster" />
-  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="233" uid_parent="root" value="[false,0,]" conIdx="4" connection="recommended" outputs="value:233.value" />
-  <Node _name="Bundle By Name" uid="782" uid_parent="root" fields="HMC¬Î" outputs="output cluster:782.output cluster" inputs="input cluster:238.value,HMC¬Î:642.value" />
-</VI>
