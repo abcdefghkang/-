@@ -21,7 +21,7 @@
 | 输出体积 | 276 KB AIXML（255 K 字符） | 123 KB 文本 / 173 KB JSON |
 | 前置面板控件数 | AIXML 中 63 个 `Control` | 65 条（含 hidden/disabled 标记） |
 | 控件名可用性 | **乱码**，需 `mac_roman→gbk` 解码 | **直接中文**，且带类型 |
-| 控件类型/枚举/簇成员 | 只有 type 串，无枚举项 | **完整**：`enum{系统运行命令, 读取APS, 设置APS}`、`cluster{时, 分, 秒}` |
+| 控件类型/枚举/簇成员 | 只有 type 串，无枚举项 | **完整**：`enum{系统运行命令, 读取被测系统, 设置被测系统}`、`cluster{时, 分, 秒}` |
 | 控件状态 | 无 | **有**：`(hidden)`、`(disabled and grayed out)`、caption |
 | 控件坐标 | MCP 工具不暴露（需另跑 FPHb） | **无**，仅有窗口 bounds |
 | 程序框图结构 | 399 Node / 95 Call / 68 Structure / 331 Constant | 完整图（nodes/wires/structures），可 `render` SVG |
