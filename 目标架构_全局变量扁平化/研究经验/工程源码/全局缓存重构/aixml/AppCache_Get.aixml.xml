@@ -1,0 +1,48 @@
+<VI _name="AppCache_Get.vi" description="Look up an INI key (Section+Key) and a table (TableName) in the global cache. Never touches INI files or the database.">
+  <Control _name="Section" type="string" uid="1" uid_parent="root" outputs="value:1.value" value=""  conIdx="0" connection="recommended" />
+  <Control _name="Key" type="string" uid="2" uid_parent="root" outputs="value:2.value" value=""  conIdx="1" connection="recommended" />
+  <Control _name="TableName" type="string" uid="3" uid_parent="root" outputs="value:3.value" value=""  conIdx="2" connection="recommended" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="4" uid_parent="root" outputs="value:4.value" value="[false,0,&quot;&quot;]"  conIdx="3" connection="recommended" />
+  <Indicator _name="IniFound" type="bool" uid="5" uid_parent="root" inputs="value:iniFoundNet" value="false"  conIdx="4" connection="recommended" />
+  <Indicator _name="IniValue" type="string" uid="6" uid_parent="root" inputs="value:iniValNet" value=""  conIdx="5" connection="recommended" />
+  <Indicator _name="TableFound" type="bool" uid="7" uid_parent="root" inputs="value:tblFoundNet" value="false"  conIdx="6" connection="recommended" />
+  <Indicator _name="Data" type="array.2{string}" uid="8" uid_parent="root" inputs="value:dataNet" value="[]"  conIdx="7" connection="recommended" />
+  <Indicator _name="RowCount" type="int32" uid="9" uid_parent="root" inputs="value:rows" value="0"  conIdx="8" connection="recommended" />
+  <Indicator _name="ColCount" type="int32" uid="10" uid_parent="root" inputs="value:cols" value="0"  conIdx="9" connection="recommended" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="11" uid_parent="root" inputs="value:stErr" value="[false,0,&quot;&quot;]"  conIdx="10" connection="recommended" />
+  <Constant _name="StateSeed" type="cluster{bool.Initialized,string.IniPath,string.DBPath,array{cluster{string.Section,string.Key,string.Value}}.Ini,array{cluster{string.Name,array.2{string}.Data}}.Tables}" uid="20" uid_parent="root" value="[false,&quot;&quot;,&quot;&quot;,[],[]]" outputs="value:seed" />
+  <Constant _name="Zero" type="int32" uid="21" uid_parent="root" value="0" outputs="value:zero" />
+  <Constant _name="One" type="int32" uid="22" uid_parent="root" value="1" outputs="value:one" />
+  <Node _name="Global Variable" uid="30" uid_parent="root" target="AppGlobal.vi" element="Cache" outputs="Cache:cache" />
+  <Node _name="Variant To Data" uid="31" uid_parent="root" inputs="Variant:cache,type:seed,error in:4.value" outputs="data:state,error out:stErr" />
+  <Node _name="Unbundle By Name" uid="32" uid_parent="root" fields="Ini,Tables" inputs="input cluster:state" outputs="Ini:iniRecs,Tables:tableRecs" />
+
+  <Structure _name="For Loop" count="" maxin="" maxout="" uid="100" uid_parent="root">
+    <Tunnel _id="In1" inputs="value:iniRecs" mode="index" outputs="value:rec" uid="101" uid_parent="100" />
+    <Tunnel _id="In2" inputs="value:1.value" outputs="value:secIn" uid="102" uid_parent="100" />
+    <Tunnel _id="In3" inputs="value:2.value" outputs="value:keyIn" uid="103" uid_parent="100" />
+    <Node _name="Unbundle By Name" uid="110" uid_parent="100" fields="Section,Key,Value" inputs="input cluster:rec" outputs="Section:rSec,Key:rKey,Value:rVal" />
+    <Node _name="Equal?" uid="111" uid_parent="100" inputs="x:rSec,y:secIn" outputs="x = y?:eqSec" />
+    <Node _name="Equal?" uid="112" uid_parent="100" inputs="x:rKey,y:keyIn" outputs="x = y?:eqKey" />
+    <Node _name="And" uid="113" uid_parent="100" inputs="x:eqSec,y:eqKey" outputs="x .and. y?:eqBoth" />
+    <Tunnel _id="Out1" inputs="value:rVal" mode="index" cond="eqBoth" outputs="value:matches" uid="120" uid_parent="100" />
+  </Structure>
+  <Node _name="Array Size" uid="130" uid_parent="root" inputs="array:matches" outputs="size(s):mcount" />
+  <Node _name="Greater Than 0?" uid="131" uid_parent="root" inputs="x:mcount" outputs="x &gt; 0?:iniFoundNet" />
+  <Node _name="Index Array" uid="132" uid_parent="root" inputs="array:matches,index:zero" outputs="element:iniValNet" />
+
+  <Structure _name="For Loop" count="" maxin="" maxout="" uid="200" uid_parent="root">
+    <Tunnel _id="In1" inputs="value:tableRecs" mode="index" outputs="value:trec" uid="201" uid_parent="200" />
+    <Tunnel _id="In2" inputs="value:3.value" outputs="value:nameIn" uid="202" uid_parent="200" />
+    <Node _name="Unbundle By Name" uid="210" uid_parent="200" fields="Name" inputs="input cluster:trec" outputs="Name:tName" />
+    <Node _name="Equal?" uid="211" uid_parent="200" inputs="x:tName,y:nameIn" outputs="x = y?:eqT" />
+    <Tunnel _id="Out1" inputs="value:trec" mode="index" cond="eqT" outputs="value:tmatched" uid="220" uid_parent="200" />
+  </Structure>
+  <Node _name="Array Size" uid="230" uid_parent="root" inputs="array:tmatched" outputs="size(s):tmcount" />
+  <Node _name="Greater Than 0?" uid="231" uid_parent="root" inputs="x:tmcount" outputs="x &gt; 0?:tblFoundNet" />
+  <Node _name="Index Array" uid="232" uid_parent="root" inputs="array:tmatched,index:zero" outputs="element:tRecOut" />
+  <Node _name="Unbundle By Name" uid="233" uid_parent="root" fields="Data" inputs="input cluster:tRecOut" outputs="Data:dataNet" />
+  <Node _name="Array Size" uid="234" uid_parent="root" inputs="array:dataNet" outputs="size(s):sizes" />
+  <Node _name="Index Array" uid="235" uid_parent="root" inputs="array:sizes,index:zero" outputs="element:rows" />
+  <Node _name="Index Array" uid="236" uid_parent="root" inputs="array:sizes,index:one" outputs="element:cols" />
+</VI>

@@ -1,0 +1,7 @@
+<VI _name="CalibCacheWrite.vi" description="Write the typed calibration cache into the LV2 global">
+  <Control _name="State" type="cluster{bool.Initialized,int32.Count,array.2{string}.Rows,string.Source}" uid="10" uid_parent="root" conIdx="0" connection="recommended" outputs="value:10.value" value="[false,0,[],&quot;&quot;]" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="11" uid_parent="root" conIdx="1" connection="recommended" outputs="value:11.value" value="[false,0,&quot;&quot;]" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="12" uid_parent="root" conIdx="2" connection="recommended" inputs="value:11.value" value="[false,0,&quot;&quot;]" />
+  <Node _name="To Variant" uid="20" uid_parent="root" inputs="anything:10.value" outputs="Variant:20.Variant" />
+  <Node _name="Global Variable" uid="30" uid_parent="root" target="CalibGlobal.vi" element="Cache" inputs="Cache:20.Variant" />
+</VI>

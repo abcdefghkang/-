@@ -1,0 +1,21 @@
+<VI _name="Calib_Fit.vi" description="Least-squares K/B fit; needs at least three points">
+  <Control _name="X" type="array{double}" uid="100" uid_parent="root" conIdx="0" connection="recommended" outputs="value:100.value" value="[]" />
+  <Control _name="Y" type="array{double}" uid="101" uid_parent="root" conIdx="1" connection="recommended" outputs="value:101.value" value="[]" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="102" uid_parent="root" conIdx="2" connection="recommended" outputs="value:102.value" value="[false,0,&quot;&quot;]" />
+  <Indicator _name="K" type="double" uid="110" uid_parent="root" conIdx="3" connection="recommended" inputs="value:kFinal" value="1" />
+  <Indicator _name="B" type="double" uid="111" uid_parent="root" conIdx="4" connection="recommended" inputs="value:bFinal" value="0" />
+  <Indicator _name="Valid" type="bool" uid="112" uid_parent="root" conIdx="5" connection="recommended" inputs="value:valid" value="false" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="113" uid_parent="root" conIdx="6" connection="recommended" inputs="value:102.value" value="[false,0,&quot;&quot;]" />
+  <Constant _name="Method" uid="200" uid_parent="root" type="uint16" value="0" outputs="value:method" />
+  <Constant _name="Three" uid="201" uid_parent="root" type="int32" value="3" outputs="value:three" />
+  <Constant _name="OneD" uid="202" uid_parent="root" type="double" value="1" outputs="value:oneD" />
+  <Constant _name="ZeroD" uid="203" uid_parent="root" type="double" value="0" outputs="value:zeroD" />
+  <Call uid="300" uid_parent="root" target="NI_AALPro.lvlib:Linear Fit.vi" inputs="X:100.value,Y:101.value,method:method" outputs="slope:slope,intercept:intercept" />
+  <Node _name="Array Size" uid="301" uid_parent="root" inputs="array:100.value" outputs="size(s):sizeX" />
+  <Node _name="Array Size" uid="302" uid_parent="root" inputs="array:101.value" outputs="size(s):sizeY" />
+  <Node _name="Greater Or Equal?" uid="305" uid_parent="root" inputs="x:sizeX,y:three" outputs="x &gt;= y?:enough" />
+  <Node _name="Equal?" uid="306" uid_parent="root" inputs="x:sizeX,y:sizeY" outputs="x = y?:sameSize" />
+  <Node _name="And" uid="307" uid_parent="root" inputs="x:enough,y:sameSize" outputs="x .and. y?:valid" />
+  <Node _name="Select" uid="308" uid_parent="root" inputs="t:slope,s:valid,f:oneD" outputs="s? t\3Af:kFinal" />
+  <Node _name="Select" uid="309" uid_parent="root" inputs="t:intercept,s:valid,f:zeroD" outputs="s? t\3Af:bFinal" />
+</VI>

@@ -1,0 +1,46 @@
+<VI _name="Test_AppCache_E2E.vi" description="Self test for the global cache: init once from INI + database, then read INI keys and table rows through AppCache_Get only. Not needed by the application.">
+  <Control _name="IniPath" type="path" uid="1" uid_parent="root" outputs="value:1.value" value=""  conIdx="0" connection="recommended" />
+  <Control _name="DBPath" type="string" uid="2" uid_parent="root" outputs="value:2.value" value=""  conIdx="1" connection="recommended" />
+  <Indicator _name="Ready" type="bool" uid="10" uid_parent="root" inputs="value:ready" value="false"  conIdx="2" connection="recommended" />
+  <Indicator _name="IniCount" type="int32" uid="11" uid_parent="root" inputs="value:icount" value="0"  conIdx="3" connection="recommended" />
+  <Indicator _name="TableCount" type="int32" uid="12" uid_parent="root" inputs="value:tcount" value="0"  conIdx="4" connection="recommended" />
+  <Indicator _name="IniValue" type="string" uid="13" uid_parent="root" inputs="value:v1" value=""  conIdx="5" connection="recommended" />
+  <Indicator _name="IniFound" type="bool" uid="14" uid_parent="root" inputs="value:f1" value="false"  conIdx="6" connection="recommended" />
+  <Indicator _name="IniValue2" type="string" uid="15" uid_parent="root" inputs="value:v2" value=""  conIdx="7" connection="recommended" />
+  <Indicator _name="IniFound2" type="bool" uid="16" uid_parent="root" inputs="value:f2" value="false"  conIdx="8" connection="recommended" />
+  <Indicator _name="UserRows" type="int32" uid="17" uid_parent="root" inputs="value:ur" value="0"  conIdx="9" connection="recommended" />
+  <Indicator _name="UserCols" type="int32" uid="18" uid_parent="root" inputs="value:uc" value="0"  conIdx="10" connection="recommended" />
+  <Indicator _name="SignalRows" type="int32" uid="19" uid_parent="root" inputs="value:sr" value="0"  conIdx="11" connection="recommended" />
+  <Indicator _name="SignalCols" type="int32" uid="20" uid_parent="root" inputs="value:sc" value="0"  conIdx="12" connection="recommended" />
+  <Indicator _name="AllPass" type="bool" uid="21" uid_parent="root" inputs="value:allPass" value="false"  conIdx="13" connection="recommended" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="22" uid_parent="root" inputs="value:te2" value="[false,0,&quot;&quot;]"  conIdx="14" connection="recommended" />
+  <Constant _name="NoErr" type="cluster{bool.status,int32.code,string.source}" uid="30" uid_parent="root" value="[false,0,&quot;&quot;]" outputs="value:noerr" />
+  <Constant _name="Sec1" type="string" uid="31" uid_parent="root" value="ÏµÍ³ÐÅÏ¢" outputs="value:sec1" />
+  <Constant _name="Key1" type="string" uid="32" uid_parent="root" value="¸üÐÂÈÕÆÚ" outputs="value:key1" />
+  <Constant _name="Sec2" type="string" uid="33" uid_parent="root" value="The PC" outputs="value:sec2" />
+  <Constant _name="Key2" type="string" uid="34" uid_parent="root" value="ËÞÖ÷»úIP" outputs="value:key2" />
+  <Constant _name="Tbl1" type="string" uid="35" uid_parent="root" value="01_ÓÃ»§¹ÜÀí" outputs="value:tbl1" />
+  <Constant _name="Tbl2" type="string" uid="36" uid_parent="root" value="00 ÐÅºÅ×Ü±í" outputs="value:tbl2" />
+  <Constant _name="ExpV1" type="string" uid="37" uid_parent="root" value="2021.11.16" outputs="value:expV1" />
+  <Constant _name="ExpV2" type="string" uid="38" uid_parent="root" value="192.168.0.200" outputs="value:expV2" />
+  <Constant _name="C2" type="int32" uid="39" uid_parent="root" value="2" outputs="value:c2" />
+  <Constant _name="C6" type="int32" uid="40" uid_parent="root" value="6" outputs="value:c6" />
+  <Constant _name="C140" type="int32" uid="41" uid_parent="root" value="140" outputs="value:c140" />
+  <Call uid="50" uid_parent="root" target="AppCache_Init.vi" inputs="IniPath:1.value,DBPath:2.value,Error In:noerr" outputs="Ready:ready,IniCount:icount,TableCount:tcount,Error Out:initErr" />
+  <Call uid="51" uid_parent="root" target="AppCache_Get.vi" inputs="Section:sec1,Key:key1,TableName:tbl1,Error In:initErr" outputs="IniFound:f1,IniValue:v1,TableFound:tf1,Data:d1,RowCount:ur,ColCount:uc,Error Out:ge1" />
+  <Call uid="52" uid_parent="root" target="AppCache_Get.vi" inputs="Section:sec2,Key:key2,TableName:tbl2,Error In:ge1" outputs="IniFound:f2,IniValue:v2,TableFound:tf2,Data:d2,RowCount:sr,ColCount:sc,Error Out:te2" />
+  <Node _name="Equal?" uid="60" uid_parent="root" inputs="x:v1,y:expV1" outputs="x = y?:eqv1" />
+  <Node _name="Equal?" uid="61" uid_parent="root" inputs="x:v2,y:expV2" outputs="x = y?:eqv2" />
+  <Node _name="Equal?" uid="62" uid_parent="root" inputs="x:ur,y:c2" outputs="x = y?:equr" />
+  <Node _name="Equal?" uid="63" uid_parent="root" inputs="x:uc,y:c6" outputs="x = y?:equc" />
+  <Node _name="Equal?" uid="64" uid_parent="root" inputs="x:sr,y:c140" outputs="x = y?:eqsr" />
+  <Node _name="And" uid="70" uid_parent="root" inputs="x:ready,y:f1" outputs="x .and. y?:a1" />
+  <Node _name="And" uid="71" uid_parent="root" inputs="x:a1,y:f2" outputs="x .and. y?:a2" />
+  <Node _name="And" uid="72" uid_parent="root" inputs="x:a2,y:tf1" outputs="x .and. y?:a3" />
+  <Node _name="And" uid="73" uid_parent="root" inputs="x:a3,y:tf2" outputs="x .and. y?:a4" />
+  <Node _name="And" uid="74" uid_parent="root" inputs="x:a4,y:eqv1" outputs="x .and. y?:a5" />
+  <Node _name="And" uid="75" uid_parent="root" inputs="x:a5,y:eqv2" outputs="x .and. y?:a6" />
+  <Node _name="And" uid="76" uid_parent="root" inputs="x:a6,y:equr" outputs="x .and. y?:a7" />
+  <Node _name="And" uid="77" uid_parent="root" inputs="x:a7,y:equc" outputs="x .and. y?:a8" />
+  <Node _name="And" uid="78" uid_parent="root" inputs="x:a8,y:eqsr" outputs="x .and. y?:allPass" />
+</VI>

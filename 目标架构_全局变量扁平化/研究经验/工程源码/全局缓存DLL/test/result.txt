@@ -1,0 +1,20 @@
+PASS exports resolved by undecorated names
+PASS init rc=0
+PASS ini_count == 39
+PASS table_count == 28
+INI_COUNT 39 TABLE_COUNT 28
+PASS ini [sysinfo][update-date] == 2021.11.16
+PASS ini [The PC][host-ip] == 192.168.0.200
+PASS ini [The PXI]System Tag == 3
+PASS missing ini key -> empty
+PASS table 01_user-admin 2 x 6
+PASS table 01_user-admin TSV shape
+PASS table 00_signal-all 140 x 14
+PASS 00_signal-all tab count
+PASS 00_signal-all newline count
+FIRST_ROW 2	缓存参数	TPM转速传感器1(+)	AInum001	Hz	Ntpm1	10	0	10000	0	4856		TPM转速1	HARD_AI_200
+PASS table board-kind 6 x 3
+PASS missing table -> rows == -1
+TABLE_NAMES [00 信号总表] [01 串口配置] [01 传感器配置表] [01 信号总表] [01 发送至产品运转数据表] [01 发送至设备运转数据表] [01 存储文件配置表] [01 控件仪表配置表] [01 控件数值配置表] [01 控件曲线配置表] [01 系统校准配置] [01 软件配置表] [01_用户管理] [02 板卡资源定义] [02 硬件配置表] [04 软件信息查询总表] [04 软件信息查询总表111] [04 软件信息查询总表222] [单位定义表] [断连板索引影射表] [板卡类别] [板卡连接器影射表] [模块端口定义] [粘贴错误] [线型定义表] [线缆颜色表] [调理箱内部插头影射表] [软件控件类别]
+PASS free clears cache
+RESULT ALLPASS 0

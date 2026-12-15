@@ -1,0 +1,24 @@
+<VI _name="Calib_Init.vi" description="Read all calibration signals from Access into the global cache (LV2 global)">
+  <Control _name="DBPath" type="string" uid="100" uid_parent="root" conIdx="0" connection="recommended" outputs="value:100.value" value="" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="101" uid_parent="root" conIdx="1" connection="recommended" outputs="value:101.value" value="[false,0,&quot;&quot;]" />
+  <Indicator _name="Ready" type="bool" uid="110" uid_parent="root" conIdx="2" connection="recommended" inputs="value:positive" value="false" />
+  <Indicator _name="Count" type="int32" uid="111" uid_parent="root" conIdx="3" connection="recommended" inputs="value:rows" value="0" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="112" uid_parent="root" conIdx="4" connection="recommended" inputs="value:cacheErr" value="[false,0,&quot;&quot;]" />
+  <Constant _name="OpenPrefix" uid="200" uid_parent="root" type="string" value="Provider=Microsoft.ACE.OLEDB.12.0;Persist Security Info=False;Data Source=" outputs="value:200.value" />
+  <Node _name="Concatenate Strings" uid="201" uid_parent="root" inputs="string:200.value,string:100.value" outputs="concatenated string:connstr" />
+  <Constant _name="SQL" uid="202" uid_parent="root" type="string" value="SELECT Èí¼þID, ÐÅºÅÃû³Æ, ·Ö×é¼ò³Æ, µ¥Î», Ð£×¼K, Ð£×¼B, ²ÎÊý´úºÅ, ¹«Ê½ FROM [04 Èí¼þÐÅÏ¢²éÑ¯×Ü±í] ORDER BY Èí¼þID;" outputs="value:202.value" />
+  <Call uid="300" uid_parent="root" target="NI_Database_API.lvlib:DB Tools Open Connec (String).vi" inputs="connection information:connstr,error in (no error):101.value" outputs="connection reference:connref,error out:openErr" />
+  <Call uid="301" uid_parent="root" adapt="true" instance="NI_Database_API.lvlib:Conn Execute.vi" target="NI_Database_API.lvlib:DB Tools Execute Query.vi" inputs="cache size (1):,error in (no error):openErr,cursor type:,SQL query:202.value,connection reference:connref" outputs="error out:queryErr,recordset reference:recordset" />
+  <Call uid="302" uid_parent="root" adapt="true" instance="NI_Database_API.lvlib:Rec Fetch Recordset Data (R).vi" target="NI_Database_API.lvlib:DB Tools Fetch Recordset Data.vi" inputs="error in (no error):queryErr,recordset reference:recordset" outputs="error out:fetchErr,recordset data:recordsetData,recordset reference out:recordsetOut" />
+  <Constant uid="220" uid_parent="root" type="array.2{string}" value="[]" outputs="value:220.value" />
+  <Node _name="Variant To Data" uid="303" uid_parent="root" inputs="Variant:recordsetData,type:220.value,error in:fetchErr" outputs="data:allRows,error out:dataErr" />
+  <Call uid="304" uid_parent="root" adapt="true" instance="NI_Database_API.lvlib:Rec Destroy - Connection.vi" target="NI_Database_API.lvlib:DB Tools Free Object.vi" inputs="error in (no error):dataErr,recordset reference:recordsetOut" outputs="error out:freeErr" />
+  <Call uid="305" uid_parent="root" target="NI_Database_API.lvlib:DB Tools Close Connection.vi" inputs="connection reference:connref,error in (no error):freeErr" outputs="error out:closeErr" />
+  <Node _name="Array Size" uid="306" uid_parent="root" inputs="array:allRows" outputs="size(s):sizes" />
+  <Node _name="Index Array" uid="307" uid_parent="root" inputs="array:sizes,index:zero" outputs="element:rows" />
+  <Node _name="Greater Than 0?" uid="308" uid_parent="root" inputs="x:rows" outputs="x &gt; 0?:positive" />
+  <Constant _name="StateSeed" uid="310" uid_parent="root" type="cluster{bool.Initialized,int32.Count,array.2{string}.Rows,string.Source}" value="[false,0,[],&quot;&quot;]" outputs="value:310.value" />
+  <Node _name="Bundle By Name" uid="311" uid_parent="root" fields="Initialized,Count,Rows,Source" inputs="Initialized:positive,Count:rows,Rows:allRows,Source:100.value,input cluster:310.value" outputs="output cluster:state" />
+  <Call uid="314" uid_parent="root" target="CalibCacheWrite.vi" inputs="State:state,Error In:closeErr" outputs="Error Out:cacheErr" />
+  <Constant _name="Zero" uid="320" uid_parent="root" type="int32" value="0" outputs="value:zero" />
+</VI>

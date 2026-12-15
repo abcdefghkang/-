@@ -1,0 +1,57 @@
+<VI _name="Calib_SaveCoeff.vi" description="Save K/B to both calibration tables and update the global cache">
+  <Control _name="SignalID" type="string" uid="100" uid_parent="root" conIdx="0" connection="recommended" outputs="value:100.value" value="" />
+  <Control _name="K" type="double" uid="101" uid_parent="root" conIdx="1" connection="recommended" outputs="value:101.value" value="1" />
+  <Control _name="B" type="double" uid="102" uid_parent="root" conIdx="2" connection="recommended" outputs="value:102.value" value="0" />
+  <Control _name="DBPath" type="string" uid="103" uid_parent="root" conIdx="3" connection="recommended" outputs="value:103.value" value="" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="104" uid_parent="root" conIdx="4" connection="recommended" outputs="value:104.value" value="[false,0,&quot;&quot;]" />
+  <Indicator _name="Updated" type="bool" uid="110" uid_parent="root" conIdx="5" connection="recommended" inputs="value:writeOK" value="false" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="111" uid_parent="root" conIdx="6" connection="recommended" inputs="value:cacheErr" value="[false,0,&quot;&quot;]" />
+
+  <Call uid="300" uid_parent="root" target="CalibCacheRead.vi" inputs="Error In:104.value" outputs="State:state,Error Out:cacheErrIn" />
+  <Node _name="Unbundle By Name" uid="301" uid_parent="root" inputs="input cluster:state" fields="Initialized,Count,Rows,Source" outputs="Initialized:initialized,Count:count,Rows:rows,Source:source" />
+  <Structure _name="For Loop" count="" uid="340" uid_parent="root">
+    <Tunnel _id="In1" uid="341" uid_parent="340" mode="index" inputs="value:rows" outputs="value:loopRow" />
+    <Tunnel _id="In2" uid="345" uid_parent="340" inputs="value:100.value" outputs="value:sigid" />
+    <Constant _name="ZeroLoop" uid="346" uid_parent="340" type="int32" value="0" outputs="value:loopZero" />
+    <Node _name="Index Array" uid="342" uid_parent="340" inputs="array:loopRow,index:loopZero" outputs="element:first" />
+    <Node _name="Equal?" uid="343" uid_parent="340" inputs="x:first,y:sigid" outputs="x = y?:same" />
+    <Tunnel _id="Out1" uid="344" uid_parent="340" mode="index" inputs="value:same" outputs="value:matches" />
+  </Structure>
+  <Node _name="Search 1D Array" uid="304" uid_parent="root" inputs="1D array:matches,element:true,start index (0):zero" outputs="index of element:rowIdx" />
+  <Node _name="Greater Or Equal?" uid="305" uid_parent="root" inputs="x:rowIdx,y:zero" outputs="x &gt;= y?:rowFound" />
+  <Node _name="And" uid="306" uid_parent="root" inputs="x:rowFound,y:initialized" outputs="x .and. y?:found" />
+
+  <Node _name="Number To Fractional String" uid="320" uid_parent="root" inputs="number:101.value,precision (6):prec" outputs="F-format string:kStr" />
+  <Node _name="Number To Fractional String" uid="321" uid_parent="root" inputs="number:102.value,precision (6):prec" outputs="F-format string:bStr" />
+  <Constant _name="Precision" uid="322" uid_parent="root" type="int32" value="15" outputs="value:prec" />
+  <Constant _name="OpenPrefix" uid="323" uid_parent="root" type="string" value="Provider=Microsoft.ACE.OLEDB.12.0;Persist Security Info=False;Data Source=" outputs="value:openPrefix" />
+  <Node _name="Concatenate Strings" uid="324" uid_parent="root" inputs="string:openPrefix,string:103.value" outputs="concatenated string:connstr" />
+  <Constant _name="SQLAPrefix" uid="325" uid_parent="root" type="string" value="UPDATE [04 Èí¼þÐÅÏ¢²éÑ¯×Ü±í] SET Ð£×¼K = '" outputs="value:sqlAPrefix" />
+  <Constant _name="SQLBPrefix" uid="326" uid_parent="root" type="string" value="UPDATE [01 Èí¼þÅäÖÃ±í] SET Ð£×¼K = '" outputs="value:sqlBPrefix" />
+  <Constant _name="Mid1" uid="327" uid_parent="root" type="string" value="', Ð£×¼B = '" outputs="value:mid1" />
+  <Constant _name="Mid2" uid="328" uid_parent="root" type="string" value="' WHERE Èí¼þID = '" outputs="value:mid2" />
+  <Constant _name="Tail" uid="329" uid_parent="root" type="string" value="'" outputs="value:tail" />
+  <Node _name="Concatenate Strings" uid="330" uid_parent="root" inputs="string:sqlAPrefix,string:kStr,string:mid1,string:bStr,string:mid2,string:100.value,string:tail" outputs="concatenated string:sqlA" />
+  <Node _name="Concatenate Strings" uid="331" uid_parent="root" inputs="string:sqlBPrefix,string:kStr,string:mid1,string:bStr,string:mid2,string:100.value,string:tail" outputs="concatenated string:sqlB" />
+  <Call uid="332" uid_parent="root" target="NI_Database_API.lvlib:DB Tools Open Connec (String).vi" inputs="connection information:connstr,error in (no error):cacheErrIn" outputs="connection reference:connref,error out:openErr" />
+  <Call uid="333" uid_parent="root" adapt="true" instance="NI_Database_API.lvlib:Conn Execute.vi" target="NI_Database_API.lvlib:DB Tools Execute Query.vi" inputs="cache size (1):,error in (no error):openErr,cursor type:,SQL query:sqlA,connection reference:connref" outputs="error out:updateAErr,recordset reference:rsA" />
+  <Call uid="334" uid_parent="root" adapt="true" instance="NI_Database_API.lvlib:Conn Execute.vi" target="NI_Database_API.lvlib:DB Tools Execute Query.vi" inputs="cache size (1):,error in (no error):updateAErr,cursor type:,SQL query:sqlB,connection reference:connref" outputs="error out:updateBErr,recordset reference:rsB" />
+  <Call uid="370" uid_parent="root" adapt="true" instance="NI_Database_API.lvlib:Rec Destroy - Connection.vi" target="NI_Database_API.lvlib:DB Tools Free Object.vi" inputs="error in (no error):updateBErr,recordset reference:rsA" outputs="error out:freeAErr" />
+  <Call uid="371" uid_parent="root" adapt="true" instance="NI_Database_API.lvlib:Rec Destroy - Connection.vi" target="NI_Database_API.lvlib:DB Tools Free Object.vi" inputs="error in (no error):freeAErr,recordset reference:rsB" outputs="error out:freeBErr" />
+  <Call uid="335" uid_parent="root" target="NI_Database_API.lvlib:DB Tools Close Connection.vi" inputs="connection reference:connref,error in (no error):freeBErr" outputs="error out:dbErr" />
+  <Node _name="Unbundle By Name" uid="336" uid_parent="root" inputs="input cluster:dbErr" fields="status" outputs="status:dbStatus" />
+  <Node _name="Not" uid="337" uid_parent="root" inputs="x:dbStatus" outputs=".not. x?:dbOK" />
+  <Node _name="And" uid="338" uid_parent="root" inputs="x:found,y:dbOK" outputs="x .and. y?:writeOK" />
+
+  <Node _name="Replace Array Subset" uid="350" uid_parent="root" dimensions="2" inputs="array:rows,index (row):rowIdx,index (col):c4,new element/subarray:kStr" outputs="output array:rowsK" />
+  <Node _name="Replace Array Subset" uid="351" uid_parent="root" dimensions="2" inputs="array:rowsK,index (row):rowIdx,index (col):c5,new element/subarray:bStr" outputs="output array:rowsKB" />
+  <Node _name="Select" uid="352" uid_parent="root" inputs="t:rowsKB,s:writeOK,f:rows" outputs="s? t\3Af:finalRows" />
+  <Constant _name="StateSeed" uid="353" uid_parent="root" type="cluster{bool.Initialized,int32.Count,array.2{string}.Rows,string.Source}" value="[false,0,[],&quot;&quot;]" outputs="value:stateSeed" />
+  <Node _name="Bundle By Name" uid="354" uid_parent="root" fields="Initialized,Count,Rows,Source" inputs="Initialized:initialized,Count:count,Rows:finalRows,Source:source,input cluster:stateSeed" outputs="output cluster:newState" />
+  <Call uid="355" uid_parent="root" target="CalibCacheWrite.vi" inputs="State:newState,Error In:dbErr" outputs="Error Out:cacheErr" />
+
+  <Constant _name="True" uid="360" uid_parent="root" type="bool" value="true" outputs="value:true" />
+  <Constant _name="Zero" uid="361" uid_parent="root" type="int32" value="0" outputs="value:zero" />
+  <Constant _name="C4" uid="363" uid_parent="root" type="int32" value="4" outputs="value:c4" />
+  <Constant _name="C5" uid="364" uid_parent="root" type="int32" value="5" outputs="value:c5" />
+</VI>

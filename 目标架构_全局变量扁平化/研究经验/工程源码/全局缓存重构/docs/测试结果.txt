@@ -1,0 +1,54 @@
+全局缓存重构 V2（精简版：3 个核心 VI）— LabVIEW 2018 (32-bit) 实测记录
+测试时间：2026-12-15
+核心文件：AppGlobal.vi（全局变量）、AppCache_Init.vi（初始化）、AppCache_Get.vi（查询）
+测试 VI：Test_AppCache_E2E.vi（仅自检，接入时可不要）
+
+测试输入：
+  IniPath = C:\Users\heiyashi\Desktop\新建文件夹 (5)\原有工程\System Config.ini
+  DBPath  = C:\temp\prod.accdb（原有工程\产品测控数据库.accdb 的副本，md5 一致）
+
+1) 端到端自检
+
+RUN_MS 660
+Ready          True
+IniCount       39
+TableCount     28
+IniValue       "2021.11.16"    ([系统信息] 更新日期)
+IniFound       True
+IniValue2      "192.168.0.200" ([The PC] 宿主机IP)
+IniFound2      True
+UserRows       2               (01_用户管理)
+UserCols       6
+SignalRows     140             (00 信号总表)
+SignalCols     14
+AllPass        True
+Error Out      (False, 0, '')
+
+2) 说明
+
+- AppCache_Init 一次调用完成：
+  * LVConfig 读 INI：7 个分区 [系统信息] [The PC] [产品运转测控PC] [The PXI] [曲线配置信息] [进气加热] [All Signal Debug]，共 39 个键值；
+  * ACE OLEDB 连接数据库，按 AppCache_Init 内 TableList 常量逐表 SELECT *，28 张表转成二维字符串数组；
+  * 打包为 cluster{Initialized, IniPath, DBPath, Ini(39 条), Tables(28 张)}，To Variant 后写 AppGlobal.vi 的 Cache 元素。
+- AppCache_Get 只读 AppGlobal.Cache：
+  * Variant To Data 取回状态数组；
+  * 在 Ini 数组按 Section+Key 匹配，输出 IniFound/IniValue；
+  * 在 Tables 数组按 Name 匹配，输出 TableFound/Data/RowCount/ColCount。
+  调用链里没有任何 INI 文件、数据库连接或 SQL 节点。
+- 全局数据在 AppGlobal.vi 留内存期间有效；主程序运行期间常驻。开发环境手工验证时先运行
+  AppCache_Init 并保持该 VI 运行/不关闭相关引用，再运行 AppCache_Get。
+
+3) 数据库表清单（AppCache_Init 的 TableList 常量，28 张）
+
+00 信号总表 / 01 传感器配置表 / 01 串口配置 / 01 存储文件配置表 /
+01 发送至产品运转数据表 / 01 发送至设备运转数据表 / 01 控件曲线配置表 /
+01 控件数值配置表 / 01 控件仪表配置表 / 01 软件配置表 / 01 系统校准配置 /
+01 信号总表 / 01_用户管理 / 02 板卡资源定义 / 02 硬件配置表 /
+04 软件信息查询总表 / 04 软件信息查询总表111 / 04 软件信息查询总表222 /
+板卡类别 / 板卡连接器影射表 / 单位定义表 / 调理箱内部插头影射表 /
+断连板索引影射表 / 模块端口定义 / 软件控件类别 / 线缆颜色表 / 线型定义表 / 粘贴错误
+
+4) 未改动原工程
+
+原有工程\ 下所有文件未被覆盖、删除或修改。
+计量校准重构模块未受本轮精简影响，仍独立可用（Test_Calib_E2E 之前在同一环境实测 AllPass=True）。

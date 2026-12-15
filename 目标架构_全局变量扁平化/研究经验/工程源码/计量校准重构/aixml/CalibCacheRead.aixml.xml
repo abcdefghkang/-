@@ -1,0 +1,8 @@
+<VI _name="CalibCacheRead.vi" description="Read the typed calibration cache from the LV2 global">
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="12" uid_parent="root" conIdx="2" connection="recommended" outputs="value:12.value" value="[false,0,&quot;&quot;]" />
+  <Indicator _name="State" type="cluster{bool.Initialized,int32.Count,array.2{string}.Rows,string.Source}" uid="10" uid_parent="root" conIdx="0" connection="recommended" inputs="value:32.data" value="[false,0,[],&quot;&quot;]" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="11" uid_parent="root" conIdx="1" connection="recommended" inputs="value:32.error out" value="[false,0,&quot;&quot;]" />
+  <Node _name="Global Variable" uid="30" uid_parent="root" target="CalibGlobal.vi" element="Cache" outputs="Cache:30.Cache" />
+  <Constant uid="31" uid_parent="root" type="cluster{bool.Initialized,int32.Count,array.2{string}.Rows,string.Source}" value="[false,0,[],&quot;&quot;]" outputs="value:31.value" />
+  <Node _name="Variant To Data" uid="32" uid_parent="root" inputs="Variant:30.Cache,type:31.value,error in:12.value" outputs="data:32.data,error out:32.error out" />
+</VI>

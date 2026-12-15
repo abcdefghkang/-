@@ -1,0 +1,10 @@
+LIBRARY AppCacheDll
+EXPORTS
+    appcache_init=_appcache_init@8
+    appcache_free=_appcache_free@0
+    appcache_last_error=_appcache_last_error@0
+    appcache_ini_count=_appcache_ini_count@0
+    appcache_table_count=_appcache_table_count@0
+    appcache_table_name=_appcache_table_name@4
+    appcache_get_ini=_appcache_get_ini@8
+    appcache_get_table_text=_appcache_get_table_text@12

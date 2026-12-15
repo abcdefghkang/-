@@ -1,0 +1,47 @@
+<VI _name="Calib_GetSignal.vi" description="Read one calibration signal from the global cache, no database access">
+  <Control _name="SignalID" type="string" uid="100" uid_parent="root" conIdx="0" connection="recommended" outputs="value:100.value" value="" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="101" uid_parent="root" conIdx="1" connection="recommended" outputs="value:101.value" value="[false,0,&quot;&quot;]" />
+  <Indicator _name="Found" type="bool" uid="110" uid_parent="root" conIdx="2" connection="recommended" inputs="value:found" value="false" />
+  <Indicator _name="Signal" type="cluster{string.ID,string.Name,string.Group,string.Unit,string.ParamCode,string.Formula,double.K,double.B}" uid="111" uid_parent="root" conIdx="3" connection="recommended" inputs="value:signal" value="[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,1,0]" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="112" uid_parent="root" conIdx="4" connection="recommended" inputs="value:cacheErr" value="[false,0,&quot;&quot;]" />
+  <Call uid="300" uid_parent="root" target="CalibCacheRead.vi" inputs="Error In:101.value" outputs="State:state,Error Out:cacheErr" />
+  <Node _name="Unbundle By Name" uid="301" uid_parent="root" inputs="input cluster:state" fields="Initialized,Rows" outputs="Initialized:initialized,Rows:rows" />
+  <Structure _name="For Loop" count="" uid="340" uid_parent="root">
+    <Tunnel _id="In1" uid="341" uid_parent="340" mode="index" inputs="value:rows" outputs="value:loopRow" />
+    <Tunnel _id="In2" uid="345" uid_parent="340" inputs="value:100.value" outputs="value:sigid" />
+    <Constant _name="ZeroLoop" uid="346" uid_parent="340" type="int32" value="0" outputs="value:loopZero" />
+    <Node _name="Index Array" uid="342" uid_parent="340" inputs="array:loopRow,index:loopZero" outputs="element:first" />
+    <Node _name="Equal?" uid="343" uid_parent="340" inputs="x:first,y:sigid" outputs="x = y?:same" />
+    <Tunnel _id="Out1" uid="344" uid_parent="340" mode="index" inputs="value:same" outputs="value:matches" />
+  </Structure>
+  <Node _name="Search 1D Array" uid="304" uid_parent="root" inputs="1D array:matches,element:true,start index (0):zero" outputs="index of element:rowIdx" />
+  <Node _name="Greater Or Equal?" uid="305" uid_parent="root" inputs="x:rowIdx,y:zero" outputs="x &gt;= y?:rowFound" />
+  <Node _name="And" uid="306" uid_parent="root" inputs="x:rowFound,y:initialized" outputs="x .and. y?:found" />
+  <Node _name="Index Array" uid="307" uid_parent="root" dimensions="2" inputs="array:rows,index (row):rowIdx,disabled index (col):" outputs="subarray:targetRow" />
+  <Node _name="Index Array" uid="308" uid_parent="root" inputs="array:targetRow,index:c0" outputs="element:col0" />
+  <Node _name="Index Array" uid="309" uid_parent="root" inputs="array:targetRow,index:c1" outputs="element:col1" />
+  <Node _name="Index Array" uid="310" uid_parent="root" inputs="array:targetRow,index:c2" outputs="element:col2" />
+  <Node _name="Index Array" uid="311" uid_parent="root" inputs="array:targetRow,index:c3" outputs="element:col3" />
+  <Node _name="Index Array" uid="312" uid_parent="root" inputs="array:targetRow,index:c4" outputs="element:col4" />
+  <Node _name="Index Array" uid="313" uid_parent="root" inputs="array:targetRow,index:c5" outputs="element:col5" />
+  <Node _name="Index Array" uid="314" uid_parent="root" inputs="array:targetRow,index:c6" outputs="element:col6" />
+  <Node _name="Index Array" uid="315" uid_parent="root" inputs="array:targetRow,index:c7" outputs="element:col7" />
+  <Node _name="Fract/Exp String To Number" uid="316" uid_parent="root" inputs="string:col4" outputs="number:kValue" />
+  <Node _name="Fract/Exp String To Number" uid="317" uid_parent="root" inputs="string:col5" outputs="number:bValue" />
+  <Node _name="Empty String/Path?" uid="324" uid_parent="root" inputs="string/path:col4" outputs="empty?:kEmpty" />
+  <Node _name="Select" uid="325" uid_parent="root" inputs="t:oneD,s:kEmpty,f:kValue" outputs="s? t\3Af:kFinal" />
+  <Constant _name="SignalSeed" uid="318" uid_parent="root" type="cluster{string.ID,string.Name,string.Group,string.Unit,string.ParamCode,string.Formula,double.K,double.B}" value="[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,1,0]" outputs="value:signalSeed" />
+  <Node _name="Bundle By Name" uid="319" uid_parent="root" fields="ID,Name,Group,Unit,ParamCode,Formula,K,B" inputs="ID:100.value,Name:col1,Group:col2,Unit:col3,ParamCode:col6,Formula:col7,K:kFinal,B:bValue,input cluster:signalSeed" outputs="output cluster:signal" />
+  <Constant _name="Zero" uid="320" uid_parent="root" type="int32" value="0" outputs="value:zero" />
+  <Constant _name="True" uid="323" uid_parent="root" type="bool" value="true" outputs="value:true" />
+  <Constant _name="OneD" uid="321" uid_parent="root" type="double" value="1" outputs="value:oneD" />
+  <Constant uid="322" uid_parent="root" type="double" value="0" outputs="value:zeroD" />
+  <Constant _name="C0" uid="330" uid_parent="root" type="int32" value="0" outputs="value:c0" />
+  <Constant _name="C1" uid="331" uid_parent="root" type="int32" value="1" outputs="value:c1" />
+  <Constant _name="C2" uid="332" uid_parent="root" type="int32" value="2" outputs="value:c2" />
+  <Constant _name="C3" uid="333" uid_parent="root" type="int32" value="3" outputs="value:c3" />
+  <Constant _name="C4" uid="334" uid_parent="root" type="int32" value="4" outputs="value:c4" />
+  <Constant _name="C5" uid="335" uid_parent="root" type="int32" value="5" outputs="value:c5" />
+  <Constant _name="C6" uid="336" uid_parent="root" type="int32" value="6" outputs="value:c6" />
+  <Constant _name="C7" uid="337" uid_parent="root" type="int32" value="7" outputs="value:c7" />
+</VI>

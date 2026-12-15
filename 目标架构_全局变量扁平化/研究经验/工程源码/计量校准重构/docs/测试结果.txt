@@ -1,0 +1,76 @@
+计量校准重构 V1 — LabVIEW 2018 (32-bit) 实测记录
+测试时间：2026-12-15
+测试库：C:\temp\calib_test.accdb（从 原有工程\产品测控数据库.accdb 复制的副本）
+测试 VI：Test_Calib_E2E.vi
+
+1) 端到端自检（从最终工程目录运行，AIXML 重新生成后复测）
+
+ELAPSED 2.13
+ALLPASS True
+RESULT (True, 140, True, 1.001617, -0.570586, True, 2.5, 1.2, True, True, True, 140, True, 2.5, 1.2, 2.5, 1.2)
+ERROR (False, 0, '')
+
+Result 字段顺序：
+Ready, Count, FoundBefore, KBefore, BBefore, ValidFit, KFit, BFit,
+Updated, FoundAfter, Ready2, Count2, FoundDb, KAfter, BAfter, KDb, BDb
+
+含义：
+- Count = 140：一次从 04 软件信息查询总表读入全局缓存的信号数。
+- FoundBefore = True：初始化后从全局缓存查到 AInum001。
+- ValidFit = True，KFit=2.5，BFit=1.2：最小二乘拟合通过（X=[1,2,3,4]，
+  Y=[3.7,6.2,8.7,11.2]）。
+- Updated = True：Calib_SaveCoeff 写库成功。
+- FoundAfter = True，KAfter/BAfter=2.5/1.2：保存后从全局缓存立即读到新系数。
+- Ready2 = True，Count2=140，FoundDb = True，KDb/BDb=2.5/1.2：
+  重新执行一次 Calib_Init 后，从数据库重新读出的系数仍为 2.5/1.2，
+  说明 04 与 01 两张表都已写入，数据可跨一次重新初始化保持。
+- Error Out 无错误。
+
+2) “初始化后数据库不可用”证明
+
+过程中：Calib_Init 读取 C:\temp\cache_proof.accdb 成功后，把该文件改名为 .offline，
+再运行 Calib_GetSignal(AInum001)。
+
+DB_OFFLINE True
+GET {'Found': True, 'Signal': ('AInum001', 'TPM转速传感器1(+)', 'EPU转速1', 'Hz', 'Ntpm1', '', 1.001617, -0.570586), 'Error Out': (False, 0, '')}
+
+这表明 Calib_GetSignal 没有回读数据库，数据来自 LV2 全局缓存。
+
+3) 重新生成验证
+
+tools/build_vi2018.py 从 aixml/ 源文件重新生成了 9 个 VI（CalibCacheWrite、CalibCacheRead、
+Calib_Init、Calib_GetSignal、Calib_Fit、Calib_SaveCoeff、Calib_Apply、Test_Calib_E2E、CalibConsole），
+生成后用同一个 Test_Calib_E2E.vi 复测，仍为 ALLPASS True。
+
+4) 说明
+
+测试只修改了副本数据库，没有修改 原有工程\产品测控数据库.accdb。
+原始工程的系统校准 VI 没有删除或覆盖。
+
+5) Calib_Apply 实测
+
+  正算：Value=3.0, K=2.5, B=1.2, Inverse=False -> Result=8.7, Valid=True, Error 无错误
+  反算：Value=8.7, K=2.5, B=1.2, Inverse=True  -> Result=2.9999999999999996, Valid=True
+  反算且 K=0 -> Result=0, Valid=False
+
+6) CalibConsole.vi 实测（最终工程目录）
+
+  启动（Stop=true 强制单轮，只做初始化）：
+    Booted=True, Ready=True, Count=140, Error 无错误
+
+  动作分支（先由 Calib_Init 初始化缓存，再置 Booted=true 强制单轮）：
+    GetSignal(AInum001) -> Found=True, K=2.5, B=1.2（沿用前面已保存到测试库的系数）
+    Fit(X=[1,2,3,4], Y=[3.7,6.2,8.7,11.2]) -> K=2.5, B=1.2, Valid=True
+    Save(AInum001, 2.5, 1.2) -> Updated=True
+    Apply(Value=8.7, K=2.5, B=1.2, Inverse=True) -> Result≈3.0, Valid=True
+
+7) 集成副本验证
+
+  project: 新建工程\产品测控软件_校准集成\产品测控软件.lvproj
+  OpenProject: True
+  CalibConsole.vi ExecState: 1
+  系统校准(APSC).vi ExecState: 1（旧入口保留）
+  Calib_Init.vi ExecState: 1
+  Calib_Apply.vi ExecState: 1
+  CalibConsole.vi（工程内路径，Stop=true 单轮初始化）:
+    Booted=True, Ready=True, Count=140, Error 无错误

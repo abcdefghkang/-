@@ -1,0 +1,21 @@
+<VI _name="Calib_Apply.vi" description="Apply calibration coefficients: y = K*x + B, or inverse x = (y - B)/K">
+  <Control _name="Value" type="double" uid="100" uid_parent="root" conIdx="0" connection="recommended" outputs="value:100.value" value="0" />
+  <Control _name="K" type="double" uid="101" uid_parent="root" conIdx="1" connection="recommended" outputs="value:101.value" value="1" />
+  <Control _name="B" type="double" uid="102" uid_parent="root" conIdx="2" connection="recommended" outputs="value:102.value" value="0" />
+  <Control _name="Inverse" type="bool" uid="103" uid_parent="root" conIdx="3" connection="recommended" outputs="value:103.value" value="false" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="104" uid_parent="root" conIdx="4" connection="recommended" outputs="value:104.value" value="[false,0,&quot;&quot;]" />
+  <Indicator _name="Result" type="double" uid="110" uid_parent="root" conIdx="5" connection="recommended" inputs="value:result" value="0" />
+  <Indicator _name="Valid" type="bool" uid="111" uid_parent="root" conIdx="6" connection="recommended" inputs="value:valid" value="false" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="112" uid_parent="root" conIdx="7" connection="recommended" inputs="value:104.value" value="[false,0,&quot;&quot;]" />
+  <Constant _name="ZeroD" uid="200" uid_parent="root" type="double" value="0" outputs="value:zeroD" />
+  <Constant _name="ZeroI" uid="201" uid_parent="root" type="int32" value="0" />
+  <Node _name="Multiply" uid="300" uid_parent="root" inputs="x:100.value,y:101.value" outputs="x*y:kx" />
+  <Node _name="Add" uid="301" uid_parent="root" inputs="x:kx,y:102.value" outputs="x+y:forward" />
+  <Node _name="Subtract" uid="302" uid_parent="root" inputs="x:100.value,y:102.value" outputs="x-y:num" />
+  <Node _name="Divide" uid="303" uid_parent="root" inputs="x:num,y:101.value" outputs="x/y:inverse" />
+  <Node _name="Select" uid="304" uid_parent="root" inputs="t:inverse,s:103.value,f:forward" outputs="s? t\3Af:mixed" />
+  <Node _name="Equal?" uid="305" uid_parent="root" inputs="x:101.value,y:zeroD" outputs="x = y?:kZero" />
+  <Node _name="And" uid="306" uid_parent="root" inputs="x:103.value,y:kZero" outputs="x .and. y?:badInverse" />
+  <Node _name="Not" uid="307" uid_parent="root" inputs="x:badInverse" outputs=".not. x?:valid" />
+  <Node _name="Select" uid="308" uid_parent="root" inputs="t:mixed,s:valid,f:zeroD" outputs="s? t\3Af:result" />
+</VI>

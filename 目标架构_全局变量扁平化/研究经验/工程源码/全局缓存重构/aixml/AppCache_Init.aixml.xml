@@ -1,0 +1,89 @@
+<VI _name="AppCache_Init.vi" description="Startup loader: read System Config.ini (all sections/keys) and all database tables once, then store the cache in AppGlobal.vi. Only VI that touches INI/database.">
+  <Control _name="IniPath" type="path" uid="1" uid_parent="root" outputs="value:1.value" value=""  conIdx="0" connection="recommended" />
+  <Control _name="DBPath" type="string" uid="2" uid_parent="root" outputs="value:2.value" value=""  conIdx="1" connection="recommended" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="3" uid_parent="root" outputs="value:3.value" value="[false,0,&quot;&quot;]"  conIdx="2" connection="recommended" />
+  <Indicator _name="Ready" type="bool" uid="4" uid_parent="root" inputs="value:readyBool" value="false"  conIdx="3" connection="recommended" />
+  <Indicator _name="IniCount" type="int32" uid="5" uid_parent="root" inputs="value:iniCountNet" value="0"  conIdx="4" connection="recommended" />
+  <Indicator _name="TableCount" type="int32" uid="6" uid_parent="root" inputs="value:tblCount" value="0"  conIdx="5" connection="recommended" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="7" uid_parent="root" inputs="value:dbErr" value="[false,0,&quot;&quot;]"  conIdx="6" connection="recommended" />
+  <Constant _name="CreateIfNeeded" type="bool" uid="10" uid_parent="root" value="false" outputs="value:createFlag" />
+  <Constant _name="EmptyRecs" type="array{cluster{string.Section,string.Key,string.Value}}" uid="11" uid_parent="root" value="[]" outputs="value:accInit" />
+  <Constant _name="RecSeed" type="cluster{string.Section,string.Key,string.Value}" uid="12" uid_parent="root" value="[&quot;&quot;,&quot;&quot;,&quot;&quot;]" outputs="value:recSeed" />
+  <Constant _name="TableSeed" type="cluster{string.Name,array.2{string}.Data}" uid="13" uid_parent="root" value="[&quot;&quot;,[]]" outputs="value:seed" />
+  <Constant _name="StateSeed" type="cluster{bool.Initialized,string.IniPath,string.DBPath,array{cluster{string.Section,string.Key,string.Value}}.Ini,array{cluster{string.Name,array.2{string}.Data}}.Tables}" uid="14" uid_parent="root" value="[false,&quot;&quot;,&quot;&quot;,[],[]]" outputs="value:stateSeed" />
+  <Constant _name="TrueConst" type="bool" uid="15" uid_parent="root" value="true" outputs="value:trueC" />
+  <Constant _name="FalseConst" type="bool" uid="16" uid_parent="root" value="false" outputs="value:falseC" />
+  <Constant _name="OpenPrefix" type="string" uid="17" uid_parent="root" value="Provider=Microsoft.ACE.OLEDB.12.0;Persist Security Info=False;Data Source=" outputs="value:openP" />
+  <Constant _name="SelPrefix" type="string" uid="18" uid_parent="root" value="SELECT * FROM [" outputs="value:selP" />
+  <Constant _name="SelSuffix" type="string" uid="19" uid_parent="root" value="]" outputs="value:selS" />
+  <Constant _name="TableList" type="array{string}" uid="20" uid_parent="root" value="[00 ÐÅºÅ×Ü±í,01 ´«¸ÐÆ÷ÅäÖÃ±í,01 ´®¿ÚÅäÖÃ,01 ´æ´¢ÎÄ¼þÅäÖÃ±í,01 ·¢ËÍÖÁ²úÆ·ÔË×ªÊý¾Ý±í,01 ·¢ËÍÖÁÉè±¸ÔË×ªÊý¾Ý±í,01 ¿Ø¼þÇúÏßÅäÖÃ±í,01 ¿Ø¼þÊýÖµÅäÖÃ±í,01 ¿Ø¼þÒÇ±íÅäÖÃ±í,01 Èí¼þÅäÖÃ±í,01 ÏµÍ³Ð£×¼ÅäÖÃ,01 ÐÅºÅ×Ü±í,01_ÓÃ»§¹ÜÀí,02 °å¿¨×ÊÔ´¶¨Òå,02 Ó²¼þÅäÖÃ±í,04 Èí¼þÐÅÏ¢²éÑ¯×Ü±í,04 Èí¼þÐÅÏ¢²éÑ¯×Ü±í111,04 Èí¼þÐÅÏ¢²éÑ¯×Ü±í222,°å¿¨Àà±ð,°å¿¨Á¬½ÓÆ÷Ó°Éä±í,µ¥Î»¶¨Òå±í,µ÷ÀíÏäÄÚ²¿²åÍ·Ó°Éä±í,¶ÏÁ¬°åË÷ÒýÓ°Éä±í,Ä£¿é¶Ë¿Ú¶¨Òå,Èí¼þ¿Ø¼þÀà±ð,ÏßÀÂÑÕÉ«±í,ÏßÐÍ¶¨Òå±í,Õ³Ìù´íÎó]" outputs="value:tblList" />
+
+  <Call uid="30" uid_parent="root" target="NI_LVConfig.lvlib:Open Config Data.vi" inputs="error in (no error):3.value,create file if necessary (T):createFlag,configuration file path:1.value" outputs="error out:openErr,file created?:,refnum:cfgRef" />
+  <Call uid="31" uid_parent="root" target="NI_LVConfig.lvlib:Get Section Names.vi" inputs="error in (no error):openErr,refnum:cfgRef" outputs="error out:secErr,section names:sections,refnum out:cfgRef2" />
+  <Structure _name="For Loop" count="" maxin="" maxout="" uid="200" uid_parent="root">
+    <Tunnel _id="In1" inputs="value:sections" mode="index" outputs="value:secName" uid="201" uid_parent="200" />
+    <Tunnel _id="In3" inputs="value:secErr" outputs="value:secErrOuter" uid="202" uid_parent="200" />
+    <Tunnel _id="In4" inputs="value:recSeed" outputs="value:recSeedOuter" uid="203" uid_parent="200" />
+    <Call uid="210" uid_parent="200" target="NI_LVConfig.lvlib:Get Key Names.vi" inputs="error in (no error):secErrOuter,section:secName,refnum:outerRefIn" outputs="error out:getErr,key names:keys,section exists?:,refnum out:keysRef" />
+    <Structure _name="For Loop" count="" maxin="" maxout="" uid="220" uid_parent="200">
+      <Tunnel _id="In1" inputs="value:keys" mode="index" outputs="value:keyName" uid="221" uid_parent="220" />
+      <Tunnel _id="In2" inputs="value:secName" outputs="value:secNameInner" uid="222" uid_parent="220" />
+      <Tunnel _id="In3" inputs="value:getErr" outputs="value:getErrInner" uid="223" uid_parent="220" />
+      <Tunnel _id="In4" inputs="value:recSeedOuter" outputs="value:recSeedInner" uid="224" uid_parent="220" />
+      <Call uid="230" uid_parent="220" adapt="true" instance="NI_LVConfig.lvlib:Read Key (String).vi" target="NI_LVConfig.lvlib:Read Key.vi" inputs="read raw string? (F):,section:secNameInner,error in (no error):getErrInner,default value:,key:keyName,refnum:innerRefIn" outputs="error out:,value:val,found?:,refnum out:readRefOut" />
+      <Node _name="Bundle By Name" uid="240" uid_parent="220" fields="Section,Key,Value" inputs="input cluster:recSeedInner,Section:secNameInner,Key:keyName,Value:val" outputs="output cluster:rec" />
+      <Tunnel _id="Out1" inputs="value:rec" mode="index" outputs="value:secRecs" uid="250" uid_parent="220" />
+      <ShiftReg uid="226" uid_parent="220">
+        <Left inputs="value:keysRef" outputs="value:innerRefIn" uid="227" uid_parent="226" />
+        <Right inputs="value:readRefOut" outputs="value:afterInnerRef" uid="228" uid_parent="226" />
+      </ShiftReg>
+    </Structure>
+    <Node _name="Build Array" concat="true" uid="260" uid_parent="200" inputs="array:accIn,array:secRecs" outputs="appended array:accNext" />
+    <ShiftReg uid="270" uid_parent="200">
+      <Left inputs="value:accInit" outputs="value:accIn" uid="271" uid_parent="270" />
+      <Right inputs="value:accNext" outputs="value:iniRecs" uid="272" uid_parent="270" />
+    </ShiftReg>
+    <ShiftReg uid="280" uid_parent="200">
+      <Left inputs="value:cfgRef2" outputs="value:outerRefIn" uid="281" uid_parent="280" />
+      <Right inputs="value:afterInnerRef" outputs="value:afterAllRef" uid="282" uid_parent="280" />
+    </ShiftReg>
+  </Structure>
+  <Call uid="40" uid_parent="root" target="NI_LVConfig.lvlib:Close Config Data.vi" inputs="error in (no error):secErr,write file if changed (T):,refnum:afterAllRef" outputs="error out:closeErr,file path:" />
+  <Node _name="Array Size" uid="41" uid_parent="root" inputs="array:iniRecs" outputs="size(s):iniCountNet" />
+
+  <Node _name="Concatenate Strings" uid="50" uid_parent="root" inputs="string:openP,string:2.value" outputs="concatenated string:connstr" />
+  <Call uid="51" uid_parent="root" target="NI_Database_API.lvlib:DB Tools Open Connec (String).vi" inputs="connection information:connstr,error in (no error):closeErr" outputs="connection reference:conn,error out:openDbErr" />
+  <Structure _name="For Loop" count="" maxin="" maxout="" uid="300" uid_parent="root">
+    <Tunnel _id="In1" inputs="value:tblList" mode="index" outputs="value:tname" uid="301" uid_parent="300" />
+    <Tunnel _id="In2" inputs="value:selP" outputs="value:selPIn" uid="302" uid_parent="300" />
+    <Tunnel _id="In3" inputs="value:selS" outputs="value:selSIn" uid="303" uid_parent="300" />
+    <Tunnel _id="In5" inputs="value:seed" outputs="value:seedIn" uid="305" uid_parent="300" />
+    <ShiftReg uid="306" uid_parent="300">
+      <Left inputs="value:conn" outputs="value:connIn" uid="307" uid_parent="306" />
+      <Right inputs="value:connIn" outputs="value:connOut" uid="308" uid_parent="306" />
+    </ShiftReg>
+    <ShiftReg uid="309" uid_parent="300">
+      <Left inputs="value:openDbErr" outputs="value:errLoopIn" uid="310" uid_parent="309" />
+      <Right inputs="value:freeErr" outputs="value:errAfter" uid="311" uid_parent="309" />
+    </ShiftReg>
+    <Constant _name="Shape2D" type="array.2{string}" uid="312" uid_parent="300" value="[]" outputs="value:shapeLocal" />
+    <Node _name="Concatenate Strings" uid="313" uid_parent="300" inputs="string:selPIn,string:tname,string:selSIn" outputs="concatenated string:sql" />
+    <Call uid="320" uid_parent="300" adapt="true" instance="NI_Database_API.lvlib:Conn Execute.vi" target="NI_Database_API.lvlib:DB Tools Execute Query.vi" inputs="cache size (1):,error in (no error):errLoopIn,cursor type:,SQL query:sql,connection reference:connIn" outputs="error out:execErr,recordset reference:rs" />
+    <Call uid="330" uid_parent="300" adapt="true" instance="NI_Database_API.lvlib:Rec Fetch Recordset Data (R).vi" target="NI_Database_API.lvlib:DB Tools Fetch Recordset Data.vi" inputs="error in (no error):execErr,recordset reference:rs" outputs="error out:fetchErr,recordset data:rdata,recordset reference out:rsOut" />
+    <Node _name="Variant To Data" uid="335" uid_parent="300" inputs="Variant:rdata,type:shapeLocal,error in:fetchErr" outputs="data:strData,error out:convErr" />
+    <Call uid="340" uid_parent="300" adapt="true" instance="NI_Database_API.lvlib:Rec Destroy - Connection.vi" target="NI_Database_API.lvlib:DB Tools Free Object.vi" inputs="error in (no error):convErr,recordset reference:rsOut" outputs="error out:freeErr" />
+    <Node _name="Bundle By Name" uid="350" uid_parent="300" fields="Name,Data" inputs="input cluster:seedIn,Name:tname,Data:strData" outputs="output cluster:recT" />
+    <Tunnel _id="Out1" inputs="value:recT" mode="index" outputs="value:tblArr" uid="360" uid_parent="300" />
+  </Structure>
+  <Call uid="52" uid_parent="root" target="NI_Database_API.lvlib:DB Tools Close Connection.vi" inputs="connection reference:connOut,error in (no error):errAfter" outputs="error out:dbErr" />
+  <Node _name="Array Size" uid="53" uid_parent="root" inputs="array:tblArr" outputs="size(s):tblCount" />
+
+  <Node _name="Path To String" uid="60" uid_parent="root" inputs="path:1.value" outputs="string:iniPathStr" />
+  <Node _name="Bundle By Name" uid="61" uid_parent="root" fields="Initialized,IniPath,DBPath,Ini,Tables" inputs="input cluster:stateSeed,Initialized:trueC,IniPath:iniPathStr,DBPath:2.value,Ini:iniRecs,Tables:tblArr" outputs="output cluster:state" />
+  <Node _name="To Variant" uid="62" uid_parent="root" inputs="anything:state" outputs="Variant:stateVar" />
+  <Node _name="Global Variable" uid="63" uid_parent="root" target="AppGlobal.vi" element="Cache" inputs="Cache:stateVar" />
+  <Node _name="Unbundle By Name" uid="64" uid_parent="root" fields="status" inputs="input cluster:dbErr" outputs="status:errStatus" />
+  <Node _name="Equal?" uid="65" uid_parent="root" inputs="x:errStatus,y:falseC" outputs="x = y?:noErrBool" />
+  <Node _name="Greater Than 0?" uid="66" uid_parent="root" inputs="x:tblCount" outputs="x &gt; 0?:hasTables" />
+  <Node _name="And" uid="67" uid_parent="root" inputs="x:noErrBool,y:hasTables" outputs="x .and. y?:readyBool" />
+</VI>

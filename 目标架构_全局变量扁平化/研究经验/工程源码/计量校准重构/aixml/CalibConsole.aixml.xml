@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<VI _name="CalibConsole.vi" description="Backend console replacing the old calibration UI: Init / Get / Fit / Save / Apply">
+  <Control _name="DBPath" type="string" uid="100" uid_parent="root" outputs="value:100.value" value="D:\\×ÊÔ´ÅäÖÃ\\²úÆ·²â¿ØÊý¾Ý¿â.accdb" />
+  <Control _name="SignalID" type="string" uid="101" uid_parent="root" outputs="value:101.value" value="AInum001" />
+  <Control _name="X" type="array{double}" uid="102" uid_parent="root" outputs="value:102.value" value="[]" />
+  <Control _name="Y" type="array{double}" uid="103" uid_parent="root" outputs="value:103.value" value="[]" />
+  <Control _name="K" type="double" uid="104" uid_parent="root" outputs="value:104.value" value="1" />
+  <Control _name="B" type="double" uid="105" uid_parent="root" outputs="value:105.value" value="0" />
+  <Control _name="Value" type="double" uid="106" uid_parent="root" outputs="value:106.value" value="0" />
+  <Control _name="Inverse" type="bool" uid="107" uid_parent="root" outputs="value:107.value" value="false" />
+  <Control _name="Action" type="uint16{Init,GetSignal,Fit,Save,Apply}" uid="108" uid_parent="root" outputs="value:108.value" value="0" />
+  <Control _name="Execute" type="bool" uid="109" uid_parent="root" outputs="value:109.value" value="false" />
+  <Control _name="Stop" type="bool" uid="110" uid_parent="root" outputs="value:110.value" value="false" />
+  <Indicator _name="Ready" type="bool" uid="120" uid_parent="root" inputs="value:" value="false" />
+  <Indicator _name="Count" type="int32" uid="121" uid_parent="root" inputs="value:" value="0" />
+  <Indicator _name="Found" type="bool" uid="122" uid_parent="root" inputs="value:" value="false" />
+  <Indicator _name="Signal" type="cluster{string.ID,string.Name,string.Group,string.Unit,string.ParamCode,string.Formula,double.K,double.B}" uid="123" uid_parent="root" inputs="value:" value="[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,1,0]" />
+  <Indicator _name="Valid" type="bool" uid="124" uid_parent="root" inputs="value:" value="false" />
+  <Indicator _name="Updated" type="bool" uid="125" uid_parent="root" inputs="value:" value="false" />
+  <Indicator _name="Result" type="double" uid="126" uid_parent="root" inputs="value:" value="0" />
+  <Indicator _name="Error" type="cluster{bool.status,int32.code,string.source}" uid="127" uid_parent="root" inputs="value:" value="[false,0,&quot;&quot;]" />
+  <Structure _name="While Loop" count="" uid="400" uid_parent="root">
+
+    <Node _name="Local Variable" uid="1001" uid_parent="400" element="Stop" outputs="Stop:stopVal" />
+    <Condition uid="401" uid_parent="400" value="stop" inputs="value:stopVal" />
+    <Constant uid="403" uid_parent="400" type="int32" value="100" outputs="value:waitMs" />
+    <Node _name="Wait (ms)" uid="402" uid_parent="400" inputs="milliseconds to wait:waitMs" />
+    <Node _name="Local Variable" uid="6000" uid_parent="400" element="Booted" outputs="Booted:booted" /><Structure _name="Case Structure" uid="6001" uid_parent="400" selectin="booted"><CaseFrame selector="False" selectout="" uid="6002" uid_parent="6001"><Node _name="Local Variable" uid="6010" uid_parent="6002" element="DBPath" outputs="DBPath:bootDb" /><Constant uid="6011" uid_parent="6002" type="cluster{bool.status,int32.code,string.source}" value="[false,0,&quot;&quot;]" outputs="value:bootErrIn" /><Call uid="6012" uid_parent="6002" target="Calib_Init.vi" inputs="DBPath:bootDb,Error In:bootErrIn" outputs="Ready:bootReady,Count:bootCount,Error Out:bootErr" /><Node _name="Local Variable" uid="6013" uid_parent="6002" element="Ready" inputs="Ready:bootReady" /><Node _name="Local Variable" uid="6014" uid_parent="6002" element="Count" inputs="Count:bootCount" /><Node _name="Local Variable" uid="6015" uid_parent="6002" element="Error" inputs="Error:bootErr" /><Constant uid="6016" uid_parent="6002" type="bool" value="true" outputs="value:bootTrue" /><Node _name="Local Variable" uid="6017" uid_parent="6002" element="Booted" inputs="Booted:bootTrue" /></CaseFrame><CaseFrame selector="True" selectout="" uid="6003" uid_parent="6001"><Node _name="Local Variable" uid="1002" uid_parent="6003" element="Execute" outputs="Execute:execVal" />
+    <Structure _name="Case Structure" selectin="execVal" uid="410" uid_parent="6003">
+      <CaseFrame selector="True" selectout="" uid="411" uid_parent="410">
+        <Node _name="Local Variable" uid="1003" uid_parent="411" element="Action" outputs="Action:actionVal" />
+        <Constant uid="999" uid_parent="411" type="bool" value="false" outputs="value:falseConst" />
+        <Structure _name="Case Structure" selectin="actionVal" uid="420" uid_parent="411">
+          <CaseFrame selector="&quot;Init&quot;\2C Default" selectout="" uid="430" uid_parent="420">
+            <Node _name="Local Variable" uid="1004" uid_parent="430" element="DBPath" outputs="DBPath:init_dbpath" />
+            <Constant uid="1005" uid_parent="430" type="cluster{bool.status,int32.code,string.source}" value="[false,0,&quot;&quot;]" outputs="value:init_noerr1005" />
+            <Call uid="1006" uid_parent="430" target="Calib_Init.vi" inputs="DBPath:init_dbpath,Error In:init_noerr1005" outputs="Ready:init_ready,Count:init_count,Error Out:init_err" />
+            <Node _name="Local Variable" uid="1007" uid_parent="430" element="Ready" inputs="Ready:init_ready" />
+            <Node _name="Local Variable" uid="1008" uid_parent="430" element="Count" inputs="Count:init_count" />
+            <Node _name="Local Variable" uid="1009" uid_parent="430" element="Error" inputs="Error:init_err" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;GetSignal&quot;" selectout="" uid="440" uid_parent="420">
+            <Node _name="Local Variable" uid="1010" uid_parent="440" element="SignalID" outputs="SignalID:get_sid" />
+            <Constant uid="1011" uid_parent="440" type="cluster{bool.status,int32.code,string.source}" value="[false,0,&quot;&quot;]" outputs="value:get_noerr1011" />
+            <Call uid="1012" uid_parent="440" target="Calib_GetSignal.vi" inputs="SignalID:get_sid,Error In:get_noerr1011" outputs="Found:get_found,Signal:get_signal,Error Out:get_err" />
+            <Node _name="Local Variable" uid="1013" uid_parent="440" element="Found" inputs="Found:get_found" />
+            <Node _name="Local Variable" uid="1014" uid_parent="440" element="Signal" inputs="Signal:get_signal" />
+            <Node _name="Local Variable" uid="1015" uid_parent="440" element="Error" inputs="Error:get_err" />
+            <Node _name="Unbundle By Name" uid="1016" uid_parent="440" inputs="input cluster:get_signal" fields="K,B" outputs="K:get_kSig,B:get_bSig" />
+            <Node _name="Local Variable" uid="1017" uid_parent="440" element="K" inputs="K:get_kSig" />
+            <Node _name="Local Variable" uid="1018" uid_parent="440" element="B" inputs="B:get_bSig" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Fit&quot;" selectout="" uid="450" uid_parent="420">
+            <Node _name="Local Variable" uid="1019" uid_parent="450" element="X" outputs="X:fit_xVal" />
+            <Node _name="Local Variable" uid="1020" uid_parent="450" element="Y" outputs="Y:fit_yVal" />
+            <Constant uid="1021" uid_parent="450" type="cluster{bool.status,int32.code,string.source}" value="[false,0,&quot;&quot;]" outputs="value:fit_noerr1021" />
+            <Call uid="1022" uid_parent="450" target="Calib_Fit.vi" inputs="X:fit_xVal,Y:fit_yVal,Error In:fit_noerr1021" outputs="K:fit_fitK,B:fit_fitB,Valid:fit_valid,Error Out:fit_err" />
+            <Node _name="Local Variable" uid="1023" uid_parent="450" element="K" inputs="K:fit_fitK" />
+            <Node _name="Local Variable" uid="1024" uid_parent="450" element="B" inputs="B:fit_fitB" />
+            <Node _name="Local Variable" uid="1025" uid_parent="450" element="Valid" inputs="Valid:fit_valid" />
+            <Node _name="Local Variable" uid="1026" uid_parent="450" element="Error" inputs="Error:fit_err" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Save&quot;" selectout="" uid="460" uid_parent="420">
+            <Node _name="Local Variable" uid="1027" uid_parent="460" element="SignalID" outputs="SignalID:save_sid" />
+            <Node _name="Local Variable" uid="1028" uid_parent="460" element="K" outputs="K:save_kVal" />
+            <Node _name="Local Variable" uid="1029" uid_parent="460" element="B" outputs="B:save_bVal" />
+            <Node _name="Local Variable" uid="1030" uid_parent="460" element="DBPath" outputs="DBPath:save_dbpath" />
+            <Constant uid="1031" uid_parent="460" type="cluster{bool.status,int32.code,string.source}" value="[false,0,&quot;&quot;]" outputs="value:save_noerr1031" />
+            <Call uid="1032" uid_parent="460" target="Calib_SaveCoeff.vi" inputs="SignalID:save_sid,K:save_kVal,B:save_bVal,DBPath:save_dbpath,Error In:save_noerr1031" outputs="Updated:save_updated,Error Out:save_err" />
+            <Node _name="Local Variable" uid="1033" uid_parent="460" element="Updated" inputs="Updated:save_updated" />
+            <Node _name="Local Variable" uid="1034" uid_parent="460" element="Error" inputs="Error:save_err" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Apply&quot;" selectout="" uid="470" uid_parent="420">
+            <Node _name="Local Variable" uid="1035" uid_parent="470" element="Value" outputs="Value:apply_valueVal" />
+            <Node _name="Local Variable" uid="1036" uid_parent="470" element="K" outputs="K:apply_kVal" />
+            <Node _name="Local Variable" uid="1037" uid_parent="470" element="B" outputs="B:apply_bVal" />
+            <Node _name="Local Variable" uid="1038" uid_parent="470" element="Inverse" outputs="Inverse:apply_invVal" />
+            <Constant uid="1039" uid_parent="470" type="cluster{bool.status,int32.code,string.source}" value="[false,0,&quot;&quot;]" outputs="value:apply_noerr1039" />
+            <Call uid="1040" uid_parent="470" target="Calib_Apply.vi" inputs="Value:apply_valueVal,K:apply_kVal,B:apply_bVal,Inverse:apply_invVal,Error In:apply_noerr1039" outputs="Result:apply_result,Valid:apply_valid,Error Out:apply_err" />
+            <Node _name="Local Variable" uid="1041" uid_parent="470" element="Result" inputs="Result:apply_result" />
+            <Node _name="Local Variable" uid="1042" uid_parent="470" element="Valid" inputs="Valid:apply_valid" />
+            <Node _name="Local Variable" uid="1043" uid_parent="470" element="Error" inputs="Error:apply_err" />
+          </CaseFrame>
+        </Structure>
+        <Node _name="Local Variable" uid="1044" uid_parent="411" element="Execute" inputs="Execute:falseConst" />
+      </CaseFrame>
+      <CaseFrame selector="False" selectout="" uid="412" uid_parent="410" />
+    </Structure>
+  </CaseFrame></Structure></Structure>
+<Indicator _name="Booted" type="bool" uid="128" uid_parent="root" inputs="value:" value="false" /></VI>
