@@ -1,0 +1,700 @@
+﻿vi,controls,classes
+上位机程序__429通信__0c064,9,indArr;stdBool;stdRing;tabControl
+上位机程序__429通信__0c070,7,indArr;stdBool;tabControl
+上位机程序__429通信__429 DataHander,8,indArr;listbox;stdClust;stdRefNum;stdRing
+上位机程序__429通信__429 DataSender,9,indArr;listbox;stdClust;tabControl
+上位机程序__429通信__429 GenNumber,14,indArr;stdNum;stdRing
+上位机程序__429通信__429 ParseASCII,6,indArr;stdBool;stdNum;stdString
+上位机程序__429通信__429GV,1,stdString
+上位机程序__429通信__429_88_Main,14,listbox;stdBool;stdClust;stdNum;stdString;tabControl
+上位机程序__429通信__DateToBoolArray,21,absTime;indArr;stdBool;tabControl;typeDef
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Add Time Tag,7,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Close,5,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Enable Timer Mode,7,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__External Trigger Enable,7,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Get Card SN,5,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Get Card Type,6,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Inner Trigger Enable,7,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Num To Send,7,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Open,6,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Reset Rx FIFO,6,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Reset Tx FIFO,6,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Reset,5,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Rx FIFOSTR,6,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Rx Len,6,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Rx Read,10,indArr;stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Rx Start,7,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Delay Time,7,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Event,7,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Inner Trigger Period,7,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Int Mask Reg,5,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Label Filter,8,stdClust;stdNum;stdString
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Rx Cfg Word,8,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Trigger Depth,7,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Trigger Level,8,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Tx Cfg Word,8,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Word Interval,7,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Start Label Filter,7,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Trigger Cnt,7,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Tx FIFOSTR,6,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Tx Len,6,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Tx Start,7,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Tx Write,10,indArr;stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Word Convert En,5,stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__Demo429_88,13,indArr;stdBool;stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__Init429_88,8,stdBool;stdClust;stdNum
+上位机程序__429通信__神州飞航429_88__Recv429_88,4,indArr;stdNum
+上位机程序__429通信__神州飞航429_88__Trans429_88,4,indArr;stdNum
+上位机程序__协议控制__RIU总线_MainVI,86,indArr;radioClust;stdBool;stdClust;stdCont;stdNum;stdRefNum;stdRing;stdString;tabControl;xControl
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传EVENT数据包(1B)__EVENT数据包(1B)__EVENT数据包(1B) Write,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传EVENT数据包(1B)__EVETN数据包(1B) Faced,7,listbox;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传EVENT数据包(1B)__EVETN数据包(1B) Int,6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传HMC码(1B)__HMC码Faced,10,listbox;radioClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传HMC码(1B)__HMC码Int,6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传HMC码(1B)__HMC码__HMC码(1B) Write,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传HMC码(1B)__HMC码__数据包标识(1B) Write,6,stdBool;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传包头信息(1B)__APSC包头信息(1B)__APSC包头信息(1B)  Read,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传包头信息(1B)__APSC包头信息(1B)__APSC包头信息(1B)  Write,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传包头信息(1B)__包头信息 Faced(1B),7,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传包头信息(1B)__包头信息 Init(1B),6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传循环故障码(1B)__循环故障码(1B) Faced,7,listbox;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传循环故障码(1B)__循环故障码(1B) Int,6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传循环故障码(1B)__循环故障码__循环故障码(1B) Write,6,stdClust;stdNum;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传故障字(1B)__APSC故障字(1B)__APSC故障字(1B) Read,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传故障字(1B)__APSC故障字(1B)__APSC故障字(1B) Write,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传故障字(1B)__APSC故障字(1B)__故障字标题名称 Read,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传故障字(1B)__故障字Faced(1B),7,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传故障字(1B)__故障字Init(1B),6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传模拟量(1B)__APSC模拟量(1B)__APSC模拟量 Read,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传模拟量(1B)__APSC模拟量(1B)__APSC模拟量 Write,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传模拟量(1B)__模拟量Faced(1B),7,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传模拟量(1B)__模拟量Init(1B),6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传状态字(1B)__APSC状态字(1B)__APSC状态字(1B) Read,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传状态字(1B)__APSC状态字(1B)__APSC状态字(1B) Write,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传状态字(1B)__状态字Faced(1B),7,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传状态字(1B)__状态字Init(1B),6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传状态字(1B)__状态字标题名称写入,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传状态字(1B)__状态字标题名称读取,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__APSC有效字1__APSC有效字1 Read,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__APSC有效字1__APSC有效字1 Write,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字1 Faced(1B),7,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字1 Init(1B),6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字1 unInit(1B),2,typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字信号名称__APSC有效字1信号名称read,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字信号名称__APSC有效字1信号名称write,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字值__有效字值 Read,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字值__有效字值 Write,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字触发__有效字触发 Read,6,stdClust;stdRefNum;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__APSC有效字2__APSC有效字2 Read,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__APSC有效字2__APSC有效字2 Write,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2 Faced(1B),7,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2 Init(1B),6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2 uInit(1B),2,typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2信号名称__APSC有效字2信号名称read,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2信号名称__APSC有效字2信号名称write,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2值__有效字2值  Read,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2值__有效字2值  Write,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2触发__有效字2触发 Read,6,stdClust;stdRefNum;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量 Faced(1B),7,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量 Init(1B),6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量 uInit(1B),2,typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量信号名称__APSC模拟量信号名称read,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量信号名称__APSC模拟量信号名称write,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量值__APSC模拟量 Read,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量值__APSC模拟量 Write,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量偏移__APSC模拟量偏移 Read,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量偏移__APSC模拟量偏移 Write,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量触发__APSC模拟量触发 Read,6,stdClust;stdRefNum;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__APS命令字偏移__APS命令字偏移 Read,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__APS命令字偏移__APS命令字偏移 Write,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令字 Faced,7,radioClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令字 Init,6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令字 uInit,2,typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令字值(1B)__命令字值(1B) Read,6,stdClust;stdNum;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令字值(1B)__命令字值(1B) Write,6,stdClust;stdNum;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令字触发(1B)__命令字触发 Read,6,stdClust;stdRefNum;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令码更新(1B)__命令码更新 Read,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字 Faced(1B),7,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字 Init(1B),6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字 uInit(1B),2,typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字信号名称__通讯故障字信号名称写入,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字信号名称__通讯故障字信号名称读取,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字值__通讯故障字值 Read,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字值__通讯故障字值 Write,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字偏移__通讯故障字偏移 Read,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字偏移__通讯故障字偏移 Write,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字触发__通讯故障字触发 Read,6,stdClust;stdRefNum;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字  Init(1B),6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字  uInit(1B),2,typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字 Faced(1B),7,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字信号名称__飞机状态字信号名称read,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字信号名称__飞机状态字信号名称write,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字值__飞机状态字值 Read,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字值__飞机状态字值 Write,6,indArr;stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字偏移__飞机状态字偏移 Read,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字偏移__飞机状态字偏移 Write,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字触发__飞机状态字触发 Read,6,stdClust;stdRefNum;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APS运行命令字,6,indArr;stdComboBox;stdString
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__RIU4B发送报文(1B)__RIU4B发送  Faced(1B),7,stdString;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__RIU4B发送报文(1B)__RIU4B发送 Init(1B),6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__RIU4B发送报文(1B)__RIU4B发送报文(1B)__RIU4B发送报文(1B) Read,6,stdClust;stdString;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__RIU4B发送报文(1B)__RIU4B发送报文(1B)__RIU4B发送报文(1B) Write,6,stdClust;stdString;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__RIU4B发送报文(1B)__有效字 Write__有效字值 Read,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__RIU4B发送报文(1B)__有效字 Write__有效字值 Write,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__信号偏移,4,stdNum;stdString
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__发送值,4,stdClust;stdString
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__WriteLRUFaced,7,radioClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__WriteLRUInit,6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__设置APSLRU值__设置APSLRU值 Read,6,stdClust;stdNum;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__设置APSLRU值__设置APSLRU值 Write,6,stdClust;stdNum;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__设置APSLRU命令字偏移__设置APSLRU命令字偏移 Read,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__设置APSLRU命令字偏移__设置APSLRU命令字偏移 Write,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__设置LRU命令字触发__设置LRU命令字触发 Read,6,stdClust;stdRefNum;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__设置LRU命令码更新__设置LRU命令码 Read,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__LRU命令码更新__LRU命令码 Read,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__ReadLRUFaced,7,radioClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__ReadLRUInit,6,stdLvVariant;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__ReadLRUuInit,2,typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__读取APSLRU值__读取APSLRU值 Read,6,stdClust;stdNum;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__读取APSLRU值__读取APSLRU值 Write,6,stdClust;stdNum;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__读取APSLRU命令字偏移__读取APSLRU命令字偏移 Read,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__读取APSLRU命令字偏移__读取APSLRU命令字偏移 Write,6,stdClust;typeDef
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__读取LRU命令字触发__读取LRU命令字触发 Read,6,stdClust;stdRefNum;typeDef
+上位机程序__协议控制__协议接收__支持文件__Com_Operate,6,stdBool;stdNum;stdRefNum;stdString
+上位机程序__协议控制__协议接收__支持文件__DIO_Operate,0,
+上位机程序__协议控制__协议接收__支持文件__ParityResult,4,stdBool;stdString
+上位机程序__协议控制__协议解析__01_ReceiveDataSolve,8,indArr;stdClust;stdNum;stdRing;stdString
+上位机程序__协议控制__协议解析__02_SendDataSolve,4,indArr;stdString
+上位机程序__协议控制__协议解析__03_ReadConfige,5,indArr;stdClust;typeDef
+上位机程序__协议控制__协议解析__4B EVENT Buffer,6,indArr;stdClust;stdRing;stdString
+上位机程序__协议控制__协议解析__4C EVENT Buffer,6,indArr;stdClust;stdRing;stdString
+上位机程序__协议控制__协议解析__软件版本解析,3,indArr;stdRing
+上位机程序__协议控制__测试操作__HexToNormalString,2,stdString
+上位机程序__协议控制__测试操作__NormalToHexString,2,stdString
+上位机程序__协议控制__测试操作__ReadUDPConfig,2,stdClust;stdRefNum
+上位机程序__协议控制__测试操作__SubVI__01_Obtain Date And Time,1,stdClust
+上位机程序__协议控制__测试操作__SubVI__02_Send Msg Pack,7,stdClust;stdNum;stdString
+上位机程序__协议控制__测试操作__SubVI__子VI配置路径(子VI),8,stdClust;stdNum;stdPath;stdString
+上位机程序__协议控制__测试操作__SubVI__搜索信号索引 (子VI),5,indArr
+上位机程序__协议控制__测试操作__SubVI__支持文件__01_APSC Receive 4B,9,stdBool;stdClust;stdNum;stdString;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__02_APSC Receive 4C,9,stdBool;stdClust;stdNum;stdString;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__03_APSC Send 4B,7,stdNum;stdString;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__04_APSC Send 4C,6,stdNum;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__05_QueueCommand,3,stdBool;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__06_DataDisplay,6,stdBool;stdString;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__07_ReadData,3,stdClust;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__08_DataUpdate,7,stdClust;stdNum;stdRing;stdString;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__09_APSC_Send_4B,2,typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__10_InitDO,3,stdClust;stdRefNum
+上位机程序__协议控制__测试操作__SubVI__支持文件__10_Init,5,stdClust;stdCont;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__11_Count,2,typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__12_4BMessageSend,3,stdRing;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__13_APSC参数应用,3,stdString;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__14_丢失帧计数,5,stdNum;stdRing;stdString
+上位机程序__协议控制__测试操作__SubVI__支持文件__15_4B报文发送,4,stdRing;stdString;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__15_通讯状态监控,4,stdBool;stdNum;stdString
+上位机程序__协议控制__测试操作__SubVI__支持文件__422Rec(4B),0,
+上位机程序__协议控制__测试操作__SubVI__支持文件__422Receive(全)000,9,stdClust;stdRefNum;stdRing;stdString;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__422ReceiveALL,10,stdClust;stdRefNum;stdRing;stdString;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__H转字符,2,stdString
+上位机程序__协议控制__测试操作__SubVI__支持文件__TMDS存储__01_Create TDMS file,3,stdClust;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__TMDS存储__02_SaveData,2,typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__TMDS存储__03_RecCommandValue,4,indArr;stdString
+上位机程序__协议控制__测试操作__SubVI__支持文件__TMDS存储__04_SendCommandValue,4,indArr;stdString
+上位机程序__协议控制__测试操作__SubVI__支持文件__TMDS存储__05_QuitSaveData,2,typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__TMDS存储__06_SaveEventData,2,typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__TMDS存储__07_校验计算,2,stdBool;stdString
+上位机程序__协议控制__测试操作__SubVI__支持文件__动态事件管理,2,stdRefNum;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__周期消息控制,1,typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__字符转H字符,2,stdString
+上位机程序__协议控制__测试操作__SubVI__支持文件__网络协议解析,4,indArr;stdRing;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__网络控制,3,stdString;typeDef
+上位机程序__协议控制__测试操作__SubVI__支持文件__队列句柄管理,2,stdClust;stdRefNum
+上位机程序__协议控制__测试操作__SubVI__更新时间 (子VI),11,stdClust;stdNum;stdString
+上位机程序__协议控制__测试操作__SubVI__解析数据并连接发送(子VI),1,stdClust
+上位机程序__协议控制__测试操作__SubVI__资源配置路径(子VI),8,stdClust;stdNum;stdPath;stdString
+上位机程序__协议控制__测试操作__创建菜单,2,stdRefNum
+上位机程序__协议控制__系统支持__APSC参数曲线buffer,7,indArr;stdClust;stdRing
+上位机程序__协议控制__系统支持__Access__Access Close,4,stdClust;typeDef
+上位机程序__协议控制__系统支持__Access__Access Link,4,stdClust;typeDef
+上位机程序__协议控制__系统支持__Access__Access Read ALL,5,indArr;stdClust;typeDef
+上位机程序__协议控制__系统支持__Access__Access Read,4,stdClust;typeDef
+上位机程序__协议控制__系统支持__Access__Access Write CMD,4,stdClust;typeDef
+上位机程序__协议控制__系统支持__Access__Access Write,5,indArr;stdClust;typeDef
+上位机程序__协议控制__系统支持__EVENT数据包信息索引,1,indArr
+上位机程序__协议控制__系统支持__Globle,18,indArr;stdBool;stdNum;stdRefNum;stdSlide;stdString
+上位机程序__协议控制__系统支持__HMC码信号名称索引,2,indArr
+上位机程序__协议控制__系统支持__R协议重排,3,indArr
+上位机程序__协议控制__系统支持__TDK GENH-40-19-1P200__28V程控电源__VI_28V程控电源控制_1,9,stdClust;stdNum;stdRefNum;typeDef
+上位机程序__协议控制__系统支持__TDK GENH-40-19-1P200__28V程控电源__初始化电源,4,stdClust;stdRefNum
+上位机程序__协议控制__系统支持__TDK GENH-40-19-1P200__28V程控电源__设置电压电流,6,stdClust;stdNum;stdRefNum
+上位机程序__协议控制__系统支持__TDK GENH-40-19-1P200__28V程控电源__读取电压电流,6,stdClust;stdNum;stdRefNum
+上位机程序__协议控制__系统支持__Transfer,2,stdPath;stdString
+上位机程序__协议控制__系统支持__Word_LabVIEW,1,stdPath
+上位机程序__协议控制__系统支持__csv文件操作,4,indArr;stdClust;stdRing
+上位机程序__协议控制__系统支持__二维数组排序,2,indArr
+上位机程序__协议控制__系统支持__信号名称索引,3,indArr;stdString
+上位机程序__协议控制__系统支持__循环故障码信息索引,1,indArr
+上位机程序__协议控制__系统支持__循环故障码操作,3,indArr;stdNum;stdRefNum
+上位机程序__协议控制__系统支持__数据包分类,4,stdBool;stdRing;stdString;typeDef
+上位机程序__协议控制__系统支持__更新时间,1,typeDef
+上位机程序__协议控制__系统支持__模拟量信号名称索引,3,indArr;stdString
+上位机程序__协议控制__系统支持__电机实时数据_LV2,5,indArr;stdClust;stdRing
+上位机程序__协议控制__系统支持__电机起动状态_LV2,5,stdClust;stdRing
+上位机程序__协议控制__系统支持__系统命令信号名称索引,2,indArr;stdString
+上位机程序__协议控制__系统支持__起动电机串口_LV2,5,stdClust;stdRing;stdString
+上位机程序__协议控制__系统支持__起动电机启停控制,4,stdBool;stdClust;stdNum
+上位机程序__协议控制__系统支持__起动电机数据存储,3,indArr;stdClust
+上位机程序__协议控制__系统支持__起动电机数据解析,3,indArr;stdClust
+上位机程序__提示判断 (子VI),4,stdNum
+上位机程序__测试操作__产品参数曲线,15,stdBool;stdClust;stdGraph;stdString;tabControl
+上位机程序__测试操作__产品参数监控,15,indArr;stdBool;stdClust;stdNum;xControl
+上位机程序__测试操作__光盾模块__CRC(16),3,stdString
+上位机程序__测试操作__光盾模块__char to hex,2,stdString
+上位机程序__测试操作__光盾模块__光盾控制组包,4,stdNum;stdString
+上位机程序__测试操作__支持文件__AI Debug(Program)__Tables_Action,3,stdRefNum;stdRing
+上位机程序__测试操作__支持文件__AI Debug(Program)__Tables_Init,4,indArr;stdRefNum;typeDef
+上位机程序__测试操作__支持文件__AI Debug(Program)__VI_Init_AIDebug,3,stdRefNum
+上位机程序__测试操作__支持文件__Action(Mode)__Action(Demo),0,
+上位机程序__测试操作__支持文件__Action(Mode)__Action(Mode),1,typeDef
+上位机程序__测试操作__支持文件__All Signal__AI Member.Unit Init,2,stdClust;stdRefNum
+上位机程序__测试操作__支持文件__All Signal__AI Member.Val Init,2,stdClust;stdRefNum
+上位机程序__测试操作__支持文件__All Signal__AO Member.Unit[0] Init,2,stdClust;stdRefNum
+上位机程序__测试操作__支持文件__All Signal__AO Member.Val Init,2,stdClust;stdRefNum
+上位机程序__测试操作__支持文件__All Signal__Auto FP Conf,1,indArr
+上位机程序__测试操作__支持文件__All Signal__Cluster Elements Disabled,3,stdRefNum;stdString
+上位机程序__测试操作__支持文件__All Signal__Cluster Elements Init,5,stdRefNum;stdString
+上位机程序__测试操作__支持文件__All Signal__DI Member.Val Init,4,stdClust;stdRefNum
+上位机程序__测试操作__支持文件__All Signal__DO Member.Unit[0] Init,2,stdClust;stdRefNum
+上位机程序__测试操作__支持文件__All Signal__DO Member.Unit[1] Init,2,stdClust;stdRefNum
+上位机程序__测试操作__支持文件__All Signal__DO Member.Val Init,2,stdClust;stdRefNum
+上位机程序__测试操作__支持文件__All Signal__Diagram(Mode),0,
+上位机程序__测试操作__支持文件__All Signal__Get Father Cluster Handle,7,indArr;stdClust;stdRefNum
+上位机程序__测试操作__支持文件__All Signal__Lv2g Device Type DB buffer,1,typeDef
+上位机程序__测试操作__支持文件__All Signal__Main(FrontPanel),0,
+上位机程序__测试操作__支持文件__All Signal__Member.Name Init,3,stdClust;stdRefNum;stdString
+上位机程序__测试操作__支持文件__All Signal__New Sub Cluster,10,indArr;stdClust;stdNum;stdRefNum;typeDef
+上位机程序__测试操作__支持文件__All Signal__New Tab,7,indArr;stdClust;stdRefNum;stdString
+上位机程序__测试操作__支持文件__All Signal__New VI,5,stdClust;stdRefNum;stdRing;stdString
+上位机程序__测试操作__支持文件__All Signal__Obtain Ctrl Refnum & Index,6,stdClust;stdRefNum
+上位机程序__测试操作__支持文件__All Signal__Obtain Tab Config,1,stdClust
+上位机程序__测试操作__支持文件__All Signal__Obtain Unit Array,4,indArr
+上位机程序__测试操作__支持文件__All Signal__Obtain Unit,4,stdString;typeDef
+上位机程序__测试操作__支持文件__All Signal__Obtain User Ctrl Path,3,indArr
+上位机程序__测试操作__支持文件__All Signal__Tag,3,stdRefNum;typeDef
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate CSV File(AI),2,indArr;stdPath
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate CSV File(AO),2,indArr;stdPath
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate CSV File(DI),2,indArr;stdPath
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate CSV File(DO),2,indArr;stdPath
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate Order Num(AI),2,indArr
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate Order Num(AO),2,indArr
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate Order Num(DI),2,indArr
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate Order Num(DO),2,indArr
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate SigID(AI),2,indArr
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate SigID(AO),2,indArr
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate SigID(DI),2,indArr
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate SigID(DO),2,indArr
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Obtain Board Resource(AI),4,indArr
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Obtain Board Resource(AO),4,indArr
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Obtain Board Resource(DI),4,indArr
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Obtain Board Resource(DO),4,indArr
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__DBL Array To Str Array,3,indArr;stdString
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Precision Format String,3,indArr;stdString
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To DBL Array,3,indArr;stdString
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To I32 Array,3,indArr;stdString
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To U32 Array,3,indArr;stdString
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To U8 Array,3,indArr;stdString
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To DBL,3,stdNum;stdString
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To I32,3,stdNum;stdString
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To U32,3,stdNum;stdString
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To U8,3,stdNum;stdString
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str YorT Array To Bool Array,2,indArr
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str YorT Array To Bool,2,stdBool;stdString
+上位机程序__测试操作__支持文件__Formula(Program)__Action_Formular,6,indArr;stdRing
+上位机程序__测试操作__支持文件__Formula(Program)__Analysis_StdFun.vi,9,indArr;stdClust;stdNum;stdString
+上位机程序__测试操作__支持文件__Formula(Program)__Analysis_UsrDefinedFun,10,indArr;stdBool;stdClust;stdNum;stdString;typeDef
+上位机程序__测试操作__支持文件__Formula(Program)__Formula,2,stdClust
+上位机程序__测试操作__支持文件__Formula(Program)__Formula_PXI,0,
+上位机程序__测试操作__支持文件__Formula(Program)__GetArrayMaxOrMinValue,4,indArr;stdNum
+上位机程序__测试操作__支持文件__Formula(Program)__GetVariableIndex_StdFun,3,indArr;stdString
+上位机程序__测试操作__支持文件__Formula(Program)__GetVariable_StdFun&&Index.vi,6,indArr;stdClust;stdString
+上位机程序__测试操作__支持文件__Formula(Program)__GetVariable_StdFun,6,indArr;stdString
+上位机程序__测试操作__支持文件__Formula(Program)__GetVariable_UsrDefinedFun,5,indArr;stdClust;stdString
+上位机程序__测试操作__支持文件__Formula(Program)__LV2G_PXI_AICfg,3,stdClust;stdPath;stdRing
+上位机程序__测试操作__支持文件__Formula(Program)__OperatorCheck,2,stdBool;stdString
+上位机程序__测试操作__支持文件__Formula(Program)__ParameterKindRgularCheck,3,indArr;stdClust
+上位机程序__测试操作__支持文件__Formula(Program)__ParameterNameRgularCheck,3,indArr;stdClust
+上位机程序__测试操作__支持文件__Formula(Program)__ParameterOK,2,stdBool;stdString
+上位机程序__测试操作__支持文件__Formula(Program)__Prameter&&OperatorCheck_StdFun,5,indArr;stdClust;stdString
+上位机程序__测试操作__支持文件__Formula(Program)__PressureToHeight,2,stdNum
+上位机程序__测试操作__支持文件__Formula(Program)__SiftedByParameterType,10,indArr;stdClust;stdRing
+上位机程序__测试操作__支持文件__Formula(Program)__UsrDefinedVariableToStdVariable,2,stdNum;stdString
+上位机程序__测试操作__支持文件__Formula(Program)__VariableIsDefined,9,indArr;stdBool;stdClust;stdNum;stdString
+上位机程序__测试操作__支持文件__Formula(Program)___StrArrToULStrArr,6,indArr;stdClust;stdString
+上位机程序__测试操作__支持文件__Formula(Program)___StrToULStr,2,stdString
+上位机程序__测试操作__支持文件__Formula(Program)__变量索引转公式解析变量命名,2,stdNum;stdString
+上位机程序__测试操作__支持文件__General(Mode)__Calculate Signal Index Array,5,indArr
+上位机程序__测试操作__支持文件__General(Mode)__Calculate Signal Index,5,indArr;stdNum
+上位机程序__测试操作__支持文件__General(Mode)__Creat Folder,2,stdPath
+上位机程序__测试操作__支持文件__General(Mode)__Defer Pannel Updates,4,stdBool;stdClust;stdRefNum
+上位机程序__测试操作__支持文件__General(Mode)__FP Transparency 100 To 0,1,stdRefNum
+上位机程序__测试操作__支持文件__General(Mode)__FP ransparency 0 To 100,1,stdRefNum
+上位机程序__测试操作__支持文件__General(Mode)__File is Existent,3,stdBool;stdPath;stdString
+上位机程序__测试操作__支持文件__General(Mode)__Get StrArr Repeat Element,2,indArr
+上位机程序__测试操作__支持文件__General(Mode)__Get String Height & Width,8,indArr;stdClust;stdNum;stdRing
+上位机程序__测试操作__支持文件__General(Mode)__Obain Monitor Info,3,stdBool;typeDef
+上位机程序__测试操作__支持文件__General(Mode)__Obtain Absolute Path,1,stdPath
+上位机程序__测试操作__支持文件__General(Mode)__Obtain CCluster Refnum,4,indArr;stdRefNum
+上位机程序__测试操作__支持文件__General(Mode)__Obtain FP Ctrl Refnum,5,stdRefNum;stdString
+上位机程序__测试操作__支持文件__General(Mode)__Obtain File Path,3,stdPath;stdString
+上位机程序__测试操作__支持文件__General(Mode)__Obtain Relative Path,1,stdPath
+上位机程序__测试操作__支持文件__General(Mode)__Obtain Resource File Path,1,stdPath
+上位机程序__测试操作__支持文件__General(Mode)__Obtain Time String,2,stdString
+上位机程序__测试操作__支持文件__General(Mode)__ShutDownByRemote,2,stdRing;stdString
+上位机程序__测试操作__支持文件__General(Mode)__SigName(Unit)Array,3,indArr
+上位机程序__测试操作__支持文件__General(Mode)__SigName(Unit),3,stdString
+上位机程序__测试操作__支持文件__General(Mode)__Sine Generator,4,stdGraph;stdNum
+上位机程序__测试操作__支持文件__General(Mode)__X乘以Y的N次方,4,stdNum
+上位机程序__测试操作__支持文件__Ini File VIs(Mode)__Action Config Ini,4,stdString
+上位机程序__测试操作__支持文件__Ini File VIs(Mode)__Read SysConfig Ini,2,stdString;typeDef
+上位机程序__测试操作__支持文件__Log File__Action Log File ( 产品参数记录 ),2,stdString;typeDef
+上位机程序__测试操作__支持文件__Log File__Action Log File ( 日志 ),2,stdString;typeDef
+上位机程序__测试操作__支持文件__Log File__Action Log File ( 软件参数记录 ),2,stdString;typeDef
+上位机程序__测试操作__支持文件__Log File__Action Log File,2,stdString;typeDef
+上位机程序__测试操作__支持文件__Main Parameter__Action MainParameter,2,stdRefNum;typeDef
+上位机程序__测试操作__支持文件__Main Parameter__Lv2g Main Parameter,2,typeDef
+上位机程序__测试操作__支持文件__Main Parameter__Obtain MParameter SigName,5,indArr
+上位机程序__测试操作__支持文件__Max Line Value__Action Max Line Value,2,stdRefNum;typeDef
+上位机程序__测试操作__支持文件__PingIP,5,stdBool;stdClust;stdString
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__02.Del Q Element,5,indArr;stdClust;stdRefNum
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__02.Obtain Message Queue,3,stdClust;stdRefNum
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__02.Q manager,5,indArr;stdClust;stdRefNum;stdRing
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__03.Create All Message Queues,3,stdClust;typeDef
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__03.Dequeue Message,6,stdClust;stdLvVariant;stdRefNum;stdString
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__03.Empty Message,5,indArr;stdClust;stdRefNum
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__03.Enqueue Message,7,stdBool;stdClust;stdLvVariant;stdRefNum;stdString
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__03.Lv2g All Message Queues,2,stdClust;typeDef
+上位机程序__测试操作__支持文件__Tools Bar(Program)__Tools Bar Init,1,stdRefNum
+上位机程序__测试操作__支持文件__Tools Bar(Program)__获取前面板图像,4,stdPath;stdRefNum;stdRing
+上位机程序__测试操作__支持文件__XYGraph Line__Action XYGraph Line,7,indArr;stdClust;stdRefNum;typeDef
+上位机程序__测试操作__支持文件__XYGraph VIs(Program)__Action XYGraph,2,stdRefNum;typeDef
+上位机程序__测试操作__支持文件__XYGraph VIs(Program)__Lv2g XYGraph Table,2,typeDef
+上位机程序__测试操作__支持文件__XYGraph VIs(Program)__XYGraph Init,3,stdRefNum;typeDef
+上位机程序__测试操作__支持文件__[试验流程][分系统](Program)__Reiceve,8,stdClust;stdRefNum;stdRing;stdString
+上位机程序__测试操作__支持文件__[试验流程][分系统](Program)__[Demo][Receive],4,stdClust;stdRing;stdString
+上位机程序__测试操作__支持文件__[试验流程][分系统](Program)__分系统,8,indArr;stdBool;stdClust;tabControl;tableControl
+上位机程序__测试操作__支持文件__串口__串口解析__COM Msg Parity Check,3,stdBool;stdString
+上位机程序__测试操作__支持文件__串口__串口解析__Generate Parity,4,stdRing;stdString
+上位机程序__测试操作__支持文件__串口__串口解析__ReceiveBuffer,4,stdRing;stdString
+上位机程序__测试操作__支持文件__串口__串口调试助手(单)__SystemSerials,2,indArr;stdNum
+上位机程序__测试操作__支持文件__串口__串口调试助手(单)__串口调试助手,12,stdBool;stdClust;stdNum;stdRefNum;stdString
+上位机程序__测试操作__支持文件__串口__串口调试助手(单)__获取本机串口资源,1,indArr
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__Global[串口调试助手],1,indArr
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__Main,0,
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__UpDateMsg,4,stdRefNum;stdRing;stdString
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__串口调试助手1,12,stdBool;stdClust;stdNum;stdRefNum;stdString
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__串口调试助手2,13,stdBool;stdClust;stdNum;stdRefNum;stdString
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__串口调试助手3,13,stdBool;stdClust;stdNum;stdRefNum;stdString
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__数组排序,2,indArr
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__获取本机串口资源[串口调试助手],1,indArr
+上位机程序__测试操作__支持文件__串口操作__串口操作LV2,7,stdClust;stdNum;stdRefNum;stdRing;stdString
+上位机程序__测试操作__支持文件__分系统实验(Program)__GetValue,2,indArr;stdRefNum
+上位机程序__测试操作__支持文件__分系统实验(Program)__初始化数据显示簇,4,indArr;stdRefNum
+上位机程序__测试操作__支持文件__分系统实验(Program)__初始化曲线名称簇,5,indArr;stdRefNum
+上位机程序__测试操作__支持文件__分系统实验(Program)__求信号%,4,indArr
+上位机程序__测试操作__支持文件__分系统实验(Program)__波形最大值与最小值,4,indArr
+上位机程序__测试操作__支持文件__分系统实验(Program)__缓冲区[XYGraph],7,indArr;stdBool;stdNum;stdRing
+上位机程序__测试操作__支持文件__分系统实验(Program)__获取信号类型,4,indArr
+上位机程序__测试操作__支持文件__协议操作__422Receive,5,stdClust;stdRefNum;stdString
+上位机程序__测试操作__支持文件__协议操作__422解析,2,stdClust;stdString
+上位机程序__测试操作__支持文件__协议操作__Init_CTL_DI&DOtable,2,indArr;stdRefNum
+上位机程序__测试操作__支持文件__协议操作__Init_CTL_串口号,4,indArr;stdNum;stdRefNum
+上位机程序__测试操作__支持文件__协议操作__Pd_LV2Global_APSCWorkingCMDWorld,2,indArr;stdClust
+上位机程序__测试操作__支持文件__协议操作__Pd_RIUSendMsgUpack,2,stdClust;stdString
+上位机程序__测试操作__支持文件__协议操作__Pd_WorkingMsgUpack,2,stdString;typeDef
+上位机程序__测试操作__支持文件__协议操作__TDMS浏览器,0,
+上位机程序__测试操作__支持文件__协议操作__丢失帧计数_4B,5,stdNum;stdRing;stdString
+上位机程序__测试操作__支持文件__协议操作__丢失帧计数_4C,5,stdNum;stdRing;stdString
+上位机程序__测试操作__支持文件__协议操作__产品协议位状态监控buffer,8,indArr;stdClust;stdRing;stdString
+上位机程序__测试操作__支持文件__协议操作__位状态改变转文本行,9,indArr;stdBool;stdNum;stdString
+上位机程序__测试操作__支持文件__协议操作__创建TDMS,1,stdRefNum
+上位机程序__测试操作__支持文件__协议操作__创建存储文件夹,2,indArr;stdPath
+上位机程序__测试操作__支持文件__协议操作__刷新表格数据,2,stdRefNum;stdString
+上位机程序__测试操作__支持文件__协议操作__发送数据解析,3,stdClust;stdString
+上位机程序__测试操作__支持文件__协议操作__命令解析,4,indArr;stdString
+上位机程序__测试操作__支持文件__协议操作__字符串删除空格,3,indArr;stdNum;stdString
+上位机程序__测试操作__支持文件__协议操作__延迟前面板更新,4,stdBool;stdClust;stdRefNum
+上位机程序__测试操作__支持文件__协议操作__打包应答报文,8,stdNum;stdRefNum;stdString
+上位机程序__测试操作__支持文件__协议操作__打包握手报文,1,stdString
+上位机程序__测试操作__支持文件__协议操作__打包查询报文,2,stdRefNum;stdString
+上位机程序__测试操作__支持文件__协议操作__打包闲时报文,4,stdNum;stdRefNum;stdString
+上位机程序__测试操作__支持文件__协议操作__报文int16处理,2,stdNum;stdString
+上位机程序__测试操作__支持文件__协议操作__改变标题,6,indArr;stdClust;stdRefNum;stdRing
+上位机程序__测试操作__支持文件__协议操作__故障索引,5,indArr;stdNum
+上位机程序__测试操作__支持文件__协议操作__数值计算,4,stdNum
+上位机程序__测试操作__支持文件__协议操作__数值计算_有符号,4,stdNum
+上位机程序__测试操作__支持文件__协议操作__数据库连接字符串,4,stdRing;stdString
+上位机程序__测试操作__支持文件__协议操作__数据解析,2,stdClust;stdString
+上位机程序__测试操作__支持文件__协议操作__显示到界面,6,stdRefNum;stdRing;typeDef
+上位机程序__测试操作__支持文件__协议操作__树导航,2,stdRefNum
+上位机程序__测试操作__支持文件__协议操作__校验和1,7,indArr;stdNum;stdRefNum;stdString
+上位机程序__测试操作__支持文件__协议操作__校验和2,7,indArr;stdNum;stdRefNum;stdString
+上位机程序__测试操作__支持文件__协议操作__界面渐变显示,1,stdRefNum
+上位机程序__测试操作__支持文件__协议操作__界面渐变透明,1,stdRefNum
+上位机程序__测试操作__支持文件__协议操作__维护数据包解析,2,stdClust;stdString
+上位机程序__测试操作__支持文件__协议操作__获取年月日,1,stdClust
+上位机程序__测试操作__支持文件__协议操作__获取时分秒,1,stdClust
+上位机程序__测试操作__支持文件__协议操作__获取树项名,2,indArr;stdString
+上位机程序__测试操作__支持文件__协议操作__表格颜色,3,stdBool;stdNum;stdRefNum
+上位机程序__测试操作__支持文件__协议操作__计数器_4B,1,stdNum
+上位机程序__测试操作__支持文件__协议操作__设备类型,2,stdRing;stdString
+上位机程序__测试操作__支持文件__协议操作__路径处理,2,stdPath
+上位机程序__测试操作__支持文件__协议操作__附加数据段标题更新,5,indArr;radioClust;stdRefNum;stdRing
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]全控件警示？,6,stdBool;stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]告警,6,stdBool;stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]基本,6,stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]数值颜色,6,stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]简称可见？,6,stdBool;stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]背景色,6,stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]范围,6,stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]闪烁,6,stdBool;stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]全控件警示？,6,stdBool;stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]告警,6,stdBool;stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]基本,6,stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]数值颜色,6,stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]简称可见？,6,stdBool;stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]背景色,6,stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]范围,6,stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]闪烁,6,stdBool;stdClust;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__初始化,6,stdLvVariant;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__外观,13,stdBool;stdNum;stdString;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__数值背景颜色,5,stdColorNum;stdNum;typeDef
+上位机程序__测试操作__支持文件__复合数值显示__方法,7,stdClust;stdNum;typeDef
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__DataBaseBuffer_APSC参数面板,13,indArr;stdBool
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__DataBaseBuffer_应辅发电机,13,indArr;stdBool
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__DataBaseBuffer_应辅液压泵,13,indArr;stdBool
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__DataBaseBuffer_燃油供给设备,13,indArr;stdBool
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__DataBaseBuffer_环控引气电负载,13,indArr;stdBool
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__Lv2Global_YeYaFuZai,9,indArr;stdBool
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化AO控件_应辅发电机,3,indArr;stdBool
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化AO控件_应辅液压,3,indArr;stdBool
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化AO控件_燃油供油,2,indArr
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化AO控件_环控引气,3,indArr;stdBool
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化DO控件_应辅发电机,3,indArr;stdBool
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化DO控件_应辅液压,3,indArr;stdBool
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化DO控件_燃油供油,2,indArr
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化DO控件_环控引气,3,indArr;stdBool
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得AI_Value引用_应辅发电机,5,stdClust;stdRefNum
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得AI_Value引用_应辅液压,8,stdClust;stdRefNum
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得AI_Value引用_燃油供油,5,stdClust;stdRefNum
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得AI_Value引用_环控引气,8,stdClust;stdRefNum
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得DO_Value引用_应辅发电机,2,indArr;stdRefNum
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得DO_Value引用_应辅液压,2,indArr;stdRefNum
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得DO_Value引用_燃油供油,2,indArr;stdRefNum
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得DO_Value引用_环控引气,2,indArr;stdRefNum
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__设备状态[环控引气负载],2,stdComboBox;stdRefNum
+上位机程序__测试操作__支持文件__子面板(Program)__燃油供给设备,8,stdClust;stdSlide
+上位机程序__测试操作__支持文件__子面板(Program)__环控引气负载,16,stdBool;stdClust;stdSlide
+上位机程序__测试操作__支持文件__子面板(Program)__辅助发电机负载,15,indArr;stdClust;stdString
+上位机程序__测试操作__支持文件__子面板(Program)__辅助液压泵负载,14,radioClust;stdClust;stdSlide
+上位机程序__测试操作__支持文件__存储状态监控,4,stdClust;typeDef
+上位机程序__测试操作__支持文件__状态栏操作__State bar操作,6,stdClust;stdCont;stdRing;stdString
+上位机程序__测试操作__支持文件__程控电源控制__PowerCTR,4,stdBool;stdRefNum;stdRing;stdString
+上位机程序__测试操作__支持文件__程控电源控制__电源按钮交互,3,stdNum;stdRefNum;typeDef
+上位机程序__测试操作__支持文件__程控电源控制__电源输出 (子VI),6,stdBool;stdClust;stdRefNum
+上位机程序__测试操作__支持文件__系统校准(Program)__初始化信号信息CTL,3,indArr;stdRefNum
+上位机程序__测试操作__支持文件__系统校准(Program)__线性拟合,10,indArr;stdClust;stdGraph;stdNum
+上位机程序__测试操作__支持文件__编辑主屏&&波形参数(Program)__初始化树,4,indArr;stdClust;stdRefNum
+上位机程序__测试操作__电子控制器协议版本选择,8,stdBool;stdString
+上位机程序__测试操作__系统校准(APSC),51,indArr;stdBool;stdClust;stdGraph;stdNum;stdSlide;stdString;tabControl;tableControl
+上位机程序__测试操作__起动电机控制,0,
+上位机程序__系统初始化,7,stdClust;stdString
+上位机程序__设备驱动__LabSQL__Command__ADO Command Create,4,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Command__ADO Command Destroy,3,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Command__ADO Command Execute,5,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Command__ADO Command Get Integer Parameter Value,6,stdClust;stdNum;stdRefNum
+上位机程序__设备驱动__LabSQL__Command__ADO Command Get Parameters,5,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Command__ADO Command Set Active Connection,5,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Command__ADO Command Set Command Text,5,stdClust;stdRefNum;stdString
+上位机程序__设备驱动__LabSQL__Command__ADO Command Set Paramter Value,6,stdClust;stdNum;stdRefNum;stdString
+上位机程序__设备驱动__LabSQL__Command__ADO Command Set Stored Procedure Text,6,stdBool;stdClust;stdRefNum;stdString
+上位机程序__设备驱动__LabSQL__Command__ADO Command Set String Parameter Value,6,stdClust;stdNum;stdRefNum;stdString
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Begin Transaction,5,stdClust;stdNum;stdRefNum
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Close,4,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Commit Transaction,4,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Create,4,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Destroy,3,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Execute,6,stdClust;stdRefNum;stdString
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Open,5,stdClust;stdRefNum;stdString
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Rollback Transaction,4,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Set Mode,5,stdClust;stdRefNum;stdRing
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Set Timeout,5,stdClust;stdNum;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Fields Get Count,5,stdClust;stdNum;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Fields Item,6,stdClust;stdNum;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Item Value,5,stdClust;stdRefNum;stdString
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Addnew,7,stdClust;stdNum;stdRefNum;stdString
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset BOF,5,stdBool;stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Cache Size,5,stdClust;stdNum;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Close,4,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Create,4,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Delete Record,5,stdClust;stdRefNum;stdRing
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Destroy,3,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset EOF,5,stdBool;stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Find,5,stdClust;stdRefNum;stdString
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Get Fields,5,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset GetString,6,stdClust;stdNum;stdRefNum;stdString
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset MoveFirst,4,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset MoveLast,4,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset MoveNext,4,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset MovePrev,4,stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Move,5,stdClust;stdNum;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Open,9,stdClust;stdNum;stdRefNum;stdRing;stdString
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset RecordCount,5,stdClust;stdNum;stdRefNum
+上位机程序__设备驱动__LabSQL__Recordset__ADO Set Field Value,6,indArr;stdClust;stdRefNum
+上位机程序__设备驱动__LabSQL__SQL Execute,9,indArr;stdBool;stdClust;stdNum;stdRefNum;stdString
+上位机程序__设备驱动__LabSQL__SQL Fetch Data (GetString),6,indArr;stdClust;stdNum;stdRefNum
+上位机程序__设备驱动__LabSQL__SQL Fetch Data,6,indArr;stdClust;stdNum;stdRefNum
+上位机程序__通用模块__01_系统支持__Digital level manage,5,stdBool;stdClust
+上位机程序__通用模块__01_系统支持__Glo_全局变量,13,stdBool;stdNum;typeDef
+上位机程序__通用模块__01_系统支持__Global Variable,9,stdBool;stdString
+上位机程序__通用模块__01_系统支持__VI_文件路径_获取数据库信息,3,stdPath;stdRing;stdString
+上位机程序__通用模块__01_系统支持__VI_文件路径_获取目录,3,stdClust;typeDef
+上位机程序__通用模块__01_系统支持__VI_文件路径_获取相关路径,2,stdPath;typeDef
+上位机程序__通用模块__01_系统支持__Write log,2,stdNum;stdString
+上位机程序__通用模块__02_启动界面__Start up VI,2,stdString
+上位机程序__通用模块__03_用户登录__登录,6,stdBool;stdClust;stdString
+上位机程序__通用模块__04_板卡自检__支持子VI__Create board status,6,stdClust;stdNum;stdString
+上位机程序__通用模块__04_板卡自检__支持子VI__Customized error,4,stdClust;stdNum
+上位机程序__通用模块__04_板卡自检__支持子VI__HW validation Init,6,stdClust;stdRefNum
+上位机程序__通用模块__04_板卡自检__支持子VI__HW validation operation,7,indArr;stdClust;stdRefNum
+上位机程序__通用模块__04_板卡自检__支持子VI__HW validation__HW validation dynmaic,9,indArr;stdBool;stdClust;stdColorNum;stdString
+上位机程序__通用模块__04_板卡自检__支持子VI__self validation status,7,indArr;stdBool;stdClust;stdNum;typeDef
+上位机程序__通用模块__04_板卡自检__支持子VI__硬件板卡查询,5,indArr;stdBool;stdString
+上位机程序__通用模块__04_板卡自检__板卡自检,5,listbox;stdBool;stdString
+上位机程序__通用模块__05_用户管理__SubVIs__VI_用户管理_查看用户_查看用户信息,3,indArr
+上位机程序__通用模块__05_用户管理__SubVIs__VI_用户管理_检索所有可用用户,10,indArr;stdClust;stdNum
+上位机程序__通用模块__05_用户管理__SubVIs__更新登陆次数以及时间,4,stdClust;stdString
+上位机程序__通用模块__05_用户管理__修改密码__VI_用户管理_修改密码_修改密码完成,3,stdClust;typeDef
+上位机程序__通用模块__05_用户管理__修改密码__VI_用户管理_修改密码_更新数据库,4,stdClust;stdString
+上位机程序__通用模块__05_用户管理__修改密码__VI_用户管理_修改密码_设置用户名,4,indArr;stdClust;stdString
+上位机程序__通用模块__05_用户管理__修改密码__VI_用户管理_修改密码_重置其他控件,3,stdClust;typeDef
+上位机程序__通用模块__05_用户管理__删除用户__VI_用户管理_删除用户_删除确定,5,stdClust;stdRefNum;stdString
+上位机程序__通用模块__05_用户管理__删除用户__VI_用户管理_删除用户_更新数据库,3,stdClust;stdString
+上位机程序__通用模块__05_用户管理__删除用户__VI_用户管理_删除用户_设置删除用户表格,3,indArr;stdClust
+上位机程序__通用模块__05_用户管理__增加用户__VI_用户管理_增加用户_增加用户完成,3,stdClust;typeDef
+上位机程序__通用模块__05_用户管理__增加用户__VI_用户管理_增加用户_更新数据库,6,stdClust;stdNum;stdString
+上位机程序__通用模块__05_用户管理__增加用户__VI_用户管理_增加用户_重置其他控件,3,stdClust;typeDef
+上位机程序__通用模块__05_用户管理__用户管理,22,listbox;stdBool;stdComboBox;stdString;tabControl;typeDef
+上位机程序__通用模块__06_关于__关于,3,stdBool;stdClust;stdString
+上位机程序__采集控制__TCP Q&A,0,
+上位机程序__采集控制__TCP Receive(The),0,
+上位机程序__采集控制__TCP Send(The),0,
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__02.LV2G TCP Rceiv Buf(APSC),7,indArr;stdRing;stdString
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__02.LV2G TCP Rceiv Buf(Acq),7,indArr;stdRing;stdString
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__02.LV2G TCP Rceiv Buf(Dev),7,indArr;stdRing;stdString
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__02.LV2G TCP Rceiv Buf(Q&A),7,indArr;stdRing;stdString
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__02.LV2G TCP Rceiv Buf(The),7,indArr;stdRing;stdString
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__03.LV2G TCP Connections(APSC),3,indArr;stdRefNum;stdRing
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__03.LV2G TCP Connections(Acq),3,indArr;stdRefNum;stdRing
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__03.LV2G TCP Connections(Dev),3,indArr;stdRefNum;stdRing
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__03.LV2G TCP Connections(The),3,indArr;stdRefNum;stdRing
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__03.PackMsg[TCP],4,stdLvVariant;stdNum;stdString;typeDef
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__03.TCP Write,13,indArr;stdClust;stdNum;stdRefNum;stdString;typeDef
+上位机程序__采集控制__支持文件__Bus Protocol VIs__02.General VIs__00.Msg Parity Check 01,3,stdBool;stdString
+上位机程序__采集控制__支持文件__Bus Protocol VIs__02.General VIs__00.十六进制转字符串,2,stdString
+上位机程序__采集控制__支持文件__Bus Protocol VIs__02.General VIs__00.字符串转十六进制,2,stdString
+上位机程序__采集控制__支持文件__Obtain Date And Time,1,stdClust
+上位机程序__采集控制__支持文件__Send Msg Pack,5,stdClust;stdNum;stdString
+上位机程序__采集控制__支持文件__发送报文打包,3,stdNum;stdString
+上位机程序__采集控制__调试程序__INI文件操作,2,indArr;stdPath
+上位机程序__采集控制__调试程序__TDMS写入布尔数组,0,
+上位机程序__采集控制__调试程序__公式节点,1,stdNum
+上位机程序__采集控制__调试程序__写入csv文件demo,0,
+上位机程序__采集控制__调试程序__系统自带TDMS文件浏览器,0,
+上位机程序__采集控制__调试程序__表达式节点,2,stdNum
+上位机程序__门限值提示 (子VI),5,stdNum
+下位机程序__MainVI,0,
+下位机程序__测试操作__TCP Answer,2,stdClust;typeDef
+下位机程序__测试操作__TCP Listening,2,stdClust;typeDef
+下位机程序__测试操作__TCP Query,2,stdClust;typeDef
+下位机程序__测试操作__TCP Receive,2,stdClust;typeDef
+下位机程序__测试操作__TCP Send,2,stdClust;typeDef
+下位机程序__测试操作__支持文件__Bus Protocol VIs__01.TCP VIs__02.Lv2g_TCP Rcv Buf,7,indArr;stdRing;stdString
+下位机程序__测试操作__支持文件__Bus Protocol VIs__01.TCP VIs__03.Lv2g_TCP Connections,3,indArr;stdRefNum;stdRing
+下位机程序__测试操作__支持文件__Bus Protocol VIs__01.TCP VIs__03.Lv2g_TCP(Query),3,indArr;stdRefNum;stdRing
+下位机程序__测试操作__支持文件__Bus Protocol VIs__01.TCP VIs__03.PackMsg[TCP],4,stdLvVariant;stdNum;stdString;typeDef
+下位机程序__测试操作__支持文件__Bus Protocol VIs__02.General VIs__00.Msg Parity Check 01,3,stdBool;stdString
+下位机程序__测试操作__支持文件__Bus Protocol VIs__02.General VIs__00.十六进制转字符串,2,stdString
+下位机程序__测试操作__支持文件__Bus Protocol VIs__02.General VIs__00.字符串转十六进制,2,stdString
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__DBL Array To Str Array,3,indArr;stdString
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Precision Format String,3,indArr;stdString
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To DBL Array,3,indArr;stdString
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To I32 Array,3,indArr;stdString
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To U32 Array,3,indArr;stdString
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To U8 Array,3,indArr;stdString
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To DBL,3,stdNum;stdString
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To I32,3,stdNum;stdString
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To U32,3,stdNum;stdString
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To U8,3,stdNum;stdString
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str YorT Array To Bool Array,2,indArr
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str YorT Array To Bool,2,stdBool;stdString
+下位机程序__测试操作__支持文件__General(Mode)__Calculate Signal Index Array,5,indArr
+下位机程序__测试操作__支持文件__General(Mode)__Calculate Signal Index,5,indArr;stdNum
+下位机程序__测试操作__支持文件__General(Mode)__Creat Folder,2,stdPath
+下位机程序__测试操作__支持文件__General(Mode)__Defer Pannel Updates,4,stdBool;stdClust;stdRefNum
+下位机程序__测试操作__支持文件__General(Mode)__FP Transparency 100 To 0,1,stdRefNum
+下位机程序__测试操作__支持文件__General(Mode)__FP ransparency 0 To 100,1,stdRefNum
+下位机程序__测试操作__支持文件__General(Mode)__File is Existent,3,stdBool;stdPath;stdString
+下位机程序__测试操作__支持文件__General(Mode)__Get StrArr Repeat Element,2,indArr
+下位机程序__测试操作__支持文件__General(Mode)__Get String Height & Width,8,indArr;stdClust;stdNum;stdRing
+下位机程序__测试操作__支持文件__General(Mode)__Obain Monitor Info,3,stdBool;typeDef
+下位机程序__测试操作__支持文件__General(Mode)__Obtain Absolute Path,1,stdPath
+下位机程序__测试操作__支持文件__General(Mode)__Obtain CCluster Refnum,4,indArr;stdRefNum
+下位机程序__测试操作__支持文件__General(Mode)__Obtain FP Ctrl Refnum,5,stdRefNum;stdString
+下位机程序__测试操作__支持文件__General(Mode)__Obtain File Path,3,stdPath;stdString
+下位机程序__测试操作__支持文件__General(Mode)__Obtain Relative Path,1,stdPath
+下位机程序__测试操作__支持文件__General(Mode)__Obtain Resource File Path,1,stdPath
+下位机程序__测试操作__支持文件__General(Mode)__Obtain Time String,2,stdString
+下位机程序__测试操作__支持文件__General(Mode)__SigName(Unit)Array,3,indArr
+下位机程序__测试操作__支持文件__General(Mode)__SigName(Unit),3,stdString
+下位机程序__测试操作__支持文件__General(Mode)__Sine Generator,4,stdGraph;stdNum
+下位机程序__测试操作__支持文件__General(Mode)__X乘以Y的N次方,4,stdNum
+下位机程序__测试操作__支持文件__Ini File VIs(Mode)__Action Config Ini,4,stdString
+下位机程序__测试操作__支持文件__Ini File VIs(Mode)__Read SysConfig Ini,2,stdString;typeDef
+下位机程序__测试操作__支持文件__Sys Msg VIs__02.Del Q Element,5,indArr;stdClust;stdRefNum
+下位机程序__测试操作__支持文件__Sys Msg VIs__02.Obtain Message Queue,3,stdClust;stdRefNum
+下位机程序__测试操作__支持文件__Sys Msg VIs__03.Create All Message Queues,3,stdClust;typeDef
+下位机程序__测试操作__支持文件__Sys Msg VIs__03.Dequeue Message,6,stdClust;stdLvVariant;stdRefNum;stdString
+下位机程序__测试操作__支持文件__Sys Msg VIs__03.Empty Message,5,indArr;stdClust;stdRefNum
+下位机程序__测试操作__支持文件__Sys Msg VIs__03.Enqueue Message,7,stdBool;stdClust;stdLvVariant;stdRefNum;stdString
+下位机程序__采集控制__支持文件__AI任务批量配置,6,indArr;stdBool;stdClust;stdNum
+下位机程序__采集控制__支持文件__AI任务配置,4,stdClust;stdRefNum;stdTag
+下位机程序__采集控制__支持文件__AI批量滤波,2,indArr
+下位机程序__采集控制__支持文件__AI批量采集,6,indArr;stdClust;stdNum
+下位机程序__采集控制__支持文件__AI滤波,2,indArr;stdNum
+下位机程序__采集控制__支持文件__AO任务批量配置,4,indArr;stdClust
+下位机程序__采集控制__支持文件__AO任务配置,4,stdClust;stdRefNum;stdTag
+下位机程序__采集控制__支持文件__AO批量输出,7,indArr;stdClust
+下位机程序__采集控制__支持文件__DAQmx批量开始任务,4,indArr;stdClust
+下位机程序__采集控制__支持文件__DAQmx批量清除任务,3,indArr;stdClust
+下位机程序__采集控制__支持文件__DI任务批量配置,4,indArr;stdClust
+下位机程序__采集控制__支持文件__DI任务配置,4,stdClust;stdRefNum;stdTag
+下位机程序__采集控制__支持文件__DI批量采集,5,indArr;stdClust
+下位机程序__采集控制__支持文件__DO任务批量配置,4,indArr;stdClust
+下位机程序__采集控制__支持文件__DO任务配置,4,stdClust;stdRefNum;stdTag
+下位机程序__采集控制__支持文件__DO批量输出,5,indArr;stdClust
+下位机程序__采集控制__支持文件__RT屏幕打印字符串,1,stdString
+下位机程序__采集控制__支持文件__Smart Buffer (DBL),9,indArr;stdBool;stdLvVariant;stdNum;stdRing
+下位机程序__采集控制__支持文件__初始化通道名称,4,indArr;stdNum;stdString
+下位机程序__采集控制__支持文件__数值数组转换为布尔数组,2,indArr
+下位机程序__采集控制__支持文件__数据转换,4,indArr;stdBool;stdRing
+下位机程序__采集控制__支持文件__文件头信息存储,6,indArr;stdClust;stdRefNum
+下位机程序__采集控制__支持文件__筛选保存数据,10,indArr
+下位机程序__采集控制__支持文件__筛选保存数据名称,2,indArr
+下位机程序__采集控制__支持文件__获取DAQmx通道索引及数组个数,4,indArr
+下位机程序__采集控制__支持文件__获取PXI序列号,2,stdString
+下位机程序__采集控制__支持文件__获取当前时间标签,2,stdString
+下位机程序__采集控制__支持文件__设置线程运行CPU,3,stdNum
+下位机程序__采集控制__支持文件__重排数组位数,1,indArr
+下位机程序__采集控制__数据保存,2,stdClust;typeDef
+下位机程序__采集控制__采集控制,2,stdClust;typeDef
