@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>C# 完整上位机交付说明</title>
+<style>
+body{font-family:"Microsoft YaHei",sans-serif;max-width:1000px;margin:30px auto;padding:0 24px;color:#222;line-height:1.7}
+h1{color:#1a5fb4;border-bottom:3px solid #1a5fb4;padding-bottom:8px}
+h2{color:#1a5fb4;margin-top:34px;border-left:4px solid #1a5fb4;padding-left:10px}
+h3{color:#333}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+th,td{border:1px solid #ccc;padding:7px 12px;text-align:left;vertical-align:top}
+th{background:#eaf1fb}
+.ok{color:#1a7f37;font-weight:bold}
+.warn{color:#b06a00;font-weight:bold}
+.no{color:#c01c28;font-weight:bold}
+.box{background:#f5f8fd;border:1px solid #c9d9ef;border-radius:8px;padding:14px 20px;margin:14px 0}
+.warnbox{background:#fff8e6;border:1px solid #e8c060;border-radius:8px;padding:14px 20px;margin:14px 0}
+code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-family:Consolas,monospace}
+.small{color:#777;font-size:12px}
+</style>
+</head>
+<body>
+<h1>C# 完整上位机交付说明</h1>
+<p class="small">生成时间：2026-12-12 · 项目：产品测控软件 · 交付目录：<code>CSharpRewrite\</code></p>
+
+<div class="box">
+<b>一句话结论：</b>上位机已用 C# 完整重写并可运行；429 通信改用新目录的 <b>CHR429 驱动</b>和<b>新通讯协议</b>，
+协议里定义的 <b>91 个信号（含新增）全部在界面显示</b>。下位机是 NI LabVIEW Real-Time 实时系统，C# 无法生成等价的 RT 程序，按你先前说的只转上位机。
+</div>
+
+<h2>一、怎么运行</h2>
+<table>
+<tr><th>项目</th><th>说明</th></tr>
+<tr><td>程序</td><td><code>CSharpRewrite\bin\产品测控软件.exe</code>（32 位，双击即可）</td></tr>
+<tr><td>账号</td><td><code>admin/123</code>（管理员）或 <code>test/123</code>（测试员）</td></tr>
+<tr><td>自检</td><td>命令行运行 <code>产品测控软件.exe --check</code>，打印初始化与信号加载结果</td></tr>
+<tr><td>信号数据</td><td><code>bin\429_signals.csv</code>（91 个信号，改协议只需改这个 CSV）</td></tr>
+</table>
+
+<h2>二、这次相对上一版补了什么</h2>
+<table>
+<tr><th>模块</th><th>状态</th><th>内容</th></tr>
+<tr><td>初始化 + 登录</td><td class="ok">已完成</td><td>启动一次读 INI + 11 张数据库表 + 4 类信号 CSV 到全局（VarBus），登录只查内存</td></tr>
+<tr><td>板卡监测 / 曲线 / 校准</td><td class="ok">已完成</td><td>独立模块，靠 VarBus 版本号变化检测刷新，无队列</td></tr>
+<tr><td><b>429 驱动封装</b></td><td class="ok">新增</td><td>CHR429.dll 共 58 个导出函数，从 LabVIEW CLFN 内嵌原型提取 41 个函数签名，全部 P/Invoke（__stdcall）封装</td></tr>
+<tr><td><b>ARINC429 编解码</b></td><td class="ok">新增</td><td>标号位反转、SDI/SSM/符号位、奇校验、BNR/BCD 解码、字构造</td></tr>
+<tr><td><b>协议信号加载</b></td><td class="ok">新增</td><td>J4900-V1-A + V2全电台两份协议共 91 个信号（RX 16 / TX 75）载入内存</td></tr>
+<tr><td><b>信号前面板</b></td><td class="ok">新增</td><td>独立页签，DataGridView 列出全部信号，实时值/状态/原始字/时间，协议+方向筛选，RX 绿/黄/红状态色、TX 浅黄标记</td></tr>
+<tr><td>TCP / 被测产品 1B 协议</td><td class="warn">部分</td><td>数据库里的 1869 行信号定义、408 行系统命令等已全部读入全局；TCP 报文收发与位解析尚未逐条移植</td></tr>
+<tr><td>下位机 RT</td><td class="no">不可转</td><td>NI LabVIEW Real-Time（2 个 rtexe + DAQmx），C# 不能生成 RT 实时程序，保留原样</td></tr>
+</table>
+
+<h2>三、协议信号（新增部分）说明</h2>
+<p>信号来源都是从你给的 <code>硬件驱动和协议\</code> 目录里的协议文档提取的：</p>
+<table>
+<tr><th>协议文档</th><th>RX（ECU接收飞机）</th><th>TX（ECU发送飞机）</th><th>说明</th></tr>
+<tr><td>V1\J4900-V1-A通讯协议.docx</td><td>9 个（标号150/205/211/217/225/260/270/271/272）</td><td>35 个（标号152~371）</td><td>版本02，2026-09，南京机电</td></tr>
+<tr><td>V2通讯协议\全电台试验台改造-通讯协议.docx</td><td>7 个（标号072/073/074/075/076/125/260）</td><td>40 个（标号022~146）</td><td>车台改造协议，版本A.0</td></tr>
+<tr><td>V2通讯协议\通信.docx</td><td colspan="2">与上面同源（表8/表9 汇总），作为交叉校验</td><td>含 RS422 维护测试协议</td></tr>
+</table>
+<p>信号清单主数据：<code>src\429_signals.csv</code>（导出副本在 <code>协议提取\429_signals_master.csv</code>）。
+每个信号一行：协议 / 方向 / 标号(八进制) / 名称 / 范围 / 单位 / 分辨率 / 周期。</p>
+
+<h2>四、实测验证结果</h2>
+<table>
+<tr><th>测试</th><th>结果</th></tr>
+<tr><td>初始化自检</td><td class="ok">INI 7 段 + 11 张表（1869/408/430 行…）+ AI44/DI96/DO32 + 429 信号 91</td></tr>
+<tr><td>429 编解码回归</td><td class="ok">17/17 PASS（标号反转、字构造、SSM/SDI、奇校验、篡改检测、BNR 解码、信号加载、RX 解码写全局、仿真）</td></tr>
+<tr><td>GUI 冒烟</td><td class="ok">7/7 PASS（信号面板、91 行、11 列、主窗体 5 页签、429 页签存在）</td></tr>
+<tr><td>界面截图</td><td class="ok">中文正常、91 行全显示、RX 有实时值与状态色、TX 浅黄标记（见 429信号界面预览.png）</td></tr>
+</table>
+
+<div class="warnbox">
+<b>踩过的坑（已修）：</b>协议文档里的标号是<b>八进制</b>（205、072），最初按十进制解析导致标号错乱、状态列显示异常。
+已改为 <code>Convert.ToInt32(label, 8)</code> 解析，17 项回归测试据此建立，避免再犯。
+</div>
+
+<h2>五、编译环境与硬件接入</h2>
+<ul>
+<li>编译：32 位 <code>csc</code>（<code>build\build_x86.py</code>），必须 x86——Access ACE 驱动只有 32 位。</li>
+<li>429 驱动：程序启动时自动在 <code>硬件驱动和协议\CHR32XXX\Labview\VIs\VIs\</code> 找 CHR429.dll。
+  <b>有板卡</b>就 OpenDev→读 FIFO 按标号解码；<b>没板卡</b>自动降级仿真，界面照常刷新（状态栏显示 [仿真] 或 [CHR429实测]）。</li>
+<li>结构体的底层布局（CHR429_INIT_ST 等）目前用指针占位，真机联调时按驱动头文件补齐结构体字段即可，高层调用代码不用改。</li>
+</ul>
+
+<h2>六、源码结构</h2>
+<table>
+<tr><th>文件</th><th>职责</th></tr>
+<tr><td>src\00_Common.cs</td><td>VarBus 全局变量+版本号、App 全局配置、路径/CSV 工具</td></tr>
+<tr><td>src\01_Init.cs</td><td>一次性读 INI + 11 表 + 4 CSV 到全局</td></tr>
+<tr><td>src\02_Login.cs / 03_Board.cs / 04_Curve.cs / 05_Calib.cs</td><td>登录 / 板卡 / 曲线 / 校准 独立模块</td></tr>
+<tr><td><b>src\07_Arinc429.cs</b></td><td>CHR429 P/Invoke 封装 + ARINC429 编解码 + 板卡高层封装（自动仿真降级）</td></tr>
+<tr><td><b>src\08_Protocol.cs</b></td><td>协议信号模型 + CSV 加载 + 429 字解码写全局</td></tr>
+<tr><td><b>src\09_SignalPanel.cs</b></td><td>信号前面板（含新增信号显示、筛选、实时刷新）</td></tr>
+<tr><td>src\06_Main.cs</td><td>两帧顺序（Init→Login→Main）、5 页签主窗体、采集线程</td></tr>
+<tr><td>build\test_429.cs / test_gui2.cs</td><td>429 编解码与 GUI 回归测试</td></tr>
+</table>
+
+<h2>七、建议的下一步</h2>
+<ol>
+<li><b>真机联调 429</b>：装好 CHR429 板卡和驱动，补齐 4 个结构体的字段布局，把仿真切到实测，验证 Real data 解码。</li>
+<li><b>TCP / 被测产品 1B 协议移植</b>：数据库里 1869 行信号定义已就绪，按位偏移/长度做通用位解析器，接上 TCP 收发即可。</li>
+<li><b>下位机</b>：若必须脱离 LabVIEW RT，需用 C# + 实时扩展（如 Beckhoff TwinCAT/CODESYS）重写 PXI 采集，属于另一套硬件方案，不是简单翻译。</li>
+</ol>
+
+<p class="small">说明：原始工程 <code>产品测控软件 - 副本\</code> 与全部数据文件（TestData.mdb / Config.ini / CSV）均未改动，只读取。</p>
+</body>
+</html>

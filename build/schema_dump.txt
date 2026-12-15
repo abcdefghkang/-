@@ -1,0 +1,63 @@
+=== 01_用户管理 ===
+ROWS 2 COLS 5
+COLS [ID:Int32] [用户名:String] [用户密码:String] [用户权限:String] [创建时间:String] 
+ROW0 [1] [test] [123] [测试员] [2018年08月23日 11时28分52秒] 
+ROW1 [6] [admin] [123] [管理员] [2018年08月23日 11时47分32秒] 
+=== APS系统运行命令表 ===
+ROWS 408 COLS 8
+COLS [ID:Int32] [APS系统运行命令:String] [命令码:String] [CTL标题:String] [长度:String] [偏移:String] [协议版本:String] [所属设备:String] 
+ROW0 [137] [无命令] [0x00] [预留] [8] [48] [128] [系统运行命令] 
+ROW1 [205] [无命令] [0x00] [预留] [8] [48] [20A] [系统运行命令] 
+ROW2 [206] [辅助动力自动起动请求] [0x01] [预留] [8] [48] [20A] [系统运行命令] 
+=== EVENT数据包 ===
+ROWS 128 COLS 3
+COLS [ID:Int32] [信号定义:String] [值:String] 
+ROW0 [1] [帧头1] [] 
+ROW1 [2] [帧头2] [] 
+ROW2 [3] [帧计数] [] 
+=== HMC码0数据包定义 ===
+ROWS 200 COLS 4
+COLS [ID:Int32] [字节号:String] [信号名称:String] [信息编码:String] 
+ROW0 [1] [HMC故障第1字节] [防喘阀输出电流故障（上电BIT）] [bit0] 
+ROW1 [2] [HMC故障第1字节] [防喘阀输出回绕故障（上电BIT）] [bit1] 
+ROW2 [3] [HMC故障第1字节] [防喘阀输出回绕故障（周期BIT）] [bit2] 
+=== HMC码1数据包定义 ===
+ROWS 200 COLS 4
+COLS [ID:Int32] [字节号:String] [信号名称:String] [信息编码:String] 
+ROW0 [1] [HMC故障第26字节] [电子控制器GIO模块多路AD开关4故障] [bit0] 
+ROW1 [2] [HMC故障第26字节] [电子控制器GIO模块硬件保护逻辑故障] [bit1] 
+ROW2 [3] [HMC故障第26字节] [电子控制器GIO模块局部总线瞬态故障] [bit2] 
+=== 串口通道配置表 ===
+ROWS 12 COLS 9
+COLS [ID:Int32] [标识:String] [串口名称:String] [串口号:String] [波特率:String] [数据位:String] [校验位:String] [停止位:String] [协议版本:String] 
+ROW0 [7] [] [1B(4B)] [COM7] [115200] [8] [2] [1] [1B] 
+ROW1 [8] [] [1B(4C)] [COM8] [115200] [8] [2] [1] [1B] 
+ROW2 [10] [] [1B(4B)] [COM7] [115200] [8] [2] [1] [128] 
+=== 串口消息描述表 ===
+ROWS 12 COLS 12
+COLS [ID:Int32] [标识:String] [MsgID:String] [RxTxFlag:String] [消息名称:String] [编码方式:String] [协议头:String] [功能码:String] [数据块长度:String] [校验算法:String] [协议版本:String] [消息周期:String] 
+ROW0 [7] [] [200] [R] [接收APSC(4B)] [0] [AA55] [0000] [98] [0] [1B] [] 
+ROW1 [8] [] [201] [T] [发送APSC(4B)] [0] [AA55] [0000] [58] [0] [1B] [] 
+ROW2 [9] [] [300] [R] [接收APSC(4B)] [0] [AA55] [0000] [128] [0] [128] [] 
+=== 协议版本加载 ===
+ROWS 1 COLS 3
+COLS [ID:Int32] [协议版本:String] [硬线接口:Int32] 
+ROW0 [1] [1B] [0] 
+=== 协议信号解析定义表 ===
+ROWS 1869 COLS 23
+COLS [信号索引ID:String] [标识:String] [协议类型ID:Double] [MsgID:String] [信号名称:String] [信号缩写:String] [长度:Double] [偏移:Double] [单位:String] [LSB:Double] [缺省值:String] [所属设备:String] [信号类型:String] [测试模式:String] [硬件ID:String] [信号位置:Int32] [传感器Max:Double] [传感器Min:Double] [信号100%:Double] [F20:String] [F21:String] [F22:String] [F23:String] 
+ROW0 [A0239] [] [0] [100] [APSC供电电压] [] [8] [280] [V] [0.5] [] [模拟量] [U8] [Y] [] [0] [] [] [] [] [] [] [] 
+ROW1 [A0240] [] [0] [100] [功率输出用电电流监测] [] [16] [288] [A] [0.1] [] [模拟量] [U16] [Y] [] [1] [] [] [] [] [] [] [] 
+ROW2 [A0241] [] [0] [100] [APU转速] [] [16] [304] [%] [0.1] [] [模拟量] [U16] [Y] [] [2] [] [] [] [] [] [] [] 
+=== 循环故障码 ===
+ROWS 430 COLS 4
+COLS [ID:Int32] [故障编码:String] [故障索引:String] [故障名称:String] 
+ROW0 [1] [REV] [0] [备用] 
+ROW1 [2] [APU_Speed1_Wild] [1] [APU转速1偏差过大故障] 
+ROW2 [3] [APU_SPD1_OPEN_BIT] [2] [APU转速传感器1开路故障] 
+=== 粘贴错误 ===
+ROWS 42 COLS 1
+COLS [F1:String] 
+ROW0 [H1249] 
+ROW1 [H1249] 
+ROW2 [H1255] 

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{3B7E5C11-9A4D-4C2E-8F31-52C0A6D7E101}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ProductCtrl</RootNamespace>
+    <AssemblyName>产品测控软件</AssemblyName>
+    <StartupObject>ProductCtrl.FaithfulProgram</StartupObject>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <LangVersion>5</LangVersion>
+    <NoWarn>1591</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <IntermediateOutputPath>obj\Debug\</IntermediateOutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <IntermediateOutputPath>obj\Release\</IntermediateOutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.VisualBasic" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="src\00_Common.cs" />
+    <Compile Include="src\01_Init.cs" />
+    <Compile Include="src\02_Login.cs" />
+    <Compile Include="src\03_Board.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="src\04_Curve.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="src\05_Calib.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="src\06_Main.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="src\07_Arinc429.cs" />
+    <Compile Include="src\08_Protocol.cs" />
+    <Compile Include="src\09_SignalPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="src\12_OriginalLayout.cs" />
+    <Compile Include="src\13_FaithfulUI.cs" />
+    <Compile Include="src\13a_FpEngine.cs" />
+    <Compile Include="src\13b_Panels.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="src\13c_Calib.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="src\13d_Comm429.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="src\13e_Curve.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="src\14_FaithfulMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="src\15_SimEngine.cs" />
+    <Compile Include="src\16_RiuProtocol.cs" />
+    <Compile Include="src\17_IoConfig.cs" />
+    <Compile Include="src\18_Devices.cs" />
+    <Compile Include="src\19_PxiLink.cs" />
+    <Compile Include="src\20_Services.cs" />
+    <Compile Include="src\21_Dialogs.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="src\22_Commands.cs" />
+    <Compile Include="src\23_VarMonitor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="src\429_signals.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="src\429_bits.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="src\08_IO配置汇总.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="src\15_协议信号解析定义表_全量.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="src\06_字符串与报文常量.csv" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
