@@ -1,0 +1,133 @@
+{
+ "solder": 14,
+ "meta": {
+  "title": "Access Read ALL",
+  "description": "读取指定表的全部数据（TSV 文本）。对应旧工程的 Access Read ALL.vi。"
+ },
+ "connector": {
+  "pattern": 4815,
+  "inputs": [
+   {
+    "name": "conn",
+    "cell": 0
+   },
+   {
+    "name": "tbl",
+    "cell": 1
+   }
+  ],
+  "outputs": [
+   {
+    "name": "data",
+    "cell": 8
+   }
+  ]
+ },
+ "front-panel": [
+  {
+   "name": "conn",
+   "role": "control",
+   "type": "string",
+   "default": ""
+  },
+  {
+   "name": "tbl",
+   "role": "control",
+   "type": "string",
+   "default": ""
+  },
+  {
+   "name": "data",
+   "role": "indicator",
+   "type": "string",
+   "default": ""
+  }
+ ],
+ "block-diagram": {
+  "nodes": [
+   {
+    "name": "conn",
+    "type": "str-control"
+   },
+   {
+    "name": "tbl",
+    "type": "str-control"
+   },
+   {
+    "name": "data",
+    "type": "str-indicator"
+   }
+  ],
+  "wires": [],
+  "structures": []
+ },
+ "layout": {
+  "panel": {
+   "conn": {
+    "x": 30,
+    "y": 30,
+    "label": {
+     "text": "conn",
+     "visible": true
+    }
+   },
+   "tbl": {
+    "x": 30,
+    "y": 80,
+    "label": {
+     "text": "tbl",
+     "visible": true
+    }
+   },
+   "data": {
+    "x": 30,
+    "y": 130,
+    "label": {
+     "text": "data",
+     "visible": true
+    }
+   }
+  },
+  "diagram": {
+   "conn": {
+    "x": 60,
+    "y": 40,
+    "label": {
+     "text": "conn",
+     "visible": true
+    }
+   },
+   "tbl": {
+    "x": 60,
+    "y": 90,
+    "label": {
+     "text": "tbl",
+     "visible": true
+    }
+   },
+   "data": {
+    "x": 60,
+    "y": 140,
+    "label": {
+     "text": "data",
+     "visible": true
+    }
+   }
+  },
+  "wires": {},
+  "windows": {
+   "front-panel": {
+    "x": 0,
+    "y": 0,
+    "width": 520,
+    "height": 190
+   },
+   "block-diagram": {
+    "x": 0,
+    "y": 0,
+    "width": 520,
+    "height": 190
+   }
+  }
+ }
+}

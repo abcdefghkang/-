@@ -1,0 +1,106 @@
+{
+ "solder": 14,
+ "meta": {
+  "title": "Open Connection",
+  "description": "打开产品测控数据库 (.accdb) 连接。对应旧工程的 Open Connection.vi。"
+ },
+ "connector": {
+  "pattern": 4815,
+  "inputs": [
+   {
+    "name": "db_path",
+    "cell": 0
+   }
+  ],
+  "outputs": [
+   {
+    "name": "conn",
+    "cell": 8
+   }
+  ]
+ },
+ "front-panel": [
+  {
+   "name": "db_path",
+   "role": "control",
+   "type": "path",
+   "default": {
+    "kind": 0,
+    "components": []
+   }
+  },
+  {
+   "name": "conn",
+   "role": "indicator",
+   "type": "string",
+   "default": ""
+  }
+ ],
+ "block-diagram": {
+  "nodes": [
+   {
+    "name": "db_path",
+    "type": "path-control"
+   },
+   {
+    "name": "conn",
+    "type": "str-indicator"
+   }
+  ],
+  "wires": [],
+  "structures": []
+ },
+ "layout": {
+  "panel": {
+   "db_path": {
+    "x": 30,
+    "y": 30,
+    "label": {
+     "text": "db_path",
+     "visible": true
+    }
+   },
+   "conn": {
+    "x": 30,
+    "y": 80,
+    "label": {
+     "text": "conn",
+     "visible": true
+    }
+   }
+  },
+  "diagram": {
+   "db_path": {
+    "x": 60,
+    "y": 40,
+    "label": {
+     "text": "db_path",
+     "visible": true
+    }
+   },
+   "conn": {
+    "x": 60,
+    "y": 90,
+    "label": {
+     "text": "conn",
+     "visible": true
+    }
+   }
+  },
+  "wires": {},
+  "windows": {
+   "front-panel": {
+    "x": 0,
+    "y": 0,
+    "width": 520,
+    "height": 140
+   },
+   "block-diagram": {
+    "x": 0,
+    "y": 0,
+    "width": 520,
+    "height": 140
+   }
+  }
+ }
+}

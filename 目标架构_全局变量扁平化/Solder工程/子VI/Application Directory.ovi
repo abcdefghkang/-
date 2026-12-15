@@ -1,0 +1,75 @@
+{
+ "solder": 14,
+ "meta": {
+  "title": "Application Directory",
+  "description": "返回应用程序所在目录（路径）。对应 LabVIEW Application Directory.vi。"
+ },
+ "connector": {
+  "pattern": 4815,
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "dir",
+    "cell": 8
+   }
+  ]
+ },
+ "front-panel": [
+  {
+   "name": "dir",
+   "role": "indicator",
+   "type": "path",
+   "default": {
+    "kind": 0,
+    "components": []
+   }
+  }
+ ],
+ "block-diagram": {
+  "nodes": [
+   {
+    "name": "dir",
+    "type": "path-indicator"
+   }
+  ],
+  "wires": [],
+  "structures": []
+ },
+ "layout": {
+  "panel": {
+   "dir": {
+    "x": 30,
+    "y": 30,
+    "label": {
+     "text": "dir",
+     "visible": true
+    }
+   }
+  },
+  "diagram": {
+   "dir": {
+    "x": 60,
+    "y": 40,
+    "label": {
+     "text": "dir",
+     "visible": true
+    }
+   }
+  },
+  "wires": {},
+  "windows": {
+   "front-panel": {
+    "x": 0,
+    "y": 0,
+    "width": 520,
+    "height": 90
+   },
+   "block-diagram": {
+    "x": 0,
+    "y": 0,
+    "width": 520,
+    "height": 90
+   }
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "solder": 14,
+ "meta": {
+  "title": "Open Config Data",
+  "description": "打开配置 INI 文件，返回配置引用。对应 LabVIEW 配置模块 Open Config Data.vi。"
+ },
+ "connector": {
+  "pattern": 4815,
+  "inputs": [
+   {
+    "name": "ini_path",
+    "cell": 0
+   }
+  ],
+  "outputs": [
+   {
+    "name": "cfg_ref",
+    "cell": 8
+   }
+  ]
+ },
+ "front-panel": [
+  {
+   "name": "ini_path",
+   "role": "control",
+   "type": "path",
+   "default": {
+    "kind": 0,
+    "components": []
+   }
+  },
+  {
+   "name": "cfg_ref",
+   "role": "indicator",
+   "type": "string",
+   "default": ""
+  }
+ ],
+ "block-diagram": {
+  "nodes": [
+   {
+    "name": "ini_path",
+    "type": "path-control"
+   },
+   {
+    "name": "cfg_ref",
+    "type": "str-indicator"
+   }
+  ],
+  "wires": [],
+  "structures": []
+ },
+ "layout": {
+  "panel": {
+   "ini_path": {
+    "x": 30,
+    "y": 30,
+    "label": {
+     "text": "ini_path",
+     "visible": true
+    }
+   },
+   "cfg_ref": {
+    "x": 30,
+    "y": 80,
+    "label": {
+     "text": "cfg_ref",
+     "visible": true
+    }
+   }
+  },
+  "diagram": {
+   "ini_path": {
+    "x": 60,
+    "y": 40,
+    "label": {
+     "text": "ini_path",
+     "visible": true
+    }
+   },
+   "cfg_ref": {
+    "x": 60,
+    "y": 90,
+    "label": {
+     "text": "cfg_ref",
+     "visible": true
+    }
+   }
+  },
+  "wires": {},
+  "windows": {
+   "front-panel": {
+    "x": 0,
+    "y": 0,
+    "width": 520,
+    "height": 140
+   },
+   "block-diagram": {
+    "x": 0,
+    "y": 0,
+    "width": 520,
+    "height": 140
+   }
+  }
+ }
+}

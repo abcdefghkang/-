@@ -9,26 +9,38 @@
   {
    "name": "path_prog",
    "role": "control",
-   "type": "string",
-   "default": ""
+   "type": "path",
+   "default": {
+    "kind": 0,
+    "components": []
+   }
   },
   {
    "name": "path_log",
    "role": "control",
-   "type": "string",
-   "default": ""
+   "type": "path",
+   "default": {
+    "kind": 0,
+    "components": []
+   }
   },
   {
    "name": "path_save",
    "role": "control",
-   "type": "string",
-   "default": ""
+   "type": "path",
+   "default": {
+    "kind": 0,
+    "components": []
+   }
   },
   {
    "name": "path_shot",
    "role": "control",
-   "type": "string",
-   "default": ""
+   "type": "path",
+   "default": {
+    "kind": 0,
+    "components": []
+   }
   },
   {
    "name": "path_db",
@@ -80,19 +92,19 @@
   "nodes": [
    {
     "name": "path_prog",
-    "type": "str-control"
+    "type": "path-control"
    },
    {
     "name": "path_log",
-    "type": "str-control"
+    "type": "path-control"
    },
    {
     "name": "path_save",
-    "type": "str-control"
+    "type": "path-control"
    },
    {
     "name": "path_shot",
-    "type": "str-control"
+    "type": "path-control"
    },
    {
     "name": "path_db",

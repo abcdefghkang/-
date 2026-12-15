@@ -14,10 +14,10 @@ OUT = os.path.join(ROOT, "examples", "全局变量.ovi")
 
 # (控件 name, 显示 label = 主 VI 里 global 节点的 item, 数据类型, 默认值)
 ITEMS = [
-    ("path_prog",  "路径_程序目录",   "string", ""),
-    ("path_log",   "路径_日志目录",   "string", ""),
-    ("path_save",  "路径_存盘",       "string", ""),
-    ("path_shot",  "路径_截图",       "string", ""),
+    ("path_prog",  "路径_程序目录",   "path", {"kind": 0, "components": []}),
+    ("path_log",   "路径_日志目录",   "path", {"kind": 0, "components": []}),
+    ("path_save",  "路径_存盘",       "path", {"kind": 0, "components": []}),
+    ("path_shot",  "路径_截图",       "path", {"kind": 0, "components": []}),
     ("path_db",    "路径_数据库",     "path", {"kind": 0, "components": []}),
     ("cfg_sys",    "配置_系统信息",   {"array": "string", "dims": 2}, []),
     ("tbl_00",     "表_00 信号总表",  {"array": "number", "dims": 3}, []),

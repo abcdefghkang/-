@@ -27,13 +27,27 @@ GLOBAL_OVI = "全局变量.ovi"
 OVIS = [
     ("初始配置读取.ovi", "初始配置读取.ovi"),
 ]
+# 占位子 VI（有名字+连接器），放在 子VI/ 子目录
+SUBVI_DIR = "子VI"
+SUBVIS = [
+    "Open Config Data.ovi", "Read Key.ovi", "Application Directory.ovi",
+    "Open Connection.ovi", "Access Read ALL.ovi",
+]
 
 os.makedirs(PROJ, exist_ok=True)
+os.makedirs(os.path.join(PROJ, SUBVI_DIR), exist_ok=True)
 
 # 复制全局文件与主 VI 到工程目录（同级）
 shutil.copyfile(os.path.join(EXAMPLES, GLOBAL_OVI), os.path.join(PROJ, GLOBAL_OVI))
 for rel, _ in OVIS:
     shutil.copyfile(os.path.join(EXAMPLES, os.path.basename(rel)), os.path.join(PROJ, rel))
+# 复制占位子 VI（由 gen_solder_subvis.py 生成到 子VI/）
+sub_src = os.path.join(os.path.dirname(ROOT), "Solder工程", SUBVI_DIR)
+for s in SUBVIS:
+    src = os.path.join(sub_src, s)
+    dst = os.path.join(PROJ, SUBVI_DIR, s)
+    if os.path.exists(src) and os.path.normcase(os.path.abspath(src)) != os.path.normcase(os.path.abspath(dst)):
+        shutil.copyfile(src, dst)
 
 # 按官方 blankProject + addFiles 结构构造工程
 def ovi_item(path, name):
@@ -44,11 +58,15 @@ old_sub = os.path.join(PROJ, "OVI")
 if os.path.isdir(old_sub):
     shutil.rmtree(old_sub)
 
-# My Computer 下：其余按名排序，最后是 Dependencies / Build Specifications
+# My Computer 下：文件夹在前，其余按名排序，最后是 Dependencies / Build Specifications
 items_ovi = [ovi_item(path, name) for path, name in OVIS]
 items_ovi.append(ovi_item(GLOBAL_OVI, GLOBAL_OVI))
 items_ovi.sort(key=lambda x: x["name"])
-top = items_ovi
+folder_subvi = {
+    "name": SUBVI_DIR, "kind": "folder", "path": SUBVI_DIR,
+    "items": sorted([ovi_item(SUBVI_DIR + "/" + s, s) for s in SUBVIS], key=lambda x: x["name"]),
+}
+top = [folder_subvi] + items_ovi
 deps = {"name": "Dependencies", "kind": "dependencies"}
 build = {"name": "Build Specifications", "kind": "build"}
 

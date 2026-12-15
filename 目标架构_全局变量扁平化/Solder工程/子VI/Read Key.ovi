@@ -1,0 +1,163 @@
+{
+ "solder": 14,
+ "meta": {
+  "title": "Read Key",
+  "description": "从配置引用读取指定分区的键，返回键值。对应 LabVIEW 配置模块 Read Key.vi。"
+ },
+ "connector": {
+  "pattern": 4815,
+  "inputs": [
+   {
+    "name": "cfg_ref",
+    "cell": 0
+   },
+   {
+    "name": "section",
+    "cell": 1
+   },
+   {
+    "name": "key",
+    "cell": 2
+   }
+  ],
+  "outputs": [
+   {
+    "name": "value",
+    "cell": 8
+   }
+  ]
+ },
+ "front-panel": [
+  {
+   "name": "cfg_ref",
+   "role": "control",
+   "type": "string",
+   "default": ""
+  },
+  {
+   "name": "section",
+   "role": "control",
+   "type": "string",
+   "default": ""
+  },
+  {
+   "name": "key",
+   "role": "control",
+   "type": "string",
+   "default": ""
+  },
+  {
+   "name": "value",
+   "role": "indicator",
+   "type": "string",
+   "default": ""
+  }
+ ],
+ "block-diagram": {
+  "nodes": [
+   {
+    "name": "cfg_ref",
+    "type": "str-control"
+   },
+   {
+    "name": "section",
+    "type": "str-control"
+   },
+   {
+    "name": "key",
+    "type": "str-control"
+   },
+   {
+    "name": "value",
+    "type": "str-indicator"
+   }
+  ],
+  "wires": [],
+  "structures": []
+ },
+ "layout": {
+  "panel": {
+   "cfg_ref": {
+    "x": 30,
+    "y": 30,
+    "label": {
+     "text": "cfg_ref",
+     "visible": true
+    }
+   },
+   "section": {
+    "x": 30,
+    "y": 80,
+    "label": {
+     "text": "section",
+     "visible": true
+    }
+   },
+   "key": {
+    "x": 30,
+    "y": 130,
+    "label": {
+     "text": "key",
+     "visible": true
+    }
+   },
+   "value": {
+    "x": 30,
+    "y": 180,
+    "label": {
+     "text": "value",
+     "visible": true
+    }
+   }
+  },
+  "diagram": {
+   "cfg_ref": {
+    "x": 60,
+    "y": 40,
+    "label": {
+     "text": "cfg_ref",
+     "visible": true
+    }
+   },
+   "section": {
+    "x": 60,
+    "y": 90,
+    "label": {
+     "text": "section",
+     "visible": true
+    }
+   },
+   "key": {
+    "x": 60,
+    "y": 140,
+    "label": {
+     "text": "key",
+     "visible": true
+    }
+   },
+   "value": {
+    "x": 60,
+    "y": 190,
+    "label": {
+     "text": "value",
+     "visible": true
+    }
+   }
+  },
+  "wires": {},
+  "windows": {
+   "front-panel": {
+    "x": 0,
+    "y": 0,
+    "width": 520,
+    "height": 240
+   },
+   "block-diagram": {
+    "x": 0,
+    "y": 0,
+    "width": 520,
+    "height": 240
+   }
+  }
+ }
+}

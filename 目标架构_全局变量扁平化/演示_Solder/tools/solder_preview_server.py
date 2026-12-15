@@ -3,6 +3,8 @@ ROOT = os.environ.get("SOLDER_ROOT", r"C:/temp/solder")
 OVI = os.environ.get("SOLDER_OVI", os.path.join(ROOT, "examples", "temperature-monitor", "Temperature Monitor.ovi"))
 # 可选：主进程本该返回给编辑器的依赖 OVI 文本（key = 绝对路径）。
 GLOBAL_OVI = os.environ.get("SOLDER_GLOBAL_OVI", "")
+# 可选：子VI 目录，里面所有 .ovi 也作为依赖文本返回
+SUBVI_DIR = os.environ.get("SOLDER_SUBVI_DIR", "")
 
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
@@ -24,7 +26,26 @@ class H(http.server.SimpleHTTPRequestHandler):
             # textosDeSubOVIs 返回真实依赖文本（模拟官方主进程扫描 config.global/config.vi）
             texts = {}
             if GLOBAL_OVI and os.path.exists(GLOBAL_OVI):
-                texts[GLOBAL_OVI.replace("\\","/")] = open(GLOBAL_OVI, encoding="utf-8").read()
+                gt = open(GLOBAL_OVI, encoding="utf-8").read()
+                # 提供多种 key 变体：编辑器 resolveRelative 可能产出绝对/相对、正斜杠/反斜杠
+                gposix = GLOBAL_OVI.replace("\\","/")
+                texts[gposix] = gt
+                texts[GLOBAL_OVI] = gt
+                texts[os.path.basename(GLOBAL_OVI)] = gt
+                # 相对于主 VI 所在目录
+                texts[os.path.join(os.path.dirname(OVI), os.path.basename(GLOBAL_OVI)).replace("\\","/")] = gt
+            # 子VI 目录下所有 .ovi（主 VI 里 config.vi = 子VI/xxx.ovi）
+            if SUBVI_DIR and os.path.isdir(SUBVI_DIR):
+                for fn in os.listdir(SUBVI_DIR):
+                    if fn.lower().endswith(".ovi"):
+                        fp = os.path.join(SUBVI_DIR, fn)
+                        st = open(fp, encoding="utf-8").read()
+                        fposix = fp.replace("\\", "/")
+                        texts[fposix] = st
+                        texts[fn] = st
+                        # 相对主VI目录：子VI/xxx.ovi
+                        texts[os.path.join(os.path.dirname(OVI), SUBVI_DIR.replace('/','\\'), fn).replace("\\","/")] = st
+                        texts[("子VI/" + fn)] = st
             texts_js = json.dumps(texts, ensure_ascii=False)
             inject = (
                 "<script>window.onerror=function(m,s,l,c,e){document.title='ERR:'+m+' @'+l+':'+c;var d=document.createElement('pre');d.id='err';d.textContent=(e&&e.stack)||m;document.body.appendChild(d);};"

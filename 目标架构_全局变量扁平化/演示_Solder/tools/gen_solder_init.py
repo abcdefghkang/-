@@ -79,6 +79,10 @@ def clfn(name, x, y, label, dll, fn, params, ret="void", body=None, container=No
     }
     return node(name, "call-library", x, y, label, cfg, body=body, container=container)
 
+def subvi(name, x, y, vi, body=None, container=None):
+    """子 VI 调用节点：vi 指向 子VI/ 下真实存在的占位 .ovi（有名字+连接器）。"""
+    return node(name, "subvi", x, y, None, {"vi": "子VI/" + vi}, body=body, container=container)
+
 # ---------------------------------------------------------------- front panel
 pan.update({
     "ini_path": {"x": 30, "y": 30, "label": {"text": "IniPath"}},
@@ -95,8 +99,8 @@ node("ini_path", "path-control", 60, 70, "IniPath")
 node("db_path", "path-control", 60, 130, "DBPath")
 node("cfg_name", "str-const", 230, 120, "System Config.ini", {"default": "System Config.ini"}, visible=True)
 node("build_ini", "build-path", 250, 70, "Build Path")
-clfn("open_cfg", 400, 70, "appcfg_open (DLL)", "AppCacheDll.dll", "appcfg_open", ["ini_path", "cfg_ref"])
-clfn("app_dir", 150, 205, "appcfg_app_dir", "AppCacheDll.dll", "appcfg_app_dir", ["dir"])
+subvi("open_cfg", 400, 70, "Open Config Data.ovi")
+subvi("app_dir", 150, 205, "Application Directory.ovi")
 gvar("gv_prog", "路径_程序目录", 560, 50)
 gvar("gv_log", "路径_日志目录", 560, 95)
 gvar("gv_save", "路径_存盘", 560, 140)
@@ -104,17 +108,16 @@ gvar("gv_shot", "路径_截图", 560, 185)
 gvar("gv_db", "路径_数据库", 560, 230)
 wire("ini_path.result", "build_ini.base-path", bends=[220])
 wire("cfg_name.result", "build_ini.name", bends=[220])
-node("ini_path_str", "path-to-string", 330, 70, "Path To String")
-wire("build_ini.appended-path", "ini_path_str.path", bends=[330])
-wire("ini_path_str.string", "open_cfg.arg-0-in", bends=[380])
-# open_cfg 的 cfg_ref 输出同时作为 INI 循环的 cfg 隧道输入（外部源）
-wire("open_cfg.arg-1-out", "f_ini.cfg", bends=[400])
+# Open Config Data.vi：ini_path(path) → cfg_ref(string)，无需 path-to-string
+wire("build_ini.appended-path", "open_cfg.ini_path", bends=[330])
+# cfg_ref 输出同时作为 INI 循环的 cfg 隧道输入（外部源）
+wire("open_cfg.cfg_ref", "f_ini.cfg", bends=[400])
 wire("db_path.result", "gv_db.value", bends=[540])
-wire("app_dir.arg-0-out", "gv_prog.value", bends=[540])
+wire("app_dir.dir", "gv_prog.value", bends=[540])
 # 其余路径类全局变量用同一目录值填充，避免 "not connected" 提示
-wire("app_dir.arg-0-out", "gv_log.value", bends=[560])
-wire("app_dir.arg-0-out", "gv_save.value", bends=[580])
-wire("app_dir.arg-0-out", "gv_shot.value", bends=[600])
+wire("app_dir.dir", "gv_log.value", bends=[560])
+wire("app_dir.dir", "gv_save.value", bends=[580])
+wire("app_dir.dir", "gv_shot.value", bends=[600])
 
 # ---------------------------------------------------------------- section 2: INI loop
 label("lb2", "2. 读 System Config.ini：7 分区 / 39 键 → 写 配置_*", 30, 290)
@@ -141,24 +144,24 @@ lay["f_ini.sections"] = {"x": 300, "y": 380, "label": {"text": "分区", "visibl
 lay["f_ini.cfg"] = {"x": 300, "y": 430, "label": {"text": "cfg ref", "visible": True}}
 lay["f_ini.kv"] = {"x": 1060, "y": 380, "label": {"text": "[键,值]", "visible": True}}
 node("sec_name", "index-array", 340, 380, "分区名", body=ini_body, container=ini_struct, visible=False)
-clfn("read_key", 500, 360, "appcfg_get (DLL)", "AppCacheDll.dll", "appcfg_get", ["cfg_ref", "section", "key", "value"], body=ini_body, container=ini_struct)
+subvi("read_key", 500, 360, "Read Key.ovi", body=ini_body, container=ini_struct)
 node("key_names", "arr-const", 340, 455, "键名常量[39]",
      {"type": {"array": "string"}, "default": ["更新日期", "宿主机IP", "System Tag", "…"]},
      body=ini_body, container=ini_struct)
-node("mk_row", "build-array", 720, 370, "Build Array [键,值]", {"config": {"inputs": 2}} if False else {"inputs": 2},
+node("mk_row", "build-array", 720, 370, "Build Array [键,值]", {"inputs": 2},
      body=ini_body, container=ini_struct, visible=False)
 gvar("gv_cfg", "配置_系统信息", 1120, 380, write=True)
 lay["gv_cfg"] = {"x": 1120, "y": 380, "label": {"text": "配置_系统信息", "visible": True}}
 wire("f_ini.sections", "sec_name.array", body=ini_body)
 wire("f_ini.i", "sec_name.index", body=ini_body)
-wire("f_ini.cfg", "read_key.arg-0-in", body=ini_body)
-wire("sec_name.element", "read_key.arg-1-in", body=ini_body)
+wire("f_ini.cfg", "read_key.cfg_ref", body=ini_body)
+wire("sec_name.element", "read_key.section", body=ini_body)
 node("key_first", "index-array", 420, 470, "键名[0]", body=ini_body, container=ini_struct)
 node("key_zero", "num-const", 380, 500, "0", {"default": 0}, body=ini_body, container=ini_struct)
 wire("key_names.result", "key_first.array", body=ini_body)
 wire("key_zero.result", "key_first.index", body=ini_body)
-wire("key_first.element", "read_key.arg-2-in", body=ini_body)
-wire("read_key.arg-3-out", "mk_row.element-0", body=ini_body)
+wire("key_first.element", "read_key.key", body=ini_body)
+wire("read_key.value", "mk_row.element-0", body=ini_body)
 wire("mk_row.result", "f_ini.kv", body=ini_body)
 wire("f_ini.kv", "gv_cfg.value", bends=[1180])
 
@@ -179,7 +182,7 @@ node("n_tables", "array-size", 230, 640, "表数")
 wire("table_arr.result", "n_tables.array", bends=[220])
 wire("table_arr.result", "f_db.tables", bends=[250])
 wire("n_tables.size", "f_db.N", bends=[270])
-clfn("open_db", 400, 640, "db_open (DLL)", "AppCacheDll.dll", "db_open", ["db_path", "conn"])
+subvi("open_db", 400, 640, "Open Connection.ovi")
 
 db_body = {"nodes": [], "wires": []}
 db_struct = {
@@ -197,21 +200,19 @@ lay["f_db.tables"] = {"x": 300, "y": 670, "label": {"text": "表名", "visible":
 lay["f_db.conn"] = {"x": 300, "y": 720, "label": {"text": "conn", "visible": True}}
 lay["f_db.tbl"] = {"x": 1060, "y": 670, "label": {"text": "表数据", "visible": True}}
 node("tbl_name", "index-array", 340, 670, "表名", body=db_body, container=db_struct, visible=False)
-clfn("access", 500, 650, "db_read_table (DLL)", "AppCacheDll.dll", "db_read_table", ["conn", "tbl", "data"], body=db_body, container=db_struct)
+subvi("access", 500, 650, "Access Read ALL.ovi", body=db_body, container=db_struct)
 node("to_array", "spreadsheet-string-to-array", 720, 650, "Spreadsheet String To Array", body=db_body, container=db_struct)
 gvar("gv_table", "表_00 信号总表", 1120, 670, write=True)
 lay["gv_table"] = {"x": 1120, "y": 670, "label": {"text": "表_00 信号总表", "visible": True}}
 wire("f_db.tables", "tbl_name.array", body=db_body)
 wire("f_db.i", "tbl_name.index", body=db_body)
-wire("tbl_name.element", "access.arg-1-in", body=db_body)
-wire("f_db.conn", "access.arg-0-in", body=db_body)
-wire("access.arg-2-out", "to_array.spreadsheet-string", body=db_body)
+wire("tbl_name.element", "access.tbl", body=db_body)
+wire("f_db.conn", "access.conn", body=db_body)
+wire("access.data", "to_array.spreadsheet-string", body=db_body)
 wire("to_array.array", "f_db.tbl", body=db_body)
 wire("f_db.tbl", "gv_table.value", bends=[1180])
-node("db_path_str", "path-to-string", 340, 640, "Path To String")
-wire("db_path.result", "db_path_str.path", bends=[340])
-wire("db_path_str.string", "open_db.arg-0-in", bends=[380])
-wire("open_db.arg-1-out", "f_db.conn", bends=[280])
+wire("db_path.result", "open_db.db_path", bends=[380])
+wire("open_db.conn", "f_db.conn", bends=[280])
 
 node("tbl_count", "array-size", 1120, 640, "TableCount")
 node("tbl_first", "index-array", 1210, 640, "行数")

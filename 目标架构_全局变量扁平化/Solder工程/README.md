@@ -17,6 +17,21 @@
 | `流体回路_目标架构.sdproj` | 工程文件（My Computer 目标 + 两个 OVI） |
 | `初始配置读取.ovi` | 第一个改造 VI：启动读 INI(7 分区/39 键)+数据库(28 表)写全局 |
 | `全局变量.ovi` | 唯一全局变量容器（kind=global，10 个变量项） |
+| `子VI/*.ovi` | 5 个有名字的占位子 VI（见下） |
+
+## 子 VI（按用户要求：不用 DLL，用 LabVIEW 原生模块名）
+
+早期版本把读配置/读数据库画成 5 个 Call Library Function Node（DLL），现已按用户要求改成**有名字的子 VI**——读 INI 用 LabVIEW 配置模块的名字，读 Access 用旧工程的名字。每个子 VI 是一个真实的 `.ovi`，有连接器（端子）和前面板控件，内部逻辑先留空（占位），后续可在真实 LabVIEW 里补实现：
+
+| 子 VI | 端子 | 对应 |
+|---|---|---|
+| `子VI/Open Config Data.ovi` | in: ini_path(path) → out: cfg_ref | LabVIEW 配置模块 Open Config Data.vi |
+| `子VI/Read Key.ovi` | in: cfg_ref/section/key → out: value | LabVIEW 配置模块 Read Key.vi |
+| `子VI/Application Directory.ovi` | out: dir(path) | LabVIEW Application Directory.vi |
+| `子VI/Open Connection.ovi` | in: db_path(path) → out: conn | 旧工程 Open Connection.vi |
+| `子VI/Access Read ALL.ovi` | in: conn/tbl → out: data | 旧工程 Access Read ALL.vi |
+
+主 VI 里这 5 个节点是 `subvi` 类型，`config.vi = 子VI/<名字>.ovi`，相对路径解析。生成脚本 `tools/gen_solder_subvis.py`。工程树里也有「子VI」文件夹列全部 5 个。官方校验：`BROKEN 0 of 46`、`HIERARCHY ERRORS 0`、浏览器 `g.cable.roto = 0`。
 
 ## 为什么这样组织（不会再崩）
 

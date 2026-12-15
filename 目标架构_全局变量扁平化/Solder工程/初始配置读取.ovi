@@ -67,51 +67,16 @@
    },
    {
     "name": "open_cfg",
-    "type": "call-library",
+    "type": "subvi",
     "config": {
-     "library": "AppCacheDll.dll",
-     "specify-path-on-diagram": false,
-     "function": "appcfg_open",
-     "thread": "any",
-     "calling-convention": "stdcall",
-     "error-checking": "default",
-     "return-type": {
-      "type": "void"
-     },
-     "parameters": [
-      {
-       "name": "ini_path",
-       "type": "string",
-       "string-format": "string-handle"
-      },
-      {
-       "name": "cfg_ref",
-       "type": "string",
-       "string-format": "string-handle"
-      }
-     ]
+     "vi": "子VI/Open Config Data.ovi"
     }
    },
    {
     "name": "app_dir",
-    "type": "call-library",
+    "type": "subvi",
     "config": {
-     "library": "AppCacheDll.dll",
-     "specify-path-on-diagram": false,
-     "function": "appcfg_app_dir",
-     "thread": "any",
-     "calling-convention": "stdcall",
-     "error-checking": "default",
-     "return-type": {
-      "type": "void"
-     },
-     "parameters": [
-      {
-       "name": "dir",
-       "type": "string",
-       "string-format": "string-handle"
-      }
-     ]
+     "vi": "子VI/Application Directory.ovi"
     }
    },
    {
@@ -158,10 +123,6 @@
      "item": "路径_数据库",
      "write": true
     }
-   },
-   {
-    "name": "ini_path_str",
-    "type": "path-to-string"
    },
    {
     "name": "lb2",
@@ -246,29 +207,9 @@
    },
    {
     "name": "open_db",
-    "type": "call-library",
+    "type": "subvi",
     "config": {
-     "library": "AppCacheDll.dll",
-     "specify-path-on-diagram": false,
-     "function": "db_open",
-     "thread": "any",
-     "calling-convention": "stdcall",
-     "error-checking": "default",
-     "return-type": {
-      "type": "void"
-     },
-     "parameters": [
-      {
-       "name": "db_path",
-       "type": "string",
-       "string-format": "string-handle"
-      },
-      {
-       "name": "conn",
-       "type": "string",
-       "string-format": "string-handle"
-      }
-     ]
+     "vi": "子VI/Open Connection.ovi"
     }
    },
    {
@@ -279,10 +220,6 @@
      "item": "表_00 信号总表",
      "write": true
     }
-   },
-   {
-    "name": "db_path_str",
-    "type": "path-to-string"
    },
    {
     "name": "tbl_count",
@@ -378,14 +315,10 @@
    },
    {
     "from": "build_ini.appended-path",
-    "to": "ini_path_str.path"
+    "to": "open_cfg.ini_path"
    },
    {
-    "from": "ini_path_str.string",
-    "to": "open_cfg.arg-0-in"
-   },
-   {
-    "from": "open_cfg.arg-1-out",
+    "from": "open_cfg.cfg_ref",
     "to": "f_ini.cfg"
    },
    {
@@ -393,19 +326,19 @@
     "to": "gv_db.value"
    },
    {
-    "from": "app_dir.arg-0-out",
+    "from": "app_dir.dir",
     "to": "gv_prog.value"
    },
    {
-    "from": "app_dir.arg-0-out",
+    "from": "app_dir.dir",
     "to": "gv_log.value"
    },
    {
-    "from": "app_dir.arg-0-out",
+    "from": "app_dir.dir",
     "to": "gv_save.value"
    },
    {
-    "from": "app_dir.arg-0-out",
+    "from": "app_dir.dir",
     "to": "gv_shot.value"
    },
    {
@@ -458,14 +391,10 @@
    },
    {
     "from": "db_path.result",
-    "to": "db_path_str.path"
+    "to": "open_db.db_path"
    },
    {
-    "from": "db_path_str.string",
-    "to": "open_db.arg-0-in"
-   },
-   {
-    "from": "open_db.arg-1-out",
+    "from": "open_db.conn",
     "to": "f_db.conn"
    },
    {
@@ -535,39 +464,9 @@
       },
       {
        "name": "read_key",
-       "type": "call-library",
+       "type": "subvi",
        "config": {
-        "library": "AppCacheDll.dll",
-        "specify-path-on-diagram": false,
-        "function": "appcfg_get",
-        "thread": "any",
-        "calling-convention": "stdcall",
-        "error-checking": "default",
-        "return-type": {
-         "type": "void"
-        },
-        "parameters": [
-         {
-          "name": "cfg_ref",
-          "type": "string",
-          "string-format": "string-handle"
-         },
-         {
-          "name": "section",
-          "type": "string",
-          "string-format": "string-handle"
-         },
-         {
-          "name": "key",
-          "type": "string",
-          "string-format": "string-handle"
-         },
-         {
-          "name": "value",
-          "type": "string",
-          "string-format": "string-handle"
-         }
-        ]
+        "vi": "子VI/Read Key.ovi"
        }
       },
       {
@@ -615,11 +514,11 @@
       },
       {
        "from": "f_ini.cfg",
-       "to": "read_key.arg-0-in"
+       "to": "read_key.cfg_ref"
       },
       {
        "from": "sec_name.element",
-       "to": "read_key.arg-1-in"
+       "to": "read_key.section"
       },
       {
        "from": "key_names.result",
@@ -631,10 +530,10 @@
       },
       {
        "from": "key_first.element",
-       "to": "read_key.arg-2-in"
+       "to": "read_key.key"
       },
       {
-       "from": "read_key.arg-3-out",
+       "from": "read_key.value",
        "to": "mk_row.element-0"
       },
       {
@@ -677,34 +576,9 @@
       },
       {
        "name": "access",
-       "type": "call-library",
+       "type": "subvi",
        "config": {
-        "library": "AppCacheDll.dll",
-        "specify-path-on-diagram": false,
-        "function": "db_read_table",
-        "thread": "any",
-        "calling-convention": "stdcall",
-        "error-checking": "default",
-        "return-type": {
-         "type": "void"
-        },
-        "parameters": [
-         {
-          "name": "conn",
-          "type": "string",
-          "string-format": "string-handle"
-         },
-         {
-          "name": "tbl",
-          "type": "string",
-          "string-format": "string-handle"
-         },
-         {
-          "name": "data",
-          "type": "string",
-          "string-format": "string-handle"
-         }
-        ]
+        "vi": "子VI/Access Read ALL.ovi"
        }
       },
       {
@@ -723,14 +597,14 @@
       },
       {
        "from": "tbl_name.element",
-       "to": "access.arg-1-in"
+       "to": "access.tbl"
       },
       {
        "from": "f_db.conn",
-       "to": "access.arg-0-in"
+       "to": "access.conn"
       },
       {
-       "from": "access.arg-2-out",
+       "from": "access.data",
        "to": "to_array.spreadsheet-string"
       },
       {
@@ -788,7 +662,7 @@
     "x": 400,
     "y": 70,
     "label": {
-     "text": "appcfg_open (DLL)",
+     "text": "",
      "visible": true
     }
    },
@@ -796,7 +670,7 @@
     "x": 150,
     "y": 205,
     "label": {
-     "text": "appcfg_app_dir",
+     "text": "",
      "visible": true
     }
    },
@@ -837,14 +711,6 @@
     "y": 230,
     "label": {
      "text": "路径_数据库",
-     "visible": true
-    }
-   },
-   "ini_path_str": {
-    "x": 330,
-    "y": 70,
-    "label": {
-     "text": "Path To String",
      "visible": true
     }
    },
@@ -917,7 +783,7 @@
     "x": 500,
     "y": 360,
     "label": {
-     "text": "appcfg_get (DLL)",
+     "text": "",
      "visible": true
     }
    },
@@ -1021,7 +887,7 @@
     "x": 400,
     "y": 640,
     "label": {
-     "text": "db_open (DLL)",
+     "text": "",
      "visible": true
     }
    },
@@ -1070,7 +936,7 @@
     "x": 500,
     "y": 650,
     "label": {
-     "text": "db_read_table (DLL)",
+     "text": "",
      "visible": true
     }
    },
@@ -1087,14 +953,6 @@
     "y": 670,
     "label": {
      "text": "表_00 信号总表",
-     "visible": true
-    }
-   },
-   "db_path_str": {
-    "x": 340,
-    "y": 640,
-    "label": {
-     "text": "Path To String",
      "visible": true
     }
    },
