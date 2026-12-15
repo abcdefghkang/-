@@ -329,11 +329,17 @@ python tools/extract_skins.py     # 需要 assets/source/ 里的 LabVIEW 原生�
 | LVGPT | LLM 写 JSON/YAML graph IR → 生成 LabVIEW VI XML | https://github.com/wyxfhb/LVGPT |
 | labview-mcp | AI 通过 MCP 直接创建/编辑/运行真实 VI（本机已装同类工具） | https://github.com/Zuehlke/labview-mcp |
 | lvkit | 无 LabVIEW 解析 .vi，渲染忠实 SVG 框图，带 MCP | https://github.com/pragmatest-dev/lvkit |
-| Solder | 开源 LabVIEW 克隆编辑器（ fron panel + block diagram，AGPL） | https://github.com/anlaco/solder |
+| Solder | 开源 LabVIEW 克隆编辑器（front panel + block diagram，AGPL） | https://github.com/anlaco/solder |
 | LabSpace | LabVIEW 风格类型化框图编辑器，浏览器可运行 | https://github.com/wieslawsoltes/LabSpace |
 | draw.io MCP | 通用 AI 画图 MCP，可导出 .drawio/PNG/SVG，但没有 LabVIEW 节点语义 | https://github.com/jgraph/drawio-mcp |
 
 结论：**要真正生成 VI** 用 LVGPT/labview-mcp + LabVIEW 渲染；**要 AI 口述后给可编辑示意图** 继续用本工具（或 draw.io MCP）。
+
+
+**Solder 实测**（`exports/Solder_程序框图_实测.png` / `Solder_前面板_实测.png`）：
+- 用其自带 `Temperature Monitor.ovi` 在本地浏览器渲染成功（该仓库要求 Node 24，本机 Node 22 下我用静态服务 + Electron API 桩绕过了桌面端）。
+- 视觉上比我们自绘引擎更像 LabVIEW：橙 DBL / 绿布尔 / 蓝整数连线、带类型徽标的小端子、粗灰循环框、菜单栏/工具栏都接近。
+- 局限：节点图标是简化字形而非 NI 原版位图；README 当前列出的结构只有 While / For / Case / Flat-Stacked Sequence，**没有 Event Structure 和 Timed Loop**，对本项目目标架构不够用。`.ovi` 本身是纯 JSON（nodes/wires/structures/layout），AI 生成是可行的，后续可写我们场景 → `.ovi` 的转换器。
 
 
 ## 10. 当前边界
