@@ -1,0 +1,57 @@
+{
+ "mode": "software-only",
+ "hardware": false,
+ "total": 4,
+ "passed": 4,
+ "checks": [
+  {
+   "formula": "y=(Vx-Vmin)*100/dx;",
+   "inputs": {
+    "Vx": 5.0,
+    "Vmin": 0.0,
+    "dx": 10.0
+   },
+   "output": 50.0,
+   "expected": 50.0,
+   "pass_": true
+  },
+  {
+   "formula": "f=x1*x2; y=f+x3;",
+   "inputs": {
+    "x1": 2.0,
+    "x2": 3.0,
+    "x3": 4.0
+   },
+   "output": 10.0,
+   "expected": 10.0,
+   "pass_": true
+  },
+  {
+   "formula": "y=K*x+b;",
+   "inputs": {
+    "K": 1.5,
+    "x": 2.0,
+    "b": 3.0
+   },
+   "output": 6.0,
+   "expected": 6.0,
+   "pass_": true
+  },
+  {
+   "formula": "Gk=(SImax-SImin)/(AImax-AImin);Gb=SImin-Gk*AImin;Kk=Gk*Jk;Bb=Jk*Gb+Jb;y=Kk*x+Bb",
+   "inputs": {
+    "SImax": 100.0,
+    "SImin": 0.0,
+    "AImax": 5.0,
+    "AImin": 0.0,
+    "Jk": 1.1,
+    "Jb": 0.5,
+    "x": 2.5
+   },
+   "output": 55.5,
+   "expected": 55.5,
+   "pass_": true,
+   "note": "Gk=20, Kk=22, Bb=0.5 → y=22*2.5+0.5=55.5；此前期望值误把 Jk 乘两次，已修正。"
+  }
+ ]
+}

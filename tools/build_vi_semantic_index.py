@@ -27,6 +27,25 @@ CLASS_CN = {'stdClust':'簇','typeDef':'类型定义','indArr':'数组指示','s
             'stdLvVariant':'变体','tabControl':'选项卡'}
 
 RULES = [
+ (('StrTo','字符串','Hex','Normal'), '字符串格式转换'),
+ (('信号类型',), '信号类型识别'),
+ (('延迟前面板','改变标题','颜色','标题更新','背景'), 'UI 外观与刷新控制'),
+ (('数值计算','计数器'), '数值计算与帧计数'),
+ (('设备类型','设备状态'), '设备类型与状态判定'),
+ (('Start up','启动界面'), '启动画面'),
+ (('board status','Customized error','错误'), '板卡自检状态与自定义错误文案'),
+ (('公式节点',), '公式节点调试样例'),
+ (('Formula','Variable','Operator','Parameter','Prameter','表达式','变量','GetValue','Calculate','PressureToHeight','X乘以','GetArrayMaxOrMin'), '公式/表达式引擎：变量解析、参数校验与数值计算'),
+ (('排序','Sort','数组','Array','StrArr','索引'), '数组与索引处理：排序、查找、索引计算'),
+ (('文件夹','Folder','路径','Path','目录','Directory'), '文件系统：路径获取与目录创建'),
+ (('Ping','System Exec','Exec'), '系统命令与网络探测'),
+ (('图像','JPEG','BMP','截图','图像'), '图像/截图：前面板或波形图像导出'),
+ (('SigName','Unit','信号名称','信号索引','搜索信号'), '信号名称/单位索引与检索'),
+ (('丢失帧','422Rec','协议重排','Transfer','提示判断'), '协议帧处理：收发、重排与丢失帧统计'),
+ (('Word_LabVIEW','Word'), 'Word 报表生成与写入'),
+ (('Father Cluster','Traverse for GObjects','Get Father'), 'UI 控件树遍历与引用获取'),
+ (('Action','动作'), 'Action 引擎：配置/数据库/界面动作分发'),
+ (('搜索','Search'), '检索与查找工具'),
  (('date','日期','时间','时分秒','年月日'), '日期/时间输入与转换对话框'),
  (('登录','用户','密码'), '登录与用户管理：身份验证、用户增删改与权限维护'),
  (('关于','启动','splash'), '启动/关于对话框：版本与软件信息展示'),
@@ -51,18 +70,35 @@ RULES = [
  (('转','转换','Convert','Format','To '), '数据转换：类型/字符串/数值格式变换'),
 ]
 
-def role(name, path, key, sig=''):
+def author_role(desc):
+    if not desc: return ''
+    d = desc.replace('\\n', ' ')
+    for pat in (r'(?:测试功能|功能说明|功能)[：:]\s*([^。；;]{3,90})',
+                r'^([A-Z][^.]{8,90}\.)'):
+        m = re.search(pat, d)
+        if m:
+            return '作者描述：' + m.group(1).strip()
+    return ''
+
+def role(name, path, key, sig='', desc='', callees=()):
+    ar = author_role(desc)
+    if ar: return ar, 'author', 'high'
     n = (name + ' ' + sig).lower()
-    for kws, desc in RULES:
+    for kws, d in RULES:
         for k in kws:
             if k.lower() in n:
-                return desc
-    if 'XControl' in path: return 'XControl 内部成员 VI'
-    if '下位机' in path: return 'RT 下位机：实时任务/状态机成员'
-    if '协议控制' in path: return '协议控制业务 VI（见签名与调用）'
-    if '429通信' in path: return 'ARINC429 相关支持 VI'
-    if '系统支持' in path or '支持文件' in path: return '通用支持函数（工具/缓冲/索引）'
-    return '业务/工具 VI（依据签名、控件与调用关系判定）'
+                return d, 'name+signature', 'high'
+    c = ' '.join(callees).lower()
+    for kws, d in RULES:
+        for k in kws:
+            if k.lower() in c:
+                return d + '（由被调 VI 判定）', 'callee', 'medium'
+    if 'XControl' in path: return 'XControl 内部成员 VI', 'path', 'medium'
+    if '下位机' in path: return 'RT 下位机：实时任务/状态机成员', 'path', 'medium'
+    if '协议控制' in path: return '协议控制业务 VI（签名与调用见下）', 'path', 'low'
+    if '429通信' in path: return 'ARINC429 相关支持 VI', 'path', 'low'
+    if '系统支持' in path or '支持文件' in path: return '通用支持函数（工具/缓冲/索引）', 'path', 'low'
+    return '业务/工具 VI（签名/控件/调用见下）', 'fallback', 'low'
 
 def main():
     vis = read('vi_catalog.csv')
@@ -104,7 +140,9 @@ def main():
         urtext = [x['text_all'] or x['text'] for x in ur if x.get('text_all') or x.get('text')][:2]
         rec = {
           'name': v['name'], 'path': v['path'], 'key': key,
-          'role': role(v['name'], v['path'], key, ' '.join(ins + outs)),
+          'role': role(v['name'], v['path'], key, ' '.join(ins + outs), DESC.get(key, ''), C[key])[0],
+          'role_source': role(v['name'], v['path'], key, ' '.join(ins + outs), DESC.get(key, ''), C[key])[1],
+          'role_confidence': role(v['name'], v['path'], key, ' '.join(ins + outs), DESC.get(key, ''), C[key])[2],
           'description': DESC.get(key, ''),
           'lv_version': v['lv_version'], 'lock': v['lock_state'],
           'callers': v['callers_count'], 'impact': v['impact_score'],
@@ -134,7 +172,7 @@ def main():
         lines += ['## ' + g, '']
         for r in sorted(groups[g], key=lambda x: x['name']):
             lines += ['### `%s`' % r['name'], '']
-            lines += ['- **职责**：%s' % r['role'], '']
+            lines += ['- **职责**：%s（依据：%s，置信度 %s）' % (r['role'], r.get('role_source', ''), r.get('role_confidence', '')), '']
             if r.get('description'):
                 lines += ['- **作者描述**：%s' % r['description'].replace('\n', ' ')[:600], '']
             if r['inputs'] or r['outputs']:
