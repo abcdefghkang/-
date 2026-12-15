@@ -16,10 +16,14 @@ LVBlockStudio/
 │  ├─ 01_界面索引刷新.json
 │  ├─ 02_配置分区读取.json
 │  ├─ 03_用户登录校验.json
-│  └─ 04_界面刷新循环.json
+│  ├─ 04_界面刷新循环.json
+│  └─ 05_流体试验台_AIXML.json # 由真实 VI 的 AIXML 自动转换（见 §8）
 ├─ exports/                  # CLI 实测导出的 PNG / SVG
 │  ├─ 01_界面索引刷新.png …
-│  └─ 04_界面刷新循环.svg
+│  ├─ 04_界面刷新循环.svg
+│  ├─ 05_流体试验台_AIXML.png / .svg
+│  └─ 05_流体试验台_AIXML_预览.html # 编辑器 + 预载该场景，双击即可看
+├─ tools/aixml2scene.py      # AIXML → 场景 JSON（含自动布局）
 └─ README_API.md             # 本文件：场景格式 / JS API / CLI / AI 接入
 ```
 
@@ -79,6 +83,7 @@ LVBlockStudio/
 {"id":"c1","type":"constant","dtype":"int","value":"2","x":405,"y":132}
 ```
 - `value` 可为字符串/数字；`w,h` 省略时自动按字符数。端口名 `value`，固定从右侧出。
+- 显示文本可用 `"display":"..."`，与完整 `value` 分离（长数组只显示摘要，完整值放 `value`，`tip` 为悬停提示）；`"display"` 支持 `\n` 多行。
 
 **global（全局变量节点）**
 ```json
@@ -93,6 +98,7 @@ LVBlockStudio/
 ```
 - `icon` 见 3.5；`label` 默认取节点库中文/英文名，标签自动居中显示在瓦片下方。
 - 端口名由 icon 固定（可用 `LVBlocks.getPorts(item)` 或 3.5 表查询）。
+- **任意节点**：`"icon":"generic"` + `"ports":[["端口名","left"|"right",比例],…]` + `"glyph":"ƒ"` 可画任意子 VI / 函数节点（端口名可为中文）；`"label"` 支持 `\n` 多行，画在节点下方；`w/h` 默认 30×30，可指定 `46×30` 画成子 VI 盒子；`labelBelow:false` 时标签画在框内。
 
 **structure（结构框）**
 ```json
@@ -102,7 +108,8 @@ LVBlockStudio/
 - `subtype`: `for` / `while` / `case` / `event` / `sequence`
 - `selector`: Case/Event 顶部的选择器文字（如 `"True"`、`"\"Idle\", Default"`、`"菜单选择"`）
 - `comment`: 结构框左上内部注释（可选，画在 N 右边）
-- For/While 提供端口：`while` 的 `stop` 端口（右下红圆，可接布尔停止线）；For/While 内部元素照常按场景坐标放置，跨结构边框的连线自动产生隧道方块。
+- For/While 提供端口：`while` 的 `stop` 端口（右下红圆，可接布尔停止线）；内部元素照常按场景坐标放置，跨结构边框的连线自动产生隧道方块。
+- `sequence` 用米黄斜纹胶卷边框（LabVIEW Flat Sequence 外观）；`case/event` 用链状粗边框 + 顶部居中选择器标签（左右箭头）；`for/while` 用灰色粗边框 + 蓝色 N/i + 红色停止端子。
 
 **text（文字注释）**
 ```json
@@ -242,7 +249,43 @@ python tools/lvblocks.py --print-examples
 6. 命名规范：`表_00 信号总表` / `配置_*` / `实时_*` / `状态_*` / `控件引用`；全局变量用 `type:"global"`（读 `mode:"read"` / 写 `mode:"write"`）。
 7. 同一张模板图可代表多个模块；出图后在图外（HTML/文档）标注“本图代表的模块（VI 文件名）”即可（见 `改造后项目_程序框图` 的用法）。
 
-## 7. 当前边界
+---
+
+## 8. 把真实 VI 的 AIXML 转成本软件的场景
+
+`tools/aixml2scene.py` 把 `vi2aixml.py` 导出的 AIXML 框图转成场景 JSON，并自动生成坐标：
+
+```bash
+# 1) 真实 VI -> AIXML（pylabview 自带工具）
+PY="/c/Users/heiyashi/labview-mcp/bin/pylabview/python.exe"
+V2A="/c/Users/heiyashi/labview-mcp/bin/scripts/aixml-pylabview/vi2aixml.py"
+"$PY" "$V2A" "新型流体回路控制系统试验台.vi" shell.aixml.xml
+
+# 2) AIXML -> LVBlockStudio 场景（自动布局 + 中文 mojibake 还原）
+python tools/aixml2scene.py shell.aixml.xml examples/my_shell.json --title "试验台主界面"
+
+# 3) 出 PNG / SVG
+python tools/lvblocks.py examples/my_shell.json exports/my_shell.png --scale 2
+```
+
+**已实测例子**：`examples/05_流体试验台_AIXML.json`（55 个元素、35 条连线、2037×1028 画布）与 `exports/05_流体试验台_AIXML.png/.svg`。打开 `exports/05_流体试验台_AIXML_预览.html` 会直接在编辑器中预载该场景，可拖动、改标签、继续连线、再导出。
+
+**转换规则**
+
+| AIXML | 场景 JSON | 说明 |
+|---|---|---|
+| `Flat Sequence Frame` / `For Loop` / `While Loop` / `Case Structure` | `structure` | 子女按缩进归属；跨结构边框的线由隧道自动补小方块 |
+| `Constant` / `Control` / `Indicator` | `constant` / `terminal` | 中文 mojibake 按 GBK 还原；数组常量显示摘要、完整值存 `value`/`tip` |
+| `Node` / `Call` | `node`（`icon:"generic"` 或 `call_vi`） | 每个真实端子名变成 `ports` 端口；标签多行；无端口的 Call 用 VI 图标 |
+| `Node _name="Global Variable"` | `global` | `element` 为全局变量端子名，按输入/输出判断读/写 |
+| `Tunnel` | 信号别名 | 内外线直接连到真实节点，不单独画隧道元素 |
+
+**自动布局**：最长路径分层（左→右）+ 相邻节点重心排序 + 每列按邻居居中堆叠；列距 48、行距 16。坐标为自动生成，可在编辑器里随意拖动覆盖。
+
+**边界**：`vi2aixml.py` 对 `timeLoop`（Timed Loop）等节点导出不完整，流体主界面的主循环/事件结构不在本次 AIXML 内；转换结果忠实反映 AIXML 实际包含的部分（Flat Sequence 首帧 + 内嵌 For Loop + 前面板 9 个端子）。要让整张主循环也进入场景，需要更完整的 VI→AIXML 导出（后续可扩展 pylabview walker）。
+
+
+## 9. 当前边界
 
 - 这是**独立绘制的 LabVIEW 风格引擎**，不是 LabVIEW 本身；图标为 SVG 矢量近似（非 NI 原版位图），结构 chrome/线色/端子类型色/隧道/N-i 端子/选择器按 LabVIEW 2018 规范实现。
 - 不支持真实 LV 语义/编译/运行；不解析 `.vi`。

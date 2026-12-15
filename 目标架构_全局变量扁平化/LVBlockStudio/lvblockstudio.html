@@ -209,16 +209,22 @@ function undo(){ if(!undoStack.length) return; redoStack.push(snapshot()); scene
 function redo(){ if(!redoStack.length) return; undoStack.push(snapshot()); scene=JSON.parse(redoStack.pop()); sel=null; render(); renderInspector(); }
 
 /* ---------- geometry ---------- */
+function constText(it){ return String(it.display!==undefined?it.display:(it.value!==undefined?it.value:(it.label!==undefined?it.label:"0"))); }
+function nodeLabelLines(it){ if(it.type!=="node"||it.labelBelow===false) return []; return String(it.label||"").split("\n"); }
 function itemSize(it){
-  if(it.type==="node") return {w:30,h:30};
-  if(it.type==="constant"){ const w=it.w||Math.max(28,Math.round(String(it.value??"").length*8+16)); return {w:w,h:it.h||24}; }
+  if(it.type==="node") return {w:it.w||30,h:it.h||30};
+  if(it.type==="constant"){ const lines=constText(it).split("\n"); const maxc=Math.max.apply(null,lines.map(l=>l.length)); const w=it.w||Math.max(28,Math.round(maxc*8+16)); return {w:w,h:it.h||Math.max(24,lines.length*16+10)}; }
   if(it.type==="terminal"||it.type==="global"){ const w=it.w||Math.max(70,Math.round(String(it.label||"").length*13+46)); return {w:w,h:it.h||38}; }
   if(it.type==="structure") return {w:it.w||400,h:it.h||220};
   if(it.type==="text") return {w:it.w||Math.max(40,it.label.length*13),h:it.h||18};
   return {w:it.w||120,h:it.h||40};
 }
+function nodeDefs(it){
+  if(it && Array.isArray(it.ports) && it.ports.length) return it.ports;
+  return NODE_PORTS[it.icon]||[["in","left",0.5],["out","right",0.5]];
+}
 function defaultPortSide(it,port){
-  if(it.type==="node"){ const defs=NODE_PORTS[it.icon]||[["in","left",0.5],["out","right",0.5]]; const d=defs.find(p=>p[0]===port); return d?d[1]:"right"; }
+  if(it.type==="node"){ const defs=nodeDefs(it); const d=defs.find(p=>p[0]===port); return d?d[1]:"right"; }
   if(it.type==="structure"){ if(it.subtype==="while"&&port==="stop") return "right"; return "right"; }
   if(it.type==="terminal") return it.dir==="indicator" ? "left" : "right";
   if(it.type==="global") return it.mode==="write" ? "left" : "right";
@@ -231,7 +237,7 @@ function portPos(it,port){
     return {x:it.x+sz.w-14,y:it.y+sz.h-14,side:"left"};
   }
   if(it.type==="node"){
-    const defs=NODE_PORTS[it.icon]||[["in","left",0.5],["out","right",0.5]];
+    const defs=nodeDefs(it);
     const d=defs.find(p=>p[0]===port);
     if(d){
       const side=d[1],f=d[2];
@@ -251,7 +257,7 @@ function portPos(it,port){
 function getPorts(item){
   const it=typeof item==="string"?findItem(item):item; if(!it) return [];
   if(it.type==="node"){
-    const defs=NODE_PORTS[it.icon]||[["in","left",0.5],["out","right",0.5]];
+    const defs=nodeDefs(it);
     return defs.map(d=>{ const p=portPos(it,d[0]); return {name:d[0],side:d[1],x:p.x,y:p.y}; });
   }
   if(it.type==="structure"){
@@ -310,36 +316,40 @@ function truncLabel(str,maxW,size){
 function renderStructure(g,it){
   const w=it.w||400,h=it.h||220;
   const grp=mk("g",{"data-item":it.id,class:"item struct"},g);
-  mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"#ffffff",stroke:"#ffffff","stroke-width":0},grp);
-  const frame=mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"none",stroke:"#787878","stroke-width":1.6},grp);
-  // hit border
-  mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"none",stroke:"transparent","stroke-width":10,"pointer-events":"stroke"},grp);
   const sub=it.subtype||"for";
-  if(sub==="for"||sub==="while"){
-    // N top-left (For only)
-    if(sub==="for"){
-      mk("rect",{x:it.x+5,y:it.y+5,width:15,height:15,fill:"#0000FF"},grp);
-      elText(grp,it.x+12.5,it.y+13,"N",{size:9.5,weight:"700",fill:"#fff"});
-    }
-    // i bottom-left
-    mk("rect",{x:it.x+5,y:it.y+h-20,width:15,height:15,fill:"#0000FF"},grp);
-    elText(grp,it.x+12.5,it.y+h-12,"i",{size:9.5,weight:"700",fill:"#fff"});
-    if(sub==="while"){
-      mk("circle",{cx:it.x+w-14,cy:it.y+h-14,r:7,fill:"#ffffff",stroke:"#e00000","stroke-width":2},grp);
-      mk("rect",{x:it.x+w-17,cy:0,y:it.y+h-17,width:6,height:6,fill:"#e00000"},grp);
-    }
+  mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"#ffffff",stroke:"#ffffff","stroke-width":0},grp);
+  if(sub==="sequence"){
+    // LabVIEW flat-sequence chrome: thin gray outer line + beige diagonal-striped band + inner line
+    mk("rect",{x:it.x-2,y:it.y-2,width:w+4,height:h+4,rx:1,fill:"none",stroke:"#6b7280","stroke-width":1.3},grp);
+    mk("rect",{x:it.x+4,y:it.y+4,width:Math.max(1,w-8),height:Math.max(1,h-8),rx:0,fill:"none",stroke:"url(#seqHatch)","stroke-width":8},grp);
+    mk("rect",{x:it.x+8,y:it.y+8,width:Math.max(1,w-16),height:Math.max(1,h-16),rx:0,fill:"none",stroke:"#6b7280","stroke-width":1.3},grp);
   } else if(sub==="case"||sub==="event"){
-    // page stack tabs top right
-    for(let i=2;i>=1;i--) mk("path",{d:`M ${it.x+w-18-i*7} ${it.y-4-i*2} h 12 v 7 h -12`,fill:"#fff",stroke:"#787878","stroke-width":1},grp);
+    // LabVIEW case chrome: chain-pattern thick border + centered selector label with arrows
+    mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"none",stroke:"url(#caseChain)","stroke-width":6},grp);
+    mk("rect",{x:it.x+3,y:it.y+3,width:Math.max(1,w-6),height:Math.max(1,h-6),rx:1,fill:"none",stroke:"#6b7280","stroke-width":1.1},grp);
     const sel=it.selector || (sub==="event" ? "事件分支" : "True");
-    const tw=Math.max(46,String(sel).length*8.2+22);
-    const lx=it.x+8, ly=it.y-9;
-    mk("rect",{x:lx,y:ly,width:tw,height:18,rx:1.5,fill:"#D8F8F8",stroke:"#5b7db1","stroke-width":1},grp);
-    mk("path",{d:`M ${lx+tw-13} ${ly+6} l 3.5 5 l 3.5 -5`,fill:"none",stroke:"#334155","stroke-width":1.2},grp);
-    elText(grp,lx+tw/2-5,ly+9.5,truncLabel(String(sel),tw-24,10.5),{size:10.5,weight:"600"});
-  } else if(sub==="sequence"){
-    mk("rect",{x:it.x-3,y:it.y-3,width:w+6,height:h+6,rx:2,fill:"none",stroke:"#787878","stroke-width":1},grp);
+    const tw=Math.max(54,String(sel).length*8.2+36);
+    const lx=it.x+(w-tw)/2, ly=it.y+4;
+    mk("rect",{x:lx,y:ly,width:tw,height:18,rx:1.5,fill:"#ffffff",stroke:"#5b7db1","stroke-width":1},grp);
+    elText(grp,lx+tw/2,ly+9.5,truncLabel(String(sel),tw-28,10.5),{size:10.5,weight:"600"});
+    mk("path",{d:`M ${lx+7} ${ly+6} l 4 6 l 4 -6`,fill:"none",stroke:"#334155","stroke-width":1.1},grp);
+    mk("path",{d:`M ${lx+tw-15} ${ly+6} l 4 6 l 4 -6`,fill:"none",stroke:"#334155","stroke-width":1.1},grp);
+  } else {
+    mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"none",stroke:"#6b7280","stroke-width":2.6},grp);
+    if(sub==="for"||sub==="while"){
+      if(sub==="for"){
+        mk("rect",{x:it.x+5,y:it.y+5,width:15,height:15,fill:"#0000FF"},grp);
+        elText(grp,it.x+12.5,it.y+13,"N",{size:9.5,weight:"700",fill:"#fff"});
+      }
+      mk("rect",{x:it.x+5,y:it.y+h-20,width:15,height:15,fill:"#0000FF"},grp);
+      elText(grp,it.x+12.5,it.y+h-12,"i",{size:9.5,weight:"700",fill:"#fff"});
+      if(sub==="while"){
+        mk("circle",{cx:it.x+w-14,cy:it.y+h-14,r:7,fill:"#ffffff",stroke:"#e00000","stroke-width":2},grp);
+        mk("rect",{x:it.x+w-17,y:it.y+h-17,width:6,height:6,fill:"#e00000"},grp);
+      }
+    }
   }
+  mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"none",stroke:"transparent","stroke-width":10,"pointer-events":"stroke"},grp);
   if(it.comment){
     elText(grp,it.x+28,it.y+16,String(it.comment),{anchor:"start",size:11,fill:"#475569"});
   }
@@ -349,18 +359,28 @@ function renderStructure(g,it){
   return grp;
 }
 function renderNode(g,it){
-  const icon=it.icon||"call_vi"; const label=it.label!==undefined?it.label:(NODE_LIB[icon]||icon);
+  const icon=it.icon||"call_vi";
+  const label=it.label!==undefined?it.label:(icon==="generic"?"":(NODE_LIB[icon]||icon));
+  const w=it.w||30,h=it.h||30;
   const grp=mk("g",{"data-item":it.id,class:"item node"},g);
   const x=it.x,y=it.y;
-  mk("rect",{x:x,y:y,width:30,height:30,rx:1.5,fill:"#FFFBD6",stroke:"#4b5563","stroke-width":1.1},grp);
+  mk("rect",{x:x,y:y,width:w,height:h,rx:1.5,fill:it.fill||"#FFFBD6",stroke:"#4b5563","stroke-width":1.1},grp);
   const inner=mk("g",{transform:`translate(${x},${y})`},grp);
-  inner.innerHTML=glyph(icon);
-  if(label){
-    const t=elText(grp,x+15,y+42,String(label),{size:11.2,fill:"#111827"});
-    if(String(label).length>14) t.setAttribute("font-size","10");
+  if(icon==="generic" || Array.isArray(it.ports)){
+    elText(inner,w/2,h/2+0.5,String(it.glyph!==undefined?it.glyph:"ƒ"),{size:it.gsize||15,weight:"700",fill:it.gcolor||"#1f2937"});
+  } else {
+    inner.innerHTML=glyph(icon);
+  }
+  if(it.labelBelow===false){
+    if(label) elText(grp,x+w/2,y+h/2+0.5,String(label),{size:it.lsize||10.5,weight:"600",fill:"#111827"});
+  } else if(label){
+    const lines=String(label).split("\n");
+    lines.forEach((ln,i)=>{
+      elText(grp,x+w/2,y+h+12+i*14,String(ln),{size:(String(ln).length>14?10.2:11.2),fill:"#111827"});
+    });
   }
   if(sel&&sel.kind==="item"&&sel.id===it.id){
-    mk("rect",{x:x-4,y:y-4,width:38,height:38,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
+    mk("rect",{x:x-4,y:y-4,width:w+8,height:h+8,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
   }
   return grp;
 }
@@ -385,8 +405,10 @@ function renderConstant(g,it){
   const sz=itemSize(it),dt=DTX(it.dtype);
   const grp=mk("g",{"data-item":it.id,class:"item constant"},g);
   mk("rect",{x:it.x,y:it.y,width:sz.w,height:sz.h,rx:1.5,fill:"#ffffff",stroke:dt.color,"stroke-width":1.5},grp);
-  const txt=String(it.value!==undefined?it.value:(it.label!==undefined?it.label:"0"));
-  elText(grp,it.x+sz.w/2,it.y+sz.h/2+0.5,txt,{size:11.5,weight:"600",fill:dt.color});
+  const lines=constText(it).split("\n"), lh=16;
+  const y0=it.y+sz.h/2+0.5-(lines.length-1)*lh/2;
+  lines.forEach((ln,i)=>elText(grp,it.x+sz.w/2,y0+i*lh,ln,{size:it.fs||11.5,weight:"600",fill:dt.color}));
+  if(it.tip) { const tt=mk("title",{},grp); tt.textContent=String(it.tip); }
   if(sel&&sel.kind==="item"&&sel.id===it.id) mk("rect",{x:it.x-4,y:it.y-4,width:sz.w+8,height:sz.h+8,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
   return grp;
 }
@@ -462,6 +484,8 @@ function render(){
   svg.setAttribute("width",Math.round(W*zoom)); svg.setAttribute("height",Math.round(H*zoom));
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
   const bg=mk("g",{id:"layer-bg"},svg); mk("rect",{x:0,y:0,width:W,height:H,fill:"#ffffff"},bg);
+  const defs=mk("defs",{},svg);
+  defs.innerHTML='<pattern id="seqHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f3eedc"/><rect width="4.5" height="9" fill="#b8b29b"/></pattern><pattern id="caseChain" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#ffffff"/><circle cx="3" cy="3" r="1.7" fill="#40474f"/></pattern>';
   const lg=mk("g",{id:"layer-struct"},svg);
   const lw=mk("g",{id:"layer-wires"},svg);
   const lt=mk("g",{id:"layer-tunnels"},svg);

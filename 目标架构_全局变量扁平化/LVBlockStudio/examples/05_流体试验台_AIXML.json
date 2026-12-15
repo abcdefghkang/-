@@ -1,0 +1,1319 @@
+{
+ "version": "1.0",
+ "title": "新型流体回路控制系统试验台.vi",
+ "width": 2037,
+ "height": 1028,
+ "items": [
+  {
+   "id": "title",
+   "type": "text",
+   "label": "新型流体回路控制系统试验台.vi · 程序框图（AIXML 解析 → LVBlockStudio）",
+   "x": 26,
+   "y": 12,
+   "size": 13.5,
+   "color": "#1864ab"
+  },
+  {
+   "id": "t1",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "波形图标",
+   "dtype": "array_dbl",
+   "x": 1689,
+   "y": 46,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "t2",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "波形图标 2",
+   "dtype": "dbl",
+   "x": 1689,
+   "y": 98,
+   "w": 122,
+   "h": 38
+  },
+  {
+   "id": "t3",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "波形图标 3",
+   "dtype": "dbl",
+   "x": 1689,
+   "y": 150,
+   "w": 122,
+   "h": 38
+  },
+  {
+   "id": "t4",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "波形图标 4",
+   "dtype": "dbl",
+   "x": 1689,
+   "y": 202,
+   "w": 122,
+   "h": 38
+  },
+  {
+   "id": "t5",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "波形图标 5",
+   "dtype": "dbl",
+   "x": 1689,
+   "y": 254,
+   "w": 122,
+   "h": 38
+  },
+  {
+   "id": "t6",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "实时/回放状态",
+   "dtype": "bool",
+   "x": 1861,
+   "y": 46,
+   "w": 141,
+   "h": 38
+  },
+  {
+   "id": "t7",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "系统已运行时间",
+   "dtype": "string",
+   "x": 1861,
+   "y": 98,
+   "w": 146,
+   "h": 38
+  },
+  {
+   "id": "t8",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "系统实时时间",
+   "dtype": "string",
+   "x": 1861,
+   "y": 150,
+   "w": 134,
+   "h": 38
+  },
+  {
+   "id": "t9",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "存盘状态",
+   "dtype": "bool",
+   "x": 1861,
+   "y": 202,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "f1",
+   "type": "structure",
+   "subtype": "sequence",
+   "x": 30,
+   "y": 46,
+   "w": 1605,
+   "h": 926
+  },
+  {
+   "id": "c1",
+   "type": "constant",
+   "dtype": "string",
+   "value": "%Y-%m-%d-%H-%M-%S",
+   "display": "%Y-%m-%d-%H-%M-%S",
+   "label": "时间格式字符串(%c)",
+   "x": 50,
+   "y": 64,
+   "w": 154,
+   "h": 24
+  },
+  {
+   "id": "t10",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "初始时间",
+   "dtype": "string",
+   "x": 532,
+   "y": 184,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "c2",
+   "type": "constant",
+   "dtype": "dbl",
+   "value": "",
+   "display": "—",
+   "label": "y",
+   "x": 108,
+   "y": 172,
+   "w": 39,
+   "h": 24
+  },
+  {
+   "id": "c3",
+   "type": "constant",
+   "dtype": "ref",
+   "value": "[]",
+   "display": "[]",
+   "label": "数组",
+   "x": 106,
+   "y": 552,
+   "w": 41,
+   "h": 24
+  },
+  {
+   "id": "t11",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "波形图标数组",
+   "dtype": "ref",
+   "x": 520,
+   "y": 488,
+   "w": 134,
+   "h": 38
+  },
+  {
+   "id": "c4",
+   "type": "constant",
+   "dtype": "array_string",
+   "value": "[数据存盘,报警设定,数据回放,信号校准与计量,截图,波形图表]",
+   "display": "[数据存盘 …共6项]",
+   "label": "项标识符",
+   "x": 262,
+   "y": 483,
+   "w": 145,
+   "h": 24,
+   "tip": "项标识符 = [数据存盘,报警设定,数据回放,信号校准与计量,截图,波形图表]"
+  },
+  {
+   "id": "c5",
+   "type": "constant",
+   "dtype": "string",
+   "value": "数据存盘",
+   "display": "数据存盘",
+   "label": "菜单标识符",
+   "x": 548,
+   "y": 368,
+   "w": 78,
+   "h": 24
+  },
+  {
+   "id": "c6",
+   "type": "constant",
+   "dtype": "array_string",
+   "value": "[数据存盘_打开文件管理界面,数据存盘_打开存盘文件位置,数据存盘_开始存盘,数据存盘_结束存盘]",
+   "display": "[数据存盘_打开文件管理界 …共4项]",
+   "label": "项标识符",
+   "x": 465,
+   "y": 408,
+   "w": 243,
+   "h": 24,
+   "tip": "项标识符 = [数据存盘_打开文件管理界面,数据存盘_打开存盘文件位置,数据存盘_开始存盘,数据存盘_结束存盘]"
+  },
+  {
+   "id": "c7",
+   "type": "constant",
+   "dtype": "array_string",
+   "value": "[打开文件管理界面,打开存盘文件位置,开始存盘,结束存盘]",
+   "display": "[打开文件管理界面 …共4项]",
+   "label": "项名称",
+   "x": 488,
+   "y": 448,
+   "w": 197,
+   "h": 24,
+   "tip": "项名称 = [打开文件管理界面,打开存盘文件位置,开始存盘,结束存盘]"
+  },
+  {
+   "id": "c8",
+   "type": "constant",
+   "dtype": "string",
+   "value": "截图",
+   "display": "截图",
+   "label": "菜单标识符",
+   "x": 867,
+   "y": 233,
+   "w": 52,
+   "h": 24
+  },
+  {
+   "id": "c9",
+   "type": "constant",
+   "dtype": "array_string",
+   "value": "[截图_打开截图文件位置,截图_截一张图]",
+   "display": "[截图_打开截图文件位置, 截图_截一张图]",
+   "label": "项标识符",
+   "x": 756,
+   "y": 273,
+   "w": 274,
+   "h": 24
+  },
+  {
+   "id": "c10",
+   "type": "constant",
+   "dtype": "array_string",
+   "value": "[打开截图文件位置,截一张图]",
+   "display": "[打开截图文件位置, 截一张图]",
+   "label": "项名称",
+   "x": 790,
+   "y": 313,
+   "w": 207,
+   "h": 24
+  },
+  {
+   "id": "c11",
+   "type": "constant",
+   "dtype": "string",
+   "value": "数据回放",
+   "display": "数据回放",
+   "label": "菜单标识符",
+   "x": 1228,
+   "y": 147,
+   "w": 78,
+   "h": 24
+  },
+  {
+   "id": "c12",
+   "type": "constant",
+   "dtype": "array_string",
+   "value": "[数据回放_打开数据回放设定界面,数据回放_启用数据回放模式,数据回放_恢复至在线模式]",
+   "display": "[数据回放_打开数据回放设定界面, 数据回放_启用数据回…]",
+   "label": "项标识符",
+   "x": 1078,
+   "y": 187,
+   "w": 378,
+   "h": 24,
+   "tip": "项标识符 = [数据回放_打开数据回放设定界面,数据回放_启用数据回放模式,数据回放_恢复至在线模式]"
+  },
+  {
+   "id": "c13",
+   "type": "constant",
+   "dtype": "array_string",
+   "value": "[打开数据回放设定界面,启用数据回放模式,恢复至在线模式]",
+   "display": "[打开数据回放设定界面, 启用数据回放模式, 恢复至在线…]",
+   "label": "项名称",
+   "x": 1080,
+   "y": 227,
+   "w": 374,
+   "h": 24,
+   "tip": "项名称 = [打开数据回放设定界面,启用数据回放模式,恢复至在线模式]"
+  },
+  {
+   "id": "c14",
+   "type": "constant",
+   "dtype": "string",
+   "value": "是否储存回访数据",
+   "display": "是否储存回访数据",
+   "label": "消息",
+   "x": 62,
+   "y": 660,
+   "w": 130,
+   "h": 24
+  },
+  {
+   "id": "c15",
+   "type": "constant",
+   "dtype": "string",
+   "value": "是",
+   "display": "是",
+   "label": "T按钮名称（“确定”）",
+   "x": 108,
+   "y": 700,
+   "w": 39,
+   "h": 24
+  },
+  {
+   "id": "c16",
+   "type": "constant",
+   "dtype": "string",
+   "value": "否",
+   "display": "否",
+   "label": "F按钮名称（“取消”）",
+   "x": 108,
+   "y": 740,
+   "w": 39,
+   "h": 24
+  },
+  {
+   "id": "c17",
+   "type": "constant",
+   "dtype": "bool",
+   "value": "false",
+   "display": "false",
+   "label": "实时模式/回放模式",
+   "x": 95,
+   "y": 862,
+   "w": 64,
+   "h": 24
+  },
+  {
+   "id": "n1",
+   "type": "node",
+   "icon": "generic",
+   "label": "Format Date/Time String",
+   "glyph": "⇄",
+   "gsize": 15,
+   "x": 260,
+   "y": 279,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "time format string (%c)",
+     "left",
+     0.5
+    ],
+    [
+     "date/time string",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n2",
+   "type": "node",
+   "icon": "generic",
+   "label": "Get Date/Time In Seconds",
+   "glyph": "◷",
+   "gsize": 16,
+   "x": 50,
+   "y": 104,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "seconds since 1Jan1904",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n3",
+   "type": "node",
+   "icon": "generic",
+   "label": "Subtract",
+   "glyph": "−",
+   "gsize": 17,
+   "x": 306,
+   "y": 347,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "y",
+     "left",
+     0.3333
+    ],
+    [
+     "x",
+     "left",
+     0.6667
+    ],
+    [
+     "x-y",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n4",
+   "type": "node",
+   "icon": "generic",
+   "label": "波形图标",
+   "glyph": "▣",
+   "gsize": 13,
+   "x": 102,
+   "y": 212,
+   "w": 30,
+   "h": 30,
+   "fill": "#E8F4FF",
+   "gcolor": "#1d4ed8",
+   "ports": [
+    [
+     "波形图标",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n5",
+   "type": "node",
+   "icon": "generic",
+   "label": "波形图标 2",
+   "glyph": "▣",
+   "gsize": 13,
+   "x": 96,
+   "y": 280,
+   "w": 30,
+   "h": 30,
+   "fill": "#E8F4FF",
+   "gcolor": "#1d4ed8",
+   "ports": [
+    [
+     "波形图标 2",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n6",
+   "type": "node",
+   "icon": "generic",
+   "label": "波形图标 3",
+   "glyph": "▣",
+   "gsize": 13,
+   "x": 96,
+   "y": 348,
+   "w": 30,
+   "h": 30,
+   "fill": "#E8F4FF",
+   "gcolor": "#1d4ed8",
+   "ports": [
+    [
+     "波形图标 3",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n7",
+   "type": "node",
+   "icon": "generic",
+   "label": "波形图标 4",
+   "glyph": "▣",
+   "gsize": 13,
+   "x": 96,
+   "y": 416,
+   "w": 30,
+   "h": 30,
+   "fill": "#E8F4FF",
+   "gcolor": "#1d4ed8",
+   "ports": [
+    [
+     "波形图标 4",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n8",
+   "type": "node",
+   "icon": "generic",
+   "label": "波形图标 5",
+   "glyph": "▣",
+   "gsize": 13,
+   "x": 96,
+   "y": 484,
+   "w": 30,
+   "h": 30,
+   "fill": "#E8F4FF",
+   "gcolor": "#1d4ed8",
+   "ports": [
+    [
+     "波形图标 5",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n9",
+   "type": "node",
+   "icon": "generic",
+   "label": "Insert Into Array",
+   "glyph": "⊞",
+   "gsize": 15,
+   "x": 279,
+   "y": 415,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "array",
+     "left",
+     0.1429
+    ],
+    [
+     "index (col)",
+     "left",
+     0.2857
+    ],
+    [
+     "new element/subarray",
+     "left",
+     0.4286
+    ],
+    [
+     "new element/subarray #2",
+     "left",
+     0.5714
+    ],
+    [
+     "new element/subarray #3",
+     "left",
+     0.7143
+    ],
+    [
+     "new element/subarray #4",
+     "left",
+     0.8571
+    ],
+    [
+     "output array",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "f2",
+   "type": "structure",
+   "subtype": "for",
+   "x": 478,
+   "y": 238,
+   "w": 216,
+   "h": 114,
+   "comment": ""
+  },
+  {
+   "id": "c18",
+   "type": "constant",
+   "dtype": "dbl",
+   "value": "1",
+   "display": "1",
+   "label": "X标尺.偏移量与缩放系数:缩放系数",
+   "x": 502,
+   "y": 285,
+   "w": 34,
+   "h": 24
+  },
+  {
+   "id": "n10",
+   "type": "node",
+   "icon": "generic",
+   "label": "Property Node\nOffset",
+   "glyph": "⚙",
+   "gsize": 15,
+   "x": 584,
+   "y": 264,
+   "w": 30,
+   "h": 30,
+   "fill": "#FFF4E6",
+   "gcolor": "#b45309",
+   "ports": [
+    [
+     "reference",
+     "left",
+     0.25
+    ],
+    [
+     "X Scale.Offset and Multiplier:Offset",
+     "left",
+     0.5
+    ],
+    [
+     "X Scale.Offset and Multiplier:Multiplier",
+     "left",
+     0.75
+    ]
+   ]
+  },
+  {
+   "id": "n11",
+   "type": "node",
+   "icon": "call_vi",
+   "label": "初始配置文件读取.vi",
+   "x": 70,
+   "y": 902,
+   "w": 46,
+   "h": 30
+  },
+  {
+   "id": "n12",
+   "type": "node",
+   "icon": "generic",
+   "label": "Invoke Node\nInsert VI",
+   "glyph": "▶",
+   "gsize": 15,
+   "x": 297,
+   "y": 659,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "VI Ref",
+     "left",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n13",
+   "type": "node",
+   "icon": "generic",
+   "label": "Static VI Reference\n试验测控界面.vi",
+   "glyph": "VI",
+   "gsize": 10,
+   "x": 65,
+   "y": 780,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "value",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n14",
+   "type": "node",
+   "icon": "generic",
+   "label": "Current VI's Menubar",
+   "glyph": "≡",
+   "gsize": 16,
+   "x": 63,
+   "y": 592,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "menu reference",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n15",
+   "type": "node",
+   "icon": "generic",
+   "label": "Delete Menu Items",
+   "glyph": "⌫",
+   "gsize": 14,
+   "x": 279,
+   "y": 523,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "menu reference",
+     "left",
+     0.5
+    ],
+    [
+     "menu reference out",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n16",
+   "type": "node",
+   "icon": "generic",
+   "label": "Insert Menu Items",
+   "glyph": "⊞",
+   "gsize": 15,
+   "x": 531,
+   "y": 542,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "item tags",
+     "left",
+     0.3333
+    ],
+    [
+     "menu reference",
+     "left",
+     0.6667
+    ],
+    [
+     "menu reference out",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n17",
+   "type": "node",
+   "icon": "generic",
+   "label": "Insert Menu Items",
+   "glyph": "⊞",
+   "gsize": 15,
+   "x": 838,
+   "y": 353,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "menu tag",
+     "left",
+     0.2
+    ],
+    [
+     "item tags",
+     "left",
+     0.4
+    ],
+    [
+     "item names",
+     "left",
+     0.6
+    ],
+    [
+     "menu reference",
+     "left",
+     0.8
+    ],
+    [
+     "menu reference out",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n18",
+   "type": "node",
+   "icon": "generic",
+   "label": "Insert Menu Items",
+   "glyph": "⊞",
+   "gsize": 15,
+   "x": 1212,
+   "y": 267,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "menu tag",
+     "left",
+     0.2
+    ],
+    [
+     "item tags",
+     "left",
+     0.4
+    ],
+    [
+     "item names",
+     "left",
+     0.6
+    ],
+    [
+     "menu reference",
+     "left",
+     0.8
+    ],
+    [
+     "menu reference out",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "n19",
+   "type": "node",
+   "icon": "generic",
+   "label": "Insert Menu Items",
+   "glyph": "⊞",
+   "gsize": 15,
+   "x": 1504,
+   "y": 196,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "menu tag",
+     "left",
+     0.2
+    ],
+    [
+     "item tags",
+     "left",
+     0.4
+    ],
+    [
+     "item names",
+     "left",
+     0.6
+    ],
+    [
+     "menu reference",
+     "left",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "n20",
+   "type": "node",
+   "icon": "generic",
+   "label": "Two Button Dialog",
+   "glyph": "?",
+   "gsize": 16,
+   "x": 279,
+   "y": 591,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "F button name (\"Cancel\")",
+     "left",
+     0.25
+    ],
+    [
+     "T button name (\"OK\")",
+     "left",
+     0.5
+    ],
+    [
+     "message",
+     "left",
+     0.75
+    ],
+    [
+     "T button?",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "g1",
+   "type": "global",
+   "mode": "write",
+   "label": "是否储存回访数据",
+   "dtype": "bool",
+   "x": 508,
+   "y": 610,
+   "w": 158,
+   "h": 42
+  },
+  {
+   "id": "g2",
+   "type": "global",
+   "mode": "write",
+   "label": "实时模式/回放模式",
+   "dtype": "bool",
+   "x": 252,
+   "y": 741,
+   "w": 165,
+   "h": 42
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "label": "AIXML 源：新型流体回路控制系统试验台.vi（vi2aixml 导出：Flat Sequence Frame 首帧 + 内嵌 For Loop；主循环 timeLoop 未被导出）。分层布局自动生成坐标。",
+   "x": 26,
+   "y": 1002,
+   "size": 11.5,
+   "color": "#64748b"
+  }
+ ],
+ "wires": [
+  {
+   "from": [
+    "n1",
+    "date/time string"
+   ],
+   "to": [
+    "t10",
+    "value"
+   ],
+   "dtype": "string"
+  },
+  {
+   "from": [
+    "n9",
+    "output array"
+   ],
+   "to": [
+    "t11",
+    "value"
+   ],
+   "dtype": "ref"
+  },
+  {
+   "from": [
+    "c1",
+    "value"
+   ],
+   "to": [
+    "n1",
+    "time format string (%c)"
+   ],
+   "dtype": "string"
+  },
+  {
+   "from": [
+    "c2",
+    "value"
+   ],
+   "to": [
+    "n3",
+    "y"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "n2",
+    "seconds since 1Jan1904"
+   ],
+   "to": [
+    "n3",
+    "x"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "c3",
+    "value"
+   ],
+   "to": [
+    "n9",
+    "array"
+   ],
+   "dtype": "ref"
+  },
+  {
+   "from": [
+    "n4",
+    "波形图标"
+   ],
+   "to": [
+    "n9",
+    "index (col)"
+   ],
+   "dtype": "ref"
+  },
+  {
+   "from": [
+    "n5",
+    "波形图标 2"
+   ],
+   "to": [
+    "n9",
+    "new element/subarray"
+   ],
+   "dtype": "ref"
+  },
+  {
+   "from": [
+    "n6",
+    "波形图标 3"
+   ],
+   "to": [
+    "n9",
+    "new element/subarray #2"
+   ],
+   "dtype": "ref"
+  },
+  {
+   "from": [
+    "n7",
+    "波形图标 4"
+   ],
+   "to": [
+    "n9",
+    "new element/subarray #3"
+   ],
+   "dtype": "ref"
+  },
+  {
+   "from": [
+    "n8",
+    "波形图标 5"
+   ],
+   "to": [
+    "n9",
+    "new element/subarray #4"
+   ],
+   "dtype": "ref"
+  },
+  {
+   "from": [
+    "n9",
+    "output array"
+   ],
+   "to": [
+    "n10",
+    "reference"
+   ],
+   "dtype": "ref"
+  },
+  {
+   "from": [
+    "n3",
+    "x-y"
+   ],
+   "to": [
+    "n10",
+    "X Scale.Offset and Multiplier:Offset"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "c18",
+    "value"
+   ],
+   "to": [
+    "n10",
+    "X Scale.Offset and Multiplier:Multiplier"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "n13",
+    "value"
+   ],
+   "to": [
+    "n12",
+    "VI Ref"
+   ],
+   "dtype": "ref_vi"
+  },
+  {
+   "from": [
+    "n14",
+    "menu reference"
+   ],
+   "to": [
+    "n15",
+    "menu reference"
+   ],
+   "dtype": "ref"
+  },
+  {
+   "from": [
+    "c4",
+    "value"
+   ],
+   "to": [
+    "n16",
+    "item tags"
+   ],
+   "dtype": "array_string"
+  },
+  {
+   "from": [
+    "n15",
+    "menu reference out"
+   ],
+   "to": [
+    "n16",
+    "menu reference"
+   ],
+   "dtype": "ref"
+  },
+  {
+   "from": [
+    "c5",
+    "value"
+   ],
+   "to": [
+    "n17",
+    "menu tag"
+   ],
+   "dtype": "string"
+  },
+  {
+   "from": [
+    "c6",
+    "value"
+   ],
+   "to": [
+    "n17",
+    "item tags"
+   ],
+   "dtype": "array_string"
+  },
+  {
+   "from": [
+    "c7",
+    "value"
+   ],
+   "to": [
+    "n17",
+    "item names"
+   ],
+   "dtype": "array_string"
+  },
+  {
+   "from": [
+    "n16",
+    "menu reference out"
+   ],
+   "to": [
+    "n17",
+    "menu reference"
+   ],
+   "dtype": "ref"
+  },
+  {
+   "from": [
+    "c8",
+    "value"
+   ],
+   "to": [
+    "n18",
+    "menu tag"
+   ],
+   "dtype": "string"
+  },
+  {
+   "from": [
+    "c9",
+    "value"
+   ],
+   "to": [
+    "n18",
+    "item tags"
+   ],
+   "dtype": "array_string"
+  },
+  {
+   "from": [
+    "c10",
+    "value"
+   ],
+   "to": [
+    "n18",
+    "item names"
+   ],
+   "dtype": "array_string"
+  },
+  {
+   "from": [
+    "n17",
+    "menu reference out"
+   ],
+   "to": [
+    "n18",
+    "menu reference"
+   ],
+   "dtype": "ref"
+  },
+  {
+   "from": [
+    "c11",
+    "value"
+   ],
+   "to": [
+    "n19",
+    "menu tag"
+   ],
+   "dtype": "string"
+  },
+  {
+   "from": [
+    "c12",
+    "value"
+   ],
+   "to": [
+    "n19",
+    "item tags"
+   ],
+   "dtype": "array_string"
+  },
+  {
+   "from": [
+    "c13",
+    "value"
+   ],
+   "to": [
+    "n19",
+    "item names"
+   ],
+   "dtype": "array_string"
+  },
+  {
+   "from": [
+    "n18",
+    "menu reference out"
+   ],
+   "to": [
+    "n19",
+    "menu reference"
+   ],
+   "dtype": "ref"
+  },
+  {
+   "from": [
+    "c16",
+    "value"
+   ],
+   "to": [
+    "n20",
+    "F button name (\"Cancel\")"
+   ],
+   "dtype": "string"
+  },
+  {
+   "from": [
+    "c15",
+    "value"
+   ],
+   "to": [
+    "n20",
+    "T button name (\"OK\")"
+   ],
+   "dtype": "string"
+  },
+  {
+   "from": [
+    "c14",
+    "value"
+   ],
+   "to": [
+    "n20",
+    "message"
+   ],
+   "dtype": "string"
+  },
+  {
+   "from": [
+    "n20",
+    "T button?"
+   ],
+   "to": [
+    "g1",
+    "value"
+   ],
+   "dtype": "bool"
+  },
+  {
+   "from": [
+    "c17",
+    "value"
+   ],
+   "to": [
+    "g2",
+    "value"
+   ],
+   "dtype": "bool"
+  }
+ ]
+}
