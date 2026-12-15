@@ -1,0 +1,23 @@
+<VI _name="AccessClose.vi" description="">
+  <Control _name="error in" type="cluster{bool.status,int32.code,string.source}" uid="664" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:664.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="732" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:911.value" />
+  <Control _name="AccessData" type="cluster{string.SQL query,array{variant.Value}.∂¡0––,string.table,variant.Write data,ref{DataLog}{uint32{Connection}.Connection}.Access,int32.N,array{variant.Value}.∂¡N¡–}" uid="793" uid_parent="root" value="[,[],,,,0,[]]" conIdx="11" connection="recommended" outputs="value:793.value" />
+  <Indicator _name="AccessData out" type="cluster{string.SQL query,array{variant.Value}.∂¡0––,string.table,variant.Write data,ref{DataLog}{uint32{Connection}.Connection}.Access,int32.N,array{variant.Value}.∂¡N¡–}" uid="925" uid_parent="root" value="[,[],,,,0,[]]" conIdx="3" connection="recommended" inputs="value:650.value" />
+  <Structure _name="Case Structure" uid="590" uid_parent="root" selectin="664.value">
+    <Tunnel _id="In1" uid="554" uid_parent="590" inputs="value:793.value" />
+    <CaseFrame selector="No Error" uid="809" uid_parent="590" selectout="809.value">
+      <Tunnel _id="Out1" uid="903" uid_parent="809" inputs="value:49.error out" />
+      <Tunnel _id="In1" uid="546" uid_parent="809" outputs="value:546.value" />
+      <Tunnel _id="Out2" uid="642" uid_parent="809" inputs="value:546.value" />
+      <Call uid="49" uid_parent="809" target="NI_Database_API.lvlib:DB Tools Close Connection.vi" inputs="error in (no error):809.value,connection reference:1199." outputs="error out:49.error out" />
+      <Node _name="Unbundle By Name" uid="1199" uid_parent="809" fields="" outputs=":1199." inputs="input cluster:546.value" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="803" uid_parent="590" selectout="803.value">
+      <Tunnel _id="Out1" uid="907" uid_parent="803" inputs="value:803.value" />
+      <Tunnel _id="In1" uid="550" uid_parent="803" outputs="value:550.value" />
+      <Tunnel _id="Out2" uid="646" uid_parent="803" inputs="value:550.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="911" uid_parent="590" outputs="value:911.value" />
+    <Tunnel _id="Out2" uid="650" uid_parent="590" outputs="value:650.value" />
+  </Structure>
+</VI>

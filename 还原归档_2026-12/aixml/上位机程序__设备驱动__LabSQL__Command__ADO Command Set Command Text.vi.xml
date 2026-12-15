@@ -1,0 +1,11 @@
+<VI _name="ADO Command Set Command Text.vi" description="">
+  <Control _name="ADODB._Command In" type="ref{ActiveX}" uid="14" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:14.value" />
+  <Indicator _name="ADODB._Command Out" type="ref{ActiveX}" uid="22" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:178.reference out" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="6" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:6.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="11" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:178.error out" />
+  <Constant _name="Prepared" type="bool" uid="133" uid_parent="root" value="false" outputs="value:133.value" />
+  <Constant _name="CommandType" type="int32" uid="148" uid_parent="root" value="1" outputs="value:148.value" />
+  <Control _name="CommandText" type="string" uid="73" uid_parent="root" value="" conIdx="10" connection="recommended" outputs="value:73.value" />
+  <Constant _name="CommandTimeout" type="int32" uid="166" uid_parent="root" value="0" outputs="value:166.value" />
+  <Node _name="Property Node" uid="178" uid_parent="root" fields="write+Prepared,write+CommandType,write+CommandText,write+CommandTimeout" type="{ActiveX}" inputs="reference:14.value,error in (no error):6.value,Prepared:133.value,CommandType:148.value,CommandText:73.value,CommandTimeout:166.value" outputs="reference out:178.reference out,error out:178.error out" />
+</VI>

@@ -1,0 +1,26 @@
+<VI _name="Init_CTL_DI&amp;DOtable.vi" description="">
+  <Constant _name="¡– ◊◊÷∑˚¥Æ[]" type="array{string}" uid="68" uid_parent="root" value="[Êý¾ÝÎ»¶¨Òå,ÐÅºÅ¶¨Òå,ÐÅºÅÖµ]" outputs="value:68.value" />
+  <Constant _name="ªÓ∂Øµ•‘™∏Ò\3AªÓ∂Øµ•‘™∏Ò" type="cluster{int32.Row,int32.Column}" uid="128" uid_parent="root" value="[-2,-2]" outputs="value:128.value" />
+  <Constant _name="ªÓ∂Øµ•‘™∏Ò\3Aµ•‘™∏Ò∂‘∆Î" type="uint16{Left,Center,Right}" uid="176" uid_parent="root" value="1" outputs="value:176.value" />
+  <Control _name="Table ‰»Î" type="ref{LV.Table}{array.2{string}}" uid="201" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:201.value" />
+  <Constant _name="ªÓ∂Øµ•‘™∏Ò\3AªÓ∂Øµ•‘™∏Ò" type="cluster{int32.Row,int32.Column}" uid="309" uid_parent="root" value="[-2,1]" outputs="value:309.value" />
+  <Control _name="±Ì∏Òƒ⁄»›" type="array.2{string. }" uid="1836" uid_parent="root" value="[]" conIdx="7" connection="recommended" outputs="value:1836.value" />
+  <Constant _name="À˜“˝÷µ" type="cluster{uint32.Row,uint32.Column}" uid="488" uid_parent="root" value="[0,0]" outputs="value:488.value" />
+  <Constant _name="÷µ" type="array.2{string}" uid="614" uid_parent="root" value="[]" outputs="value:614.value" />
+  <Node _name="Property Node" uid="43" uid_parent="root" fields="write+Column Header Strings[]" type="{LV.Table}" outputs="reference out:43.reference out" inputs="reference:201.value,Column Header Strings[]:68.value" />
+  <Node _name="Property Node" uid="97" uid_parent="root" fields="write+Active Cell\3AActive Cell,write+Justify" type="{LV.Table}" inputs="reference:1108.reference out,Active Cell\3AActive Cell:128.value,Justify:176.value" outputs="reference out:97.reference out" />
+  <Structure _name="For Loop" uid="669" uid_parent="root" count="669.value" maxin="1584.element" maxout="">
+    <Constant _name="ªÓ∂Øµ•‘™∏Ò\3Aµ•‘™∏Ò∂‘∆Î" type="uint16{Left,Center,Right}" uid="359" uid_parent="669" value="2" outputs="value:359.value" />
+    <Node _name="Property Node" uid="271" uid_parent="669" fields="write+Active Cell\3AActive Cell,write+Justify" type="{LV.Table}" outputs="reference out:271.reference out" inputs="reference:705.value,Active Cell\3AActive Cell:913.output cluster,Justify:359.value" />
+    <Node _name="Bundle By Name" uid="913" uid_parent="669" fields="Row" outputs="output cluster:913.output cluster" inputs="input cluster:983.value,Row:669.value" />
+    <Tunnel _id="In1" uid="705" uid_parent="669" mode="index" inputs="value:97.reference out" outputs="value:705.value" />
+    <Tunnel _id="In2" uid="983" uid_parent="669" mode="index" inputs="value:309.value" outputs="value:983.value" />
+    <Tunnel _id="Out1" uid="1404" uid_parent="669" outputs="value:1404.value" inputs="value:271.reference out" />
+  </Structure>
+  <Node _name="Close Reference" uid="1416" uid_parent="root" inputs="reference:412.reference out" />
+  <Node _name="Array Size" uid="1569" uid_parent="root" inputs="array:1836.value" outputs="size(s):1569.size(s)" />
+  <Node _name="Index Array" uid="1584" uid_parent="root" outputs="element:1584.element" inputs="array:1569.size(s),index:" />
+  <Node _name="Property Node" uid="1108" uid_parent="root" fields="write+Value" type="{LV.Table}" inputs="reference:391.reference out,Value:1836.value" outputs="reference out:1108.reference out" />
+  <Node _name="Property Node" uid="412" uid_parent="root" fields="write+Index Values" type="{LV.Table}" inputs="reference:1404.value,Index Values:488.value" outputs="reference out:412.reference out" />
+  <Node _name="Property Node" uid="391" uid_parent="root" fields="write+Value" type="{LV.Table}" inputs="reference:43.reference out,Value:614.value" outputs="reference out:391.reference out" />
+</VI>

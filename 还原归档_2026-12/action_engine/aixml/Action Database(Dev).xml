@@ -1,0 +1,103 @@
+<VI _name="Action Database(Dev).bin" description="">
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="291" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:476.value" />
+  <Control _name="√¸¡Ó”Ôæ‰" type="string" uid="1162" uid_parent="root" value="select * from [²âÊÔ×ÊÔ´\5D" conIdx="0" connection="recommended" outputs="value:1162.value" />
+  <Control _name="Acton" type="uint16{&lt;Open&gt;,&lt;Select&gt;,&lt;Update&gt;,&lt;Close&gt;}" uid="507" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:507.value" />
+  <Structure _name="While Loop" uid="222" uid_parent="root" count="">
+    <Structure _name="Case Structure" uid="260" uid_parent="222" selectin="358.First Call?\3A T/F">
+      <Tunnel _id="In1" uid="1128" uid_parent="260" inputs="value:1142.value" />
+      <Tunnel _id="In2" uid="1195" uid_parent="260" inputs="value:738.value" />
+      <Tunnel _id="In3" uid="2554" uid_parent="260" inputs="value:2568.value" />
+      <CaseFrame selector="False" uid="279" uid_parent="260" selectout="">
+        <Tunnel _id="Out1" uid="486" uid_parent="279" inputs="value:1732.value" />
+        <Tunnel _id="Out2" uid="593" uid_parent="279" inputs="value:1276.value" />
+        <Tunnel _id="In1" uid="1121" uid_parent="279" outputs="value:1121.value" />
+        <Tunnel _id="In2" uid="1188" uid_parent="279" outputs="value:1188.value" />
+        <Tunnel _id="Out3" uid="1234" uid_parent="279" />
+        <Tunnel _id="In3" uid="2547" uid_parent="279" outputs="value:2547.value" />
+        <Structure _name="Case Structure" uid="926" uid_parent="279" selectin="1121.value">
+          <Tunnel _id="In1" uid="1177" uid_parent="926" inputs="value:1188.value" />
+          <Tunnel _id="In2" uid="2535" uid_parent="926" inputs="value:2547.value" />
+          <CaseFrame selector="&quot;&lt;Open&gt;&quot;" uid="940" uid_parent="926" selectout="">
+            <Tunnel _id="In1" uid="1173" uid_parent="940" />
+            <Tunnel _id="Out1" uid="1272" uid_parent="940" inputs="value:123.ADODB._Connection Out" />
+            <Tunnel _id="Out2" uid="1728" uid_parent="940" inputs="value:123.error out" />
+            <Tunnel _id="In2" uid="2528" uid_parent="940" />
+            <Constant _name="Section" type="string" uid="1795" uid_parent="940" value="²úÆ·ÔË×ª²â¿ØPC" outputs="value:1795.value" />
+            <Constant _name="Key" type="string" uid="1827" uid_parent="940" value="Êý¾Ý¿âÂ·¾¶" outputs="value:1827.value" />
+            <Node _name="Local Variable" uid="1744" uid_parent="940" element=" ˝æ›ø‚¿‡–Õ" outputs=" ˝æ›ø‚¿‡–Õ:1744. ˝æ›ø‚¿‡–Õ" />
+            <Node _name="Local Variable" uid="1792" uid_parent="940" element="√‹¬Î" outputs="√‹¬Î:1792.√‹¬Î" />
+            <Call uid="123" uid_parent="940" target="DB Init.vi" inputs=" ˝æ›ø‚¿‡–Õ:1744. ˝æ›ø‚¿‡–Õ, ˝æ›ø‚¬∑æ∂:1556.String,√‹¬Î:1792.√‹¬Î" outputs="ADODB._Connection Out:123.ADODB._Connection Out,error out:123.error out" />
+            <Call uid="1556" uid_parent="940" target="Action Config Ini.vi" inputs="Section:1795.value,Key:1827.value" outputs="String:1556.String,HexString:" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;&lt;Select&gt;&quot;" uid="1991" uid_parent="926" selectout="">
+            <Tunnel _id="In1" uid="1998" uid_parent="1991" outputs="value:1998.value" />
+            <Tunnel _id="Out1" uid="2001" uid_parent="1991" inputs="value:2014.ADODB._Connection Out" />
+            <Tunnel _id="Out2" uid="2004" uid_parent="1991" inputs="value:2014.error out" />
+            <Tunnel _id="In2" uid="2532" uid_parent="1991" outputs="value:2532.value" />
+            <Constant _name="Return Data (T)" type="bool" uid="2265" uid_parent="1991" value="true" outputs="value:2265.value" />
+            <Indicator _name="À˜“˝ ˝æ›" type="array.2{string.String}" uid="2303" uid_parent="1991" value="[]" conIdx="4" connection="recommended" inputs="value:2139.value" />
+            <Control _name="◊™÷√(F)" type="bool" uid="2346" uid_parent="1991" value="false" conIdx="7" connection="recommended" outputs="value:2346.value" />
+            <Call uid="2014" uid_parent="1991" target="DB CMD.vi" outputs="ADODB._Connection Out:2014.ADODB._Connection Out,Data:2014.Data,error out:2014.error out" inputs="ADODB._Connection In:1998.value,Command Text:2532.value,error in (no error):,Return Data (T):2265.value" />
+            <Structure _name="Case Structure" uid="1971" uid_parent="1991" selectin="2346.value">
+              <Tunnel _id="In1" uid="2104" uid_parent="1971" inputs="value:2014.Data" />
+              <CaseFrame selector="False" uid="2035" uid_parent="1971" selectout="">
+                <Tunnel _id="In1" uid="2100" uid_parent="2035" outputs="value:2100.value" />
+                <Tunnel _id="Out1" uid="2135" uid_parent="2035" inputs="value:2100.value" />
+              </CaseFrame>
+              <CaseFrame selector="True" uid="2018" uid_parent="1971" selectout="">
+                <Tunnel _id="In1" uid="2096" uid_parent="2018" outputs="value:2096.value" />
+                <Tunnel _id="Out1" uid="2130" uid_parent="2018" inputs="value:2250.transposed array" />
+                <Node _name="Transpose 2D Array" uid="2250" uid_parent="2018" outputs="transposed array:2250.transposed array" inputs="2D array:2096.value" />
+              </CaseFrame>
+              <Tunnel _id="Out1" uid="2139" uid_parent="1971" outputs="value:2139.value" />
+            </Structure>
+          </CaseFrame>
+          <CaseFrame selector="&quot;&lt;Update&gt;&quot;" uid="2585" uid_parent="926" selectout="">
+            <Tunnel _id="In1" uid="2592" uid_parent="2585" outputs="value:2592.value" />
+            <Tunnel _id="Out1" uid="2595" uid_parent="2585" inputs="value:2660.ADODB._Connection Out" />
+            <Tunnel _id="Out2" uid="2598" uid_parent="2585" inputs="value:2660.error out" />
+            <Tunnel _id="In2" uid="2601" uid_parent="2585" outputs="value:2601.value" />
+            <Constant _name="Return Data (T)" type="bool" uid="2714" uid_parent="2585" value="false" outputs="value:2714.value" />
+            <Call uid="2660" uid_parent="2585" target="DB CMD.vi" inputs="ADODB._Connection In:2592.value,Command Text:2601.value,error in (no error):,Return Data (T):2714.value" outputs="ADODB._Connection Out:2660.ADODB._Connection Out,Data:,error out:2660.error out" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;&lt;Close&gt;&quot;" uid="2783" uid_parent="926" selectout="">
+            <Tunnel _id="In1" uid="2790" uid_parent="2783" outputs="value:2790.value" />
+            <Tunnel _id="Out1" uid="2793" uid_parent="2783" />
+            <Tunnel _id="Out2" uid="2796" uid_parent="2783" />
+            <Tunnel _id="In2" uid="2799" uid_parent="2783" />
+            <Call uid="719" uid_parent="2783" target="DB Close.vi" inputs="ADODB._Connection In:2790.value,error in (no error):" outputs="error out:" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="1276" uid_parent="926" cond="true" outputs="value:1276.value" />
+          <Tunnel _id="Out2" uid="1732" uid_parent="926" cond="true" outputs="value:1732.value" />
+        </Structure>
+      </CaseFrame>
+      <CaseFrame selector="True" uid="285" uid_parent="260" selectout="">
+        <Tunnel _id="Out1" uid="490" uid_parent="285" inputs="value:617.error out" />
+        <Tunnel _id="Out2" uid="597" uid_parent="285" inputs="value:617.ADODB._Connection Out" />
+        <Tunnel _id="In1" uid="1124" uid_parent="285" />
+        <Tunnel _id="In2" uid="1191" uid_parent="285" />
+        <Tunnel _id="Out3" uid="1238" uid_parent="285" inputs="value:1211.value" />
+        <Tunnel _id="In3" uid="2550" uid_parent="285" />
+        <Control _name="√‹¬Î" type="string" uid="537" uid_parent="285" value="" conIdx="13" connection="recommended" outputs="value:537.value" />
+        <Control _name=" ˝æ›ø‚¿‡–Õ" type="uint16{*.accdb,*.mdb}" uid="592" uid_parent="285" value="0" conIdx="12" connection="recommended" outputs="value:592.value" />
+        <Constant type="bool" uid="1211" uid_parent="285" value="true" outputs="value:1211.value" />
+        <Constant _name="Section" type="string" uid="715" uid_parent="285" value="Éè±¸ÔË×ª²â¿ØPC" outputs="value:715.value" />
+        <Constant _name="Key" type="string" uid="731" uid_parent="285" value="Êý¾Ý¿âÂ·¾¶" outputs="value:731.value" />
+        <Call uid="617" uid_parent="285" target="DB Init.vi" inputs=" ˝æ›ø‚¿‡–Õ:592.value, ˝æ›ø‚¬∑æ∂:615.String,√‹¬Î:537.value" outputs="ADODB._Connection Out:617.ADODB._Connection Out,error out:617.error out" />
+        <Call uid="615" uid_parent="285" target="Action Config Ini.vi" outputs="String:615.String,HexString:" inputs="Section:715.value,Key:731.value" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="494" uid_parent="260" outputs="value:494.value" />
+      <Tunnel _id="Out2" uid="611" uid_parent="260" outputs="value:611.value" />
+      <Tunnel _id="Out3" uid="1242" uid_parent="260" cond="true" outputs="value:1242.value" />
+    </Structure>
+    <Node _name="First Call?" uid="358" uid_parent="222" outputs="First Call?\3A T/F:358.First Call?\3A T/F" />
+    <Tunnel _id="Out1" uid="476" uid_parent="222" outputs="value:476.value" inputs="value:494.value" />
+    <Tunnel _id="In1" uid="1142" uid_parent="222" inputs="value:507.value" outputs="value:1142.value" />
+    <Tunnel _id="In2" uid="2568" uid_parent="222" inputs="value:1162.value" outputs="value:2568.value" />
+    <ShiftReg uid="549" uid_parent="222">
+      <Left uid="738" uid_parent="549" outputs="value:738.value" />
+      <Right uid="741" uid_parent="549" inputs="value:611.value" />
+    </ShiftReg>
+    <Condition uid="243" uid_parent="222" inputs="value:1242.value" />
+  </Structure>
+</VI>

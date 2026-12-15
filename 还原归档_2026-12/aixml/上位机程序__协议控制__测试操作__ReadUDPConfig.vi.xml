@@ -1,0 +1,25 @@
+<VI _name="ReadUDPConfig.vi" description="">
+  <Constant type="array{string}" uid="52" uid_parent="root" value="[UDP,UDP,UDP,UDP]" outputs="value:52.value" />
+  <Constant type="array{string}" uid="185" uid_parent="root" value="[local IP,local port,remote IP,remote port]" outputs="value:185.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="309" uid_parent="root" value="%d" outputs="value:309.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="366" uid_parent="root" value="%d" outputs="value:366.value" />
+  <Indicator _name="¡¨Ω”ID" type="?Refnum.UDPNetConn" uid="438" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:251.?parm3" />
+  <Indicator _name=" ‰≥ˆ¥ÿ" type="cluster{uint32,uint16}" uid="506" uid_parent="root" value="[0,0]" conIdx="1" connection="recommended" inputs="value:383.output cluster" />
+  <Structure _name="For Loop" uid="84" uid_parent="root" count="" maxin="" maxout="">
+    <Call uid="119" uid_parent="84" target="Action Config Ini.vi" outputs="String:119.String,HexString:" inputs="Section:90.value,Key:96.value" />
+    <Tunnel _id="In1" uid="90" uid_parent="84" mode="index" inputs="value:52.value" outputs="value:90.value" />
+    <Tunnel _id="In2" uid="96" uid_parent="84" mode="index" inputs="value:185.value" outputs="value:96.value" />
+    <Tunnel _id="Out1" uid="102" uid_parent="84" mode="index" outputs="value:102.value" inputs="value:119.String" />
+  </Structure>
+  <Node _name="Index Array" uid="213" uid_parent="root" inputs="array:102.value,index:,index:,index:,index:" outputs="element:213.element,element:213.element2,element:213.element3,element:213.element4" />
+  <Node _name="String To IP" uid="243" uid_parent="root" outputs="net address:243.net address" inputs="name:213.element" />
+  <Node _name="?primResID 1723" uid="251" uid_parent="root" outputs="?parm3:251.?parm3" inputs="?parm7:243.net address,?parm11:318.unsigned 16bit integer" />
+  <Node _name="Scan From String" uid="277" uid_parent="root" inputs="format string:309.value,input string:213.element2" outputs="output 1:277.output 1" />
+  <Node _name="To Unsigned Word Integer" uid="318" uid_parent="root" inputs="number:277.output 1" outputs="unsigned 16bit integer:318.unsigned 16bit integer" />
+  <Node _name="String To IP" uid="326" uid_parent="root" inputs="name:213.element3" outputs="net address:326.net address" />
+  <Node _name="Scan From String" uid="334" uid_parent="root" outputs="output 1:334.output 1" inputs="format string:366.value,input string:213.element4" />
+  <Node _name="To Unsigned Word Integer" uid="375" uid_parent="root" inputs="number:334.output 1" outputs="unsigned 16bit integer:375.unsigned 16bit integer" />
+  <Node _name="Bundle" uid="383" uid_parent="root" outputs="output cluster:383.output cluster" inputs="element:326.net address,element:375.unsigned 16bit integer" />
+  <!-- vi2aixml: front-panel stdRefNum '¡¨Ω”ID': type Refnum.UDPNetConn not mapped -->
+  <!-- vi2aixml: primitive primResID 1723 has no name in the table -->
+</VI>

@@ -1,0 +1,84 @@
+<VI _name="ParameterNameRgularCheck.vi" description="">
+  <Indicator _name="ErroOut" type="cluster{bool.status,int32.code,string.source}" uid="2681" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:3003.value" />
+  <Control _name="ErroIn" type="cluster{bool.status,int32.code,string.source}" uid="3098" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:3098.value" />
+  <Structure _name="Case Structure" uid="2759" uid_parent="root" selectin="3098.value">
+    <CaseFrame selector="No Error" uid="2958" uid_parent="2759" selectout="">
+      <Tunnel _id="Out1" uid="3002" uid_parent="2958" inputs="value:1067.value" />
+      <Constant type="int32" uid="325" uid_parent="2958" value="0" outputs="value:325.value" />
+      <Control _name="≤Œ ˝√˚ ˝◊È" type="array{string.String}" uid="480" uid_parent="2958" value="[]" conIdx="0" connection="recommended" outputs="value:480.value" />
+      <Constant type="cluster{string.±‰¡ø√˚,int32.À˜“˝}" uid="1345" uid_parent="2958" value="[ParameterName,0]" outputs="value:1345.value" />
+      <Structure _name="For Loop" uid="43" uid_parent="2958" count="" maxin="" maxout="">
+        <Call uid="64" uid_parent="43" target="ParameterOK.vi" inputs="≤Œ ˝√˚:49.value" outputs="OK?:64.OK?" />
+        <Structure _name="Case Structure" uid="149" uid_parent="43" selectin="64.OK?">
+          <Tunnel _id="In1" uid="166" uid_parent="149" inputs="value:78.value" />
+          <Tunnel _id="In2" uid="171" uid_parent="149" inputs="value:82.value" />
+          <Tunnel _id="In3" uid="176" uid_parent="149" inputs="value:49.value" />
+          <CaseFrame selector="False" uid="188" uid_parent="149" selectout="188.value">
+            <Tunnel _id="Out1" uid="164" uid_parent="188" inputs="value:209.output cluster" />
+            <Tunnel _id="In1" uid="169" uid_parent="188" outputs="value:169.value" />
+            <Tunnel _id="In2" uid="174" uid_parent="188" outputs="value:174.value" />
+            <Tunnel _id="In3" uid="179" uid_parent="188" outputs="value:179.value" />
+            <Tunnel _id="Out2" uid="184" uid_parent="188" inputs="value:222.x+1" />
+            <Tunnel _id="Out3" uid="840" uid_parent="188" inputs="value:1143..not. x?" />
+            <Node _name="Bundle" uid="209" uid_parent="188" outputs="output cluster:209.output cluster" inputs="cluster:174.value,±‰¡ø√˚:179.value,À˜“˝:169.value" />
+            <Node _name="Increment" uid="222" uid_parent="188" outputs="x+1:222.x+1" inputs="x:169.value" />
+            <Node _name="Not" uid="1143" uid_parent="188" outputs=".not. x?:1143..not. x?" inputs="x:188.value" />
+          </CaseFrame>
+          <CaseFrame selector="True" uid="251" uid_parent="149" selectout="251.value">
+            <Tunnel _id="Out1" uid="165" uid_parent="251" inputs="value:175.value" />
+            <Tunnel _id="In1" uid="170" uid_parent="251" outputs="value:170.value" />
+            <Tunnel _id="In2" uid="175" uid_parent="251" outputs="value:175.value" />
+            <Tunnel _id="In3" uid="180" uid_parent="251" />
+            <Tunnel _id="Out2" uid="185" uid_parent="251" inputs="value:170.value" />
+            <Tunnel _id="Out3" uid="844" uid_parent="251" inputs="value:1198..not. x?" />
+            <Node _name="Not" uid="1198" uid_parent="251" outputs=".not. x?:1198..not. x?" inputs="x:251.value" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="161" uid_parent="149" cond="true" outputs="value:161.value" />
+          <Tunnel _id="Out2" uid="181" uid_parent="149" outputs="value:181.value" />
+          <Tunnel _id="Out3" uid="855" uid_parent="149" outputs="value:855.value" />
+        </Structure>
+        <Tunnel _id="In1" uid="49" uid_parent="43" mode="index" inputs="value:480.value" outputs="value:49.value" />
+        <Tunnel _id="In2" uid="82" uid_parent="43" mode="index" inputs="value:1345.value" outputs="value:82.value" />
+        <Tunnel _id="Out1" uid="666" uid_parent="43" mode="index" outputs="value:666.value" cond="855.value" inputs="value:161.value" />
+        <ShiftReg uid="74" uid_parent="43">
+          <Left uid="78" uid_parent="74" inputs="value:325.value" outputs="value:78.value" />
+          <Right uid="76" uid_parent="74" inputs="value:181.value" />
+        </ShiftReg>
+      </Structure>
+      <Structure _name="Case Structure" uid="1006" uid_parent="2958" selectin="2615.empty?">
+        <Tunnel _id="In1" uid="1055" uid_parent="1006" inputs="value:666.value" />
+        <CaseFrame selector="False" uid="1027" uid_parent="1006" selectout="">
+          <Tunnel _id="In1" uid="1054" uid_parent="1027" outputs="value:1054.value" />
+          <Tunnel _id="Out1" uid="1066" uid_parent="1027" inputs="value:1327.output cluster" />
+          <Constant type="string" uid="848" uid_parent="1027" value="´íÎó±äÁ¿Ãû[ÐòºÅ\5DÃû³Æ:" outputs="value:848.value" />
+          <Constant _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="2143" uid_parent="1027" value="[true,500000,]" outputs="value:2143.value" />
+          <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="1096" uid_parent="1027" value="\2C$" outputs="value:1096.value" />
+          <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="1745" uid_parent="1027" value="%s.²ÎÊý±ØÐëÒÔ×ÖÄ¸¿ªÍ·." outputs="value:1745.value" />
+          <Structure _name="For Loop" uid="737" uid_parent="1027" count="" maxin="" maxout="">
+            <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="776" uid_parent="737" value="&quot;[%03d\5D %s&quot;\2C" outputs="value:776.value" />
+            <Node _name="Format Into String" uid="785" uid_parent="737" outputs="resulting string:785.resulting string" inputs="format string:776.value,initial string:758.value,input 1:810.À˜“˝,input 2:810.±‰¡ø√˚" />
+            <Node _name="Unbundle By Name" uid="810" uid_parent="737" fields="À˜“˝,±‰¡ø√˚" outputs="À˜“˝:810.À˜“˝,±‰¡ø√˚:810.±‰¡ø√˚" inputs="input cluster:747.value" />
+            <Tunnel _id="In1" uid="747" uid_parent="737" mode="index" inputs="value:1054.value" outputs="value:747.value" />
+            <ShiftReg uid="754" uid_parent="737">
+              <Left uid="758" uid_parent="754" inputs="value:848.value" outputs="value:758.value" />
+              <Right uid="756" uid_parent="754" outputs="value:756.value" inputs="value:785.resulting string" />
+            </ShiftReg>
+          </Structure>
+          <Node _name="Bundle By Name" uid="1327" uid_parent="1027" fields="source" inputs="input cluster:2143.value,source:1002.resulting string" outputs="output cluster:1327.output cluster" />
+          <Node _name="Match Pattern" uid="1043" uid_parent="1027" outputs="before substring:1043.before substring" inputs="string:756.value,regular expression:1096.value" />
+          <Node _name="Format Into String" uid="1002" uid_parent="1027" outputs="resulting string:1002.resulting string" inputs="format string:1745.value,input 1:1043.before substring" />
+        </CaseFrame>
+        <CaseFrame selector="True" uid="1021" uid_parent="1006" selectout="">
+          <Tunnel _id="In1" uid="1053" uid_parent="1021" />
+          <Tunnel _id="Out1" uid="1065" uid_parent="1021" />
+        </CaseFrame>
+        <Tunnel _id="Out1" uid="1067" uid_parent="1006" cond="true" outputs="value:1067.value" />
+      </Structure>
+      <Node _name="Empty Array?" uid="2615" uid_parent="2958" inputs="array:666.value" outputs="empty?:2615.empty?" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="2952" uid_parent="2759" selectout="2952.value">
+      <Tunnel _id="Out1" uid="3001" uid_parent="2952" inputs="value:2952.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="3003" uid_parent="2759" outputs="value:3003.value" />
+  </Structure>
+</VI>

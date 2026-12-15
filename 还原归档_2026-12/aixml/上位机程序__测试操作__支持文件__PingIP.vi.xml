@@ -1,0 +1,22 @@
+<VI _name="PingIP.vi" description="">
+  <Constant _name="wait until completion? (T)" type="bool" uid="187" uid_parent="root" value="true" outputs="value:187.value" />
+  <Constant _name="run minimized? (F)" type="bool" uid="210" uid_parent="root" value="true" outputs="value:210.value" />
+  <Indicator _name="¡¨Ω”’˝≥£" type="bool" uid="823" uid_parent="root" value="false" conIdx="3" connection="recommended" inputs="value:1354.x .and. y?" />
+  <Constant _name="command line" type="string" uid="985" uid_parent="root" value="ping " outputs="value:985.value" />
+  <Control _name="IPµÿ÷∑" type="string" uid="1027" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:1027.value" />
+  <Indicator _name="¥ÌŒÛ ‰≥ˆ" type="cluster{bool.status,int32.code,string.source}" uid="72" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:141.error out" />
+  <Control _name="¥ÌŒÛ ‰»Î" type="cluster{bool.status,int32.code,string.source}" uid="129" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:129.value" />
+  <Indicator _name="standard output" type="string" uid="184" uid_parent="root" value="" inputs="value:141.standard output" />
+  <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="487" uid_parent="root" value="»Ø¸´" outputs="value:487.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="616" uid_parent="root" value="15" outputs="value:616.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="651" uid_parent="root" value="1" outputs="value:651.value" />
+  <Constant _name="y" type="string" uid="221" uid_parent="root" value="1" outputs="value:221.value" />
+  <Call uid="141" uid_parent="root" target="System Exec.vi" outputs="error out:141.error out,return code:,standard error:,standard output:141.standard output" inputs="expected output size  (4096):,run minimized? (F):210.value,wait until completion? (T):187.value,error in (no error):129.value,working directory:,standard input:,command line:848.concatenated string" />
+  <Node _name="Concatenate Strings" uid="848" uid_parent="root" outputs="concatenated string:848.concatenated string" inputs="string:985.value,string:1027.value" />
+  <Node _name="Match Pattern" uid="411" uid_parent="root" outputs="after substring:411.after substring" inputs="string:141.standard output,regular expression:487.value" />
+  <Node _name="String Subset" uid="586" uid_parent="root" outputs="substring:586.substring" inputs="length (rest):651.value,offset (0):616.value,string:411.after substring" />
+  <Node _name="Empty String/Path?" uid="1258" uid_parent="root" inputs="string/path:586.substring" outputs="empty?:1258.empty?" />
+  <Node _name="Not" uid="1242" uid_parent="root" outputs=".not. x?:1242..not. x?" inputs="x:1258.empty?" />
+  <Node _name="And" uid="1354" uid_parent="root" inputs="y:1620.x = y?,x:1242..not. x?" outputs="x .and. y?:1354.x .and. y?" />
+  <Node _name="Equal?" uid="1620" uid_parent="root" outputs="x = y?:1620.x = y?" inputs="y:221.value,x:586.substring" />
+</VI>

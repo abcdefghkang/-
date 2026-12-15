@@ -1,0 +1,59 @@
+<VI _name="起动电机控制.vi" description="">
+  <Structure _name="While Loop" uid="4715" uid_parent="root" count="">
+    <Constant type="bool" uid="3741" uid_parent="4715" value="false" outputs="value:3741.value" />
+    <Constant _name="÷‹∆⁄" type="int64" uid="3239" uid_parent="4715" value="100" outputs="value:3239.value" />
+    <Call uid="4545" uid_parent="4715" target="Acquire Semaphore.vi" inputs="error in (no error):4707.value,ms timeout (-1):,semaphore:4531.value" outputs="error out:4545.error out,timed out:,semaphore out:4545.semaphore out" />
+    <Call uid="4888" uid_parent="4715" target="Release Semaphore.vi" inputs="error in (no error):4839.value,semaphore:4813.value" outputs="error out:,semaphore out:" />
+    <Node _name="Wait (ms)" uid="4786" uid_parent="4715" inputs="milliseconds to wait:3239.value" />
+    <Structure _name="Flat Sequence Frame" uid="4699" uid_parent="4715">
+      <Constant _name="Action" type="uint16{Init,Write,Read}" uid="1722" uid_parent="4699" value="2" outputs="value:1722.value" />
+      <Call uid="1669" uid_parent="4699" target="µÁª˙∆∂Ø◊¥Ã¨_LV2.vi" outputs="error out:1669.error out,data_out:1669.data_out" inputs="error in (no error):,data_in:,Action:1722.value" />
+      <Node _name="Unbundle By Name" uid="1765" uid_parent="4699" fields="APU◊™ÀŸ,APU∆∂Ø÷–" outputs="APU◊™ÀŸ:1765.APU◊™ÀŸ,APU∆∂Ø÷–:1765.APU∆∂Ø÷–" inputs="input cluster:1669.data_out" />
+      <Call uid="1971" uid_parent="4699" target="∆∂ØµÁª˙∆ÙÕ£øÿ÷∆.vi" inputs="error in (no error):1669.error out,bool_in:1765.APU∆∂Ø÷–,TPU◊™ÀŸ:1765.APU◊™ÀŸ" outputs="error out:" />
+      <Tunnel _id="In1" uid="4752" uid_parent="4699" inputs="value:4545.semaphore out" outputs="value:4752.value" />
+      <Tunnel _id="Out1" uid="4813" uid_parent="4699" outputs="value:4813.value" inputs="value:4752.value" />
+      <Tunnel _id="In2" uid="5896" uid_parent="4699" inputs="value:4545.error out" outputs="value:5896.value" />
+      <Tunnel _id="Out2" uid="4839" uid_parent="4699" outputs="value:4839.value" inputs="value:5896.value" />
+    </Structure>
+    <Tunnel _id="In1" uid="4531" uid_parent="4715" inputs="value:5011.value" outputs="value:4531.value" />
+    <Tunnel _id="In2" uid="4707" uid_parent="4715" inputs="value:4724.value" outputs="value:4707.value" />
+    <Condition uid="4738" uid_parent="4715" value="stop" inputs="value:3741.value" />
+  </Structure>
+  <Structure _name="While Loop" uid="4895" uid_parent="root" count="">
+    <Constant type="bool" uid="1962" uid_parent="4895" value="false" outputs="value:1962.value" />
+    <Constant _name="÷‹∆⁄" type="int64" uid="4837" uid_parent="4895" value="100" outputs="value:4837.value" />
+    <Call uid="5137" uid_parent="4895" target="Acquire Semaphore.vi" inputs="error in (no error):4781.value,ms timeout (-1):,semaphore:5033.value" outputs="error out:5137.error out,timed out:,semaphore out:5137.semaphore out" />
+    <Node _name="Wait (ms)" uid="4852" uid_parent="4895" inputs="milliseconds to wait:4837.value" />
+    <Call uid="5416" uid_parent="4895" target="Release Semaphore.vi" inputs="error in (no error):4811.value,semaphore:5393.value" outputs="error out:,semaphore out:" />
+    <Structure _name="Flat Sequence Frame" uid="5044" uid_parent="4895">
+      <Constant _name="Action" type="uint16{Init,Write,Read,Close}" uid="3980" uid_parent="5044" value="1" outputs="value:3980.value" />
+      <Constant _name="–¥»Îª∫≥Â«¯" type="string" uid="3994" uid_parent="5044" value="\01\03@\00\00\06Ð\08" outputs="value:3994.value" />
+      <Call uid="4003" uid_parent="5044" target="∆∂ØµÁª˙ ˝æ›Ω‚Œˆ.vi" inputs="error in (no error):5394.value" outputs="error out:4003.error out,data_out:4003.data_out" />
+      <Call uid="4081" uid_parent="5044" target="∆∂ØµÁª˙ ˝æ›¥Ê¥¢.vi" inputs="error in (no error):4003.error out,data_in:4003.data_out" outputs="error out:" />
+      <Call uid="4042" uid_parent="5044" target="∆∂ØµÁª˙¥Æø⁄_LV2.vi" outputs="error out:4042.error out,∂¡»°ª∫≥Â«¯:" inputs="error in (no error):,–¥»Îª∫≥Â«¯:3994.value,Action:3980.value" />
+      <Structure _name="Flat Sequence Frame" uid="5065" uid_parent="5044">
+        <Constant _name="µ»¥˝ ±º‰£®∫¡√Î£©" type="uint32" uid="5012" uid_parent="5065" value="50" outputs="value:5012.value" />
+        <Node _name="Wait (ms)" uid="153" uid_parent="5065" inputs="milliseconds to wait:5012.value" />
+        <Tunnel _id="In1" uid="5326" uid_parent="5065" inputs="value:4042.error out" outputs="value:5326.value" />
+        <Tunnel _id="Out1" uid="5394" uid_parent="5065" outputs="value:5394.value" inputs="value:5326.value" />
+      </Structure>
+      <Tunnel _id="In1" uid="5334" uid_parent="5044" inputs="value:5137.semaphore out" outputs="value:5334.value" />
+      <Tunnel _id="In2" uid="5974" uid_parent="5044" inputs="value:5137.error out" outputs="value:5974.value" />
+      <Tunnel _id="Out1" uid="5393" uid_parent="5044" outputs="value:5393.value" inputs="value:5334.value" />
+      <Tunnel _id="Out2" uid="4811" uid_parent="5044" outputs="value:4811.value" inputs="value:5974.value" />
+    </Structure>
+    <Tunnel _id="In1" uid="5033" uid_parent="4895" inputs="value:5011.value" outputs="value:5033.value" />
+    <Tunnel _id="In2" uid="4781" uid_parent="4895" inputs="value:4724.value" outputs="value:4781.value" />
+    <Condition uid="4933" uid_parent="4895" value="stop" inputs="value:1962.value" />
+  </Structure>
+  <Structure _name="Flat Sequence Frame" uid="111" uid_parent="root">
+    <Constant _name="Action" type="uint16{Init,Write,Read,Close}" uid="94" uid_parent="111" value="0" outputs="value:94.value" />
+    <Constant _name="Action" type="uint16{Init,Write,Read}" uid="1905" uid_parent="111" value="0" outputs="value:1905.value" />
+    <Constant _name="name (unnamed)" type="string" uid="4629" uid_parent="111" value="T1" outputs="value:4629.value" />
+    <Call uid="43" uid_parent="111" target="∆∂ØµÁª˙¥Æø⁄_LV2.vi" inputs="error in (no error):,–¥»Îª∫≥Â«¯:,Action:94.value" outputs="error out:,∂¡»°ª∫≥Â«¯:" />
+    <Call uid="1856" uid_parent="111" target="µÁª˙∆∂Ø◊¥Ã¨_LV2.vi" inputs="error in (no error):,data_in:,Action:1905.value" outputs="error out:,data_out:" />
+    <Call uid="4432" uid_parent="111" target="Obtain Semaphore Reference.vi" outputs="error out:4432.error out,created new:,semaphore:4432.semaphore" inputs="error in (no error):,create if not found (T):,size (1):,name (unnamed):4629.value" />
+    <Tunnel _id="Out1" uid="5011" uid_parent="111" outputs="value:5011.value" inputs="value:4432.semaphore" />
+    <Tunnel _id="Out2" uid="4724" uid_parent="111" outputs="value:4724.value" inputs="value:4432.error out" />
+  </Structure>
+</VI>

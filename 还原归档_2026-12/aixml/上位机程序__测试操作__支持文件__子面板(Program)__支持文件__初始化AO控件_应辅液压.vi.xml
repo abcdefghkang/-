@@ -1,0 +1,31 @@
+<VI _name="初始化AO控件_应辅液压.vi" description="">
+  <Control _name="AOøÿº˛“˝”√" type="array{ref{LV.Slide}{double}.CTL_06}" uid="437" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:437.value" />
+  <Control _name=" ÷∂ØT/»Ìº˛F£ø(»Ìº˛F)" type="bool" uid="557" uid_parent="root" value="false" conIdx="11" connection="recommended" outputs="value:557.value" />
+  <Control _name="AOøÿº˛÷µ" type="array{double. ˝÷µ}" uid="666" uid_parent="root" value="[]" conIdx="7" connection="recommended" outputs="value:666.value" />
+  <Structure _name="Case Structure" uid="43" uid_parent="root" selectin="557.value">
+    <Tunnel _id="In1" uid="50" uid_parent="43" inputs="value:437.value" />
+    <Tunnel _id="In2" uid="55" uid_parent="43" inputs="value:666.value" />
+    <CaseFrame selector="False" uid="62" uid_parent="43" selectout="">
+      <Tunnel _id="In1" uid="53" uid_parent="62" outputs="value:53.value" />
+      <Tunnel _id="In2" uid="58" uid_parent="62" outputs="value:58.value" />
+      <Structure _name="For Loop" uid="68" uid_parent="62" count="" maxin="" maxout="">
+        <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="100" uid_parent="68" value="2" outputs="value:100.value" />
+        <Node _name="Property Node" uid="111" uid_parent="68" fields="write+Value,write+Disabled" type="{LV.Slide}" inputs="reference:74.value,Value:80.value,Disabled:100.value" outputs="reference out:111.reference out" />
+        <Node _name="Close Reference" uid="139" uid_parent="68" inputs="reference:111.reference out" />
+        <Tunnel _id="In1" uid="74" uid_parent="68" mode="index" inputs="value:53.value" outputs="value:74.value" />
+        <Tunnel _id="In2" uid="80" uid_parent="68" mode="index" inputs="value:58.value" outputs="value:80.value" />
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="True" uid="170" uid_parent="43" selectout="">
+      <Tunnel _id="In1" uid="54" uid_parent="170" outputs="value:54.value" />
+      <Tunnel _id="In2" uid="59" uid_parent="170" outputs="value:59.value" />
+      <Structure _name="For Loop" uid="176" uid_parent="170" count="" maxin="" maxout="">
+        <Constant _name="Ω˚”√" type="uint8{Enabled,Disabled,Disabled and Grayed Out}" uid="208" uid_parent="176" value="0" outputs="value:208.value" />
+        <Node _name="Property Node" uid="219" uid_parent="176" fields="write+Value,write+Disabled" type="{LV.Slide}" inputs="reference:182.value,Value:188.value,Disabled:208.value" outputs="reference out:219.reference out" />
+        <Node _name="Close Reference" uid="247" uid_parent="176" inputs="reference:219.reference out" />
+        <Tunnel _id="In1" uid="182" uid_parent="176" mode="index" inputs="value:54.value" outputs="value:182.value" />
+        <Tunnel _id="In2" uid="188" uid_parent="176" mode="index" inputs="value:59.value" outputs="value:188.value" />
+      </Structure>
+    </CaseFrame>
+  </Structure>
+</VI>

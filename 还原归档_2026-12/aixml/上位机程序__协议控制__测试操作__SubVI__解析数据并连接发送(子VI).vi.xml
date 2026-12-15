@@ -1,0 +1,24 @@
+<VI _name="解析数据并连接发送(子VI).vi" description="">
+  <Constant type="array{string}" uid="46" uid_parent="root" value="[³ÝÂÖÏä»¬ÓÍÓÍÁ¿µÍ¹ÊÕÏ,³ÝÂÖÏä»¬ÓÍÓÍÁ¿¸ß¹ÊÕÏ]" outputs="value:46.value" />
+  <Constant type="array{string}" uid="77" uid_parent="root" value="[µØÃæÆøÔ´Æð¶¯IPU±£»¤ÐÔÍ£³µ,µØÃæÆ¶ÓÍÆð¶¯IPU±£»¤ÐÔÍ£³µ,×óATS±£»¤ÐÔÍ£³µ,ÓÒATS±£»¤ÐÔÍ£³µ,µØÃæÆøÔ´Æð¶¯IPU±£»¤ÐÔÍ£³µ,IPU¿ÕÖÐ±£»¤ÐÔÍ£³µ,EPU±£»¤ÐÔÍ£³µ¹ÊÕÏ]" outputs="value:77.value" />
+  <Constant type="array{string}" uid="220" uid_parent="root" value="[ÉÏµç×Ô¼ìÍ¨¹ý,APUÍ£³µÖÐ,APUÆð¶¯ÖÐ,APUÔËÐÐ,µØÃæ,¸¨Öú¶¯Á¦¿ª¹Ø-¿ª,¸¨Öú¶¯Á¦¿ª¹Ø-¹Ø,¸¨Öú¶¯Á¦Î¬»¤¿ª¹Ø-µØÃæÆøÔ´³µ,¸¨Öú¶¯Á¦Î¬»¤¿ª¹Ø-¹Ø]" outputs="value:220.value" />
+  <Constant _name="À˜“˝" type="int32" uid="308" uid_parent="root" value="5" outputs="value:308.value" />
+  <Constant type="array{string}" uid="417" uid_parent="root" value="[DOctl009,DOctl013,DOctl011,DOctl012,DOctl010,DOctl001,DOctl003,DOctl004,DOctl005,DOctl002,DOctl008,DOctl007,DOctl014]" outputs="value:417.value" />
+  <Control _name="Data IN" type="cluster{array{bool}.π ’œ◊÷,array{bool}.◊¥Ã¨◊÷,array{double}.ƒ£ƒ‚¡ø,array{uint8}.∞¸Õ∑–≈œ¢,uint16.—≠ª∑π ’œ¬Î,bool.HMC¬Î±Í ∂,array{bool.≤º∂˚}.HMC¬Î}" uid="709" uid_parent="root" value="[[],[],[],[],0,false,[]]" conIdx="11" connection="recommended" outputs="value:709.value" />
+  <Structure _name="For Loop" uid="105" uid_parent="root" count="" maxin="" maxout="">
+    <Constant _name="–≈∫≈¿‡–Õ" type="uint16{&lt;Write AI&gt;,&lt;Write DI&gt;,&lt;Read AI&gt;,&lt;Read DI&gt;,&lt;Write AO&gt;,&lt;Write DO&gt;,&lt;Read AO&gt;,&lt;Read DO&gt;,&lt;Read SysMath&gt;}" uid="137" uid_parent="105" value="5" outputs="value:137.value" />
+    <Call uid="155" uid_parent="105" target="Action Data(APSC).vi" inputs="AI In:,»Ìº˛ID:111.value,DI In:,AO Out:,DO In:117.value,?:137.value" outputs="AI Out:,DI Out:,AO Out:,DO Out:,SysMath Out:" />
+    <Tunnel _id="In1" uid="111" uid_parent="105" mode="index" inputs="value:417.value" outputs="value:111.value" />
+    <Tunnel _id="In2" uid="117" uid_parent="105" mode="index" inputs="value:396.appended array" outputs="value:117.value" />
+  </Structure>
+  <Call uid="248" uid_parent="root" target="À—À˜–≈∫≈À˜“˝ (◊”VI).vi" inputs="◊¥Ã¨◊÷:,–≈∫≈√˚≥∆ ˝◊È:220.value,–≠“È–≈∫≈:" outputs=" ˝◊È :248. ˝◊È , ˝◊È:248. ˝◊È" />
+  <Node _name="Index Array" uid="287" uid_parent="root" inputs="array:248. ˝◊È ,index:308.value,index:" outputs="element:287.element,element:287.element2" />
+  <Node _name="Index Array" uid="317" uid_parent="root" inputs="array:492.◊¥Ã¨◊÷,index:287.element,index:287.element2" outputs="element:317.element,element:317.element2" />
+  <Node _name="Or" uid="335" uid_parent="root" outputs="x .or. y?:335.x .or. y?" inputs="y:317.element2,x:317.element" />
+  <Node _name="Not" uid="347" uid_parent="root" inputs="x:335.x .or. y?" outputs=".not. x?:347..not. x?" />
+  <Call uid="355" uid_parent="root" target="À—À˜–≈∫≈À˜“˝ (◊”VI).vi" inputs="◊¥Ã¨◊÷:492.π ’œ◊÷,–≈∫≈√˚≥∆ ˝◊È:46.value,–≠“È–≈∫≈:" outputs=" ˝◊È :, ˝◊È:355. ˝◊È" />
+  <Node _name="Build Array" uid="396" uid_parent="root" inputs="array:248. ˝◊È,element:347..not. x?,array:355. ˝◊È,element:484.logical OR" outputs="appended array:396.appended array" />
+  <Call uid="445" uid_parent="root" target="À—À˜–≈∫≈À˜“˝ (◊”VI).vi" inputs="◊¥Ã¨◊÷:492.π ’œ◊÷,–≈∫≈√˚≥∆ ˝◊È:77.value,–≠“È–≈∫≈:" outputs=" ˝◊È :, ˝◊È:445. ˝◊È" />
+  <Node _name="Or Array Elements" uid="484" uid_parent="root" inputs="Boolean array:445. ˝◊È" outputs="logical OR:484.logical OR" />
+  <Node _name="Unbundle By Name" uid="492" uid_parent="root" fields="◊¥Ã¨◊÷,π ’œ◊÷" inputs="input cluster:709.value" outputs="◊¥Ã¨◊÷:492.◊¥Ã¨◊÷,π ’œ◊÷:492.π ’œ◊÷" />
+</VI>

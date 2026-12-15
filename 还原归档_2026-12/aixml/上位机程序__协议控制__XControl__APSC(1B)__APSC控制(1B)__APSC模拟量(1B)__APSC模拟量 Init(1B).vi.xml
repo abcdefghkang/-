@@ -1,0 +1,15 @@
+<VI _name="APSCƒ£ƒ‚¡ø(1B).xctl:APSC模拟量 Init(1B).vi" description="">
+  <Indicator _name="Current State" type="cluster{array{double. ˝÷µ}.APSCƒ£ƒ‚¡ø,cluster{string.≥§∂»,string.∆´“∆,string.÷µ}.ƒ£ƒ‚¡ø÷µ,ref{UserEvent}{string.”––ß◊÷¥•∑¢}.ƒ£ƒ‚¡ø¥•∑¢,array{string.◊÷∑˚¥Æ}.–≈∫≈√˚≥∆}" uid="15" uid_parent="root" value="[[],[,,],,[]]" conIdx="2" connection="recommended" inputs="value:417.output cluster" />
+  <Control _name="Previous Version" type="cluster{uint16.Major,uint16.Minor,uint16.Fix,uint16.Build}" uid="154" uid_parent="root" value="[0,0,0,0]" conIdx="5" connection="recommended" outputs="value:154.value" />
+  <Control _name="Previous State" type="variant" uid="141" uid_parent="root" value="" conIdx="4" connection="recommended" outputs="value:" />
+  <Control _name="Default Indicator State" type="cluster{array{double. ˝÷µ}.APSCƒ£ƒ‚¡ø,cluster{string.≥§∂»,string.∆´“∆,string.÷µ}.ƒ£ƒ‚¡ø÷µ,ref{UserEvent}{string.”––ß◊÷¥•∑¢}.ƒ£ƒ‚¡ø¥•∑¢,array{string.◊÷∑˚¥Æ}.–≈∫≈√˚≥∆}" uid="14" uid_parent="root" value="[[],[,,],,[]]" outputs="value:14.value" />
+  <Control _name="Container State" type="cluster{bool.Indicator?,bool.Run Mode?,ref{LV.Control}. Refnum}" uid="47" uid_parent="root" value="[false,false,]" conIdx="3" connection="recommended" outputs="value:47.value" />
+  <Control _name="Default Control State" type="cluster{array{double. ˝÷µ}.APSCƒ£ƒ‚¡ø,cluster{string.≥§∂»,string.∆´“∆,string.÷µ}.ƒ£ƒ‚¡ø÷µ,ref{UserEvent}{string.”––ß◊÷¥•∑¢}.ƒ£ƒ‚¡ø¥•∑¢,array{string.◊÷∑˚¥Æ}.–≈∫≈√˚≥∆}" uid="404" uid_parent="root" value="[[],[,,],,[]]" outputs="value:404.value" />
+  <Constant _name="ƒ£ƒ‚¡ø¥•∑¢" type="string" uid="379" uid_parent="root" value="" outputs="value:379.value" />
+  <Constant _name="APSCƒ£ƒ‚¡ø" type="array{double. ˝÷µ}" uid="368" uid_parent="root" value="[0,0,0,0,0,0,0,0,0,0,0,0]" outputs="value:368.value" />
+  <Node _name="Unbundle By Name" uid="440" uid_parent="root" fields="Indicator?" outputs="Indicator?:440.Indicator?" inputs="input cluster:47.value" />
+  <Node _name="Select" uid="426" uid_parent="root" outputs="s? t\3Af:426.s? t\3Af" inputs="f:404.value,s:440.Indicator?,t:14.value" />
+  <Call uid="441" uid_parent="root" target="Version To Dotted String.vi" inputs="Version:154.value" outputs="String Version:" />
+  <Node _name="Create User Event" uid="392" uid_parent="root" outputs="user event:392.user event" inputs="user event datatype:379.value" />
+  <Node _name="Bundle By Name" uid="417" uid_parent="root" fields="ƒ£ƒ‚¡ø¥•∑¢,APSCƒ£ƒ‚¡ø" inputs="input cluster:426.s? t\3Af,ƒ£ƒ‚¡ø¥•∑¢:392.user event,APSCƒ£ƒ‚¡ø:368.value" outputs="output cluster:417.output cluster" />
+</VI>

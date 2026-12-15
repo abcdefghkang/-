@@ -1,0 +1,837 @@
+﻿VI,类型,控件,常量,节点,结构,子VI调用,隧道/线,局部变量,属性节点,分支帧,主要被调
+上位机程序\429通信\0c064.vi,VI,9,9,4,2,0,7,0,0,5,
+上位机程序\429通信\0c070.vi,VI,7,5,4,1,0,4,0,0,3,
+上位机程序\429通信\429 DataHander.vi,VI,8,63,107,30,2,166,0,3,29,429 ParseASCII.vi×2
+上位机程序\429通信\429 DataSender.vi,VI,9,83,118,10,6,124,0,0,31,429 GenNumber.vi×2;DateToBoolArray.vi×2;0c064.vi×1
+上位机程序\429通信\429 GenNumber.vi,VI,14,16,31,1,0,54,0,0,0,
+上位机程序\429通信\429 ParseASCII.vi,VI,6,3,17,2,0,12,0,0,4,
+上位机程序\429通信\429GV.vi,VI,1,0,0,0,0,0,0,0,0,
+上位机程序\429通信\429_88_Main.vi,VI,14,44,49,18,7,113,1,6,27,?×5;429 DataSender.vi×1;429 DataHander.vi×1
+上位机程序\429通信\DateToBoolArray.vi,VI,21,21,38,2,0,7,0,0,5,
+上位机程序\429通信\接收列表列首.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Add Time Tag.vi,VI,7,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Close.vi,VI,5,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Enable Timer Mode.vi,VI,7,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\External Trigger Enable.vi,VI,7,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Get Card SN.vi,VI,5,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Get Card Type.vi,VI,6,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Inner Trigger Enable.vi,VI,7,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Num To Send.vi,VI,7,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Open.vi,VI,6,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Reset Rx FIFO.vi,VI,6,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Reset Tx FIFO.vi,VI,6,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Reset.vi,VI,5,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Rx FIFOSTR.vi,VI,6,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Rx Len.vi,VI,6,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Rx Read.vi,VI,10,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Rx Start.vi,VI,7,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Set Delay Time.vi,VI,7,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Set Event.vi,VI,7,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Set Inner Trigger Period.vi,VI,7,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Set Int Mask Reg.vi,VI,5,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Set Label Filter.vi,VI,8,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Set Rx Cfg Word.vi,VI,8,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Set Trigger Depth.vi,VI,7,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Set Trigger Level.vi,VI,8,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Set Tx Cfg Word.vi,VI,8,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Set Word Interval.vi,VI,7,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Start Label Filter.vi,VI,7,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Trigger Cnt.vi,VI,7,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Tx FIFOSTR.vi,VI,6,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Tx Len.vi,VI,6,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Tx Start.vi,VI,7,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Tx Write.vi,VI,10,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3\VIs\Word Convert En.vi,VI,5,0,0,0,0,0,0,0,0,
+上位机程序\429通信\神州飞航429_88\Demo429_88.vi,VI,13,1,8,3,5,12,4,0,3,Init429_88.vi×1;Recv429_88.vi×1;Trans429_88.vi×1
+上位机程序\429通信\神州飞航429_88\Init429_88.vi,VI,8,2,1,2,5,4,0,0,0,AEC429D6.lvlib:Open.vi×1;AEC429D6.lvlib:Get Card SN.vi×1;AEC429D6.lvlib:Reset.vi×1
+上位机程序\429通信\神州飞航429_88\Recv429_88.vi,VI,4,2,2,1,2,12,0,0,2,AEC429D6.lvlib:Rx Len.vi×1;AEC429D6.lvlib:Rx Read.vi×1
+上位机程序\429通信\神州飞航429_88\Trans429_88.vi,VI,4,5,6,2,3,13,0,0,2,AEC429D6.lvlib:Enable Timer Mode.vi×1;AEC429D6.lvlib:Tx FIFOSTR.vi×1;AEC429D6.lvlib:Tx Write.vi×1
+上位机程序\协议控制\RIU总线_MainVI.vi,VI,86,331,399,68,95,731,11,99,121,?×86;Acquire Semaphore.vi×3;Release Semaphore.vi×3
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传EVENT数据包(1B)\EVENT数据包(1B)\EVENT数据包(1B) Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传EVENT数据包(1B)\EVETN数据包(1B) Data.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传EVENT数据包(1B)\EVETN数据包(1B) Faced.vi,VI,7,17,17,3,1,52,0,4,7,EVENT数据包信息索引.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传EVENT数据包(1B)\EVETN数据包(1B) Int.vi,VI,6,1,3,0,1,0,0,0,0,Version To Dotted String.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传EVENT数据包(1B)\EVETN数据包(1B) State.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传HMC码(1B)\HMC码Data.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传HMC码(1B)\HMC码Faced.vi,VI,10,43,75,21,3,196,2,17,23,HMC码信号名称索引.vi×3
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传HMC码(1B)\HMC码Int.vi,VI,6,4,3,0,1,0,0,0,0,Version To Dotted String.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传HMC码(1B)\HMC码State.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传HMC码(1B)\HMC码\HMC码(1B) Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传HMC码(1B)\HMC码\数据包标识(1B) Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)\APSC包头信息(1B)\APSC包头信息(1B)  Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)\APSC包头信息(1B)\APSC包头信息(1B)  Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)\包头信息 Data(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)\包头信息 Faced(1B).vi,VI,7,4,9,2,0,49,0,0,5,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)\包头信息 Init(1B).vi,VI,6,1,3,0,1,0,0,0,0,Version To Dotted String.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)\包头信息 State(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传循环故障码(1B)\循环故障码(1B) Data.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传循环故障码(1B)\循环故障码(1B) Faced.vi,VI,7,14,14,3,2,55,0,1,7,循环故障码信息索引.vi×1;循环故障码操作.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传循环故障码(1B)\循环故障码(1B) Int.vi,VI,6,1,3,0,2,0,0,0,0,Version To Dotted String.vi×1;循环故障码信息索引.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传循环故障码(1B)\循环故障码(1B) State.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传循环故障码(1B)\循环故障码\循环故障码(1B) Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传故障字(1B)\APSC故障字(1B)\APSC故障字(1B) Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传故障字(1B)\APSC故障字(1B)\APSC故障字(1B) Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传故障字(1B)\APSC故障字(1B)\故障字标题名称 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传故障字(1B)\故障字Data(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传故障字(1B)\故障字Faced(1B).vi,VI,7,4,21,4,0,52,0,4,7,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传故障字(1B)\故障字Init(1B).vi,VI,6,2,3,0,1,0,0,0,0,Version To Dotted String.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传故障字(1B)\故障字State(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传模拟量(1B)\APSC模拟量(1B)\APSC模拟量 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传模拟量(1B)\APSC模拟量(1B)\APSC模拟量 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传模拟量(1B)\模拟量Data(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传模拟量(1B)\模拟量Faced(1B).vi,VI,7,4,13,3,0,49,0,1,7,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传模拟量(1B)\模拟量Init(1B).vi,VI,6,1,3,0,1,0,0,0,0,Version To Dotted String.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传模拟量(1B)\模拟量State(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传状态字(1B)\APSC状态字(1B)\APSC状态字(1B) Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传状态字(1B)\APSC状态字(1B)\APSC状态字(1B) Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传状态字(1B)\状态字Data(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传状态字(1B)\状态字Faced(1B).vi,VI,7,4,15,3,0,55,0,1,7,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传状态字(1B)\状态字Init(1B).vi,VI,6,2,3,0,1,0,0,0,0,Version To Dotted String.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传状态字(1B)\状态字State(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传状态字(1B)\状态字标题名称写入.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传状态字(1B)\状态字标题名称读取.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\APSC有效字1\APSC有效字1 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\APSC有效字1\APSC有效字1 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字1 Data(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字1 Faced(1B).vi,VI,7,8,28,3,0,62,0,3,6,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字1 Init(1B).vi,VI,6,3,4,0,2,0,0,0,0,Version To Dotted String.vi×1;信号偏移.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字1 State(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字1 unInit(1B).vi,VI,2,0,2,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字信号名称\APSC有效字1信号名称read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字信号名称\APSC有效字1信号名称write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字值\有效字值 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字值\有效字值 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字触发\有效字触发 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\APSC有效字2\APSC有效字2 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\APSC有效字2\APSC有效字2 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2 Data(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2 Faced(1B).vi,VI,7,6,24,3,0,59,0,3,6,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2 Init(1B).vi,VI,6,3,4,0,2,0,0,0,0,Version To Dotted String.vi×1;信号偏移.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2 State(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2 uInit(1B).vi,VI,2,0,2,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2信号名称\APSC有效字2信号名称read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2信号名称\APSC有效字2信号名称write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2值\有效字2值  Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2值\有效字2值  Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2触发\有效字2触发 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量 Data(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量 Faced(1B).vi,VI,7,10,29,3,1,59,0,5,6,信号偏移.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量 Init(1B).vi,VI,6,2,4,0,1,0,0,0,0,Version To Dotted String.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量 State(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量 uInit(1B).vi,VI,2,0,2,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量信号名称\APSC模拟量信号名称read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量信号名称\APSC模拟量信号名称write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量值\APSC模拟量 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量值\APSC模拟量 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量偏移\APSC模拟量偏移 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量偏移\APSC模拟量偏移 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量触发\APSC模拟量触发 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\APS命令字偏移\APS命令字偏移 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\APS命令字偏移\APS命令字偏移 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 Data.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 Faced.vi,VI,7,10,42,4,1,60,0,4,8,系统命令信号名称索引.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 Init.vi,VI,6,3,5,1,3,2,0,0,0,Version To Dotted String.vi×1;字符转H字符.vi×1;APS运行命令字.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 uInit.vi,VI,2,0,2,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字值(1B)\命令字值(1B) Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字值(1B)\命令字值(1B) Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字触发(1B)\命令字触发 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令码更新(1B)\命令码更新 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字  State(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字 Data(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字 Faced(1B).vi,VI,7,6,24,3,0,59,0,3,6,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字 Init(1B).vi,VI,6,2,4,0,2,0,0,0,0,Version To Dotted String.vi×1;信号偏移.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字 uInit(1B).vi,VI,2,0,2,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字信号名称\通讯故障字信号名称写入.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字信号名称\通讯故障字信号名称读取.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字值\通讯故障字值 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字值\通讯故障字值 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字偏移\通讯故障字偏移 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字偏移\通讯故障字偏移 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字触发\通讯故障字触发 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字  Init(1B).vi,VI,6,3,4,0,2,0,0,0,0,Version To Dotted String.vi×1;信号偏移.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字  uInit(1B).vi,VI,2,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字 Data(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字 Faced(1B).vi,VI,7,6,24,3,0,59,0,3,6,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字 State(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字信号名称\飞机状态字信号名称read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字信号名称\飞机状态字信号名称write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字值\飞机状态字值 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字值\飞机状态字值 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字偏移\飞机状态字偏移 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字偏移\飞机状态字偏移 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字触发\飞机状态字触发 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APS运行命令字.vi,VI,6,7,7,0,4,0,0,0,0,Access Read ALL.vi×2;Access Close.vi×1;Access Link.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\RIU4B发送  Data(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\RIU4B发送  Faced(1B).vi,VI,7,4,11,2,1,49,0,1,5,发送值.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\RIU4B发送 Init(1B).vi,VI,6,9,5,1,4,6,0,0,5,Version To Dotted String.vi×1;Access Link.vi×1;Access Read ALL.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\RIU4B发送 State(1B).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\RIU4B发送报文(1B)\RIU4B发送报文(1B) Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\RIU4B发送报文(1B)\RIU4B发送报文(1B) Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\有效字 Write\有效字值 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\有效字 Write\有效字值 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\信号偏移.vi,VI,4,10,14,0,5,0,0,0,0,Access Read ALL.vi×3;Access Link.vi×1;Access Close.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\发送值.vi,VI,4,29,111,16,0,280,0,0,50,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUData.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUFaced.vi,VI,7,8,28,2,0,57,0,1,6,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUInit.vi,VI,6,3,5,1,3,2,0,0,0,Version To Dotted String.vi×1;字符转H字符.vi×1;APS运行命令字.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\设置APSLRU值\设置APSLRU值 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\设置APSLRU值\设置APSLRU值 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\设置APSLRU命令字偏移\设置APSLRU命令字偏移 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\设置APSLRU命令字偏移\设置APSLRU命令字偏移 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\设置LRU命令字触发\设置LRU命令字触发 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\设置LRU命令码更新\设置LRU命令码 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\LRU命令码更新\LRU命令码 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUData.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUFaced.vi,VI,7,8,28,2,0,57,0,1,6,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUInit.vi,VI,6,3,5,1,3,2,0,0,0,Version To Dotted String.vi×1;字符转H字符.vi×1;APS运行命令字.vi×1
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUuInit.vi,VI,2,0,2,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\读取APSLRU值\读取APSLRU值 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\读取APSLRU值\读取APSLRU值 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\读取APSLRU命令字偏移\读取APSLRU命令字偏移 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\读取APSLRU命令字偏移\读取APSLRU命令字偏移 Write.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\读取LRU命令字触发\读取LRU命令字触发 Read.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\协议接收\支持文件\Com_Operate.vi,VI,6,8,12,6,1,28,0,1,6,ParityResult.vi×1
+上位机程序\协议控制\协议接收\支持文件\DIO_Operate.vi,VI,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\协议接收\支持文件\ParityResult.vi,VI,4,0,13,0,0,0,0,0,0,
+上位机程序\协议控制\协议解析\01_ReceiveDataSolve.vi,VI,8,57,75,16,0,415,0,0,33,
+上位机程序\协议控制\协议解析\02_SendDataSolve.vi,VI,4,34,42,5,0,79,0,0,11,
+上位机程序\协议控制\协议解析\03_ReadConfige.vi,VI,5,81,125,5,45,73,0,24,17,Access Read ALL.vi×37;R协议重排.vi×6;Access Link.vi×1
+上位机程序\协议控制\协议解析\4B EVENT Buffer.vi,VI,6,2,2,4,0,19,0,0,4,
+上位机程序\协议控制\协议解析\4C EVENT Buffer.vi,VI,6,2,2,4,0,19,0,0,4,
+上位机程序\协议控制\协议解析\软件版本解析.vi,VI,3,14,28,3,0,10,0,0,2,
+上位机程序\协议控制\测试操作\HexToNormalString.vi,VI,2,3,7,1,0,1,0,0,0,
+上位机程序\协议控制\测试操作\NormalToHexString.vi,VI,2,3,9,1,0,1,0,0,0,
+上位机程序\协议控制\测试操作\ReadUDPConfig.vi,VI,2,4,9,1,1,3,0,0,0,Action Config Ini.vi×1
+上位机程序\协议控制\测试操作\SubVI\01_Obtain Date And Time.vi,VI,1,13,13,0,0,0,0,0,0,
+上位机程序\协议控制\测试操作\SubVI\02_Send Msg Pack.vi,VI,7,10,76,17,0,445,0,0,49,
+上位机程序\协议控制\测试操作\SubVI\AccessClose.vi,VI,4,0,1,1,1,9,0,0,2,NI_Database_API.lvlib:DB Tools Close Connection.vi×1
+上位机程序\协议控制\测试操作\SubVI\AccessLink.vi,VI,4,7,18,2,1,27,0,1,4,NI_Database_API.lvlib:DB Tools Open Connection.vi×1
+上位机程序\协议控制\测试操作\SubVI\AccessReadAll.vi,VI,5,1,2,1,3,12,0,0,2,NI_Database_API.lvlib:DB Tools Execute Query.vi×1;NI_Database_API.lvlib:DB Tools Fetch Recordset Data.vi×1;NI_Database_API.lvlib:DB Tools Free Object.vi×1
+上位机程序\协议控制\测试操作\SubVI\DB_UserTest.vi,VI,2,1,1,0,2,0,0,0,0,AccessLink.vi×1;AccessReadAll.vi×1
+上位机程序\协议控制\测试操作\SubVI\子VI配置路径(子VI).vi,VI,8,0,4,4,0,15,0,1,4,
+上位机程序\协议控制\测试操作\SubVI\搜索信号索引 (子VI).vi,VI,5,1,3,1,0,5,0,0,0,
+上位机程序\协议控制\测试操作\SubVI\支持文件\01_APSC Receive 4B.vi,VI,9,22,28,8,1,109,0,2,14,14_丢失帧计数.vi×1
+上位机程序\协议控制\测试操作\SubVI\支持文件\02_APSC Receive 4C.vi,VI,9,24,31,9,1,124,0,2,16,14_丢失帧计数.vi×1
+上位机程序\协议控制\测试操作\SubVI\支持文件\03_APSC Send 4B.vi,VI,7,7,17,6,3,111,0,1,8,15_4B报文发送.vi×1;02_Send Msg Pack.vi×1;01_Obtain Date And Time.vi×1
+上位机程序\协议控制\测试操作\SubVI\支持文件\04_APSC Send 4C.vi,VI,6,7,17,6,3,111,0,1,8,15_4B报文发送.vi×1;02_Send Msg Pack.vi×1;01_Obtain Date And Time.vi×1
+上位机程序\协议控制\测试操作\SubVI\支持文件\05_QueueCommand.vi,VI,3,0,8,0,0,0,0,3,0,
+上位机程序\协议控制\测试操作\SubVI\支持文件\06_DataDisplay.vi,VI,6,1,3,0,0,0,0,1,0,
+上位机程序\协议控制\测试操作\SubVI\支持文件\07_ReadData.vi,VI,3,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\测试操作\SubVI\支持文件\08_DataUpdate.vi,VI,7,10,44,5,3,230,0,17,20,4B EVENT Buffer.vi×1;4C EVENT Buffer.vi×1;电机起动状态_LV2.vi×1
+上位机程序\协议控制\测试操作\SubVI\支持文件\09_APSC_Send_4B.vi,VI,2,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\测试操作\SubVI\支持文件\10_Init.vi,VI,5,46,55,7,4,77,0,45,9,State bar操作.vi×2;03_ReadConfige.vi×1;Action Data(APSC).vi×1
+上位机程序\协议控制\测试操作\SubVI\支持文件\10_InitDO.vi,VI,3,9,2,2,2,4,0,0,2,Action Database(APSC).vi×1;Action Data(APSC).vi×1
+上位机程序\协议控制\测试操作\SubVI\支持文件\11_Count.vi,VI,2,0,4,0,0,0,0,2,0,
+上位机程序\协议控制\测试操作\SubVI\支持文件\12_4BMessageSend.vi,VI,3,0,12,1,0,3,0,4,2,
+上位机程序\协议控制\测试操作\SubVI\支持文件\13_APSC参数应用.vi,VI,3,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\测试操作\SubVI\支持文件\14_丢失帧计数.vi,VI,5,5,6,3,0,53,0,0,4,
+上位机程序\协议控制\测试操作\SubVI\支持文件\15_4B报文发送.vi,VI,4,14,54,9,0,52,0,20,20,
+上位机程序\协议控制\测试操作\SubVI\支持文件\15_通讯状态监控.vi,VI,4,3,4,4,0,12,1,0,9,
+上位机程序\协议控制\测试操作\SubVI\支持文件\422Rec(4B).vi,VI,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\测试操作\SubVI\支持文件\422Receive(全)000.vi,VI,9,32,25,10,1,96,0,1,18,VISA Configure Serial Port×1
+上位机程序\协议控制\测试操作\SubVI\支持文件\422ReceiveALL.vi,VI,10,38,30,9,1,91,0,2,24,HexToNormalString.vi×1
+上位机程序\协议控制\测试操作\SubVI\支持文件\H转字符.vi,VI,2,5,6,3,0,10,0,0,4,
+上位机程序\协议控制\测试操作\SubVI\支持文件\TMDS存储\01_Create TDMS file.vi,VI,3,26,37,6,1,57,0,5,8,Clear Errors.vi×1
+上位机程序\协议控制\测试操作\SubVI\支持文件\TMDS存储\02_SaveData.vi,VI,2,32,84,20,14,201,0,27,21,H转字符.vi×6;01_ReceiveDataSolve.vi×2;03_RecCommandValue.vi×2
+上位机程序\协议控制\测试操作\SubVI\支持文件\TMDS存储\03_RecCommandValue.vi,VI,4,18,17,4,0,29,0,0,9,
+上位机程序\协议控制\测试操作\SubVI\支持文件\TMDS存储\04_SendCommandValue.vi,VI,4,15,15,3,0,21,0,0,6,
+上位机程序\协议控制\测试操作\SubVI\支持文件\TMDS存储\05_QuitSaveData.vi,VI,2,0,4,0,0,6,0,2,0,
+上位机程序\协议控制\测试操作\SubVI\支持文件\TMDS存储\06_SaveEventData.vi,VI,2,7,12,4,4,19,0,3,7,4B EVENT Buffer.vi×1;4C EVENT Buffer.vi×1;07_校验计算.vi×1
+上位机程序\协议控制\测试操作\SubVI\支持文件\TMDS存储\07_校验计算.vi,VI,2,4,9,2,0,10,0,0,2,
+上位机程序\协议控制\测试操作\SubVI\支持文件\动态事件管理.vi,VI,2,0,18,0,0,0,0,16,0,
+上位机程序\协议控制\测试操作\SubVI\支持文件\周期消息控制.vi,VI,1,1,1,0,1,0,0,0,0,03_APSC Send 4B.vi×1
+上位机程序\协议控制\测试操作\SubVI\支持文件\字符转H字符.vi,VI,2,8,20,3,0,12,0,0,2,
+上位机程序\协议控制\测试操作\SubVI\支持文件\网络协议解析.vi,VI,4,0,0,1,0,6,0,0,2,
+上位机程序\协议控制\测试操作\SubVI\支持文件\网络控制.vi,VI,3,5,6,4,2,36,0,0,8,网络协议解析.vi×2
+上位机程序\协议控制\测试操作\SubVI\支持文件\队列句柄管理.vi,VI,2,26,34,2,5,8,0,0,3,Access Read ALL.vi×2;Access Link.vi×1;Access Close.vi×1
+上位机程序\协议控制\测试操作\SubVI\更新时间 (子VI).vi,VI,11,53,61,5,3,28,0,0,6,Action Database(APSC).vi×3
+上位机程序\协议控制\测试操作\SubVI\解析数据并连接发送(子VI).vi,VI,1,6,7,1,4,2,0,0,0,搜索信号索引 (子VI).vi×3;Action Data(APSC).vi×1
+上位机程序\协议控制\测试操作\SubVI\资源配置路径(子VI).vi,VI,8,1,5,3,0,24,0,1,4,
+上位机程序\协议控制\测试操作\创建菜单.vi,VI,2,7,5,0,0,0,0,0,0,
+上位机程序\协议控制\系统支持\APSC参数曲线buffer.vi,VI,7,3,4,5,1,29,0,0,5,模拟量信号名称索引.vi×1
+上位机程序\协议控制\系统支持\Access\Access Close.vi,VI,4,0,1,1,1,9,0,0,2,NI_Database_API.lvlib:DB Tools Close Connection.vi×1
+上位机程序\协议控制\系统支持\Access\Access Link.vi,VI,4,7,18,2,1,27,0,1,4,NI_Database_API.lvlib:DB Tools Open Connection.vi×1
+上位机程序\协议控制\系统支持\Access\Access Read ALL.vi,VI,5,1,2,1,3,12,0,0,2,NI_Database_API.lvlib:DB Tools Execute Query.vi×1;NI_Database_API.lvlib:DB Tools Fetch Recordset Data.vi×1;NI_Database_API.lvlib:DB Tools Free Object.vi×1
+上位机程序\协议控制\系统支持\Access\Access Read.vi,VI,4,1,5,1,3,9,0,0,2,NI_Database_API.lvlib:DB Tools Execute Query.vi×1;NI_Database_API.lvlib:DB Tools Fetch Recordset Data.vi×1;NI_Database_API.lvlib:DB Tools Free Object.vi×1
+上位机程序\协议控制\系统支持\Access\Access Write CMD.vi,VI,4,0,1,1,2,9,0,0,2,NI_Database_API.lvlib:DB Tools Execute Query.vi×1;NI_Database_API.lvlib:DB Tools Free Object.vi×1
+上位机程序\协议控制\系统支持\Access\Access Write.vi,VI,5,0,1,1,2,12,0,0,2,NI_Database_API.lvlib:DB Tools List Columns.vi×1;NI_Database_API.lvlib:DB Tools Insert Data.vi×1
+上位机程序\协议控制\系统支持\Access\AccessClose.vi,VI,4,0,1,1,1,9,0,0,2,NI_Database_API.lvlib:DB Tools Close Connection.vi×1
+上位机程序\协议控制\系统支持\Access\AccessLink.vi,VI,4,7,18,2,1,27,0,1,4,NI_Database_API.lvlib:DB Tools Open Connection.vi×1
+上位机程序\协议控制\系统支持\Access\AccessReadAll.vi,VI,5,1,2,1,3,12,0,0,2,NI_Database_API.lvlib:DB Tools Execute Query.vi×1;NI_Database_API.lvlib:DB Tools Fetch Recordset Data.vi×1;NI_Database_API.lvlib:DB Tools Free Object.vi×1
+上位机程序\协议控制\系统支持\Access\Cache2D.vi,VI,4,1,4,2,0,45,0,0,2,
+上位机程序\协议控制\系统支持\Access\Init.vi,VI,2,3,1,0,3,0,0,0,0,AccessLink.vi×1;AccessReadAll.vi×1;Cache2D.vi×1
+上位机程序\协议控制\系统支持\Access\Login.vi,VI,7,5,4,0,2,0,0,0,0,Cache2D.vi×1;Login_Check.vi×1
+上位机程序\协议控制\系统支持\Access\Login_Check.vi,VI,6,2,6,0,0,0,0,0,0,
+上位机程序\协议控制\系统支持\Access\Login_E2E.vi,VI,4,2,2,0,2,0,0,0,0,Sys_DB_Init.vi×1;Login_Check.vi×1
+上位机程序\协议控制\系统支持\Access\Login_Main.vi,VI,5,5,4,0,2,0,0,0,0,Cache2D.vi×1;Login_Check.vi×1
+上位机程序\协议控制\系统支持\Access\Sys_DB_Init.vi,VI,2,3,1,0,3,0,0,0,0,AccessLink.vi×1;AccessReadAll.vi×1;Cache2D.vi×1
+上位机程序\协议控制\系统支持\Access\TwoEntryE2E.vi,VI,6,0,0,0,2,0,0,0,0,Init.vi×1;Login.vi×1
+上位机程序\协议控制\系统支持\Access_备份_20261212\Access Close.vi,VI,4,0,1,1,1,9,0,0,2,NI_Database_API.lvlib:DB Tools Close Connection.vi×1
+上位机程序\协议控制\系统支持\Access_备份_20261212\Access Link.vi,VI,4,7,18,2,1,27,0,1,4,NI_Database_API.lvlib:DB Tools Open Connection.vi×1
+上位机程序\协议控制\系统支持\Access_备份_20261212\Access Read ALL.vi,VI,5,1,2,1,3,12,0,0,2,NI_Database_API.lvlib:DB Tools Execute Query.vi×1;NI_Database_API.lvlib:DB Tools Fetch Recordset Data.vi×1;NI_Database_API.lvlib:DB Tools Free Object.vi×1
+上位机程序\协议控制\系统支持\Access_备份_20261212\Access Read.vi,VI,4,1,5,1,3,9,0,0,2,NI_Database_API.lvlib:DB Tools Execute Query.vi×1;NI_Database_API.lvlib:DB Tools Fetch Recordset Data.vi×1;NI_Database_API.lvlib:DB Tools Free Object.vi×1
+上位机程序\协议控制\系统支持\Access_备份_20261212\Access Write CMD.vi,VI,4,0,1,1,2,9,0,0,2,NI_Database_API.lvlib:DB Tools Execute Query.vi×1;NI_Database_API.lvlib:DB Tools Free Object.vi×1
+上位机程序\协议控制\系统支持\Access_备份_20261212\Access Write.vi,VI,5,0,1,1,2,12,0,0,2,NI_Database_API.lvlib:DB Tools List Columns.vi×1;NI_Database_API.lvlib:DB Tools Insert Data.vi×1
+上位机程序\协议控制\系统支持\Control\AccessConfig.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\系统支持\EVENT数据包信息索引.vi,VI,1,1,1,0,3,0,0,0,0,Access Link.vi×1;Access Read ALL.vi×1;Access Close.vi×1
+上位机程序\协议控制\系统支持\Globle.vi,VI,18,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\系统支持\HMC码信号名称索引.vi,VI,2,8,8,0,4,0,0,0,0,Access Read ALL.vi×2;Access Link.vi×1;Access Close.vi×1
+上位机程序\协议控制\系统支持\R协议重排.vi,VI,3,3,6,2,0,5,0,0,0,
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_保护参数设置.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_初始化设置.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_操作.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_电压电流设置.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_读取电压电流.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\VI_28V程控电源控制_1.vi,VI,9,13,14,3,13,78,0,0,7,GENser Close.vi×2;GENser Initialize.vi×1;GENser Config Local-Remote.vi×1
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\初始化电源.vi,VI,4,5,1,1,2,4,0,0,0,GENser Config Local-Remote.vi×1;GENser Initialize.vi×1
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\设置电压电流.vi,VI,6,3,0,0,4,0,0,0,0,GENser Config Voltage Limit.vi×1;GENser Config Current Limit.vi×1;GENser Config Output On-Off.vi×1
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\读取电压电流.vi,VI,6,2,1,0,3,0,0,0,0,GENser Meas Output Voltage.vi×1;GENser Meas Output Current.vi×1;Clear Errors.vi×1
+上位机程序\协议控制\系统支持\Transfer.vi,VI,2,3,9,1,0,9,0,1,2,
+上位机程序\协议控制\系统支持\Word_LabVIEW.vi,VI,1,22,16,3,0,75,0,2,7,
+上位机程序\协议控制\系统支持\csv文件操作.vi,VI,4,11,13,4,3,40,0,0,7,Write To Spreadsheet File.vi×2;Clear Errors.vi×1
+上位机程序\协议控制\系统支持\二维数组排序.vi,VI,2,3,7,3,0,7,0,0,0,
+上位机程序\协议控制\系统支持\信号名称索引.vi,VI,3,10,10,0,5,0,0,0,0,Access Read ALL.vi×3;Access Link.vi×1;Access Close.vi×1
+上位机程序\协议控制\系统支持\循环故障码信息索引.vi,VI,1,1,1,0,3,0,0,0,0,Access Link.vi×1;Access Read ALL.vi×1;Access Close.vi×1
+上位机程序\协议控制\系统支持\循环故障码操作.vi,VI,3,7,18,4,1,25,0,2,4,二维数组排序.vi×1
+上位机程序\协议控制\系统支持\数据包分类.vi,VI,4,7,7,3,2,18,0,0,6,4B EVENT Buffer.vi×1;4C EVENT Buffer.vi×1
+上位机程序\协议控制\系统支持\更新时间.vi,VI,1,0,1,0,0,0,0,0,0,
+上位机程序\协议控制\系统支持\模拟量信号名称索引.vi,VI,3,11,10,0,5,0,0,0,0,Access Read ALL.vi×3;Access Link.vi×1;Access Close.vi×1
+上位机程序\协议控制\系统支持\电机实时数据_LV2.vi,VI,5,2,0,3,0,22,0,0,5,
+上位机程序\协议控制\系统支持\电机起动状态_LV2.vi,VI,5,2,0,3,0,22,0,0,5,
+上位机程序\协议控制\系统支持\系统命令信号名称索引.vi,VI,2,10,9,0,4,0,0,0,0,Access Read ALL.vi×2;Access Link.vi×1;Access Close.vi×1
+上位机程序\协议控制\系统支持\起动电机串口_LV2.vi,VI,5,9,7,4,1,41,0,1,8,VISA Configure Serial Port×1
+上位机程序\协议控制\系统支持\起动电机启停控制.vi,VI,4,14,4,4,8,2,0,0,4,NI_PtbyPt.lvlib:Boolean Crossing PtByPt.vi×3;起动电机串口_LV2.vi×2;Clear Errors.vi×2
+上位机程序\协议控制\系统支持\起动电机数据存储.vi,VI,3,2,4,1,2,0,0,0,2,电机起动状态_LV2.vi×1;csv文件操作.vi×1
+上位机程序\协议控制\系统支持\起动电机数据解析.vi,VI,3,9,15,0,3,0,0,0,0,起动电机串口_LV2.vi×1;Clear Errors.vi×1;电机实时数据_LV2.vi×1
+上位机程序\提示判断 (子VI).vi,VI,4,4,23,4,0,3,0,0,8,
+上位机程序\测试操作\产品参数曲线.vi,VI,15,78,87,23,22,156,5,17,45,Action XYGraph.vi×4;Defer Pannel Updates.vi×4;Action Max Line Value.vi×3
+上位机程序\测试操作\产品参数监控.vi,VI,15,52,52,13,22,219,1,8,30,?×18;Clear Errors.vi×4
+上位机程序\测试操作\光盾模块\CRC(16).vi,VI,3,5,9,3,0,7,0,0,2,
+上位机程序\测试操作\光盾模块\char to hex.vi,VI,2,8,20,3,0,12,0,0,2,
+上位机程序\测试操作\光盾模块\光盾控制组包.vi,VI,4,4,5,0,3,0,0,0,0,char to hex.vi×2;CRC(16).vi×1
+上位机程序\测试操作\支持文件\AI Debug(Program)\Tables_Action.vi,VI,3,3,4,3,3,31,0,0,3,Tables_Init.vi×1;Lv2g TestResource(APSC).vi×1;Fun Global(APSC).vi×1
+上位机程序\测试操作\支持文件\AI Debug(Program)\Tables_Init.vi,VI,4,16,22,2,1,8,0,12,0,Get Text Rect.vi×1
+上位机程序\测试操作\支持文件\AI Debug(Program)\VI_Init_AIDebug.vi,VI,3,2,9,1,0,19,0,5,0,
+上位机程序\测试操作\支持文件\Action(Mode)\Action States.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Action(Mode)\Action(Demo).vi,VI,0,2,1,3,0,7,0,0,4,
+上位机程序\测试操作\支持文件\Action(Mode)\Action(Mode).vi,VI,1,1,1,3,0,7,0,0,4,
+上位机程序\测试操作\支持文件\All Signal\AI Member.Unit Init.vi,VI,2,14,16,4,0,43,0,7,10,
+上位机程序\测试操作\支持文件\All Signal\AI Member.Val Init.vi,VI,2,15,18,4,0,52,0,8,10,
+上位机程序\测试操作\支持文件\All Signal\AO Member.Unit[0] Init.vi,VI,2,15,17,4,0,43,0,8,10,
+上位机程序\测试操作\支持文件\All Signal\AO Member.Val Init.vi,VI,2,14,16,3,0,34,0,8,8,
+上位机程序\测试操作\支持文件\All Signal\Auto FP Conf.vi,VI,1,35,8,4,10,50,0,0,2,Str Array To I32 Array.vi×2;Lv2g Device Type DB buffer.vi×1;Action Database(Dev).vi×1
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\All Signal\Cluster Elements Disabled.vi,VI,3,3,3,2,0,7,0,2,3,
+上位机程序\测试操作\支持文件\All Signal\Cluster Elements Init.vi,VI,5,2,8,2,0,12,0,4,4,
+上位机程序\测试操作\支持文件\All Signal\DI Member.Val Init.vi,VI,4,9,15,2,0,24,0,5,4,
+上位机程序\测试操作\支持文件\All Signal\DO Member.Unit[0] Init.vi,VI,2,15,17,4,0,43,0,8,10,
+上位机程序\测试操作\支持文件\All Signal\DO Member.Unit[1] Init.vi,VI,2,15,17,4,0,43,0,8,10,
+上位机程序\测试操作\支持文件\All Signal\DO Member.Val Init.vi,VI,2,16,16,3,0,40,0,7,8,
+上位机程序\测试操作\支持文件\All Signal\Device Type Cluster.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\All Signal\Diagram(Mode).vi,VI,0,7,3,3,0,126,0,0,5,
+上位机程序\测试操作\支持文件\All Signal\Get Father Cluster Handle.vi,VI,7,11,12,9,1,92,0,4,10,VI Scripting - Traverse.lvlib:Traverse for GObjects.vi×1
+上位机程序\测试操作\支持文件\All Signal\Lv2g Device Type DB buffer.vi,VI,1,6,4,3,3,13,0,0,2,Str Array To I32 Array.vi×2;Action Database(Dev).vi×1
+上位机程序\测试操作\支持文件\All Signal\Main(FrontPanel).vi,VI,0,20,33,8,9,93,0,11,10,New VI.vi×1;Get Father Cluster Handle.vi×1;New Tab.vi×1
+上位机程序\测试操作\支持文件\All Signal\Member.Name Init.vi,VI,3,14,16,4,0,43,0,7,10,
+上位机程序\测试操作\支持文件\All Signal\New Sub Cluster.vi,VI,10,19,34,4,1,85,0,9,6,Tag.vi×1
+上位机程序\测试操作\支持文件\All Signal\New Tab.vi,VI,7,9,30,9,0,90,0,12,8,
+上位机程序\测试操作\支持文件\All Signal\New VI.vi,VI,5,10,26,3,3,37,0,9,5,Obtain File Path.vi×2;Check if File or Folder Exists.vi×1
+上位机程序\测试操作\支持文件\All Signal\Obtain Ctrl Refnum & Index.vi,VI,6,67,50,7,1,332,0,2,14,VI Scripting - Traverse.lvlib:Traverse for GObjects.vi×1
+上位机程序\测试操作\支持文件\All Signal\Obtain Tab Config.vi,VI,1,9,2,1,12,3,0,0,0,Action Config Ini.vi×7;Str To I32.vi×3;Str To U32.vi×2
+上位机程序\测试操作\支持文件\All Signal\Obtain Unit Array.vi,VI,4,0,0,1,1,4,0,0,0,Obtain Unit.vi×1
+上位机程序\测试操作\支持文件\All Signal\Obtain Unit.vi,VI,4,1,1,1,0,9,0,0,2,
+上位机程序\测试操作\支持文件\All Signal\Obtain User Ctrl Path.vi,VI,3,9,4,3,2,18,0,0,5,Action Database(Dev).vi×1;Obtain File Path.vi×1
+上位机程序\测试操作\支持文件\All Signal\Tag.vi,VI,3,2,7,10,13,171,0,1,17,Member.Name Init.vi×4;Get Text Rect.vi×1;AI Member.Val Init.vi×1
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(AI).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(AO).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(DI).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(DO).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(Father).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(SysMath).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Enum(Signal Type).ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate CSV File(AI).vi,VI,2,37,93,2,7,36,0,0,0,Lv2g TestResource(APSC).vi×2;Write To Spreadsheet File.vi×1;Obtain Board Resource(AI).vi×1
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate CSV File(AO).vi,VI,2,18,37,1,6,17,0,0,0,Write To Spreadsheet File.vi×1;Obtain Board Resource(AO).vi×1;Generate SigID(AO).vi×1
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate CSV File(DI).vi,VI,2,4,9,1,6,3,0,0,0,Write To Spreadsheet File.vi×1;Obtain Board Resource(DI).vi×1;Generate SigID(DI).vi×1
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate CSV File(DO).vi,VI,2,4,9,1,6,5,0,0,0,Write To Spreadsheet File.vi×1;Obtain Board Resource(DO).vi×1;Generate SigID(DO).vi×1
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate Order Num(AI).vi,VI,2,2,6,3,1,4,0,0,0,Lv2g TestResource(APSC).vi×1
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate Order Num(AO).vi,VI,2,1,2,2,0,3,0,0,0,
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate Order Num(DI).vi,VI,2,1,2,2,0,3,0,0,0,
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate Order Num(DO).vi,VI,2,1,2,2,0,3,0,0,0,
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate SigID(AI).vi,VI,2,2,2,2,0,5,0,0,0,
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate SigID(AO).vi,VI,2,2,2,2,0,5,0,0,0,
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate SigID(DI).vi,VI,2,2,2,2,0,5,0,0,0,
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate SigID(DO).vi,VI,2,2,2,2,0,5,0,0,0,
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Obtain Board Resource(AI).vi,VI,4,2,2,2,0,7,0,0,0,
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Obtain Board Resource(AO).vi,VI,4,2,2,2,0,7,0,0,0,
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Obtain Board Resource(DI).vi,VI,4,2,2,2,0,7,0,0,0,
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Obtain Board Resource(DO).vi,VI,4,2,2,2,0,7,0,0,0,
+上位机程序\测试操作\支持文件\CTL(Program)\Bool[01].ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\CTL(Program)\Bool[02].ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\CTL(Program)\数据库段名.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\CTL(Program)\系统子面板.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\CTL(Program)\队列1状态.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\CTL(Program)\队列2状态.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Convert VIs(Mode)\DBL Array To Str Array.vi,VI,3,0,1,1,0,2,0,0,0,
+上位机程序\测试操作\支持文件\Convert VIs(Mode)\Precision Format String.vi,VI,3,0,1,1,0,3,0,0,0,
+上位机程序\测试操作\支持文件\Convert VIs(Mode)\Str Array To DBL Array.vi,VI,3,2,3,2,1,12,0,0,2,Str To DBL.vi×1
+上位机程序\测试操作\支持文件\Convert VIs(Mode)\Str Array To I32 Array.vi,VI,3,2,3,2,1,12,0,0,2,Str To I32.vi×1
+上位机程序\测试操作\支持文件\Convert VIs(Mode)\Str Array To U32 Array.vi,VI,3,2,3,2,1,12,0,0,2,Str To U32.vi×1
+上位机程序\测试操作\支持文件\Convert VIs(Mode)\Str Array To U8 Array.vi,VI,3,2,3,2,1,12,0,0,2,Str To U8.vi×1
+上位机程序\测试操作\支持文件\Convert VIs(Mode)\Str To DBL.vi,VI,3,1,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Convert VIs(Mode)\Str To I32.vi,VI,3,1,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Convert VIs(Mode)\Str To U32.vi,VI,3,1,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Convert VIs(Mode)\Str To U8.vi,VI,3,1,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Convert VIs(Mode)\Str YorT Array To Bool Array.vi,VI,2,0,0,1,1,2,0,0,0,Str YorT Array To Bool.vi×1
+上位机程序\测试操作\支持文件\Convert VIs(Mode)\Str YorT Array To Bool.vi,VI,2,3,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Formula(Program)\Action_Formular.vi,VI,6,5,13,10,8,97,0,0,9,GetArrayMaxOrMinValue.vi×2;NI_Gmath.lvlib:Substitute Variables.vi×1;NI_Gmath.lvlib:Parse Formula String.vi×1
+上位机程序\测试操作\支持文件\Formula(Program)\Analysis_StdFun.vi.vi,VI,9,0,1,0,3,3,0,0,0,VariableIsDefined.vi×1;GetVariable_StdFun&&Index.vi.vi×1;OperatorCheck.vi×1
+上位机程序\测试操作\支持文件\Formula(Program)\Analysis_UsrDefinedFun.vi,VI,10,6,9,3,2,81,0,1,6,GetVariable_UsrDefinedFun.vi×1;VariableIsDefined.vi×1
+上位机程序\测试操作\支持文件\Formula(Program)\Formula.vi,VI,2,5,6,3,7,64,0,0,4,LV2G_PXI_AICfg.vi×1;ParameterNameRgularCheck.vi×1;ParameterKindRgularCheck.vi×1
+上位机程序\测试操作\支持文件\Formula(Program)\Formula_PXI.vi,VI,0,7,6,4,11,79,0,0,6,SiftedByParameterType.vi×2;_StrArrToULStrArr.vi×2;LV2G_PXI_AICfg.vi×1
+上位机程序\测试操作\支持文件\Formula(Program)\GetArrayMaxOrMinValue.vi,VI,4,0,2,1,0,3,0,0,0,
+上位机程序\测试操作\支持文件\Formula(Program)\GetVariableIndex_StdFun.vi,VI,3,11,12,5,0,70,0,0,8,
+上位机程序\测试操作\支持文件\Formula(Program)\GetVariable_StdFun&&Index.vi.vi,VI,6,0,0,1,3,15,0,0,2,GetVariableIndex_StdFun.vi×1;GetVariable_StdFun.vi×1;Prameter&&OperatorCheck_StdFun.vi×1
+上位机程序\测试操作\支持文件\Formula(Program)\GetVariable_StdFun.vi,VI,6,3,10,2,0,18,0,0,2,
+上位机程序\测试操作\支持文件\Formula(Program)\GetVariable_UsrDefinedFun.vi,VI,5,11,11,4,0,33,0,0,6,
+上位机程序\测试操作\支持文件\Formula(Program)\LV2G_PXI_AICfg.vi,VI,3,18,8,3,20,19,1,0,4,Str Array To DBL Array.vi×12;Read From Spreadsheet File.vi×2;Calculate Gk & Gb.vi×2
+上位机程序\测试操作\支持文件\Formula(Program)\OperatorCheck.vi,VI,2,3,5,1,0,1,0,0,0,
+上位机程序\测试操作\支持文件\Formula(Program)\ParameterKindRgularCheck.vi,VI,3,8,2,3,0,17,0,0,4,
+上位机程序\测试操作\支持文件\Formula(Program)\ParameterNameRgularCheck.vi,VI,3,7,10,5,1,31,0,0,6,ParameterOK.vi×1
+上位机程序\测试操作\支持文件\Formula(Program)\ParameterOK.vi,VI,2,3,7,3,0,22,0,0,5,
+上位机程序\测试操作\支持文件\Formula(Program)\Prameter&&OperatorCheck_StdFun.vi,VI,5,12,17,8,2,58,0,0,8,ParameterOK.vi×1;OperatorCheck.vi×1
+上位机程序\测试操作\支持文件\Formula(Program)\PressureToHeight.vi,VI,2,2,3,0,1,0,0,0,0,NI_Gmath.lvlib:Interpolate 1D.vi×1
+上位机程序\测试操作\支持文件\Formula(Program)\SiftedByParameterType.vi,VI,10,1,2,2,0,40,0,0,2,
+上位机程序\测试操作\支持文件\Formula(Program)\UsrDefCtrl_FormulaType.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Formula(Program)\UsrDefCtrl_FormularProperty.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Formula(Program)\UsrDefinedVariableToStdVariable.vi,VI,2,7,11,1,0,12,0,0,2,
+上位机程序\测试操作\支持文件\Formula(Program)\VariableIsDefined.vi,VI,9,12,19,6,0,75,0,0,6,
+上位机程序\测试操作\支持文件\Formula(Program)\_StrArrToULStrArr.vi,VI,6,7,3,2,0,11,0,0,2,
+上位机程序\测试操作\支持文件\Formula(Program)\_StrToULStr.vi,VI,2,3,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Formula(Program)\变量索引转公式解析变量命名.vi,VI,2,7,11,1,0,12,0,0,2,
+上位机程序\测试操作\支持文件\General(Mode)\Calculate Signal Index Array.vi,VI,5,0,0,1,1,5,0,0,0,Calculate Signal Index.vi×1
+上位机程序\测试操作\支持文件\General(Mode)\Calculate Signal Index.vi,VI,5,0,4,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\General(Mode)\Creat Folder.vi,VI,2,0,1,1,1,6,0,0,2,Check if File or Folder Exists.vi×1
+上位机程序\测试操作\支持文件\General(Mode)\Defer Pannel Updates.vi,VI,4,0,3,1,0,9,0,2,2,
+上位机程序\测试操作\支持文件\General(Mode)\FP Transparency 100 To 0.vi,VI,1,4,6,1,0,4,0,2,0,
+上位机程序\测试操作\支持文件\General(Mode)\FP ransparency 0 To 100.vi,VI,1,2,5,1,0,3,0,2,0,
+上位机程序\测试操作\支持文件\General(Mode)\File is Existent.vi,VI,3,0,0,0,2,0,0,0,0,Check if File or Folder Exists.vi×1;Obtain File Path.vi×1
+上位机程序\测试操作\支持文件\General(Mode)\Get StrArr Repeat Element.vi,VI,2,3,12,6,0,36,0,0,4,
+上位机程序\测试操作\支持文件\General(Mode)\Get String Height & Width.vi,VI,8,1,5,1,1,6,0,0,0,Get Text Rect.vi×1
+上位机程序\测试操作\支持文件\General(Mode)\Obain Monitor Info.vi,VI,3,1,7,1,0,3,0,3,0,
+上位机程序\测试操作\支持文件\General(Mode)\Obtain Absolute Path.vi,VI,1,2,4,2,0,3,0,1,2,
+上位机程序\测试操作\支持文件\General(Mode)\Obtain CCluster Refnum.vi,VI,4,1,3,1,0,6,0,2,0,
+上位机程序\测试操作\支持文件\General(Mode)\Obtain FP Ctrl Refnum.vi,VI,5,6,7,3,1,25,0,1,4,VI Scripting - Traverse.lvlib:Traverse for GObjects.vi×1
+上位机程序\测试操作\支持文件\General(Mode)\Obtain File Path.vi,VI,3,6,10,5,3,54,0,1,10,Obtain Absolute Path.vi×2;Obtain Relative Path.vi×1
+上位机程序\测试操作\支持文件\General(Mode)\Obtain Relative Path.vi,VI,1,1,2,1,0,0,0,0,0,
+上位机程序\测试操作\支持文件\General(Mode)\Obtain Resource File Path.vi,VI,1,3,5,2,0,3,0,1,2,
+上位机程序\测试操作\支持文件\General(Mode)\Obtain Time String.vi,VI,2,2,3,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\General(Mode)\ShutDownByRemote.vi,VI,2,3,2,1,2,8,0,0,3,System Exec.vi×2
+上位机程序\测试操作\支持文件\General(Mode)\SigName(Unit).vi,VI,3,1,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\General(Mode)\SigName(Unit)Array.vi,VI,3,0,0,1,1,3,0,0,0,SigName(Unit).vi×1
+上位机程序\测试操作\支持文件\General(Mode)\Sine Generator.vi,VI,4,3,5,0,1,0,0,0,0,NI_MABase.lvlib:Sine Waveform.vi×1
+上位机程序\测试操作\支持文件\General(Mode)\X乘以Y的N次方.vi,VI,4,0,1,1,0,1,0,0,0,
+上位机程序\测试操作\支持文件\Ini File VIs(Mode)\Action Config Ini.vi,VI,4,3,8,2,1,46,0,0,2,Read SysConfig Ini.vi×1
+上位机程序\测试操作\支持文件\Ini File VIs(Mode)\Cache2D.vi,VI,4,1,4,2,0,45,0,0,2,
+上位机程序\测试操作\支持文件\Ini File VIs(Mode)\Cfg_E2E.vi,VI,7,0,0,1,2,0,0,0,0,Sys_INI_Init.vi×1;Cfg_GetSystem.vi×1
+上位机程序\测试操作\支持文件\Ini File VIs(Mode)\Cfg_GetSystem.vi,VI,7,10,8,0,1,0,0,0,0,Cache2D.vi×1
+上位机程序\测试操作\支持文件\Ini File VIs(Mode)\Ini Cluster.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Ini File VIs(Mode)\Read SysConfig Ini.vi,VI,2,12,5,4,6,68,0,0,4,File is Existent.vi×1;NI_LVConfig.lvlib:Open Config Data.vi×1;NI_LVConfig.lvlib:Get Section Names.vi×1
+上位机程序\测试操作\支持文件\Ini File VIs(Mode)\ReadIni.vi,VI,2,12,5,4,6,68,0,0,4,File is Existent.vi×1;NI_LVConfig.lvlib:Open Config Data.vi×1;NI_LVConfig.lvlib:Get Section Names.vi×1
+上位机程序\测试操作\支持文件\Ini File VIs(Mode)\Sys_INI_Init.vi,VI,0,10,2,1,5,0,0,0,0,Cache2D.vi×4;ReadIni.vi×1
+上位机程序\测试操作\支持文件\Log File\Action Log File ( 产品参数记录 ).vi,VI,2,19,28,4,7,41,0,0,8,Action Config Ini.vi×2;Obtain Time String.vi×2;Creat Folder.vi×2
+上位机程序\测试操作\支持文件\Log File\Action Log File ( 日志 ).vi,VI,2,15,24,4,7,41,0,0,8,Action Config Ini.vi×2;Obtain Time String.vi×2;Creat Folder.vi×2
+上位机程序\测试操作\支持文件\Log File\Action Log File ( 软件参数记录 ).vi,VI,2,18,25,4,7,41,0,0,8,Action Config Ini.vi×2;Obtain Time String.vi×2;Creat Folder.vi×2
+上位机程序\测试操作\支持文件\Log File\Action Log File States.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Log File\Action Log File.vi,VI,2,10,14,4,6,29,0,0,8,Action Config Ini.vi×2;Creat Folder.vi×2;Obtain Time String.vi×2
+上位机程序\测试操作\支持文件\Main Parameter\Action Main Parameter States.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Main Parameter\Action MainParameter.vi,VI,2,12,18,10,5,129,1,5,9,Lv2g Main Parameter.vi×2;初始化数据显示簇.vi×2;Action Data(Dev).vi×1
+上位机程序\测试操作\支持文件\Main Parameter\Lv2g Main Parameter.vi,VI,2,6,5,3,10,41,0,0,2,Obtain MParameter SigName.vi×2;Precision Format String.vi×2;Str Array To U32 Array.vi×2
+上位机程序\测试操作\支持文件\Main Parameter\Main Parameter Cluster.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Main Parameter\Obtain MParameter SigName.vi,VI,5,3,3,2,0,17,0,0,2,
+上位机程序\测试操作\支持文件\Max Line Value\Action Line MAX Val States.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Max Line Value\Action Max Line Value.vi,VI,2,23,35,9,2,224,1,14,17,Action XYGraph Line.vi×1;缓冲区[XYGraph].vi×1
+上位机程序\测试操作\支持文件\PingIP.vi,VI,5,7,7,0,1,0,0,0,0,System Exec.vi×1
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\01.All Message Queues.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\01.Message Cluster.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\02.Del Q Element.vi,VI,5,4,7,6,0,41,0,0,6,
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\02.Obtain Message Queue.vi,VI,3,1,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\02.Q manager.vi,VI,5,2,8,6,0,40,0,0,7,
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\03.Create All Message Queues.vi,VI,3,2,2,1,8,6,0,0,2,02.Obtain Message Queue.vi×4;03.Enqueue Message.vi×4
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\03.Dequeue Message.vi,VI,6,4,3,3,1,33,0,0,6,Clear Errors.vi×1
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\03.Empty Message.vi,VI,5,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\03.Enqueue Message.vi,VI,7,1,3,1,0,12,0,0,2,
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\03.Lv2g All Message Queues.vi,VI,2,1,1,2,1,15,0,0,2,03.Create All Message Queues.vi×1
+上位机程序\测试操作\支持文件\Tools Bar(Program)\Tools Bar Init.vi,VI,1,5,6,2,0,12,0,3,3,
+上位机程序\测试操作\支持文件\Tools Bar(Program)\获取前面板图像.vi,VI,4,4,2,1,3,12,0,0,3,Write JPEG File.vi×1;Write PNG File.vi×1;Write BMP File.vi×1
+上位机程序\测试操作\支持文件\XYGraph Line\Action XYGraph Line States.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\XYGraph Line\Action XYGraph Line.vi,VI,7,22,40,12,4,229,1,7,15,Lv2g XYGraph Table.vi×2;初始化曲线名称簇.vi×2
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\Action XYGraph States.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\Action XYGraph.vi,VI,2,16,20,7,5,103,0,13,13,Action XYGraph Line.vi×3;缓冲区[XYGraph].vi×1;XYGraph Init.vi×1
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\Lv2g XYGraph Table.vi,VI,2,5,6,3,15,56,0,0,2,Str Array To U8 Array.vi×4;Str Array To DBL Array.vi×4;Str Array To U32 Array.vi×2
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Init.vi,VI,3,6,1,0,7,0,0,0,0,Action Config Ini.vi×3;Str To DBL.vi×3;Lv2g XYGraph Table.vi×1
+上位机程序\测试操作\支持文件\[试验流程][分系统](Program)\Reiceve.vi,VI,8,32,19,6,0,181,0,0,13,
+上位机程序\测试操作\支持文件\[试验流程][分系统](Program)\[Demo][Receive].vi,VI,4,4,2,1,2,2,0,0,0,Reiceve.vi×1;TCP Listen.vi×1
+上位机程序\测试操作\支持文件\[试验流程][分系统](Program)\分系统.vi,VI,8,21,29,5,4,63,5,0,11,Action Data(Dev).vi×2;Obtain Signal Type.vi×1;Reiceve.vi×1
+上位机程序\测试操作\支持文件\串口\串口解析\COM Msg Parity Check.vi,VI,3,0,8,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\串口\串口解析\Generate Parity.vi,VI,4,0,10,1,0,18,0,0,2,
+上位机程序\测试操作\支持文件\串口\串口解析\ReceiveBuffer.vi,VI,4,10,10,6,1,68,0,0,11,00.Msg Parity Check 01.vi×1
+上位机程序\测试操作\支持文件\串口\串口调试助手(单)\SystemSerials.vi,VI,2,4,1,1,5,6,0,0,0,Open Registry Key.vi×1;Close Registry Key.vi×1;Query Registry Key Info.vi×1
+上位机程序\测试操作\支持文件\串口\串口调试助手(单)\串口调试助手.vi,VI,12,45,50,20,2,173,12,9,45,VISA Configure Serial Port×1;General Error Handler.vi×1
+上位机程序\测试操作\支持文件\串口\串口调试助手(单)\获取本机串口资源.vi,VI,1,4,4,1,0,2,0,0,0,
+上位机程序\测试操作\支持文件\串口\串口调试助手(双)\Global[串口调试助手].vi,VI,1,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\串口\串口调试助手(双)\Main.vi,VI,0,9,5,4,0,23,0,0,8,
+上位机程序\测试操作\支持文件\串口\串口调试助手(双)\UpDateMsg.vi,VI,4,5,6,2,0,32,0,1,2,
+上位机程序\测试操作\支持文件\串口\串口调试助手(双)\串口调试助手1.vi,VI,12,47,53,20,2,183,12,9,47,VISA Configure Serial Port×1;General Error Handler.vi×1
+上位机程序\测试操作\支持文件\串口\串口调试助手(双)\串口调试助手2.vi,VI,13,59,72,24,6,225,10,11,55,UpDateMsg.vi×4;VISA Configure Serial Port×1;General Error Handler.vi×1
+上位机程序\测试操作\支持文件\串口\串口调试助手(双)\串口调试助手3.vi,VI,13,59,72,24,6,225,10,11,55,UpDateMsg.vi×4;VISA Configure Serial Port×1;General Error Handler.vi×1
+上位机程序\测试操作\支持文件\串口\串口调试助手(双)\数组排序.vi,VI,2,2,7,5,0,45,0,0,6,
+上位机程序\测试操作\支持文件\串口\串口调试助手(双)\获取本机串口资源[串口调试助手].vi,VI,1,4,4,1,0,2,0,0,0,
+上位机程序\测试操作\支持文件\串口操作\串口操作LV2.vi,VI,7,5,5,4,1,57,0,1,8,VISA Configure Serial Port×1
+上位机程序\测试操作\支持文件\分系统实验(Program)\GetValue.vi,VI,2,3,11,4,0,33,0,4,3,
+上位机程序\测试操作\支持文件\分系统实验(Program)\初始化数据显示簇.vi,VI,4,6,37,5,0,76,0,16,7,
+上位机程序\测试操作\支持文件\分系统实验(Program)\初始化曲线名称簇.vi,VI,5,28,27,3,0,40,0,5,3,
+上位机程序\测试操作\支持文件\分系统实验(Program)\求信号%.vi,VI,4,0,0,1,0,4,0,0,0,
+上位机程序\测试操作\支持文件\分系统实验(Program)\波形最大值与最小值.vi,VI,4,4,4,1,0,5,0,0,0,
+上位机程序\测试操作\支持文件\分系统实验(Program)\缓冲区[XYGraph].vi,VI,7,21,39,20,2,277,1,0,23,Action Config Ini.vi×1;Str To DBL.vi×1
+上位机程序\测试操作\支持文件\分系统实验(Program)\获取信号类型.vi,VI,4,9,4,5,0,55,0,0,8,
+上位机程序\测试操作\支持文件\协议操作\422Receive.vi,VI,5,14,17,6,0,34,0,1,10,
+上位机程序\测试操作\支持文件\协议操作\422解析.vi,VI,2,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\CTL\用户事件_事件类型.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\CTL\表头.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\CTL\选项卡控件.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\Init_CTL_DI&DOtable.vi,VI,2,7,10,1,0,3,0,6,0,
+上位机程序\测试操作\支持文件\协议操作\Init_CTL_串口号.vi,VI,4,6,9,1,0,5,0,2,0,
+上位机程序\测试操作\支持文件\协议操作\Pd_LV2Global_APSCWorkingCMDWorld.vi,VI,2,18,18,6,1,40,0,1,6,Read From Spreadsheet File.vi×1
+上位机程序\测试操作\支持文件\协议操作\Pd_RIUSendMsgUpack.vi,VI,2,89,59,0,0,0,1,0,0,
+上位机程序\测试操作\支持文件\协议操作\Pd_WorkingMsgUpack.vi,VI,2,190,111,2,0,13,1,0,0,
+上位机程序\测试操作\支持文件\协议操作\TDMS浏览器.vi,VI,0,0,0,0,1,0,0,0,0,TDMS - File Viewer.vi×1
+上位机程序\测试操作\支持文件\协议操作\丢失帧计数_4B.vi,VI,5,5,6,3,0,53,0,0,4,
+上位机程序\测试操作\支持文件\协议操作\丢失帧计数_4C.vi,VI,5,5,6,3,0,53,0,0,4,
+上位机程序\测试操作\支持文件\协议操作\产品协议位状态监控buffer.vi,VI,8,18,31,9,5,97,0,0,9,Access Read ALL.vi×3;Access Link.vi×1;Access Close.vi×1
+上位机程序\测试操作\支持文件\协议操作\位状态改变转文本行.vi,VI,9,16,20,5,0,65,0,0,8,
+上位机程序\测试操作\支持文件\协议操作\创建TDMS.vi,VI,1,13,9,0,1,3,0,0,0,创建存储文件夹.vi×1
+上位机程序\测试操作\支持文件\协议操作\创建存储文件夹.vi,VI,2,2,5,1,0,9,0,0,2,
+上位机程序\测试操作\支持文件\协议操作\刷新表格数据.vi,VI,2,2,6,1,1,9,0,2,2,十六进制转字符串.vi×1
+上位机程序\测试操作\支持文件\协议操作\发送数据解析.vi,VI,3,51,34,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\命令解析.vi,VI,4,2,3,1,1,6,0,0,2,十六进制转字符串.vi×1
+上位机程序\测试操作\支持文件\协议操作\字符串删除空格.vi,VI,3,0,5,1,1,1,0,0,0,Space Constant.vi×1
+上位机程序\测试操作\支持文件\协议操作\延迟前面板更新.vi,VI,4,0,3,1,0,9,0,2,2,
+上位机程序\测试操作\支持文件\协议操作\打包应答报文.vi,VI,8,4,21,4,0,113,0,2,14,
+上位机程序\测试操作\支持文件\协议操作\打包握手报文.vi,VI,1,3,15,2,0,41,0,0,7,
+上位机程序\测试操作\支持文件\协议操作\打包查询报文.vi,VI,2,1,4,2,0,10,0,2,2,
+上位机程序\测试操作\支持文件\协议操作\打包闲时报文.vi,VI,4,8,27,6,0,90,0,6,11,
+上位机程序\测试操作\支持文件\协议操作\报文int16处理.vi,VI,2,2,10,1,0,6,0,0,2,
+上位机程序\测试操作\支持文件\协议操作\改变标题.vi,VI,6,1,0,1,0,0,0,0,2,
+上位机程序\测试操作\支持文件\协议操作\故障索引.vi,VI,5,0,2,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\数值计算.vi,VI,4,0,2,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\数值计算_有符号.vi,VI,4,0,2,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\数据库连接字符串.vi,VI,4,6,9,2,1,6,0,1,4,路径处理.vi×1
+上位机程序\测试操作\支持文件\协议操作\数据解析.vi,VI,2,111,80,0,21,0,1,0,0,故障索引.vi×10;数值计算.vi×7;数值计算_有符号.vi×4
+上位机程序\测试操作\支持文件\协议操作\显示到界面.vi,VI,6,5,12,1,0,6,0,4,5,
+上位机程序\测试操作\支持文件\协议操作\树导航.vi,VI,2,25,31,8,0,59,0,5,9,
+上位机程序\测试操作\支持文件\协议操作\校验和1.vi,VI,7,1,9,2,0,29,0,3,4,
+上位机程序\测试操作\支持文件\协议操作\校验和2.vi,VI,7,3,10,2,0,20,0,3,3,
+上位机程序\测试操作\支持文件\协议操作\界面渐变显示.vi,VI,1,5,7,1,0,4,0,3,0,
+上位机程序\测试操作\支持文件\协议操作\界面渐变透明.vi,VI,1,3,6,1,0,3,0,3,0,
+上位机程序\测试操作\支持文件\协议操作\维护数据包解析.vi,VI,2,10,10,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\获取年月日.vi,VI,1,7,7,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\获取时分秒.vi,VI,1,7,7,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\获取树项名.vi,VI,2,3,4,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\协议操作\表格颜色.vi,VI,3,3,3,0,0,0,0,1,0,
+上位机程序\测试操作\支持文件\协议操作\计数器_4B.vi,VI,1,2,2,2,0,6,0,0,2,
+上位机程序\测试操作\支持文件\协议操作\设备类型.vi,VI,2,7,4,2,0,9,0,0,4,
+上位机程序\测试操作\支持文件\协议操作\路径处理.vi,VI,2,0,2,1,0,6,0,1,2,
+上位机程序\测试操作\支持文件\协议操作\附加数据段标题更新.vi,VI,5,41,50,15,0,106,0,16,23,
+上位机程序\测试操作\支持文件\复合数值显示\[属性写入]全控件警示？.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性写入]告警.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性写入]基本.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性写入]数值颜色.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性写入]简称可见？.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性写入]背景色.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性写入]范围.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性写入]闪烁.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性读取]全控件警示？.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性读取]告警.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性读取]基本.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性读取]数值颜色.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性读取]简称可见？.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性读取]背景色.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性读取]范围.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\[属性读取]闪烁.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\初始化.vi,VI,6,0,3,2,1,21,0,0,4,Version To Dotted String.vi×1
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件基本属性.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件属性.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件控件背景色属性.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件数值颜色属性.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件范围属性.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\数据.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\外观.vi,VI,13,13,38,7,2,139,4,6,15,复合数值显示.xctl:数值背景颜色.vi×2
+上位机程序\测试操作\支持文件\复合数值显示\数值背景颜色.vi,VI,5,4,17,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\数值范围枚举.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\复合数值显示\方法.vi,VI,7,0,1,0,0,0,0,0,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\DataBaseBuffer_APSC参数面板.vi,VI,13,1,6,1,0,0,0,0,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\DataBaseBuffer_应辅发电机.vi,VI,13,1,6,1,0,0,0,0,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\DataBaseBuffer_应辅液压泵.vi,VI,13,1,6,1,0,0,0,0,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\DataBaseBuffer_燃油供给设备.vi,VI,13,1,6,1,0,0,0,0,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\DataBaseBuffer_环控引气电负载.vi,VI,13,1,6,1,0,0,0,0,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\Lv2Global_YeYaFuZai.vi,VI,9,1,4,1,0,5,0,0,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化AO控件_应辅发电机.vi,VI,3,2,4,3,0,10,0,2,2,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化AO控件_应辅液压.vi,VI,3,2,4,3,0,10,0,2,2,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化AO控件_燃油供油.vi,VI,2,3,4,3,0,10,0,2,2,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化AO控件_环控引气.vi,VI,3,2,4,3,0,10,0,2,2,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化DO控件_应辅发电机.vi,VI,3,3,5,3,0,13,0,2,2,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化DO控件_应辅液压.vi,VI,3,3,5,3,0,13,0,2,2,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化DO控件_燃油供油.vi,VI,2,3,4,3,0,10,0,2,2,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化DO控件_环控引气.vi,VI,3,3,5,3,0,13,0,2,2,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得AI_Value引用_应辅发电机.vi,VI,5,8,13,0,0,0,0,4,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得AI_Value引用_应辅液压.vi,VI,8,10,16,0,0,0,0,5,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得AI_Value引用_燃油供油.vi,VI,5,6,10,0,0,0,0,3,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得AI_Value引用_环控引气.vi,VI,8,10,16,0,0,0,0,5,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得DO_Value引用_应辅发电机.vi,VI,2,2,4,0,0,0,0,1,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得DO_Value引用_应辅液压.vi,VI,2,2,4,0,0,0,0,1,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得DO_Value引用_燃油供油.vi,VI,2,2,4,0,0,0,0,1,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得DO_Value引用_环控引气.vi,VI,2,2,4,0,0,0,0,1,0,
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\设备状态[环控引气负载].vi,VI,2,12,7,1,0,28,0,1,6,
+上位机程序\测试操作\支持文件\子面板(Program)\燃油供给设备.vi,VI,8,18,10,6,2,47,0,1,9,Action Data(Dev).vi×2
+上位机程序\测试操作\支持文件\子面板(Program)\环控引气负载.vi,VI,16,21,18,6,2,119,0,2,14,Action Data(Dev).vi×2
+上位机程序\测试操作\支持文件\子面板(Program)\辅助发电机负载.vi,VI,15,21,33,6,3,70,0,5,10,Action Data(Dev).vi×3
+上位机程序\测试操作\支持文件\子面板(Program)\辅助液压泵负载.vi,VI,14,35,24,9,4,145,1,6,19,Action Data(Dev).vi×4
+上位机程序\测试操作\支持文件\存储状态监控.vi,VI,4,2,3,3,1,36,0,2,6,NI_PtbyPt.lvlib:Boolean Crossing PtByPt.vi×1
+上位机程序\测试操作\支持文件\状态栏操作\State bar操作.vi,VI,6,13,25,5,0,54,0,6,5,
+上位机程序\测试操作\支持文件\程控电源控制\PowerCTR.vi,VI,4,11,1,4,1,26,0,0,8,VISA Configure Serial Port×1
+上位机程序\测试操作\支持文件\程控电源控制\电源按钮交互.vi,VI,3,8,5,3,2,21,0,3,6,State bar操作.vi×2
+上位机程序\测试操作\支持文件\程控电源控制\电源输出 (子VI).vi,VI,6,11,11,4,2,56,0,4,4,PowerCTR.vi×2
+上位机程序\测试操作\支持文件\系统校准(Program)\初始化信号信息CTL.vi,VI,3,17,13,2,0,5,0,4,3,
+上位机程序\测试操作\支持文件\系统校准(Program)\线性拟合.vi,VI,10,1,3,0,1,0,0,0,0,NI_AALPro.lvlib:Linear Fit.vi×1
+上位机程序\测试操作\支持文件\编辑主屏&&波形参数(Program)\初始化树.vi,VI,4,10,10,3,0,21,0,1,2,
+上位机程序\测试操作\电子控制器协议版本选择.vi,VI,8,43,27,4,12,91,4,0,11,?×11;Clear Errors.vi×1
+上位机程序\测试操作\系统校准(APSC).vi,VI,51,186,363,40,24,626,85,35,96,?×21;General Error Handler.vi×1;Set Busy.vi×1
+上位机程序\测试操作\起动电机控制.vi,VI,0,11,4,6,12,16,0,0,0,Acquire Semaphore.vi×2;Release Semaphore.vi×2;电机起动状态_LV2.vi×2
+上位机程序\系统初始化.vi,VI,7,49,66,18,5,90,2,1,26,File is Existent.vi×2;FP Transparency 100 To 0.vi×1;Action Config Ini.vi×1
+上位机程序\设备驱动\LabSQL\Command\ADO Command Create.vi,VI,4,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Command\ADO Command Destroy.vi,VI,3,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Command\ADO Command Execute.vi,VI,5,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Command\ADO Command Get Integer Parameter Value.vi,VI,6,1,3,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Command\ADO Command Get Parameters.vi,VI,5,0,1,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Command\ADO Command Set Active Connection.vi,VI,5,0,1,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Command\ADO Command Set Command Text.vi,VI,5,3,1,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Command\ADO Command Set Paramter Value.vi,VI,6,0,2,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Command\ADO Command Set Stored Procedure Text.vi,VI,6,2,1,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Command\ADO Command Set String Parameter Value.vi,VI,6,0,2,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Connection\ADO Connection Begin Transaction.vi,VI,5,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Connection\ADO Connection Close.vi,VI,4,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Connection\ADO Connection Commit Transaction.vi,VI,4,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Connection\ADO Connection Create.vi,VI,4,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Connection\ADO Connection Destroy.vi,VI,3,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Connection\ADO Connection Execute.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Connection\ADO Connection Open.vi,VI,5,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Connection\ADO Connection Rollback Transaction.vi,VI,4,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Connection\ADO Connection Set Mode.vi,VI,5,0,1,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Connection\ADO Connection Set Timeout.vi,VI,5,0,1,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Fields Get Count.vi,VI,5,0,1,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Fields Item.vi,VI,6,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Item Value.vi,VI,5,1,2,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset Addnew.vi,VI,7,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset BOF.vi,VI,5,0,1,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset Cache Size.vi,VI,5,0,1,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset Close.vi,VI,4,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset Create.vi,VI,4,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset Delete Record.vi,VI,5,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset Destroy.vi,VI,3,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset EOF.vi,VI,5,0,1,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset Find.vi,VI,5,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset Get Fields.vi,VI,5,0,1,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset GetString.vi,VI,6,6,3,1,0,12,0,0,2,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset Move.vi,VI,5,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset MoveFirst.vi,VI,4,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset MoveLast.vi,VI,4,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset MoveNext.vi,VI,4,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset MovePrev.vi,VI,4,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset Open.vi,VI,9,0,1,0,0,0,0,0,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Recordset RecordCount.vi,VI,5,0,1,0,0,0,0,1,0,
+上位机程序\设备驱动\LabSQL\Recordset\ADO Set Field Value.vi,VI,6,0,1,1,0,2,0,0,0,
+上位机程序\设备驱动\LabSQL\SQL Execute.vi,VI,9,2,3,2,3,24,0,0,2,ADO Connection Execute.vi×1;SQL Fetch Data (GetString).vi×1;ADO Recordset Destroy.vi×1
+上位机程序\设备驱动\LabSQL\SQL Fetch Data (GetString).vi,VI,6,3,8,2,1,5,0,0,0,ADO Recordset GetString.vi×1
+上位机程序\设备驱动\LabSQL\SQL Fetch Data.vi,VI,6,2,6,3,7,20,0,0,2,ADO Recordset MoveFirst.vi×1;ADO Recordset Get Fields.vi×1;ADO Fields Get Count.vi×1
+上位机程序\通用模块\01_系统支持\Digital level manage.vi,VI,5,2,0,3,0,31,0,0,4,
+上位机程序\通用模块\01_系统支持\Glo_全局变量.vi,VI,13,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\01_系统支持\Global Variable.vi,VI,9,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\01_系统支持\VI_文件路径_获取数据库信息.vi,VI,3,3,0,0,1,0,0,0,0,VI_文件路径_获取相关路径.vi×1
+上位机程序\通用模块\01_系统支持\VI_文件路径_获取目录.vi,VI,3,8,14,1,2,21,0,1,2,Application Directory.vi×2
+上位机程序\通用模块\01_系统支持\VI_文件路径_获取相关路径.vi,VI,2,11,13,3,1,28,0,0,8,VI_文件路径_获取目录.vi×1
+上位机程序\通用模块\01_系统支持\Write log.vi,VI,2,19,37,5,2,59,0,1,9,Clear Errors.vi×2
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_数据库_表格字段_01用户管理.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_文件路径_相关路径类型.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_文件路径_软件系统目录.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_用户管理_完成.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_用户管理_用户信息.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_用户管理_用户权限.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_用户管理_确认.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_用户管理_重置.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\01_系统支持\自定义控件\取消按钮.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\01_系统支持\自定义控件\登录按钮.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\01_系统支持\配置全局\Glo_配置缓存.vi,VI,4,2,4,2,0,41,0,0,2,
+上位机程序\通用模块\01_系统支持\配置全局\Glo_配置缓存2D.vi,VI,4,1,4,2,0,45,0,0,2,
+上位机程序\通用模块\02_启动界面\Start up VI.vi,VI,2,2,0,0,0,0,0,0,0,
+上位机程序\通用模块\03_用户登录\Login_Check.vi,VI,6,2,6,0,0,0,0,0,0,
+上位机程序\通用模块\03_用户登录\登录.vi,VI,6,37,38,6,3,23,11,2,14,Action Database(APSC).vi×3
+上位机程序\通用模块\04_板卡自检\支持子VI\Create board status.vi,VI,6,6,3,1,0,15,0,0,2,
+上位机程序\通用模块\04_板卡自检\支持子VI\Customized error.vi,VI,4,0,1,1,0,12,0,0,2,
+上位机程序\通用模块\04_板卡自检\支持子VI\HW validation Init.vi,VI,6,7,4,0,1,0,0,4,0,Write log.vi×1
+上位机程序\通用模块\04_板卡自检\支持子VI\HW validation operation.vi,VI,7,14,16,3,3,28,0,3,4,self validation status.vi×1;HW validation dynmaic.vi×1;Action Database(APSC).vi×1
+上位机程序\通用模块\04_板卡自检\支持子VI\HW validation\HW validation dynmaic.vi,VI,9,15,8,1,5,30,0,0,5,硬件板卡查询.vi×3;PingIP.vi×1;VI_28V程控电源控制_1.vi×1
+上位机程序\通用模块\04_板卡自检\支持子VI\self validation status.vi,VI,7,4,3,4,0,40,0,0,7,
+上位机程序\通用模块\04_板卡自检\支持子VI\硬件板卡查询.vi,VI,5,9,7,4,5,23,0,2,2,nisyscfg.lvlib:Initialize Session.vi×1;nisyscfg.lvlib:Find Hardware.vi×1;nisyscfg.lvlib:Create Filter.vi×1
+上位机程序\通用模块\04_板卡自检\支持控件\HW validation.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\04_板卡自检\支持控件\validation status.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\04_板卡自检\板卡自检.vi,VI,5,50,60,11,14,126,0,19,20,Write log.vi×4;Clear Errors.vi×3;Action Database(APSC).vi×2
+上位机程序\通用模块\05_用户管理\SubVIs\VI_用户管理_查看用户_查看用户信息.vi,VI,3,7,13,1,1,9,0,0,2,Action Database(APSC).vi×1
+上位机程序\通用模块\05_用户管理\SubVIs\VI_用户管理_检索所有可用用户.vi,VI,10,9,8,0,1,0,0,0,0,Action Database(APSC).vi×1
+上位机程序\通用模块\05_用户管理\SubVIs\更新登陆次数以及时间.vi,VI,4,10,4,1,2,5,0,0,0,Action Database(APSC).vi×2
+上位机程序\通用模块\05_用户管理\修改密码\Ctrl_用户管理_修改密码.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\05_用户管理\修改密码\VI_用户管理_修改密码_修改密码完成.vi,VI,3,3,11,2,2,21,0,3,4,VI_用户管理_修改密码_更新数据库.vi×1;VI_用户管理_检索所有可用用户.vi×1
+上位机程序\通用模块\05_用户管理\修改密码\VI_用户管理_修改密码_更新数据库.vi,VI,4,4,1,0,1,0,0,0,0,Action Database(APSC).vi×1
+上位机程序\通用模块\05_用户管理\修改密码\VI_用户管理_修改密码_设置用户名.vi,VI,4,3,4,0,1,0,0,0,0,Action Database(APSC).vi×1
+上位机程序\通用模块\05_用户管理\修改密码\VI_用户管理_修改密码_重置其他控件.vi,VI,3,1,5,0,0,0,0,3,0,
+上位机程序\通用模块\05_用户管理\删除用户\VI_用户管理_删除用户_删除确定.vi,VI,5,9,12,5,2,62,0,2,8,VI_用户管理_删除用户_更新数据库.vi×1;VI_用户管理_删除用户_设置删除用户表格.vi×1
+上位机程序\通用模块\05_用户管理\删除用户\VI_用户管理_删除用户_更新数据库.vi,VI,3,3,1,0,1,0,0,0,0,Action Database(APSC).vi×1
+上位机程序\通用模块\05_用户管理\删除用户\VI_用户管理_删除用户_设置删除用户表格.vi,VI,3,1,3,0,1,0,0,0,0,VI_用户管理_检索所有可用用户.vi×1
+上位机程序\通用模块\05_用户管理\增加用户\Ctrl_用户管理_增加用户.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\通用模块\05_用户管理\增加用户\VI_用户管理_增加用户_增加用户完成.vi,VI,3,4,13,3,2,45,0,5,6,VI_用户管理_增加用户_更新数据库.vi×1;VI_用户管理_检索所有可用用户.vi×1
+上位机程序\通用模块\05_用户管理\增加用户\VI_用户管理_增加用户_更新数据库.vi,VI,6,6,3,0,1,0,0,0,0,Action Database(APSC).vi×1
+上位机程序\通用模块\05_用户管理\增加用户\VI_用户管理_增加用户_重置其他控件.vi,VI,3,1,6,0,0,0,0,4,0,
+上位机程序\通用模块\05_用户管理\用户管理.vi,VI,22,27,57,8,12,46,5,11,12,Write log.vi×3;VI_用户管理_查看用户_查看用户信息.vi×2;VI_用户管理_删除用户_设置删除用户表格.vi×1
+上位机程序\通用模块\06_关于\关于.vi,VI,3,12,23,4,4,27,0,1,8,Clear Errors.vi×2;System Exec.vi×1;Check if File or Folder Exists.vi×1
+上位机程序\采集控制\TCP Q&A.vi,VI,0,40,25,14,15,173,0,0,28,03.Enqueue Message.vi×4;Action Config Ini.vi×3;03.PackMsg[TCP].vi×2
+上位机程序\采集控制\TCP Receive(The).vi,VI,0,22,23,11,10,59,0,0,18,?×9;Error Cluster From Error Code.vi×1
+上位机程序\采集控制\TCP Send(The).vi,VI,0,34,20,8,16,109,0,0,17,?×15;Error Cluster From Error Code.vi×1
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.Msg Cluster.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg.CmdType.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg.Status.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg.SysTag.ctl,CTL,0,0,0,0,0,0,0,0,0,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\02.LV2G TCP Rceiv Buf(APSC).vi,VI,7,14,13,7,1,94,0,0,10,00.Msg Parity Check 01.vi×1
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\02.LV2G TCP Rceiv Buf(Acq).vi,VI,7,14,13,7,1,94,0,0,10,00.Msg Parity Check 01.vi×1
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\02.LV2G TCP Rceiv Buf(Dev).vi,VI,7,14,13,7,1,94,0,0,10,00.Msg Parity Check 01.vi×1
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\02.LV2G TCP Rceiv Buf(Q&A).vi,VI,7,14,13,7,1,94,0,0,10,00.Msg Parity Check 01.vi×1
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\02.LV2G TCP Rceiv Buf(The).vi,VI,7,14,13,7,1,94,0,0,10,00.Msg Parity Check 01.vi×1
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\03.LV2G TCP Connections(APSC).vi,VI,3,3,5,3,0,21,1,0,5,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\03.LV2G TCP Connections(Acq).vi,VI,3,3,5,3,0,21,1,0,5,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\03.LV2G TCP Connections(Dev).vi,VI,3,3,5,3,0,21,1,0,5,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\03.LV2G TCP Connections(The).vi,VI,3,3,5,3,0,21,1,0,5,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\03.PackMsg[TCP].vi,VI,4,4,21,4,0,59,0,0,6,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\03.TCP Write.vi,VI,13,2,22,4,0,59,0,0,6,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\02.General VIs\00.Msg Parity Check 01.vi,VI,3,0,9,2,0,10,0,0,2,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\02.General VIs\00.十六进制转字符串.vi,VI,2,5,6,3,0,10,0,0,4,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\02.General VIs\00.字符串转十六进制.vi,VI,2,8,20,3,0,12,0,0,2,
+上位机程序\采集控制\支持文件\Obtain Date And Time.vi,VI,1,13,13,0,0,0,0,0,0,
+上位机程序\采集控制\支持文件\Send Msg Pack.vi,VI,5,2,23,5,0,171,0,0,15,
+上位机程序\采集控制\支持文件\发送报文打包.vi,VI,3,2,26,4,0,158,0,0,14,
+上位机程序\采集控制\调试程序\INI文件操作.vi,VI,2,0,0,2,5,13,0,0,0,NI_LVConfig.lvlib:Open Config Data.vi×1;NI_LVConfig.lvlib:Close Config Data.vi×1;NI_LVConfig.lvlib:Get Section Names.vi×1
+上位机程序\采集控制\调试程序\TDMS写入布尔数组.vi,VI,0,4,4,1,0,4,0,0,0,
+上位机程序\采集控制\调试程序\公式节点.vi,VI,1,3,1,0,0,0,0,0,0,
+上位机程序\采集控制\调试程序\写入csv文件demo.vi,VI,0,6,9,0,2,0,0,0,0,Creat Folder.vi×1;Obtain Time String.vi×1
+上位机程序\采集控制\调试程序\系统自带TDMS文件浏览器.vi,VI,0,0,0,0,1,0,0,0,0,TDMS - File Viewer.vi×1
+上位机程序\采集控制\调试程序\表达式节点.vi,VI,2,0,1,0,0,0,0,0,0,
+上位机程序\门限值提示 (子VI).vi,VI,5,4,21,4,0,3,0,0,8,
+下位机程序\MainVI.vi,VI,0,0,0,0,0,0,0,0,0,
+下位机程序\测试操作\TCP Answer.vi,VI,2,55,61,14,23,253,0,1,30,03.PackMsg[TCP].vi×7;03.Enqueue Message.vi×4;Error Cluster From Error Code.vi×1
+下位机程序\测试操作\TCP Listening.vi,VI,2,18,18,7,7,93,0,0,14,03.Enqueue Message.vi×4;Error Cluster From Error Code.vi×1;LV2G PXI SystemCfg.vi×1
+下位机程序\测试操作\TCP Query.vi,VI,2,19,19,12,10,99,0,0,20,03.Enqueue Message.vi×4;02.Lv2g_TCP Rcv Buf.vi×2;03.Lv2g_TCP(Query).vi×2
+下位机程序\测试操作\TCP Receive.vi,VI,2,18,22,11,9,50,0,0,18,03.Enqueue Message.vi×2;02.Lv2g_TCP Rcv Buf.vi×2;FunGlobal.vi×2
+下位机程序\测试操作\TCP Send.vi,VI,2,13,14,6,9,64,0,0,12,03.Enqueue Message.vi×2;03.Lv2g_TCP Connections.vi×2;Error Cluster From Error Code.vi×1
+下位机程序\测试操作\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,CTL,0,0,0,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg.CmdType.ctl,CTL,0,0,0,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\Bus Protocol VIs\01.TCP VIs\02.Lv2g_TCP Rcv Buf.vi,VI,7,14,13,7,1,94,0,0,10,00.Msg Parity Check 01.vi×1
+下位机程序\测试操作\支持文件\Bus Protocol VIs\01.TCP VIs\03.Lv2g_TCP Connections.vi,VI,3,3,5,3,0,21,1,0,5,
+下位机程序\测试操作\支持文件\Bus Protocol VIs\01.TCP VIs\03.Lv2g_TCP(Query).vi,VI,3,3,5,3,0,21,1,0,5,
+下位机程序\测试操作\支持文件\Bus Protocol VIs\01.TCP VIs\03.PackMsg[TCP].vi,VI,4,4,21,4,0,59,0,0,6,
+下位机程序\测试操作\支持文件\Bus Protocol VIs\02.General VIs\00.Msg Parity Check 01.vi,VI,3,0,9,2,0,10,0,0,2,
+下位机程序\测试操作\支持文件\Bus Protocol VIs\02.General VIs\00.十六进制转字符串.vi,VI,2,5,6,3,0,10,0,0,4,
+下位机程序\测试操作\支持文件\Bus Protocol VIs\02.General VIs\00.字符串转十六进制.vi,VI,2,8,20,3,0,12,0,0,2,
+下位机程序\测试操作\支持文件\Convert VIs(Mode)\DBL Array To Str Array.vi,VI,3,0,1,1,0,2,0,0,0,
+下位机程序\测试操作\支持文件\Convert VIs(Mode)\Precision Format String.vi,VI,3,0,1,1,0,3,0,0,0,
+下位机程序\测试操作\支持文件\Convert VIs(Mode)\Str Array To DBL Array.vi,VI,3,2,3,2,1,12,0,0,2,Str To DBL.vi×1
+下位机程序\测试操作\支持文件\Convert VIs(Mode)\Str Array To I32 Array.vi,VI,3,2,3,2,1,12,0,0,2,Str To I32.vi×1
+下位机程序\测试操作\支持文件\Convert VIs(Mode)\Str Array To U32 Array.vi,VI,3,2,3,2,1,12,0,0,2,Str To U32.vi×1
+下位机程序\测试操作\支持文件\Convert VIs(Mode)\Str Array To U8 Array.vi,VI,3,2,3,2,1,12,0,0,2,Str To U8.vi×1
+下位机程序\测试操作\支持文件\Convert VIs(Mode)\Str To DBL.vi,VI,3,1,1,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\Convert VIs(Mode)\Str To I32.vi,VI,3,1,1,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\Convert VIs(Mode)\Str To U32.vi,VI,3,1,1,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\Convert VIs(Mode)\Str To U8.vi,VI,3,1,1,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\Convert VIs(Mode)\Str YorT Array To Bool Array.vi,VI,2,0,0,1,1,2,0,0,0,Str YorT Array To Bool.vi×1
+下位机程序\测试操作\支持文件\Convert VIs(Mode)\Str YorT Array To Bool.vi,VI,2,3,1,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\General(Mode)\Calculate Signal Index Array.vi,VI,5,0,0,1,1,5,0,0,0,Calculate Signal Index.vi×1
+下位机程序\测试操作\支持文件\General(Mode)\Calculate Signal Index.vi,VI,5,0,4,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\General(Mode)\Creat Folder.vi,VI,2,0,1,1,1,6,0,0,2,Check if File or Folder Exists.vi×1
+下位机程序\测试操作\支持文件\General(Mode)\Defer Pannel Updates.vi,VI,4,0,3,1,0,9,0,2,2,
+下位机程序\测试操作\支持文件\General(Mode)\FP Transparency 100 To 0.vi,VI,1,4,6,1,0,4,0,2,0,
+下位机程序\测试操作\支持文件\General(Mode)\FP ransparency 0 To 100.vi,VI,1,2,5,1,0,3,0,2,0,
+下位机程序\测试操作\支持文件\General(Mode)\File is Existent.vi,VI,3,0,0,0,2,0,0,0,0,Check if File or Folder Exists.vi×1;Obtain File Path.vi×1
+下位机程序\测试操作\支持文件\General(Mode)\Get StrArr Repeat Element.vi,VI,2,3,12,6,0,36,0,0,4,
+下位机程序\测试操作\支持文件\General(Mode)\Get String Height & Width.vi,VI,8,1,5,1,1,6,0,0,0,Get Text Rect.vi×1
+下位机程序\测试操作\支持文件\General(Mode)\Obain Monitor Info.vi,VI,3,1,7,1,0,3,0,3,0,
+下位机程序\测试操作\支持文件\General(Mode)\Obtain Absolute Path.vi,VI,1,2,4,2,0,3,0,1,2,
+下位机程序\测试操作\支持文件\General(Mode)\Obtain CCluster Refnum.vi,VI,4,1,3,1,0,6,0,2,0,
+下位机程序\测试操作\支持文件\General(Mode)\Obtain FP Ctrl Refnum.vi,VI,5,6,7,3,1,25,0,1,4,VI Scripting - Traverse.lvlib:Traverse for GObjects.vi×1
+下位机程序\测试操作\支持文件\General(Mode)\Obtain File Path.vi,VI,3,6,10,5,3,54,0,1,10,Obtain Absolute Path.vi×2;Obtain Relative Path.vi×1
+下位机程序\测试操作\支持文件\General(Mode)\Obtain Relative Path.vi,VI,1,1,2,1,0,0,0,0,0,
+下位机程序\测试操作\支持文件\General(Mode)\Obtain Resource File Path.vi,VI,1,3,5,2,0,3,0,1,2,
+下位机程序\测试操作\支持文件\General(Mode)\Obtain Time String.vi,VI,2,2,3,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\General(Mode)\SigName(Unit).vi,VI,3,1,1,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\General(Mode)\SigName(Unit)Array.vi,VI,3,0,0,1,1,3,0,0,0,SigName(Unit).vi×1
+下位机程序\测试操作\支持文件\General(Mode)\Sine Generator.vi,VI,4,3,5,0,1,0,0,0,0,NI_MABase.lvlib:Sine Waveform.vi×1
+下位机程序\测试操作\支持文件\General(Mode)\X乘以Y的N次方.vi,VI,4,0,1,1,0,1,0,0,0,
+下位机程序\测试操作\支持文件\Ini File VIs(Mode)\Action Config Ini.vi,VI,4,2,7,2,1,43,0,0,2,Read SysConfig Ini.vi×1
+下位机程序\测试操作\支持文件\Ini File VIs(Mode)\Ini Cluster.ctl,CTL,0,0,0,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\Ini File VIs(Mode)\Read SysConfig Ini.vi,VI,2,12,5,4,6,68,0,0,4,NI_LVConfig.lvlib:Open Config Data.vi×1;NI_LVConfig.lvlib:Get Section Names.vi×1;NI_LVConfig.lvlib:Get Key Names.vi×1
+下位机程序\测试操作\支持文件\Sys Msg VIs\01.All Message Queues.ctl,CTL,0,0,0,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\Sys Msg VIs\01.Message Cluster.ctl,CTL,0,0,0,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\Sys Msg VIs\02.Del Q Element.vi,VI,5,4,7,6,0,41,0,0,6,
+下位机程序\测试操作\支持文件\Sys Msg VIs\02.Obtain Message Queue.vi,VI,3,1,1,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\Sys Msg VIs\03.Create All Message Queues.vi,VI,3,3,3,3,14,23,0,0,4,02.Obtain Message Queue.vi×7;03.Enqueue Message.vi×7
+下位机程序\测试操作\支持文件\Sys Msg VIs\03.Dequeue Message.vi,VI,6,4,3,3,1,33,0,0,6,Clear Errors.vi×1
+下位机程序\测试操作\支持文件\Sys Msg VIs\03.Empty Message.vi,VI,5,0,1,0,0,0,0,0,0,
+下位机程序\测试操作\支持文件\Sys Msg VIs\03.Enqueue Message.vi,VI,7,1,3,1,0,12,0,0,2,
+下位机程序\采集控制\支持文件\AI任务批量配置.vi,VI,6,2,2,2,1,21,0,0,2,AI任务配置.vi×1
+下位机程序\采集控制\支持文件\AI任务配置.vi,VI,4,8,0,0,3,0,0,0,0,DAQmx Create Task.vi×1;DAQmx Timing.vi×1;DAQmx Create Virtual Channel.vi×1
+下位机程序\采集控制\支持文件\AI批量滤波.vi,VI,2,0,0,1,1,2,0,0,0,AI滤波.vi×1
+下位机程序\采集控制\支持文件\AI批量采集.vi,VI,6,2,4,2,1,19,0,0,2,DAQmx Read.vi×1
+下位机程序\采集控制\支持文件\AI滤波.vi,VI,2,1,7,0,0,0,0,0,0,
+下位机程序\采集控制\支持文件\AO任务批量配置.vi,VI,4,0,0,2,1,11,0,0,2,AO任务配置.vi×1
+下位机程序\采集控制\支持文件\AO任务配置.vi,VI,4,10,2,0,3,12,0,1,0,DAQmx Create Virtual Channel.vi×1;DAQmx Create Task.vi×1;DAQmx Timing.vi×1
+下位机程序\采集控制\支持文件\AO批量输出.vi,VI,7,2,1,2,1,24,0,0,2,DAQmx Write.vi×1
+下位机程序\采集控制\支持文件\DAQmx批量开始任务.vi,VI,4,0,0,1,1,2,0,0,0,DAQmx Start Task.vi×1
+下位机程序\采集控制\支持文件\DAQmx批量清除任务.vi,VI,3,0,0,2,1,7,0,0,2,DAQmx Clear Task.vi×1
+下位机程序\采集控制\支持文件\DI任务批量配置.vi,VI,4,0,0,2,1,11,0,0,2,DI任务配置.vi×1
+下位机程序\采集控制\支持文件\DI任务配置.vi,VI,4,2,0,0,2,0,0,0,0,DAQmx Create Task.vi×1;DAQmx Create Virtual Channel.vi×1
+下位机程序\采集控制\支持文件\DI批量采集.vi,VI,5,1,0,2,1,15,0,0,2,DAQmx Read.vi×1
+下位机程序\采集控制\支持文件\DO任务批量配置.vi,VI,4,0,0,2,1,11,0,0,2,DO任务配置.vi×1
+下位机程序\采集控制\支持文件\DO任务配置.vi,VI,4,2,0,0,2,0,0,0,0,DAQmx Create Task.vi×1;DAQmx Create Virtual Channel.vi×1
+下位机程序\采集控制\支持文件\DO批量输出.vi,VI,5,3,5,3,1,18,0,0,2,DAQmx Write.vi×1
+下位机程序\采集控制\支持文件\RT屏幕打印字符串.vi,VI,1,1,1,0,1,0,0,0,0,NI_Real-Time Target Support.lvlib:RT Debug String.vi×1
+下位机程序\采集控制\支持文件\Smart Buffer (DBL).vi,VI,9,13,33,9,0,203,0,0,17,
+下位机程序\采集控制\支持文件\初始化通道名称.vi,VI,4,0,2,1,0,2,0,0,0,
+下位机程序\采集控制\支持文件\数值数组转换为布尔数组.vi,VI,2,0,1,1,0,2,0,0,0,
+下位机程序\采集控制\支持文件\数据转换.vi,VI,4,4,5,6,4,72,0,0,8,LV2G PXI AICfg.vi×2;LV2G PXI AOCfg.vi×2
+下位机程序\采集控制\支持文件\文件头信息存储.vi,VI,6,1,2,2,0,23,0,0,2,
+下位机程序\采集控制\支持文件\筛选保存数据.vi,VI,10,24,45,10,4,90,0,0,10,LV2G PXI AOCfg.vi×1;LV2G PXI AICfg.vi×1;LV2G PXI DICfg.vi×1
+下位机程序\采集控制\支持文件\筛选保存数据名称.vi,VI,2,24,46,8,4,96,0,0,8,LV2G PXI AICfg.vi×1;LV2G PXI AOCfg.vi×1;LV2G PXI DICfg.vi×1
+下位机程序\采集控制\支持文件\自定义控件\文件头信息.ctl,CTL,0,0,0,0,0,0,0,0,0,
+下位机程序\采集控制\支持文件\自定义控件\状态机.ctl,CTL,0,0,0,0,0,0,0,0,0,
+下位机程序\采集控制\支持文件\获取DAQmx通道索引及数组个数.vi,VI,4,8,11,4,0,41,0,0,2,
+下位机程序\采集控制\支持文件\获取PXI序列号.vi,VI,2,0,1,0,2,0,0,1,0,nisyscfg.lvlib:Initialize Session.vi×1;nisyscfg.lvlib:Close.vi×1
+下位机程序\采集控制\支持文件\获取当前时间标签.vi,VI,2,2,3,0,0,0,0,0,0,
+下位机程序\采集控制\支持文件\设置线程运行CPU.vi,VI,3,1,2,0,1,0,0,0,0,NI_Real-Time Target Support.lvlib:RT Get Number of CPUs.vi×1
+下位机程序\采集控制\支持文件\重排数组位数.vi,VI,1,3,1,1,0,1,0,0,0,
+下位机程序\采集控制\数据保存.vi,VI,2,42,48,7,11,314,0,0,16,Action Config Ini.vi×2;Error Cluster From Error Code.vi×1;筛选保存数据名称.vi×1
+下位机程序\采集控制\采集控制.vi,VI,2,0,1,1,0,3,0,0,2,

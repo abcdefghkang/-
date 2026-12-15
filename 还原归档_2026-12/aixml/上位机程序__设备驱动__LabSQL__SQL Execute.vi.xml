@@ -1,0 +1,52 @@
+<VI _name="SQL Execute.vi" description="SQL Execute is a top-level function for performing a SQL query on a database\2C and if appropriate\2C getting the rows that are returned by the query. It assumes you have already created an ADO Connection object\2C which you must wire to this VI's input.\0A\0ACommand Text is the SQL statement (be sure and terminate it with a semicolon).\0AReturn Data is a Boolean\2C which when TRUE (the default)\2C tells this VI to retrieve data back from the query. Only set this to FALSe if you are sending a SQL command that will not return data (eg\2C an UPDATE command).\0A\0AData is a 2-D array of strings which contains the rows returned by the SQL statement.\0A\0ARows fetched tells you how many rows were returned by the function.\0A\0ARetries is a integer that lets you specify how many times you wan to retry the SQL command. Normally you shouldn't need this; use it only if you have a very slow DB or the records are being locked out whil you try to execute a SQL command.">
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="127" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:127.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="91" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:171.value" />
+  <Control _name="ADODB._Connection In" type="ref{ActiveX}" uid="83" uid_parent="root" value="" conIdx="11" connection="required" outputs="value:83.value" />
+  <Control _name="Command Text" type="string" uid="74" uid_parent="root" value="" conIdx="10" connection="required" outputs="value:74.value" />
+  <Indicator _name="ADODB._Connection Out" type="ref{ActiveX}" uid="66" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:83.value" />
+  <Control _name="Return Data (T)" type="bool" uid="59" uid_parent="root" value="true" conIdx="9" connection="recommended" outputs="value:59.value" />
+  <Control _name="Retries" type="int32" uid="7" uid_parent="root" value="0" outputs="value:7.value" />
+  <Structure _name="While Loop" uid="168" uid_parent="root" count="168.value">
+    <Indicator _name="Data" type="array.2{string.String}" uid="29" uid_parent="168" value="[]" conIdx="2" connection="recommended" inputs="value:295.value" />
+    <Indicator _name="Rows Fetched" type="int32" uid="18" uid_parent="168" value="0" conIdx="1" connection="recommended" inputs="value:294.value" />
+    <Node _name="Less?" uid="258" uid_parent="168" inputs="y:170.value,x:168.value" outputs="x &lt; y?:258.x &lt; y?" />
+    <Call uid="651" uid_parent="168" target="ADO Connection Execute.vi" outputs="error out:651.error out,RecordSet:651.RecordSet,ADODB._Connection Out:" inputs="error in (no error):173.value,CommandText:174.value,ADODB._Connection In:172.value" />
+    <Structure _name="Case Structure" uid="289" uid_parent="168" selectin="175.value">
+      <Tunnel _id="In1" uid="292" uid_parent="289" inputs="value:651.error out" />
+      <Tunnel _id="In2" uid="293" uid_parent="289" inputs="value:651.RecordSet" />
+      <CaseFrame selector="False" uid="300" uid_parent="289" selectout="">
+        <Tunnel _id="In1" uid="321" uid_parent="300" outputs="value:321.value" />
+        <Tunnel _id="In2" uid="324" uid_parent="300" outputs="value:324.value" />
+        <Tunnel _id="Out1" uid="318" uid_parent="300" inputs="value:311.value" />
+        <Tunnel _id="Out4" uid="363" uid_parent="300" inputs="value:336.value" />
+        <Tunnel _id="Out2" uid="327" uid_parent="300" inputs="value:321.value" />
+        <Tunnel _id="Out3" uid="330" uid_parent="300" inputs="value:324.value" />
+        <Constant _name="Rows Fetched" type="int32" uid="311" uid_parent="300" value="0" outputs="value:311.value" />
+        <Constant _name="Data" type="array.2{string.String}" uid="336" uid_parent="300" value="[]" outputs="value:336.value" />
+      </CaseFrame>
+      <CaseFrame selector="True" uid="379" uid_parent="289" selectout="">
+        <Tunnel _id="In1" uid="425" uid_parent="379" outputs="value:425.value" />
+        <Tunnel _id="In2" uid="426" uid_parent="379" outputs="value:426.value" />
+        <Tunnel _id="Out1" uid="424" uid_parent="379" inputs="value:764.Rows Fetched" />
+        <Tunnel _id="Out4" uid="429" uid_parent="379" inputs="value:764.Data" />
+        <Tunnel _id="Out2" uid="428" uid_parent="379" inputs="value:764.error out" />
+        <Tunnel _id="Out3" uid="427" uid_parent="379" inputs="value:764.ADODB._Recordset Out" />
+        <Call uid="764" uid_parent="379" target="SQL Fetch Data (GetString).vi" outputs="error out:764.error out,ADODB._Recordset Out:764.ADODB._Recordset Out,Rows Fetched:764.Rows Fetched,Data:764.Data" inputs="error in (no error):425.value,ADODB._Recordset In:426.value" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="294" uid_parent="289" outputs="value:294.value" />
+      <Tunnel _id="Out4" uid="295" uid_parent="289" outputs="value:295.value" />
+      <Tunnel _id="Out2" uid="296" uid_parent="289" outputs="value:296.value" />
+      <Tunnel _id="Out3" uid="297" uid_parent="289" outputs="value:297.value" />
+    </Structure>
+    <Call uid="262" uid_parent="168" target="ADO Recordset Destroy.vi" outputs="error out:262.error out" inputs="error in (no error):296.value,ADODB._Recordset In:297.value" />
+    <Node _name="Unbundle By Name" uid="280" uid_parent="168" fields="status" outputs="status:280.status" inputs="input cluster:262.error out" />
+    <Node _name="And" uid="269" uid_parent="168" outputs="x .and. y?:269.x .and. y?" inputs="y:258.x &lt; y?,x:280.status" />
+    <Tunnel _id="In5" uid="170" uid_parent="168" inputs="value:7.value" outputs="value:170.value" />
+    <Tunnel _id="Out1" uid="171" uid_parent="168" outputs="value:171.value" inputs="value:262.error out" />
+    <Tunnel _id="In4" uid="172" uid_parent="168" inputs="value:83.value" outputs="value:172.value" />
+    <Tunnel _id="In3" uid="173" uid_parent="168" inputs="value:127.value" outputs="value:173.value" />
+    <Tunnel _id="In2" uid="174" uid_parent="168" inputs="value:74.value" outputs="value:174.value" />
+    <Tunnel _id="In1" uid="175" uid_parent="168" inputs="value:59.value" outputs="value:175.value" />
+    <Condition uid="457" uid_parent="168" inputs="value:269.x .and. y?" />
+  </Structure>
+</VI>

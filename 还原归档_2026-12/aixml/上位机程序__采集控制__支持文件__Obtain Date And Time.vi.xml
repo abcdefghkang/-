@@ -1,0 +1,29 @@
+<VI _name="Obtain Date And Time.vi" description="">
+  <Constant _name=" ±º‰∏Ò Ω◊÷∑˚¥Æ(%c)" type="string" uid="69" uid_parent="root" value="%Y-%m-%d-%H-%M-%S%3u" outputs="value:69.value" />
+  <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="106" uid_parent="root" value="-" outputs="value:106.value" />
+  <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="141" uid_parent="root" value="-" outputs="value:141.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="182" uid_parent="root" value="%d" outputs="value:182.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="223" uid_parent="root" value="%d" outputs="value:223.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="264" uid_parent="root" value="%d" outputs="value:264.value" />
+  <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="480" uid_parent="root" value="-" outputs="value:480.value" />
+  <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="515" uid_parent="root" value="-" outputs="value:515.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="556" uid_parent="root" value="%d" outputs="value:556.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="597" uid_parent="root" value="%d" outputs="value:597.value" />
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="664" uid_parent="root" value="%f" outputs="value:664.value" />
+  <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="1717" uid_parent="root" value="-" outputs="value:1717.value" />
+  <Constant _name="»’∆⁄”Î ±º‰&lt;4B&gt;" type="cluster{uint16.ƒÍ,uint8.‘¬,uint8.»’,uint32. ±,uint32.∑÷,double.√Î}" uid="2364" uid_parent="root" value="[0,0,0,0,0,0]" outputs="value:2364.value" />
+  <Indicator _name=" ‰≥ˆ¥ÿ" type="cluster{uint16.ƒÍ,uint8.‘¬,uint8.»’,uint32. ±,uint32.∑÷,double.√Î}" uid="3452" uid_parent="root" value="[0,0,0,0,0,0]" conIdx="4" connection="recommended" inputs="value:2582.output cluster" />
+  <Node _name="Format Date/Time String" uid="43" uid_parent="root" outputs="date/time string:43.date/time string" inputs="time format string (%c):69.value" />
+  <Node _name="Match Pattern" uid="80" uid_parent="root" inputs="string:43.date/time string,regular expression:106.value" outputs="before substring:80.before substring,after substring:80.after substring" />
+  <Node _name="Match Pattern" uid="115" uid_parent="root" outputs="before substring:115.before substring,after substring:115.after substring" inputs="string:80.after substring,regular expression:141.value" />
+  <Node _name="Scan From String" uid="150" uid_parent="root" outputs="output 1:150.output 1" inputs="format string:182.value,input string:80.before substring" />
+  <Node _name="Scan From String" uid="191" uid_parent="root" outputs="output 1:191.output 1" inputs="format string:223.value,input string:115.before substring" />
+  <Node _name="Scan From String" uid="232" uid_parent="root" outputs="output 1:232.output 1" inputs="format string:264.value,input string:309.before substring" />
+  <Node _name="Match Pattern" uid="453" uid_parent="root" inputs="string:309.after substring,regular expression:480.value" outputs="before substring:453.before substring,after substring:453.after substring" />
+  <Node _name="Match Pattern" uid="489" uid_parent="root" outputs="before substring:489.before substring,after substring:489.after substring" inputs="string:453.after substring,regular expression:515.value" />
+  <Node _name="Scan From String" uid="524" uid_parent="root" outputs="output 1:524.output 1" inputs="format string:556.value,input string:453.before substring" />
+  <Node _name="Scan From String" uid="565" uid_parent="root" outputs="output 1:565.output 1" inputs="format string:597.value,input string:489.before substring" />
+  <Node _name="Scan From String" uid="632" uid_parent="root" outputs="output 1:632.output 1" inputs="format string:664.value,input string:489.after substring" />
+  <Node _name="Match Pattern" uid="309" uid_parent="root" outputs="before substring:309.before substring,after substring:309.after substring" inputs="string:115.after substring,regular expression:1717.value" />
+  <Node _name="Bundle By Name" uid="2582" uid_parent="root" fields="ƒÍ,‘¬,»’, ±,∑÷,√Î" outputs="output cluster:2582.output cluster" inputs="input cluster:2364.value,ƒÍ:150.output 1,‘¬:191.output 1,»’:232.output 1, ±:524.output 1,∑÷:565.output 1,√Î:632.output 1" />
+</VI>

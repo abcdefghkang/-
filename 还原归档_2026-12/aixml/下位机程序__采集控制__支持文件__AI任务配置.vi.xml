@@ -1,0 +1,17 @@
+<VI _name="AI任务配置.vi" description="">
+  <Control _name="error in" type="cluster{bool.status,int32.code,string.source}" uid="79" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:79.value" />
+  <Constant _name="auto cleanup" type="bool" uid="253" uid_parent="root" value="true" outputs="value:253.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="286" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:1310.error out" />
+  <Indicator _name="task out" type="ref{GenClassTag.Task.NIDAQ}" uid="1263" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:1310.task out" />
+  <Constant _name="rate" type="double" uid="1289" uid_parent="root" value="1000" outputs="value:1289.value" />
+  <Constant _name="number of samples" type="int32" uid="1301" uid_parent="root" value="20" outputs="value:1301.value" />
+  <Constant _name="sample mode" type="int32" uid="1374" uid_parent="root" value="10123" outputs="value:1374.value" />
+  <Constant _name="units" type="int32" uid="1548" uid_parent="root" value="10348" outputs="value:1548.value" />
+  <Control _name="ŒÔ¿ÌÕ®µ¿" type="tag{14}" uid="3994" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:3994.value" />
+  <Constant _name="∂Àø⁄≈‰÷√£®RSE£©" type="int32" uid="567" uid_parent="root" value="10106" outputs="value:567.value" />
+  <Constant _name="◊Ó–°÷µ£®-10£©" type="double" uid="542" uid_parent="root" value="-10" outputs="value:542.value" />
+  <Constant _name="◊Ó¥Û÷µ£®10£©" type="double" uid="7" uid_parent="root" value="10" outputs="value:7.value" />
+  <Call uid="198" uid_parent="root" target="DAQmx Create Task.vi" outputs="task out:198.task out,error out:198.error out" inputs="new task name:,auto cleanup:253.value,task to copy:,global virtual channels:,error in:79.value" />
+  <Call uid="1310" uid_parent="root" adapt="true" instance="DAQmx Timing (Sample Clock).vi" target="DAQmx Timing.vi" inputs="task/channels in:1276.task out,sample mode:1374.value,samples per channel:1301.value,rate:1289.value,source:,active edge:,error in:1276.error out" outputs="task out:1310.task out,error out:1310.error out" />
+  <Call uid="1276" uid_parent="root" adapt="true" instance="DAQmx Create Channel (AI-Voltage-Basic).vi" target="DAQmx Create Virtual Channel.vi" inputs="task in:198.task out,maximum value:7.value,minimum value:542.value,input terminal configuration:567.value,physical channels:3994.value,name to assign:,units:1548.value,error in:198.error out,custom scale name:" outputs="task out:1276.task out,error out:1276.error out" />
+</VI>

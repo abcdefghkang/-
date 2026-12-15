@@ -1,0 +1,54 @@
+<VI _name="Board Type Sifted(Acq).bin" description="">
+  <Indicator _name="À˜“˝ ˝æ›" type="array.2{string.String}" uid="188" uid_parent="root" value="[]" inputs="value:478.À˜“˝ ˝æ›" />
+  <Constant _name=" ‰≥ˆ¥ÿ" type="cluster{array{string.String}.∞Âø®√˚≥∆,array{string.String}.◊”¿‡–Õ,array{int32. ˝÷µ ‰»Îøÿº˛}.∞Âø®∫≈_I32,array{int32. ˝÷µ ‰»Îøÿº˛}.∞Âø®◊ ‘¥ ˝I32}" uid="176" uid_parent="root" value="[[NI_PXI-6251,NI_PXI-6251,NI_PXI-6251,NI_PXI-6251,NI_PXI-6251,NI_PXI-6251,NI_PXI-6515],[,,,,,,],[1,2,3,4,5,6,7],[24,24,24,24,24,24,32]]" outputs="value:176.value" />
+  <Indicator _name="◊ ‘¥≤Œ ˝" type="cluster{array{string.String}.∞Âø®√˚≥∆,array{string.String}.◊”¿‡–Õ,array{int32. ˝÷µ ‰»Îøÿº˛}.∞Âø®∫≈_I32,array{int32. ˝÷µ ‰»Îøÿº˛}.∞Âø®◊ ‘¥ ˝I32}" uid="7228" uid_parent="root" value="[[],[],[],[]]" conIdx="4" connection="recommended" inputs="value:4015.output cluster" />
+  <Constant _name="Acton" type="uint16{&lt;Open&gt;,&lt;Select&gt;,&lt;Update&gt;,&lt;Close&gt;}" uid="483" uid_parent="root" value="1" outputs="value:483.value" />
+  <Constant _name="√¸¡Ó”Ôæ‰" type="string" uid="106" uid_parent="root" value="select * from [02 °å¿¨×ÊÔ´¶¨Òå\5D where °å¿¨ºÅ not like 'N/C' and °å¿¨ÀàÐÍ like '%" outputs="value:106.value" />
+  <Constant _name="◊÷∑˚¥Æ" type="string" uid="1508" uid_parent="root" value="%' order by °å¿¨ºÅ ASC" outputs="value:1508.value" />
+  <Control _name="–≈∫≈¿‡–Õ" type="string" uid="1778" uid_parent="root" value="AI" conIdx="11" connection="recommended" outputs="value:1778.value" />
+  <Structure _name="For Loop" uid="570" uid_parent="root" count="" maxin="" maxout="">
+    <Constant _name="À˜“˝" type="int32" uid="780" uid_parent="570" value="1" outputs="value:780.value" />
+    <Constant _name="À˜“˝" type="int32" uid="715" uid_parent="570" value="2" outputs="value:715.value" />
+    <Constant _name="À˜“˝" type="int32" uid="859" uid_parent="570" value="4" outputs="value:859.value" />
+    <Constant _name="À˜“˝" type="int32" uid="891" uid_parent="570" value="7" outputs="value:891.value" />
+    <Constant _name="À˜“˝" type="int32" uid="962" uid_parent="570" value="6" outputs="value:962.value" />
+    <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="1291" uid_parent="570" value="%d" outputs="value:1291.value" />
+    <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="2485" uid_parent="570" value="Dev%d" outputs="value:2485.value" />
+    <Node _name="Index Array" uid="530" uid_parent="570" outputs="element:530.element,element:530.element2,element:530.element3,element:530.element4,element:530.element5" inputs="array:683.value,index:780.value,index:715.value,index:859.value,index:891.value,index:962.value" />
+    <Structure _name="While Loop" uid="1403" uid_parent="570" count="">
+      <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="1210" uid_parent="1403" value="/" outputs="value:1210.value" />
+      <Node _name="Match Pattern" uid="1174" uid_parent="1403" inputs="string:1378.value,regular expression:1210.value" outputs="before substring:1174.before substring,after substring:1174.after substring,offset past match:1174.offset past match" />
+      <Node _name="Less Than 0?" uid="1422" uid_parent="1403" outputs="x &lt; 0?:1422.x &lt; 0?" inputs="x:1174.offset past match" />
+      <Tunnel _id="Out1" uid="1572" uid_parent="1403" mode="index" outputs="value:1572.value" inputs="value:1174.before substring" />
+      <ShiftReg uid="1318" uid_parent="1403">
+        <Left uid="1378" uid_parent="1318" inputs="value:530.element5" outputs="value:1378.value" />
+        <Right uid="1381" uid_parent="1318" inputs="value:1174.after substring" />
+      </ShiftReg>
+      <Condition uid="1436" uid_parent="1403" value="stop" inputs="value:1422.x &lt; 0?" />
+    </Structure>
+    <Node _name="Search 1D Array" uid="543" uid_parent="570" inputs="element:4177.value,1D array:1572.value" outputs="index of element:543.index of element" />
+    <Structure _name="While Loop" uid="1173" uid_parent="570" count="">
+      <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="2091" uid_parent="1173" value="/" outputs="value:2091.value" />
+      <Node _name="Match Pattern" uid="2100" uid_parent="1173" inputs="string:2064.value,regular expression:2091.value" outputs="before substring:2100.before substring,after substring:2100.after substring,offset past match:2100.offset past match" />
+      <Node _name="Less Than 0?" uid="2123" uid_parent="1173" outputs="x &lt; 0?:2123.x &lt; 0?" inputs="x:2100.offset past match" />
+      <Tunnel _id="Out1" uid="2068" uid_parent="1173" mode="index" outputs="value:2068.value" inputs="value:2100.before substring" />
+      <ShiftReg uid="1203" uid_parent="1173">
+        <Left uid="2064" uid_parent="1203" inputs="value:530.element4" outputs="value:2064.value" />
+        <Right uid="2062" uid_parent="1203" inputs="value:2100.after substring" />
+      </ShiftReg>
+      <Condition uid="2086" uid_parent="1173" value="stop" inputs="value:2123.x &lt; 0?" />
+    </Structure>
+    <Node _name="Index Array" uid="1295" uid_parent="570" outputs="element:1295.element" inputs="array:2068.value,index:543.index of element" />
+    <Node _name="Scan From String" uid="1814" uid_parent="570" outputs="output 1:1814.output 1" inputs="format string:1291.value,input string:1295.element" />
+    <Node _name="Scan From String" uid="1478" uid_parent="570" outputs="output 1:1478.output 1" inputs="format string:2485.value,input string:530.element3" />
+    <Tunnel _id="In1" uid="683" uid_parent="570" mode="index" inputs="value:478.À˜“˝ ˝æ›" outputs="value:683.value" />
+    <Tunnel _id="Out1" uid="1535" uid_parent="570" mode="index" outputs="value:1535.value" inputs="value:1478.output 1" />
+    <Tunnel _id="Out2" uid="1564" uid_parent="570" mode="index" outputs="value:1564.value" inputs="value:1814.output 1" />
+    <Tunnel _id="Out3" uid="1653" uid_parent="570" mode="index" outputs="value:1653.value" inputs="value:530.element2" />
+    <Tunnel _id="Out4" uid="1684" uid_parent="570" mode="index" outputs="value:1684.value" inputs="value:530.element" />
+    <Tunnel _id="In2" uid="4177" uid_parent="570" mode="index" inputs="value:1778.value" outputs="value:4177.value" />
+  </Structure>
+  <Node _name="Bundle By Name" uid="4015" uid_parent="root" fields="∞Âø®√˚≥∆,◊”¿‡–Õ,∞Âø®∫≈_I32,∞Âø®◊ ‘¥ ˝I32" inputs="input cluster:176.value,∞Âø®√˚≥∆:1684.value,◊”¿‡–Õ:1653.value,∞Âø®∫≈_I32:1535.value,∞Âø®◊ ‘¥ ˝I32:1564.value" outputs="output cluster:4015.output cluster" />
+  <Node _name="Concatenate Strings" uid="1409" uid_parent="root" inputs="string:106.value,string:1778.value,string:1508.value" outputs="concatenated string:1409.concatenated string" />
+  <Call uid="478" uid_parent="root" target="Action Database(Acq).vi" inputs="√¸¡Ó”Ôæ‰:1409.concatenated string,◊™÷√(F):,?:483.value, ˝æ›ø‚¿‡–Õ:,√‹¬Î:" outputs="À˜“˝ ˝æ›:478.À˜“˝ ˝æ›,error out:" />
+</VI>

@@ -1,0 +1,88 @@
+<VI _name="队列句柄管理.vi" description="">
+  <Constant _name="√˚≥∆£®Œ¥√¸√˚£©" type="string" uid="95" uid_parent="root" value="SendQueue_4B" outputs="value:95.value" />
+  <Constant _name="√˚≥∆£®Œ¥√¸√˚£©" type="string" uid="166" uid_parent="root" value="SendQueue_4C" outputs="value:166.value" />
+  <Constant _name="√˚≥∆£®Œ¥√¸√˚£©" type="string" uid="227" uid_parent="root" value="ReceiveQueue_4B" outputs="value:227.value" />
+  <Constant _name="√˚≥∆£®Œ¥√¸√˚£©" type="string" uid="267" uid_parent="root" value="ReceiveQueue_4C" outputs="value:267.value" />
+  <Constant _name="SQL query" type="string" uid="657" uid_parent="root" value="SELECT *FROM [Ð­Òé°æ±¾¼ÓÔØ\5D ;" outputs="value:657.value" />
+  <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="687" uid_parent="root" value="1" outputs="value:687.value" />
+  <Constant _name="SQL query" type="string" uid="814" uid_parent="root" value="SELECT *FROM [´®¿ÚÍ¨µÀÅäÖÃ±í\5D WHERE Ð­Òé°æ±¾ = '" outputs="value:814.value" />
+  <Constant _name="SQL query" type="string" uid="841" uid_parent="root" value="';" outputs="value:841.value" />
+  <Constant _name="√˚≥∆£®Œ¥√¸√˚£©" type="string" uid="1020" uid_parent="root" value="SVSendQueue_4B" outputs="value:1020.value" />
+  <Constant _name="√˚≥∆£®Œ¥√¸√˚£©" type="string" uid="1129" uid_parent="root" value="SVSendQueue_4C" outputs="value:1129.value" />
+  <Indicator _name="æ‰±˙" type="cluster{ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.SendQueue_4B,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.SendQueue_4C,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.ReceiveQueue_4B,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.ReceiveQueue_4C,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.SVSendQueue_4B,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.SVSendQueue_4C,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.Error4B,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.Error4C,ref{Visa.Instr}.RIU4B,ref{Visa.Instr}.RIU4C,cluster{bool.status,int32.code,string.source}.error out(4B),cluster{bool.status,int32.code,string.source}.error out(4C),string.–≠“È∞Ê±æ,cluster{uint32.4BΩ” ’’˝≥£∞¸º∆ ˝,uint32.4BΩ” ’◊‹◊÷Ω⁄º∆ ˝,uint32.4CΩ” ’’˝≥£∞¸º∆ ˝,uint32.4CΩ” ’◊‹◊÷Ω⁄º∆ ˝,int32.≤…ºØ÷‹∆⁄º∆ ˝}. ˝æ›∞¸º∆ ˝,ref{Queue}{array{double}}.∂”¡– ‰≥ˆ}" uid="4697" uid_parent="root" value="[,,,,,,,,,,[false,0,],[false,0,],,[0,0,0,0,0],]" conIdx="3" connection="recommended" inputs="value:312.output cluster" />
+  <Constant _name=" ˝æ›∞¸º∆ ˝" type="cluster{uint32.4BΩ” ’’˝≥£∞¸º∆ ˝,uint32.4BΩ” ’◊‹◊÷Ω⁄º∆ ˝,uint32.4CΩ” ’’˝≥£∞¸º∆ ˝,uint32.4CΩ” ’◊‹◊÷Ω⁄º∆ ˝,uint32.≤…ºØ÷‹∆⁄º∆ ˝}" uid="3759" uid_parent="root" value="[0,0,0,0,0]" outputs="value:3759.value" />
+  <Constant type="cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}" uid="1235" uid_parent="root" value="[0,]" outputs="value:1235.value" />
+  <Constant _name="VISA resource name" type="ref{Visa.Instr}" uid="1712" uid_parent="root" value="" outputs="value:1712.value" />
+  <Constant _name="√˚≥∆£®Œ¥√¸√˚£©" type="string" uid="3001" uid_parent="root" value="Error4B" outputs="value:3001.value" />
+  <Constant _name="√˚≥∆£®Œ¥√¸√˚£©" type="string" uid="4132" uid_parent="root" value="Error4C" outputs="value:4132.value" />
+  <Constant _name="√˚≥∆£®Œ¥√¸√˚£©" type="string" uid="1534" uid_parent="root" value="Wave" outputs="value:1534.value" />
+  <Constant type="array{double}" uid="1577" uid_parent="root" value="[]" outputs="value:1577.value" />
+  <Constant _name="æ‰±˙" type="cluster{ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.SendQueue_4B,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.SendQueue_4C,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.ReceiveQueue_4B,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.ReceiveQueue_4C,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.SVSendQueue_4B,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.SVSendQueue_4C,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.Error4B,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.Error4C,ref{Visa.Instr}.RIU4B,ref{Visa.Instr}.RIU4C,cluster{bool.status,int32.code,string.source}.error out(4B),cluster{bool.status,int32.code,string.source}.error out(4C),string.–≠“È∞Ê±æ,cluster{uint32.4BΩ” ’’˝≥£∞¸º∆ ˝,uint32.4BΩ” ’◊‹◊÷Ω⁄º∆ ˝,uint32.4CΩ” ’’˝≥£∞¸º∆ ˝,uint32.4CΩ” ’◊‹◊÷Ω⁄º∆ ˝,int32.≤…ºØ÷‹∆⁄º∆ ˝}. ˝æ›∞¸º∆ ˝,ref{Queue}{array{double}}.∂”¡– ‰≥ˆ}" uid="4069" uid_parent="root" value="[,,,,,,,,,,[false,0,],[false,0,],,[0,0,0,0,0],]" outputs="value:4069.value" />
+  <Indicator _name="æ‰±˙“˝”√" type="ref{LV.Cluster}{cluster{ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.SendQueue_4B,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.SendQueue_4C,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.ReceiveQueue_4B,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.ReceiveQueue_4C,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.SVSendQueue_4B,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.SVSendQueue_4C,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.Error4B,ref{Queue}{cluster{uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C}.command,string.value}}.Error4C,ref{Visa.Instr}.RIU4B,ref{Visa.Instr}.RIU4C,cluster{bool.status,int32.code,string.source}.error out(4B),cluster{bool.status,int32.code,string.source}.error out(4C),string.–≠“È∞Ê±æ,cluster{uint32.4BΩ” ’’˝≥£∞¸º∆ ˝,uint32.4BΩ” ’◊‹◊÷Ω⁄º∆ ˝,uint32.4CΩ” ’’˝≥£∞¸º∆ ˝,uint32.4CΩ” ’◊‹◊÷Ω⁄º∆ ˝,int32.≤…ºØ÷‹∆⁄º∆ ˝}. ˝æ›∞¸º∆ ˝,ref{Queue}{array{double}}.∂”¡– ‰≥ˆ}}" uid="6972" uid_parent="root" value="" conIdx="7" connection="recommended" inputs="value:6939.æ‰±˙" />
+  <Node _name="Obtain Queue" uid="49" uid_parent="root" inputs="name (unnamed):95.value,element data type:1235.value" outputs="queue out:49.queue out" />
+  <Node _name="Obtain Queue" uid="130" uid_parent="root" inputs="name (unnamed):166.value,element data type:1235.value" outputs="queue out:130.queue out" />
+  <Node _name="Obtain Queue" uid="191" uid_parent="root" inputs="name (unnamed):227.value,element data type:1235.value" outputs="queue out:191.queue out" />
+  <Node _name="Obtain Queue" uid="238" uid_parent="root" inputs="name (unnamed):267.value,element data type:1235.value" outputs="queue out:238.queue out" />
+  <Node _name="Bundle By Name" uid="312" uid_parent="root" fields="SendQueue_4B,SendQueue_4C,ReceiveQueue_4B,ReceiveQueue_4C,SVSendQueue_4B,SVSendQueue_4C,Error4B,Error4C,∂”¡– ‰≥ˆ,RIU4B,RIU4C,error out(4B),∂”¡– ‰≥ˆ,–≠“È∞Ê±æ, ˝æ›∞¸º∆ ˝" inputs="input cluster:4069.value,SendQueue_4B:242.queue out,SendQueue_4C:450.queue out,ReceiveQueue_4B:474.queue out,ReceiveQueue_4C:524.queue out,SVSendQueue_4B:1065.queue out,SVSendQueue_4C:1185.queue out,Error4B:2915.queue out,Error4C:3665.queue out,∂”¡– ‰≥ˆ:2181.queue out,RIU4B:393.element,RIU4C:393.element2,error out(4B):1623.element2,∂”¡– ‰≥ˆ:1623.element,–≠“È∞Ê±æ:696.element, ˝æ›∞¸º∆ ˝:3759.value" outputs="output cluster:312.output cluster" />
+  <Node _name="Flush Queue" uid="242" uid_parent="root" outputs="queue out:242.queue out" inputs="queue:49.queue out" />
+  <Node _name="Flush Queue" uid="450" uid_parent="root" outputs="queue out:450.queue out" inputs="queue:130.queue out" />
+  <Node _name="Flush Queue" uid="474" uid_parent="root" outputs="queue out:474.queue out" inputs="queue:191.queue out" />
+  <Node _name="Flush Queue" uid="524" uid_parent="root" outputs="queue out:524.queue out" inputs="queue:238.queue out" />
+  <Call uid="451" uid_parent="root" target="Access Link.vi" outputs="error out:451.error out,?:451.?" inputs="error in:" />
+  <Call uid="562" uid_parent="root" target="Access Read ALL.vi" outputs="error out:562.error out,?:562.?,AllData:562.AllData" inputs="error in:451.error out,?:643.output cluster" />
+  <Call uid="601" uid_parent="root" target="Access Close.vi" inputs="error in:709.error out,?:709.?" outputs="error out:" />
+  <Node _name="Bundle By Name" uid="643" uid_parent="root" fields="SQL query" inputs="input cluster:451.?,SQL query:657.value" outputs="output cluster:643.output cluster" />
+  <Node _name="Index Array" uid="667" uid_parent="root" dimensions="2" outputs="element:667.element" inputs="array:562.AllData,disabled index (row):,index (col):687.value" />
+  <Node _name="Index Array" uid="696" uid_parent="root" outputs="element:696.element" inputs="array:667.element,index:" />
+  <Call uid="709" uid_parent="root" target="Access Read ALL.vi" outputs="error out:709.error out,?:709.?,AllData:709.AllData" inputs="error in:562.error out,?:785.output cluster" />
+  <Node _name="Bundle By Name" uid="785" uid_parent="root" fields="SQL query" inputs="input cluster:562.?,SQL query:823.concatenated string" outputs="output cluster:785.output cluster" />
+  <Node _name="Concatenate Strings" uid="823" uid_parent="root" inputs="string:814.value,string:696.element,string:841.value" outputs="concatenated string:823.concatenated string" />
+  <Structure _name="For Loop" uid="883" uid_parent="root" count="" maxin="" maxout="">
+    <Constant _name="À˜“˝" type="int32" uid="3584" uid_parent="883" value="3" outputs="value:3584.value" />
+    <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="3701" uid_parent="883" value="%d" outputs="value:3701.value" />
+    <Constant _name="Enable Termination&#10;Char (T)" type="bool" uid="1216" uid_parent="883" value="false" outputs="value:1216.value" />
+    <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="2256" uid_parent="883" value="%0.1f" outputs="value:2256.value" />
+    <Constant _name="y" type="double" uid="2537" uid_parent="883" value="10" outputs="value:2537.value" />
+    <Call uid="2094" uid_parent="883" adapt="true" instance="VISA Configure Serial Port (Instr).vi" target="VISA Configure Serial Port" outputs="VISA resource name out:2094.VISA resource name out,error out:2094.error out" inputs="VISA resource name:1675.*(type *) &amp;x,timeout (10sec):,termination char&#10;(0xA = '\5Cn' = LF) :,Enable Termination&#10;Char (T):1216.value,baud rate (9600):3654.output 1,data bits (8):3793.output 1,parity (0\3Anone):3829.output 1,error in (no error):,stop bits (10\3A 1 bit):2034.value,flow control (0\3Anone):" />
+    <Node _name="Index Array" uid="309" uid_parent="883" outputs="element:309.element,element:309.element5,element:309.element4,element:309.element3,element:309.element2" inputs="array:2311.value,index:3584.value,index:,index:,index:,index:" />
+    <Node _name="Scan From String" uid="3654" uid_parent="883" outputs="output 1:3654.output 1" inputs="format string:3701.value,input string:309.element5" />
+    <Node _name="Scan From String" uid="3793" uid_parent="883" outputs="output 1:3793.output 1" inputs="format string:3701.value,input string:309.element4" />
+    <Node _name="Scan From String" uid="3829" uid_parent="883" outputs="output 1:3829.output 1" inputs="format string:3701.value,input string:309.element3" />
+    <Node _name="Scan From String" uid="3867" uid_parent="883" outputs="output 1:3867.output 1" inputs="format string:2256.value,input string:309.element2" />
+    <Node _name="Type Cast" uid="1675" uid_parent="883" inputs="x:309.element,type:1788.value" outputs="*(type *) &amp;x:1675.*(type *) &amp;x" />
+    <Node _name="Multiply" uid="2498" uid_parent="883" outputs="x*y:2498.x*y" inputs="y:2537.value,x:3867.output 1" />
+    <Structure _name="Case Structure" uid="1978" uid_parent="883" selectin="2498.x*y">
+      <CaseFrame selector="10\2C Default" uid="2002" uid_parent="1978" selectout="">
+        <Tunnel _id="Out1" uid="2032" uid_parent="2002" inputs="value:2262.value" />
+        <Constant _name="stop bits (10\3A 1 bit)" type="uint16" uid="2262" uid_parent="2002" value="10" outputs="value:2262.value" />
+      </CaseFrame>
+      <CaseFrame selector="15" uid="2009" uid_parent="1978" selectout="">
+        <Tunnel _id="Out1" uid="2033" uid_parent="2009" inputs="value:1955.value" />
+        <Constant _name="stop bits (10\3A 1 bit)" type="uint16" uid="1955" uid_parent="2009" value="15" outputs="value:1955.value" />
+      </CaseFrame>
+      <CaseFrame selector="20" uid="2317" uid_parent="1978" selectout="">
+        <Tunnel _id="Out1" uid="2324" uid_parent="2317" inputs="value:2219.value" />
+        <Constant _name="stop bits (10\3A 1 bit)" type="uint16" uid="2219" uid_parent="2317" value="20" outputs="value:2219.value" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="2034" uid_parent="1978" outputs="value:2034.value" />
+    </Structure>
+    <Tunnel _id="In1" uid="2311" uid_parent="883" mode="index" inputs="value:709.AllData" outputs="value:2311.value" />
+    <Tunnel _id="Out1" uid="2351" uid_parent="883" mode="index" outputs="value:2351.value" inputs="value:2094.VISA resource name out" />
+    <Tunnel _id="Out2" uid="980" uid_parent="883" mode="index" outputs="value:980.value" inputs="value:2094.error out" />
+    <Tunnel _id="In2" uid="1788" uid_parent="883" mode="index" inputs="value:1712.value" outputs="value:1788.value" />
+  </Structure>
+  <Node _name="Index Array" uid="393" uid_parent="root" outputs="element:393.element,element:393.element2" inputs="array:2351.value,index:,index:" />
+  <Node _name="Index Array" uid="1623" uid_parent="root" outputs="element:1623.element2,element:1623.element" inputs="array:980.value,index:,index:" />
+  <Node _name="Obtain Queue" uid="1033" uid_parent="root" inputs="name (unnamed):1020.value,element data type:1235.value" outputs="queue out:1033.queue out" />
+  <Node _name="Flush Queue" uid="1065" uid_parent="root" outputs="queue out:1065.queue out" inputs="queue:1033.queue out" />
+  <Node _name="Obtain Queue" uid="1148" uid_parent="root" inputs="name (unnamed):1129.value,element data type:1235.value" outputs="queue out:1148.queue out" />
+  <Node _name="Flush Queue" uid="1185" uid_parent="root" outputs="queue out:1185.queue out" inputs="queue:1148.queue out" />
+  <Node _name="Obtain Queue" uid="2875" uid_parent="root" inputs="name (unnamed):3001.value,element data type:1235.value" outputs="queue out:2875.queue out" />
+  <Node _name="Flush Queue" uid="2915" uid_parent="root" outputs="queue out:2915.queue out" inputs="queue:2875.queue out" />
+  <Node _name="Obtain Queue" uid="3614" uid_parent="root" outputs="queue out:3614.queue out" inputs="name (unnamed):4132.value,element data type:1235.value" />
+  <Node _name="Flush Queue" uid="3665" uid_parent="root" inputs="queue:3614.queue out" outputs="queue out:3665.queue out" />
+  <Node _name="Obtain Queue" uid="1547" uid_parent="root" outputs="queue out:1547.queue out" inputs="name (unnamed):1534.value,element data type:1577.value" />
+  <Node _name="Flush Queue" uid="2181" uid_parent="root" outputs="queue out:2181.queue out" inputs="queue:1547.queue out" />
+  <Node _name="VI Server Reference" uid="6939" uid_parent="root" element="æ‰±˙" outputs="æ‰±˙:6939.æ‰±˙" />
+  <!-- vi2aixml: constant 1712: value of type Refnum.VisaRef not decoded -->
+</VI>

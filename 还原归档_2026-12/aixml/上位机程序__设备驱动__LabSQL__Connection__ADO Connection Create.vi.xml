@@ -1,0 +1,7 @@
+<VI _name="ADO Connection Create.vi" description="">
+  <Control _name="ADODB._Connection" type="ref{ActiveX}" uid="87" uid_parent="root" value="" outputs="value:87.value" />
+  <Indicator _name="ADODB._Connection Out" type="ref{ActiveX}" uid="79" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:100.Automation Refnum" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="43" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:43.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="7" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:100.error out" />
+  <Node _name="Automation Open" uid="100" uid_parent="root" inputs="?parm8:43.value,Automation Refnum:87.value" outputs="error out:100.error out,Automation Refnum:100.Automation Refnum" />
+</VI>

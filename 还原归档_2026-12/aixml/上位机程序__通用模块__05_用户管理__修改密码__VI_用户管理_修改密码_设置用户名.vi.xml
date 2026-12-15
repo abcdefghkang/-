@@ -1,0 +1,14 @@
+<VI _name="VI_用户管理_修改密码_设置用户名.vi" description="&lt;b&gt;…Ë÷√–ﬁ∏ƒ√‹¬ÎΩÁ√Ê”√ªß√˚øÿº˛–≈œ¢&lt;/b&gt;\0Aπ¶ƒ‹Àµ√˜£∫±æVI”√”⁄¥” ˝æ›ø‚÷–ºÏÀ˜”√ªß–≈œ¢\0A≤Œ ˝Àµ√˜£∫\0A         ‰»Î£∫\0A            ¥ÌŒÛ ‰»Î£∫¥ÌŒÛ ‰»Î\0A         ‰≥ˆ£∫\0A            À˘”–”√ªß√˚£∫”√ªß√˚ ˝◊È\0A            µ±«∞”√ªß√˚£∫µ«¬ºµƒ”√ªß√˚\0A            ¥ÌŒÛ ‰≥ˆ£∫¥ÌŒÛ ‰≥ˆ">
+  <Constant _name="DB_”√ªßπ‹¿Ì" type="uint16{À˜“˝,”√ªß√˚,”√ªß√‹¬Î,”√ªß»®œﬁ,◊Ó∫Û“ª¥Œµ«¬Ω ±º‰,µ«¬Ω¥Œ ˝}" uid="174" uid_parent="root" value="1" outputs="value:174.value" />
+  <Indicator _name="À˘”–”√ªß√˚" type="array{string.String}" uid="75" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:156.element" />
+  <Indicator _name="µ±«∞”√ªß√˚" type="string" uid="430" uid_parent="root" value="" conIdx="6" connection="recommended" inputs="value:214.”√ªß√˚£∫" />
+  <Indicator _name="¥ÌŒÛ ‰≥ˆ" type="cluster{bool.status,int32.code,string.source}" uid="113" uid_parent="root" value="[false,0,]" inputs="value:529.error out" />
+  <Control _name="¥ÌŒÛ ‰»Î£®Œﬁ¥ÌŒÛ£©" type="cluster{bool.status,int32.code,string.source}" uid="244" uid_parent="root" value="[false,0,]" outputs="value:244.value" />
+  <Constant _name="Command Text" type="string" uid="311" uid_parent="root" value="select * from [01_ÓÃ»§¹ÜÀí\5D " outputs="value:311.value" />
+  <Constant _name="Acton" type="uint16{&lt;Open&gt;,&lt;Select&gt;,&lt;Update&gt;,&lt;Close&gt;}" uid="473" uid_parent="root" value="1" outputs="value:473.value" />
+  <Node _name="Index Array" uid="156" uid_parent="root" dimensions="2" inputs="array:333.À˜“˝ ˝æ›,disabled index (row):,index (col):174.value" outputs="element:156.element" />
+  <Node _name="Global Variable" uid="196" uid_parent="root" element="?" target="Glo_»´æ÷±‰¡ø.vi" outputs="?:196.?" />
+  <Node _name="Unbundle By Name" uid="214" uid_parent="root" fields="”√ªß√˚£∫" outputs="”√ªß√˚£∫:214.”√ªß√˚£∫" inputs="input cluster:196.?" />
+  <Call uid="333" uid_parent="root" target="Action Database(APSC).vi" inputs="√¸¡Ó”Ôæ‰:311.value,◊™÷√(F):,?:473.value, ˝æ›ø‚¿‡–Õ:,√‹¬Î:" outputs="À˜“˝ ˝æ›:333.À˜“˝ ˝æ›,error out:333.error out" />
+  <Node _name="Merge Errors" uid="529" uid_parent="root" outputs="error out:529.error out" inputs="error in:333.error out,error in:244.value" />
+</VI>

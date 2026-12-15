@@ -1,0 +1,187 @@
+<VI _name="03_APSC Send 4B.vi" description="">
+  <Control _name="÷°º∆ ˝◊÷" type="int32" uid="1045" uid_parent="root" value="0" conIdx="8" connection="recommended" outputs="value:1045.value" />
+  <Indicator _name="÷°º∆ ˝◊÷" type="int32" uid="1861" uid_parent="root" value="0" conIdx="0" connection="recommended" inputs="value:1685.value" />
+  <Control _name="÷°º∆ ˝∑¥¿°" type="int32" uid="1135" uid_parent="root" value="0" conIdx="9" connection="recommended" outputs="value:1135.value" />
+  <Indicator _name="÷°º∆ ˝∑¥¿° " type="int32" uid="1386" uid_parent="root" value="0" conIdx="1" connection="recommended" inputs="value:1259.value" />
+  <Constant _name="y" type="int32" uid="2360" uid_parent="root" value="0" outputs="value:2360.value" />
+  <Control _name="Main" type="?TypeDef" uid="18021" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:18021.value" />
+  <Indicator _name="Main out" type="?TypeDef" uid="26987" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:2732.value" />
+  <Structure _name="Case Structure" uid="888" uid_parent="root" selectin="1538.x .and. y?">
+    <Tunnel _id="In1" uid="2014" uid_parent="888" inputs="value:18021.value" />
+    <Tunnel _id="In2" uid="1228" uid_parent="888" inputs="value:1045.value" />
+    <Tunnel _id="In3" uid="1108" uid_parent="888" inputs="value:1135.value" />
+    <CaseFrame selector="False" uid="901" uid_parent="888" selectout="">
+      <Tunnel _id="In1" uid="2001" uid_parent="901" outputs="value:2001.value" />
+      <Tunnel _id="Out1" uid="2722" uid_parent="901" inputs="value:2001.value" />
+      <Tunnel _id="In2" uid="1212" uid_parent="901" outputs="value:1212.value" />
+      <Tunnel _id="Out2" uid="1672" uid_parent="901" inputs="value:1212.value" />
+      <Tunnel _id="In3" uid="1096" uid_parent="901" outputs="value:1096.value" />
+      <Tunnel _id="Out3" uid="1243" uid_parent="901" inputs="value:1096.value" />
+    </CaseFrame>
+    <CaseFrame selector="True" uid="920" uid_parent="888" selectout="">
+      <Tunnel _id="In1" uid="2006" uid_parent="920" outputs="value:2006.value" />
+      <Tunnel _id="Out1" uid="2728" uid_parent="920" inputs="value:3032.value" />
+      <Tunnel _id="In2" uid="1217" uid_parent="920" outputs="value:1217.value" />
+      <Tunnel _id="Out2" uid="1679" uid_parent="920" inputs="value:2596.value" />
+      <Tunnel _id="In3" uid="1102" uid_parent="920" outputs="value:1102.value" />
+      <Tunnel _id="Out3" uid="1251" uid_parent="920" inputs="value:2624.value" />
+      <Structure _name="While Loop" uid="1596" uid_parent="920" count="">
+        <Constant type="bool" uid="2552" uid_parent="1596" value="true" outputs="value:2552.value" />
+        <Constant _name="y" type="uint32" uid="3447" uid_parent="1596" value="60" outputs="value:3447.value" />
+        <Node _name="Tick Count (ms)" uid="3046" uid_parent="1596" outputs="millisecond timer value:3046.millisecond timer value" />
+        <Structure _name="Case Structure" uid="3253" uid_parent="1596" selectin="3262.x &gt;= y?">
+          <Tunnel _id="In1" uid="2094" uid_parent="3253" inputs="value:3030.value" />
+          <Tunnel _id="In2" uid="2118" uid_parent="3253" inputs="value:2584.value" />
+          <Tunnel _id="In3" uid="2139" uid_parent="3253" inputs="value:2610.value" />
+          <Tunnel _id="In4" uid="4053" uid_parent="3253" inputs="value:3046.millisecond timer value" />
+          <Tunnel _id="In5" uid="4116" uid_parent="3253" inputs="value:3233.value" />
+          <CaseFrame selector="False" uid="1605" uid_parent="3253" selectout="">
+            <Tunnel _id="In1" uid="1717" uid_parent="1605" outputs="value:1717.value" />
+            <Tunnel _id="Out1" uid="2102" uid_parent="1605" inputs="value:1717.value" />
+            <Tunnel _id="In2" uid="2133" uid_parent="1605" outputs="value:2133.value" />
+            <Tunnel _id="Out2" uid="2177" uid_parent="1605" inputs="value:2133.value" />
+            <Tunnel _id="In3" uid="2181" uid_parent="1605" outputs="value:2181.value" />
+            <Tunnel _id="Out3" uid="2185" uid_parent="1605" inputs="value:2181.value" />
+            <Tunnel _id="Out4" uid="4017" uid_parent="1605" inputs="value:4104.value" />
+            <Tunnel _id="In4" uid="4046" uid_parent="1605" />
+            <Tunnel _id="In5" uid="4104" uid_parent="1605" outputs="value:4104.value" />
+          </CaseFrame>
+          <CaseFrame selector="True" uid="1536" uid_parent="3253" selectout="">
+            <Tunnel _id="In1" uid="2093" uid_parent="1536" outputs="value:2093.value" />
+            <Tunnel _id="Out1" uid="2105" uid_parent="1536" inputs="value:683.value" />
+            <Tunnel _id="In2" uid="2117" uid_parent="1536" outputs="value:2117.value" />
+            <Tunnel _id="Out2" uid="2125" uid_parent="1536" inputs="value:1761.value" />
+            <Tunnel _id="In3" uid="2137" uid_parent="1536" outputs="value:2137.value" />
+            <Tunnel _id="Out3" uid="2152" uid_parent="1536" inputs="value:1348.value" />
+            <Tunnel _id="Out4" uid="4027" uid_parent="1536" inputs="value:4051.value" />
+            <Tunnel _id="In4" uid="4051" uid_parent="1536" outputs="value:4051.value" />
+            <Tunnel _id="In5" uid="4108" uid_parent="1536" />
+            <Structure _name="Case Structure" uid="43" uid_parent="1536" selectin="3558.error out(4B)">
+              <Tunnel _id="In1" uid="61" uid_parent="43" inputs="value:3558.SendQueue_4B" />
+              <Tunnel _id="In2" uid="4848" uid_parent="43" inputs="value:3558.RIU4B" />
+              <Tunnel _id="In3" uid="4873" uid_parent="43" inputs="value:3558.–≠“È∞Ê±æ" />
+              <Tunnel _id="In4" uid="703" uid_parent="43" inputs="value:2093.value" />
+              <Tunnel _id="In5" uid="1357" uid_parent="43" inputs="value:3558.SVSendQueue_4B" />
+              <Tunnel _id="In6" uid="1335" uid_parent="43" inputs="value:2117.value" />
+              <Tunnel _id="In7" uid="1155" uid_parent="43" inputs="value:2137.value" />
+              <CaseFrame selector="No Error" uid="68" uid_parent="43" selectout="68.value">
+                <Tunnel _id="In1" uid="64" uid_parent="68" outputs="value:64.value" />
+                <Tunnel _id="In2" uid="4840" uid_parent="68" outputs="value:4840.value" />
+                <Tunnel _id="In3" uid="4865" uid_parent="68" outputs="value:4865.value" />
+                <Tunnel _id="In4" uid="695" uid_parent="68" outputs="value:695.value" />
+                <Tunnel _id="Out1" uid="675" uid_parent="68" inputs="value:695.value" />
+                <Tunnel _id="In5" uid="1349" uid_parent="68" outputs="value:1349.value" />
+                <Tunnel _id="In6" uid="1321" uid_parent="68" outputs="value:1321.value" />
+                <Tunnel _id="Out2" uid="1746" uid_parent="68" inputs="value:1364.x+1" />
+                <Tunnel _id="In7" uid="1134" uid_parent="68" outputs="value:1134.value" />
+                <Tunnel _id="Out3" uid="1327" uid_parent="68" inputs="value:1134.value" />
+                <Constant _name="command" type="uint16{Send4B,Send4C,Rec4B,Rec4C,SaveSend4B,SaveSend4C}" uid="5240" uid_parent="68" value="4" outputs="value:5240.value" />
+                <Constant _name="y" type="int32" uid="2534" uid_parent="68" value="0" outputs="value:2534.value" />
+                <Indicator _name="ø’œ– ±±®Œƒ" type="string" uid="2318" uid_parent="68" value="" inputs="value:5613.ø’œ– ±±®Œƒ" />
+                <Structure _name="Case Structure" uid="150" uid_parent="68" selectin="2558.x != y?">
+                  <Tunnel _id="In1" uid="167" uid_parent="150" inputs="value:4840.value" />
+                  <Tunnel _id="In2" uid="177" uid_parent="150" inputs="value:68.value" />
+                  <Tunnel _id="In3" uid="1417" uid_parent="150" inputs="value:1349.value" />
+                  <Tunnel _id="In4" uid="1988" uid_parent="150" inputs="value:695.value" />
+                  <Tunnel _id="In5" uid="2892" uid_parent="150" inputs="value:2066.value" />
+                  <Tunnel _id="In6" uid="2927" uid_parent="150" inputs="value:2066.queue out" />
+                  <CaseFrame selector="False" uid="205" uid_parent="150" selectout="" label="Œﬁ ˝æ› ±£¨∑¢ÀÕø’œ–±®Œƒ">
+                    <Tunnel _id="Out1" uid="166" uid_parent="205" inputs="value:171.value" />
+                    <Tunnel _id="In1" uid="171" uid_parent="205" outputs="value:171.value" />
+                    <Tunnel _id="Out2" uid="176" uid_parent="205" inputs="value:1877.∑¢ÀÕ±®Œƒ" />
+                    <Tunnel _id="In2" uid="181" uid_parent="205" outputs="value:181.value" />
+                    <Tunnel _id="Out3" uid="186" uid_parent="205" inputs="value:181.value" />
+                    <Tunnel _id="In3" uid="1413" uid_parent="205" outputs="value:1413.value" />
+                    <Tunnel _id="Out4" uid="1440" uid_parent="205" inputs="value:1413.value" />
+                    <Tunnel _id="In4" uid="1984" uid_parent="205" outputs="value:1984.value" />
+                    <Tunnel _id="In5" uid="2888" uid_parent="205" />
+                    <Tunnel _id="In6" uid="2922" uid_parent="205" />
+                    <Constant _name="√∂æŸ" type="uint16{4B,4C}" uid="1314" uid_parent="205" value="0" outputs="value:1314.value" />
+                    <Call uid="1877" uid_parent="205" target="15_4B±®Œƒ∑¢ÀÕ.vi" inputs="√∂æŸ:1314.value,?:1984.value" outputs="∑¢ÀÕ±®Œƒ:1877.∑¢ÀÕ±®Œƒ" />
+                  </CaseFrame>
+                  <CaseFrame selector="True" uid="189" uid_parent="150" selectout="" label="”– ˝æ›∏¸–¬£¨∑¢ÀÕ∏¸–¬ ˝æ›">
+                    <Tunnel _id="Out1" uid="165" uid_parent="189" inputs="value:170.value" />
+                    <Tunnel _id="In1" uid="170" uid_parent="189" outputs="value:170.value" />
+                    <Tunnel _id="Out2" uid="175" uid_parent="189" inputs="value:4243.value" />
+                    <Tunnel _id="In2" uid="180" uid_parent="189" outputs="value:180.value" />
+                    <Tunnel _id="Out3" uid="185" uid_parent="189" inputs="value:180.value" />
+                    <Tunnel _id="In3" uid="1409" uid_parent="189" outputs="value:1409.value" />
+                    <Tunnel _id="Out4" uid="1436" uid_parent="189" inputs="value:1409.value" />
+                    <Tunnel _id="In4" uid="1975" uid_parent="189" />
+                    <Tunnel _id="In5" uid="2884" uid_parent="189" outputs="value:2884.value" />
+                    <Tunnel _id="In6" uid="2918" uid_parent="189" outputs="value:2918.value" />
+                    <Node _name="Unbundle By Name" uid="4243" uid_parent="189" fields="value" inputs="input cluster:2742.value" outputs="value:4243.value" />
+                    <Structure _name="For Loop" uid="2700" uid_parent="189" count="" maxin="2884.value" maxout="">
+                      <Constant _name="≥¨ ±∫¡√Î(-1)" type="int32" uid="2770" uid_parent="2700" value="1" outputs="value:2770.value" />
+                      <Node _name="Dequeue Element" uid="2783" uid_parent="2700" inputs="queue:2748.value,timeout in ms (-1):2770.value" outputs="element:2783.element,timed out?:2783.timed out?" />
+                      <Tunnel _id="Out1" uid="2742" uid_parent="2700" outputs="value:2742.value" inputs="value:2783.element" />
+                      <Tunnel _id="In1" uid="2748" uid_parent="2700" mode="index" inputs="value:2918.value" outputs="value:2748.value" />
+                      <Condition uid="2780" uid_parent="2700" value="stop" inputs="value:2783.timed out?" />
+                    </Structure>
+                  </CaseFrame>
+                  <Tunnel _id="Out1" uid="162" uid_parent="150" outputs="value:162.value" />
+                  <Tunnel _id="Out2" uid="172" uid_parent="150" outputs="value:172.value" />
+                  <Tunnel _id="Out3" uid="182" uid_parent="150" outputs="value:182.value" />
+                  <Tunnel _id="Out4" uid="1444" uid_parent="150" outputs="value:1444.value" />
+                </Structure>
+                <Node _name="VISA Write" uid="269" uid_parent="68" inputs="error in (no error):182.value,write buffer:5613.ø’œ– ±±®Œƒ,VISA resource name:162.value" />
+                <Call uid="5613" uid_parent="68" target="02_Send Msg Pack.vi" inputs="÷°º∆ ˝∑¥¿°:1134.value,÷°º∆ ˝◊÷:1364.x+1,»’∆⁄”Î ±º‰:268.µ±«∞ ±º‰,–≠“È∞Ê±æ:4865.value,∑¢ÀÕ ˝æ›:172.value" outputs="ø’œ– ±±®Œƒ:5613.ø’œ– ±±®Œƒ" />
+                <Call uid="268" uid_parent="68" target="01_Obtain Date And Time.vi" outputs="µ±«∞ ±º‰:268.µ±«∞ ±º‰" />
+                <Node _name="Increment" uid="1364" uid_parent="68" outputs="x+1:1364.x+1" inputs="x:1321.value" />
+                <Node _name="Bundle" uid="5266" uid_parent="68" outputs="output cluster:5266.output cluster" inputs="command:5240.value,ø’œ– ±±®Œƒ:5613.ø’œ– ±±®Œƒ" />
+                <Node _name="Enqueue Element" uid="1463" uid_parent="68" inputs="queue:1444.value,element:5266.output cluster" />
+                <Node _name="Get Queue Status" uid="2066" uid_parent="68" outputs="queue out:2066.queue out" inputs="queue:64.value" />
+                <Node _name="Not Equal?" uid="2558" uid_parent="68" outputs="x != y?:2558.x != y?" inputs="y:2534.value,x:2066.value" />
+              </CaseFrame>
+              <CaseFrame selector="Error" uid="371" uid_parent="43" selectout="">
+                <Tunnel _id="In1" uid="65" uid_parent="371" />
+                <Tunnel _id="In2" uid="4844" uid_parent="371" />
+                <Tunnel _id="In3" uid="4869" uid_parent="371" />
+                <Tunnel _id="In4" uid="699" uid_parent="371" outputs="value:699.value" />
+                <Tunnel _id="Out1" uid="679" uid_parent="371" inputs="value:699.value" />
+                <Tunnel _id="In5" uid="1353" uid_parent="371" />
+                <Tunnel _id="In6" uid="1326" uid_parent="371" outputs="value:1326.value" />
+                <Tunnel _id="Out2" uid="1756" uid_parent="371" inputs="value:1326.value" />
+                <Tunnel _id="In7" uid="1143" uid_parent="371" outputs="value:1143.value" />
+                <Tunnel _id="Out3" uid="1338" uid_parent="371" inputs="value:1143.value" />
+              </CaseFrame>
+              <Tunnel _id="Out1" uid="683" uid_parent="43" outputs="value:683.value" />
+              <Tunnel _id="Out2" uid="1761" uid_parent="43" outputs="value:1761.value" />
+              <Tunnel _id="Out3" uid="1348" uid_parent="43" outputs="value:1348.value" />
+            </Structure>
+            <Node _name="Unbundle By Name" uid="3558" uid_parent="1536" fields="SVSendQueue_4B,SendQueue_4B,RIU4B,–≠“È∞Ê±æ,error out(4B)" outputs="SVSendQueue_4B:3558.SVSendQueue_4B,SendQueue_4B:3558.SendQueue_4B,RIU4B:3558.RIU4B,–≠“È∞Ê±æ:3558.–≠“È∞Ê±æ,error out(4B):3558.error out(4B)" inputs="input cluster:3592.Value" />
+            <Node _name="Unbundle By Name" uid="3583" uid_parent="1536" fields="œµÕ≥π ’œ¬Îª∫¥Ê" inputs="input cluster:2093.value" outputs="œµÕ≥π ’œ¬Îª∫¥Ê:3583.œµÕ≥π ’œ¬Îª∫¥Ê" />
+            <Node _name="Property Node" uid="3592" uid_parent="1536" fields="read+Value" type="{LV.Cluster}" outputs="Value:3592.Value" inputs="reference:3583.œµÕ≥π ’œ¬Îª∫¥Ê" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="2106" uid_parent="3253" outputs="value:2106.value" />
+          <Tunnel _id="Out2" uid="2126" uid_parent="3253" outputs="value:2126.value" />
+          <Tunnel _id="Out3" uid="2153" uid_parent="3253" outputs="value:2153.value" />
+          <Tunnel _id="Out4" uid="4035" uid_parent="3253" outputs="value:4035.value" />
+        </Structure>
+        <Node _name="Greater Or Equal?" uid="3262" uid_parent="1596" inputs="y:3447.value,x:3335.x-y" outputs="x &gt;= y?:3262.x &gt;= y?" />
+        <Node _name="Subtract" uid="3335" uid_parent="1596" inputs="y:3233.value,x:3046.millisecond timer value" outputs="x-y:3335.x-y" />
+        <Tunnel _id="In1" uid="2584" uid_parent="1596" inputs="value:1217.value" outputs="value:2584.value" />
+        <Tunnel _id="Out1" uid="2596" uid_parent="1596" outputs="value:2596.value" inputs="value:2126.value" />
+        <Tunnel _id="In2" uid="2610" uid_parent="1596" inputs="value:1102.value" outputs="value:2610.value" />
+        <Tunnel _id="Out2" uid="2624" uid_parent="1596" outputs="value:2624.value" inputs="value:2153.value" />
+        <ShiftReg uid="2636" uid_parent="1596">
+          <Left uid="3030" uid_parent="2636" inputs="value:2006.value" outputs="value:3030.value" />
+          <Right uid="3032" uid_parent="2636" outputs="value:3032.value" inputs="value:2106.value" />
+        </ShiftReg>
+        <ShiftReg uid="3225" uid_parent="1596">
+          <Left uid="3233" uid_parent="3225" outputs="value:3233.value" />
+          <Right uid="3236" uid_parent="3225" inputs="value:4035.value" />
+        </ShiftReg>
+        <Condition uid="2459" uid_parent="1596" value="stop" inputs="value:2552.value" />
+      </Structure>
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="2732" uid_parent="888" outputs="value:2732.value" />
+    <Tunnel _id="Out2" uid="1685" uid_parent="888" outputs="value:1685.value" />
+    <Tunnel _id="Out3" uid="1259" uid_parent="888" outputs="value:1259.value" />
+  </Structure>
+  <Node _name="Global Variable" uid="2342" uid_parent="root" element="øÿ÷∆∆˜…œµÁ" target="Global.vi" outputs="øÿ÷∆∆˜…œµÁ:2342.øÿ÷∆∆˜…œµÁ" />
+  <Node _name="And" uid="1538" uid_parent="root" outputs="x .and. y?:1538.x .and. y?" inputs="y:2317.x &gt;= y?,x:2342.øÿ÷∆∆˜…œµÁ" />
+  <Node _name="Greater Or Equal?" uid="2317" uid_parent="root" inputs="y:2360.value,x:1135.value" outputs="x &gt;= y?:2317.x &gt;= y?" />
+  <!-- vi2aixml: front-panel typeDef 'Main out': type TypeDef not mapped -->
+  <!-- vi2aixml: front-panel typeDef 'Main': type TypeDef not mapped -->
+</VI>

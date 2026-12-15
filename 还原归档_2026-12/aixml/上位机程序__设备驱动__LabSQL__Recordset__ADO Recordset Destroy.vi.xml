@@ -1,0 +1,6 @@
+<VI _name="ADO Recordset Destroy.vi" description="">
+  <Control _name="ADODB._Recordset In" type="ref{ActiveX}" uid="79" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:79.value" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="43" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:43.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="7" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:185.error out" />
+  <Node _name="Close Reference" uid="185" uid_parent="root" inputs="error in (no error):43.value,reference:79.value" outputs="error out:185.error out" />
+</VI>

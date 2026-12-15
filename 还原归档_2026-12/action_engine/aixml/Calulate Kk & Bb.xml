@@ -1,0 +1,23 @@
+<VI _name="Calulate Kk &amp; Bb.bin" description="">
+  <Control _name="Jk" type="array{double.Gk}" uid="137" uid_parent="root" value="[]" conIdx="9" connection="recommended" outputs="value:137.value" />
+  <Control _name="Jb" type="array{double.Gk}" uid="172" uid_parent="root" value="[]" conIdx="11" connection="recommended" outputs="value:172.value" />
+  <Control _name="Gk" type="array{double.Gk}" uid="215" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:215.value" />
+  <Control _name="Gb" type="array{double.Gb}" uid="247" uid_parent="root" value="[]" conIdx="5" connection="recommended" outputs="value:247.value" />
+  <Indicator _name="Kk" type="array{double.Kk}" uid="768" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:73.value" />
+  <Indicator _name="Bb" type="array{double.Kk}" uid="863" uid_parent="root" value="[]" conIdx="15" connection="recommended" inputs="value:79.value" />
+  <Structure _name="For Loop" uid="43" uid_parent="root" count="" maxin="" maxout="">
+    <Tunnel _id="In1" uid="49" uid_parent="43" mode="index" inputs="value:247.value" />
+    <Tunnel _id="In2" uid="55" uid_parent="43" mode="index" inputs="value:215.value" />
+    <Tunnel _id="In3" uid="61" uid_parent="43" mode="index" inputs="value:137.value" />
+    <Tunnel _id="In4" uid="67" uid_parent="43" mode="index" inputs="value:172.value" />
+    <Tunnel _id="Out1" uid="73" uid_parent="43" mode="index" outputs="value:73.value" />
+    <Tunnel _id="Out2" uid="79" uid_parent="43" mode="index" outputs="value:79.value" />
+  </Structure>
+  <!-- vi2aixml: diagram node of class fBox (uid 96) not read -->
+  <!-- vi2aixml: signal 117 touches an unread terminal -->
+  <!-- vi2aixml: signal 120 touches an unread terminal -->
+  <!-- vi2aixml: signal 123 touches an unread terminal -->
+  <!-- vi2aixml: signal 126 touches an unread terminal -->
+  <!-- vi2aixml: signal 129 touches an unread terminal -->
+  <!-- vi2aixml: signal 132 touches an unread terminal -->
+</VI>

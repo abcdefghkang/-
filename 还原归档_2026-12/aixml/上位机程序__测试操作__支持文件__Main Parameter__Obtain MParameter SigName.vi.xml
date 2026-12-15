@@ -1,0 +1,38 @@
+<VI _name="Obtain MParameter SigName.vi" description="">
+  <Indicator _name="MParameter SigName" type="array{string}" uid="296" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:73.value" />
+  <Control _name="µ•Œª" type="array{string.String}" uid="328" uid_parent="root" value="[]" conIdx="9" connection="recommended" outputs="value:328.value" />
+  <Control _name=" π”√¥˙∫≈" type="array{string.String}" uid="360" uid_parent="root" value="[]" conIdx="11" connection="recommended" outputs="value:360.value" />
+  <Control _name="≤Œ ˝¥˙∫≈" type="array{string.String}" uid="392" uid_parent="root" value="[]" conIdx="5" connection="recommended" outputs="value:392.value" />
+  <Control _name="∑÷◊ÈºÚ≥∆" type="array{string.String}" uid="424" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:424.value" />
+  <Structure _name="For Loop" uid="43" uid_parent="root" count="" maxin="" maxout="">
+    <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="93" uid_parent="43" value="Y" outputs="value:93.value" />
+    <Node _name="Match Pattern" uid="102" uid_parent="43" outputs="offset past match:102.offset past match" inputs="string:61.value,regular expression:93.value" />
+    <Structure _name="Case Structure" uid="125" uid_parent="43" selectin="102.offset past match">
+      <Tunnel _id="In1" uid="132" uid_parent="125" inputs="value:49.value" />
+      <Tunnel _id="In2" uid="137" uid_parent="125" inputs="value:55.value" />
+      <Tunnel _id="In3" uid="142" uid_parent="125" inputs="value:67.value" />
+      <CaseFrame selector="0\2C Default" uid="154" uid_parent="125" selectout="">
+        <Tunnel _id="In1" uid="135" uid_parent="154" outputs="value:135.value" />
+        <Tunnel _id="In2" uid="140" uid_parent="154" />
+        <Tunnel _id="In3" uid="145" uid_parent="154" outputs="value:145.value" />
+        <Tunnel _id="Out1" uid="150" uid_parent="154" inputs="value:172.resulting string" />
+        <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="163" uid_parent="154" value="%s(%s)" outputs="value:163.value" />
+        <Node _name="Format Into String" uid="172" uid_parent="154" inputs="format string:163.value,input 1:135.value,input 2:145.value" outputs="resulting string:172.resulting string" />
+      </CaseFrame>
+      <CaseFrame selector="..-1" uid="209" uid_parent="125" selectout="">
+        <Tunnel _id="In1" uid="136" uid_parent="209" outputs="value:136.value" />
+        <Tunnel _id="In2" uid="141" uid_parent="209" outputs="value:141.value" />
+        <Tunnel _id="In3" uid="146" uid_parent="209" outputs="value:146.value" />
+        <Tunnel _id="Out1" uid="151" uid_parent="209" inputs="value:227.resulting string" />
+        <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="218" uid_parent="209" value="%s%s(%s)" outputs="value:218.value" />
+        <Node _name="Format Into String" uid="227" uid_parent="209" outputs="resulting string:227.resulting string" inputs="format string:218.value,input 1:136.value,input 2:141.value,input 3:146.value" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="147" uid_parent="125" outputs="value:147.value" />
+    </Structure>
+    <Tunnel _id="In1" uid="49" uid_parent="43" mode="index" inputs="value:424.value" outputs="value:49.value" />
+    <Tunnel _id="In2" uid="55" uid_parent="43" mode="index" inputs="value:392.value" outputs="value:55.value" />
+    <Tunnel _id="In3" uid="61" uid_parent="43" mode="index" inputs="value:360.value" outputs="value:61.value" />
+    <Tunnel _id="In4" uid="67" uid_parent="43" mode="index" inputs="value:328.value" outputs="value:67.value" />
+    <Tunnel _id="Out1" uid="73" uid_parent="43" mode="index" outputs="value:73.value" inputs="value:147.value" />
+  </Structure>
+</VI>

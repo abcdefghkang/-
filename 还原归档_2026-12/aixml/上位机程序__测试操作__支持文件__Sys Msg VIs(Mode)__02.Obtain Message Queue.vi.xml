@@ -1,0 +1,7 @@
+<VI _name="02.Obtain Message Queue.vi" description="¥¥Ω®“ª∏ˆ∂”¡–£¨ ˝æ›¿‡–ÕŒ™°∞œ˚œ¢¥ÿ°±°£">
+  <Constant _name="Message Cluster" type="cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}" uid="78" uid_parent="root" value="[,]" outputs="value:78.value" />
+  <Control _name="error in (no error)" type="cluster{bool.◊¥Ã¨,int32.¥˙¬Î,string.‘¥}" uid="305" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:305.value" />
+  <Indicator _name="œ˚œ¢∂”¡–" type="ref{Queue}{cluster{string.œ˚œ¢,variant.œ˚œ¢ ˝æ›}.Message Cluster}" uid="408" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:43.queue out" />
+  <Indicator _name="error out" type="cluster{bool.◊¥Ã¨,int32.¥˙¬Î,string.‘¥}" uid="509" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:43.error out" />
+  <Node _name="Obtain Queue" uid="43" uid_parent="root" outputs="queue out:43.queue out,error out:43.error out" inputs="element data type:78.value,error in (no error):305.value" />
+</VI>

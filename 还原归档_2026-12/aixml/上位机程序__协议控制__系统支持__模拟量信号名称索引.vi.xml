@@ -1,0 +1,31 @@
+<VI _name="模拟量信号名称索引.vi" description="">
+  <Constant _name="SQL query" type="string" uid="245" uid_parent="root" value="SELECT *FROM [Ð­Òé°æ±¾¼ÓÔØ\5D ;" outputs="value:245.value" />
+  <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="272" uid_parent="root" value="1" outputs="value:272.value" />
+  <Constant _name="SQL query" type="string" uid="345" uid_parent="root" value="SELECT *FROM [´®¿ÚÏûÏ¢ÃèÊö±í\5D WHERE Ð­Òé°æ±¾ = '" outputs="value:345.value" />
+  <Constant _name="SQL query" type="string" uid="372" uid_parent="root" value="' AND RxTxFlag = 'R' ;" outputs="value:372.value" />
+  <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="399" uid_parent="root" value="2" outputs="value:399.value" />
+  <Constant _name="SQL query" type="string" uid="472" uid_parent="root" value="SELECT *FROM [Ð­ÒéÐÅºÅ½âÎö¶¨Òå±í\5D WHERE MsgID = '" outputs="value:472.value" />
+  <Constant _name="SQL query" type="string" uid="505" uid_parent="root" value="' AND ËùÊôÉè±¸ LIKE '" outputs="value:505.value" />
+  <Constant _name="SQL query" type="string" uid="517" uid_parent="root" value="' ORDER BY ÐÅºÅÎ»ÖÃ;" outputs="value:517.value" />
+  <Control _name="À˘ Ù…Ë±∏" type="string" uid="85" uid_parent="root" value="×ó·¢×ªËÙ" conIdx="11" connection="recommended" outputs="value:85.value" />
+  <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="1427" uid_parent="root" value="4" outputs="value:1427.value" />
+  <Indicator _name="–≈∫≈√˚≥∆" type="array{string}" uid="1493" uid_parent="root" value="[]" conIdx="3" connection="recommended" inputs="value:1393.element2" />
+  <Constant _name="À˜“˝ (¡–)" type="int32" uid="564" uid_parent="root" value="8" outputs="value:564.value" />
+  <Indicator _name="µ•Œª" type="array{string}" uid="1296" uid_parent="root" value="[]" conIdx="2" connection="recommended" inputs="value:1393.element" />
+  <Constant _name="SQL query" type="string" uid="577" uid_parent="root" value="' ORDER BY ÐÅºÅË÷ÒýID;" />
+  <Call uid="114" uid_parent="root" target="Access Link.vi" outputs="error out:114.error out,AccessData out:114.AccessData out" inputs="error in:,AccessData:" />
+  <Call uid="154" uid_parent="root" target="Access Read ALL.vi" outputs="error out:154.error out,AccessData out:154.AccessData out,AllData:154.AllData" inputs="error in:114.error out,AccessData:232.output cluster" />
+  <Call uid="193" uid_parent="root" target="Access Close.vi" inputs="error in:420.error out,AccessData:420.AccessData out" outputs="error out:,AccessData out:" />
+  <Node _name="Bundle By Name" uid="232" uid_parent="root" fields="SQL query" inputs="input cluster:114.AccessData out,SQL query:245.value" outputs="output cluster:232.output cluster" />
+  <Node _name="Index Array" uid="254" uid_parent="root" dimensions="2" outputs="element:254.element" inputs="array:154.AllData,disabled index (row):,index (col):272.value" />
+  <Node _name="Index Array" uid="281" uid_parent="root" outputs="element:281.element" inputs="array:254.element,index:" />
+  <Call uid="293" uid_parent="root" target="Access Read ALL.vi" outputs="error out:293.error out,AccessData out:293.AccessData out,AllData:293.AllData" inputs="error in:154.error out,AccessData:332.output cluster" />
+  <Node _name="Bundle By Name" uid="332" uid_parent="root" fields="SQL query" inputs="input cluster:154.AccessData out,SQL query:354.concatenated string" outputs="output cluster:332.output cluster" />
+  <Node _name="Concatenate Strings" uid="354" uid_parent="root" outputs="concatenated string:354.concatenated string" inputs="string:345.value,string:281.element,string:372.value" />
+  <Node _name="Index Array" uid="381" uid_parent="root" dimensions="2" outputs="element:381.element" inputs="array:293.AllData,disabled index (row):,index (col):399.value" />
+  <Node _name="Index Array" uid="408" uid_parent="root" outputs="element:408.element" inputs="array:381.element,index:" />
+  <Call uid="420" uid_parent="root" target="Access Read ALL.vi" outputs="error out:420.error out,AccessData out:420.AccessData out,AllData:420.AllData" inputs="error in:293.error out,AccessData:459.output cluster" />
+  <Node _name="Bundle By Name" uid="459" uid_parent="root" fields="SQL query" inputs="input cluster:293.AccessData out,SQL query:481.concatenated string" outputs="output cluster:459.output cluster" />
+  <Node _name="Concatenate Strings" uid="481" uid_parent="root" inputs="string:472.value,string:408.element,string:505.value,string:85.value,string:517.value" outputs="concatenated string:481.concatenated string" />
+  <Node _name="Index Array" uid="1393" uid_parent="root" dimensions="2" outputs="element:1393.element2,element:1393.element" inputs="array:420.AllData,disabled index (row):,index (col):1427.value,disabled index (row):,index (col):564.value" />
+</VI>

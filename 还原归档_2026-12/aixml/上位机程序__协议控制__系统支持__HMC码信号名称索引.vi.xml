@@ -1,0 +1,24 @@
+<VI _name="HMC码信号名称索引.vi" description="">
+  <Constant _name="SQL query" type="string" uid="237" uid_parent="root" value="SELECT *FROM [HMCÂë0Êý¾Ý°ü¶¨Òå\5D ;" outputs="value:237.value" />
+  <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="1194" uid_parent="root" value="1" outputs="value:1194.value" />
+  <Indicator _name="HMC0¬Î ˝æ›∞¸" type="array.2{string}" uid="1491" uid_parent="root" value="[]" conIdx="3" connection="recommended" inputs="value:1459.transposed array" />
+  <Constant _name="SQL query" type="string" uid="395" uid_parent="root" value="SELECT *FROM [HMCÂë1Êý¾Ý°ü¶¨Òå\5D ;" outputs="value:395.value" />
+  <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="718" uid_parent="root" value="1" outputs="value:718.value" />
+  <Indicator _name="HMC¬Î1 ˝æ›∞¸" type="array.2{string}" uid="781" uid_parent="root" value="[]" conIdx="2" connection="recommended" inputs="value:744.transposed array" />
+  <Constant _name="À˜“˝ (¡–)" type="int32" uid="1413" uid_parent="root" value="3" outputs="value:1413.value" />
+  <Constant _name="À˜“˝ (¡–)" type="int32" uid="1450" uid_parent="root" value="2" outputs="value:1450.value" />
+  <Constant _name="À˜“˝ (¡–)" type="int32" uid="1494" uid_parent="root" value="3" outputs="value:1494.value" />
+  <Constant _name="À˜“˝ (¡–)" type="int32" uid="1562" uid_parent="root" value="2" outputs="value:1562.value" />
+  <Call uid="106" uid_parent="root" target="Access Link.vi" outputs="error out:106.error out,AccessData out:106.AccessData out" inputs="error in:,AccessData:" />
+  <Call uid="146" uid_parent="root" target="Access Read ALL.vi" outputs="error out:146.error out,AccessData out:146.AccessData out,AllData:146.AllData" inputs="error in:106.error out,AccessData:224.output cluster" />
+  <Call uid="185" uid_parent="root" target="Access Close.vi" inputs="error in:336.error out,AccessData:336.AccessData out" outputs="error out:,AccessData out:" />
+  <Node _name="Bundle By Name" uid="224" uid_parent="root" fields="SQL query" inputs="input cluster:106.AccessData out,SQL query:237.value" outputs="output cluster:224.output cluster" />
+  <Node _name="Index Array" uid="1151" uid_parent="root" dimensions="2" inputs="array:146.AllData,disabled index (row):,index (col):1194.value,disabled index (row):,index (col):1413.value,disabled index (row):,index (col):1450.value" outputs="element:1151.element3,element:1151.element2,element:1151.element" />
+  <Node _name="Build Array" uid="1263" uid_parent="root" outputs="appended array:1263.appended array" inputs="element:1151.element3,element:1151.element2,element:1151.element" />
+  <Node _name="Transpose 2D Array" uid="1459" uid_parent="root" outputs="transposed array:1459.transposed array" inputs="2D array:1263.appended array" />
+  <Call uid="336" uid_parent="root" target="Access Read ALL.vi" outputs="error out:336.error out,AccessData out:336.AccessData out,AllData:336.AllData" inputs="error in:146.error out,AccessData:382.output cluster" />
+  <Node _name="Bundle By Name" uid="382" uid_parent="root" fields="SQL query" inputs="input cluster:146.AccessData out,SQL query:395.value" outputs="output cluster:382.output cluster" />
+  <Node _name="Index Array" uid="415" uid_parent="root" dimensions="2" inputs="array:336.AllData,disabled index (row):,index (col):718.value,disabled index (row):,index (col):1494.value,disabled index (row):,index (col):1562.value" outputs="element:415.element,element:415.element2,element:415.element3" />
+  <Node _name="Build Array" uid="729" uid_parent="root" inputs="element:415.element,element:415.element2,element:415.element3" outputs="appended array:729.appended array" />
+  <Node _name="Transpose 2D Array" uid="744" uid_parent="root" outputs="transposed array:744.transposed array" inputs="2D array:729.appended array" />
+</VI>

@@ -1,0 +1,36 @@
+<VI _name="05_QueueCommand.vi" description="">
+  <Indicator _name="ΩÁ√ÊÀ¢–¬" type="bool" uid="137" uid_parent="root" value="false" conIdx="1" connection="recommended" inputs="value:2042.x .or. y?" />
+  <Control _name="Main" type="?TypeDef" uid="3613" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:3613.value" />
+  <Indicator _name="Main 2" type="?TypeDef" uid="11130" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:3613.value" />
+  <Node _name="Unbundle By Name" uid="920" uid_parent="root" fields="data,œµÕ≥π ’œ¬Îª∫¥Ê" inputs="input cluster:3613.value" outputs="data:920.data,œµÕ≥π ’œ¬Îª∫¥Ê:920.œµÕ≥π ’œ¬Îª∫¥Ê" />
+  <Node _name="Property Node" uid="977" uid_parent="root" fields="read+Value" type="{LV.Cluster}" outputs="Value:977.Value" inputs="reference:920.œµÕ≥π ’œ¬Îª∫¥Ê" />
+  <Node _name="Unbundle By Name" uid="1031" uid_parent="root" fields="ReceiveQueue_4B,ReceiveQueue_4C,SVSendQueue_4B,SVSendQueue_4C,Error4B,Error4C" inputs="input cluster:977.Value" />
+  <Node _name="Or" uid="2042" uid_parent="root" outputs="x .or. y?:2042.x .or. y?" />
+  <Node _name="Property Node" uid="7825" uid_parent="root" fields="write+Value" type="{LV.Cluster}" inputs="reference:856.reference out,Value:7974.output cluster" />
+  <Node _name="Bundle By Name" uid="7974" uid_parent="root" fields="Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C" inputs="input cluster:856.Value" outputs="output cluster:7974.output cluster" />
+  <Node _name="Property Node" uid="856" uid_parent="root" fields="read+Value" type="{LV.Cluster}" outputs="reference out:856.reference out,Value:856.Value" inputs="reference:920.data" />
+  <Node _name="Unbundle By Name" uid="5633" uid_parent="root" fields="Rec4B,Rec4C,SaveSend4B,SaveSend4C,Error4B,Error4C" inputs="input cluster:856.Value" />
+  <!-- vi2aixml: front-panel typeDef 'Main 2': type TypeDef not mapped -->
+  <!-- vi2aixml: front-panel typeDef 'Main': type TypeDef not mapped -->
+  <!-- vi2aixml: diagram node of class sequence (uid 9218) not read -->
+  <!-- vi2aixml: signal 122 touches an unread terminal -->
+  <!-- vi2aixml: signal 2969 touches an unread terminal -->
+  <!-- vi2aixml: signal 3036 touches an unread terminal -->
+  <!-- vi2aixml: signal 1892 touches an unread terminal -->
+  <!-- vi2aixml: signal 2702 touches an unread terminal -->
+  <!-- vi2aixml: signal 2602 touches an unread terminal -->
+  <!-- vi2aixml: signal 2145 touches an unread terminal -->
+  <!-- vi2aixml: signal 2009 touches an unread terminal -->
+  <!-- vi2aixml: signal 1411 touches an unread terminal -->
+  <!-- vi2aixml: signal 1297 touches an unread terminal -->
+  <!-- vi2aixml: signal 1128 touches an unread terminal -->
+  <!-- vi2aixml: signal 949 touches an unread terminal -->
+  <!-- vi2aixml: signal 855 touches an unread terminal -->
+  <!-- vi2aixml: signal 767 touches an unread terminal -->
+  <!-- vi2aixml: signal 685 touches an unread terminal -->
+  <!-- vi2aixml: signal 594 touches an unread terminal -->
+  <!-- vi2aixml: signal 8257 touches an unread terminal -->
+  <!-- vi2aixml: signal 4972 touches an unread terminal -->
+  <!-- vi2aixml: signal 5015 touches an unread terminal -->
+  <!-- vi2aixml: signal 1280 touches an unread terminal -->
+</VI>

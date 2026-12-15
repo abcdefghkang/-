@@ -1,0 +1,7 @@
+<VI _name="ADO Connection Close.vi" description="">
+  <Control _name="ADODB._Connection In" type="ref{ActiveX}" uid="87" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:87.value" />
+  <Indicator _name="ADODB._Connection Out" type="ref{ActiveX}" uid="79" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:218.reference out" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="43" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:43.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="7" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:218.error out" />
+  <Node _name="Invoke Node" uid="218" uid_parent="root" target="Close" type="{ActiveX}" outputs="reference out:218.reference out,error out:218.error out" inputs="reference:87.value,error in (no error):43.value" />
+</VI>

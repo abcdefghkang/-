@@ -1,0 +1,8 @@
+<VI _name="RT屏幕打印字符串.vi" description="">
+  <Constant _name="VISA resource name" type="ref{Visa.Instr}" uid="108" uid_parent="root" value="" />
+  <FixedConst _name="EOL" uid="126" uid_parent="root" outputs="value:126.value" />
+  <Control _name="String to write" type="string" uid="164" uid_parent="root" value="Initing!" conIdx="5" connection="recommended" outputs="value:164.value" />
+  <Call uid="43" uid_parent="root" target="NI_Real-Time Target Support.lvlib:RT Debug String.vi" inputs="error in (no error):,VISA resource name:,Interface:,String to write:199.concatenated string" outputs="error out:" />
+  <Node _name="Concatenate Strings" uid="199" uid_parent="root" outputs="concatenated string:199.concatenated string" inputs="string:164.value,string:126.value" />
+  <!-- vi2aixml: constant 108: value of type Refnum.VisaRef not decoded -->
+</VI>

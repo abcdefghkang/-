@@ -1,0 +1,10 @@
+<VI _name="数值数组转换为布尔数组.vi" description="">
+  <Control _name=" ˝◊È" type="array{uint8}" uid="229" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:229.value" />
+  <Indicator _name="Boolean array" type="array{bool}" uid="50" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:222.value" />
+  <Structure _name="For Loop" uid="157" uid_parent="root" count="" maxin="" maxout="">
+    <Node _name="?primResID 1814" uid="142" uid_parent="157" outputs="?parmout:142.?parmout" inputs="?parm1:200.value" />
+    <Tunnel _id="In1" uid="200" uid_parent="157" mode="index" inputs="value:229.value" outputs="value:200.value" />
+    <Tunnel _id="Out1" uid="222" uid_parent="157" mode="concat" outputs="value:222.value" inputs="value:142.?parmout" />
+  </Structure>
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+</VI>

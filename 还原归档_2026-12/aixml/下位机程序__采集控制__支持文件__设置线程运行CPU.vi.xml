@@ -1,0 +1,9 @@
+<VI _name="设置线程运行CPU.vi" description="">
+  <Constant _name="y" type="uint32" uid="96" uid_parent="root" value="3" outputs="value:96.value" />
+  <Indicator _name="¥¶¿Ì∆˜" type="int32" uid="145" uid_parent="root" value="0" conIdx="4" connection="recommended" inputs="value:117.s? t\3Af" />
+  <Control _name="œﬂ≥Ã‘À––µƒCPU" type="int32" uid="190" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:190.value" />
+  <Control _name="¥¶¿Ì∆˜£®ƒ¨»œ£©" type="int32" uid="158" uid_parent="root" value="-2" conIdx="0" connection="recommended" outputs="value:158.value" />
+  <Call uid="43" uid_parent="root" target="NI_Real-Time Target Support.lvlib:RT Get Number of CPUs.vi" inputs="error in (no error):" outputs="error out:" />
+  <Node _name="Select" uid="117" uid_parent="root" inputs="f:190.value,s:136.x &lt; y?,t:158.value" outputs="s? t\3Af:117.s? t\3Af" />
+  <Node _name="Less?" uid="136" uid_parent="root" inputs="y:96.value,x:43.value" outputs="x &lt; y?:136.x &lt; y?" />
+</VI>

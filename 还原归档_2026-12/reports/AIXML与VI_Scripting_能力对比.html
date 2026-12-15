@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIXML vs VI Scripting · 能力对比（实测）</title>
+<style>
+:root{--bg:#0f1216;--bg2:#151a21;--card:#1a2029;--line:#26303c;--txt:#dbe3ec;--dim:#8b9bb0;--acc:#4ea1ff;--ok:#39d3a0;--bad:#ff6b7a;--warn:#ffb454;--mono:"Cascadia Code","Consolas",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:40px 44px 100px}
+h1{font-size:25px;margin:0 0 6px}
+.sub{color:var(--dim);font-size:13.2px}
+h2{font-size:18px;margin:42px 0 6px;padding-left:12px;border-left:3px solid var(--acc)}
+h3{font-size:14.6px;margin:20px 0 5px;color:#eaf1f9}
+p{margin:8px 0;color:#c6d1de}
+ul{margin:6px 0 6px 22px}li{margin:3px 0;color:#c6d1de}
+code{font-family:var(--mono);background:#0c1015;border:1px solid #232c38;border-radius:4px;padding:1px 5px;font-size:12.2px;color:#9fd0ff}
+pre{background:#0b0f14;border:1px solid var(--line);border-radius:8px;padding:12px 15px;overflow:auto;font-family:var(--mono);font-size:11.9px;line-height:1.6;color:#b9c9dc;white-space:pre}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.4px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#1e2632;color:#cdd9e6;white-space:nowrap}
+td.n{font-family:var(--mono);white-space:nowrap}
+tr:nth-child(even) td{background:#171d25}
+.ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.note{border-left:3px solid var(--warn);background:#1c1913;border-radius:0 8px 8px 0;padding:11px 16px;margin:12px 0;font-size:13.1px;color:#e2d6c2}
+.note.ok{border-color:var(--ok);background:#121b18;color:#c5e3d8}
+.note.bad{border-color:var(--bad);background:#1d1417;color:#f0cdd2}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:14px;color:var(--dim);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>AIXML vs VI Scripting · 能力对比</h1>
+<div class="sub">不是纸面比参数：同一台机器、同一个目标 VI（<code>Y = K·X + B</code>），两条路线各跑一遍，逐项记录。全部数据可复跑。</div>
+
+<h2>1　一句话结论</h2>
+<div class="note ok"><b>覆盖面与“彻底性” → VI Scripting 更强；工程化、批量、可审阅 → AIXML 更强。</b>
+<br>在本机（LabVIEW 2018 x86 + 2026 x64 并存）这个具体条件下，<b>只有 VI Scripting 能产出可运行的 VI</b>：AIXML 的 gRPC 后端找不到服务，pylabview 后端虽 0.2 s 就能生成，但产物带 2026 版本戳，LabVIEW 2018 直接拒开（实测 <code>0x465 文件版本比当前 LabVIEW 版本新</code>）。</div>
+
+<h2>2　本机环境实测</h2>
+<table>
+<thead><tr><th>项</th><th>实测</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>工具版本</td><td class="n">labview-mcp <b>v2.3.1</b>（<code>LabVIEWMCP.exe</code>）<br>工具面 <b>114</b> 个</td><td>与 vimcp research 记录一致</td></tr>
+<tr><td>AIXML gRPC 后端</td><td class="n"><code>lvai_status</code> → <span class="bad">不可达</span><br>试了 30 个候选端口：Internal / Unavailable / DeadlineExceeded</td><td>需 LabVIEW 2026 运行 + <code>LV AI gRPC Service</code>（冷启动约 45 s，或 Nigel 拉起）</td></tr>
+<tr><td>AIXML pylabview 后端</td><td class="n"><span class="ok">可用</span>（<code>pylv_status</code> 正常，导出 0.3 s/VI）</td><td>不依赖 gRPC；通过 ActiveX 读/写</td></tr>
+<tr><td>AIXML 产物在 2018</td><td class="n"><span class="bad">0x465 打不开</span></td><td>composer 自身 <code>versionWarning</code> 已声明：写 2020+ 格式，带 2026 stamp</td></tr>
+<tr><td>VI Scripting</td><td class="n"><span class="ok">2018 原生可运行</span></td><td>32 位 Python + <code>lvscript</code>；1117 种原生对象</td></tr>
+</tbody></table>
+
+<h2>3　同一个 VI，两条路线对照</h2>
+<h3>3.1 AIXML：8 行声明，5 根线全自动</h3>
+<pre>&lt;VI _name="Demo_y_eq_kx_plus_b.vi" description="..."&gt;
+  &lt;Control _name="X" type="double" uid="30" value="5" outputs="value:30.value" /&gt;
+  &lt;Control _name="K" type="double" uid="31" value="2" outputs="value:31.value" /&gt;
+  &lt;Control _name="B" type="double" uid="32" value="3" outputs="value:32.value" /&gt;
+  &lt;Indicator _name="Y" type="double" uid="33" inputs="value:35.x+y" /&gt;
+  &lt;Node _name="Multiply" uid="34" outputs="x*y:34.x*y" inputs="y:31.value,x:30.value" /&gt;
+  &lt;Node _name="Add"      uid="35" outputs="x+y:35.x+y" inputs="y:32.value,x:34.x*y" /&gt;
+&lt;/VI&gt;
+&lt;?lvmcp pane="4815"?&gt;</pre>
+<table>
+<thead><tr><th>指标</th><th>AIXML</th><th>VI Scripting</th></tr></thead>
+<tbody>
+<tr><td>源码量</td><td class="n">8 行 / 744 B</td><td class="n">40 行 Python（lvgen.py 的 build_demo）</td></tr>
+<tr><td>坐标</td><td class="n">不需要写（自动布局）</td><td class="n">每个对象手写 (x, y)</td></tr>
+<tr><td>连线</td><td class="n">写 <code>inputs="y:31.value,x:30.value"</code> 即可<br>composer 报 <b>wires routed: 5 / left generic: 0</b></td><td class="n">5 次 <code>Connect Wire</code>，端子名要自己查</td></tr>
+<tr><td>耗时</td><td class="n">validate 0.4 s + convert 0.2 s</td><td class="n">pylabview compose 0.5–1.5 s/VI；本次未逐调用计时</td></tr>
+<tr><td>产物</td><td class="n">4 459 B，<span class="bad">2018 拒开</span></td><td class="n">7 095 B，<span class="ok">2018 运行 Y=13.0</span></td></tr>
+</tbody></table>
+<div class="note"><b>结论</b>：AIXML 在“写起来”这一层明显更省：不用坐标、不用端点名、自动布线。但它把控制权交给了 composer，<b>方言与版本由工具决定</b>；VI Scripting 是把控制权留在你手里，代价是繁琐。</div>
+
+<h2>4　能力边界实测：AIXML 做不到的，VI Scripting 能不能做</h2>
+<p>vimcp research 列出的 AIXML 硬限制，我逐条在 VI Scripting 侧放了对象（<code>probe_objects.py</code>）：</p>
+<table>
+<thead><tr><th>AIXML 的限制（research 结论）</th><th>VI Scripting 实测</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td><code>Split Array</code> 节点不支持</td><td class="ok">可放：<code>Split 1D Array</code>（ID 1908）</td><td class="ok">VI Scripting 胜</td></tr>
+<tr><td><code>.ctl</code> 不能作为 <code>type=</code></td><td class="ok">按路径放 .ctl 常量（原生对象模型）</td><td class="ok">VI Scripting 胜</td></tr>
+<tr><td><code>timestamp</code> 字面量被静默丢弃</td><td class="ok">可放 Time Stamp 常量（候选名 <code>Time Stamp (block diagram constant)</code>）</td><td class="ok">VI Scripting 胜</td></tr>
+<tr><td>事件结构 Timeout 帧永不触发（LV013）</td><td class="ok">Event Structure 可放（端子 <code>Event Registration Refnum</code>），超时端子可接线</td><td class="ok">VI Scripting 胜</td></tr>
+<tr><td>单选项枚举 Case 结构不支持</td><td class="ok">Case Structure 可放并接线</td><td class="ok">VI Scripting 胜</td></tr>
+<tr><td>凭空创建 <code>.lvproj</code> 不行</td><td class="warn">VI Scripting 也不擅长（工程条目靠 LabVIEW 自己写）</td><td class="warn">平</td></tr>
+<tr><td>运行时动态派发不可写</td><td class="warn">VI Scripting 可放「获取类说明符/To More Generic Class」但运行期绑定仍需人工验证</td><td class="warn">VI Scripting 略优</td></tr>
+</tbody></table>
+<p>同时确认可用的原生对象（均实测 OK）：<code>While Loop #1/#2</code>、<code>Case Structure</code>、<code>Formula Node</code>、<code>Array Subset</code>、<code>Delete From Array</code>、<code>Build Array</code>、<code>Bundle By Name</code>、<code>Unbundle By Name</code>。名字必须精确——<code>While Loop</code> 不算合法名，<code>While Loop #1</code> 才算。</p>
+
+<h2>5　AIXML 独有的两项硬优势</h2>
+<table>
+<thead><tr><th>能力</th><th>实测</th><th>为什么重要</th></tr></thead>
+<tbody>
+<tr><td><b>VI → AIXML 反向导出</b>（<code>lvai_convert_vis_to_aixml</code>）</td><td class="n">0.3 s，把我们的 VI 导出成上面那 8 行</td><td>这是“可审阅的重写”入口：先导出、diff、改声明、再生成，全程可进 git</td></tr>
+<tr><td><b>114 工具面</b>：类/接口/LVOOP/库/项目/DQMH/Actor/Caraya/图标/布局引擎</td><td class="n">工具面已实列</td><td>VI Scripting 侧要自己拼 100+ 个 COM 调用才能等价</td></tr>
+<tr><td><b>离线 lint</b>（37 条上游 + 16 条自研铁律，2.5 s / 60 文件）</td><td class="n">无需 LabVIEW</td><td>VI Scripting 没有静态检查，错在运行时才暴露</td></tr>
+</tbody></table>
+
+<h2>6　选型矩阵</h2>
+<table>
+<thead><tr><th>要做的事</th><th>推荐</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>在本机 2018 上产出**能跑**的 VI</td><td class="ok">VI Scripting</td><td>AIXML 产物 0x465 打不开</td></tr>
+<tr><td>大量结构相似的 VI（协议解包、换算内核）</td><td class="ok">AIXML</td><td>声明式 + 自动布线，100 个 VI 只是 100 份 XML</td></tr>
+<tr><td>把原工程 VI 读懂并“改一处”</td><td class="ok">AIXML 导出 + VI Scripting 落地</td><td>导出可 diff；改动后在本机用 Scripting 验证</td></tr>
+<tr><td>就地修补现有 VI（加一个节点/改一根线）</td><td class="ok">VI Scripting</td><td>AIXML 只能整 VI 重生成</td></tr>
+<tr><td>面板批量摆放（14 主面板 / 32 XControl）</td><td class="ok">VI Scripting</td><td>可直接读 <code>data/10_前面板几何/</code> 的像素坐标落位</td></tr>
+<tr><td>类/接口/DQMH/测试框架</td><td class="ok">AIXML</td><td>114 工具已封装，Scripting 要重写一遍</td></tr>
+<tr><td>需要审阅、回滚、多人协作</td><td class="ok">AIXML</td><td>纯文本可 diff；Scripting 是运行时状态</td></tr>
+</tbody></table>
+<div class="note ok"><b>组合建议（本项目）</b>：用 AIXML 做“读与设计”（<code>ConvertVIToAIXML</code> 导出 → 改声明 → 批量生成），用 VI Scripting 做“本机落地与验收”（在 2018 里打开、补连线、跑值、摆面板）。两者共用同一份 AIXML 作为中间表示，不冲突。</div>
+
+<h2>7　实跑命令</h2>
+<pre># AIXML 侧（不需要 2018 运行）
+python -I mcp_drive.py LabVIEWMCP.exe calls_1.json      # status + VI→AIXML
+python -I mcp_drive.py LabVIEWMCP.exe calls_2.json      # validate + AIXML→VI + exec_state
+
+# VI Scripting 侧（需要 2018）
+Get-Process LabVIEW | ? { $_.Path -like '*LabVIEW 2018*' } | Stop-Process -Force
+python lvgen.py gk_gb  out\Calc_Gk_Gb.vi
+python probe_objects.py                                 # 对象可放置性
+python probe_aixml_product.py                           # 2018 能否打开 AIXML 产物</pre>
+
+<footer>证据：<code>data/26_AIXML往返样例.xml</code>、<code>data/27_能力对比矩阵.csv</code>、<code>tools/lvgen/{probe_objects.py, probe_aixml_product.py, out/RoundTrip_y_eq_kx_b.vi}</code>。所有耗时为本机实测墙钟，非文档引用。</footer>
+</main>
+</body>
+</html>

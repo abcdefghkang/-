@@ -1,0 +1,42 @@
+<VI _name="Cluster Elements Init.vi" description="">
+  <Control _name="Cluster ‰»Î" type="ref{LV.Cluster}" uid="68" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:68.value" />
+  <Indicator _name="Cluster ‰≥ˆ" type="ref{LV.Cluster}" uid="101" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:134.reference out" />
+  <Node _name="Property Node" uid="134" uid_parent="root" fields="read+Controls[]" type="{LV.Cluster}" inputs="reference:68.value" outputs="reference out:134.reference out,Controls[]:134.Controls[]" />
+  <Structure _name="For Loop" uid="157" uid_parent="root" count="" maxin="" maxout="">
+    <Constant _name="±Í ∂∑˚√˚" type="string" uid="573" uid_parent="157" value="CtrlType" outputs="value:573.value" />
+    <Structure _name="Case Structure" uid="1452" uid_parent="157" selectin="506.data">
+      <Tunnel _id="In1" uid="1627" uid_parent="1452" inputs="value:1161.reference out" />
+      <CaseFrame selector="Default" uid="1464" uid_parent="1452" selectout="">
+        <Tunnel _id="Out1" uid="1489" uid_parent="1464" inputs="value:1620.value" />
+        <Tunnel _id="In1" uid="1620" uid_parent="1464" outputs="value:1620.value" />
+      </CaseFrame>
+      <CaseFrame selector="&quot;SignalName&quot;" uid="1470" uid_parent="1452" selectout="">
+        <Tunnel _id="Out1" uid="1490" uid_parent="1470" inputs="value:192.reference out" />
+        <Tunnel _id="In1" uid="1624" uid_parent="1470" outputs="value:1624.value" />
+        <Control _name="–≈∫≈√˚≥∆" type="string" uid="2039" uid_parent="1470" value="" conIdx="5" connection="recommended" outputs="value:2039.value" />
+        <Node _name="Property Node" uid="192" uid_parent="1470" fields="write+Value" type="{LV.Control}" inputs="reference:1624.value,Value:2039.value" outputs="reference out:192.reference out" />
+      </CaseFrame>
+      <CaseFrame selector="&quot;Value&quot;" uid="1251" uid_parent="1452" selectout="">
+        <Tunnel _id="Out1" uid="1258" uid_parent="1251" inputs="value:1268.reference out" />
+        <Tunnel _id="In1" uid="1261" uid_parent="1251" outputs="value:1261.value" />
+        <Constant type="ref{LV.Digital}" uid="1525" uid_parent="1251" value="" outputs="value:1525.value" />
+        <Control _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="1665" uid_parent="1251" value="" conIdx="9" connection="recommended" outputs="value:1665.value" />
+        <Node _name="Property Node" uid="1268" uid_parent="1251" fields="write+FormatString" type="{LV.Digital}" inputs="reference:1475.specific class reference,FormatString:1665.value" outputs="reference out:1268.reference out" />
+        <Node _name="To More Specific Class" uid="1475" uid_parent="1251" outputs="specific class reference:1475.specific class reference" inputs="target class:1525.value,reference:1261.value" />
+      </CaseFrame>
+      <CaseFrame selector="&quot;Unit&quot;" uid="1713" uid_parent="1452" selectout="">
+        <Tunnel _id="Out1" uid="1720" uid_parent="1713" inputs="value:1749.reference out" />
+        <Tunnel _id="In1" uid="1723" uid_parent="1713" outputs="value:1723.value" />
+        <Control _name="µ•Œª" type="string" uid="1730" uid_parent="1713" value="" conIdx="11" connection="recommended" outputs="value:1730.value" />
+        <Node _name="Property Node" uid="1749" uid_parent="1713" fields="write+Value" type="{LV.Control}" inputs="reference:1723.value,Value:1730.value" outputs="reference out:1749.reference out" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="1491" uid_parent="1452" outputs="value:1491.value" />
+    </Structure>
+    <Node _name="Invoke Node" uid="1161" uid_parent="157" target="Tag.Get Tag" type="{LV.Control}" outputs="reference out:1161.reference out,isPersistent:1161.isPersistent" inputs="reference:163.value,TagName:573.value" />
+    <Node _name="Variant To Data" uid="506" uid_parent="157" outputs="data:506.data" inputs="Variant:1161.isPersistent,type:573.value" />
+    <Tunnel _id="In1" uid="163" uid_parent="157" mode="index" inputs="value:134.Controls[]" outputs="value:163.value" />
+    <Tunnel _id="Out1" uid="175" uid_parent="157" mode="index" outputs="value:175.value" inputs="value:1491.value" />
+  </Structure>
+  <Node _name="Close Reference" uid="311" uid_parent="root" inputs="reference:175.value" />
+  <!-- vi2aixml: constant 1525: value of type Refnum.LVObjCtl not decoded -->
+</VI>

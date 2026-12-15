@@ -1,0 +1,41 @@
+<VI _name="初始化获得AI_Value引用_环控引气.vi" description="">
+  <Constant _name="À˜“˝" type="int32" uid="80" uid_parent="root" value="2" outputs="value:80.value" />
+  <Constant _name="À˜“˝" type="int32" uid="126" uid_parent="root" value="2" outputs="value:126.value" />
+  <Constant _name="À˜“˝" type="int32" uid="200" uid_parent="root" value="2" outputs="value:200.value" />
+  <Constant _name="À˜“˝" type="int32" uid="246" uid_parent="root" value="2" outputs="value:246.value" />
+  <Constant _name="À˜“˝" type="int32" uid="292" uid_parent="root" value="2" outputs="value:292.value" />
+  <Control _name="CTL_10" type="ref{LV.Cluster}{cluster{string.–≈∫≈√˚≥∆,double.÷µ,string.µ•Œª}}" uid="303" uid_parent="root" value="" conIdx="12" connection="recommended" outputs="value:303.value" />
+  <Control _name="CTL_09" type="ref{LV.Cluster}{cluster{string.–≈∫≈√˚≥∆,double.÷µ,string.µ•Œª}}" uid="333" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:333.value" />
+  <Control _name="CTL_08" type="ref{LV.Cluster}{cluster{string.–≈∫≈√˚≥∆,double.÷µ,string.µ•Œª}}" uid="363" uid_parent="root" value="" conIdx="9" connection="recommended" outputs="value:363.value" />
+  <Control _name="CTL_04" type="ref{LV.Knob}{double}" uid="393" uid_parent="root" value="" conIdx="7" connection="recommended" outputs="value:393.value" />
+  <Control _name="CTL_03" type="ref{LV.Knob}{double}" uid="427" uid_parent="root" value="" conIdx="5" connection="recommended" outputs="value:427.value" />
+  <Control _name="CTL_02" type="ref{LV.Cluster}{cluster{string.–≈∫≈√˚≥∆,double.÷µ,string.µ•Œª}}" uid="461" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:461.value" />
+  <Control _name="CTL_01" type="ref{LV.Cluster}{cluster{string.–≈∫≈√˚≥∆,double.÷µ,string.µ•Œª}}" uid="491" uid_parent="root" value="" conIdx="1" connection="recommended" outputs="value:491.value" />
+  <Constant _name="÷µ" type="ref{LV.Digital}{double}" uid="1371" uid_parent="root" value="" outputs="value:1371.value" />
+  <Constant _name="÷µ" type="ref{LV.Digital}{double}" uid="1577" uid_parent="root" value="" outputs="value:1577.value" />
+  <Constant _name="÷µ" type="ref{LV.Digital}{double}" uid="1931" uid_parent="root" value="" outputs="value:1931.value" />
+  <Constant _name="÷µ" type="ref{LV.Digital}{double}" uid="2000" uid_parent="root" value="" outputs="value:2000.value" />
+  <Constant _name="÷µ" type="ref{LV.Digital}{double}" uid="2169" uid_parent="root" value="" outputs="value:2169.value" />
+  <Indicator _name=" ‰≥ˆ¥ÿ" type="cluster{ref{LV.Digital}{double}.CTL_01,ref{LV.Digital}{double}.CTL_02,ref{LV.Knob}{double}.CTL_03,ref{LV.Knob}{double}.CTL_04,ref{LV.Digital}{double}.CTL_08,ref{LV.Digital}{double}.CTL_09,ref{LV.Digital}{double}.CTL_10}" uid="721" uid_parent="root" value="[,,,,,,]" conIdx="4" connection="recommended" inputs="value:135.output cluster" />
+  <Node _name="Property Node" uid="43" uid_parent="root" fields="read+Controls[]" type="{LV.Cluster}" outputs="Controls[]:43.Controls[]" inputs="reference:491.value" />
+  <Node _name="Index Array" uid="65" uid_parent="root" outputs="element:65.element" inputs="array:43.Controls[],index:80.value" />
+  <Node _name="Property Node" uid="89" uid_parent="root" fields="read+Controls[]" type="{LV.Cluster}" outputs="Controls[]:89.Controls[]" inputs="reference:461.value" />
+  <Node _name="Index Array" uid="111" uid_parent="root" outputs="element:111.element" inputs="array:89.Controls[],index:126.value" />
+  <Node _name="Bundle" uid="135" uid_parent="root" outputs="output cluster:135.output cluster" inputs="÷µ:1398.*(type *) &amp;x,÷µ:1590.*(type *) &amp;x,CTL_03:427.value,CTL_04:393.value,÷µ:1944.*(type *) &amp;x,÷µ:2013.*(type *) &amp;x,÷µ:2183.*(type *) &amp;x" />
+  <Node _name="Property Node" uid="163" uid_parent="root" fields="read+Controls[]" type="{LV.Cluster}" outputs="Controls[]:163.Controls[]" inputs="reference:363.value" />
+  <Node _name="Index Array" uid="185" uid_parent="root" outputs="element:185.element" inputs="array:163.Controls[],index:200.value" />
+  <Node _name="Property Node" uid="209" uid_parent="root" fields="read+Controls[]" type="{LV.Cluster}" outputs="Controls[]:209.Controls[]" inputs="reference:333.value" />
+  <Node _name="Index Array" uid="231" uid_parent="root" outputs="element:231.element" inputs="array:209.Controls[],index:246.value" />
+  <Node _name="Property Node" uid="255" uid_parent="root" fields="read+Controls[]" type="{LV.Cluster}" outputs="Controls[]:255.Controls[]" inputs="reference:303.value" />
+  <Node _name="Index Array" uid="277" uid_parent="root" outputs="element:277.element" inputs="array:255.Controls[],index:292.value" />
+  <Node _name="Type Cast" uid="1398" uid_parent="root" outputs="*(type *) &amp;x:1398.*(type *) &amp;x" inputs="x:65.element,type:1371.value" />
+  <Node _name="Type Cast" uid="1590" uid_parent="root" outputs="*(type *) &amp;x:1590.*(type *) &amp;x" inputs="x:111.element,type:1577.value" />
+  <Node _name="Type Cast" uid="1944" uid_parent="root" outputs="*(type *) &amp;x:1944.*(type *) &amp;x" inputs="x:185.element,type:1931.value" />
+  <Node _name="Type Cast" uid="2013" uid_parent="root" outputs="*(type *) &amp;x:2013.*(type *) &amp;x" inputs="x:231.element,type:2000.value" />
+  <Node _name="Type Cast" uid="2183" uid_parent="root" outputs="*(type *) &amp;x:2183.*(type *) &amp;x" inputs="x:277.element,type:2169.value" />
+  <!-- vi2aixml: constant 1371: value of type Refnum.LVObjCtl not decoded -->
+  <!-- vi2aixml: constant 1577: value of type Refnum.LVObjCtl not decoded -->
+  <!-- vi2aixml: constant 1931: value of type Refnum.LVObjCtl not decoded -->
+  <!-- vi2aixml: constant 2000: value of type Refnum.LVObjCtl not decoded -->
+  <!-- vi2aixml: constant 2169: value of type Refnum.LVObjCtl not decoded -->
+</VI>

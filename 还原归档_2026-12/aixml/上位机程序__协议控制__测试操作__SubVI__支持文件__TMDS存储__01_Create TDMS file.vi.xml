@@ -1,0 +1,177 @@
+<VI _name="01_Create TDMS file.vi" description="">
+  <Constant _name="≤Ÿ◊˜(0\3Aopen)" type="uint16{open,open or create,create or replace,create,open (read-only)}" uid="80" uid_parent="root" value="3" outputs="value:80.value" />
+  <Constant _name="Ω˚”√ª∫≥Â£ø(T)" type="bool" uid="96" uid_parent="root" value="false" outputs="value:96.value" />
+  <Constant _name="Œƒº˛∏Ò Ω∞Ê±æ(2.0)" type="uint16{1.0,2.0}" uid="106" uid_parent="root" value="0" outputs="value:106.value" />
+  <Constant _name="¬∑æ∂" type="path" uid="199" uid_parent="root" value="D:\\" outputs="value:199.value" />
+  <Constant _name="‘™Àÿ" type="string" uid="225" uid_parent="root" value="APSCÓëRIUÍ¨ÐÅÊý¾Ý" outputs="value:225.value" />
+  <Constant _name="◊÷∑˚¥Æ" type="string" uid="132" uid_parent="root" value=".tdms" outputs="value:132.value" />
+  <Constant _name=" ±º‰∏Ò Ω◊÷∑˚¥Æ(%c)" type="string" uid="2612" uid_parent="root" value="%Y_%m_%d_%Hh%Mm%Ss" outputs="value:2612.value" />
+  <Constant _name="◊÷∑˚¥Æ" type="string" uid="3163" uid_parent="root" value="[RIU" outputs="value:3163.value" />
+  <Constant _name="◊÷∑˚¥Æ" type="string" uid="3243" uid_parent="root" value="\5D" outputs="value:3243.value" />
+  <Constant _name="◊÷∑˚¥Æ" type="string" uid="4164" uid_parent="root" value="test" outputs="value:4164.value" />
+  <Constant _name="≤Ÿ◊˜(0\3Aopen)" type="uint16{open,open or create,create or replace,create,open (read-only)}" uid="3394" uid_parent="root" value="3" outputs="value:3394.value" />
+  <Constant _name="Ω˚”√ª∫≥Â£ø(T)" type="bool" uid="3424" uid_parent="root" value="false" outputs="value:3424.value" />
+  <Constant _name="Œƒº˛∏Ò Ω∞Ê±æ(2.0)" type="uint16{1.0,2.0}" uid="3434" uid_parent="root" value="0" outputs="value:3434.value" />
+  <Constant _name="¬∑æ∂" type="path" uid="3554" uid_parent="root" value="D:\\" outputs="value:3554.value" />
+  <Constant _name="‘™Àÿ" type="string" uid="3601" uid_parent="root" value="EventÊý¾Ý°ü" outputs="value:3601.value" />
+  <Constant _name="f" type="string" uid="2938" uid_parent="root" value="¿ØÖÆÆ÷×ÜÏßÊý¾Ý»º´æ" outputs="value:2938.value" />
+  <Indicator _name="¥ÌŒÛ ‰≥ˆ" type="cluster{bool.status,int32.code,string.source}" uid="2589" uid_parent="root" value="[false,0,]" inputs="value:5787.value" />
+  <Control _name="Main" type="?TypeDef" uid="3516" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:3516.value" />
+  <Indicator _name="Main out" type="?TypeDef" uid="10630" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:3516.value" />
+  <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="5176" uid_parent="root" value="4" outputs="value:5176.value" />
+  <Constant _name="À˜“˝ (¡–)" type="int32" uid="5307" uid_parent="root" value="16" outputs="value:5307.value" />
+  <Constant _name="À˜“˝ (¡–)" type="int32" uid="5389" uid_parent="root" value="17" outputs="value:5389.value" />
+  <Constant _name="À˜“˝ (¡–)" type="int32" uid="5467" uid_parent="root" value="18" outputs="value:5467.value" />
+  <Node _name="Build Path" uid="57" uid_parent="root" inputs="name or relative path:3911.value,base path:251.value" outputs="appended path:57.appended path" />
+  <Node _name="TDMS Open" uid="141" uid_parent="root" outputs="error out:141.error out,tdms file out:141.tdms file out" inputs="disable buffering (T):96.value,file format version (2.0):106.value,error in (no error):3113.value,operation (0\3Aopen):80.value,file path:57.appended path" />
+  <Node _name="List Folder" uid="170" uid_parent="root" outputs="?parmout:170.?parmout,folder names:170.folder names" inputs="path:199.value" />
+  <Node _name="Search 1D Array" uid="208" uid_parent="root" inputs="element:2756.s? t\3Af,1D array:170.folder names" outputs="index of element:208.index of element" />
+  <Structure _name="Case Structure" uid="234" uid_parent="root" selectin="208.index of element">
+    <Tunnel _id="In1" uid="241" uid_parent="234" inputs="value:199.value" />
+    <Tunnel _id="In2" uid="246" uid_parent="234" inputs="value:2756.s? t\3Af" />
+    <Tunnel _id="In3" uid="3070" uid_parent="234" inputs="value:170.?parmout" />
+    <CaseFrame selector="-1\2C Default" uid="258" uid_parent="234" selectout="">
+      <Tunnel _id="In1" uid="244" uid_parent="258" outputs="value:244.value" />
+      <Tunnel _id="In2" uid="249" uid_parent="258" outputs="value:249.value" />
+      <Tunnel _id="Out1" uid="254" uid_parent="258" inputs="value:264.created path" />
+      <Tunnel _id="In3" uid="3062" uid_parent="258" outputs="value:3062.value" />
+      <Tunnel _id="Out2" uid="3098" uid_parent="258" inputs="value:264.error out" />
+      <Node _name="Create Folder" uid="264" uid_parent="258" outputs="error out:264.error out,created path:264.created path" inputs="error in:3062.value,path (use dialog):284.appended path" />
+      <Node _name="Build Path" uid="284" uid_parent="258" inputs="name or relative path:249.value,base path:244.value" outputs="appended path:284.appended path" />
+    </CaseFrame>
+    <CaseFrame selector="0.." uid="307" uid_parent="234" selectout="">
+      <Tunnel _id="In1" uid="245" uid_parent="307" outputs="value:245.value" />
+      <Tunnel _id="In2" uid="250" uid_parent="307" outputs="value:250.value" />
+      <Tunnel _id="Out1" uid="255" uid_parent="307" inputs="value:313.appended path" />
+      <Tunnel _id="In3" uid="3065" uid_parent="307" outputs="value:3065.value" />
+      <Tunnel _id="Out2" uid="3107" uid_parent="307" inputs="value:3065.value" />
+      <Node _name="Build Path" uid="313" uid_parent="307" outputs="appended path:313.appended path" inputs="name or relative path:250.value,base path:245.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="251" uid_parent="234" outputs="value:251.value" />
+    <Tunnel _id="Out2" uid="3113" uid_parent="234" outputs="value:3113.value" />
+  </Structure>
+  <Node _name="Unbundle By Name" uid="907" uid_parent="root" fields="TDMSæ‰±˙,Event_TDMSæ‰±˙,µÁª˙≤Œ ˝…Ë÷√,R–≠“È" outputs="TDMSæ‰±˙:907.TDMSæ‰±˙,Event_TDMSæ‰±˙:907.Event_TDMSæ‰±˙,µÁª˙≤Œ ˝…Ë÷√:907.µÁª˙≤Œ ˝…Ë÷√,R–≠“È:907.R–≠“È" inputs="input cluster:3516.value" />
+  <Node _name="Property Node" uid="946" uid_parent="root" fields="write+Value" type="{LV.RefNum}" inputs="reference:907.TDMSæ‰±˙,Value:5863.value" />
+  <Structure _name="Case Structure" uid="3822" uid_parent="root" selectin="">
+    <Tunnel _id="In1" uid="3042" uid_parent="3822" />
+    <Tunnel _id="In2" uid="3932" uid_parent="3822" inputs="value:8741.Value" />
+    <Tunnel _id="In3" uid="10458" uid_parent="3822" inputs="value:117.concatenated string" />
+    <CaseFrame selector="No Error" uid="3839" uid_parent="3822" selectout="">
+      <Tunnel _id="Out1" uid="3905" uid_parent="3839" inputs="value:11480.s? t\3Af" />
+      <Tunnel _id="In1" uid="3035" uid_parent="3839" outputs="value:3035.value" />
+      <Tunnel _id="In2" uid="3920" uid_parent="3839" outputs="value:3920.value" />
+      <Tunnel _id="In3" uid="10450" uid_parent="3839" outputs="value:10450.value" />
+      <Node _name="Equal To 0?" uid="2094" uid_parent="3839" outputs="x = 0?:2094.x = 0?" inputs="x:3920.value" />
+      <Structure _name="Case Structure" uid="1648" uid_parent="3839" selectin="2094.x = 0?">
+        <Tunnel _id="In1" uid="4605" uid_parent="1648" inputs="value:3920.value" />
+        <Tunnel _id="In2" uid="11169" uid_parent="1648" inputs="value:2190.element2" />
+        <Tunnel _id="In3" uid="11201" uid_parent="1648" inputs="value:2190.element" />
+        <CaseFrame selector="False" uid="3377" uid_parent="1648" selectout="">
+          <Tunnel _id="In1" uid="3648" uid_parent="3377" outputs="value:3648.value" />
+          <Tunnel _id="Out1" uid="10815" uid_parent="3377" inputs="value:3475.resulting string" />
+          <Tunnel _id="In2" uid="11161" uid_parent="3377" outputs="value:11161.value" />
+          <Tunnel _id="In3" uid="11193" uid_parent="3377" outputs="value:11193.value" />
+          <Constant _name="◊÷∑˚¥Æ" type="string" uid="2276" uid_parent="3377" value="[RIU%s\5D%s£¨%02d£©" outputs="value:2276.value" />
+          <Node _name="Format Into String" uid="3475" uid_parent="3377" inputs="format string:2276.value,input 1:11193.value,input 2:11161.value,input 3:1652.x+1" outputs="resulting string:3475.resulting string" />
+          <Node _name="Increment" uid="1652" uid_parent="3377" outputs="x+1:1652.x+1" inputs="x:3648.value" />
+        </CaseFrame>
+        <CaseFrame selector="True" uid="3530" uid_parent="1648" selectout="">
+          <Tunnel _id="In1" uid="3641" uid_parent="3530" />
+          <Tunnel _id="Out1" uid="10818" uid_parent="3530" inputs="value:3581.resulting string" />
+          <Tunnel _id="In2" uid="11165" uid_parent="3530" outputs="value:11165.value" />
+          <Tunnel _id="In3" uid="11197" uid_parent="3530" outputs="value:11197.value" />
+          <Constant _name="◊÷∑˚¥Æ" type="string" uid="4545" uid_parent="3530" value="[RIU%s\5D%s" outputs="value:4545.value" />
+          <Node _name="Format Into String" uid="3581" uid_parent="3530" inputs="format string:4545.value,input 1:11197.value,input 2:11165.value" outputs="resulting string:3581.resulting string" />
+        </CaseFrame>
+        <Tunnel _id="Out1" uid="10824" uid_parent="1648" outputs="value:10824.value" />
+      </Structure>
+      <Node _name="Index Array" uid="2190" uid_parent="3839" outputs="element:2190.element2,element:2190.element" inputs="array:3035.value,index:,index:" />
+      <Node _name="Empty String/Path?" uid="11354" uid_parent="3839" outputs="empty?:11354.empty?" inputs="string/path:2190.element2" />
+      <Node _name="Empty String/Path?" uid="11385" uid_parent="3839" outputs="empty?:11385.empty?" inputs="string/path:2190.element" />
+      <Node _name="Or" uid="11440" uid_parent="3839" outputs="x .or. y?:11440.x .or. y?" inputs="y:11385.empty?,x:11354.empty?" />
+      <Node _name="Select" uid="11480" uid_parent="3839" outputs="s? t\3Af:11480.s? t\3Af" inputs="f:10824.value,s:11440.x .or. y?,t:10450.value" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="3845" uid_parent="3822" selectout="3845.value">
+      <Tunnel _id="Out1" uid="3908" uid_parent="3845" inputs="value:10454.value" />
+      <Tunnel _id="In1" uid="3038" uid_parent="3845" />
+      <Tunnel _id="In2" uid="3926" uid_parent="3845" />
+      <Tunnel _id="In3" uid="10454" uid_parent="3845" outputs="value:10454.value" />
+      <Call uid="2698" uid_parent="3845" target="Clear Errors.vi" inputs="error in (no error):3845.value,specific error code to clear (0\3A all):" outputs="error out:,specific error cleared?:" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="3911" uid_parent="3822" outputs="value:3911.value" />
+  </Structure>
+  <Node _name="Concatenate Strings" uid="117" uid_parent="root" inputs="string:3163.value,string:2029.date/time string,string:3243.value,string:4164.value,string:132.value" outputs="concatenated string:117.concatenated string" />
+  <Node _name="Format Date/Time String" uid="2029" uid_parent="root" outputs="date/time string:2029.date/time string" inputs="time format string (%c):2612.value" />
+  <Node _name="Property Node" uid="8741" uid_parent="root" fields="read+Value" type="{LV.Digital}" outputs="Value:8741.Value" inputs="reference:907.Event_TDMSæ‰±˙" />
+  <Node _name="Property Node" uid="3298" uid_parent="root" fields="write+Value" type="{LV.Digital}" inputs="reference:907.Event_TDMSæ‰±˙,Value:10425.x+1" />
+  <Node _name="Increment" uid="10425" uid_parent="root" inputs="x:8741.Value" outputs="x+1:10425.x+1" />
+  <Node _name="Property Node" uid="3110" uid_parent="root" fields="write+Value" type="{LV.RefNum}" inputs="reference:907.µÁª˙≤Œ ˝…Ë÷√,Value:3453.tdms file out" />
+  <Node _name="Build Path" uid="3342" uid_parent="root" inputs="name or relative path:3911.value,base path:3636.value" outputs="appended path:3342.appended path" />
+  <Node _name="TDMS Open" uid="3453" uid_parent="root" outputs="tdms file out:3453.tdms file out" inputs="disable buffering (T):3424.value,file format version (2.0):3434.value,operation (0\3Aopen):3394.value,file path:3342.appended path" />
+  <Node _name="List Folder" uid="3510" uid_parent="root" outputs="folder names:3510.folder names" inputs="path:3554.value" />
+  <Node _name="Search 1D Array" uid="3566" uid_parent="root" inputs="element:3601.value,1D array:3510.folder names" outputs="index of element:3566.index of element" />
+  <Structure _name="Case Structure" uid="3610" uid_parent="root" selectin="3566.index of element">
+    <Tunnel _id="In1" uid="3619" uid_parent="3610" inputs="value:3554.value" />
+    <Tunnel _id="In2" uid="3627" uid_parent="3610" inputs="value:3601.value" />
+    <CaseFrame selector="-1\2C Default" uid="3649" uid_parent="3610" selectout="">
+      <Tunnel _id="In1" uid="3625" uid_parent="3649" outputs="value:3625.value" />
+      <Tunnel _id="In2" uid="3630" uid_parent="3649" outputs="value:3630.value" />
+      <Tunnel _id="Out1" uid="3639" uid_parent="3649" inputs="value:3658.created path" />
+      <Node _name="Create Folder" uid="3658" uid_parent="3649" outputs="created path:3658.created path" inputs="path (use dialog):3687.appended path" />
+      <Node _name="Build Path" uid="3687" uid_parent="3649" inputs="name or relative path:3630.value,base path:3625.value" outputs="appended path:3687.appended path" />
+    </CaseFrame>
+    <CaseFrame selector="0.." uid="3722" uid_parent="3610" selectout="">
+      <Tunnel _id="In1" uid="3626" uid_parent="3722" outputs="value:3626.value" />
+      <Tunnel _id="In2" uid="3633" uid_parent="3722" outputs="value:3633.value" />
+      <Tunnel _id="Out1" uid="3644" uid_parent="3722" inputs="value:3728.appended path" />
+      <Node _name="Build Path" uid="3728" uid_parent="3722" outputs="appended path:3728.appended path" inputs="name or relative path:3633.value,base path:3626.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="3636" uid_parent="3610" outputs="value:3636.value" />
+  </Structure>
+  <Node _name="Select" uid="2756" uid_parent="root" inputs="f:2938.value,t:225.value" outputs="s? t\3Af:2756.s? t\3Af" />
+  <Node _name="Property Node" uid="2455" uid_parent="root" fields="read+Value" type="{LV.Array}" outputs="Value:2455.Value" inputs="reference:907.R–≠“È" />
+  <Node _name="Index Array" uid="5106" uid_parent="root" dimensions="2" outputs="element:5106.element4,element:5106.element,element:5106.element3,element:5106.element2" inputs="array:2455.Value,disabled index (row):,index (col):5176.value,disabled index (row):,index (col):5307.value,disabled index (row):,index (col):5389.value,disabled index (row):,index (col):5467.value" />
+  <Structure _name="For Loop" uid="5688" uid_parent="root" count="" maxin="" maxout="">
+    <Constant type="array{string}" uid="14479" uid_parent="5688" value="[RIU4B½ÓÊÕÖµ,RIU4C½ÓÊÕÖµ]" outputs="value:14479.value" />
+    <Structure _name="For Loop" uid="14711" uid_parent="5688" count="" maxin="" maxout="">
+      <Constant type="string" uid="14057" uid_parent="14711" value="´«¸ÐÆ÷Min" outputs="value:14057.value" />
+      <Constant type="string" uid="14234" uid_parent="14711" value="ÐÅºÅ100%" outputs="value:14234.value" />
+      <Constant type="string" uid="2888" uid_parent="14711" value="´«¸ÐÆ÷Max" outputs="value:2888.value" />
+      <Node _name="TDMS Set Properties" uid="5989" uid_parent="14711" inputs="property values:14780.value,property names:14057.value,error in (no error):1700.error out,channel name:14822.value,group name:14871.value,tdms file:1700.tdms file out" outputs="error out:5989.error out,tdms file out:5989.tdms file out" />
+      <Node _name="TDMS Set Properties" uid="14149" uid_parent="14711" inputs="property values:14807.value,property names:14234.value,error in (no error):5989.error out,channel name:14822.value,group name:14871.value,tdms file:5989.tdms file out" outputs="error out:14149.error out,tdms file out:14149.tdms file out" />
+      <Node _name="TDMS Set Properties" uid="1700" uid_parent="14711" inputs="property values:2943.value,property names:2888.value,error in (no error):14915.value,channel name:14822.value,group name:14871.value,tdms file:14835.value" outputs="error out:1700.error out,tdms file out:1700.tdms file out" />
+      <Tunnel _id="In1" uid="14780" uid_parent="14711" mode="index" inputs="value:14136.value" outputs="value:14780.value" />
+      <Tunnel _id="In2" uid="14807" uid_parent="14711" mode="index" inputs="value:14297.value" outputs="value:14807.value" />
+      <Tunnel _id="In3" uid="14822" uid_parent="14711" mode="index" inputs="value:6159.value" outputs="value:14822.value" />
+      <Tunnel _id="In4" uid="14871" uid_parent="14711" mode="index" inputs="value:14479.value" outputs="value:14871.value" />
+      <Tunnel _id="In5" uid="2943" uid_parent="14711" mode="index" inputs="value:2925.value" outputs="value:2943.value" />
+      <ShiftReg uid="14794" uid_parent="14711">
+        <Left uid="14835" uid_parent="14794" inputs="value:5859.value" outputs="value:14835.value" />
+        <Right uid="14837" uid_parent="14794" outputs="value:14837.value" inputs="value:14149.tdms file out" />
+      </ShiftReg>
+      <ShiftReg uid="14908" uid_parent="14711">
+        <Left uid="14915" uid_parent="14908" inputs="value:5783.value" outputs="value:14915.value" />
+        <Right uid="14918" uid_parent="14908" outputs="value:14918.value" inputs="value:14149.error out" />
+      </ShiftReg>
+    </Structure>
+    <Tunnel _id="In1" uid="6159" uid_parent="5688" mode="index" inputs="value:5106.element4" outputs="value:6159.value" />
+    <Tunnel _id="In2" uid="14136" uid_parent="5688" mode="index" inputs="value:5106.element3" outputs="value:14136.value" />
+    <Tunnel _id="In3" uid="14297" uid_parent="5688" mode="index" inputs="value:5106.element2" outputs="value:14297.value" />
+    <Tunnel _id="In4" uid="2925" uid_parent="5688" mode="index" inputs="value:5106.element" outputs="value:2925.value" />
+    <ShiftReg uid="5776" uid_parent="5688">
+      <Left uid="5783" uid_parent="5776" inputs="value:141.error out" outputs="value:5783.value" />
+      <Right uid="5787" uid_parent="5776" outputs="value:5787.value" inputs="value:14918.value" />
+    </ShiftReg>
+    <ShiftReg uid="5851" uid_parent="5688">
+      <Left uid="5859" uid_parent="5851" inputs="value:141.tdms file out" outputs="value:5859.value" />
+      <Right uid="5863" uid_parent="5851" outputs="value:5863.value" inputs="value:14837.value" />
+    </ShiftReg>
+  </Structure>
+  <!-- vi2aixml: front-panel typeDef 'Main out': type TypeDef not mapped -->
+  <!-- vi2aixml: front-panel typeDef 'Main': type TypeDef not mapped -->
+  <!-- vi2aixml: diagram node of class sharedVariable (uid 2119) not read -->
+  <!-- vi2aixml: diagram node of class sharedVariable (uid 2561) not read -->
+  <!-- vi2aixml: signal 2838 touches an unread terminal -->
+  <!-- vi2aixml: signal 3045 touches an unread terminal -->
+  <!-- vi2aixml: signal 2537 touches an unread terminal -->
+</VI>

@@ -1,0 +1,34 @@
+<VI _name="10_InitDO.vi" description="">
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="2182" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:3133.value" />
+  <Control _name="error IN" type="cluster{bool.status,int32.code,string.source}" uid="2596" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:2596.value" />
+  <Structure _name="Case Structure" uid="2481" uid_parent="root" selectin="2596.value">
+    <CaseFrame selector="No Error" uid="2504" uid_parent="2481" selectout="2504.value">
+      <Tunnel _id="Out1" uid="3120" uid_parent="2504" inputs="value:2504.value" />
+      <Constant _name="√¸¡Ó”Ôæ‰" type="string" uid="5376" uid_parent="2504" value="select * from [01 ´®¿ÚÅäÖÃ\5D where [Ãû³Æ\5D='APSCµçÔ´¿ØÖÆ'" outputs="value:5376.value" />
+      <Constant _name="Acton" type="uint16{&lt;Open&gt;,&lt;Select&gt;,&lt;Update&gt;,&lt;Close&gt;}" uid="5395" uid_parent="2504" value="1" outputs="value:5395.value" />
+      <Constant _name="À˜“˝ (––)" type="int32" uid="5456" uid_parent="2504" value="0" outputs="value:5456.value" />
+      <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="5475" uid_parent="2504" value="2" outputs="value:5475.value" />
+      <Constant _name="¥Æø⁄∫≈" type="ref{Visa.Instr}" uid="5515" uid_parent="2504" value="" outputs="value:5515.value" />
+      <Constant _name="µ»¥˝ ±º‰£®∫¡√Î£©" type="uint32" uid="6067" uid_parent="2504" value="500" />
+      <Indicator _name=" ˝æ›" type="ref{Visa.Instr}" uid="412" uid_parent="2504" value="" conIdx="3" connection="recommended" inputs="value:" />
+      <Constant type="array{string}" uid="2433" uid_parent="2504" value="[DOctl001,DOctl002,DOctl003,DOctl004,DOctl005,DOctl006,DOctl007,DOctl008,DOctl009,DOctl010,DOctl011,DOctl012,DOctl013,DOctl014]" outputs="value:2433.value" />
+      <Call uid="5292" uid_parent="2504" target="Action Database(APSC).vi" outputs="À˜“˝ ˝æ›:5292.À˜“˝ ˝æ›,error out:" inputs="√¸¡Ó”Ôæ‰:5376.value,◊™÷√(F):,?:5395.value, ˝æ›ø‚¿‡–Õ:,√‹¬Î:" />
+      <Node _name="Index Array" uid="5426" uid_parent="2504" dimensions="2" outputs="element:5426.element" inputs="array:5292.À˜“˝ ˝æ›,index (row):5456.value,index (col):5475.value" />
+      <Node _name="Variant To Data" uid="5487" uid_parent="2504" inputs="Variant:5426.element,type:5515.value" />
+      <Structure _name="For Loop" uid="1577" uid_parent="2504" count="" maxin="" maxout="">
+        <Constant _name="–≈∫≈¿‡–Õ" type="uint16{&lt;Write AI&gt;,&lt;Write DI&gt;,&lt;Read AI&gt;,&lt;Read DI&gt;,&lt;Write AO&gt;,&lt;Write DO&gt;,&lt;Read AO&gt;,&lt;Read DO&gt;,&lt;Read SysMath&gt;}" uid="2303" uid_parent="1577" value="5" outputs="value:2303.value" />
+        <Constant _name="DO In" type="bool" uid="2332" uid_parent="1577" value="false" outputs="value:2332.value" />
+        <Call uid="2342" uid_parent="1577" target="Action Data(APSC).vi" inputs="AI In:,»Ìº˛ID:2259.value,DI In:,AO Out:,DO In:2332.value,?:2303.value" outputs="AI Out:,DI Out:,AO Out:,DO Out:,SysMath Out:" />
+        <Tunnel _id="In1" uid="2259" uid_parent="1577" mode="index" inputs="value:2433.value" outputs="value:2259.value" />
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="2490" uid_parent="2481" selectout="2490.value">
+      <Tunnel _id="Out1" uid="3128" uid_parent="2490" inputs="value:2490.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="3133" uid_parent="2481" outputs="value:3133.value" />
+  </Structure>
+  <!-- vi2aixml: constant 5515: value of type Refnum.VisaRef not decoded -->
+  <!-- vi2aixml: diagram node of class sequence (uid 5540) not read -->
+  <!-- vi2aixml: signal 6113 touches an unread terminal -->
+  <!-- vi2aixml: signal 6077 touches an unread terminal -->
+</VI>

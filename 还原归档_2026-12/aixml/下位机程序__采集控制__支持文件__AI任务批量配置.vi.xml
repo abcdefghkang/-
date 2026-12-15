@@ -1,0 +1,46 @@
+<VI _name="AI任务批量配置.vi" description="">
+  <Indicator _name="AI»ŒŒÒ" type="array{ref{GenClassTag.Task.NIDAQ}.task out}" uid="133" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:669.value" />
+  <Control _name="ŒÔ¿ÌÕ®µ¿" type="array{tag{14}.physical channels}" uid="169" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:169.value" />
+  <Control _name="error in" type="cluster{bool.status,int32.code,string.source}" uid="300" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:300.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="528" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:693.value" />
+  <Indicator _name="…Ë±∏ ˝¡ø" type="int32" uid="436" uid_parent="root" value="0" inputs="value:705.value" />
+  <Indicator _name="Œ™ø’£ø" type="bool" uid="234" uid_parent="root" value="false" conIdx="10" connection="recommended" inputs="value:781.value" />
+  <Node _name="Empty Array?" uid="209" uid_parent="root" outputs="empty?:209.empty?" inputs="array:169.value" />
+  <Structure _name="Case Structure" uid="481" uid_parent="root" selectin="209.empty?">
+    <Tunnel _id="In1" uid="681" uid_parent="481" inputs="value:300.value" />
+    <Tunnel _id="In2" uid="718" uid_parent="481" inputs="value:169.value" />
+    <CaseFrame selector="False" uid="648" uid_parent="481" selectout="648.value">
+      <Tunnel _id="Out1" uid="668" uid_parent="648" inputs="value:49.value" />
+      <Tunnel _id="In1" uid="680" uid_parent="648" outputs="value:680.value" />
+      <Tunnel _id="Out2" uid="692" uid_parent="648" inputs="value:877.value" />
+      <Tunnel _id="Out3" uid="704" uid_parent="648" inputs="value:833.value" />
+      <Tunnel _id="In2" uid="717" uid_parent="648" outputs="value:717.value" />
+      <Tunnel _id="Out4" uid="777" uid_parent="648" inputs="value:648.value" />
+      <Structure _name="For Loop" uid="43" uid_parent="648" count="43.value" maxin="" maxout="">
+        <Call uid="72" uid_parent="43" target="AI»ŒŒÒ≈‰÷√.vi" outputs="task out:72.task out,error out:72.error out" inputs="ŒÔ¿ÌÕ®µ¿:55.value,error in:874.value" />
+        <Node _name="Increment" uid="782" uid_parent="43" outputs="x+1:782.x+1" inputs="x:43.value" />
+        <Tunnel _id="Out1" uid="49" uid_parent="43" mode="index" outputs="value:49.value" inputs="value:72.task out" />
+        <Tunnel _id="In1" uid="55" uid_parent="43" mode="index" inputs="value:717.value" outputs="value:55.value" />
+        <Tunnel _id="Out2" uid="833" uid_parent="43" outputs="value:833.value" inputs="value:782.x+1" />
+        <ShiftReg uid="867" uid_parent="43">
+          <Left uid="874" uid_parent="867" inputs="value:680.value" outputs="value:874.value" />
+          <Right uid="877" uid_parent="867" outputs="value:877.value" inputs="value:72.error out" />
+        </ShiftReg>
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="True" uid="615" uid_parent="481" selectout="615.value">
+      <Tunnel _id="Out1" uid="667" uid_parent="615" inputs="value:925.value" />
+      <Tunnel _id="In1" uid="679" uid_parent="615" outputs="value:679.value" />
+      <Tunnel _id="Out2" uid="691" uid_parent="615" inputs="value:679.value" />
+      <Tunnel _id="Out3" uid="703" uid_parent="615" inputs="value:902.value" />
+      <Tunnel _id="In2" uid="716" uid_parent="615" />
+      <Tunnel _id="Out4" uid="773" uid_parent="615" inputs="value:615.value" />
+      <Constant type="int32" uid="902" uid_parent="615" value="0" outputs="value:902.value" />
+      <Constant type="array{ref{GenClassTag.Task.NIDAQ}.task out}" uid="925" uid_parent="615" value="[]" outputs="value:925.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="669" uid_parent="481" cond="true" outputs="value:669.value" />
+    <Tunnel _id="Out2" uid="693" uid_parent="481" outputs="value:693.value" />
+    <Tunnel _id="Out3" uid="705" uid_parent="481" outputs="value:705.value" />
+    <Tunnel _id="Out4" uid="781" uid_parent="481" outputs="value:781.value" />
+  </Structure>
+</VI>

@@ -1,0 +1,542 @@
+﻿控件相对路径,序号,父序号,层级,字段名,类型ID,默认值
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传EVENT数据包(1B)\EVETN数据包(1B) State.ctl,0,,0,EVENT_data,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传HMC码(1B)\HMC码State.ctl,0,,0,HMC码0数据信息,t_41a45cf828bdefc4,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传HMC码(1B)\HMC码State.ctl,1,,0,HMC码1数据信息,t_41a45cf828bdefc4,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传HMC码(1B)\HMC码State.ctl,2,,0,HMC码0数据包故障筛选<4B>,t_69e6e68150af692f,显示全部
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传HMC码(1B)\HMC码State.ctl,3,,0,HMC码1数据包故障筛选<4B>,t_69e6e68150af692f,显示全部
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传HMC码(1B)\HMC码State.ctl,4,,0,HMC码,t_0624f018398452d1,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传HMC码(1B)\HMC码State.ctl,5,,0,HMC码数据标识,t_d4fc06d975e84f0a,False
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)\包头信息 State(1B).ctl,0,,0,APSC包头信息,t_ab7b94c876cfe6f7,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)\包头信息 State(1B).ctl,1,,1,帧计数字<4B>,t_7f91e8d391b5cc95,0
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)\包头信息 State(1B).ctl,2,,1,帧长度字<4B>,t_7f91e8d391b5cc95,0
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)\包头信息 State(1B).ctl,3,,1,地址字1<4B>,t_7f91e8d391b5cc95,0
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)\包头信息 State(1B).ctl,4,,1,地址字2<4B>,t_7f91e8d391b5cc95,0
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)\包头信息 State(1B).ctl,5,,1,系统工作模式反馈,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)\包头信息 State(1B).ctl,6,,1,控制器工作模式反馈,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传循环故障码(1B)\循环故障码(1B) State.ctl,0,,0,Numeric,t_7cb42213374a8196,0
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传循环故障码(1B)\循环故障码(1B) State.ctl,1,,0,循环故障码信息,t_41a45cf828bdefc4,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传故障字(1B)\故障字State(1B).ctl,0,,0,APSC故障字(1B),t_0624f018398452d1,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传故障字(1B)\故障字State(1B).ctl,1,,0,故障字标题名称,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传模拟量(1B)\模拟量State(1B).ctl,0,,0,APSC模拟量(1B),t_a823697a092923e6,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传状态字(1B)\状态字State(1B).ctl,0,,0,APSC状态字(1B),t_0624f018398452d1,
+上位机程序\协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传状态字(1B)\状态字State(1B).ctl,1,,0,状态字标题名称,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字1 State(1B).ctl,0,,0,APSC有效字1,t_0624f018398452d1,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字1 State(1B).ctl,1,,0,有效字值,t_760c4985a7f32cc5,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字1 State(1B).ctl,2,1,1,长度,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字1 State(1B).ctl,3,1,1,偏移,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字1 State(1B).ctl,4,1,1,值,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字1 State(1B).ctl,5,,0,有效字触发,t_cb86e27fba445415,None
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字1 State(1B).ctl,6,,0,信号名称,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2 State(1B).ctl,0,,0,APSC有效字2值,t_0624f018398452d1,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2 State(1B).ctl,1,,0,有效字信息,t_760c4985a7f32cc5,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2 State(1B).ctl,2,1,1,长度,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2 State(1B).ctl,3,1,1,偏移,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2 State(1B).ctl,4,1,1,值,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2 State(1B).ctl,5,,0,有效字2触发,t_cb86e27fba445415,None
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2 State(1B).ctl,6,,0,信号名称,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量 State(1B).ctl,0,,0,APSC模拟量,t_a823697a092923e6,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量 State(1B).ctl,1,,0,模拟量值,t_760c4985a7f32cc5,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量 State(1B).ctl,2,1,1,长度,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量 State(1B).ctl,3,1,1,偏移,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量 State(1B).ctl,4,1,1,值,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量 State(1B).ctl,5,,0,模拟量触发,t_cb86e27fba445415,None
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量 State(1B).ctl,6,,0,信号名称,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,0,,0,值,t_c3204d255eba8f2a,0
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,1,,0,命令字信息,t_a544dac384a21a9a,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,2,1,1,APS系统运行命令,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,3,1,1,命令码,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,4,1,1,CTL标题,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,5,,0,更新命令码,t_597008d1a6ba1ede,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,6,5,1,命令字,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,7,5,1,命令码,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,8,5,1,CTL标题,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,9,,0,命令字触发,t_cb86e27fba445415,None
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,10,,0,命令字偏移,t_760c4985a7f32cc5,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,11,10,1,长度,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,12,10,1,偏移,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字 State.ctl,13,10,1,值,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字  State(1B).ctl,0,,0,通讯故障字,t_0624f018398452d1,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字  State(1B).ctl,1,,0,通讯故障字偏移,t_760c4985a7f32cc5,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字  State(1B).ctl,2,1,1,长度,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字  State(1B).ctl,3,1,1,偏移,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字  State(1B).ctl,4,1,1,值,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字  State(1B).ctl,5,,0,通讯故障字触发,t_cb86e27fba445415,None
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字  State(1B).ctl,6,,0,信号名称,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字 State(1B).ctl,0,,0,飞机状态字,t_0624f018398452d1,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字 State(1B).ctl,1,,0,飞机状态字偏移,t_760c4985a7f32cc5,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字 State(1B).ctl,2,1,1,长度,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字 State(1B).ctl,3,1,1,偏移,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字 State(1B).ctl,4,1,1,值,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字 State(1B).ctl,5,,0,飞机状态字触发,t_cb86e27fba445415,None
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字 State(1B).ctl,6,,0,信号名称,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\RIU4B发送 State(1B).ctl,0,,0,APSC发送报文(4B),t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\RIU4B发送 State(1B).ctl,1,,0,有效字值,t_760c4985a7f32cc5,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\RIU4B发送 State(1B).ctl,2,1,1,长度,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\RIU4B发送 State(1B).ctl,3,1,1,偏移,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\RIU4B发送 State(1B).ctl,4,1,1,值,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\RIU4B发送 State(1B).ctl,5,,0,协议版本,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,0,,0,Numeric,t_c3204d255eba8f2a,0
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,1,,0,设置APS系统LRU命令,t_31bc22ec9d58e151,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,2,1,1,设置APS系统LRU,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,3,1,1,命令码,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,4,1,1,CTL标题,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,5,,0,设置更新命令码,t_597008d1a6ba1ede,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,6,5,1,命令字,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,7,5,1,命令码,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,8,5,1,CTL标题,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,9,,0,设置APS系统LRU触发,t_cb86e27fba445415,None
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,10,,0,设置APS系统LRU偏移,t_760c4985a7f32cc5,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,11,10,1,长度,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,12,10,1,偏移,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\WriteLRUState.ctl,13,10,1,值,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,0,,0,Numeric,t_c3204d255eba8f2a,0
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,1,,0,读取APS系统LRU命令,t_00fabeacdf5bffee,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,2,1,1,读取APS系统LRU,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,3,1,1,命令码,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,4,1,1,CTL标题,t_c6210eef600aaa1b,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,5,,0,更新命令码,t_597008d1a6ba1ede,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,6,5,1,命令字,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,7,5,1,命令码,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,8,5,1,CTL标题,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,9,,0,读取APS系统LRU触发,t_cb86e27fba445415,None
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,10,,0,读取APS系统LRU偏移,t_760c4985a7f32cc5,
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,11,10,1,长度,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,12,10,1,偏移,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\ReadLRUState.ctl,13,10,1,值,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\系统支持\Control\AccessConfig.ctl,0,,0,SQL query,t_b8712c2114d34460,"""'SELECT  *\nFROM     ACDC\nOrder by ÐÞ¸ÄÈÕÆÚ DESC'"""
+上位机程序\协议控制\系统支持\Control\AccessConfig.ctl,1,,0,读0行,t_44be02158d39f76e,
+上位机程序\协议控制\系统支持\Control\AccessConfig.ctl,2,,0,table,t_b8712c2114d34460,"""''"""
+上位机程序\协议控制\系统支持\Control\AccessConfig.ctl,3,,0,Write data,t_71620489bf4a03f0,
+上位机程序\协议控制\系统支持\Control\AccessConfig.ctl,4,,0,Access,t_2fc80d7d1fc01a76,None
+上位机程序\协议控制\系统支持\Control\AccessConfig.ctl,5,,0,N,t_6b6e16b164913738,-1
+上位机程序\协议控制\系统支持\Control\AccessConfig.ctl,6,,0,读N列,t_44be02158d39f76e,
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,0,,0,本VI引用句柄,t_d1b8b547d90ffdd1,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,1,,0,控制模拟量,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,2,,0,显示模拟量,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,3,,0,APSC有效字1,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,4,,0,APSC有效字2,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,5,,0,APSC包头信息,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,6,,0,APSC飞机状态字,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,7,,0,RIU4B发送报文,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,8,,0,APSC通讯故障字,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,9,,0,命令字(1B),t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,10,,0,数据包确认字,t_d1b8b547d90ffdd1,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,11,,0,选项卡,t_b544864f934dbc77,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,12,,0,发送附加,t_89916c0e70d99e50,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,13,,0,附加数据,t_d7ea2e72c64e617d,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,14,,0,APSC运行命令字,t_c0fdd2eb63a0c08e,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,15,,0,R协议,t_f65280cba6bf35ed,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,16,,0,T协议,t_f65280cba6bf35ed,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,17,,0,APSC状态字(1B)引用句柄,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,18,,0,APSC故障字(1B)引用句柄,t_ceac30188c455e08,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,19,,0,循环计数,t_f7f86222517dff71,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,20,,0,TDMS句柄,t_10155cebe7732978,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,21,,0,APS系统命令,t_f65280cba6bf35ed,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,22,,0,设置APS系统及关键LRU,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,23,,0,读取APS系统及关键LRU,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,24,,0,年/月/日<RIU4B>,t_392ef6a505cf6a6e,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,25,,0,时/分/秒<RIU4B>,t_6b173212f7949234,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,26,,0,显示模拟量(4C),t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,27,,0,APSC包头信息(4C),t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,28,,0,控制模拟量(4C),t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,29,,0,APSC有效字2(4C),t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,30,,0,命令字(4C) ,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,31,,0,APSC飞机状态字(4C),t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,32,,0,APSC通讯故障字(4C),t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,33,,0,RIU4C发送报文,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,34,,0,设置APS系统及关键LRU(4C),t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,35,,0,APSC有效字1(4C),t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,36,,0,APSC故障字(4C),t_ceac30188c455e08,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,37,,0,APSC状态字(4C),t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,38,,0,读取APS系统及关键LRU(4C),t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,39,,0,年/月/日<RIU4C>,t_392ef6a505cf6a6e,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,40,,0,时/分/秒<RIU4C>,t_6b173212f7949234,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,41,,0,APSC运行命令字4C,t_c0fdd2eb63a0c08e,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,42,,0,数据包确认字<4C>,t_d1b8b547d90ffdd1,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,43,,0,data,t_b784bad6a9d0fb96,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,44,,0,连接ID,t_f227f271a7655558,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,45,,0,网络配置,t_df28f0524e27dbd7,
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,46,45,1,网络地址,t_c3204d255eba8f2a,0
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,47,45,1,端口,t_7cb42213374a8196,0
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,48,,0,协议选择,t_b9419fd0713f3cea,协议(全)
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,49,,0,菜单句柄,t_8c66460b02150375,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,50,,0,PXI-2566,t_ea4a08d20a17fb49,''
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,51,,0,句柄引用,t_44f2e24a9be7b147,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,52,,0,选项卡2,t_c243b1625c51bda4,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,53,,0,系统故障码缓存,t_ceac30188c455e08,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,54,,0,故障码文本记录,t_0cf19387b96bfd6b,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,55,,0,试验状态,t_89916c0e70d99e50,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,56,,0,TDMS存储,t_89916c0e70d99e50,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,57,,0,APSC供电电压,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,58,,0,HMC码<4B>,t_f65280cba6bf35ed,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,59,,0,HMC码<4C>,t_f65280cba6bf35ed,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,60,,0,循环故障码(1B)<4B>,t_b446d497649d4233,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,61,,0,循环故障码(1B)<4C>,t_b446d497649d4233,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,62,,0,EVETN数据包(1B)<4B>,t_0cf19387b96bfd6b,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,63,,0,EVETN数据包(1B)<4C>,t_0cf19387b96bfd6b,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,64,,0,通讯状态(RIU4B),t_89916c0e70d99e50,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,65,,0,通讯状态(RIU4C),t_89916c0e70d99e50,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,66,,0,APSC上电,t_89916c0e70d99e50,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,67,,0,试验时间,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,68,,0,APSC供电电流,t_7f29bcc66abef023,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,69,,0,上电次数,t_f7f86222517dff71,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,70,,0,状态文本记录,t_0cf19387b96bfd6b,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,71,,0,Event_TDMS句柄,t_10155cebe7732978,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,72,,0,电机参数显示,t_702a5ef2275e5b1f,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,73,,0,电机参数设置,t_d1b8b547d90ffdd1,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,74,,0,模拟量协议缓存,t_f65280cba6bf35ed,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,75,,0,附加数据段<RIU4C>,t_d7ea2e72c64e617d,None
+上位机程序\协议控制\系统支持\Control\MainCtl.ctl,76,,0,发送<RIU4C>,t_89916c0e70d99e50,None
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_保护参数设置.ctl,0,,0,OVP Level,t_3d2faa851ea715e5,0.0
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_保护参数设置.ctl,1,,0,Set OVP Max,t_d4fc06d975e84f0a,False
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_保护参数设置.ctl,2,,0,UVL Level,t_3d2faa851ea715e5,0.0
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_初始化设置.ctl,0,,0,Mode,t_f597406f7141b18c,LOCAL
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_初始化设置.ctl,1,,0,VISA name,t_16f8d56ebd0160a3,''
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_初始化设置.ctl,2,,0,GEN Addr,t_9304180e676ddc5c,6
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_初始化设置.ctl,3,,0,BAUD,t_c62ad8dc5df6cf28,9600
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_初始化设置.ctl,4,,0,ID Query (T),t_d4fc06d975e84f0a,True
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_初始化设置.ctl,5,,0,Reset (T),t_d4fc06d975e84f0a,True
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_初始化设置.ctl,6,,0,Timeout (3 sec),t_3d2faa851ea715e5,3.0
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_电压电流设置.ctl,0,,0,Settle (0 mS),t_c3204d255eba8f2a,1000
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_电压电流设置.ctl,1,,0,Voltage Limit,t_3d2faa851ea715e5,0.0
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_电压电流设置.ctl,2,,0,Current Limit,t_3d2faa851ea715e5,0.0
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_电压电流设置.ctl,3,,0,Output On (T),t_d4fc06d975e84f0a,True
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_读取电压电流.ctl,0,,0,Output Voltage,t_3d2faa851ea715e5,0.0
+上位机程序\协议控制\系统支持\TDK GENH-40-19-1P200\28V程控电源\Ctrl_程控电源GEN40-19_读取电压电流.ctl,1,,0,Output Current,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,0,,0,软件ID,t_b8712c2114d34460,"""'×Ó´Ø±êÌâ'"""
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,1,,0,所属设备,t_b8712c2114d34460,"""'ËùÊôÉè±¸'"""
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,2,,0,信号名称,t_b8712c2114d34460,"""'×Ó´Ø±êÇ©'"""
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,3,,0,Signal Type,t_afac5cc1b62f970b,AI
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,4,,0,自定义控件路径,t_d2b21723fedd2f59,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,5,,0,板卡号(str),t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,6,,0,通道号(str),t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,7,,0,板卡号,t_6b6e16b164913738,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,8,,0,通道号,t_6b6e16b164913738,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,9,,0,簇内索引,t_6b6e16b164913738,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,10,,0,另起一列,t_d4fc06d975e84f0a,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,11,,0,Member.Signame,t_882c60693eff8293,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,12,11,1,信号名称:调整,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,13,11,1,信号名称:字体字号,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,14,11,1,信号名称:控件高度,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,15,11,1,信号名称:控件宽度,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,16,,0,Member.Unit[0],t_fe2253c7fd624d16,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,17,16,1,单位[0]:值,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,18,16,1,单位[0]:调整,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,19,16,1,单位[0]:字体字号,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,20,16,1,单位[0]:控件高度,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,21,16,1,单位[0]:控件宽度,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,22,,0,Member.Unit[1],t_f09da81f40f0120f,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,23,22,1,单位[1]:值,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,24,22,1,单位[1]:调整,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,25,22,1,单位[1]:字体字号,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,26,22,1,单位[1]:控件高度,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,27,22,1,单位[1]:控件宽度,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,28,,0,Member.SigValue,t_f0a1ed3a2544097b,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,29,28,1,信号值:调整,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,30,28,1,信号值:字体字号,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,31,28,1,信号值:精度,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,32,28,1,信号值:高度,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,33,28,1,信号值:宽度,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\AutoFP.ctl,34,28,1,信号值:禁用,t_b8712c2114d34460,
+上位机程序\测试操作\支持文件\All Signal\Device Type Cluster.ctl,0,,0,序号,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\All Signal\Device Type Cluster.ctl,1,,0,设备名称,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\All Signal\Device Type Cluster.ctl,2,,0,Page Lable,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\All Signal\Device Type Cluster.ctl,3,,0,Position Left(str),t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\All Signal\Device Type Cluster.ctl,4,,0,Position Top(str),t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\All Signal\Device Type Cluster.ctl,5,,0,Position,t_9187c0631f09bf97,
+上位机程序\测试操作\支持文件\All Signal\Device Type Cluster.ctl,6,5,1,Left,t_6b6e16b164913738,10
+上位机程序\测试操作\支持文件\All Signal\Device Type Cluster.ctl,7,5,1,Top,t_6b6e16b164913738,30
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(AI).ctl,0,,0,信号名称,t_b8712c2114d34460,"""''"""
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(AI).ctl,1,,0,信号值,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(AI).ctl,2,,0,单位,t_b8712c2114d34460,"""''"""
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(AO).ctl,0,,0,信号名称,t_b8712c2114d34460,"""''"""
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(AO).ctl,1,,0,信号值,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(AO).ctl,2,,0,单位,t_b8712c2114d34460,"""''"""
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(DI).ctl,0,,0,信号名称,t_b8712c2114d34460,"""''"""
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(DI).ctl,1,,0,信号值,t_d4fc06d975e84f0a,False
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(DO).ctl,0,,0,信号名称,t_b8712c2114d34460,"""''"""
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(DO).ctl,1,,0,[值0]文本,t_b8712c2114d34460,"""''"""
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(DO).ctl,2,,0,信号值,t_d4fc06d975e84f0a,False
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(DO).ctl,3,,0,[值1]文本,t_b8712c2114d34460,"""''"""
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(SysMath).ctl,0,,0,信号名称,t_b8712c2114d34460,"""''"""
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(SysMath).ctl,1,,0,信号值,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\All Signal\UsrDefCtr_Cluster(SysMath).ctl,2,,0,单位,t_b8712c2114d34460,"""''"""
+上位机程序\测试操作\支持文件\Formula(Program)\UsrDefCtrl_FormularProperty.ctl,0,,0,函数类型,t_ce0f18263f422716,NOT_MATHEMATICS
+上位机程序\测试操作\支持文件\Formula(Program)\UsrDefCtrl_FormularProperty.ctl,1,,0,变量名索引,t_6e1dd228fe3f5ea7,"[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+上位机程序\测试操作\支持文件\Formula(Program)\UsrDefCtrl_FormularProperty.ctl,2,,0,公式文本,t_b8712c2114d34460,"""''"""
+上位机程序\测试操作\支持文件\Ini File VIs(Mode)\Ini Cluster.ctl,0,,0,Ini.Section,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\Ini File VIs(Mode)\Ini Cluster.ctl,1,,0,Ini.Key,t_41a45cf828bdefc4,
+上位机程序\测试操作\支持文件\Ini File VIs(Mode)\Ini Cluster.ctl,2,,0,Ini.Value(String),t_41a45cf828bdefc4,
+上位机程序\测试操作\支持文件\Ini File VIs(Mode)\Ini Cluster.ctl,3,,0,Ini.Value(HexString),t_41a45cf828bdefc4,
+上位机程序\测试操作\支持文件\Main Parameter\Main Parameter Cluster.ctl,0,,0,序号,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\Main Parameter\Main Parameter Cluster.ctl,1,,0,软件ID,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\Main Parameter\Main Parameter Cluster.ctl,2,,0,参数名称,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\Main Parameter\Main Parameter Cluster.ctl,3,,0,分组简称,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\Main Parameter\Main Parameter Cluster.ctl,4,,0,参数代号,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\Main Parameter\Main Parameter Cluster.ctl,5,,0,单位,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\Main Parameter\Main Parameter Cluster.ctl,6,,0,背景色(Str),t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\Main Parameter\Main Parameter Cluster.ctl,7,,0,使用代号(Str),t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\Main Parameter\Main Parameter Cluster.ctl,8,,0,精度,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\Main Parameter\Main Parameter Cluster.ctl,9,,0,显示名称,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\Main Parameter\Main Parameter Cluster.ctl,10,,0,背景色(U32),t_3d8f0eb2d5ff009a,
+上位机程序\测试操作\支持文件\Main Parameter\Main Parameter Cluster.ctl,11,,0,使用代号(Bool),t_0624f018398452d1,
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\01.All Message Queues.ctl,0,,0,TCP Send(The),t_368198f2c666a2bc,None
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\01.All Message Queues.ctl,1,,0,TCP Rceiv(The),t_368198f2c666a2bc,None
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\01.All Message Queues.ctl,2,,0,UI,t_368198f2c666a2bc,None
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\01.All Message Queues.ctl,3,,0,TCP Q&A,t_368198f2c666a2bc,None
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\01.Message Cluster.ctl,0,,0,消息,t_b8712c2114d34460,"""''"""
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\01.Message Cluster.ctl,1,,0,消息数据,t_71620489bf4a03f0,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,0,,0,曲线序号,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,1,,0,软件ID,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,2,,0,参数名称,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,3,,0,参数代号,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,4,,0,单位,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,5,,0,属性:样式(Str),t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,6,,0,属性:线宽(Str),t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,7,,0,属性:线色(Str),t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,8,,0,Y标尺100%(Str),t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,9,,0,Y标尺增量(Str),t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,10,,0,最大标注,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,11,,0,属性:可见,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,12,,0,属性:精度,t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,13,,0,曲线(名称),t_c6210eef600aaa1b,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,14,,0,样式(U8),t_efc987a7e45f50b9,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,15,,0,线宽(U8),t_efc987a7e45f50b9,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,16,,0,线色(U32),t_3d8f0eb2d5ff009a,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,17,,0,Y标尺100%(DBL),t_a823697a092923e6,
+上位机程序\测试操作\支持文件\XYGraph VIs(Program)\XYGraph Cluster.ctl,18,,0,Y标尺增量(DBL),t_a823697a092923e6,
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,0,,0,包计数字,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,1,,0,包长度字,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,2,,0,保留字,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,3,,0,包计数反馈字,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,4,,0,故障码,t_0624f018398452d1,
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,5,,0,状态字,t_0624f018398452d1,
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,6,,0,APSC供电电压,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,7,,0,功率输出用电电流监控(A),t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,8,,0,APU转速(%),t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,9,,0,APU进口温度(℃),t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,10,,0,APU进口压力(kPa),t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,11,,0,冷端补偿温度(℃),t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,12,,0,燃油压力(kPa),t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,13,,0,主燃油伺服电流(mA),t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,14,,0,APU排气温度(℃),t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,15,,0,EPU转速(%),t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,16,,0,EPU管路压力(kPa),t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,17,,0,EPU排气温度(℃),t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,18,,0,滑油压力(kPa),t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,19,,0,滑油温度(℃),t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,20,,0,125~300um铁磁颗粒数量(个),t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,21,,0,300~500um铁磁颗粒数量(个),t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,22,,0,大于500um铁磁颗粒数量(个),t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,23,,0,500~700um非铁磁颗粒数量(个),t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,24,,0,大于等于700um非铁磁颗粒数量(个),t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,25,,0,IPU振动(g),t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,26,,0,右ATS转速(%),t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,27,,0,右AMAD振动(g),t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,28,,0,左ATS转速(%),t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,29,,0,左AMAD振动(g),t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,30,,0,进气门控制脉宽(%),t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,31,,0,排气门控制脉宽(%) ,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,32,,0,进气门实际位置(°),t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,33,,0,排气门实际位置(°),t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,34,,0,进气门百分比位置(%),t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,35,,0,排气门百分比位置(%),t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,36,,0,进气门电流监控(A),t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,37,,0,排气门电流监控(A),t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,38,,0,APSC内部温度,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,39,,0,左ATS引气伺服阀电流,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,40,,0,左ATS引气伺服阀位置反馈,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,41,,0,右ATS引气伺服阀电流,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,42,,0,右ATS引气伺服阀位置反馈,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,43,,0,APU引气压力,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,44,,0,APU引气温度,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\接收内容解析簇.ctl,45,,0,数据包确认字,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,0,,0,APSC供电电压(V)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,1,,0,功率输出电流监控(A)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,2,,0,APU转速(%)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,3,,0,APU进口温度(℃)<4B>,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,4,,0,APU进口压力(kPa)<4B>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,5,,0,冷端补偿温度(℃)<4B>,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,6,,0,燃油压力(kPa)<4B>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,7,,0,主燃油伺服电流(mA)<4B>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,8,,0,APU排气温度(℃)<4B>,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,9,,0,EPU转速(%)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,10,,0,EPU管路压力(kPa)<4B>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,11,,0,EPU排气温度(℃)<4B>,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,12,,0,滑油压力(kPa)<4B>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,13,,0,滑油温度(℃)<4B>,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,14,,0,125~300um铁磁颗粒数量(个)<4B>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,15,,0,300~500um铁磁颗粒数量(个)<4B>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,16,,0,大于500um铁磁颗粒数量(个)<4B>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,17,,0,500~700um非铁磁颗粒数量(个)<4B>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,18,,0,大于等于700um非铁磁颗粒数量(个)<4B>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,19,,0,IPU振动(g)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,20,,0,右ATS转速(%)<4B>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,21,,0,右AMAD转速(g)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,22,,0,左ATS转速(%)<4B>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,23,,0,左AMAD转速(g)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,24,,0,进气门控制脉宽(%)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,25,,0,排气门控制脉宽(%)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,26,,0,进气门位置(°)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,27,,0,排气门位置(°)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,28,,0,进气门百分比位置(%)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,29,,0,排气门百分比位置(%)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,30,,0,进气门电流监控(A)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,31,,0,排气门电流监控(A)<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,32,,0,APSC内部温度<4B>,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,33,,0,左ATS引气伺服阀电流<4B>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,34,,0,左ATS引气伺服阀位置反馈<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,35,,0,右ATS引气伺服阀电流<4B>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,36,,0,右ATS引气伺服阀位置反馈<4B>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,37,,0,APU引气压力<4B>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4B.ctl,38,,0,APU引气温度<4B>,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,0,,0,APSC供电电压(V)<4C>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,1,,0,功率输出电流监控(A)<4C>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,2,,0,APU转速(%)<4C>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,3,,0,APU进口温度(℃)<4C>,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,4,,0,APU进口压力(kPa)<4C>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,5,,0,冷端补偿温度(℃)<4C>,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,6,,0,燃油压力(kPa)<4C>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,7,,0,主燃油伺服电流(mA)<4C>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,8,,0,APU排气温度(℃)<4C>,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,9,,0,EPU转速(%)<4C>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,10,,0,EPU管路压力(kPa)<4C>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,11,,0,EPU排气温度(℃)<4C>,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,12,,0,滑油压力(kPa)<4C>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,13,,0,滑油温度(℃)<4C>,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,14,,0,125~300um铁磁颗粒数量(个)<4C>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,15,,0,300~500um铁磁颗粒数量(个)<4C>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,16,,0,大于500um铁磁颗粒数量(个)<4C>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,17,,0,500~700um非铁磁颗粒数量(个)<4C>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,18,,0,大于等于700um非铁磁颗粒数量(个)<4C>,t_7cb42213374a8196,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,19,,0,IPU振动(g)<4C>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,20,,0,右ATS转速(%)<4C>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,21,,0,右AMAD转速(g)<4C>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,22,,0,左ATS转速(%)<4C>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,23,,0,左AMAD转速(g)<4C>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,24,,0,进气门控制脉宽(%)<4C>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,25,,0,排气门控制脉宽(%)<4C>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,26,,0,进气门位置(°)<4C>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,27,,0,排气门位置(°)<4C>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,28,,0,进气门百分比位置(%)<4C>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,29,,0,排气门百分比位置(%)<4C>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,30,,0,进气门电流监控(A)<4C>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,31,,0,排气门电流监控(A)<4C>,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,32,,0,APSC内部温度(℃),t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,33,,0,左ATS引气伺服阀电流<4C>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,34,,0,左ATS引气伺服阀位置反馈<4C>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,35,,0,右ATS引气伺服阀电流<4C>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,36,,0,右ATS引气伺服阀位置反馈<4C>,t_7f91e8d391b5cc95,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,37,,0,APU引气压力<4C>,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\协议操作\CTL\模拟量_4C.ctl,38,,0,APU引气温度<4C>,t_9304180e676ddc5c,0
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件基本属性.ctl,0,,0,参数名称,t_b8712c2114d34460,"""'È¼»¬ÓÍÉ¢ÈÈÆ÷ÎÂ¶È'"""
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件基本属性.ctl,1,,0,单位/注解,t_b8712c2114d34460,"""'¡æ'"""
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件基本属性.ctl,2,,0,精度位数,t_3d2faa851ea715e5,2.0
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件基本属性.ctl,3,,0,英文简称,t_b8712c2114d34460,"""'Toilo'"""
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件控件背景色属性.ctl,0,,0,文本背景色,t_c3204d255eba8f2a,16448250
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件控件背景色属性.ctl,1,,0,数值背景色,t_c3204d255eba8f2a,13816530
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件控件背景色属性.ctl,2,,0,边框？,t_d4fc06d975e84f0a,False
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件数值颜色属性.ctl,0,,0,故障色,t_c3204d255eba8f2a,16711680
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件数值颜色属性.ctl,1,,0,告警色,t_c3204d255eba8f2a,6618880
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件数值颜色属性.ctl,2,,0,正常色,t_c3204d255eba8f2a,65309
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件数值颜色属性.ctl,3,,0,默认色,t_c3204d255eba8f2a,13816530
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件范围属性.ctl,0,,0,正常下限,t_3d2faa851ea715e5,70.0
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件范围属性.ctl,1,,0,上限告警,t_3d2faa851ea715e5,100.0
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件范围属性.ctl,2,,0,下限告警,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件范围属性.ctl,3,,0,上限故障,t_3d2faa851ea715e5,120.0
+上位机程序\测试操作\支持文件\复合数值显示\复合数值控件范围属性.ctl,4,,0,下限故障,t_3d2faa851ea715e5,-10.0
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,0,,0,Numeric,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,1,,0,闪烁?,t_d4fc06d975e84f0a,False
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,2,,0,告警?,t_d4fc06d975e84f0a,False
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,3,,0,范围,t_155f8eb3b0b6b831,
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,4,3,1,有效最大,t_3d2faa851ea715e5,70.0
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,5,3,1,上限告警,t_3d2faa851ea715e5,100.0
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,6,3,1,下限告警,t_3d2faa851ea715e5,0.0
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,7,3,1,上限故障,t_3d2faa851ea715e5,120.0
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,8,3,1,下限故障,t_3d2faa851ea715e5,-10.0
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,9,,0,基本,t_a6af3965fec4e033,
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,10,9,1,参数名称,t_b8712c2114d34460,"""'È¼»¬ÓÍÉ¢ÈÈÆ÷ÎÂ¶È'"""
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,11,9,1,单位/注解,t_b8712c2114d34460,"""'¡æ1'"""
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,12,9,1,精度位数,t_3d2faa851ea715e5,2.0
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,13,9,1,英文简称,t_b8712c2114d34460,"""'Toilo'"""
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,14,,0,文本背景色？,t_d4fc06d975e84f0a,False
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,15,,0,数值颜色,t_25b0b1355e28eeca,
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,16,15,1,故障色,t_c3204d255eba8f2a,16711680
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,17,15,1,告警色,t_c3204d255eba8f2a,6618880
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,18,15,1,正常色,t_c3204d255eba8f2a,65309
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,19,15,1,默认色,t_c3204d255eba8f2a,13816530
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,20,,0,控件背景色,t_4669816d254e64de,
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,21,20,1,文本背景色,t_c3204d255eba8f2a,16448250
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,22,20,1,数值背景色,t_c3204d255eba8f2a,13816530
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,23,20,1,边框？,t_d4fc06d975e84f0a,False
+上位机程序\测试操作\支持文件\复合数值显示\复合数值显示\状态.ctl,24,,0,简称可见？,t_d4fc06d975e84f0a,False
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_文件路径_软件系统目录.ctl,0,,0,应用程序目录,t_d2b21723fedd2f59,"Path(""/"")"
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_文件路径_软件系统目录.ctl,1,,0,测试操作目录,t_d2b21723fedd2f59,"Path(""/"")"
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_文件路径_软件系统目录.ctl,2,,0,资源配置目录,t_d2b21723fedd2f59,"Path(""/"")"
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_文件路径_软件系统目录.ctl,3,,0,采集控制目录,t_d2b21723fedd2f59,"Path(""/"")"
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_文件路径_软件系统目录.ctl,4,,0,数据保存目录,t_d2b21723fedd2f59,"Path(""/"")"
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_文件路径_软件系统目录.ctl,5,,0,数据报表目录,t_d2b21723fedd2f59,"Path(""/"")"
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_文件路径_软件系统目录.ctl,6,,0,关于目录,t_d2b21723fedd2f59,"Path(""/"")"
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_文件路径_软件系统目录.ctl,7,,0,IOServer目录,t_d2b21723fedd2f59,"Path(""/"")"
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_用户管理_用户信息.ctl,0,,0,用户名：,t_b8712c2114d34460,"""''"""
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_用户管理_用户信息.ctl,1,,0,密   码：,t_b8712c2114d34460,"""''"""
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_用户管理_用户信息.ctl,2,,0,最近一次登录时间：,t_b8712c2114d34460,"""''"""
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_用户管理_用户信息.ctl,3,,0,登录次数：,t_c3204d255eba8f2a,1
+上位机程序\通用模块\01_系统支持\自定义控件\Ctrl_用户管理_用户信息.ctl,4,,0,用户权限,t_e83f89e06d83229a,管理员
+上位机程序\通用模块\05_用户管理\修改密码\Ctrl_用户管理_修改密码.ctl,0,,0,修改密码消息提示,t_d1b8b547d90ffdd1,None
+上位机程序\通用模块\05_用户管理\修改密码\Ctrl_用户管理_修改密码.ctl,1,,0,修改密码用户名,t_d1b8b547d90ffdd1,None
+上位机程序\通用模块\05_用户管理\修改密码\Ctrl_用户管理_修改密码.ctl,2,,0,修改密码密码,t_d1b8b547d90ffdd1,None
+上位机程序\通用模块\05_用户管理\修改密码\Ctrl_用户管理_修改密码.ctl,3,,0,修改密码确认密码,t_d1b8b547d90ffdd1,None
+上位机程序\通用模块\05_用户管理\修改密码\Ctrl_用户管理_修改密码.ctl,4,,0,修改密码完成,t_a44a0bc1771acd68,None
+上位机程序\通用模块\05_用户管理\修改密码\Ctrl_用户管理_修改密码.ctl,5,,0,修改密码重置,t_3190d8a1f106cac8,None
+上位机程序\通用模块\05_用户管理\增加用户\Ctrl_用户管理_增加用户.ctl,0,,0,增加消息提示,t_d1b8b547d90ffdd1,None
+上位机程序\通用模块\05_用户管理\增加用户\Ctrl_用户管理_增加用户.ctl,1,,0,增加用户名,t_d1b8b547d90ffdd1,None
+上位机程序\通用模块\05_用户管理\增加用户\Ctrl_用户管理_增加用户.ctl,2,,0,增加密码,t_d1b8b547d90ffdd1,None
+上位机程序\通用模块\05_用户管理\增加用户\Ctrl_用户管理_增加用户.ctl,3,,0,增加确认密码,t_d1b8b547d90ffdd1,None
+上位机程序\通用模块\05_用户管理\增加用户\Ctrl_用户管理_增加用户.ctl,4,,0,权限,t_d1b8b547d90ffdd1,None
+上位机程序\通用模块\05_用户管理\增加用户\Ctrl_用户管理_增加用户.ctl,5,,0,增加完成,t_a44a0bc1771acd68,None
+上位机程序\通用模块\05_用户管理\增加用户\Ctrl_用户管理_增加用户.ctl,6,,0,增加重置,t_3190d8a1f106cac8,None
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.Msg Cluster.ctl,0,,0,Head,t_0d85049034b3a852,0
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.Msg Cluster.ctl,1,,0,Size,t_c3204d255eba8f2a,0
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.Msg Cluster.ctl,2,,0,SysTag,t_7f91e8d391b5cc95,0
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.Msg Cluster.ctl,3,,0,CmdType,t_e6964eeb4cc43242,CtrlOut
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.Msg Cluster.ctl,4,,0,Data,t_b8712c2114d34460,"""''"""
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.Msg Cluster.ctl,5,,0,Parity 1,t_7f91e8d391b5cc95,0
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.Msg Cluster.ctl,6,,0,Parity 2,t_7f91e8d391b5cc95,0
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,0,,0,Head,t_7cb42213374a8196,43605
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,1,,0,Size,t_7cb42213374a8196,0
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,2,,0,SysTag,t_ed75ea5869409010,DevCtrl
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,3,,0,CmdType,t_e6964eeb4cc43242,CtrlOut
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,4,,0,Status,t_cc8da63475f2ae62,NULL
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,5,,0,Analog,t_a823697a092923e6,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,6,,0,Disperse,t_0624f018398452d1,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,7,,0,SysMath,t_a823697a092923e6,
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,8,,0,CheckNum1,t_7f91e8d391b5cc95,0
+上位机程序\采集控制\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,9,,0,CheckNum2,t_7f91e8d391b5cc95,0
+下位机程序\测试操作\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,0,,0,Head,t_0d85049034b3a852,0
+下位机程序\测试操作\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,1,,0,Size,t_c3204d255eba8f2a,0
+下位机程序\测试操作\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,2,,0,SysTag,t_7f91e8d391b5cc95,0
+下位机程序\测试操作\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,3,,0,CmdType,t_e6964eeb4cc43242,CtrlOut
+下位机程序\测试操作\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,4,,0,Data,t_b8712c2114d34460,"""''"""
+下位机程序\测试操作\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,5,,0,Pariry 1,t_7f91e8d391b5cc95,0
+下位机程序\测试操作\支持文件\Bus Protocol VIs\01.TCP VIs\01.TCP Msg Cluster.ctl,6,,0,Pariry 2,t_7f91e8d391b5cc95,0
+下位机程序\测试操作\支持文件\Ini File VIs(Mode)\Ini Cluster.ctl,0,,0,Ini.Section,t_c6210eef600aaa1b,
+下位机程序\测试操作\支持文件\Ini File VIs(Mode)\Ini Cluster.ctl,1,,0,Ini.Key,t_41a45cf828bdefc4,
+下位机程序\测试操作\支持文件\Ini File VIs(Mode)\Ini Cluster.ctl,2,,0,Ini.Value(String),t_41a45cf828bdefc4,
+下位机程序\测试操作\支持文件\Ini File VIs(Mode)\Ini Cluster.ctl,3,,0,Ini.Value(HexString),t_41a45cf828bdefc4,
+下位机程序\测试操作\支持文件\Sys Msg VIs\01.All Message Queues.ctl,0,,0,TCP Listen,t_368198f2c666a2bc,None
+下位机程序\测试操作\支持文件\Sys Msg VIs\01.All Message Queues.ctl,1,,0,TCP Send,t_368198f2c666a2bc,None
+下位机程序\测试操作\支持文件\Sys Msg VIs\01.All Message Queues.ctl,2,,0,TCP Receive,t_368198f2c666a2bc,None
+下位机程序\测试操作\支持文件\Sys Msg VIs\01.All Message Queues.ctl,3,,0,TCP Answer,t_368198f2c666a2bc,None
+下位机程序\测试操作\支持文件\Sys Msg VIs\01.All Message Queues.ctl,4,,0,TCP Query,t_368198f2c666a2bc,None
+下位机程序\测试操作\支持文件\Sys Msg VIs\01.All Message Queues.ctl,5,,0,DAQ,t_368198f2c666a2bc,None
+下位机程序\测试操作\支持文件\Sys Msg VIs\01.All Message Queues.ctl,6,,0,Log,t_368198f2c666a2bc,None
+下位机程序\测试操作\支持文件\Sys Msg VIs\01.Message Cluster.ctl,0,,0,消息,t_b8712c2114d34460,"""''"""
+下位机程序\测试操作\支持文件\Sys Msg VIs\01.Message Cluster.ctl,1,,0,消息数据,t_71620489bf4a03f0,
+下位机程序\采集控制\支持文件\自定义控件\文件头信息.ctl,0,,0,试验软件名称,t_b8712c2114d34460,"""'ÊÔÑéÈí¼þÃû³Æ'"""
+下位机程序\采集控制\支持文件\自定义控件\文件头信息.ctl,1,,0,软件版本号,t_b8712c2114d34460,"""'Èí¼þ°æ±¾ºÅ'"""
+下位机程序\采集控制\支持文件\自定义控件\文件头信息.ctl,2,,0,数据库版本号,t_b8712c2114d34460,"""'Êý¾Ý¿â°æ±¾ºÅ'"""
+下位机程序\采集控制\支持文件\自定义控件\文件头信息.ctl,3,,0,MAC地址,t_b8712c2114d34460,"""'Ó²ÅÌÐòÁÐºÅ'"""
+下位机程序\采集控制\支持文件\自定义控件\文件头信息.ctl,4,,0,文件起始时间,t_b8712c2114d34460,"""'ÎÄ¼þÆðÊ¼Ê±¼ä'"""
+下位机程序\采集控制\支持文件\自定义控件\文件头信息.ctl,5,,0,文件结束时间,t_b8712c2114d34460,"""'ÎÄ¼þ½áÊøÊ±¼ä'"""
+下位机程序\采集控制\支持文件\自定义控件\文件头信息.ctl,6,,0,数据个数,t_b8712c2114d34460,"""'Êý¾Ý¸öÊý'"""

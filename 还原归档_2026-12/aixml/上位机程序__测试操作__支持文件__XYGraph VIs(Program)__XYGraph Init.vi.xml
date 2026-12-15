@@ -1,0 +1,33 @@
+<VI _name="XYGraph Init.vi" description="">
+  <Control _name="XYGraph Refnum" type="ref{LV.XYGraph}{array{cluster{array{double}. ±º‰±Í«©,array{double.new element [write] 2}.≤…—˘ ˝÷µ}}}" uid="4758" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:" />
+  <Indicator _name="XYGraph Refnum" type="ref{LV.XYGraph}{array{cluster{array{double}. ±º‰±Í«©,array{double.new element [write] 2}.≤…—˘ ˝÷µ}}}" uid="8497" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:" />
+  <Indicator _name="ªÊÕº«¯”Ú±ﬂΩÁ" type="cluster{int16.Left,int16.Top,int16.Right,int16.Bottom}" uid="1656" uid_parent="root" value="[0,0,0,0]" conIdx="15" connection="recommended" inputs="value:" />
+  <Constant _name="Section" type="string" uid="3243" uid_parent="root" value="ÇúÏßÅäÖÃÐÅÏ¢" outputs="value:3243.value" />
+  <Constant _name="Key" type="string" uid="3257" uid_parent="root" value="XÖáÏÔÊ¾Ê±³¤(min)" outputs="value:3257.value" />
+  <Constant _name="Section" type="string" uid="4257" uid_parent="root" value="ÇúÏßÅäÖÃÐÅÏ¢" outputs="value:4257.value" />
+  <Constant _name="Key" type="string" uid="4292" uid_parent="root" value="YÖá×î´óÖµËõ·ÅÏµÊý" outputs="value:4292.value" />
+  <Constant _name="Section" type="string" uid="2699" uid_parent="root" value="ÇúÏßÅäÖÃÐÅÏ¢" outputs="value:2699.value" />
+  <Constant _name="Key" type="string" uid="2717" uid_parent="root" value="YÖá×îÐ¡ÖµËõ·ÅÏµÊý" outputs="value:2717.value" />
+  <Call uid="1987" uid_parent="root" target="Action Config Ini.vi" inputs="Section:3243.value,Key:3257.value" outputs="String:1987.String,HexString:" />
+  <Call uid="3266" uid_parent="root" target="Str To DBL.vi" inputs="String Input:1987.String,∏Ò Ω◊÷∑˚¥Æ:" outputs="DBL:" />
+  <Node _name="Unbundle By Name" uid="1459" uid_parent="root" fields="≤Œ ˝√˚≥∆,µ•Œª,Y±Í≥ﬂ100%(DBL),Y±Í≥ﬂ‘ˆ¡ø(DBL),—˘ Ω(U8),œﬂøÌ(U8),œﬂ…´(U32)" inputs="input cluster:1061.XYGraph Buffer(Visible)" />
+  <Call uid="1061" uid_parent="root" target="Lv2g XYGraph Table.vi" outputs="XYGraph Buffer(all):,XYGraph Buffer(Visible):1061.XYGraph Buffer(Visible)" />
+  <Call uid="3898" uid_parent="root" target="Action Config Ini.vi" outputs="String:3898.String,HexString:" inputs="Section:4257.value,Key:4292.value" />
+  <Call uid="2398" uid_parent="root" target="Action Config Ini.vi" inputs="Section:2699.value,Key:2717.value" outputs="String:2398.String,HexString:" />
+  <Call uid="3460" uid_parent="root" target="Str To DBL.vi" inputs="String Input:2398.String,∏Ò Ω◊÷∑˚¥Æ:" outputs="DBL:" />
+  <Call uid="3529" uid_parent="root" target="Str To DBL.vi" inputs="String Input:3898.String,∏Ò Ω◊÷∑˚¥Æ:" outputs="DBL:" />
+  <!-- vi2aixml: diagram node of class sequence (uid 871) not read -->
+  <!-- vi2aixml: signal 2131 touches an unread terminal -->
+  <!-- vi2aixml: signal 1297 touches an unread terminal -->
+  <!-- vi2aixml: signal 15970 touches an unread terminal -->
+  <!-- vi2aixml: signal 15252 touches an unread terminal -->
+  <!-- vi2aixml: signal 4995 touches an unread terminal -->
+  <!-- vi2aixml: signal 3946 touches an unread terminal -->
+  <!-- vi2aixml: signal 3676 touches an unread terminal -->
+  <!-- vi2aixml: signal 3325 touches an unread terminal -->
+  <!-- vi2aixml: signal 2460 touches an unread terminal -->
+  <!-- vi2aixml: signal 2107 touches an unread terminal -->
+  <!-- vi2aixml: signal 1238 touches an unread terminal -->
+  <!-- vi2aixml: signal 1863 touches an unread terminal -->
+  <!-- vi2aixml: signal 8673 touches an unread terminal -->
+</VI>

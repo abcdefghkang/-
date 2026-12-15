@@ -1,0 +1,21 @@
+<VI _name="Obtain Board Resource(DO).vi" description="">
+  <Control _name="∞Âø®◊ ‘¥ ˝" type="array{int32}" uid="219" uid_parent="root" value="[]" conIdx="11" connection="recommended" outputs="value:219.value" />
+  <Indicator _name="Õ®µ¿∫≈" type="array{string. }" uid="251" uid_parent="root" value="[]" conIdx="15" connection="recommended" inputs="value:61.value" />
+  <Indicator _name="∞Âø®∫≈" type="array{string. }" uid="280" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:65.value" />
+  <Control _name="∞Âø®∫≈" type="array{int32}" uid="309" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:309.value" />
+  <Structure _name="For Loop" uid="43" uid_parent="root" count="" maxin="" maxout="">
+    <Structure _name="For Loop" uid="80" uid_parent="43" count="80.value" maxin="55.value" maxout="">
+      <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="118" uid_parent="80" value="Dev%d" outputs="value:118.value" />
+      <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="130" uid_parent="80" value="%d" outputs="value:130.value" />
+      <Node _name="Format Into String" uid="139" uid_parent="80" outputs="resulting string:139.resulting string" inputs="format string:118.value,input 1:86.value" />
+      <Node _name="Format Into String" uid="161" uid_parent="80" inputs="format string:130.value,input 1:80.value" outputs="resulting string:161.resulting string" />
+      <Tunnel _id="In1" uid="86" uid_parent="80" mode="index" inputs="value:49.value" outputs="value:86.value" />
+      <Tunnel _id="Out1" uid="92" uid_parent="80" mode="index" outputs="value:92.value" inputs="value:161.resulting string" />
+      <Tunnel _id="Out2" uid="98" uid_parent="80" mode="index" outputs="value:98.value" inputs="value:139.resulting string" />
+    </Structure>
+    <Tunnel _id="In1" uid="49" uid_parent="43" mode="index" inputs="value:309.value" outputs="value:49.value" />
+    <Tunnel _id="In2" uid="55" uid_parent="43" mode="index" inputs="value:219.value" outputs="value:55.value" />
+    <Tunnel _id="Out1" uid="61" uid_parent="43" mode="concat" outputs="value:61.value" inputs="value:92.value" />
+    <Tunnel _id="Out2" uid="65" uid_parent="43" mode="concat" outputs="value:65.value" inputs="value:98.value" />
+  </Structure>
+</VI>

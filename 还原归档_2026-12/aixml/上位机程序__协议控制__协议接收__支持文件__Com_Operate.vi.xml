@@ -1,0 +1,87 @@
+<VI _name="Com_Operate.vi" description="π¶ƒ‹£∫ µœ÷¥Æø⁄µƒ∂¡–¥≤Ÿ◊˜£¨≤¢≈–∂œªÿ∂¡Ω·π˚µƒ–£—È∫Õ «∑Ò’˝»∑≤¢∑µªÿ≈–∂œΩ·π˚°£\0A≤Œ ˝Àµ√˜£∫\0A     ‰»Î\0A       ¥Æø⁄∫≈£∫¥Æø⁄∫≈\0A       ∑µªÿ≥§∂»£∫¥Æø⁄ªÿ∂¡◊÷∑˚¥Æµƒ≥§∂»\0A       ∑¢ÀÕ◊÷∑˚¥Æ£∫¥Æø⁄∑¢ÀÕµƒ◊÷∑˚¥Æ\0A       ¥ÌŒÛœ˚œ¢£∫ªÿ∂¡Ω·π˚≈–∂œ≥ˆ¥ÌÃ· æ\0A     ‰≥ˆ\0A       Ω·π˚£∫–£—È∫Õ≈–∂œΩ·π˚  ">
+  <Constant type="int32" uid="468" uid_parent="root" value="3" outputs="value:468.value" />
+  <Constant _name="y" type="int32" uid="490" uid_parent="root" value="2" outputs="value:490.value" />
+  <Indicator _name="Ω·π˚" type="bool" uid="501" uid_parent="root" value="false" conIdx="0" connection="recommended" inputs="value:144.value" />
+  <Control _name="¥Æø⁄∫≈" type="ref{Visa.Instr}" uid="516" uid_parent="root" value="" conIdx="5" connection="recommended" outputs="value:516.value" />
+  <Control _name="∑µªÿ÷µ≥§∂»" type="int32" uid="547" uid_parent="root" value="0" conIdx="3" connection="recommended" outputs="value:547.value" />
+  <Control _name="∑¢ÀÕ◊÷∑˚¥Æ" type="string" uid="563" uid_parent="root" value="" conIdx="2" connection="recommended" outputs="value:563.value" />
+  <Constant _name="Mask" type="uint16" uid="659" uid_parent="root" value="16" outputs="value:659.value" />
+  <Node _name="?primResID 2302" uid="548" uid_parent="root" inputs="?parm10:659.value,?parm11:516.value" outputs="?parm3:548.?parm3" />
+  <Structure _name="For Loop" uid="120" uid_parent="root" count="120.value" maxin="468.value" maxout="">
+    <Node _name="VISA Write" uid="166" uid_parent="120" inputs="write buffer:126.value,VISA resource name:132.value" outputs="VISA resource name out:166.VISA resource name out" />
+    <Structure _name="While Loop" uid="186" uid_parent="120" count="186.value">
+      <Constant _name="y" type="int32" uid="221" uid_parent="186" value="9" outputs="value:221.value" />
+      <Node _name="Greater?" uid="230" uid_parent="186" outputs="x &gt; y?:230.x &gt; y?" inputs="y:221.value,x:186.value" />
+      <Node _name="Property Node" uid="241" uid_parent="186" fields="read+Serial Settings\3ANumber of Bytes at Serial Port" type="{Visa.Instr}" outputs="reference out:241.reference out,Serial Settings\3ANumber of Bytes at Serial Port:241.Serial Settings\3ANumber of Bytes at Serial Port" inputs="reference:188.value" />
+      <Node _name="Greater Or Equal?" uid="263" uid_parent="186" inputs="y:194.value,x:241.Serial Settings\3ANumber of Bytes at Serial Port" outputs="x &gt;= y?:263.x &gt;= y?" />
+      <Structure _name="Case Structure" uid="274" uid_parent="186" selectin="263.x &gt;= y?">
+        <Tunnel _id="In1" uid="281" uid_parent="274" inputs="value:241.reference out" />
+        <Tunnel _id="In2" uid="286" uid_parent="274" inputs="value:194.value" />
+        <Tunnel _id="In3" uid="849" uid_parent="274" inputs="value:760.value" />
+        <CaseFrame selector="False" uid="298" uid_parent="274" selectout="">
+          <Tunnel _id="In1" uid="284" uid_parent="298" />
+          <Tunnel _id="In2" uid="289" uid_parent="298" />
+          <Tunnel _id="Out2" uid="294" uid_parent="298" inputs="value:307.value" />
+          <Tunnel _id="Out1" uid="806" uid_parent="298" inputs="value:841.value" />
+          <Tunnel _id="In3" uid="841" uid_parent="298" outputs="value:841.value" />
+          <Constant _name="Ω·π˚" type="bool" uid="307" uid_parent="298" value="false" outputs="value:307.value" />
+          <Constant _name="∫¡√Î±∂ ˝" type="uint32" uid="317" uid_parent="298" value="50" outputs="value:317.value" />
+          <Node _name="Wait Until Next ms Multiple" uid="326" uid_parent="298" inputs="millisecond multiple:317.value" />
+        </CaseFrame>
+        <CaseFrame selector="True" uid="340" uid_parent="274" selectout="">
+          <Tunnel _id="In1" uid="285" uid_parent="340" outputs="value:285.value" />
+          <Tunnel _id="In2" uid="290" uid_parent="340" outputs="value:290.value" />
+          <Tunnel _id="Out2" uid="295" uid_parent="340" inputs="value:369.Ω·π˚" />
+          <Tunnel _id="Out1" uid="810" uid_parent="340" inputs="value:773.concatenated string" />
+          <Tunnel _id="In3" uid="845" uid_parent="340" outputs="value:845.value" />
+          <Indicator _name="∂¡»°ª∫≥Â«¯" type="string" uid="544" uid_parent="340" value="" conIdx="1" connection="recommended" inputs="value:346.read buffer" />
+          <Node _name="VISA Read" uid="346" uid_parent="340" outputs="read buffer:346.read buffer" inputs="byte count:290.value,VISA resource name:285.value" />
+          <Call uid="369" uid_parent="340" target="ParityResult.vi" inputs="read buffer:346.read buffer" outputs="Ω·π˚:369.Ω·π˚,–£—È∫Õ‘¥¬Î:,–£—È∫Õ≤π¬Î:" />
+          <Node _name="Concatenate Strings" uid="773" uid_parent="340" inputs="string:845.value,string:346.read buffer" outputs="concatenated string:773.concatenated string" />
+        </CaseFrame>
+        <Tunnel _id="Out2" uid="291" uid_parent="274" outputs="value:291.value" />
+        <Tunnel _id="Out1" uid="814" uid_parent="274" outputs="value:814.value" />
+      </Structure>
+      <Node _name="Or" uid="403" uid_parent="186" outputs="x .or. y?:403.x .or. y?" inputs="y:230.x &gt; y?,x:291.value" />
+      <Tunnel _id="In1" uid="188" uid_parent="186" mode="index" inputs="value:889.value" outputs="value:188.value" />
+      <Tunnel _id="In2" uid="194" uid_parent="186" mode="index" inputs="value:138.value" outputs="value:194.value" />
+      <Tunnel _id="Out1" uid="200" uid_parent="186" outputs="value:200.value" inputs="value:291.value" />
+      <ShiftReg uid="753" uid_parent="186">
+        <Left uid="760" uid_parent="753" outputs="value:760.value" />
+        <Right uid="763" uid_parent="753" inputs="value:814.value" />
+      </ShiftReg>
+      <Condition uid="216" uid_parent="186" value="stop" inputs="value:403.x .or. y?" />
+    </Structure>
+    <Structure _name="Flat Sequence Frame" uid="788" uid_parent="120">
+      <Constant _name="µ»¥˝ ±º‰£®∫¡√Î£©" type="uint32" uid="698" uid_parent="788" value="100" outputs="value:698.value" />
+      <Node _name="Wait (ms)" uid="905" uid_parent="788" inputs="milliseconds to wait:698.value" />
+      <Tunnel _id="Out1" uid="889" uid_parent="788" outputs="value:889.value" inputs="value:899.value" />
+      <Tunnel _id="In1" uid="899" uid_parent="788" inputs="value:166.VISA resource name out" outputs="value:899.value" />
+    </Structure>
+    <Tunnel _id="In1" uid="126" uid_parent="120" mode="index" inputs="value:563.value" outputs="value:126.value" />
+    <Tunnel _id="In2" uid="132" uid_parent="120" mode="index" inputs="value:548.?parm3" outputs="value:132.value" />
+    <Tunnel _id="In3" uid="138" uid_parent="120" mode="index" inputs="value:547.value" outputs="value:138.value" />
+    <Tunnel _id="Out1" uid="144" uid_parent="120" outputs="value:144.value" inputs="value:200.value" />
+    <Tunnel _id="Out2" uid="148" uid_parent="120" outputs="value:148.value" inputs="value:120.value" />
+    <Condition uid="164" uid_parent="120" value="stop" inputs="value:200.value" />
+  </Structure>
+  <Node _name="Equal?" uid="476" uid_parent="root" outputs="x = y?:476.x = y?" inputs="y:490.value,x:148.value" />
+  <Structure _name="Case Structure" uid="43" uid_parent="root" selectin="476.x = y?">
+    <Tunnel _id="In1" uid="50" uid_parent="43" inputs="value:144.value" />
+    <CaseFrame selector="False" uid="57" uid_parent="43" selectout="">
+      <Tunnel _id="In1" uid="53" uid_parent="57" />
+    </CaseFrame>
+    <CaseFrame selector="True" uid="63" uid_parent="43" selectout="">
+      <Tunnel _id="In1" uid="54" uid_parent="63" />
+      <Constant type="bool" uid="657" uid_parent="63" value="true" outputs="value:657.value" />
+      <Structure _name="Case Structure" uid="69" uid_parent="63" selectin="657.value">
+        <CaseFrame selector="False" uid="78" uid_parent="69" selectout="">
+          <Control _name="¥ÌŒÛœ˚œ¢" type="string" uid="573" uid_parent="78" value="DIO°å¿¨´íÎó£¡" conIdx="4" connection="recommended" outputs="value:573.value" />
+          <Node _name="One Button Dialog" uid="95" uid_parent="78" inputs="message:573.value" />
+        </CaseFrame>
+        <CaseFrame selector="True" uid="109" uid_parent="69" selectout="" />
+      </Structure>
+    </CaseFrame>
+  </Structure>
+  <!-- vi2aixml: primitive primResID 2302 has no name in the table -->
+</VI>

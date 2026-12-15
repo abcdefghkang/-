@@ -1,0 +1,25 @@
+<VI _name="DAQmx批量清除任务.vi" description="">
+  <Control _name="»ŒŒÒ" type="array{ref{GenClassTag.Task.NIDAQ}.task out}" uid="124" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:124.value" />
+  <Control _name="error in" type="cluster{bool.status,int32.code,string.source}" uid="220" uid_parent="root" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:220.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="1013" uid_parent="root" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:670.value" />
+  <Structure _name="Case Structure" uid="157" uid_parent="root" selectin="220.value">
+    <Tunnel _id="In1" uid="255" uid_parent="157" inputs="value:124.value" />
+    <CaseFrame selector="No Error" uid="234" uid_parent="157" selectout="234.value">
+      <Tunnel _id="In1" uid="254" uid_parent="234" outputs="value:254.value" />
+      <Tunnel _id="Out1" uid="666" uid_parent="234" inputs="value:863.value" />
+      <Structure _name="For Loop" uid="43" uid_parent="234" count="" maxin="" maxout="">
+        <Call uid="66" uid_parent="43" target="DAQmx Clear Task.vi" inputs="task in:49.value,error in:860.value" outputs="error out:66.error out" />
+        <Tunnel _id="In1" uid="49" uid_parent="43" mode="index" inputs="value:254.value" outputs="value:49.value" />
+        <ShiftReg uid="853" uid_parent="43">
+          <Left uid="860" uid_parent="853" inputs="value:234.value" outputs="value:860.value" />
+          <Right uid="863" uid_parent="853" outputs="value:863.value" inputs="value:66.error out" />
+        </ShiftReg>
+      </Structure>
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="228" uid_parent="157" selectout="228.value">
+      <Tunnel _id="In1" uid="253" uid_parent="228" />
+      <Tunnel _id="Out1" uid="662" uid_parent="228" inputs="value:228.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="670" uid_parent="157" outputs="value:670.value" />
+  </Structure>
+</VI>

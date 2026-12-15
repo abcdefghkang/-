@@ -1,0 +1,9 @@
+<VI _name="APSCπ ’œ◊÷(1B).xctl:APSC故障字(1B) Write.vi" description="">
+  <Control _name="Container State" type="cluster{bool.Indicator?,bool.Run Mode?,ref{LV.Control}. Refnum}" uid="49" uid_parent="root" value="[false,false,]" conIdx="6" connection="recommended" outputs="value:" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="120" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:233.value" />
+  <Control _name="Value" type="array{bool.≤º∂˚}" uid="257" uid_parent="root" value="[]" conIdx="5" connection="recommended" outputs="value:257.value" />
+  <Control _name="Display State In" type="cluster{array{bool.≤º∂˚}.APSCπ ’œ◊÷(1B),array{string.◊÷∑˚¥Æ}.π ’œ◊÷±ÍÃ‚√˚≥∆}" uid="238" uid_parent="root" value="[[],[]]" conIdx="7" connection="recommended" outputs="value:238.value" />
+  <Indicator _name="Display State Out" type="cluster{array{bool.≤º∂˚}.APSCπ ’œ◊÷(1B),array{string.◊÷∑˚¥Æ}.π ’œ◊÷±ÍÃ‚√˚≥∆}" uid="45" uid_parent="root" value="[[],[]]" conIdx="3" connection="recommended" inputs="value:461.output cluster" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="233" uid_parent="root" value="[false,0,]" conIdx="4" connection="recommended" outputs="value:233.value" />
+  <Node _name="Bundle By Name" uid="461" uid_parent="root" fields="APSCπ ’œ◊÷(1B)" inputs="input cluster:238.value,APSCπ ’œ◊÷(1B):257.value" outputs="output cluster:461.output cluster" />
+</VI>

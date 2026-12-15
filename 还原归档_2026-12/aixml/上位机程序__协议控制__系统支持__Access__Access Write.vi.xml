@@ -1,0 +1,28 @@
+<VI _name="Access Write.vi" description="">
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="527" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:590.value" />
+  <Control _name="error in" type="cluster{bool.status,int32.code,string.source}" uid="471" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:471.value" />
+  <Control _name="AccessData" type="cluster{string.SQL query,array{variant.Value}.∂¡0––,string.table,variant.Write data,ref{DataLog}{uint32{Connection}.Connection}.Access,int32.N,array{variant.Value}.∂¡N¡–}" uid="3439" uid_parent="root" value="[,[],,,,0,[]]" conIdx="11" connection="recommended" outputs="value:3439.value" />
+  <Indicator _name="AccessData out" type="cluster{string.SQL query,array{variant.Value}.∂¡0––,string.table,variant.Write data,ref{DataLog}{uint32{Connection}.Connection}.Access,int32.N,array{variant.Value}.∂¡N¡–}" uid="43" uid_parent="root" value="[,[],,,,0,[]]" conIdx="3" connection="recommended" inputs="value:1131.value" />
+  <Indicator _name="columns" type="array{string.String}" uid="329" uid_parent="root" value="[]" inputs="value:611.value" />
+  <Structure _name="Case Structure" uid="583" uid_parent="root" selectin="471.value">
+    <Tunnel _id="In1" uid="3985" uid_parent="583" inputs="value:3439.value" />
+    <CaseFrame selector="No Error" uid="602" uid_parent="583" selectout="602.value">
+      <Tunnel _id="Out1" uid="593" uid_parent="602" inputs="value:674.error out" />
+      <Tunnel _id="In1" uid="3977" uid_parent="602" outputs="value:3977.value" />
+      <Tunnel _id="Out2" uid="1114" uid_parent="602" inputs="value:3977.value" />
+      <Tunnel _id="Out3" uid="600" uid_parent="602" inputs="value:647.columns" />
+      <Call uid="647" uid_parent="602" target="NI_Database_API.lvlib:DB Tools List Columns.vi" outputs="error out:647.error out,columns:647.columns,column information:,connection reference out:647.connection reference out" inputs="error in (no error):602.value,table:269.table,connection reference:269." />
+      <Call uid="674" uid_parent="602" target="NI_Database_API.lvlib:DB Tools Insert Data.vi" inputs="use file? (F):,create table? (F):,flatten cluster? (F):,data:269.Write data,error in (no error):647.error out,columns:647.columns,table:269.table,connection reference:647.connection reference out" outputs="error out:674.error out,connection reference out:" />
+      <Node _name="Unbundle By Name" uid="269" uid_parent="602" fields="Write data,table," outputs="Write data:269.Write data,table:269.table,:269." inputs="input cluster:3977.value" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="1100" uid_parent="583" selectout="1100.value">
+      <Tunnel _id="Out1" uid="594" uid_parent="1100" inputs="value:1100.value" />
+      <Tunnel _id="In1" uid="3981" uid_parent="1100" outputs="value:3981.value" />
+      <Tunnel _id="Out2" uid="1127" uid_parent="1100" inputs="value:3981.value" />
+      <Tunnel _id="Out3" uid="605" uid_parent="1100" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="590" uid_parent="583" outputs="value:590.value" />
+    <Tunnel _id="Out2" uid="1131" uid_parent="583" outputs="value:1131.value" />
+    <Tunnel _id="Out3" uid="611" uid_parent="583" cond="true" outputs="value:611.value" />
+  </Structure>
+</VI>

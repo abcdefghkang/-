@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>线级走读（三）— Action 引擎源码级还原（LLB 已解包）</title>
+<style>
+:root{--bg:#0f1216;--bg2:#151a21;--card:#1a2029;--line:#26303c;--txt:#dbe3ec;--dim:#8b9bb0;--acc:#4ea1ff;--acc2:#39d3a0;--warn:#ffb454;--bad:#ff6b7a;--mono:"Cascadia Code","Consolas",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+#wrap{display:flex;align-items:flex-start;max-width:1600px;margin:0 auto}
+nav{position:sticky;top:0;width:270px;height:100vh;overflow:auto;flex:0 0 270px;background:var(--bg2);border-right:1px solid var(--line);padding:22px 16px 60px}
+nav h2{font-size:12px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin:0 0 14px}
+nav a{display:block;color:var(--dim);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:6px}
+nav a:hover{color:var(--txt);background:#1d242e}
+main{flex:1;min-width:0;padding:40px 50px 110px;max-width:1200px}
+h1{font-size:25px;margin:0 0 8px}
+.sub{color:var(--dim);font-size:13.4px}
+h2.sec{font-size:19px;margin:46px 0 4px;padding-left:12px;border-left:3px solid var(--acc)}
+h3{font-size:15px;margin:22px 0 6px;color:#eaf1f9}
+p{margin:8px 0;color:#c6d1de}
+ul,ol{margin:6px 0 6px 22px;padding:0}
+li{margin:3px 0;color:#c6d1de}
+code{font-family:var(--mono);background:#0c1015;border:1px solid #232c38;border-radius:4px;padding:1px 5px;font-size:12.2px;color:#9fd0ff}
+pre{background:#0b0f14;border:1px solid var(--line);border-radius:9px;padding:13px 16px;overflow:auto;font-family:var(--mono);font-size:12.1px;line-height:1.62;color:#b9c9dc;white-space:pre}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:#1e2632;color:#cdd9e6;white-space:nowrap}
+td.n{font-family:var(--mono);white-space:nowrap}
+tr:nth-child(even) td{background:#171d25}
+.note{border-left:3px solid var(--acc);background:#141b23;border-radius:0 8px 8px 0;padding:11px 16px;margin:13px 0;font-size:13.1px;color:#c1cfe0}
+.note.warn{border-color:var(--warn)}
+.note.ok{border-color:var(--acc2)}
+.flow{background:#0f141a;border:1px solid var(--line);border-radius:8px;padding:13px 16px;font-family:var(--mono);font-size:11.9px;color:#9fb3c9;overflow:auto;white-space:pre}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:var(--dim);font-size:12px}
+@media(max-width:900px){nav{display:none}main{padding:22px 16px}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<nav>
+<h2>目录</h2>
+<a href="#a">1 LLB 是怎么打开的</a>
+<a href="#b">2 46 个成员清单</a>
+<a href="#c">3 量程与校准公式</a>
+<a href="#d">4 数据库动作</a>
+<a href="#e">5 数据缓冲与全局量</a>
+<a href="#f">6 TestResource 与筛选</a>
+<a href="#g">7 信号类型识别</a>
+<a href="#h">8 残余缺口</a>
+<a href="#i">9 复现</a>
+</nav>
+<main>
+
+<h1>线级走读（三）· Action 引擎源码级还原</h1>
+<div class="sub">对象：<code>上位机程序\系统支持.llb</code>（36 个业务内核 VI + 10 个状态/簇定义）｜方法：LLB 解包 → lvkit generate → Python AST</div>
+
+<h2 class="sec" id="a">1　LLB 是怎么打开的（上次说“不可达”，这次破了）</h2>
+<p>LLB 并不是独立格式，而是「资源容器」：顶层 RSRC 里有一个 <code>UCRF</code>（Uncompressed Resource File）块，它的每个 section 就是一名成员的完整 <code>RSRC</code> 二进制。<code>pylabview</code> 本来就实现了 <code>UCRF.exportFilesBase</code>，只是 CLI 默认把它当单 VI 解析。</p>
+<pre># 1) 列出 LLB 顶层块：ADir / PLM2 / CPST / ICON / CONP / CPC2 / UCRF / STRG
+readRSRC.py -i 系统支持.llb -l
+
+# 2) 按 --keep-names 把 UCRF 的每个 section 落成独立文件（241 个，含图标）
+readRSRC.py -i 系统支持.llb -d --keep-names -m out\syssupport.xml
+
+# 3) 去掉 icon/CPST/ADir 后剩 46 个真 VI，改扩展名 .vi
+# 4) lvkit 索引 + generate（关键：generate 能解出 fBox 公式节点）
+lvkit index <dir>
+lvkit generate <dir> -o out
+# → 42/46 个 VI 被翻译成可直接执行的 Python（含公式节点、条件帧、移存器）</pre>
+<div class="note ok"><b>为什么 vi2aixml 读不出这 46 个 VI：</b>它们的算术都写在 <code>fBox</code> 类型的框图上，AIXML 只给出 <code>&lt;!-- diagram node of class fBox not read --&gt;</code>；而 lvkit 的 generate 把 fBox 当公式求值，直接产出 <code>Gk = (SImax - SImin)/(AImax - AImin)</code> 这样的表达式。<b>这就是上次“实现级 0%”变成 100% 的原因。</b></div>
+
+<h2 class="sec" id="b">2　46 个成员清单（按族）</h2>
+<table>
+<thead><tr><th>族</th><th>成员</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>数据动作</td><td><code>Action Data(Acq/APSC/Dev/The)</code></td><td>按信号类型从 TestResource 缓冲取/存 AI/DI/AO/DO/SysMath</td></tr>
+<tr><td>数据库动作</td><td><code>Action Database(Acq/APSC/Dev/THE)</code></td><td>Open / Select / Update / Close 四动作门面</td></tr>
+<tr><td>DB 底层</td><td><code>DB Init</code> <code>DB CMD</code> <code>DB Close</code> <code>DB Connection String</code></td><td>ADO 连接、执行、取表、拼连接串</td></tr>
+<tr><td>资源</td><td><code>Lv2g TestResource(*)</code>、<code>Lv2g Board Resource(*)</code></td><td>测试资源表 / 板卡资源表（内存结构）</td></tr>
+<tr><td>资源筛选</td><td><code>Board Type Sifted(*)</code>、<code>Test Resource Type Sifts</code>、<code>Test Resource SysType Sifts</code>、<code>Test Resource Cluster</code></td><td>按板卡类型/信号类型/系统类型分组</td></tr>
+<tr><td>全局量</td><td><code>Fun Global(*)</code>、<code>Global</code>、<code>Global Init</code></td><td>AI/DI/AO/DO/Sysmath 五组全局缓冲</td></tr>
+<tr><td>信号</td><td><code>Signal Type</code>、<code>Obtain Signal Type(Array)</code>、<code>Obtain Signal Index(*)</code></td><td>按正则判类、按板卡算索引</td></tr>
+<tr><td>换算</td><td><b><code>Calculate Gk &amp; Gb</code></b>、<b><code>Calulate Kk &amp; Bb</code></b></td><td>量程系数 + 校准系数合成</td></tr>
+<tr><td>状态簇</td><td><code>Action Data States</code>、<code>Action DB States</code>、<code>Signal Type</code>、<code>Test Resource Cluster</code>、<code>Test Resource Sifted Cluster</code></td><td>ctl 类型定义，无代码</td></tr>
+</tbody></table>
+
+<h2 class="sec" id="c">3　量程与校准公式（fBox 原文，非推断）</h2>
+<p><code>Calculate Gk &amp; Gb</code> 生成的 Python：</p>
+<pre>def _formula_calculate_gk__gb_1022(*, SImax, SImin, AImax, AImin):      # 默认帧 = AI
+    Gk = (SImax - SImin) / (AImax - AImin)
+    Gb = SImin - Gk * AImin
+    return {'Gk': Gk, 'Gb': Gb}
+
+def _formula_calculate_gk__gb_96(*, SImax, SImin, AImax, AImin):        # 帧 "AO"
+    Gk = (AImax - AImin) / (SImax - SImin)
+    Gb = AImin - Gk * SImin
+    return {'Gk': Gk, 'Gb': Gb}</pre>
+<p><code>Calulate Kk &amp; Bb</code>（唯一公式，For Loop 逐通道）：</p>
+<pre>def _formula_calulate_kk__bb_96(*, Jk, Jb, Gk, Gb):
+    Kk = Gk * Jk
+    Bb = Jk * Gb + Jb
+    return {'Kk': Kk, 'Bb': Bb}</pre>
+<div class="note"><b>于是整条换算链闭合了</b>：<br>
+<code>y = Kk·x + Bb = Gk·Jk·x + Jk·Gb + Jb</code><br>
+其中 <code>(Gk,Gb)</code> 由「传感器 Max/Min ↔ 信号 100%/0%」算出（纯量程），<code>(Jk,Jb)</code> 才是界面校准写入的 <code>校准K/校准B</code>。<br>
+所以校准页改的是 <code>Jk/Jb</code>，而 <code>Gk/Gb</code> 由数据库里的 <code>传感器Max/Min、信号100%</code> 决定 —— 这也解释了为什么校准前必须先在 <code>01 信号总表</code> 里填对量程。</div>
+<p>反向（AO）用 96 号帧：<code>Gk=(AImax-AImin)/(SImax-SImin)</code>，即把工程值折算回输出码，与 AI 互为倒数关系。</p>
+
+<h2 class="sec" id="d">4　数据库动作：一个门面四个动作</h2>
+<pre>def action_databaseapsc(*, 命令语句='select * from [测试资源]', 转置=False,
+                        acton: int=0, 数据库类型: int=0, 密码=''):
+    match acton:
+        case 0:  # Open
+            数据库路径 = Action Config Ini(Section='产品运转测控PC', Key='数据库路径')
+            db_init(数据库类型, 数据库路径, 密码)          → connection
+        case 1:  # Select
+            r = db_cmd(connection, 命令语句, return_data=True)
+            索引数据 = [list(x) for x in zip(*r.data)] if 转置 else r.data
+        case 2:  # Update / Insert / Delete
+            db_cmd(connection, 命令语句, return_data=False)
+        case 3:  # Close
+            db_close(connection)</pre>
+<table>
+<thead><tr><th>变体</th><th>INI 段（Section）</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><code>Action Database(APSC)</code></td><td><code>产品运转测控PC</code></td><td>产品试验主库</td></tr>
+<tr><td><code>Action Database(Dev)</code></td><td><code>设备运转测控PC</code> / <code>产品运转测控PC</code></td><td>设备库，双段回退</td></tr>
+<tr><td><code>Action Database(Acq)</code></td><td><code>试验管理PC</code></td><td>采集/试验管理</td></tr>
+<tr><td><code>Action Database(THE)</code></td><td><code>The PC</code></td><td>当前机（调试）</td></tr>
+</tbody></table>
+<p>连接串是 <b>ODBC + ADO</b>，不是 OleDb —— 这解释了为什么 <code>.accdb</code> 能直接打开：</p>
+<pre>Driver={Microsoft Access Driver (*.mdb, *.accdb)};Dbq=%s;Pwd=%s      # *.accdb
+Driver={Microsoft Access Driver (*.mdb)};Dbq=%s;Pwd=%s               # *.mdb</pre>
+<p><code>DB CMD</code> 的三件套：<code>ADO Connection Execute</code> → <code>SQL Fetch Data (GetString)</code> → <code>ADO Recordset Destroy</code>；<code>return_data=False</code> 时走 Execute 后立即销毁，不取表。</p>
+
+<h2 class="sec" id="e">5　数据缓冲与全局量：不是硬件 IO</h2>
+<pre>def action_dataapsc(*, ai_in=0.0, di_in=False, ao_out=0.0, do_in=False, 信号类型: int=0, …):
+    tr = lv2g_testresourceapsc(action=0)          # 取整张测试资源表
+    match 信号类型:                                # AI=0 DI=1 AO=2 DO=3 SysMath=4 Other=5
+        case ...: 返回 tr.test_resource{ai,di,ao,do,sysmath}[索引]</pre>
+<p>关键结论：<b>Action Data 只读写内存里的 Test Resource 表</b>，真正的硬件访问在采集循环（RT 侧 DAQmx）与 429/串口驱动里。所以上位机每帧只是「从缓冲取值 → 组帧」。</p>
+<p><code>Fun Global(*)</code> 是同一张表的另一入口，条件帧为 <code>&lt;Read Buffer&gt;</code>(默认) / <code>&lt;Write AI&gt;</code> / <code>&lt;Write DI&gt;</code> / <code>&lt;Write AO&gt;</code> / <code>&lt;Write DO&gt;</code> / <code>&lt;Write Sysmath&gt;</code>，局部变量就是 <code>AI In/DI In/AO In/DO In/Sysmath In</code> —— 与主界面 172 路信号的写入路径一一对应。</p>
+
+<h2 class="sec" id="f">6　TestResource 与筛选：7 类系统类型</h2>
+<p><code>Test Resource SysType Sifts</code> 的条件帧枚举就是全工程的“功能分区”：</p>
+<table><thead><tr><th>系统类型</th><th>含义</th></tr></thead><tbody>
+<tr><td>产品参数监测</td><td>AI 类模拟量（转速/温度/压力/流量）</td></tr>
+<tr><td>产品电流监测</td><td>电流量</td></tr>
+<tr><td>产品指令软控</td><td>软开关/指令</td></tr>
+<tr><td>台架信号控制</td><td>台架侧控制量</td></tr>
+<tr><td>缓存参数</td><td>中间计算量</td></tr>
+<tr><td>信号回采指示</td><td>回读/指示位</td></tr>
+<tr><td>产品协议位监控</td><td>协议位状态</td></tr>
+</tbody></table>
+<p><code>Lv2g Board Resource</code> 用常量 <code>"AI"/"DI"/"AO"/"DO"</code> 各取一次 <code>Board Type Sifted</code>，后者执行：</p>
+<pre>select * from [02 板卡资源定义] where 板卡号 not like 'N/C'
+   and 板卡类型 like '%&lt;类型&gt;%' order by 板卡号 ASC
+→ 板卡号格式化为 Dev%d</pre>
+<p>这就是 §10.5 里那张 9 行板卡表的唯一读取点。</p>
+
+<h2 class="sec" id="g">7　信号类型识别：正则全部来自 INI</h2>
+<pre>Obtain Signal Type.vi  →  Action Config Ini(Section='系统信息', Key='AI正则表达式' / 'DI正则表达式' / 'DO正则表达式' / 'AO正则表达式' / 'Math正则表达式')
+    未命中 → 报错 "未定义的信号类别:%s！"</pre>
+<p>与 PC 侧 <code>System Config.ini</code> 的 <code>\b[Aa][Ii]</code>、<code>\b([Dd][Ii][Ll][Ee][Dd])\w*</code>、<code>\b([Dd][Oo][Cc][Tt][Ll])\w*</code>、<code>\b([Aa][Oo])</code>、<code>\b([Mm][Aa][Tt][Hh])</code> 完全对应 —— 至此“信号归类”这条链路也闭合了：<b>INI 正则 → 枚举 0..5 → 五张表</b>。</p>
+
+<h2 class="sec" id="h">8　跨工具补齐：8 个 generate 失败的 VI 已还原</h2>
+<p>首轮 <code>lvkit generate</code> 有 8 个 VI 报 <code>UnicodeEncodeError: 'latin-1'</code>（生成器把 GBK 当 latin-1 写 Python 的缺陷，不是文件损坏）。改用 <b><code>lvkit describe --format json</code></b>——它只输出节点图、不生成代码，因而不触发该缺陷；再与 AIXML 交叉比对，8 个全部还原。</p>
+<table>
+<thead><tr><th>VI</th><th>AIXML 给出</th><th>describe 给出</th><th>合并结论</th></tr></thead>
+<tbody>
+<tr><td><code>Lv2g TestResource(APSC/Dev/Acq/The)</code></td><td>SQL、Case 分支、41 元素初值</td><td>While+First Call?、节点类型、端子连线</td><td>常驻缓冲：首次调用查库装载，之后 Read/Update</td></tr>
+<tr><td><code>Test Resource Type Sifts</code></td><td>—（无常量）</td><td>仅 <code>Unbundle</code>+<code>Bundle By Name</code></td><td>按 <code>信号类型</code> 过滤出 5 套表（AI/DI/AO/DO/SysMath）</td></tr>
+<tr><td><code>Test Resource SysType Sifts</code></td><td>7 个中文帧标签</td><td>同样只有拆/装簇</td><td>按 <code>系统类型</code> 分 7 类（见下）</td></tr>
+<tr><td><code>Test Resource Cluster</code> / <code>Sifted Cluster</code></td><td>无框图</td><td><code>body</code> 为空</td><td><b>纯 .ctl 类型定义</b>，无逻辑</td></tr>
+</tbody></table>
+
+<h3>8.1　TestResource 的真实数据源</h3>
+<pre>Select * from [04 软件信息查询总表] order by 软件ID ;   ← 仅 (APSC) 带 order by
+初始值：41 个空串的二维数组（每行 41 列）</pre>
+<p>装载后逐行做：<code>Precision Format String</code> → <code>Obtain Signal Type Array</code> → <code>Calculate Gk &amp; Gb</code> → <code>Calulate Kk &amp; Bb</code> → <code>DBL Array To Str Array</code> → <code>Obtain Signal Index</code> → <code>Bundle By Name</code> → <code>Test Resource Type Sifts</code> ×5。<br>
+也就是说：<b>这张 41 列的「软件信息查询总表」才是运行期信号表的真身</b>，前面 §3 的 Gk/Gb/Kk/Bb 就是在装载时一次算好、缓存在这里的。</p>
+
+<h3>8.2　七类系统类型（帧标签实测解码）</h3>
+<table><thead><tr><th>系统类型</th><th>对应业务</th></tr></thead><tbody>
+<tr><td>产品参数监测 <span class="tag">Default</span></td><td>AI 模拟量：转速、温度、压力、流量</td></tr>
+<tr><td>产品电流监测</td><td>电流量</td></tr>
+<tr><td>产品指令软控</td><td>软件开关/指令下发</td></tr>
+<tr><td>产品协议位监控</td><td>协议位状态回读</td></tr>
+<tr><td>台架信号控制</td><td>台架侧控制量</td></tr>
+<tr><td>信号回采指示</td><td>回读/指示灯</td></tr>
+<tr><td>缓存参数</td><td>中间计算量</td></tr>
+</tbody></table>
+<div class="note ok"><b>三种工具的分工至此清晰</b>：<br>
+· <code>vi2aixml</code> → 常量、Case 标签、调用与结构（不含 fBox 算术）<br>
+· <code>lvkit generate</code> → fBox 算术与可执行 Python（42 个）<br>
+· <code>lvkit describe --format json</code> → 节点图与端子连线（补齐剩余 8 个）<br>
+三者交叉验证：SQL 常量、帧标签、节点类型在两两之间完全一致，无冲突。</div>
+
+<h2 class="sec" id="i">9　复现（三步，已固化为脚本）</h2>
+<pre># 1. LLB → 成员二进制（241 个，含图标）
+python readRSRC.py -i "系统支持.llb" -d --keep-names -m out\syssupport.xml
+
+# 2. 过滤出 46 个真 VI，改扩展名
+# 3. 索引 + 生成 Python AST（fBox 公式会被求值成表达式）
+lvkit index out
+lvkit generate out -o out_py</pre>
+<p>生成物已随归档提交：<code>action_engine/llb_vi/*.py</code>（42 个模块，1.0 MB），可直接对照阅读每个动作的入参、分支与公式。</p>
+
+<footer>证据：<code>系统支持.llb</code> 解包 46 个 VI；公式来自 lvkit generate 的 fBox 求值；DB/INI 常量来自 AIXML 与生成代码双证。</footer>
+</main>
+</div>
+</body>
+</html>

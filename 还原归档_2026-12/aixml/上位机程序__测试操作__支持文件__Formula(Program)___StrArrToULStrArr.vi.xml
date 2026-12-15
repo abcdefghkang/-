@@ -1,0 +1,42 @@
+<VI _name="_StrArrToULStrArr.vi" description="">
+  <Constant _name="◊÷∑˚¥Æ" type="string" uid="278" uid_parent="root" value="UL" />
+  <Node _name="Diagram Disable Structure" uid="71" uid_parent="root">
+    <Diagram selector=" Disabled " uid="571" uid_parent="71">
+      <Control _name="≤Œ ˝√˚_In" type="array{string.≤Œ ˝√˚_In}" uid="146" uid_parent="571" value="[]" conIdx="0" connection="recommended" outputs="value:146.value" />
+      <Indicator _name="≤Œ ˝√˚_Out" type="array{string.≤Œ ˝√˚_In}" uid="193" uid_parent="571" value="[]" conIdx="4" connection="recommended" inputs="value:1409.value" />
+      <Indicator _name="ErroOut" type="cluster{bool.status,int32.code,string.source}" uid="1498" uid_parent="571" value="[false,0,]" conIdx="15" connection="recommended" inputs="value:2031.value" />
+      <Control _name="ErroIn" type="cluster{bool.status,int32.code,string.source}" uid="1911" uid_parent="571" value="[false,0,]" conIdx="11" connection="recommended" outputs="value:1911.value" />
+      <Structure _name="Case Structure" uid="1355" uid_parent="571" selectin="1911.value">
+        <Tunnel _id="In1" uid="1397" uid_parent="1355" inputs="value:146.value" />
+        <CaseFrame selector="No Error" uid="1376" uid_parent="1355" selectout="1376.value">
+          <Tunnel _id="In1" uid="1396" uid_parent="1376" outputs="value:1396.value" />
+          <Tunnel _id="Out1" uid="1408" uid_parent="1376" inputs="value:1060.value" />
+          <Tunnel _id="Out2" uid="2023" uid_parent="1376" inputs="value:1376.value" />
+          <Structure _name="For Loop" uid="940" uid_parent="1376" count="" maxin="" maxout="">
+            <Constant _name="ÃÊªª»´≤ø£ø(F)" type="bool" uid="108" uid_parent="940" value="true" outputs="value:108.value" />
+            <Constant _name="À—À˜◊÷∑˚¥Æ" type="string" uid="118" uid_parent="940" value="_" outputs="value:118.value" />
+            <Constant _name="ÃÊªª◊÷∑˚¥Æ(&quot;&quot;)" type="string" uid="130" uid_parent="940" value="UL" outputs="value:130.value" />
+            <Node _name="Search and Replace String" uid="67" uid_parent="940" outputs="result string:67.result string" inputs="input string:1004.value,replace all?:108.value,search string:118.value,replace string:130.value" />
+            <Tunnel _id="In1" uid="1004" uid_parent="940" mode="index" inputs="value:1396.value" outputs="value:1004.value" />
+            <Tunnel _id="Out1" uid="1060" uid_parent="940" mode="index" outputs="value:1060.value" inputs="value:67.result string" />
+          </Structure>
+        </CaseFrame>
+        <CaseFrame selector="Error" uid="1370" uid_parent="1355" selectout="1370.value">
+          <Tunnel _id="In1" uid="1395" uid_parent="1370" outputs="value:1395.value" />
+          <Tunnel _id="Out1" uid="1407" uid_parent="1370" inputs="value:1395.value" />
+          <Tunnel _id="Out2" uid="2027" uid_parent="1370" inputs="value:1370.value" />
+        </CaseFrame>
+        <Tunnel _id="Out1" uid="1409" uid_parent="1355" outputs="value:1409.value" />
+        <Tunnel _id="Out2" uid="2031" uid_parent="1355" outputs="value:2031.value" />
+      </Structure>
+    </Diagram>
+    <Diagram selector=" Enabled " uid="620" uid_parent="71">
+      <Constant _name="ÃÊªª»´≤ø£ø(F)" type="bool" uid="729" uid_parent="620" value="true" outputs="value:729.value" />
+      <Constant _name="À—À˜◊÷∑˚¥Æ" type="string" uid="717" uid_parent="620" value="_" outputs="value:717.value" />
+      <Constant _name="ÃÊªª◊÷∑˚¥Æ(&quot;&quot;)" type="string" uid="705" uid_parent="620" value="UL" outputs="value:705.value" />
+      <Control _name="≤Œ ˝√˚_In 2" type="string" uid="650" uid_parent="620" value="" outputs="value:650.value" />
+      <Indicator _name="≤Œ ˝√˚_Out 2" type="string" uid="628" uid_parent="620" value="" inputs="value:664.result string" />
+      <Node _name="Search and Replace String" uid="664" uid_parent="620" outputs="result string:664.result string" inputs="input string:650.value,replace all?:729.value,search string:717.value,replace string:705.value" />
+    </Diagram>
+  </Node>
+</VI>

@@ -1,0 +1,90 @@
+<VI _name="发送数据解析.vi" description="">
+  <Control _name="∑¢ÀÕ±®Œƒ" type="string" uid="84" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:84.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="174" uid_parent="root" value="2" outputs="value:174.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="215" uid_parent="root" value="1" outputs="value:215.value" />
+  <Constant type="uint8" uid="351" uid_parent="root" value="0" outputs="value:351.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="509" uid_parent="root" value="4" outputs="value:509.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="523" uid_parent="root" value="1" outputs="value:523.value" />
+  <Constant type="uint8" uid="751" uid_parent="root" value="0" outputs="value:751.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="956" uid_parent="root" value="6" outputs="value:956.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="970" uid_parent="root" value="1" outputs="value:970.value" />
+  <Constant type="uint8" uid="1008" uid_parent="root" value="0" outputs="value:1008.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="1186" uid_parent="root" value="23" outputs="value:1186.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="1198" uid_parent="root" value="1" outputs="value:1198.value" />
+  <Constant type="uint8" uid="1236" uid_parent="root" value="0" outputs="value:1236.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="1418" uid_parent="root" value="8" outputs="value:1418.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="1432" uid_parent="root" value="15" outputs="value:1432.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="1719" uid_parent="root" value="24" outputs="value:1719.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="1731" uid_parent="root" value="1" outputs="value:1731.value" />
+  <Constant type="uint8" uid="1769" uid_parent="root" value="0" outputs="value:1769.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="1981" uid_parent="root" value="25" outputs="value:1981.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="1993" uid_parent="root" value="2" outputs="value:1993.value" />
+  <Constant type="uint16" uid="2031" uid_parent="root" value="0" outputs="value:2031.value" />
+  <Constant _name="◊÷Ω⁄À≥–Ú(0\3Abig-endian\2C network order)" type="uint16{big-endian\2C network order,native\2C host order,little-endian}" uid="2110" uid_parent="root" value="2" outputs="value:2110.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="2366" uid_parent="root" value="27" outputs="value:2366.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="2378" uid_parent="root" value="2" outputs="value:2378.value" />
+  <Constant type="uint16" uid="2416" uid_parent="root" value="0" outputs="value:2416.value" />
+  <Constant _name="◊÷Ω⁄À≥–Ú(0\3Abig-endian\2C network order)" type="uint16{big-endian\2C network order,native\2C host order,little-endian}" uid="2427" uid_parent="root" value="2" outputs="value:2427.value" />
+  <Constant _name="y" type="double" uid="317" uid_parent="root" value="0.10000000000000001" outputs="value:317.value" />
+  <Constant _name="y" type="double" uid="2594" uid_parent="root" value="0.10000000000000001" outputs="value:2594.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="2673" uid_parent="root" value="29" outputs="value:2673.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="2685" uid_parent="root" value="2" outputs="value:2685.value" />
+  <Constant type="int16" uid="2723" uid_parent="root" value="0" outputs="value:2723.value" />
+  <Constant _name="◊÷Ω⁄À≥–Ú(0\3Abig-endian\2C network order)" type="uint16{big-endian\2C network order,native\2C host order,little-endian}" uid="2734" uid_parent="root" value="2" outputs="value:2734.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="830" uid_parent="root" value="31" outputs="value:830.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="843" uid_parent="root" value="2" outputs="value:843.value" />
+  <Constant type="uint16" uid="2861" uid_parent="root" value="0" outputs="value:2861.value" />
+  <Constant _name="◊÷Ω⁄À≥–Ú(0\3Abig-endian\2C network order)" type="uint16{big-endian\2C network order,native\2C host order,little-endian}" uid="2872" uid_parent="root" value="2" outputs="value:2872.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="2968" uid_parent="root" value="33" outputs="value:2968.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="2980" uid_parent="root" value="1" outputs="value:2980.value" />
+  <Constant type="uint8" uid="3018" uid_parent="root" value="0" outputs="value:3018.value" />
+  <Constant _name="◊÷Ω⁄À≥–Ú(0\3Abig-endian\2C network order)" type="uint16{big-endian\2C network order,native\2C host order,little-endian}" uid="3029" uid_parent="root" value="2" outputs="value:3029.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="1324" uid_parent="root" value="34" outputs="value:1324.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="1336" uid_parent="root" value="1" outputs="value:1336.value" />
+  <Constant type="uint8" uid="3104" uid_parent="root" value="0" outputs="value:3104.value" />
+  <Constant _name="◊÷Ω⁄À≥–Ú(0\3Abig-endian\2C network order)" type="uint16{big-endian\2C network order,native\2C host order,little-endian}" uid="3115" uid_parent="root" value="2" outputs="value:3115.value" />
+  <Constant _name="∆´“∆¡ø(0)" type="int32" uid="3049" uid_parent="root" value="35" outputs="value:3049.value" />
+  <Constant _name="≥§∂»£® £”‡£©" type="int32" uid="3159" uid_parent="root" value="4" outputs="value:3159.value" />
+  <Constant type="uint32" uid="3197" uid_parent="root" value="0" outputs="value:3197.value" />
+  <Constant _name="◊÷Ω⁄À≥–Ú(0\3Abig-endian\2C network order)" type="uint16{big-endian\2C network order,native\2C host order,little-endian}" uid="3208" uid_parent="root" value="2" outputs="value:3208.value" />
+  <Constant type="uint32" uid="1831" uid_parent="root" value="1" outputs="value:1831.value" />
+  <Constant type="uint32" uid="2134" uid_parent="root" value="1" outputs="value:2134.value" />
+  <Constant type="uint32" uid="2196" uid_parent="root" value="1" outputs="value:2196.value" />
+  <Indicator _name="Ω‚Œˆ ˝æ›" type="cluster{uint8.∞¸º∆ ˝◊÷,uint8.µÿ÷∑◊÷,uint8.APSC‘À––√¸¡Ó1,string.∏Ωº” ˝æ›∂Œ,uint8.Õ®—∂π ’œ◊÷,uint8.∑…ª˙◊¥Ã¨◊÷,double.◊Û∑¢◊™ÀŸ(%),double.”“∑¢◊™ÀŸ(%),int16.πﬂ–‘∆¯—π∏ﬂ∂»,uint16.ƒÍ,uint8.‘¬,uint8.»’,uint32. ±,uint32.∑÷,uint32.√Î,uint32.∫¡√Î}" uid="644" uid_parent="root" value="[0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0]" conIdx="4" connection="recommended" inputs="value:1396.output cluster" />
+  <Constant _name="Ω‚Œˆ ˝æ›" type="cluster{uint8.∞¸º∆ ˝◊÷,uint8.µÿ÷∑◊÷,uint8.APSC‘À––√¸¡Ó1,string.∏Ωº” ˝æ›∂Œ,uint8.Õ®—∂π ’œ◊÷,uint8.∑…ª˙◊¥Ã¨◊÷,double.◊Û∑¢◊™ÀŸ(%),double.”“∑¢◊™ÀŸ(%),int16.πﬂ–‘∆¯—π∏ﬂ∂»,uint16.ƒÍ,uint8.‘¬,uint8.»’,uint32. ±,uint32.∑÷,uint32.√Î,uint32.∫¡√Î}" uid="1182" uid_parent="root" value="[0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0]" outputs="value:1182.value" />
+  <Control _name="◊÷∑˚¥Æ" type="string" uid="1073" uid_parent="root" value="ªUÉ-K\00\09\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\02\03B\01L\04I\08{\00\0C\0B\00\11Ÿ\04\00\00\00\00±\2C" outputs="value:" />
+  <Node _name="String Subset" uid="131" uid_parent="root" inputs="length (rest):215.value,offset (0):174.value,string:84.value" outputs="substring:131.substring" />
+  <Node _name="Unflatten From String" uid="285" uid_parent="root" outputs="value:285.value" inputs="type:351.value,binary string:131.substring" />
+  <Node _name="String Subset" uid="485" uid_parent="root" inputs="length (rest):523.value,offset (0):509.value,string:84.value" outputs="substring:485.substring" />
+  <Node _name="Unflatten From String" uid="715" uid_parent="root" outputs="value:715.value" inputs="type:751.value,binary string:485.substring" />
+  <Node _name="String Subset" uid="932" uid_parent="root" inputs="length (rest):970.value,offset (0):956.value,string:84.value" outputs="substring:932.substring" />
+  <Node _name="Unflatten From String" uid="979" uid_parent="root" outputs="value:979.value" inputs="type:1008.value,binary string:932.substring" />
+  <Node _name="String Subset" uid="1168" uid_parent="root" inputs="length (rest):1198.value,offset (0):1186.value,string:84.value" outputs="substring:1168.substring" />
+  <Node _name="Unflatten From String" uid="1207" uid_parent="root" outputs="value:1207.value" inputs="type:1236.value,binary string:1168.substring" />
+  <Node _name="String Subset" uid="1250" uid_parent="root" inputs="length (rest):1432.value,offset (0):1418.value,string:84.value" outputs="substring:1250.substring" />
+  <Node _name="String Subset" uid="1701" uid_parent="root" inputs="length (rest):1731.value,offset (0):1719.value,string:84.value" outputs="substring:1701.substring" />
+  <Node _name="Unflatten From String" uid="1740" uid_parent="root" outputs="value:1740.value" inputs="type:1769.value,binary string:1701.substring" />
+  <Node _name="String Subset" uid="1963" uid_parent="root" inputs="length (rest):1993.value,offset (0):1981.value,string:84.value" outputs="substring:1963.substring" />
+  <Node _name="Unflatten From String" uid="2002" uid_parent="root" outputs="value:2002.value" inputs="type:2031.value,byte order (0\3Abig-endian\2C network order):2110.value,binary string:1963.substring" />
+  <Node _name="String Subset" uid="2348" uid_parent="root" inputs="length (rest):2378.value,offset (0):2366.value,string:84.value" outputs="substring:2348.substring" />
+  <Node _name="Unflatten From String" uid="2387" uid_parent="root" outputs="value:2387.value" inputs="type:2416.value,byte order (0\3Abig-endian\2C network order):2427.value,binary string:2348.substring" />
+  <Node _name="Multiply" uid="260" uid_parent="root" outputs="x*y:260.x*y" inputs="y:317.value,x:2002.value" />
+  <Node _name="Multiply" uid="2579" uid_parent="root" outputs="x*y:2579.x*y" inputs="y:2594.value,x:2387.value" />
+  <Node _name="String Subset" uid="2655" uid_parent="root" inputs="length (rest):2685.value,offset (0):2673.value,string:84.value" outputs="substring:2655.substring" />
+  <Node _name="Unflatten From String" uid="2694" uid_parent="root" outputs="value:2694.value" inputs="type:2723.value,byte order (0\3Abig-endian\2C network order):2734.value,binary string:2655.substring" />
+  <Node _name="String Subset" uid="802" uid_parent="root" inputs="length (rest):843.value,offset (0):830.value,string:84.value" outputs="substring:802.substring" />
+  <Node _name="Unflatten From String" uid="2831" uid_parent="root" outputs="value:2831.value" inputs="type:2861.value,byte order (0\3Abig-endian\2C network order):2872.value,binary string:802.substring" />
+  <Node _name="String Subset" uid="2950" uid_parent="root" inputs="length (rest):2980.value,offset (0):2968.value,string:84.value" outputs="substring:2950.substring" />
+  <Node _name="Unflatten From String" uid="2989" uid_parent="root" outputs="value:2989.value" inputs="type:3018.value,byte order (0\3Abig-endian\2C network order):3029.value,binary string:2950.substring" />
+  <Node _name="String Subset" uid="1305" uid_parent="root" inputs="length (rest):1336.value,offset (0):1324.value,string:84.value" outputs="substring:1305.substring" />
+  <Node _name="Unflatten From String" uid="3075" uid_parent="root" outputs="value:3075.value" inputs="type:3104.value,byte order (0\3Abig-endian\2C network order):3115.value,binary string:1305.substring" />
+  <Node _name="String Subset" uid="1500" uid_parent="root" inputs="length (rest):3159.value,offset (0):3049.value,string:84.value" outputs="substring:1500.substring" />
+  <Node _name="Unflatten From String" uid="3168" uid_parent="root" outputs="value:3168.value" inputs="type:3197.value,byte order (0\3Abig-endian\2C network order):3208.value,binary string:1500.substring" />
+  <Node _name="Quotient &amp; Remainder" uid="1605" uid_parent="root" outputs="floor(x/y):1605.floor(x/y),x-y*floor(x/y):1605.x-y*floor(x/y)" inputs="y:1249.output,x:3168.value" />
+  <Node _name="Expression Node" uid="1249" uid_parent="root" text=" X*60*60*1000  " outputs="output:1249.output" inputs="input:1831.value" />
+  <Node _name="Quotient &amp; Remainder" uid="2093" uid_parent="root" outputs="floor(x/y):2093.floor(x/y),x-y*floor(x/y):2093.x-y*floor(x/y)" inputs="y:2108.output,x:1605.x-y*floor(x/y)" />
+  <Node _name="Expression Node" uid="2108" uid_parent="root" text=" X*60*1000  " inputs="input:2134.value" outputs="output:2108.output" />
+  <Node _name="Quotient &amp; Remainder" uid="2169" uid_parent="root" outputs="floor(x/y):2169.floor(x/y),x-y*floor(x/y):2169.x-y*floor(x/y)" inputs="y:2184.output,x:2093.x-y*floor(x/y)" />
+  <Node _name="Expression Node" uid="2184" uid_parent="root" text=" X*1000  " outputs="output:2184.output" inputs="input:2196.value" />
+  <Node _name="Bundle By Name" uid="1396" uid_parent="root" fields="∞¸º∆ ˝◊÷,µÿ÷∑◊÷,APSC‘À––√¸¡Ó1,∏Ωº” ˝æ›∂Œ,Õ®—∂π ’œ◊÷,∑…ª˙◊¥Ã¨◊÷,◊Û∑¢◊™ÀŸ(%),”“∑¢◊™ÀŸ(%),πﬂ–‘∆¯—π∏ﬂ∂»,ƒÍ,‘¬,»’, ±,∑÷,√Î,∫¡√Î" outputs="output cluster:1396.output cluster" inputs="input cluster:1182.value,∞¸º∆ ˝◊÷:285.value,µÿ÷∑◊÷:715.value,APSC‘À––√¸¡Ó1:979.value,∏Ωº” ˝æ›∂Œ:1250.substring,Õ®—∂π ’œ◊÷:1207.value,∑…ª˙◊¥Ã¨◊÷:1740.value,◊Û∑¢◊™ÀŸ(%):260.x*y,”“∑¢◊™ÀŸ(%):2579.x*y,πﬂ–‘∆¯—π∏ﬂ∂»:2694.value,ƒÍ:2831.value,‘¬:2989.value,»’:3075.value, ±:1605.floor(x/y),∑÷:2093.floor(x/y),√Î:2169.floor(x/y),∫¡√Î:2169.x-y*floor(x/y)" />
+</VI>

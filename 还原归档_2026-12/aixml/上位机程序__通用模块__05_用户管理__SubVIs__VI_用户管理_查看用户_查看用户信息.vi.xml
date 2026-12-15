@@ -1,0 +1,41 @@
+<VI _name="VI_用户管理_查看用户_查看用户信息.vi" description="&lt;b&gt;≤Èø¥”√ªß–≈œ¢&lt;/b&gt;\0Aπ¶ƒ‹Àµ√˜£∫±æVI”√”⁄¥” ˝æ›ø‚÷–ºÏÀ˜”√ªß–≈œ¢°™°™»Áπ˚ «π‹¿Ì‘±»®œﬁ£¨‘Úœ‘ æÀ˘”–”√ªß–≈œ¢£ª»Áπ˚ «≤‚ ‘‘±»®œﬁ‘Ú÷ªœ‘ æµ±«∞”√ªßµƒ–≈œ¢\0A≤Œ ˝Àµ√˜£∫\0A         ‰»Î£∫\0A         ‰≥ˆ£∫\0A            ”√ªß–≈œ¢£∫ ˝æ›ø‚÷–ºÏÀ˜µΩµƒ”√ªß√˚–≈œ¢°™°™»Áπ˚ «π‹¿Ì‘±»®œﬁ£¨‘Úœ‘ æÀ˘”–”√ªß–≈œ¢£ª»Áπ˚ «≤‚ ‘‘±»®œﬁ‘Ú÷ªœ‘ æµ±«∞”√ªßµƒ–≈œ¢">
+  <Constant _name="≥§∂»" type="int32" uid="450" uid_parent="root" value="1" outputs="value:450.value" />
+  <Constant _name="DB_”√ªßπ‹¿Ì" type="uint16{À˜“˝,”√ªß√˚,”√ªß√‹¬Î,”√ªß»®œﬁ,◊Ó∫Û“ª¥Œµ«¬Ω ±º‰,µ«¬Ω¥Œ ˝}" uid="606" uid_parent="root" value="0" outputs="value:606.value" />
+  <Constant _name="DB_”√ªßπ‹¿Ì" type="uint16{À˜“˝,”√ªß√˚,”√ªß√‹¬Î,”√ªß»®œﬁ,◊Ó∫Û“ª¥Œµ«¬Ω ±º‰,µ«¬Ω¥Œ ˝}" uid="649" uid_parent="root" value="2" outputs="value:649.value" />
+  <Constant type="string" uid="708" uid_parent="root" value="*******" outputs="value:708.value" />
+  <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="824" uid_parent="root" value="0" outputs="value:824.value" />
+  <Indicator _name="”√ªß–≈œ¢(π‹¿Ì‘±)" type="array.2{string.String}" uid="1095" uid_parent="root" value="[]" inputs="value:392.array w/ subset deleted" />
+  <Indicator _name="”√ªß–≈œ¢(≤‚ ‘‘±)" type="array.2{string.String}" uid="854" uid_parent="root" value="[]" inputs="value:812.appended array" />
+  <Indicator _name="”√ªß–≈œ¢" type="array.2{string.String}" uid="842" uid_parent="root" value="[]" conIdx="8" connection="recommended" inputs="value:774.value" />
+  <Constant _name="Command Text" type="string" uid="306" uid_parent="root" value="select * from [01_ÓÃ»§¹ÜÀí\5D" outputs="value:306.value" />
+  <Constant _name="Acton" type="uint16{&lt;Open&gt;,&lt;Select&gt;,&lt;Update&gt;,&lt;Close&gt;}" uid="488" uid_parent="root" value="1" outputs="value:488.value" />
+  <Node _name="Delete From Array" uid="392" uid_parent="root" outputs="array w/ subset deleted:392.array w/ subset deleted" inputs="array:525.output array,length:450.value,index:606.value" />
+  <Node _name="Replace Array Subset" uid="525" uid_parent="root" dimensions="2" inputs="array:319.À˜“˝ ˝æ›,new element/subarray:693.initialized array,disabled index (col):649.value" outputs="output array:525.output array" />
+  <Node _name="Array Size" uid="673" uid_parent="root" inputs="array:319.À˜“˝ ˝æ›" outputs="size(s):673.size(s)" />
+  <Node _name="Index Array" uid="681" uid_parent="root" outputs="element:681.element" inputs="array:673.size(s),index:" />
+  <Node _name="Initialize Array" uid="693" uid_parent="root" outputs="initialized array:693.initialized array" inputs="element:708.value,dimension size:681.element" />
+  <Node _name="Search 1D Array" uid="767" uid_parent="root" inputs="element:1049.”√ªß√˚£∫,1D array:781.subarray" outputs="index of element:767.index of element" />
+  <Node _name="Index Array" uid="781" uid_parent="root" dimensions="2" inputs="array:392.array w/ subset deleted,disabled index (row):,index (col):824.value" outputs="subarray:781.subarray" />
+  <Node _name="Index Array" uid="796" uid_parent="root" dimensions="2" inputs="array:392.array w/ subset deleted,index (row):767.index of element,disabled index (col):" outputs="subarray:796.subarray" />
+  <Node _name="Build Array" uid="812" uid_parent="root" outputs="appended array:812.appended array" inputs="element:796.subarray" />
+  <Node _name="Global Variable" uid="837" uid_parent="root" element="?" target="Glo_»´æ÷±‰¡ø.vi" outputs="?:837.?" />
+  <Node _name="Unbundle By Name" uid="1049" uid_parent="root" fields="”√ªß√˚£∫" outputs="”√ªß√˚£∫:1049.”√ªß√˚£∫" inputs="input cluster:837.?" />
+  <Structure _name="Case Structure" uid="198" uid_parent="root" selectin="290.">
+    <Tunnel _id="In1" uid="635" uid_parent="198" inputs="value:392.array w/ subset deleted" />
+    <Tunnel _id="In2" uid="691" uid_parent="198" inputs="value:812.appended array" />
+    <CaseFrame selector="&quot;≤‚ ‘‘±&quot;\2C Default" uid="251" uid_parent="198" selectout="" label="&quot;≤‚ ‘‘±&quot; ">
+      <Tunnel _id="In1" uid="626" uid_parent="251" />
+      <Tunnel _id="In2" uid="671" uid_parent="251" outputs="value:671.value" />
+      <Tunnel _id="Out1" uid="751" uid_parent="251" inputs="value:671.value" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;π‹¿Ì‘±&quot;" uid="267" uid_parent="198" selectout="" label=" &quot;π‹¿Ì‘±&quot; ">
+      <Tunnel _id="In1" uid="630" uid_parent="267" outputs="value:630.value" />
+      <Tunnel _id="In2" uid="680" uid_parent="267" />
+      <Tunnel _id="Out1" uid="763" uid_parent="267" inputs="value:630.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="774" uid_parent="198" outputs="value:774.value" />
+  </Structure>
+  <Node _name="Global Variable" uid="284" uid_parent="root" element="?" target="Glo_»´æ÷±‰¡ø.vi" outputs="?:284.?" />
+  <Node _name="Unbundle By Name" uid="290" uid_parent="root" fields="" inputs="input cluster:284.?" outputs=":290." />
+  <Call uid="319" uid_parent="root" target="Action Database(APSC).vi" inputs="√¸¡Ó”Ôæ‰:306.value,◊™÷√(F):,?:488.value, ˝æ›ø‚¿‡–Õ:,√‹¬Î:" outputs="À˜“˝ ˝æ›:319.À˜“˝ ˝æ›,error out:" />
+</VI>

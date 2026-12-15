@@ -1,0 +1,35 @@
+<VI _name="获取前面板图像.vi" description="">
+  <Control _name="Õº∆¨¬∑æ∂" type="path" uid="1174" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:1174.value" />
+  <Constant _name="ÕºœÒ…Ó∂»" type="int32" uid="1425" uid_parent="root" value="24" outputs="value:1425.value" />
+  <Constant _name="Ωˆø…º˚«¯”Ú" type="bool" uid="1639" uid_parent="root" value="true" outputs="value:1639.value" />
+  <Control _name="Õº∆¨∏Ò Ω" type="uint16{JPEG,PNG,BMP}" uid="93" uid_parent="root" value="0" conIdx="7" connection="recommended" outputs="value:93.value" />
+  <Control _name="“˝”√" type="ref{LV.VI}" uid="1043" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:1043.value" />
+  <Indicator _name="Õº∆¨¬∑æ∂∏±±æ" type="path" uid="966" uid_parent="root" value="" conIdx="15" connection="recommended" inputs="value:1013.value" />
+  <Node _name="Invoke Node" uid="128" uid_parent="root" target="FP.Get Image" type="{LV.VI}" outputs="reference out:128.reference out,?:128.?" inputs="reference:1043.value,visible area only:1639.value,image depth:1425.value" />
+  <Structure _name="Case Structure" uid="2206" uid_parent="root" selectin="93.value">
+    <Tunnel _id="In1" uid="244" uid_parent="2206" inputs="value:1174.value" />
+    <Tunnel _id="In2" uid="335" uid_parent="2206" inputs="value:128.?" />
+    <CaseFrame selector="&quot;JPEG&quot;\2C Default" uid="2214" uid_parent="2206" selectout="">
+      <Tunnel _id="In1" uid="237" uid_parent="2214" outputs="value:237.value" />
+      <Tunnel _id="In2" uid="327" uid_parent="2214" outputs="value:327.value" />
+      <Tunnel _id="Out1" uid="1001" uid_parent="2214" inputs="value:708.path" />
+      <Constant _name="quality (80)" type="int32" uid="268" uid_parent="2214" value="100" outputs="value:268.value" />
+      <Call uid="708" uid_parent="2214" target="Write JPEG File.vi" outputs="error out:,path:708.path" inputs="quality (80):268.value,error in (no error):,image data:327.value,path to JPEG file:237.value" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;PNG&quot;" uid="2220" uid_parent="2206" selectout="">
+      <Tunnel _id="In1" uid="240" uid_parent="2220" outputs="value:240.value" />
+      <Tunnel _id="In2" uid="331" uid_parent="2220" outputs="value:331.value" />
+      <Tunnel _id="Out1" uid="1005" uid_parent="2220" inputs="value:1859.path" />
+      <Constant _name="compression (default)" type="int32" uid="1549" uid_parent="2220" value="-1" outputs="value:1549.value" />
+      <Call uid="1859" uid_parent="2220" target="Write PNG File.vi" outputs="error out:,path:1859.path" inputs="compression (default):1549.value,error in (no error):,image data:331.value,path to PNG file:240.value" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;BMP&quot;" uid="530" uid_parent="2206" selectout="">
+      <Tunnel _id="In1" uid="537" uid_parent="530" outputs="value:537.value" />
+      <Tunnel _id="In2" uid="540" uid_parent="530" outputs="value:540.value" />
+      <Tunnel _id="Out1" uid="1009" uid_parent="530" inputs="value:1704.path" />
+      <Call uid="1704" uid_parent="530" target="Write BMP File.vi" outputs="error out:,path:1704.path" inputs="error in (no error):,image data:540.value,path to BMP file:537.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="1013" uid_parent="2206" outputs="value:1013.value" />
+  </Structure>
+  <Node _name="Close Reference" uid="683" uid_parent="root" inputs="reference:128.reference out" />
+</VI>

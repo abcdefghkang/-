@@ -1,0 +1,55 @@
+<VI _name="Demo429_88.vi" description="">
+  <Control _name="CardId" type="uint8" uid="91" uid_parent="root" value="0" outputs="value:91.value" />
+  <Indicator _name="S/N" type="uint32" uid="204" uid_parent="root" value="0" inputs="value:503.S/N" />
+  <Indicator _name="π§◊˜◊¥Ã¨" type="bool" uid="1262" uid_parent="root" value="false" inputs="value:503.π§◊˜◊¥Ã¨" />
+  <Control _name="Ω” ’Õ®µ¿" type="uint8" uid="96" uid_parent="root" value="0" outputs="value:" />
+  <Control _name="∑¢ÀÕÕ®µ¿" type="uint8" uid="98" uid_parent="root" value="0" outputs="value:" />
+  <Constant _name="y" type="int32" uid="580" uid_parent="root" value="0" outputs="value:580.value" />
+  <Control _name="∑¢ÀÕ≈‰÷√◊÷" type="cluster{uint8.≤®Ãÿ¬ ,uint8. ˝æ›Œª≥§∂»,int8.@dummy control@,int8.@dummy control@,int32.TParityEn,uint8.TParitySel,int8.@dummy control@,int8.@dummy control@,int8.@dummy control@,int32.π§◊˜ƒ£ Ω}" uid="113" uid_parent="root" value="[0,0,0,0,0,0,0,0,0,0]" outputs="value:113.value" />
+  <Control _name="Ω” ’≈‰÷√◊÷" type="cluster{uint8.≤®Ãÿ¬ ,uint8. ˝æ›Œª≥§∂»}" uid="581" uid_parent="root" value="[0,0]" outputs="value:581.value" />
+  <Call uid="503" uid_parent="root" target="Init429_88.vi" outputs="hAEC429D6 out:503.hAEC429D6 out,π§◊˜◊¥Ã¨:503.π§◊˜◊¥Ã¨,S/N:503.S/N,error out:" inputs="CardId:91.value,Ω” ’≈‰÷√◊÷:581.value,∑¢ÀÕ≈‰÷√◊÷:113.value,error in (no error):" />
+  <Structure _name="While Loop" uid="1069" uid_parent="root" count="">
+    <Indicator _name="Ω” ’ ˝æ›¡ø" type="uint32" uid="1554" uid_parent="1069" value="0" inputs="value:162.Ω” ’ ˝æ›¡ø" />
+    <Indicator _name="Ω” ’¡–±Ì" type="array{uint32.RxBuf out}" uid="1465" uid_parent="1069" value="[]" inputs="value:162.Ω” ’¡–±Ì" />
+    <Node _name="Local Variable" uid="1725" uid_parent="1069" element="Ω” ’Õ®µ¿" outputs="Ω” ’Õ®µ¿:1725.Ω” ’Õ®µ¿" />
+    <Node _name="Local Variable" uid="1695" uid_parent="1069" element="ÕÀ≥ˆ" outputs="ÕÀ≥ˆ:1695.ÕÀ≥ˆ" />
+    <Call uid="162" uid_parent="1069" target="Recv429_88.vi" outputs="Ω” ’ ˝æ›¡ø:162.Ω” ’ ˝æ›¡ø,Ω” ’¡–±Ì:162.Ω” ’¡–±Ì" inputs="hAEC429D6 out:1907.value,Ω” ’Õ®µ¿:1725.Ω” ’Õ®µ¿" />
+    <Tunnel _id="In1" uid="1907" uid_parent="1069" inputs="value:503.hAEC429D6 out" outputs="value:1907.value" />
+    <Condition uid="1656" uid_parent="1069" value="stop" inputs="value:1695.ÕÀ≥ˆ" />
+  </Structure>
+  <Structure _name="While Loop" uid="1182" uid_parent="root" count="">
+    <Control _name="ÕÀ≥ˆ" type="bool" uid="1564" uid_parent="1182" value="false" outputs="value:1564.value" />
+    <Control _name="∑¢ÀÕ" type="bool" style="latched" uid="376" uid_parent="1182" value="false" outputs="value:" />
+    <Control _name="Ω” ’" type="bool" style="latched" uid="8" uid_parent="1182" value="false" outputs="value:" />
+    <Structure _name="Event Structure" uid="203" uid_parent="1182">
+      <Tunnel _id="In1" uid="1297" uid_parent="203" cond="true" inputs="value:1555.value" />
+      <CaseFrame selector=" &quot;∑¢ÀÕ&quot;\3A Value Change " uid="308" uid_parent="203">
+        <Tunnel _id="In1" uid="1296" uid_parent="308" outputs="value:1296.value" />
+        <Tunnel _id="Out1" uid="186" uid_parent="308" inputs="value:155.hAEC429D6 out" />
+        <Control _name="∑¢ÀÕ¡–±Ì" type="array{uint32.∑¢ÀÕ¡–±Ì}" uid="592" uid_parent="308" value="[]" outputs="value:592.value" />
+        <Node _name="Event Data Node" uid="1127" uid_parent="308" fields="Time,CtlRef,OldVal,NewVal" />
+        <Node _name="Local Variable" uid="107" uid_parent="308" element="∑¢ÀÕÕ®µ¿" outputs="∑¢ÀÕÕ®µ¿:107.∑¢ÀÕÕ®µ¿" />
+        <Call uid="155" uid_parent="308" target="Trans429_88.vi" inputs="hAEC429D6 in:1296.value,∑¢ÀÕÕ®µ¿:107.∑¢ÀÕÕ®µ¿,∑¢ÀÕ¡–±Ì:592.value" outputs="hAEC429D6 out:155.hAEC429D6 out" />
+      </CaseFrame>
+      <CaseFrame selector=" &quot;Ω” ’&quot;\3A Value Change " uid="1189" uid_parent="203">
+        <Tunnel _id="In1" uid="1391" uid_parent="1189" />
+        <Tunnel _id="Out1" uid="190" uid_parent="1189" />
+        <Node _name="Event Data Node" uid="1405" uid_parent="1189" fields="NewVal" />
+      </CaseFrame>
+      <CaseFrame selector=" &quot;ÕÀ≥ˆ&quot;\3A Value Change " uid="1207" uid_parent="203">
+        <Tunnel _id="In1" uid="1218" uid_parent="1207" />
+        <Tunnel _id="Out1" uid="196" uid_parent="1207" />
+        <Node _name="Event Data Node" uid="1261" uid_parent="1207" fields="Source,Type,Time,CtlRef,OldVal,NewVal" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="205" uid_parent="203" cond="true" outputs="value:205.value" />
+    </Structure>
+    <Tunnel _id="In1" uid="1555" uid_parent="1182" inputs="value:503.hAEC429D6 out" outputs="value:1555.value" />
+    <Tunnel _id="Out1" uid="1622" uid_parent="1182" outputs="value:1622.value" inputs="value:1555.value" />
+    <Tunnel _id="Out2" uid="175" uid_parent="1182" inputs="value:205.value" />
+    <Condition uid="1453" uid_parent="1182" value="stop" inputs="value:1564.value" />
+  </Structure>
+  <Call uid="2042" uid_parent="root" target="AEC429D6.lvlib:Reset.vi" inputs="error in (no error):,hAEC429D6:1622.value" outputs="error out:,function return:,hAEC429D6 out:2042.hAEC429D6 out" />
+  <Call uid="197" uid_parent="root" target="AEC429D6.lvlib:Close.vi" inputs="error in (no error):,hAEC429D6:2042.hAEC429D6 out" outputs="error out:,function return:197.function return,hAEC429D6 out:" />
+  <Node _name="Equal?" uid="137" uid_parent="root" outputs="x = y?:137.x = y?" inputs="y:580.value,x:197.function return" />
+  <Node _name="Local Variable" uid="130" uid_parent="root" element="π§◊˜◊¥Ã¨" inputs="π§◊˜◊¥Ã¨:137.x = y?" />
+</VI>

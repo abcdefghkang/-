@@ -1,0 +1,19 @@
+<VI _name="Obtain CCluster Refnum.vi" description="">
+  <Constant _name="LV0 Cluster Refnum 2" type="ref{LV.Cluster}" uid="178" uid_parent="root" value="" outputs="value:178.value" />
+  <Indicator _name="Controls[]" type="array.2{ref{LV.Control}}" uid="189" uid_parent="root" value="[]" conIdx="15" connection="recommended" inputs="value:77.value" />
+  <Indicator _name="Cluster ‰≥ˆ" type="ref{LV.Cluster}" uid="229" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:73.value" />
+  <Indicator _name=" ˝◊È" type="array{ref{LV.Cluster}.LV0 Cluster Refnum 2}" uid="259" uid_parent="root" value="[]" conIdx="6" connection="recommended" inputs="value:67.value" />
+  <Control _name="Cluster ‰»Î" type="ref{LV.Cluster}" uid="315" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:315.value" />
+  <Structure _name="For Loop" uid="43" uid_parent="root" count="" maxin="" maxout="">
+    <Node _name="Property Node" uid="94" uid_parent="43" fields="read+Controls[]" type="{LV.Cluster}" outputs="reference out:94.reference out,Controls[]:94.Controls[]" inputs="reference:116.specific class reference" />
+    <Node _name="To More Specific Class" uid="116" uid_parent="43" inputs="target class:61.value,reference:55.value" outputs="specific class reference:116.specific class reference" />
+    <Tunnel _id="In1" uid="49" uid_parent="43" mode="index" inputs="value:153.reference out" outputs="value:49.value" />
+    <Tunnel _id="In2" uid="55" uid_parent="43" mode="index" inputs="value:153.Controls[]" outputs="value:55.value" />
+    <Tunnel _id="In3" uid="61" uid_parent="43" mode="index" inputs="value:178.value" outputs="value:61.value" />
+    <Tunnel _id="Out1" uid="67" uid_parent="43" mode="index" outputs="value:67.value" inputs="value:94.reference out" />
+    <Tunnel _id="Out2" uid="73" uid_parent="43" outputs="value:73.value" inputs="value:49.value" />
+    <Tunnel _id="Out3" uid="77" uid_parent="43" mode="index" outputs="value:77.value" inputs="value:94.Controls[]" />
+  </Structure>
+  <Node _name="Property Node" uid="153" uid_parent="root" fields="read+Controls[]" type="{LV.Cluster}" inputs="reference:315.value" outputs="reference out:153.reference out,Controls[]:153.Controls[]" />
+  <!-- vi2aixml: constant 178: value of type Refnum.LVObjCtl not decoded -->
+</VI>

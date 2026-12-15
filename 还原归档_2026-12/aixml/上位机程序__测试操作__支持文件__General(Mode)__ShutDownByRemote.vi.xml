@@ -1,0 +1,27 @@
+<VI _name="ShutDownByRemote.vi" description="">
+  <Control _name="œµÕ≥÷∏¡Ó" type="uint16{Œﬁ,πÿª˙,÷ÿ∆ÙµÁƒ‘}" uid="226" uid_parent="root" value="0" conIdx="0" connection="recommended" outputs="value:226.value" />
+  <Constant _name="command line" type="string" uid="219" uid_parent="root" value="cmd /c shutdown -m \\\\" outputs="value:219.value" />
+  <Control _name="‘∂≥Ã÷˜ª˙µÿ÷∑" type="string" uid="299" uid_parent="root" value="192.168.0.2" conIdx="7" connection="recommended" outputs="value:299.value" />
+  <Structure _name="Case Structure" uid="212" uid_parent="root" selectin="226.value">
+    <Tunnel _id="In1" uid="304" uid_parent="212" inputs="value:219.value" />
+    <Tunnel _id="In2" uid="329" uid_parent="212" inputs="value:299.value" />
+    <CaseFrame selector="&quot;Œﬁ&quot;" uid="812" uid_parent="212" selectout="">
+      <Tunnel _id="In1" uid="819" uid_parent="812" />
+      <Tunnel _id="In2" uid="822" uid_parent="812" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;÷ÿ∆ÙµÁƒ‘&quot;" uid="641" uid_parent="212" selectout="">
+      <Tunnel _id="In1" uid="648" uid_parent="641" outputs="value:648.value" />
+      <Tunnel _id="In2" uid="651" uid_parent="641" outputs="value:651.value" />
+      <Constant _name="◊÷∑˚¥Æ" type="string" uid="715" uid_parent="641" value=" -r -t 0" outputs="value:715.value" />
+      <Node _name="Concatenate Strings" uid="658" uid_parent="641" outputs="concatenated string:658.concatenated string" inputs="string:648.value,string:651.value,string:715.value" />
+      <Call uid="673" uid_parent="641" target="System Exec.vi" inputs="expected output size  (4096):,run minimized? (F):,wait until completion? (T):,error in (no error):,working directory:,standard input:,command line:658.concatenated string" outputs="error out:,return code:,standard error:,standard output:" />
+    </CaseFrame>
+    <CaseFrame selector="&quot;πÿª˙&quot;" uid="231" uid_parent="212" selectout="">
+      <Tunnel _id="In1" uid="303" uid_parent="231" outputs="value:303.value" />
+      <Tunnel _id="In2" uid="328" uid_parent="231" outputs="value:328.value" />
+      <Constant _name="◊÷∑˚¥Æ" type="string" uid="406" uid_parent="231" value=" -s -t 0" outputs="value:406.value" />
+      <Node _name="Concatenate Strings" uid="184" uid_parent="231" outputs="concatenated string:184.concatenated string" inputs="string:303.value,string:328.value,string:406.value" />
+      <Call uid="133" uid_parent="231" target="System Exec.vi" inputs="expected output size  (4096):,run minimized? (F):,wait until completion? (T):,error in (no error):,working directory:,standard input:,command line:184.concatenated string" outputs="error out:,return code:,standard error:,standard output:" />
+    </CaseFrame>
+  </Structure>
+</VI>

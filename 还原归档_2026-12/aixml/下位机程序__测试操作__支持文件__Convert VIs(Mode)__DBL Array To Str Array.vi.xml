@@ -1,0 +1,10 @@
+<VI _name="DBL Array To Str Array.vi" description="">
+  <Control _name="DBLArr" type="array{double.Gk}" uid="288" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:288.value" />
+  <Indicator _name="StrArr" type="array{string. }" uid="652" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:635.value" />
+  <Structure _name="For Loop" uid="43" uid_parent="root" count="" maxin="" maxout="">
+    <Control _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="247" uid_parent="43" value="%0.3f" conIdx="2" connection="recommended" outputs="value:247.value" />
+    <Node _name="Format Into String" uid="61" uid_parent="43" outputs="resulting string:61.resulting string" inputs="format string:247.value,input 1:49.value" />
+    <Tunnel _id="In1" uid="49" uid_parent="43" mode="index" inputs="value:288.value" outputs="value:49.value" />
+    <Tunnel _id="Out1" uid="635" uid_parent="43" mode="index" outputs="value:635.value" inputs="value:61.resulting string" />
+  </Structure>
+</VI>

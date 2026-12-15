@@ -1,0 +1,118 @@
+<VI _name="Auto FP Conf.vi" description="">
+  <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="1419" uid_parent="root" value="SELECT * FROM [01 Í¨µÀÎ¬»¤½çÃæ²éÑ¯\5D WHERE [ËùÊôÃæ°å\5D ='%s'BY ´ØÄÚË÷Òý ASC" outputs="value:1419.value" />
+  <Indicator _name="AutoFP Cluster" type="array{cluster{array{cluster{string.»Ìº˛ID,string.À˘ Ù…Ë±∏,string.–≈∫≈√˚≥∆,uint16{AI,DI,AO,DO,SysMath,Other}.Signal Type,path.◊‘∂®“Âøÿº˛¬∑æ∂,string.∞Âø®∫≈(str),string.Õ®µ¿∫≈(str),int32.∞Âø®∫≈,int32.Õ®µ¿∫≈,int32.¥ÿƒ⁄À˜“˝,bool.¡Ì∆“ª¡–,cluster{string.–≈∫≈√˚≥∆:µ˜’˚,string.–≈∫≈√˚≥∆:◊÷ÃÂ◊÷∫≈,string.–≈∫≈√˚≥∆:øÿº˛∏ﬂ∂»,string.–≈∫≈√˚≥∆:øÿº˛øÌ∂»}.Member.Signame,cluster{string.µ•Œª[0]:÷µ,string.µ•Œª[0]:µ˜’˚,string.µ•Œª[0]:◊÷ÃÂ◊÷∫≈,string.µ•Œª[0]:øÿº˛∏ﬂ∂»,string.µ•Œª[0]:øÿº˛øÌ∂»}.Member.Unit[0],cluster{string.µ•Œª[1]:÷µ,string.µ•Œª[1]:µ˜’˚,string.µ•Œª[1]:◊÷ÃÂ◊÷∫≈,string.µ•Œª[1]:øÿº˛∏ﬂ∂»,string.µ•Œª[1]:øÿº˛øÌ∂»}.Member.Unit[1],cluster{string.–≈∫≈÷µ:µ˜’˚,string.–≈∫≈÷µ:◊÷ÃÂ◊÷∫≈,string.–≈∫≈÷µ:æ´∂»,string.–≈∫≈÷µ:∏ﬂ∂»,string.–≈∫≈÷µ:øÌ∂»,string.–≈∫≈÷µ:Ω˚”√}.Member.SigValue}.◊ ‘¥≈‰÷√}.Auto FP Array}.Auto FP}" uid="6208" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:2030.value" />
+  <Call uid="388" uid_parent="root" target="Lv2g Device Type DB buffer.vi" outputs="≤‚ ‘◊ ‘¥:388.≤‚ ‘◊ ‘¥" />
+  <Structure _name="For Loop" uid="608" uid_parent="root" count="" maxin="" maxout="">
+    <Node _name="Format Into String" uid="1379" uid_parent="608" inputs="format string:2270.value,input 1:1236.value" outputs="resulting string:1379.resulting string" />
+    <Tunnel _id="In1" uid="1236" uid_parent="608" mode="index" inputs="value:751.…Ë±∏√˚≥∆" outputs="value:1236.value" />
+    <Tunnel _id="Out1" uid="2174" uid_parent="608" mode="index" outputs="value:2174.value" inputs="value:1379.resulting string" />
+    <Tunnel _id="In2" uid="2270" uid_parent="608" mode="index" inputs="value:1419.value" outputs="value:2270.value" />
+  </Structure>
+  <Node _name="Unbundle By Name" uid="751" uid_parent="root" fields="…Ë±∏√˚≥∆" outputs="…Ë±∏√˚≥∆:751.…Ë±∏√˚≥∆" inputs="input cluster:388.≤‚ ‘◊ ‘¥" />
+  <Structure _name="For Loop" uid="2411" uid_parent="root" count="" maxin="" maxout="">
+    <Constant _name="◊™÷√(F)" type="bool" uid="120" uid_parent="2411" value="true" outputs="value:120.value" />
+    <Constant _name="Acton" type="uint16{&lt;Open&gt;,&lt;Select&gt;,&lt;Update&gt;,&lt;Close&gt;}" uid="130" uid_parent="2411" value="1" outputs="value:130.value" />
+    <Call uid="43" uid_parent="2411" target="Action Database(Dev).vi" inputs="√¸¡Ó”Ôæ‰:2453.value,◊™÷√(F):120.value,?:130.value, ˝æ›ø‚¿‡–Õ:,√‹¬Î:" outputs="À˜“˝ ˝æ›:43.À˜“˝ ˝æ›,error out:" />
+    <Node _name="Empty Array?" uid="249" uid_parent="2411" outputs="empty?:249.empty?" inputs="array:43.À˜“˝ ˝æ›" />
+    <Structure _name="Case Structure" uid="172" uid_parent="2411" selectin="249.empty?">
+      <Tunnel _id="In1" uid="281" uid_parent="172" inputs="value:43.À˜“˝ ˝æ›" />
+      <Tunnel _id="In2" uid="575" uid_parent="172" inputs="value:2453.value" />
+      <CaseFrame selector="False" uid="180" uid_parent="172" selectout="">
+        <Tunnel _id="In1" uid="205" uid_parent="180" />
+        <Tunnel _id="In2" uid="568" uid_parent="180" outputs="value:568.value" />
+        <Tunnel _id="Out1" uid="2043" uid_parent="180" inputs="value:5369.value" />
+        <Tunnel _id="Out2" uid="3593" uid_parent="180" inputs="value:3555.value" />
+        <Constant _name="∏Ò Ω◊÷∑˚¥Æ" type="string" uid="792" uid_parent="180" value="Êý¾Ý¿â±í[01 Device Type\5DÃ»ÓÐ°üº¬¡°%s¡±\0A     Éè±¸µÄÐÅºÅ£¬Çë¼ì²éÊý¾Ý¿âÅäÖÃ£¡   " outputs="value:792.value" />
+        <Constant type="bool" uid="3555" uid_parent="180" value="false" outputs="value:3555.value" />
+        <Constant type="cluster{array{cluster{string.»Ìº˛ID,string.À˘ Ù…Ë±∏,string.–≈∫≈√˚≥∆,uint16{AI,DI,AO,DO,SysMath,Other}.Signal Type,path.◊‘∂®“Âøÿº˛¬∑æ∂,string.∞Âø®∫≈(str),string.Õ®µ¿∫≈(str),int32.∞Âø®∫≈,int32.Õ®µ¿∫≈,int32.¥ÿƒ⁄À˜“˝,bool.¡Ì∆“ª¡–,cluster{string.–≈∫≈√˚≥∆:µ˜’˚,string.–≈∫≈√˚≥∆:◊÷ÃÂ◊÷∫≈,string.–≈∫≈√˚≥∆:øÿº˛∏ﬂ∂»,string.–≈∫≈√˚≥∆:øÿº˛øÌ∂»}.Member.Signame,cluster{string.µ•Œª[0]:÷µ,string.µ•Œª[0]:µ˜’˚,string.µ•Œª[0]:◊÷ÃÂ◊÷∫≈,string.µ•Œª[0]:øÿº˛∏ﬂ∂»,string.µ•Œª[0]:øÿº˛øÌ∂»}.Member.Unit[0],cluster{string.µ•Œª[1]:÷µ,string.µ•Œª[1]:µ˜’˚,string.µ•Œª[1]:◊÷ÃÂ◊÷∫≈,string.µ•Œª[1]:øÿº˛∏ﬂ∂»,string.µ•Œª[1]:øÿº˛øÌ∂»}.Member.Unit[1],cluster{string.–≈∫≈÷µ:µ˜’˚,string.–≈∫≈÷µ:◊÷ÃÂ◊÷∫≈,string.–≈∫≈÷µ:æ´∂»,string.–≈∫≈÷µ:∏ﬂ∂»,string.–≈∫≈÷µ:øÌ∂»,string.–≈∫≈÷µ:Ω˚”√}.Member.SigValue}.◊ ‘¥≈‰÷√}}" uid="5369" uid_parent="180" value="[[]]" outputs="value:5369.value" />
+        <Node _name="One Button Dialog" uid="492" uid_parent="180" inputs="message:667.resulting string" />
+        <Node _name="Format Into String" uid="667" uid_parent="180" inputs="format string:792.value,input 1:568.value" outputs="resulting string:667.resulting string" />
+      </CaseFrame>
+      <CaseFrame selector="True" uid="186" uid_parent="172" selectout="">
+        <Tunnel _id="In1" uid="280" uid_parent="186" outputs="value:280.value" />
+        <Tunnel _id="In2" uid="571" uid_parent="186" />
+        <Tunnel _id="Out1" uid="2047" uid_parent="186" inputs="value:4803.output cluster" />
+        <Tunnel _id="Out2" uid="3597" uid_parent="186" inputs="value:838.value" />
+        <Constant _name="◊ ‘¥≈‰÷√" type="cluster{string.»Ìº˛ID,string.À˘ Ù…Ë±∏,string.–≈∫≈√˚≥∆,uint16{AI,DI,AO,DO,SysMath,Other}.Signal Type,path.◊‘∂®“Âøÿº˛¬∑æ∂,string.∞Âø®∫≈(str),string.Õ®µ¿∫≈(str),int32.∞Âø®∫≈,int32.Õ®µ¿∫≈,int32.¥ÿƒ⁄À˜“˝,bool.¡Ì∆“ª¡–,cluster{string.–≈∫≈√˚≥∆:µ˜’˚,string.–≈∫≈√˚≥∆:◊÷ÃÂ◊÷∫≈,string.–≈∫≈√˚≥∆:øÿº˛∏ﬂ∂»,string.–≈∫≈√˚≥∆:øÿº˛øÌ∂»}.Member.Signame,cluster{string.µ•Œª[0]:÷µ,string.µ•Œª[0]:µ˜’˚,string.µ•Œª[0]:◊÷ÃÂ◊÷∫≈,string.µ•Œª[0]:øÿº˛∏ﬂ∂»,string.µ•Œª[0]:øÿº˛øÌ∂»}.Member.Unit[0],cluster{string.µ•Œª[1]:÷µ,string.µ•Œª[1]:µ˜’˚,string.µ•Œª[1]:◊÷ÃÂ◊÷∫≈,string.µ•Œª[1]:øÿº˛∏ﬂ∂»,string.µ•Œª[1]:øÿº˛øÌ∂»}.Member.Unit[1],cluster{string.–≈∫≈÷µ:µ˜’˚,string.–≈∫≈÷µ:◊÷ÃÂ◊÷∫≈,string.–≈∫≈÷µ:æ´∂»,string.–≈∫≈÷µ:∏ﬂ∂»,string.–≈∫≈÷µ:øÌ∂»,string.–≈∫≈÷µ:Ω˚”√}.Member.SigValue}" uid="2263" uid_parent="186" value="[,,,0,,,,0,0,0,false,[,,,],[,,,,],[,,,,],[,,,,,]]" outputs="value:2263.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="3565" uid_parent="186" value="0" outputs="value:3565.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4458" uid_parent="186" value="0" outputs="value:4458.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4537" uid_parent="186" value="0" outputs="value:4537.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4553" uid_parent="186" value="0" outputs="value:4553.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4612" uid_parent="186" value="0" outputs="value:4612.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4628" uid_parent="186" value="0" outputs="value:4628.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4640" uid_parent="186" value="0" outputs="value:4640.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4653" uid_parent="186" value="0" outputs="value:4653.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4805" uid_parent="186" value="0" outputs="value:4805.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4821" uid_parent="186" value="0" outputs="value:4821.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4833" uid_parent="186" value="0" outputs="value:4833.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4845" uid_parent="186" value="0" outputs="value:4845.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4857" uid_parent="186" value="0" outputs="value:4857.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4871" uid_parent="186" value="0" outputs="value:4871.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4885" uid_parent="186" value="0" outputs="value:4885.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="4897" uid_parent="186" value="0" outputs="value:4897.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="5056" uid_parent="186" value="0" outputs="value:5056.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="5072" uid_parent="186" value="0" outputs="value:5072.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="5084" uid_parent="186" value="0" outputs="value:5084.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="5096" uid_parent="186" value="0" outputs="value:5096.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="5108" uid_parent="186" value="0" outputs="value:5108.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="5120" uid_parent="186" value="0" outputs="value:5120.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="5132" uid_parent="186" value="0" outputs="value:5132.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="5144" uid_parent="186" value="0" outputs="value:5144.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="5156" uid_parent="186" value="0" outputs="value:5156.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="5168" uid_parent="186" value="0" outputs="value:5168.value" />
+        <Constant _name="À˜“˝ (––)" type="int32" uid="507" uid_parent="186" value="0" outputs="value:507.value" />
+        <Constant type="bool" uid="838" uid_parent="186" value="true" outputs="value:838.value" />
+        <Node _name="Index Array" uid="2611" uid_parent="186" dimensions="2" outputs="element:2611.element,element:2611.element27,element:2611.element26,element:2611.element25,element:2611.element24,element:2611.element23,element:2611.element22,element:2611.element21,element:2611.element20,element:2611.element19,element:2611.element18,element:2611.element17,element:2611.element16,element:2611.element15,element:2611.element14,element:2611.element13,element:2611.element12,element:2611.element11,element:2611.element10,element:2611.element9,element:2611.element6,element:2611.element8,element:2611.element7,element:2611.element5,element:2611.element4,element:2611.element3,element:2611.element2" inputs="array:280.value,index (row):3565.value,disabled index (col):,index (row):4458.value,disabled index (col):,index (row):4537.value,disabled index (col):,index (row):4553.value,disabled index (col):,index (row):4612.value,disabled index (col):,index (row):4628.value,disabled index (col):,index (row):4640.value,disabled index (col):,index (row):4653.value,disabled index (col):,index (row):4805.value,disabled index (col):,index (row):4821.value,disabled index (col):,index (row):4833.value,disabled index (col):,index (row):4845.value,disabled index (col):,index (row):4857.value,disabled index (col):,index (row):4871.value,disabled index (col):,index (row):4885.value,disabled index (col):,index (row):4897.value,disabled index (col):,index (row):5056.value,disabled index (col):,index (row):5072.value,disabled index (col):,index (row):5084.value,disabled index (col):,index (row):5096.value,disabled index (col):,index (row):5108.value,disabled index (col):,index (row):5120.value,disabled index (col):,index (row):5132.value,disabled index (col):,index (row):5144.value,disabled index (col):,index (row):5156.value,disabled index (col):,index (row):5168.value,disabled index (col):,index (row):507.value,disabled index (col):" />
+        <Call uid="30" uid_parent="186" target="Obtain User Ctrl Path.vi" inputs="Ctrl Style:2611.element5,Signal Type:852.Signal Type" outputs="User Ctrl Path:30.User Ctrl Path" />
+        <Call uid="1223" uid_parent="186" target="Str YorT Array To Bool Array.vi" inputs="String In:2611.element4" outputs="Bool Array:1223.Bool Array" />
+        <Call uid="852" uid_parent="186" target="Obtain Signal Type Array.vi" outputs="Signal ID Out:852.Signal ID Out,Sgnal ID(Math):852.Sgnal ID(Math),Signal Type:852.Signal Type" inputs="Signal ID In:2611.element" />
+        <Call uid="9988" uid_parent="186" target="Obtain Unit Array.vi" inputs="Unit:2611.element3,Signal Type:852.Signal Type" outputs="Unit[0]:9988.Unit[0],Unit[1]:9988.Unit[1]" />
+        <Call uid="805" uid_parent="186" target="Precision Format String.vi" inputs="æ´∂»:2611.element6,∏Ò Ω◊÷∑˚¥Æ:" outputs="æ´∂».∏Ò ΩªØ◊÷∑˚¥Æ:805.æ´∂».∏Ò ΩªØ◊÷∑˚¥Æ" />
+        <Call uid="1271" uid_parent="186" target="Str Array To I32 Array.vi" inputs="StringArray:2611.element7,∏Ò Ω◊÷∑˚¥Æ:" outputs="I32Array:1271.I32Array" />
+        <Call uid="1598" uid_parent="186" target="Str Array To I32 Array.vi" inputs="StringArray:2611.element2,∏Ò Ω◊÷∑˚¥Æ:" outputs="I32Array:1598.I32Array" />
+        <Call uid="1693" uid_parent="186" target="Obtain Signal Index(Dev).vi" inputs="Signal ID:852.Signal ID Out,Signal ID(Math):852.Sgnal ID(Math),Signal Type:852.Signal Type,Card ID(Signal):1271.I32Array,Channel(Signal):1598.I32Array" outputs="Index:1693.Index" />
+        <Structure _name="For Loop" uid="706" uid_parent="186" count="" maxin="" maxout="">
+          <Node _name="Bundle By Name" uid="9066" uid_parent="706" fields="»Ìº˛ID,À˘ Ù…Ë±∏,–≈∫≈√˚≥∆,Member.Unit[0],Member.Unit[1],Member.SigValue,–≈∫≈√˚≥∆\3Aøÿº˛øÌ∂»,–≈∫≈÷µ\3Aµ˜’˚,µ•Œª[0]\3A◊÷ÃÂ◊÷∫≈,µ•Œª[0]\3Aøÿº˛∏ﬂ∂»,µ•Œª[0]\3Aøÿº˛øÌ∂»,µ•Œª[1]\3Aµ˜’˚,µ•Œª[1]\3A◊÷ÃÂ◊÷∫≈,µ•Œª[1]\3Aøÿº˛∏ﬂ∂»,µ•Œª[1]\3Aøÿº˛øÌ∂»,–≈∫≈÷µ\3Aµ˜’˚,–≈∫≈÷µ\3A◊÷ÃÂ◊÷∫≈,–≈∫≈÷µ\3A∏ﬂ∂»,–≈∫≈÷µ\3AøÌ∂»,–≈∫≈÷µ\3AΩ˚”√,–≈∫≈÷µ\3Aæ´∂»,∞Âø®∫≈(str),Õ®µ¿∫≈(str),◊‘∂®“Âøÿº˛¬∑æ∂,¡Ì∆“ª¡–,µ•Œª[0]\3A÷µ,µ•Œª[1]\3A÷µ,∞Âø®∫≈,Õ®µ¿∫≈,¥ÿƒ⁄À˜“˝," inputs="input cluster:4408.value,»Ìº˛ID:3558.value,À˘ Ù…Ë±∏:2155.value,–≈∫≈√˚≥∆:2182.value,Member.Unit[0]:2212.value,Member.Unit[1]:2241.value,Member.SigValue:2274.value,–≈∫≈√˚≥∆\3Aøÿº˛øÌ∂»:2297.value,–≈∫≈÷µ\3Aµ˜’˚:2332.value,µ•Œª[0]\3A◊÷ÃÂ◊÷∫≈:2354.value,µ•Œª[0]\3Aøÿº˛∏ﬂ∂»:2376.value,µ•Œª[0]\3Aøÿº˛øÌ∂»:2412.value,µ•Œª[1]\3Aµ˜’˚:2441.value,µ•Œª[1]\3A◊÷ÃÂ◊÷∫≈:2468.value,µ•Œª[1]\3Aøÿº˛∏ﬂ∂»:2498.value,µ•Œª[1]\3Aøÿº˛øÌ∂»:2528.value,–≈∫≈÷µ\3Aµ˜’˚:2558.value,–≈∫≈÷µ\3A◊÷ÃÂ◊÷∫≈:2580.value,–≈∫≈÷µ\3A∏ﬂ∂»:2602.value,–≈∫≈÷µ\3AøÌ∂»:2632.value,–≈∫≈÷µ\3AΩ˚”√:2656.value,–≈∫≈÷µ\3Aæ´∂»:3094.value,∞Âø®∫≈(str):2806.value,Õ®µ¿∫≈(str):2858.value,◊‘∂®“Âøÿº˛¬∑æ∂:3072.value,¡Ì∆“ª¡–:3050.value,µ•Œª[0]\3A÷µ:3006.value,µ•Œª[1]\3A÷µ:3028.value,∞Âø®∫≈:3116.value,Õ®µ¿∫≈:3138.value,¥ÿƒ⁄À˜“˝:3160.value,:3524.value" outputs="output cluster:9066.output cluster" />
+          <Tunnel _id="In1" uid="2155" uid_parent="706" mode="index" inputs="value:2611.element27" outputs="value:2155.value" />
+          <Tunnel _id="In2" uid="2182" uid_parent="706" mode="index" inputs="value:2611.element26" outputs="value:2182.value" />
+          <Tunnel _id="In3" uid="2212" uid_parent="706" mode="index" inputs="value:2611.element25" outputs="value:2212.value" />
+          <Tunnel _id="In4" uid="2241" uid_parent="706" mode="index" inputs="value:2611.element24" outputs="value:2241.value" />
+          <Tunnel _id="In5" uid="2274" uid_parent="706" mode="index" inputs="value:2611.element23" outputs="value:2274.value" />
+          <Tunnel _id="In6" uid="2297" uid_parent="706" mode="index" inputs="value:2611.element22" outputs="value:2297.value" />
+          <Tunnel _id="In7" uid="2332" uid_parent="706" mode="index" inputs="value:2611.element21" outputs="value:2332.value" />
+          <Tunnel _id="In8" uid="2354" uid_parent="706" mode="index" inputs="value:2611.element20" outputs="value:2354.value" />
+          <Tunnel _id="In9" uid="2376" uid_parent="706" mode="index" inputs="value:2611.element19" outputs="value:2376.value" />
+          <Tunnel _id="In10" uid="2412" uid_parent="706" mode="index" inputs="value:2611.element18" outputs="value:2412.value" />
+          <Tunnel _id="In11" uid="2441" uid_parent="706" mode="index" inputs="value:2611.element17" outputs="value:2441.value" />
+          <Tunnel _id="In12" uid="2468" uid_parent="706" mode="index" inputs="value:2611.element16" outputs="value:2468.value" />
+          <Tunnel _id="In13" uid="2498" uid_parent="706" mode="index" inputs="value:2611.element15" outputs="value:2498.value" />
+          <Tunnel _id="In14" uid="2528" uid_parent="706" mode="index" inputs="value:2611.element14" outputs="value:2528.value" />
+          <Tunnel _id="In15" uid="2558" uid_parent="706" mode="index" inputs="value:2611.element13" outputs="value:2558.value" />
+          <Tunnel _id="In16" uid="2580" uid_parent="706" mode="index" inputs="value:2611.element12" outputs="value:2580.value" />
+          <Tunnel _id="In17" uid="2602" uid_parent="706" mode="index" inputs="value:2611.element11" outputs="value:2602.value" />
+          <Tunnel _id="In18" uid="2632" uid_parent="706" mode="index" inputs="value:2611.element10" outputs="value:2632.value" />
+          <Tunnel _id="In19" uid="2656" uid_parent="706" mode="index" inputs="value:2611.element9" outputs="value:2656.value" />
+          <Tunnel _id="In20" uid="2806" uid_parent="706" mode="index" inputs="value:2611.element8" outputs="value:2806.value" />
+          <Tunnel _id="In21" uid="2858" uid_parent="706" mode="index" inputs="value:2611.element7" outputs="value:2858.value" />
+          <Tunnel _id="In22" uid="3006" uid_parent="706" mode="index" inputs="value:9988.Unit[0]" outputs="value:3006.value" />
+          <Tunnel _id="In23" uid="3028" uid_parent="706" mode="index" inputs="value:9988.Unit[1]" outputs="value:3028.value" />
+          <Tunnel _id="In24" uid="3050" uid_parent="706" mode="index" inputs="value:1223.Bool Array" outputs="value:3050.value" />
+          <Tunnel _id="In25" uid="3072" uid_parent="706" mode="index" inputs="value:30.User Ctrl Path" outputs="value:3072.value" />
+          <Tunnel _id="In26" uid="3094" uid_parent="706" mode="index" inputs="value:805.æ´∂».∏Ò ΩªØ◊÷∑˚¥Æ" outputs="value:3094.value" />
+          <Tunnel _id="In27" uid="3116" uid_parent="706" mode="index" inputs="value:1271.I32Array" outputs="value:3116.value" />
+          <Tunnel _id="In28" uid="3138" uid_parent="706" mode="index" inputs="value:1598.I32Array" outputs="value:3138.value" />
+          <Tunnel _id="In29" uid="3160" uid_parent="706" mode="index" inputs="value:1693.Index" outputs="value:3160.value" />
+          <Tunnel _id="In30" uid="3558" uid_parent="706" mode="index" inputs="value:2611.element" outputs="value:3558.value" />
+          <Tunnel _id="In31" uid="4408" uid_parent="706" mode="index" inputs="value:2263.value" outputs="value:4408.value" />
+          <Tunnel _id="In32" uid="3524" uid_parent="706" mode="index" inputs="value:852.Signal Type" outputs="value:3524.value" />
+          <Tunnel _id="Out1" uid="2009" uid_parent="706" mode="index" outputs="value:2009.value" inputs="value:9066.output cluster" />
+        </Structure>
+        <Node _name="Bundle" uid="4803" uid_parent="186" outputs="output cluster:4803.output cluster" inputs="element:2009.value" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="2051" uid_parent="172" outputs="value:2051.value" />
+      <Tunnel _id="Out2" uid="3604" uid_parent="172" outputs="value:3604.value" />
+    </Structure>
+    <Tunnel _id="In1" uid="2453" uid_parent="2411" mode="index" inputs="value:2174.value" outputs="value:2453.value" />
+    <Tunnel _id="Out1" uid="2030" uid_parent="2411" mode="index" outputs="value:2030.value" cond="3604.value" inputs="value:2051.value" />
+  </Structure>
+</VI>

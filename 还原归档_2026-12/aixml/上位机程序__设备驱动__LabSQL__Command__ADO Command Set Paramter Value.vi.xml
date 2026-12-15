@@ -1,0 +1,10 @@
+<VI _name="ADO Command Set Paramter Value.vi" description="">
+  <Control _name="ADODB.Parameters" type="ref{ActiveX}" uid="14" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:14.value" />
+  <Indicator _name="ADODB.Parameters" type="ref{ActiveX}" uid="22" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:315.reference out" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="6" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:6.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="11" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:151.error out" />
+  <Control _name="Index" type="int32" uid="89" uid_parent="root" value="0" outputs="value:89.value" />
+  <Control _name="String" type="string" uid="85" uid_parent="root" value="" outputs="value:85.value" />
+  <Node _name="Invoke Node" uid="315" uid_parent="root" target="Item" type="{ActiveX}" inputs="reference:14.value,error in (no error):6.value,Index:89.value" outputs="reference out:315.reference out,error out:315.error out,Item:315.Item" />
+  <Node _name="Property Node" uid="151" uid_parent="root" fields="write+Value" type="{ActiveX}" inputs="reference:315.Item,error in (no error):315.error out,Value:85.value" outputs="error out:151.error out" />
+</VI>

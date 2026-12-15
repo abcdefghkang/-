@@ -1,0 +1,71 @@
+<VI _name="Tables_Action.vi" description="">
+  <Indicator _name="Table ‰≥ˆ" type="ref{LV.Table}{array.2{string}}" uid="1372" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:1800.value" />
+  <Control _name="Action" type="uint16{&lt;Œﬁ&gt;,&lt;≥ı ºªØ&gt;,&lt;À¢–¬±Ì∏Ò&gt;}" uid="1159" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:1159.value" />
+  <Structure _name="While Loop" uid="729" uid_parent="root" count="">
+    <Structure _name="Case Structure" uid="929" uid_parent="729" selectin="1154.value">
+      <Tunnel _id="In1" uid="1004" uid_parent="929" inputs="value:1797.value" />
+      <Tunnel _id="In2" uid="216" uid_parent="929" inputs="value:185.value" />
+      <Tunnel _id="In3" uid="2285" uid_parent="929" inputs="value:2250.value" />
+      <CaseFrame selector="&quot;&lt;Œﬁ&gt;&quot;" uid="782" uid_parent="929" selectout="">
+        <Tunnel _id="In1" uid="840" uid_parent="782" outputs="value:840.value" />
+        <Tunnel _id="Out1" uid="843" uid_parent="782" inputs="value:840.value" />
+        <Tunnel _id="Out2" uid="2765" uid_parent="782" />
+        <Tunnel _id="Out3" uid="2774" uid_parent="782" inputs="value:2777.value" />
+        <Tunnel _id="In2" uid="2777" uid_parent="782" outputs="value:2777.value" />
+        <Tunnel _id="Out4" uid="2780" uid_parent="782" inputs="value:2783.value" />
+        <Tunnel _id="In3" uid="2783" uid_parent="782" outputs="value:2783.value" />
+      </CaseFrame>
+      <CaseFrame selector="&quot;&lt;≥ı ºªØ&gt;&quot;\2C Default" uid="937" uid_parent="929" selectout="">
+        <Tunnel _id="In1" uid="1002" uid_parent="937" />
+        <Tunnel _id="Out1" uid="1014" uid_parent="937" inputs="value:92.Table ‰≥ˆ" />
+        <Tunnel _id="Out2" uid="2046" uid_parent="937" inputs="value:2122.value" />
+        <Tunnel _id="Out3" uid="102" uid_parent="937" inputs="value:92.¡– ◊◊÷∑˚¥Æ" />
+        <Tunnel _id="In2" uid="208" uid_parent="937" />
+        <Tunnel _id="Out4" uid="2216" uid_parent="937" inputs="value:723.ª∫≥ÂÀ˜“˝_I32" />
+        <Tunnel _id="In3" uid="2276" uid_parent="937" />
+        <Constant type="bool" uid="2122" uid_parent="937" value="false" outputs="value:2122.value" />
+        <Control _name="Table ‰»Î" type="ref{LV.Table}{array.2{string}}" uid="940" uid_parent="937" value="" conIdx="0" connection="recommended" outputs="value:940.value" />
+        <Constant _name="Action" type="uint16{Read Buffer,Update Buffer}" uid="363" uid_parent="937" value="0" outputs="value:363.value" />
+        <Call uid="92" uid_parent="937" target="Tables_Init.vi" inputs="Table ‰»Î:940.value,Test Resource(AI):476.?" outputs="Table ‰≥ˆ:92.Table ‰≥ˆ,¡– ◊◊÷∑˚¥Æ:92.¡– ◊◊÷∑˚¥Æ" />
+        <Node _name="Unbundle By Name" uid="723" uid_parent="937" fields="ª∫≥ÂÀ˜“˝_I32" outputs="ª∫≥ÂÀ˜“˝_I32:723.ª∫≥ÂÀ˜“˝_I32" inputs="input cluster:476.?" />
+        <Call uid="476" uid_parent="937" target="Lv2g TestResource(APSC).vi" inputs="Action:363.value" outputs="?:476.?" />
+      </CaseFrame>
+      <CaseFrame selector="&quot;&lt;À¢–¬±Ì∏Ò&gt;&quot;" uid="963" uid_parent="929" selectout="">
+        <Tunnel _id="In1" uid="1003" uid_parent="963" outputs="value:1003.value" />
+        <Tunnel _id="Out1" uid="1015" uid_parent="963" inputs="value:1003.value" />
+        <Tunnel _id="Out2" uid="2050" uid_parent="963" />
+        <Tunnel _id="Out3" uid="114" uid_parent="963" inputs="value:212.value" />
+        <Tunnel _id="In2" uid="212" uid_parent="963" outputs="value:212.value" />
+        <Tunnel _id="Out4" uid="2221" uid_parent="963" inputs="value:2280.value" />
+        <Tunnel _id="In3" uid="2280" uid_parent="963" outputs="value:2280.value" />
+        <Structure _name="For Loop" uid="1071" uid_parent="963" count="1071.value" maxin="" maxout="">
+          <Constant _name="XÀ˜“˝" type="int32" uid="182" uid_parent="1071" value="19" outputs="value:182.value" />
+          <Node _name="Index Array" uid="1046" uid_parent="1071" inputs="array:372.AI Out,index:2427.value" outputs="element:1046.element" />
+          <Node _name="Invoke Node" uid="225" uid_parent="1071" target="Set Cell Value" type="{LV.Table}" inputs="reference:2545.value,X Index:182.value,Y Index:1071.value,Value:80.resulting string" />
+          <Node _name="Format Into String" uid="80" uid_parent="1071" outputs="resulting string:80.resulting string" inputs="input 1:1046.element" />
+          <Call uid="372" uid_parent="1071" target="Fun Global(APSC).vi" outputs="AI Out:372.AI Out,DI Out:,AO Out:,DO Out:,SysMath_Out:" inputs="AI In:,DI In:,AO In:,DO In:,Action:,Sysmath In:" />
+          <Tunnel _id="In1" uid="2427" uid_parent="1071" mode="index" inputs="value:2280.value" outputs="value:2427.value" />
+          <Tunnel _id="In2" uid="2545" uid_parent="1071" mode="index" inputs="value:1003.value" outputs="value:2545.value" />
+        </Structure>
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="1016" uid_parent="929" outputs="value:1016.value" />
+      <Tunnel _id="Out2" uid="2054" uid_parent="929" cond="true" outputs="value:2054.value" />
+      <Tunnel _id="Out3" uid="126" uid_parent="929" outputs="value:126.value" />
+      <Tunnel _id="Out4" uid="2232" uid_parent="929" outputs="value:2232.value" />
+    </Structure>
+    <Tunnel _id="In1" uid="1154" uid_parent="729" inputs="value:1159.value" outputs="value:1154.value" />
+    <ShiftReg uid="996" uid_parent="729">
+      <Left uid="1797" uid_parent="996" outputs="value:1797.value" />
+      <Right uid="1800" uid_parent="996" outputs="value:1800.value" inputs="value:1016.value" />
+    </ShiftReg>
+    <ShiftReg uid="141" uid_parent="729">
+      <Left uid="185" uid_parent="141" outputs="value:185.value" />
+      <Right uid="188" uid_parent="141" inputs="value:126.value" />
+    </ShiftReg>
+    <ShiftReg uid="2243" uid_parent="729">
+      <Left uid="2250" uid_parent="2243" outputs="value:2250.value" />
+      <Right uid="2253" uid_parent="2243" inputs="value:2232.value" />
+    </ShiftReg>
+    <Condition uid="861" uid_parent="729" inputs="value:2054.value" />
+  </Structure>
+</VI>

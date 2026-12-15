@@ -1,0 +1,8 @@
+<VI _name="_StrToULStr.vi" description="">
+  <Constant _name="ÃÊªª»´≤ø£ø(F)" type="bool" uid="46" uid_parent="root" value="true" outputs="value:46.value" />
+  <Constant _name="À—À˜◊÷∑˚¥Æ" type="string" uid="56" uid_parent="root" value="_" outputs="value:56.value" />
+  <Constant _name="ÃÊªª◊÷∑˚¥Æ(&quot;&quot;)" type="string" uid="68" uid_parent="root" value="UL" outputs="value:68.value" />
+  <Control _name="_◊÷∑˚¥Æ" type="string" uid="115" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:115.value" />
+  <Indicator _name="UL◊÷∑˚¥Æ" type="string" uid="126" uid_parent="root" value="" conIdx="4" connection="recommended" inputs="value:77.result string" />
+  <Node _name="Search and Replace String" uid="77" uid_parent="root" inputs="input string:115.value,replace all?:46.value,search string:56.value,replace string:68.value" outputs="result string:77.result string" />
+</VI>

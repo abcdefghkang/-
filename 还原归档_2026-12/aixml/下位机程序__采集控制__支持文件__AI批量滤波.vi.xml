@@ -1,0 +1,9 @@
+<VI _name="AI批量滤波.vi" description="">
+  <Indicator _name="AI¬À≤®∫Û ˝æ›" type="array{double.¬À≤®∫Û ˝æ›}" uid="131" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:55.value" />
+  <Control _name="AIData" type="array.2{double.Waveform}" uid="172" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:172.value" />
+  <Structure _name="For Loop" uid="43" uid_parent="root" count="" maxin="" maxout="">
+    <Call uid="72" uid_parent="43" target="AI¬À≤®.vi" outputs="¬À≤®∫Û ˝æ›:72.¬À≤®∫Û ˝æ›" inputs="AIData:49.value" />
+    <Tunnel _id="In1" uid="49" uid_parent="43" mode="index" inputs="value:172.value" outputs="value:49.value" />
+    <Tunnel _id="Out1" uid="55" uid_parent="43" mode="index" outputs="value:55.value" inputs="value:72.¬À≤®∫Û ˝æ›" />
+  </Structure>
+</VI>

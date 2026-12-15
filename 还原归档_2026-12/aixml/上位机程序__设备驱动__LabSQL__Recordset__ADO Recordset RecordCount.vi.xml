@@ -1,0 +1,8 @@
+<VI _name="ADO Recordset RecordCount.vi" description="">
+  <Control _name="ADODB._Recordset In" type="ref{ActiveX}" uid="14" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:14.value" />
+  <Indicator _name="ADODB._Recordset Out" type="ref{ActiveX}" uid="22" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:141.reference out" />
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="6" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:6.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="11" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:141.error out" />
+  <Indicator _name="RecordCount" type="int32" uid="74" uid_parent="root" value="0" conIdx="2" connection="recommended" inputs="value:141.RecordCount" />
+  <Node _name="Property Node" uid="141" uid_parent="root" fields="read+RecordCount" type="{ActiveX}" outputs="reference out:141.reference out,error out:141.error out,RecordCount:141.RecordCount" inputs="reference:14.value,error in (no error):6.value" />
+</VI>

@@ -1,0 +1,73 @@
+<VI _name="存储状态监控.vi" description="">
+  <Control _name="error in (no error)" type="cluster{bool.status,int32.code,string.source}" uid="2267" uid_parent="root" value="[false,0,]" conIdx="8" connection="recommended" outputs="value:2267.value" />
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" uid="2339" uid_parent="root" value="[false,0,]" conIdx="0" connection="recommended" inputs="value:3981.value" />
+  <Indicator _name="Mainout" type="?TypeDef" uid="3279" uid_parent="root" value="" conIdx="3" connection="recommended" inputs="value:5336.value" />
+  <Control _name="Main in" type="?TypeDef" uid="10342" uid_parent="root" value="" conIdx="11" connection="recommended" outputs="value:10342.value" />
+  <Structure _name="Case Structure" uid="3878" uid_parent="root" selectin="2267.value">
+    <Tunnel _id="In1" uid="5312" uid_parent="3878" inputs="value:10342.value" />
+    <CaseFrame selector="No Error" uid="3892" uid_parent="3878" selectout="3892.value">
+      <Tunnel _id="Out1" uid="3973" uid_parent="3892" inputs="value:3892.value" />
+      <Tunnel _id="In1" uid="5304" uid_parent="3892" outputs="value:5304.value" />
+      <Tunnel _id="Out2" uid="5328" uid_parent="3892" inputs="value:3959.value" />
+      <Node _name="Unbundle By Name" uid="3123" uid_parent="3892" fields="APSCπ©µÁµÁ—π,APSCπ©µÁµÁ¡˜,TDMSæ‰±˙,Event_TDMSæ‰±˙" inputs="input cluster:5304.value" outputs="APSCπ©µÁµÁ—π:3123.APSCπ©µÁµÁ—π,APSCπ©µÁµÁ¡˜:3123.APSCπ©µÁµÁ¡˜,TDMSæ‰±˙:3123.TDMSæ‰±˙,Event_TDMSæ‰±˙:3123.Event_TDMSæ‰±˙" />
+      <Structure _name="Case Structure" uid="9531" uid_parent="3892" selectin="10078.Value">
+        <Tunnel _id="In1" uid="10387" uid_parent="9531" inputs="value:3123.APSCπ©µÁµÁ—π" />
+        <Tunnel _id="In2" uid="10501" uid_parent="9531" inputs="value:3123.TDMSæ‰±˙" />
+        <Tunnel _id="In3" uid="15843" uid_parent="9531" inputs="value:3123.Event_TDMSæ‰±˙" />
+        <Tunnel _id="In4" uid="3851" uid_parent="9531" inputs="value:5304.value" />
+        <CaseFrame selector="False" uid="10053" uid_parent="9531" selectout="">
+          <Tunnel _id="In1" uid="10379" uid_parent="10053" />
+          <Tunnel _id="In2" uid="10493" uid_parent="10053" />
+          <Tunnel _id="In3" uid="15836" uid_parent="10053" />
+          <Tunnel _id="In4" uid="3844" uid_parent="10053" outputs="value:3844.value" />
+          <Tunnel _id="Out1" uid="3951" uid_parent="10053" inputs="value:3844.value" />
+        </CaseFrame>
+        <CaseFrame selector="True" uid="10061" uid_parent="9531" selectout="">
+          <Tunnel _id="In1" uid="10383" uid_parent="10061" outputs="value:10383.value" />
+          <Tunnel _id="In2" uid="10497" uid_parent="10061" outputs="value:10497.value" />
+          <Tunnel _id="In3" uid="15840" uid_parent="10061" outputs="value:15840.value" />
+          <Tunnel _id="In4" uid="3848" uid_parent="10061" outputs="value:3848.value" />
+          <Tunnel _id="Out1" uid="3955" uid_parent="10061" inputs="value:3983.value" />
+          <Constant _name="direction" type="uint16{either,false-true,true-false}" uid="3134" uid_parent="10061" value="1" outputs="value:3134.value" />
+          <Constant _name="initialize" type="bool" uid="3367" uid_parent="10061" value="false" outputs="value:3367.value" />
+          <Call uid="3145" uid_parent="10061" target="NI_PtbyPt.lvlib:Boolean Crossing PtByPt.vi" outputs="crossing:3145.crossing" inputs="initialize:3367.value,direction:3134.value,input:3160.Value" />
+          <Node _name="Property Node" uid="3160" uid_parent="10061" fields="read+Value" type="{LV.Boolean}" inputs="reference:10383.value" outputs="Value:3160.Value" />
+          <Structure _name="Case Structure" uid="10513" uid_parent="10061" selectin="3145.crossing">
+            <Tunnel _id="In1" uid="10560" uid_parent="10513" inputs="value:10497.value" />
+            <Tunnel _id="In2" uid="15825" uid_parent="10513" inputs="value:15840.value" />
+            <Tunnel _id="In3" uid="3833" uid_parent="10513" inputs="value:3848.value" />
+            <CaseFrame selector="False" uid="10521" uid_parent="10513" selectout="">
+              <Tunnel _id="In1" uid="10552" uid_parent="10521" />
+              <Tunnel _id="In2" uid="15818" uid_parent="10521" />
+              <Tunnel _id="In3" uid="3826" uid_parent="10521" outputs="value:3826.value" />
+              <Tunnel _id="Out1" uid="3969" uid_parent="10521" inputs="value:3826.value" />
+            </CaseFrame>
+            <CaseFrame selector="True" uid="10527" uid_parent="10513" selectout="">
+              <Tunnel _id="In1" uid="10556" uid_parent="10527" />
+              <Tunnel _id="In2" uid="15822" uid_parent="10527" />
+              <Tunnel _id="In3" uid="3830" uid_parent="10527" />
+              <Tunnel _id="Out1" uid="3976" uid_parent="10527" />
+            </CaseFrame>
+            <Tunnel _id="Out1" uid="3983" uid_parent="10513" outputs="value:3983.value" />
+          </Structure>
+        </CaseFrame>
+        <Tunnel _id="Out1" uid="3959" uid_parent="9531" outputs="value:3959.value" />
+      </Structure>
+      <Node _name="Property Node" uid="10078" uid_parent="3892" fields="read+Value" type="{LV.Boolean}" outputs="Value:10078.Value" inputs="reference:3123.APSCπ©µÁµÁ¡˜" />
+    </CaseFrame>
+    <CaseFrame selector="Error" uid="3886" uid_parent="3878" selectout="3886.value">
+      <Tunnel _id="Out1" uid="3977" uid_parent="3886" inputs="value:3886.value" />
+      <Tunnel _id="In1" uid="5308" uid_parent="3886" outputs="value:5308.value" />
+      <Tunnel _id="Out2" uid="5332" uid_parent="3886" inputs="value:5308.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="3981" uid_parent="3878" outputs="value:3981.value" />
+    <Tunnel _id="Out2" uid="5336" uid_parent="3878" outputs="value:5336.value" />
+  </Structure>
+  <!-- vi2aixml: front-panel typeDef 'Main in': type TypeDef not mapped -->
+  <!-- vi2aixml: front-panel typeDef 'Mainout': type TypeDef not mapped -->
+  <!-- vi2aixml: diagram node of class sequence (uid 10806) not read -->
+  <!-- vi2aixml: signal 3990 touches an unread terminal -->
+  <!-- vi2aixml: signal 3818 touches an unread terminal -->
+  <!-- vi2aixml: signal 15810 touches an unread terminal -->
+  <!-- vi2aixml: signal 10636 touches an unread terminal -->
+</VI>

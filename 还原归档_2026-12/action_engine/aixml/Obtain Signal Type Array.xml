@@ -1,0 +1,15 @@
+<VI _name="Obtain Signal Type Array.bin" description="">
+  <Control _name="Signal ID In" type="array{string.Signal ID In}" uid="312" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:312.value" />
+  <Indicator _name="Signal ID Out" type="array{string.Signal ID Out}" uid="635" uid_parent="root" value="[]" conIdx="4" connection="recommended" inputs="value:628.value" />
+  <Indicator _name="Signal Type" type="array{uint16{AI,DI,AO,DO,SysMath,Other}.Signal Type}" uid="843" uid_parent="root" value="[]" conIdx="15" connection="recommended" inputs="value:649.value" />
+  <Indicator _name="Sgnal ID(Math)" type="array{string.Signal ID Out}" uid="297" uid_parent="root" value="[]" conIdx="8" connection="recommended" inputs="value:158.value" />
+  <Structure _name="For Loop" uid="103" uid_parent="root" count="" maxin="" maxout="">
+    <Constant _name="y" type="uint16{AI,DI,AO,DO,SysMath,Other}" uid="347" uid_parent="103" value="4" outputs="value:347.value" />
+    <Call uid="43" uid_parent="103" target="Obtain Signal Type.vi" outputs="Signal ID Out:43.Signal ID Out,?:43.?" inputs="Signal ID In:493.value" />
+    <Node _name="Equal?" uid="133" uid_parent="103" inputs="y:347.value,x:43.?" outputs="x = y?:133.x = y?" />
+    <Tunnel _id="In1" uid="493" uid_parent="103" mode="index" inputs="value:312.value" outputs="value:493.value" />
+    <Tunnel _id="Out1" uid="628" uid_parent="103" mode="index" outputs="value:628.value" inputs="value:43.Signal ID Out" />
+    <Tunnel _id="Out2" uid="649" uid_parent="103" mode="index" outputs="value:649.value" inputs="value:43.?" />
+    <Tunnel _id="Out3" uid="158" uid_parent="103" mode="index" outputs="value:158.value" cond="133.x = y?" inputs="value:43.Signal ID Out" />
+  </Structure>
+</VI>

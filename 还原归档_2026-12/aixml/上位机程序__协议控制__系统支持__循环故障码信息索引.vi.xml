@@ -1,0 +1,8 @@
+<VI _name="循环故障码信息索引.vi" description="">
+  <Constant _name="SQL query" type="string" uid="280" uid_parent="root" value="SELECT *FROM [Ñ­»·¹ÊÕÏÂë\5D order by ID;" outputs="value:280.value" />
+  <Indicator _name="AllData" type="array.2{string}" uid="317" uid_parent="root" value="[]" conIdx="2" connection="recommended" inputs="value:189.AllData" />
+  <Call uid="149" uid_parent="root" target="Access Link.vi" outputs="error out:149.error out,AccessData out:149.AccessData out" inputs="error in:,AccessData:" />
+  <Call uid="189" uid_parent="root" target="Access Read ALL.vi" outputs="error out:189.error out,AccessData out:189.AccessData out,AllData:189.AllData" inputs="error in:149.error out,AccessData:267.output cluster" />
+  <Call uid="228" uid_parent="root" target="Access Close.vi" inputs="error in:189.error out,AccessData:189.AccessData out" outputs="error out:,AccessData out:" />
+  <Node _name="Bundle By Name" uid="267" uid_parent="root" fields="SQL query" inputs="input cluster:149.AccessData out,SQL query:280.value" outputs="output cluster:267.output cluster" />
+</VI>

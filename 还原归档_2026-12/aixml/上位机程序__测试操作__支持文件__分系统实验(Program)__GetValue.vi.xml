@@ -1,0 +1,72 @@
+<VI _name="GetValue.vi" description="">
+  <Constant _name=" ˝æ›œ‘ æ" type="ref{LV.Cluster}{cluster{cluster{string.–≈∫≈√˚≥∆,string.–≈∫≈√˚≥∆ 2,string.–≈∫≈√˚≥∆ 3,string.–≈∫≈√˚≥∆ 4,string.–≈∫≈√˚≥∆ 5,string.–≈∫≈√˚≥∆ 6,string.–≈∫≈√˚≥∆ 7,string.–≈∫≈√˚≥∆ 8,string.–≈∫≈√˚≥∆ 9,string.–≈∫≈√˚≥∆ 10,string.–≈∫≈√˚≥∆ 11,string.–≈∫≈√˚≥∆ 12,string.–≈∫≈√˚≥∆ 13,string.–≈∫≈√˚≥∆ 14,string.–≈∫≈√˚≥∆ 15,string.–≈∫≈√˚≥∆ 16}.–≈∫≈√˚≥∆,cluster{string.–≈∫≈√˚≥∆,string.–≈∫≈√˚≥∆ 2,string.–≈∫≈√˚≥∆ 3,string.–≈∫≈√˚≥∆ 4,string.–≈∫≈√˚≥∆ 5,string.–≈∫≈√˚≥∆ 6,string.–≈∫≈√˚≥∆ 7,string.–≈∫≈√˚≥∆ 8,string.–≈∫≈√˚≥∆ 9,string.–≈∫≈√˚≥∆ 10,string.–≈∫≈√˚≥∆ 11,string.–≈∫≈√˚≥∆ 12,string.–≈∫≈√˚≥∆ 13,string.–≈∫≈√˚≥∆ 14,string.–≈∫≈√˚≥∆ 15,string.–≈∫≈√˚≥∆ 16}.–≈∫≈√˚≥∆ 2,cluster{double. ˝÷µ,double. ˝÷µ 2,double. ˝÷µ 3,double. ˝÷µ 4,double. ˝÷µ 5,double. ˝÷µ 6,double. ˝÷µ 7,double. ˝÷µ 8,double. ˝÷µ 9,double. ˝÷µ 10,double. ˝÷µ 11,double. ˝÷µ 12,double. ˝÷µ 13,double. ˝÷µ 14,double. ˝÷µ 15,double. ˝÷µ 16}.–≈∫≈÷µ 2,cluster{double. ˝÷µ,double. ˝÷µ 2,double. ˝÷µ 3,double. ˝÷µ 4,double. ˝÷µ 5,double. ˝÷µ 6,double. ˝÷µ 7,double. ˝÷µ 8,double. ˝÷µ 9,double. ˝÷µ 10,double. ˝÷µ 11,double. ˝÷µ 12,double. ˝÷µ 13,double. ˝÷µ 14,double. ˝÷µ 15,double. ˝÷µ 16}.–≈∫≈÷µ}}" uid="68" uid_parent="root" value="" outputs="value:68.value" />
+  <Control _name=" ˝◊È" type="array{double.÷µ}" uid="517" uid_parent="root" value="[]" conIdx="5" connection="recommended" outputs="value:517.value" />
+  <Control _name="Cluster ‰»Î" type="ref{LV.Cluster}{cluster{cluster{string.–≈∫≈√˚≥∆,string.–≈∫≈√˚≥∆ 2,string.–≈∫≈√˚≥∆ 3,string.–≈∫≈√˚≥∆ 4,string.–≈∫≈√˚≥∆ 5,string.–≈∫≈√˚≥∆ 6,string.–≈∫≈√˚≥∆ 7,string.–≈∫≈√˚≥∆ 8,string.–≈∫≈√˚≥∆ 9,string.–≈∫≈√˚≥∆ 10,string.–≈∫≈√˚≥∆ 11,string.–≈∫≈√˚≥∆ 12,string.–≈∫≈√˚≥∆ 13,string.–≈∫≈√˚≥∆ 14,string.–≈∫≈√˚≥∆ 15,string.–≈∫≈√˚≥∆ 16}.–≈∫≈√˚≥∆,cluster{string.–≈∫≈√˚≥∆,string.–≈∫≈√˚≥∆ 2,string.–≈∫≈√˚≥∆ 3,string.–≈∫≈√˚≥∆ 4,string.–≈∫≈√˚≥∆ 5,string.–≈∫≈√˚≥∆ 6,string.–≈∫≈√˚≥∆ 7,string.–≈∫≈√˚≥∆ 8,string.–≈∫≈√˚≥∆ 9,string.–≈∫≈√˚≥∆ 10,string.–≈∫≈√˚≥∆ 11,string.–≈∫≈√˚≥∆ 12,string.–≈∫≈√˚≥∆ 13,string.–≈∫≈√˚≥∆ 14,string.–≈∫≈√˚≥∆ 15,string.–≈∫≈√˚≥∆ 16}.–≈∫≈√˚≥∆ 2,cluster{double. ˝÷µ,double. ˝÷µ 2,double. ˝÷µ 3,double. ˝÷µ 4,double. ˝÷µ 5,double. ˝÷µ 6,double. ˝÷µ 7,double. ˝÷µ 8,double. ˝÷µ 9,double. ˝÷µ 10,double. ˝÷µ 11,double. ˝÷µ 12,double. ˝÷µ 13,double. ˝÷µ 14,double. ˝÷µ 15,double. ˝÷µ 16}.–≈∫≈÷µ 2,cluster{double. ˝÷µ,double. ˝÷µ 2,double. ˝÷µ 3,double. ˝÷µ 4,double. ˝÷µ 5,double. ˝÷µ 6,double. ˝÷µ 7,double. ˝÷µ 8,double. ˝÷µ 9,double. ˝÷µ 10,double. ˝÷µ 11,double. ˝÷µ 12,double. ˝÷µ 13,double. ˝÷µ 14,double. ˝÷µ 15,double. ˝÷µ 16}.–≈∫≈÷µ}}" uid="586" uid_parent="root" value="" conIdx="0" connection="recommended" outputs="value:586.value" />
+  <Node _name="Property Node" uid="43" uid_parent="root" fields="read+Controls[]" type="{LV.Cluster}" outputs="Controls[]:43.Controls[]" inputs="reference:586.value" />
+  <Structure _name="For Loop" uid="77" uid_parent="root" count="77.value" maxin="" maxout="">
+    <Node _name="Type Cast" uid="129" uid_parent="77" outputs="*(type *) &amp;x:129.*(type *) &amp;x" inputs="x:89.value,type:83.value" />
+    <Node _name="Property Node" uid="140" uid_parent="77" fields="read+Controls[]" type="{LV.Cluster}" outputs="reference out:140.reference out,Controls[]:140.Controls[]" inputs="reference:129.*(type *) &amp;x" />
+    <Structure _name="Case Structure" uid="162" uid_parent="77" selectin="77.value">
+      <Tunnel _id="In1" uid="170" uid_parent="162" inputs="value:140.Controls[]" />
+      <Tunnel _id="In2" uid="182" uid_parent="162" inputs="value:114.value" />
+      <Tunnel _id="In3" uid="188" uid_parent="162" inputs="value:95.value" />
+      <CaseFrame selector="0\2C Default" uid="202" uid_parent="162" selectout="">
+        <Tunnel _id="In1" uid="173" uid_parent="202" outputs="value:173.value" />
+        <Tunnel _id="Out1" uid="179" uid_parent="202" inputs="value:173.value" />
+        <Tunnel _id="In2" uid="185" uid_parent="202" />
+        <Tunnel _id="In3" uid="191" uid_parent="202" />
+        <Tunnel _id="Out2" uid="197" uid_parent="202" />
+      </CaseFrame>
+      <CaseFrame selector="2" uid="211" uid_parent="162" selectout="">
+        <Tunnel _id="In1" uid="174" uid_parent="211" outputs="value:174.value" />
+        <Tunnel _id="Out1" uid="180" uid_parent="211" inputs="value:253.value" />
+        <Tunnel _id="In2" uid="186" uid_parent="211" />
+        <Tunnel _id="In3" uid="192" uid_parent="211" outputs="value:192.value" />
+        <Tunnel _id="Out2" uid="198" uid_parent="211" inputs="value:328.?parmout" />
+        <Constant _name=" ˝÷µ" type="ref{LV.Digital}{double}" uid="220" uid_parent="211" value="" outputs="value:220.value" />
+        <Structure _name="For Loop" uid="229" uid_parent="211" count="" maxin="" maxout="">
+          <Node _name="Type Cast" uid="270" uid_parent="229" inputs="x:241.value,type:235.value" outputs="*(type *) &amp;x:270.*(type *) &amp;x" />
+          <Node _name="Property Node" uid="281" uid_parent="229" fields="write+Value" type="{LV.Digital}" outputs="reference out:281.reference out" inputs="reference:270.*(type *) &amp;x,Value:247.value" />
+          <Tunnel _id="In1" uid="235" uid_parent="229" mode="index" inputs="value:220.value" outputs="value:235.value" />
+          <Tunnel _id="In2" uid="241" uid_parent="229" mode="index" inputs="value:174.value" outputs="value:241.value" />
+          <Tunnel _id="In3" uid="247" uid_parent="229" mode="index" inputs="value:328.first subarray" outputs="value:247.value" />
+          <Tunnel _id="Out1" uid="253" uid_parent="229" mode="index" outputs="value:253.value" inputs="value:281.reference out" />
+        </Structure>
+        <Node _name="Array Size" uid="320" uid_parent="211" inputs="array:174.value" outputs="size(s):320.size(s)" />
+        <Node _name="Split 1D Array" uid="328" uid_parent="211" outputs="?parmout:328.?parmout,first subarray:328.first subarray" inputs="index:320.size(s),array:192.value" />
+      </CaseFrame>
+      <CaseFrame selector="3" uid="363" uid_parent="162" selectout="">
+        <Tunnel _id="In1" uid="175" uid_parent="363" outputs="value:175.value" />
+        <Tunnel _id="Out1" uid="181" uid_parent="363" inputs="value:405.value" />
+        <Tunnel _id="In2" uid="187" uid_parent="363" outputs="value:187.value" />
+        <Tunnel _id="In3" uid="193" uid_parent="363" />
+        <Tunnel _id="Out2" uid="199" uid_parent="363" />
+        <Constant _name=" ˝÷µ" type="ref{LV.Digital}{double}" uid="372" uid_parent="363" value="" outputs="value:372.value" />
+        <Structure _name="For Loop" uid="381" uid_parent="363" count="" maxin="" maxout="">
+          <Node _name="Type Cast" uid="422" uid_parent="381" inputs="x:393.value,type:387.value" outputs="*(type *) &amp;x:422.*(type *) &amp;x" />
+          <Node _name="Property Node" uid="433" uid_parent="381" fields="write+Value" type="{LV.Digital}" outputs="reference out:433.reference out" inputs="reference:422.*(type *) &amp;x,Value:399.value" />
+          <Tunnel _id="In1" uid="387" uid_parent="381" mode="index" inputs="value:372.value" outputs="value:387.value" />
+          <Tunnel _id="In2" uid="393" uid_parent="381" mode="index" inputs="value:175.value" outputs="value:393.value" />
+          <Tunnel _id="In3" uid="399" uid_parent="381" mode="index" inputs="value:187.value" outputs="value:399.value" />
+          <Tunnel _id="Out1" uid="405" uid_parent="381" mode="index" outputs="value:405.value" inputs="value:433.reference out" />
+        </Structure>
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="176" uid_parent="162" outputs="value:176.value" />
+      <Tunnel _id="Out2" uid="194" uid_parent="162" cond="true" outputs="value:194.value" />
+    </Structure>
+    <Tunnel _id="In1" uid="83" uid_parent="77" mode="index" inputs="value:68.value" outputs="value:83.value" />
+    <Tunnel _id="In2" uid="89" uid_parent="77" mode="index" inputs="value:43.Controls[]" outputs="value:89.value" />
+    <Tunnel _id="In3" uid="95" uid_parent="77" inputs="value:517.value" outputs="value:95.value" />
+    <Tunnel _id="Out1" uid="99" uid_parent="77" outputs="value:99.value" inputs="value:176.value" />
+    <Tunnel _id="Out2" uid="103" uid_parent="77" mode="index" outputs="value:103.value" inputs="value:140.reference out" />
+    <ShiftReg uid="110" uid_parent="77">
+      <Left uid="114" uid_parent="110" outputs="value:114.value" />
+      <Right uid="112" uid_parent="110" inputs="value:194.value" />
+    </ShiftReg>
+  </Structure>
+  <Node _name="Close Reference" uid="553" uid_parent="root" inputs="reference:99.value" />
+  <Node _name="Close Reference" uid="564" uid_parent="root" inputs="reference:103.value" />
+  <!-- vi2aixml: constant 68: value of type Refnum.LVObjCtl not decoded -->
+  <!-- vi2aixml: constant 220: value of type Refnum.LVObjCtl not decoded -->
+  <!-- vi2aixml: constant 372: value of type Refnum.LVObjCtl not decoded -->
+</VI>
