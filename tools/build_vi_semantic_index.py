@@ -73,6 +73,12 @@ def main():
     aix = read('aixml_stats.csv')
     unread = read('unread_node_recovery.csv')
     dyn = read('dynamic_vi_targets.csv')
+    descs = read('vi_descriptions.csv')
+    DESC = {}
+    for d in descs:
+        b = d['file']
+        k = b[:-7] if b.endswith('.vi.xml') else (b[:-8] if b.endswith('.ctl.xml') else b[:-4])
+        DESC[k] = d['description']
 
     T = collections.defaultdict(list); C = collections.defaultdict(list)
     CC = collections.defaultdict(list); E = collections.defaultdict(list)
@@ -99,6 +105,7 @@ def main():
         rec = {
           'name': v['name'], 'path': v['path'], 'key': key,
           'role': role(v['name'], v['path'], key, ' '.join(ins + outs)),
+          'description': DESC.get(key, ''),
           'lv_version': v['lv_version'], 'lock': v['lock_state'],
           'callers': v['callers_count'], 'impact': v['impact_score'],
           'inputs': ins, 'outputs': outs,
@@ -128,6 +135,8 @@ def main():
         for r in sorted(groups[g], key=lambda x: x['name']):
             lines += ['### `%s`' % r['name'], '']
             lines += ['- **职责**：%s' % r['role'], '']
+            if r.get('description'):
+                lines += ['- **作者描述**：%s' % r['description'].replace('\n', ' ')[:600], '']
             if r['inputs'] or r['outputs']:
                 lines += ['- **签名**：入 `%s` → 出 `%s`' % (', '.join(r['inputs']) or '—', ', '.join(r['outputs']) or '—'), '']
             lines += ['- **前面板**：%s 个控件（%s）；**框图**：%s 节点 / %s 常量 / %s 结构' % (
