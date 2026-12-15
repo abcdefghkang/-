@@ -1,0 +1,808 @@
+﻿file,bytes,controls,nodes,constants,structures,unread
+上位机程序__429通信__0c064.vi.xml,4435,7,4,9,2,0
+上位机程序__429通信__0c070.vi.xml,2992,5,4,5,1,0
+上位机程序__429通信__429 DataHander.vi.xml,88918,3,107,63,30,0
+上位机程序__429通信__429 DataSender.vi.xml,80765,8,118,83,10,1
+上位机程序__429通信__429 GenNumber.vi.xml,14006,5,31,16,1,0
+上位机程序__429通信__429 ParseASCII.vi.xml,5468,3,17,3,2,0
+上位机程序__429通信__429GV.vi.xml,231,1,0,0,0,0
+上位机程序__429通信__429_88_Main.vi.xml,38193,9,49,44,18,1
+上位机程序__429通信__DateToBoolArray.vi.xml,13402,5,38,21,2,0
+上位机程序__429通信__接收列表列首.ctl.xml,206,0,0,0,0,0
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Add Time Tag.vi.xml,1723,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Close.vi.xml,1297,2,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Enable Timer Mode.vi.xml,1730,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__External Trigger Enable.vi.xml,1742,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Get Card SN.vi.xml,1303,2,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Get Card Type.vi.xml,1730,3,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Inner Trigger Enable.vi.xml,1736,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Num To Send.vi.xml,1713,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Open.vi.xml,1502,3,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Reset Rx FIFO.vi.xml,1517,3,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Reset Tx FIFO.vi.xml,1514,3,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Reset.vi.xml,1294,2,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Rx FIFOSTR.vi.xml,1510,3,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Rx Len.vi.xml,1503,3,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Rx Read.vi.xml,10556,6,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Rx Start.vi.xml,1714,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Delay Time.vi.xml,1721,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Event.vi.xml,1709,3,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Inner Trigger Period.vi.xml,1744,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Int Mask Reg.vi.xml,1322,3,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Label Filter.vi.xml,1946,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Rx Cfg Word.vi.xml,2012,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Trigger Depth.vi.xml,1729,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Trigger Level.vi.xml,1946,5,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Tx Cfg Word.vi.xml,2351,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Set Word Interval.vi.xml,1743,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Start Label Filter.vi.xml,1732,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Trigger Cnt.vi.xml,1718,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Tx FIFOSTR.vi.xml,1510,3,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Tx Len.vi.xml,1503,3,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Tx Start.vi.xml,1713,4,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Tx Write.vi.xml,10558,6,0,0,0,1
+上位机程序__429通信__神州飞航429_88__AEC429_PCI_88S3__VIs__Word Convert En.vi.xml,1315,3,0,0,0,1
+上位机程序__429通信__神州飞航429_88__Demo429_88.vi.xml,6023,9,8,1,3,0
+上位机程序__429通信__神州飞航429_88__Init429_88.vi.xml,4490,4,1,2,2,0
+上位机程序__429通信__神州飞航429_88__Recv429_88.vi.xml,2835,2,2,2,1,0
+上位机程序__429通信__神州飞航429_88__Trans429_88.vi.xml,4360,3,6,5,2,0
+上位机程序__协议控制__RIU总线_MainVI.vi.xml,270473,63,399,331,68,17
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传EVENT数据包(1B)__EVENT数据包(1B)__EVENT数据包(1B) Write.vi.xml,1462,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传EVENT数据包(1B)__EVETN数据包(1B) Data.ctl.xml,213,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传EVENT数据包(1B)__EVETN数据包(1B) Faced.vi.xml,13215,3,17,17,3,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传EVENT数据包(1B)__EVETN数据包(1B) Int.vi.xml,1946,5,3,1,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传EVENT数据包(1B)__EVETN数据包(1B) State.ctl.xml,215,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传HMC码(1B)__HMC码Data.ctl.xml,184,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传HMC码(1B)__HMC码Faced.vi.xml,49007,7,75,43,21,1
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传HMC码(1B)__HMC码Int.vi.xml,3857,5,3,4,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传HMC码(1B)__HMC码State.ctl.xml,186,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传HMC码(1B)__HMC码__HMC码(1B) Write.vi.xml,2134,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传HMC码(1B)__HMC码__数据包标识(1B) Write.vi.xml,2164,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传包头信息(1B)__APSC包头信息(1B)__APSC包头信息(1B)  Read.vi.xml,2174,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传包头信息(1B)__APSC包头信息(1B)__APSC包头信息(1B)  Write.vi.xml,2177,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传包头信息(1B)__包头信息 Data(1B).ctl.xml,225,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传包头信息(1B)__包头信息 Faced(1B).vi.xml,9189,3,9,4,2,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传包头信息(1B)__包头信息 Init(1B).vi.xml,2912,5,3,1,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传包头信息(1B)__包头信息 State(1B).ctl.xml,229,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传循环故障码(1B)__循环故障码(1B) Data.ctl.xml,219,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传循环故障码(1B)__循环故障码(1B) Faced.vi.xml,12878,3,14,14,3,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传循环故障码(1B)__循环故障码(1B) Int.vi.xml,2257,5,3,1,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传循环故障码(1B)__循环故障码(1B) State.ctl.xml,221,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传循环故障码(1B)__循环故障码__循环故障码(1B) Write.vi.xml,1525,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传故障字(1B)__APSC故障字(1B)__APSC故障字(1B) Read.vi.xml,1617,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传故障字(1B)__APSC故障字(1B)__APSC故障字(1B) Write.vi.xml,1624,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传故障字(1B)__APSC故障字(1B)__故障字标题名称 Read.vi.xml,1675,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传故障字(1B)__故障字Data(1B).ctl.xml,208,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传故障字(1B)__故障字Faced(1B).vi.xml,15492,3,21,4,4,1
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传故障字(1B)__故障字Init(1B).vi.xml,3247,5,3,2,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传故障字(1B)__故障字State(1B).ctl.xml,208,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传模拟量(1B)__APSC模拟量(1B)__APSC模拟量 Read.vi.xml,1467,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传模拟量(1B)__APSC模拟量(1B)__APSC模拟量 Write.vi.xml,1474,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传模拟量(1B)__模拟量Data(1B).ctl.xml,201,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传模拟量(1B)__模拟量Faced(1B).vi.xml,11878,3,13,4,3,1
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传模拟量(1B)__模拟量Init(1B).vi.xml,2053,5,3,1,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传模拟量(1B)__模拟量State(1B).ctl.xml,203,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传状态字(1B)__APSC状态字(1B)__APSC状态字(1B) Read.vi.xml,1616,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传状态字(1B)__APSC状态字(1B)__APSC状态字(1B) Write.vi.xml,1621,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传状态字(1B)__状态字Data(1B).ctl.xml,206,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传状态字(1B)__状态字Faced(1B).vi.xml,13042,3,15,4,3,1
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传状态字(1B)__状态字Init(1B).vi.xml,3007,5,3,2,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传状态字(1B)__状态字State(1B).ctl.xml,208,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传状态字(1B)__状态字标题名称写入.vi.xml,1658,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC上传(1B)__APSC上传状态字(1B)__状态字标题名称读取.vi.xml,1676,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__APSC有效字1__APSC有效字1 Read.vi.xml,1908,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__APSC有效字1__APSC有效字1 Write.vi.xml,1915,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字1 Data(1B).ctl.xml,207,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字1 Faced(1B).vi.xml,14754,4,28,8,3,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字1 Init(1B).vi.xml,3479,5,4,3,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字1 State(1B).ctl.xml,209,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字1 unInit(1B).vi.xml,1041,2,2,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字信号名称__APSC有效字1信号名称read.vi.xml,1934,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字信号名称__APSC有效字1信号名称write.vi.xml,1939,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字值__有效字值 Read.vi.xml,1940,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字值__有效字值 Write.vi.xml,1948,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字1(1B)__有效字触发__有效字触发 Read.vi.xml,1951,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__APSC有效字2__APSC有效字2 Read.vi.xml,1950,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__APSC有效字2__APSC有效字2 Write.vi.xml,1949,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2 Data(1B).ctl.xml,211,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2 Faced(1B).vi.xml,13455,4,24,6,3,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2 Init(1B).vi.xml,3510,5,4,3,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2 State(1B).ctl.xml,213,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2 uInit(1B).vi.xml,1059,2,2,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2信号名称__APSC有效字2信号名称read.vi.xml,1960,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2信号名称__APSC有效字2信号名称write.vi.xml,1965,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2值__有效字2值  Read.vi.xml,1991,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2值__有效字2值  Write.vi.xml,1988,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC有效字2(1B)__有效字2触发__有效字2触发 Read.vi.xml,1985,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量 Data(1B).ctl.xml,210,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量 Faced(1B).vi.xml,15043,4,29,10,3,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量 Init(1B).vi.xml,2953,5,4,2,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量 State(1B).ctl.xml,212,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量 uInit(1B).vi.xml,1021,2,2,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量信号名称__APSC模拟量信号名称read.vi.xml,1913,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量信号名称__APSC模拟量信号名称write.vi.xml,1918,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量值__APSC模拟量 Read.vi.xml,1894,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量值__APSC模拟量 Write.vi.xml,1909,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量偏移__APSC模拟量偏移 Read.vi.xml,1914,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量偏移__APSC模拟量偏移 Write.vi.xml,1929,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC模拟量(1B)__APSC模拟量触发__APSC模拟量触发 Read.vi.xml,1926,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__APS命令字偏移__APS命令字偏移 Read.vi.xml,2374,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__APS命令字偏移__APS命令字偏移 Write.vi.xml,2373,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令字 Data.ctl.xml,199,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令字 Faced.vi.xml,19585,4,42,10,4,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令字 Init.vi.xml,5065,5,5,3,1,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令字 State.ctl.xml,201,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令字 uInit.vi.xml,1230,2,2,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令字值(1B)__命令字值(1B) Read.vi.xml,2234,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令字值(1B)__命令字值(1B) Write.vi.xml,2275,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令字触发(1B)__命令字触发 Read.vi.xml,2353,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC运行命令字(1B)__命令码更新(1B)__命令码更新 Read.vi.xml,2380,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字  State(1B).ctl.xml,226,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字 Data(1B).ctl.xml,223,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字 Faced(1B).vi.xml,13662,4,24,6,3,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字 Init(1B).vi.xml,3383,5,4,2,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字 uInit(1B).vi.xml,1114,2,2,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字信号名称__通讯故障字信号名称写入.vi.xml,2001,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字信号名称__通讯故障字信号名称读取.vi.xml,1999,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字值__通讯故障字值 Read.vi.xml,1988,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字值__通讯故障字值 Write.vi.xml,1988,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字偏移__通讯故障字偏移 Read.vi.xml,2071,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字偏移__通讯故障字偏移 Write.vi.xml,2050,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC通讯故障字(1B)__通讯故障字触发__通讯故障字触发 Read.vi.xml,2055,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字  Init(1B).vi.xml,3592,5,4,3,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字  uInit(1B).vi.xml,754,2,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字 Data(1B).ctl.xml,223,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字 Faced(1B).vi.xml,13612,4,24,6,3,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字 State(1B).ctl.xml,225,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字信号名称__飞机状态字信号名称read.vi.xml,1998,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字信号名称__飞机状态字信号名称write.vi.xml,2003,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字值__飞机状态字值 Read.vi.xml,1987,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字值__飞机状态字值 Write.vi.xml,1988,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字偏移__飞机状态字偏移 Read.vi.xml,2071,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字偏移__飞机状态字偏移 Write.vi.xml,2053,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APSC飞机状态字(1B)__飞机状态字触发__飞机状态字触发 Read.vi.xml,2055,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__APS运行命令字.vi.xml,4042,1,7,7,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__RIU4B发送报文(1B)__RIU4B发送  Data(1B).ctl.xml,210,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__RIU4B发送报文(1B)__RIU4B发送  Faced(1B).vi.xml,9473,4,11,4,2,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__RIU4B发送报文(1B)__RIU4B发送 Init(1B).vi.xml,6277,5,5,9,1,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__RIU4B发送报文(1B)__RIU4B发送 State(1B).ctl.xml,213,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__RIU4B发送报文(1B)__RIU4B发送报文(1B)__RIU4B发送报文(1B) Read.vi.xml,1677,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__RIU4B发送报文(1B)__RIU4B发送报文(1B)__RIU4B发送报文(1B) Write.vi.xml,1675,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__RIU4B发送报文(1B)__有效字 Write__有效字值 Read.vi.xml,1702,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__RIU4B发送报文(1B)__有效字 Write__有效字值 Write.vi.xml,1711,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__信号偏移.vi.xml,5253,1,14,10,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__发送值.vi.xml,55714,3,111,29,16,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__WriteLRUData.ctl.xml,217,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__WriteLRUFaced.vi.xml,15926,4,28,8,2,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__WriteLRUInit.vi.xml,5312,5,5,3,1,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__WriteLRUState.ctl.xml,219,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__设置APSLRU值__设置APSLRU值 Read.vi.xml,2341,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__设置APSLRU值__设置APSLRU值 Write.vi.xml,2379,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__设置APSLRU命令字偏移__设置APSLRU命令字偏移 Read.vi.xml,2524,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__设置APSLRU命令字偏移__设置APSLRU命令字偏移 Write.vi.xml,2500,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__设置LRU命令字触发__设置LRU命令字触发 Read.vi.xml,2504,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__设置APS系统及关键LRU__设置LRU命令码更新__设置LRU命令码 Read.vi.xml,2516,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__LRU命令码更新__LRU命令码 Read.vi.xml,2442,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__ReadLRUData.ctl.xml,215,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__ReadLRUFaced.vi.xml,15818,4,28,8,2,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__ReadLRUInit.vi.xml,5229,5,5,3,1,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__ReadLRUState.ctl.xml,217,0,0,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__ReadLRUuInit.vi.xml,1310,2,2,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__读取APSLRU值__读取APSLRU值 Read.vi.xml,2313,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__读取APSLRU值__读取APSLRU值 Write.vi.xml,2347,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__读取APSLRU命令字偏移__读取APSLRU命令字偏移 Read.vi.xml,2491,3,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__读取APSLRU命令字偏移__读取APSLRU命令字偏移 Write.vi.xml,2469,4,1,0,0,0
+上位机程序__协议控制__XControl__APSC(1B)__APSC控制(1B)__读取APS系统及关键LRU__读取LRU命令字触发__读取LRU命令字触发 Read.vi.xml,2471,3,1,0,0,0
+上位机程序__协议控制__协议接收__支持文件__Com_Operate.vi.xml,8739,4,12,8,6,0
+上位机程序__协议控制__协议接收__支持文件__DIO_Operate.vi.xml,46,0,0,0,0,0
+上位机程序__协议控制__协议接收__支持文件__ParityResult.vi.xml,3205,1,13,0,0,0
+上位机程序__协议控制__协议解析__01_ReceiveDataSolve.vi.xml,74191,3,75,57,16,0
+上位机程序__协议控制__协议解析__02_SendDataSolve.vi.xml,21396,2,42,34,5,0
+上位机程序__协议控制__协议解析__03_ReadConfige.vi.xml,58007,1,125,81,5,1
+上位机程序__协议控制__协议解析__4B EVENT Buffer.vi.xml,4551,3,2,2,4,0
+上位机程序__协议控制__协议解析__4C EVENT Buffer.vi.xml,4551,3,2,2,4,0
+上位机程序__协议控制__协议解析__软件版本解析.vi.xml,9063,2,28,14,3,0
+上位机程序__协议控制__测试操作__HexToNormalString.vi.xml,2379,1,7,3,1,0
+上位机程序__协议控制__测试操作__NormalToHexString.vi.xml,2612,1,9,3,1,0
+上位机程序__协议控制__测试操作__ReadUDPConfig.vi.xml,3089,0,9,4,1,0
+上位机程序__协议控制__测试操作__SubVI__01_Obtain Date And Time.vi.xml,4584,0,13,13,0,0
+上位机程序__协议控制__测试操作__SubVI__02_Send Msg Pack.vi.xml,61157,6,76,10,17,0
+上位机程序__协议控制__测试操作__SubVI__子VI配置路径(子VI).vi.xml,4705,5,4,0,4,0
+上位机程序__协议控制__测试操作__SubVI__搜索信号索引 (子VI).vi.xml,2205,3,3,1,1,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__01_APSC Receive 4B.vi.xml,22648,2,28,22,8,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__02_APSC Receive 4C.vi.xml,25394,2,31,24,9,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__03_APSC Send 4B.vi.xml,18216,3,17,7,6,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__04_APSC Send 4C.vi.xml,18290,3,17,7,6,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__05_QueueCommand.vi.xml,3358,1,8,0,0,1
+上位机程序__协议控制__测试操作__SubVI__支持文件__06_DataDisplay.vi.xml,2159,4,3,1,0,1
+上位机程序__协议控制__测试操作__SubVI__支持文件__07_ReadData.vi.xml,598,2,0,0,0,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__08_DataUpdate.vi.xml,36175,6,44,10,5,2
+上位机程序__协议控制__测试操作__SubVI__支持文件__09_APSC_Send_4B.vi.xml,429,1,0,0,0,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__10_Init.vi.xml,34627,3,55,46,7,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__10_InitDO.vi.xml,3980,1,2,9,2,1
+上位机程序__协议控制__测试操作__SubVI__支持文件__11_Count.vi.xml,1148,1,4,0,0,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__12_4BMessageSend.vi.xml,3794,2,12,0,1,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__13_APSC参数应用.vi.xml,853,2,0,0,0,1
+上位机程序__协议控制__测试操作__SubVI__支持文件__14_丢失帧计数.vi.xml,7987,3,6,5,3,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__15_4B报文发送.vi.xml,24346,2,54,14,9,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__15_通讯状态监控.vi.xml,3796,2,4,3,4,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__422Rec(4B).vi.xml,45,0,0,0,0,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__422Receive(全)000.vi.xml,23359,4,25,32,10,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__422ReceiveALL.vi.xml,24896,4,30,38,9,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__H转字符.vi.xml,3841,1,6,5,3,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__TMDS存储__01_Create TDMS file.vi.xml,19361,1,37,26,6,2
+上位机程序__协议控制__测试操作__SubVI__支持文件__TMDS存储__02_SaveData.vi.xml,52953,1,84,32,20,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__TMDS存储__03_RecCommandValue.vi.xml,10014,2,17,18,4,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__TMDS存储__04_SendCommandValue.vi.xml,7985,2,15,15,3,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__TMDS存储__05_QuitSaveData.vi.xml,1795,1,4,0,0,1
+上位机程序__协议控制__测试操作__SubVI__支持文件__TMDS存储__06_SaveEventData.vi.xml,7333,1,12,7,4,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__TMDS存储__07_校验计算.vi.xml,3594,1,9,4,2,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__动态事件管理.vi.xml,7284,1,18,0,0,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__周期消息控制.vi.xml,1234,1,1,1,0,3
+上位机程序__协议控制__测试操作__SubVI__支持文件__字符转H字符.vi.xml,6476,1,20,8,3,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__网络协议解析.vi.xml,1939,3,0,0,1,2
+上位机程序__协议控制__测试操作__SubVI__支持文件__网络控制.vi.xml,7228,1,6,5,4,0
+上位机程序__协议控制__测试操作__SubVI__支持文件__队列句柄管理.vi.xml,17217,0,34,26,2,0
+上位机程序__协议控制__测试操作__SubVI__更新时间 (子VI).vi.xml,25373,2,61,53,5,0
+上位机程序__协议控制__测试操作__SubVI__解析数据并连接发送(子VI).vi.xml,4359,1,7,6,1,0
+上位机程序__协议控制__测试操作__SubVI__资源配置路径(子VI).vi.xml,5495,5,5,1,3,0
+上位机程序__协议控制__测试操作__创建菜单.vi.xml,2793,1,5,7,0,0
+上位机程序__协议控制__系统支持__APSC参数曲线buffer.vi.xml,7175,5,4,3,5,0
+上位机程序__协议控制__系统支持__Access__Access Close.vi.xml,2468,2,1,0,1,0
+上位机程序__协议控制__系统支持__Access__Access Link.vi.xml,8175,2,18,7,2,0
+上位机程序__协议控制__系统支持__Access__Access Read ALL.vi.xml,3851,2,2,1,1,0
+上位机程序__协议控制__系统支持__Access__Access Read.vi.xml,4077,2,5,1,1,0
+上位机程序__协议控制__系统支持__Access__Access Write CMD.vi.xml,3017,2,1,0,1,0
+上位机程序__协议控制__系统支持__Access__Access Write.vi.xml,3260,2,1,0,1,0
+上位机程序__协议控制__系统支持__Control__AccessConfig.ctl.xml,179,0,0,0,0,0
+上位机程序__协议控制__系统支持__Control__MainCtl.ctl.xml,243,0,0,0,0,0
+上位机程序__协议控制__系统支持__EVENT数据包信息索引.vi.xml,1114,0,1,1,0,0
+上位机程序__协议控制__系统支持__Globle.vi.xml,3886,4,0,0,0,0
+上位机程序__协议控制__系统支持__HMC码信号名称索引.vi.xml,3920,0,8,8,0,0
+上位机程序__协议控制__系统支持__R协议重排.vi.xml,2870,2,6,3,2,0
+上位机程序__协议控制__系统支持__TDK GENH-40-19-1P200__28V程控电源__Ctrl_程控电源GEN40-19_保护参数设置.ctl.xml,220,0,0,0,0,0
+上位机程序__协议控制__系统支持__TDK GENH-40-19-1P200__28V程控电源__Ctrl_程控电源GEN40-19_初始化设置.ctl.xml,223,0,0,0,0,0
+上位机程序__协议控制__系统支持__TDK GENH-40-19-1P200__28V程控电源__Ctrl_程控电源GEN40-19_操作.ctl.xml,221,0,0,0,0,0
+上位机程序__协议控制__系统支持__TDK GENH-40-19-1P200__28V程控电源__Ctrl_程控电源GEN40-19_电压电流设置.ctl.xml,228,0,0,0,0,0
+上位机程序__协议控制__系统支持__TDK GENH-40-19-1P200__28V程控电源__Ctrl_程控电源GEN40-19_读取电压电流.ctl.xml,229,0,0,0,0,0
+上位机程序__协议控制__系统支持__TDK GENH-40-19-1P200__28V程控电源__VI_28V程控电源控制_1.vi.xml,19772,5,14,13,3,0
+上位机程序__协议控制__系统支持__TDK GENH-40-19-1P200__28V程控电源__初始化电源.vi.xml,2474,2,1,5,1,0
+上位机程序__协议控制__系统支持__TDK GENH-40-19-1P200__28V程控电源__设置电压电流.vi.xml,2369,4,0,3,0,0
+上位机程序__协议控制__系统支持__TDK GENH-40-19-1P200__28V程控电源__读取电压电流.vi.xml,2182,2,1,2,0,0
+上位机程序__协议控制__系统支持__Transfer.vi.xml,3450,2,9,3,1,0
+上位机程序__协议控制__系统支持__Word_LabVIEW.vi.xml,14838,1,16,22,3,1
+上位机程序__协议控制__系统支持__csv文件操作.vi.xml,11193,3,13,11,4,0
+上位机程序__协议控制__系统支持__二维数组排序.vi.xml,3085,1,7,3,3,0
+上位机程序__协议控制__系统支持__信号名称索引.vi.xml,4830,1,10,10,0,0
+上位机程序__协议控制__系统支持__循环故障码信息索引.vi.xml,1119,0,1,1,0,0
+上位机程序__协议控制__系统支持__循环故障码操作.vi.xml,7903,3,18,7,4,0
+上位机程序__协议控制__系统支持__数据包分类.vi.xml,5249,3,7,7,3,0
+上位机程序__协议控制__系统支持__更新时间.vi.xml,1147,1,1,0,0,1
+上位机程序__协议控制__系统支持__模拟量信号名称索引.vi.xml,4955,1,10,11,0,0
+上位机程序__协议控制__系统支持__电机实时数据_LV2.vi.xml,4260,3,0,2,3,0
+上位机程序__协议控制__系统支持__电机起动状态_LV2.vi.xml,4404,3,0,2,3,0
+上位机程序__协议控制__系统支持__系统命令信号名称索引.vi.xml,4117,1,9,10,0,0
+上位机程序__协议控制__系统支持__起动电机串口_LV2.vi.xml,9985,3,7,9,4,0
+上位机程序__协议控制__系统支持__起动电机启停控制.vi.xml,5884,3,4,14,4,0
+上位机程序__协议控制__系统支持__起动电机数据存储.vi.xml,2222,2,4,2,1,0
+上位机程序__协议控制__系统支持__起动电机数据解析.vi.xml,5001,1,15,9,0,0
+上位机程序__提示判断 (子VI).vi.xml,6211,4,23,4,4,0
+上位机程序__测试操作__产品参数曲线.vi.xml,61341,8,87,78,23,1
+上位机程序__测试操作__产品参数监控.vi.xml,59500,9,52,52,13,5
+上位机程序__测试操作__光盾模块__CRC(16).vi.xml,4199,1,9,5,3,0
+上位机程序__测试操作__光盾模块__char to hex.vi.xml,6464,1,20,8,3,0
+上位机程序__测试操作__光盾模块__光盾控制组包.vi.xml,2618,3,5,4,0,0
+上位机程序__测试操作__支持文件__AI Debug(Program)__Tables_Action.vi.xml,6266,2,4,3,3,0
+上位机程序__测试操作__支持文件__AI Debug(Program)__Tables_Init.vi.xml,13057,2,22,16,2,0
+上位机程序__测试操作__支持文件__AI Debug(Program)__VI_Init_AIDebug.vi.xml,4598,2,9,2,1,0
+上位机程序__测试操作__支持文件__Action(Mode)__Action States.ctl.xml,176,0,0,0,0,0
+上位机程序__测试操作__支持文件__Action(Mode)__Action(Demo).vi.xml,1774,0,1,2,3,0
+上位机程序__测试操作__支持文件__Action(Mode)__Action(Mode).vi.xml,1747,1,1,1,3,0
+上位机程序__测试操作__支持文件__All Signal__AI Member.Unit Init.vi.xml,10990,2,16,14,4,0
+上位机程序__测试操作__支持文件__All Signal__AI Member.Val Init.vi.xml,12378,2,18,15,4,0
+上位机程序__测试操作__支持文件__All Signal__AO Member.Unit[0] Init.vi.xml,11417,2,17,15,4,0
+上位机程序__测试操作__支持文件__All Signal__AO Member.Val Init.vi.xml,10108,2,16,14,3,0
+上位机程序__测试操作__支持文件__All Signal__Auto FP Conf.vi.xml,21988,0,8,35,4,0
+上位机程序__测试操作__支持文件__All Signal__AutoFP.ctl.xml,186,0,0,0,0,0
+上位机程序__测试操作__支持文件__All Signal__Cluster Elements Disabled.vi.xml,2740,2,3,3,2,0
+上位机程序__测试操作__支持文件__All Signal__Cluster Elements Init.vi.xml,4462,4,8,2,2,0
+上位机程序__测试操作__支持文件__All Signal__DI Member.Val Init.vi.xml,8024,4,15,9,2,0
+上位机程序__测试操作__支持文件__All Signal__DO Member.Unit[0] Init.vi.xml,11370,2,17,15,4,0
+上位机程序__测试操作__支持文件__All Signal__DO Member.Unit[1] Init.vi.xml,11370,2,17,15,4,0
+上位机程序__测试操作__支持文件__All Signal__DO Member.Val Init.vi.xml,10615,2,16,16,3,0
+上位机程序__测试操作__支持文件__All Signal__Device Type Cluster.ctl.xml,187,0,0,0,0,0
+上位机程序__测试操作__支持文件__All Signal__Diagram(Mode).vi.xml,15386,0,3,7,3,2
+上位机程序__测试操作__支持文件__All Signal__Get Father Cluster Handle.vi.xml,15883,3,12,11,9,0
+上位机程序__测试操作__支持文件__All Signal__Lv2g Device Type DB buffer.vi.xml,5493,0,4,6,3,0
+上位机程序__测试操作__支持文件__All Signal__Main(FrontPanel).vi.xml,22078,0,33,20,8,0
+上位机程序__测试操作__支持文件__All Signal__Member.Name Init.vi.xml,11283,3,16,14,4,0
+上位机程序__测试操作__支持文件__All Signal__New Sub Cluster.vi.xml,21960,6,34,19,4,0
+上位机程序__测试操作__支持文件__All Signal__New Tab.vi.xml,18320,3,30,9,9,0
+上位机程序__测试操作__支持文件__All Signal__New VI.vi.xml,12922,3,26,10,3,0
+上位机程序__测试操作__支持文件__All Signal__Obtain Ctrl Refnum & Index.vi.xml,57277,1,50,67,7,0
+上位机程序__测试操作__支持文件__All Signal__Obtain Tab Config.vi.xml,4458,0,2,9,1,0
+上位机程序__测试操作__支持文件__All Signal__Obtain Unit Array.vi.xml,1464,2,0,0,1,0
+上位机程序__测试操作__支持文件__All Signal__Obtain Unit.vi.xml,2017,2,1,1,1,0
+上位机程序__测试操作__支持文件__All Signal__Obtain User Ctrl Path.vi.xml,5556,2,4,9,3,0
+上位机程序__测试操作__支持文件__All Signal__Tag.vi.xml,23428,2,7,2,10,0
+上位机程序__测试操作__支持文件__All Signal__UsrDefCtr_Cluster(AI).ctl.xml,180,0,0,0,0,0
+上位机程序__测试操作__支持文件__All Signal__UsrDefCtr_Cluster(AO).ctl.xml,184,0,0,0,0,0
+上位机程序__测试操作__支持文件__All Signal__UsrDefCtr_Cluster(DI).ctl.xml,184,0,0,0,0,0
+上位机程序__测试操作__支持文件__All Signal__UsrDefCtr_Cluster(DO).ctl.xml,201,0,0,0,0,0
+上位机程序__测试操作__支持文件__All Signal__UsrDefCtr_Cluster(Father).ctl.xml,199,0,0,0,0,0
+上位机程序__测试操作__支持文件__All Signal__UsrDefCtr_Cluster(SysMath).ctl.xml,191,0,0,0,0,0
+上位机程序__测试操作__支持文件__All Signal__UsrDefCtr_Enum(Signal Type).ctl.xml,194,0,0,0,0,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate CSV File(AI).vi.xml,38858,1,93,37,2,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate CSV File(AO).vi.xml,18250,1,37,18,1,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate CSV File(DI).vi.xml,4902,1,9,4,1,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate CSV File(DO).vi.xml,5092,1,9,4,1,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate Order Num(AI).vi.xml,3326,1,6,2,3,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate Order Num(AO).vi.xml,1776,1,2,1,2,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate Order Num(DI).vi.xml,1776,1,2,1,2,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate Order Num(DO).vi.xml,1776,1,2,1,2,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate SigID(AI).vi.xml,2149,1,2,2,2,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate SigID(AO).vi.xml,2149,1,2,2,2,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate SigID(DI).vi.xml,2149,1,2,2,2,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Generate SigID(DO).vi.xml,2149,1,2,2,2,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Obtain Board Resource(AI).vi.xml,2368,2,2,2,2,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Obtain Board Resource(AO).vi.xml,2368,2,2,2,2,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Obtain Board Resource(DI).vi.xml,2368,2,2,2,2,0
+上位机程序__测试操作__支持文件__CSV文件生成器(APSC)__Obtain Board Resource(DO).vi.xml,2368,2,2,2,2,0
+上位机程序__测试操作__支持文件__CTL(Program)__Bool[01].ctl.xml,218,0,0,0,0,0
+上位机程序__测试操作__支持文件__CTL(Program)__Bool[02].ctl.xml,204,0,0,0,0,0
+上位机程序__测试操作__支持文件__CTL(Program)__数据库段名.ctl.xml,182,0,0,0,0,0
+上位机程序__测试操作__支持文件__CTL(Program)__系统子面板.ctl.xml,192,0,0,0,0,0
+上位机程序__测试操作__支持文件__CTL(Program)__队列1状态.ctl.xml,180,0,0,0,0,0
+上位机程序__测试操作__支持文件__CTL(Program)__队列2状态.ctl.xml,180,0,0,0,0,0
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__DBL Array To Str Array.vi.xml,1044,2,1,0,1,0
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Precision Format String.vi.xml,1204,2,1,0,1,0
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To DBL Array.vi.xml,2699,2,3,2,2,0
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To I32 Array.vi.xml,2660,2,3,2,2,0
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To U32 Array.vi.xml,2662,2,3,2,2,0
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To U8 Array.vi.xml,2654,2,3,2,2,0
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To DBL.vi.xml,791,2,1,1,0,0
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To I32.vi.xml,789,2,1,1,0,0
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To U32.vi.xml,791,2,1,1,0,0
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To U8.vi.xml,787,2,1,1,0,0
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str YorT Array To Bool Array.vi.xml,860,1,0,0,1,0
+上位机程序__测试操作__支持文件__Convert VIs(Mode)__Str YorT Array To Bool.vi.xml,1142,1,1,3,0,1
+上位机程序__测试操作__支持文件__Formula(Program)__Action_Formular.vi.xml,19220,5,13,5,10,0
+上位机程序__测试操作__支持文件__Formula(Program)__Analysis_StdFun.vi.vi.xml,2933,4,1,0,0,0
+上位机程序__测试操作__支持文件__Formula(Program)__Analysis_UsrDefinedFun.vi.xml,12852,5,9,6,3,0
+上位机程序__测试操作__支持文件__Formula(Program)__Formula.vi.xml,10666,1,6,5,3,0
+上位机程序__测试操作__支持文件__Formula(Program)__Formula_PXI.vi.xml,13266,0,6,7,4,0
+上位机程序__测试操作__支持文件__Formula(Program)__GetArrayMaxOrMinValue.vi.xml,1437,2,2,0,1,0
+上位机程序__测试操作__支持文件__Formula(Program)__GetVariableIndex_StdFun.vi.xml,11519,1,12,11,5,0
+上位机程序__测试操作__支持文件__Formula(Program)__GetVariable_StdFun&&Index.vi.vi.xml,3504,2,0,0,1,0
+上位机程序__测试操作__支持文件__Formula(Program)__GetVariable_StdFun.vi.xml,5346,3,10,3,2,0
+上位机程序__测试操作__支持文件__Formula(Program)__GetVariable_UsrDefinedFun.vi.xml,8794,2,11,11,4,0
+上位机程序__测试操作__支持文件__Formula(Program)__LV2G_PXI_AICfg.vi.xml,16335,2,8,18,3,0
+上位机程序__测试操作__支持文件__Formula(Program)__OperatorCheck.vi.xml,1862,1,5,3,1,0
+上位机程序__测试操作__支持文件__Formula(Program)__ParameterKindRgularCheck.vi.xml,4836,2,2,8,3,1
+上位机程序__测试操作__支持文件__Formula(Program)__ParameterNameRgularCheck.vi.xml,7960,2,10,7,5,0
+上位机程序__测试操作__支持文件__Formula(Program)__ParameterOK.vi.xml,4578,1,7,3,3,0
+上位机程序__测试操作__支持文件__Formula(Program)__Prameter&&OperatorCheck_StdFun.vi.xml,13627,4,17,12,8,0
+上位机程序__测试操作__支持文件__Formula(Program)__PressureToHeight.vi.xml,3721,1,3,2,0,0
+上位机程序__测试操作__支持文件__Formula(Program)__SiftedByParameterType.vi.xml,6434,5,2,1,2,1
+上位机程序__测试操作__支持文件__Formula(Program)__UsrDefCtrl_FormulaType.ctl.xml,200,0,0,0,0,0
+上位机程序__测试操作__支持文件__Formula(Program)__UsrDefCtrl_FormularProperty.ctl.xml,217,0,0,0,0,0
+上位机程序__测试操作__支持文件__Formula(Program)__UsrDefinedVariableToStdVariable.vi.xml,4056,1,11,7,1,0
+上位机程序__测试操作__支持文件__Formula(Program)__VariableIsDefined.vi.xml,15386,5,19,12,6,0
+上位机程序__测试操作__支持文件__Formula(Program)___StrArrToULStrArr.vi.xml,4196,3,3,7,2,0
+上位机程序__测试操作__支持文件__Formula(Program)___StrToULStr.vi.xml,967,1,1,3,0,0
+上位机程序__测试操作__支持文件__Formula(Program)__变量索引转公式解析变量命名.vi.xml,4066,1,11,7,1,0
+上位机程序__测试操作__支持文件__General(Mode)__Calculate Signal Index Array.vi.xml,1760,4,0,0,1,0
+上位机程序__测试操作__支持文件__General(Mode)__Calculate Signal Index.vi.xml,1372,4,4,0,0,0
+上位机程序__测试操作__支持文件__General(Mode)__Creat Folder.vi.xml,1524,1,1,0,1,0
+上位机程序__测试操作__支持文件__General(Mode)__Defer Pannel Updates.vi.xml,2290,3,3,0,1,0
+上位机程序__测试操作__支持文件__General(Mode)__FP Transparency 100 To 0.vi.xml,2306,1,6,4,1,0
+上位机程序__测试操作__支持文件__General(Mode)__FP ransparency 0 To 100.vi.xml,1691,1,5,2,1,0
+上位机程序__测试操作__支持文件__General(Mode)__File is Existent.vi.xml,931,1,0,0,0,0
+上位机程序__测试操作__支持文件__General(Mode)__Get StrArr Repeat Element.vi.xml,8081,1,12,3,6,0
+上位机程序__测试操作__支持文件__General(Mode)__Get String Height & Width.vi.xml,3904,4,5,1,1,0
+上位机程序__测试操作__支持文件__General(Mode)__Obain Monitor Info.vi.xml,2588,1,7,1,1,0
+上位机程序__测试操作__支持文件__General(Mode)__Obtain Absolute Path.vi.xml,1951,0,4,2,2,0
+上位机程序__测试操作__支持文件__General(Mode)__Obtain CCluster Refnum.vi.xml,2358,1,3,1,1,0
+上位机程序__测试操作__支持文件__General(Mode)__Obtain FP Ctrl Refnum.vi.xml,6080,3,7,6,3,0
+上位机程序__测试操作__支持文件__General(Mode)__Obtain File Path.vi.xml,10465,1,10,6,5,3
+上位机程序__测试操作__支持文件__General(Mode)__Obtain Relative Path.vi.xml,878,0,2,1,1,0
+上位机程序__测试操作__支持文件__General(Mode)__Obtain Resource File Path.vi.xml,2269,0,5,3,2,0
+上位机程序__测试操作__支持文件__General(Mode)__Obtain Time String.vi.xml,1281,0,3,2,0,0
+上位机程序__测试操作__支持文件__General(Mode)__ShutDownByRemote.vi.xml,2833,2,2,3,1,0
+上位机程序__测试操作__支持文件__General(Mode)__SigName(Unit).vi.xml,810,2,1,1,0,0
+上位机程序__测试操作__支持文件__General(Mode)__SigName(Unit)Array.vi.xml,1194,2,0,0,1,0
+上位机程序__测试操作__支持文件__General(Mode)__Sine Generator.vi.xml,1768,2,5,3,0,0
+上位机程序__测试操作__支持文件__General(Mode)__X乘以Y的N次方.vi.xml,1206,3,1,0,1,0
+上位机程序__测试操作__支持文件__Ini File VIs(Mode)__Action Config Ini.vi.xml,7935,2,8,3,2,0
+上位机程序__测试操作__支持文件__Ini File VIs(Mode)__Ini Cluster.ctl.xml,179,0,0,0,0,0
+上位机程序__测试操作__支持文件__Ini File VIs(Mode)__Read SysConfig Ini.vi.xml,12231,1,5,12,4,0
+上位机程序__测试操作__支持文件__Log File__Action Log File ( 产品参数记录 ).vi.xml,15262,2,28,19,4,0
+上位机程序__测试操作__支持文件__Log File__Action Log File ( 日志 ).vi.xml,13808,2,24,15,4,0
+上位机程序__测试操作__支持文件__Log File__Action Log File ( 软件参数记录 ).vi.xml,14558,2,25,18,4,0
+上位机程序__测试操作__支持文件__Log File__Action Log File States.ctl.xml,185,0,0,0,0,0
+上位机程序__测试操作__支持文件__Log File__Action Log File.vi.xml,9290,2,14,10,4,0
+上位机程序__测试操作__支持文件__Main Parameter__Action Main Parameter States.ctl.xml,191,0,0,0,0,0
+上位机程序__测试操作__支持文件__Main Parameter__Action MainParameter.vi.xml,22531,2,18,12,10,0
+上位机程序__测试操作__支持文件__Main Parameter__Lv2g Main Parameter.vi.xml,13136,0,5,6,3,0
+上位机程序__测试操作__支持文件__Main Parameter__Main Parameter Cluster.ctl.xml,202,0,0,0,0,0
+上位机程序__测试操作__支持文件__Main Parameter__Obtain MParameter SigName.vi.xml,3836,4,3,3,2,0
+上位机程序__测试操作__支持文件__Max Line Value__Action Line MAX Val States.ctl.xml,189,0,0,0,0,0
+上位机程序__测试操作__支持文件__Max Line Value__Action Max Line Value.vi.xml,35579,2,35,23,9,0
+上位机程序__测试操作__支持文件__PingIP.vi.xml,3137,2,7,7,0,0
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__01.All Message Queues.ctl.xml,300,0,0,0,0,0
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__01.Message Cluster.ctl.xml,403,0,0,0,0,0
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__02.Del Q Element.vi.xml,9498,3,7,4,6,0
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__02.Obtain Message Queue.vi.xml,1139,1,1,1,0,0
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__02.Q manager.vi.xml,8668,4,8,2,6,0
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__03.Create All Message Queues.vi.xml,5535,1,2,2,1,0
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__03.Dequeue Message.vi.xml,6744,2,3,4,3,0
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__03.Empty Message.vi.xml,1515,2,1,0,0,0
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__03.Enqueue Message.vi.xml,3588,5,3,1,1,0
+上位机程序__测试操作__支持文件__Sys Msg VIs(Mode)__03.Lv2g All Message Queues.vi.xml,3812,0,1,1,2,0
+上位机程序__测试操作__支持文件__Tools Bar(Program)__Tools Bar Init.vi.xml,3815,1,6,5,2,0
+上位机程序__测试操作__支持文件__Tools Bar(Program)__获取前面板图像.vi.xml,3551,3,2,4,1,0
+上位机程序__测试操作__支持文件__XYGraph Line__Action XYGraph Line States.ctl.xml,189,0,0,0,0,0
+上位机程序__测试操作__支持文件__XYGraph Line__Action XYGraph Line.vi.xml,39230,4,40,22,12,0
+上位机程序__测试操作__支持文件__XYGraph VIs(Program)__Action XYGraph States.ctl.xml,184,0,0,0,0,0
+上位机程序__测试操作__支持文件__XYGraph VIs(Program)__Action XYGraph.vi.xml,20116,2,20,16,7,0
+上位机程序__测试操作__支持文件__XYGraph VIs(Program)__Lv2g XYGraph Table.vi.xml,17730,0,6,5,3,0
+上位机程序__测试操作__支持文件__XYGraph VIs(Program)__XYGraph Cluster.ctl.xml,187,0,0,0,0,0
+上位机程序__测试操作__支持文件__XYGraph VIs(Program)__XYGraph Init.vi.xml,3747,1,1,6,0,1
+上位机程序__测试操作__支持文件__[试验流程][分系统](Program)__Reiceve.vi.xml,28070,1,19,32,6,0
+上位机程序__测试操作__支持文件__[试验流程][分系统](Program)__[Demo][Receive].vi.xml,2305,0,2,4,1,0
+上位机程序__测试操作__支持文件__[试验流程][分系统](Program)__分系统.vi.xml,19189,6,29,21,5,0
+上位机程序__测试操作__支持文件__串口__串口解析__COM Msg Parity Check.vi.xml,2249,1,8,0,0,0
+上位机程序__测试操作__支持文件__串口__串口解析__Generate Parity.vi.xml,4571,2,10,0,1,0
+上位机程序__测试操作__支持文件__串口__串口解析__ReceiveBuffer.vi.xml,12570,2,10,10,6,0
+上位机程序__测试操作__支持文件__串口__串口调试助手(单)__SystemSerials.vi.xml,3541,0,1,4,1,0
+上位机程序__测试操作__支持文件__串口__串口调试助手(单)__串口调试助手.vi.xml,42322,10,50,45,20,3
+上位机程序__测试操作__支持文件__串口__串口调试助手(单)__获取本机串口资源.vi.xml,1890,0,4,4,1,0
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__Global[串口调试助手].vi.xml,325,0,0,0,0,0
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__Main.vi.xml,5979,0,5,9,4,3
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__UpDateMsg.vi.xml,6021,4,6,5,2,0
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__串口调试助手1.vi.xml,44295,10,53,47,20,5
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__串口调试助手2.vi.xml,56959,11,72,59,24,5
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__串口调试助手3.vi.xml,56959,11,72,59,24,5
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__数组排序.vi.xml,7267,1,7,2,5,0
+上位机程序__测试操作__支持文件__串口__串口调试助手(双)__获取本机串口资源[串口调试助手].vi.xml,1910,0,4,4,1,0
+上位机程序__测试操作__支持文件__串口操作__串口操作LV2.vi.xml,10449,5,5,5,4,0
+上位机程序__测试操作__支持文件__分系统实验(Program)__GetValue.vi.xml,10295,2,11,3,4,0
+上位机程序__测试操作__支持文件__分系统实验(Program)__初始化数据显示簇.vi.xml,17563,3,37,6,5,0
+上位机程序__测试操作__支持文件__分系统实验(Program)__初始化曲线名称簇.vi.xml,13929,4,27,28,3,0
+上位机程序__测试操作__支持文件__分系统实验(Program)__求信号%.vi.xml,1425,3,0,0,1,1
+上位机程序__测试操作__支持文件__分系统实验(Program)__波形最大值与最小值.vi.xml,2532,1,4,4,1,0
+上位机程序__测试操作__支持文件__分系统实验(Program)__缓冲区[XYGraph].vi.xml,43564,3,39,21,20,0
+上位机程序__测试操作__支持文件__分系统实验(Program)__获取信号类型.vi.xml,9668,1,4,9,5,4
+上位机程序__测试操作__支持文件__协议操作__422Receive.vi.xml,10824,1,17,14,6,0
+上位机程序__测试操作__支持文件__协议操作__422解析.vi.xml,3740,1,1,0,0,1
+上位机程序__测试操作__支持文件__协议操作__CTL__接收内容解析簇.ctl.xml,196,0,0,0,0,0
+上位机程序__测试操作__支持文件__协议操作__CTL__模拟量_4B.ctl.xml,188,0,0,0,0,0
+上位机程序__测试操作__支持文件__协议操作__CTL__模拟量_4C.ctl.xml,188,0,0,0,0,0
+上位机程序__测试操作__支持文件__协议操作__CTL__用户事件_事件类型.ctl.xml,202,0,0,0,0,0
+上位机程序__测试操作__支持文件__协议操作__CTL__表头.ctl.xml,193,0,0,0,0,0
+上位机程序__测试操作__支持文件__协议操作__CTL__选项卡控件.ctl.xml,193,0,0,0,0,0
+上位机程序__测试操作__支持文件__协议操作__Init_CTL_DI&DOtable.vi.xml,3936,2,10,7,1,0
+上位机程序__测试操作__支持文件__协议操作__Init_CTL_串口号.vi.xml,3959,2,9,6,1,0
+上位机程序__测试操作__支持文件__协议操作__Pd_LV2Global_APSCWorkingCMDWorld.vi.xml,13114,0,18,18,6,0
+上位机程序__测试操作__支持文件__协议操作__Pd_RIUSendMsgUpack.vi.xml,23929,1,59,89,0,0
+上位机程序__测试操作__支持文件__协议操作__Pd_WorkingMsgUpack.vi.xml,53360,1,111,190,2,0
+上位机程序__测试操作__支持文件__协议操作__TDMS浏览器.vi.xml,200,0,0,0,0,0
+上位机程序__测试操作__支持文件__协议操作__丢失帧计数_4B.vi.xml,8093,3,6,5,3,0
+上位机程序__测试操作__支持文件__协议操作__丢失帧计数_4C.vi.xml,8093,3,6,5,3,0
+上位机程序__测试操作__支持文件__协议操作__产品协议位状态监控buffer.vi.xml,23792,6,31,18,9,0
+上位机程序__测试操作__支持文件__协议操作__位状态改变转文本行.vi.xml,13994,6,20,16,5,0
+上位机程序__测试操作__支持文件__协议操作__创建TDMS.vi.xml,4279,0,9,13,0,0
+上位机程序__测试操作__支持文件__协议操作__创建存储文件夹.vi.xml,2401,0,5,2,1,0
+上位机程序__测试操作__支持文件__协议操作__刷新表格数据.vi.xml,2872,2,6,2,1,0
+上位机程序__测试操作__支持文件__协议操作__发送数据解析.vi.xml,14533,2,34,51,0,0
+上位机程序__测试操作__支持文件__协议操作__命令解析.vi.xml,2412,3,3,2,1,0
+上位机程序__测试操作__支持文件__协议操作__字符串删除空格.vi.xml,1944,1,5,0,1,0
+上位机程序__测试操作__支持文件__协议操作__延迟前面板更新.vi.xml,2322,3,3,0,1,0
+上位机程序__测试操作__支持文件__协议操作__打包应答报文.vi.xml,16167,7,21,4,4,0
+上位机程序__测试操作__支持文件__协议操作__打包握手报文.vi.xml,7269,0,15,3,2,0
+上位机程序__测试操作__支持文件__协议操作__打包查询报文.vi.xml,2940,1,4,1,2,0
+上位机程序__测试操作__支持文件__协议操作__打包闲时报文.vi.xml,16555,2,27,8,6,0
+上位机程序__测试操作__支持文件__协议操作__报文int16处理.vi.xml,2892,1,10,2,1,0
+上位机程序__测试操作__支持文件__协议操作__改变标题.vi.xml,3109,5,0,1,1,1
+上位机程序__测试操作__支持文件__协议操作__故障索引.vi.xml,1251,3,2,0,0,0
+上位机程序__测试操作__支持文件__协议操作__数值计算.vi.xml,971,3,2,0,0,0
+上位机程序__测试操作__支持文件__协议操作__数值计算_有符号.vi.xml,1040,2,2,0,0,0
+上位机程序__测试操作__支持文件__协议操作__数据库连接字符串.vi.xml,5216,3,9,6,2,0
+上位机程序__测试操作__支持文件__协议操作__数据解析.vi.xml,34983,1,80,111,0,0
+上位机程序__测试操作__支持文件__协议操作__显示到界面.vi.xml,30603,6,12,5,1,0
+上位机程序__测试操作__支持文件__协议操作__树导航.vi.xml,18644,2,31,25,8,0
+上位机程序__测试操作__支持文件__协议操作__校验和1.vi.xml,6250,1,9,1,2,0
+上位机程序__测试操作__支持文件__协议操作__校验和2.vi.xml,5899,1,10,3,2,0
+上位机程序__测试操作__支持文件__协议操作__界面渐变显示.vi.xml,2674,1,7,5,1,0
+上位机程序__测试操作__支持文件__协议操作__界面渐变透明.vi.xml,2049,1,6,3,1,0
+上位机程序__测试操作__支持文件__协议操作__维护数据包解析.vi.xml,4201,1,10,10,0,0
+上位机程序__测试操作__支持文件__协议操作__获取年月日.vi.xml,2509,0,7,7,0,0
+上位机程序__测试操作__支持文件__协议操作__获取时分秒.vi.xml,2565,0,7,7,0,0
+上位机程序__测试操作__支持文件__协议操作__获取树项名.vi.xml,1220,1,4,3,0,0
+上位机程序__测试操作__支持文件__协议操作__表格颜色.vi.xml,1492,3,3,3,0,0
+上位机程序__测试操作__支持文件__协议操作__计数器_4B.vi.xml,1776,0,2,2,2,0
+上位机程序__测试操作__支持文件__协议操作__设备类型.vi.xml,3139,1,4,7,2,0
+上位机程序__测试操作__支持文件__协议操作__路径处理.vi.xml,1487,1,2,0,1,0
+上位机程序__测试操作__支持文件__协议操作__附加数据段标题更新.vi.xml,33729,5,50,41,15,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]全控件警示？.vi.xml,2948,4,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]告警.vi.xml,2903,4,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]基本.vi.xml,3043,4,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]数值颜色.vi.xml,3013,4,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]简称可见？.vi.xml,2937,4,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]背景色.vi.xml,2992,4,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]范围.vi.xml,3051,4,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性写入]闪烁.vi.xml,2905,4,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]全控件警示？.vi.xml,2955,3,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]告警.vi.xml,2873,3,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]基本.vi.xml,2993,3,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]数值颜色.vi.xml,2965,3,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]简称可见？.vi.xml,2933,3,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]背景色.vi.xml,2947,3,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]范围.vi.xml,3024,3,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__[属性读取]闪烁.vi.xml,2877,3,1,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__初始化.vi.xml,6267,5,3,0,2,0
+上位机程序__测试操作__支持文件__复合数值显示__复合数值控件基本属性.ctl.xml,234,0,0,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__复合数值控件属性.ctl.xml,226,0,0,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__复合数值控件控件背景色属性.ctl.xml,221,0,0,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__复合数值控件数值颜色属性.ctl.xml,247,0,0,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__复合数值控件范围属性.ctl.xml,244,0,0,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__复合数值显示__数据.ctl.xml,200,0,0,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__复合数值显示__状态.ctl.xml,201,0,0,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__外观.vi.xml,28175,3,38,13,7,0
+上位机程序__测试操作__支持文件__复合数值显示__数值背景颜色.vi.xml,4720,3,17,4,0,0
+上位机程序__测试操作__支持文件__复合数值显示__数值范围枚举.ctl.xml,185,0,0,0,0,0
+上位机程序__测试操作__支持文件__复合数值显示__方法.vi.xml,2952,4,1,0,0,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__DataBaseBuffer_APSC参数面板.vi.xml,4837,7,6,1,1,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__DataBaseBuffer_应辅发电机.vi.xml,4836,7,6,1,1,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__DataBaseBuffer_应辅液压泵.vi.xml,4836,7,6,1,1,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__DataBaseBuffer_燃油供给设备.vi.xml,4839,7,6,1,1,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__DataBaseBuffer_环控引气电负载.vi.xml,4842,7,6,1,1,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__Lv2Global_YeYaFuZai.vi.xml,3817,5,4,1,1,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化AO控件_应辅发电机.vi.xml,3028,3,4,2,3,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化AO控件_应辅液压.vi.xml,3025,3,4,2,3,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化AO控件_燃油供油.vi.xml,2988,2,4,3,3,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化AO控件_环控引气.vi.xml,3025,3,4,2,3,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化DO控件_应辅发电机.vi.xml,3646,3,5,3,3,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化DO控件_应辅液压.vi.xml,3643,3,5,3,3,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化DO控件_燃油供油.vi.xml,2958,2,4,3,3,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化DO控件_环控引气.vi.xml,3643,3,5,3,3,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得AI_Value引用_应辅发电机.vi.xml,4549,4,13,8,0,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得AI_Value引用_应辅液压.vi.xml,6036,7,16,10,0,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得AI_Value引用_燃油供油.vi.xml,3721,4,10,6,0,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得AI_Value引用_环控引气.vi.xml,6005,7,16,10,0,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得DO_Value引用_应辅发电机.vi.xml,1449,1,4,2,0,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得DO_Value引用_应辅液压.vi.xml,1427,1,4,2,0,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得DO_Value引用_燃油供油.vi.xml,1412,1,4,2,0,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__初始化获得DO_Value引用_环控引气.vi.xml,1450,1,4,2,0,0
+上位机程序__测试操作__支持文件__子面板(Program)__支持文件__设备状态[环控引气负载].vi.xml,6039,2,7,12,1,0
+上位机程序__测试操作__支持文件__子面板(Program)__燃油供给设备.vi.xml,13370,6,10,18,6,2
+上位机程序__测试操作__支持文件__子面板(Program)__环控引气负载.vi.xml,24403,14,18,21,6,4
+上位机程序__测试操作__支持文件__子面板(Program)__辅助发电机负载.vi.xml,22290,13,33,21,6,2
+上位机程序__测试操作__支持文件__子面板(Program)__辅助液压泵负载.vi.xml,31632,12,24,35,9,4
+上位机程序__测试操作__支持文件__存储状态监控.vi.xml,6420,2,3,2,3,1
+上位机程序__测试操作__支持文件__状态栏操作__State bar操作.vi.xml,14665,5,25,13,5,0
+上位机程序__测试操作__支持文件__程控电源控制__PowerCTR.vi.xml,6851,2,1,11,4,1
+上位机程序__测试操作__支持文件__程控电源控制__电源按钮交互.vi.xml,5897,3,5,8,3,2
+上位机程序__测试操作__支持文件__程控电源控制__电源输出 (子VI).vi.xml,11987,5,11,11,4,0
+上位机程序__测试操作__支持文件__系统校准(Program)__初始化信号信息CTL.vi.xml,7040,3,13,17,2,0
+上位机程序__测试操作__支持文件__系统校准(Program)__线性拟合.vi.xml,3028,2,3,1,0,0
+上位机程序__测试操作__支持文件__编辑主屏&&波形参数(Program)__初始化树.vi.xml,7199,3,10,10,3,0
+上位机程序__测试操作__电子控制器协议版本选择.vi.xml,23327,8,27,43,4,8
+上位机程序__测试操作__系统校准(APSC).vi.xml,188306,25,363,186,40,19
+上位机程序__测试操作__起动电机控制.vi.xml,6963,0,4,11,6,0
+上位机程序__系统初始化.vi.xml,39471,0,66,49,18,6
+上位机程序__设备驱动__LabSQL__Command__ADO Command Create.vi.xml,939,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Command__ADO Command Destroy.vi.xml,772,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Command__ADO Command Execute.vi.xml,1184,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Command__ADO Command Get Integer Parameter Value.vi.xml,1811,3,3,1,0,0
+上位机程序__设备驱动__LabSQL__Command__ADO Command Get Parameters.vi.xml,1204,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Command__ADO Command Set Active Connection.vi.xml,1219,3,1,0,0,0
+上位机程序__设备驱动__LabSQL__Command__ADO Command Set Command Text.vi.xml,1654,3,1,3,0,0
+上位机程序__设备驱动__LabSQL__Command__ADO Command Set Paramter Value.vi.xml,1457,4,2,0,0,0
+上位机程序__设备驱动__LabSQL__Command__ADO Command Set Stored Procedure Text.vi.xml,1695,4,1,2,0,0
+上位机程序__设备驱动__LabSQL__Command__ADO Command Set String Parameter Value.vi.xml,1538,4,2,0,0,0
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Begin Transaction.vi.xml,1206,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Close.vi.xml,1010,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Commit Transaction.vi.xml,1027,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Create.vi.xml,950,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Destroy.vi.xml,778,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Execute.vi.xml,1357,3,1,0,0,0
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Open.vi.xml,1184,3,1,0,0,0
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Rollback Transaction.vi.xml,1031,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Set Mode.vi.xml,1344,3,1,0,0,0
+上位机程序__设备驱动__LabSQL__Connection__ADO Connection Set Timeout.vi.xml,1207,3,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Fields Get Count.vi.xml,1151,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Fields Item.vi.xml,1300,3,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Item Value.vi.xml,1410,2,2,1,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Addnew.vi.xml,1426,5,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset BOF.vi.xml,1161,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Cache Size.vi.xml,1186,3,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Close.vi.xml,1006,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Create.vi.xml,945,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Delete Record.vi.xml,1267,3,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Destroy.vi.xml,778,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset EOF.vi.xml,1163,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Find.vi.xml,1152,3,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Get Fields.vi.xml,1190,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset GetString.vi.xml,3814,3,3,6,1,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Move.vi.xml,1169,3,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset MoveFirst.vi.xml,1014,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset MoveLast.vi.xml,1012,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset MoveNext.vi.xml,1012,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset MovePrev.vi.xml,1018,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset Open.vi.xml,2055,7,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Recordset RecordCount.vi.xml,1206,2,1,0,0,0
+上位机程序__设备驱动__LabSQL__Recordset__ADO Set Field Value.vi.xml,2191,4,1,0,1,0
+上位机程序__设备驱动__LabSQL__SQL Execute.vi.xml,6413,5,3,2,2,0
+上位机程序__设备驱动__LabSQL__SQL Fetch Data (GetString).vi.xml,4402,2,8,3,2,0
+上位机程序__设备驱动__LabSQL__SQL Fetch Data.vi.xml,6749,2,6,2,3,0
+上位机程序__通用模块__01_系统支持__Digital level manage.vi.xml,5072,3,0,2,3,0
+上位机程序__通用模块__01_系统支持__Glo_全局变量.vi.xml,3325,4,0,0,0,0
+上位机程序__通用模块__01_系统支持__Global Variable.vi.xml,1946,1,0,0,0,0
+上位机程序__通用模块__01_系统支持__VI_文件路径_获取数据库信息.vi.xml,2077,0,0,3,0,0
+上位机程序__通用模块__01_系统支持__VI_文件路径_获取目录.vi.xml,7861,1,14,8,1,0
+上位机程序__通用模块__01_系统支持__VI_文件路径_获取相关路径.vi.xml,9334,1,13,11,3,0
+上位机程序__通用模块__01_系统支持__Write log.vi.xml,17341,2,37,19,5,0
+上位机程序__通用模块__01_系统支持__自定义控件__Ctrl_数据库_表格字段_01用户管理.ctl.xml,374,0,0,0,0,0
+上位机程序__通用模块__01_系统支持__自定义控件__Ctrl_文件路径_相关路径类型.ctl.xml,215,0,0,0,0,0
+上位机程序__通用模块__01_系统支持__自定义控件__Ctrl_文件路径_软件系统目录.ctl.xml,220,0,0,0,0,0
+上位机程序__通用模块__01_系统支持__自定义控件__Ctrl_用户管理_完成.ctl.xml,278,0,0,0,0,0
+上位机程序__通用模块__01_系统支持__自定义控件__Ctrl_用户管理_用户信息.ctl.xml,438,0,0,0,0,0
+上位机程序__通用模块__01_系统支持__自定义控件__Ctrl_用户管理_用户权限.ctl.xml,371,0,0,0,0,0
+上位机程序__通用模块__01_系统支持__自定义控件__Ctrl_用户管理_确认.ctl.xml,276,0,0,0,0,0
+上位机程序__通用模块__01_系统支持__自定义控件__Ctrl_用户管理_重置.ctl.xml,275,0,0,0,0,0
+上位机程序__通用模块__01_系统支持__自定义控件__取消按钮.ctl.xml,177,0,0,0,0,0
+上位机程序__通用模块__01_系统支持__自定义控件__登录按钮.ctl.xml,177,0,0,0,0,0
+上位机程序__通用模块__02_启动界面__Start up VI.vi.xml,585,0,0,2,0,0
+上位机程序__通用模块__03_用户登录__登录.vi.xml,17479,5,38,37,6,1
+上位机程序__通用模块__04_板卡自检__支持子VI__Create board status.vi.xml,3966,4,3,6,1,0
+上位机程序__通用模块__04_板卡自检__支持子VI__Customized error.vi.xml,2224,2,1,0,1,0
+上位机程序__通用模块__04_板卡自检__支持子VI__HW validation Init.vi.xml,3468,3,4,7,0,0
+上位机程序__通用模块__04_板卡自检__支持子VI__HW validation operation.vi.xml,11760,3,16,14,3,0
+上位机程序__通用模块__04_板卡自检__支持子VI__HW validation__HW validation dynmaic.vi.xml,8571,4,8,15,1,0
+上位机程序__通用模块__04_板卡自检__支持子VI__self validation status.vi.xml,6911,4,3,4,4,0
+上位机程序__通用模块__04_板卡自检__支持子VI__硬件板卡查询.vi.xml,8213,2,7,9,4,1
+上位机程序__通用模块__04_板卡自检__支持控件__HW validation.ctl.xml,176,0,0,0,0,0
+上位机程序__通用模块__04_板卡自检__支持控件__validation status.ctl.xml,180,0,0,0,0,0
+上位机程序__通用模块__04_板卡自检__板卡自检.vi.xml,39454,5,60,50,11,0
+上位机程序__通用模块__05_用户管理__SubVIs__VI_用户管理_查看用户_查看用户信息.vi.xml,5920,0,13,7,1,0
+上位机程序__通用模块__05_用户管理__SubVIs__VI_用户管理_检索所有可用用户.vi.xml,6566,1,8,9,0,0
+上位机程序__通用模块__05_用户管理__SubVIs__更新登陆次数以及时间.vi.xml,4253,3,4,10,1,0
+上位机程序__通用模块__05_用户管理__修改密码__Ctrl_用户管理_修改密码.ctl.xml,527,0,0,0,0,0
+上位机程序__通用模块__05_用户管理__修改密码__VI_用户管理_修改密码_修改密码完成.vi.xml,7415,2,11,3,2,0
+上位机程序__通用模块__05_用户管理__修改密码__VI_用户管理_修改密码_更新数据库.vi.xml,2279,3,1,4,0,0
+上位机程序__通用模块__05_用户管理__修改密码__VI_用户管理_修改密码_设置用户名.vi.xml,2778,1,4,3,0,0
+上位机程序__通用模块__05_用户管理__修改密码__VI_用户管理_修改密码_重置其他控件.vi.xml,3083,2,5,1,0,0
+上位机程序__通用模块__05_用户管理__删除用户__VI_用户管理_删除用户_删除确定.vi.xml,12303,4,12,9,5,0
+上位机程序__通用模块__05_用户管理__删除用户__VI_用户管理_删除用户_更新数据库.vi.xml,1974,2,1,3,0,0
+上位机程序__通用模块__05_用户管理__删除用户__VI_用户管理_删除用户_设置删除用户表格.vi.xml,2324,1,3,1,0,0
+上位机程序__通用模块__05_用户管理__增加用户__Ctrl_用户管理_增加用户.ctl.xml,537,0,0,0,0,0
+上位机程序__通用模块__05_用户管理__增加用户__VI_用户管理_增加用户_增加用户完成.vi.xml,10080,2,13,4,3,0
+上位机程序__通用模块__05_用户管理__增加用户__VI_用户管理_增加用户_更新数据库.vi.xml,3444,5,3,6,0,0
+上位机程序__通用模块__05_用户管理__增加用户__VI_用户管理_增加用户_重置其他控件.vi.xml,3269,2,6,1,0,0
+上位机程序__通用模块__05_用户管理__用户管理.vi.xml,30866,19,57,27,8,1
+上位机程序__通用模块__06_关于__关于.vi.xml,9976,1,23,12,4,0
+上位机程序__采集控制__TCP Q&A.vi.xml,36545,0,25,40,14,1
+上位机程序__采集控制__TCP Receive(The).vi.xml,21245,0,23,22,11,4
+上位机程序__采集控制__TCP Send(The).vi.xml,27177,0,20,34,8,3
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__01.Msg Cluster.ctl.xml,182,0,0,0,0,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__01.TCP Msg Cluster.ctl.xml,186,0,0,0,0,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__01.TCP Msg.CmdType.ctl.xml,190,0,0,0,0,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__01.TCP Msg.Status.ctl.xml,188,0,0,0,0,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__01.TCP Msg.SysTag.ctl.xml,188,0,0,0,0,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__02.LV2G TCP Rceiv Buf(APSC).vi.xml,16900,2,13,14,7,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__02.LV2G TCP Rceiv Buf(Acq).vi.xml,16899,2,13,14,7,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__02.LV2G TCP Rceiv Buf(Dev).vi.xml,16899,2,13,14,7,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__02.LV2G TCP Rceiv Buf(Q&A).vi.xml,16903,2,13,14,7,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__02.LV2G TCP Rceiv Buf(The).vi.xml,16899,2,13,14,7,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__03.LV2G TCP Connections(APSC).vi.xml,5184,2,5,3,3,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__03.LV2G TCP Connections(Acq).vi.xml,5183,2,5,3,3,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__03.LV2G TCP Connections(Dev).vi.xml,5183,2,5,3,3,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__03.LV2G TCP Connections(The).vi.xml,5183,2,5,3,3,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__03.PackMsg[TCP].vi.xml,11103,3,21,4,4,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__01.TCP VIs__03.TCP Write.vi.xml,13555,8,22,2,4,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__02.General VIs__00.Msg Parity Check 01.vi.xml,3874,1,9,0,2,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__02.General VIs__00.十六进制转字符串.vi.xml,3941,1,6,5,3,0
+上位机程序__采集控制__支持文件__Bus Protocol VIs__02.General VIs__00.字符串转十六进制.vi.xml,6479,1,20,8,3,0
+上位机程序__采集控制__支持文件__Obtain Date And Time.vi.xml,4577,0,13,13,0,0
+上位机程序__采集控制__支持文件__Send Msg Pack.vi.xml,20548,4,23,2,5,0
+上位机程序__采集控制__支持文件__发送报文打包.vi.xml,18071,2,26,2,4,0
+上位机程序__采集控制__调试程序__INI文件操作.vi.xml,3439,1,0,0,2,0
+上位机程序__采集控制__调试程序__TDMS写入布尔数组.vi.xml,1831,0,4,4,1,0
+上位机程序__采集控制__调试程序__公式节点.vi.xml,926,0,1,3,0,1
+上位机程序__采集控制__调试程序__写入csv文件demo.vi.xml,2856,0,9,6,0,0
+上位机程序__采集控制__调试程序__系统自带TDMS文件浏览器.vi.xml,218,0,0,0,0,0
+上位机程序__采集控制__调试程序__表达式节点.vi.xml,397,1,1,0,0,0
+上位机程序__门限值提示 (子VI).vi.xml,6039,5,21,4,4,0
+下位机程序__MainVI.vi.xml,118,0,0,0,0,1
+下位机程序__测试操作__TCP Answer.vi.xml,56261,2,61,55,14,0
+下位机程序__测试操作__TCP Listening.vi.xml,20963,2,18,18,7,0
+下位机程序__测试操作__TCP Query.vi.xml,24455,2,19,19,12,0
+下位机程序__测试操作__TCP Receive.vi.xml,19464,2,22,18,11,0
+下位机程序__测试操作__TCP Send.vi.xml,15982,2,14,13,6,0
+下位机程序__测试操作__支持文件__Bus Protocol VIs__01.TCP VIs__01.TCP Msg Cluster.ctl.xml,186,0,0,0,0,0
+下位机程序__测试操作__支持文件__Bus Protocol VIs__01.TCP VIs__01.TCP Msg.CmdType.ctl.xml,190,0,0,0,0,0
+下位机程序__测试操作__支持文件__Bus Protocol VIs__01.TCP VIs__02.Lv2g_TCP Rcv Buf.vi.xml,16892,2,13,14,7,0
+下位机程序__测试操作__支持文件__Bus Protocol VIs__01.TCP VIs__03.Lv2g_TCP Connections.vi.xml,5178,2,5,3,3,0
+下位机程序__测试操作__支持文件__Bus Protocol VIs__01.TCP VIs__03.Lv2g_TCP(Query).vi.xml,5173,2,5,3,3,0
+下位机程序__测试操作__支持文件__Bus Protocol VIs__01.TCP VIs__03.PackMsg[TCP].vi.xml,11363,3,21,4,4,0
+下位机程序__测试操作__支持文件__Bus Protocol VIs__02.General VIs__00.Msg Parity Check 01.vi.xml,3874,1,9,0,2,0
+下位机程序__测试操作__支持文件__Bus Protocol VIs__02.General VIs__00.十六进制转字符串.vi.xml,3941,1,6,5,3,0
+下位机程序__测试操作__支持文件__Bus Protocol VIs__02.General VIs__00.字符串转十六进制.vi.xml,6479,1,20,8,3,0
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__DBL Array To Str Array.vi.xml,1044,2,1,0,1,0
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Precision Format String.vi.xml,1204,2,1,0,1,0
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To DBL Array.vi.xml,2699,2,3,2,2,0
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To I32 Array.vi.xml,2660,2,3,2,2,0
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To U32 Array.vi.xml,2662,2,3,2,2,0
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str Array To U8 Array.vi.xml,2654,2,3,2,2,0
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To DBL.vi.xml,791,2,1,1,0,0
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To I32.vi.xml,789,2,1,1,0,0
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To U32.vi.xml,791,2,1,1,0,0
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str To U8.vi.xml,787,2,1,1,0,0
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str YorT Array To Bool Array.vi.xml,860,1,0,0,1,0
+下位机程序__测试操作__支持文件__Convert VIs(Mode)__Str YorT Array To Bool.vi.xml,1142,1,1,3,0,1
+下位机程序__测试操作__支持文件__General(Mode)__Calculate Signal Index Array.vi.xml,1760,4,0,0,1,0
+下位机程序__测试操作__支持文件__General(Mode)__Calculate Signal Index.vi.xml,1372,4,4,0,0,0
+下位机程序__测试操作__支持文件__General(Mode)__Creat Folder.vi.xml,1524,1,1,0,1,0
+下位机程序__测试操作__支持文件__General(Mode)__Defer Pannel Updates.vi.xml,2290,3,3,0,1,0
+下位机程序__测试操作__支持文件__General(Mode)__FP Transparency 100 To 0.vi.xml,2306,1,6,4,1,0
+下位机程序__测试操作__支持文件__General(Mode)__FP ransparency 0 To 100.vi.xml,1691,1,5,2,1,0
+下位机程序__测试操作__支持文件__General(Mode)__File is Existent.vi.xml,928,1,0,0,0,0
+下位机程序__测试操作__支持文件__General(Mode)__Get StrArr Repeat Element.vi.xml,8081,1,12,3,6,0
+下位机程序__测试操作__支持文件__General(Mode)__Get String Height & Width.vi.xml,3904,4,5,1,1,0
+下位机程序__测试操作__支持文件__General(Mode)__Obain Monitor Info.vi.xml,2588,1,7,1,1,0
+下位机程序__测试操作__支持文件__General(Mode)__Obtain Absolute Path.vi.xml,1951,0,4,2,2,0
+下位机程序__测试操作__支持文件__General(Mode)__Obtain CCluster Refnum.vi.xml,2358,1,3,1,1,0
+下位机程序__测试操作__支持文件__General(Mode)__Obtain FP Ctrl Refnum.vi.xml,6080,3,7,6,3,0
+下位机程序__测试操作__支持文件__General(Mode)__Obtain File Path.vi.xml,10465,1,10,6,5,3
+下位机程序__测试操作__支持文件__General(Mode)__Obtain Relative Path.vi.xml,878,0,2,1,1,0
+下位机程序__测试操作__支持文件__General(Mode)__Obtain Resource File Path.vi.xml,2269,0,5,3,2,0
+下位机程序__测试操作__支持文件__General(Mode)__Obtain Time String.vi.xml,1281,0,3,2,0,0
+下位机程序__测试操作__支持文件__General(Mode)__SigName(Unit).vi.xml,810,2,1,1,0,0
+下位机程序__测试操作__支持文件__General(Mode)__SigName(Unit)Array.vi.xml,1194,2,0,0,1,0
+下位机程序__测试操作__支持文件__General(Mode)__Sine Generator.vi.xml,1768,2,5,3,0,0
+下位机程序__测试操作__支持文件__General(Mode)__X乘以Y的N次方.vi.xml,1206,3,1,0,1,0
+下位机程序__测试操作__支持文件__Ini File VIs(Mode)__Action Config Ini.vi.xml,7208,2,7,2,2,0
+下位机程序__测试操作__支持文件__Ini File VIs(Mode)__Ini Cluster.ctl.xml,179,0,0,0,0,0
+下位机程序__测试操作__支持文件__Ini File VIs(Mode)__Read SysConfig Ini.vi.xml,12226,1,5,12,4,0
+下位机程序__测试操作__支持文件__Sys Msg VIs__01.All Message Queues.ctl.xml,300,0,0,0,0,0
+下位机程序__测试操作__支持文件__Sys Msg VIs__01.Message Cluster.ctl.xml,403,0,0,0,0,0
+下位机程序__测试操作__支持文件__Sys Msg VIs__02.Del Q Element.vi.xml,9498,3,7,4,6,0
+下位机程序__测试操作__支持文件__Sys Msg VIs__02.Obtain Message Queue.vi.xml,1139,1,1,1,0,0
+下位机程序__测试操作__支持文件__Sys Msg VIs__03.Create All Message Queues.vi.xml,10465,1,3,3,3,0
+下位机程序__测试操作__支持文件__Sys Msg VIs__03.Dequeue Message.vi.xml,6744,2,3,4,3,0
+下位机程序__测试操作__支持文件__Sys Msg VIs__03.Empty Message.vi.xml,1515,2,1,0,0,0
+下位机程序__测试操作__支持文件__Sys Msg VIs__03.Enqueue Message.vi.xml,3588,5,3,1,1,0
+下位机程序__采集控制__支持文件__AI任务批量配置.vi.xml,4198,2,2,2,2,0
+下位机程序__采集控制__支持文件__AI任务配置.vi.xml,2740,2,0,8,0,0
+下位机程序__采集控制__支持文件__AI批量滤波.vi.xml,910,1,0,0,1,0
+下位机程序__采集控制__支持文件__AI批量采集.vi.xml,4523,3,4,2,2,0
+下位机程序__采集控制__支持文件__AI滤波.vi.xml,1302,1,7,1,0,0
+下位机程序__采集控制__支持文件__AO任务批量配置.vi.xml,2719,2,0,0,2,0
+下位机程序__采集控制__支持文件__AO任务配置.vi.xml,4496,2,2,10,0,0
+下位机程序__采集控制__支持文件__AO批量输出.vi.xml,4816,5,1,2,2,0
+下位机程序__采集控制__支持文件__DAQmx批量开始任务.vi.xml,1627,2,0,0,1,0
+下位机程序__采集控制__支持文件__DAQmx批量清除任务.vi.xml,2049,2,0,0,2,0
+下位机程序__采集控制__支持文件__DI任务批量配置.vi.xml,2750,2,0,0,2,0
+下位机程序__采集控制__支持文件__DI任务配置.vi.xml,1597,2,0,2,0,0
+下位机程序__采集控制__支持文件__DI批量采集.vi.xml,3393,2,0,1,2,0
+下位机程序__采集控制__支持文件__DO任务批量配置.vi.xml,2815,2,0,0,2,0
+下位机程序__采集控制__支持文件__DO任务配置.vi.xml,1618,2,0,2,0,0
+下位机程序__采集控制__支持文件__DO批量输出.vi.xml,5015,3,5,3,3,0
+下位机程序__采集控制__支持文件__RT屏幕打印字符串.vi.xml,875,1,1,1,0,0
+下位机程序__采集控制__支持文件__Smart Buffer (DBL).vi.xml,30098,3,33,13,9,0
+下位机程序__采集控制__支持文件__初始化通道名称.vi.xml,1333,3,2,0,1,0
+下位机程序__采集控制__支持文件__数值数组转换为布尔数组.vi.xml,922,1,1,0,1,0
+下位机程序__采集控制__支持文件__数据转换.vi.xml,11831,3,5,4,6,3
+下位机程序__采集控制__支持文件__文件头信息存储.vi.xml,4613,4,2,1,2,0
+下位机程序__采集控制__支持文件__筛选保存数据.vi.xml,25983,5,45,24,10,0
+下位机程序__采集控制__支持文件__筛选保存数据名称.vi.xml,25955,0,46,24,8,0
+下位机程序__采集控制__支持文件__自定义控件__文件头信息.ctl.xml,197,0,0,0,0,0
+下位机程序__采集控制__支持文件__自定义控件__状态机.ctl.xml,176,0,0,0,0,0
+下位机程序__采集控制__支持文件__获取DAQmx通道索引及数组个数.vi.xml,8355,1,11,8,4,0
+下位机程序__采集控制__支持文件__获取PXI序列号.vi.xml,1096,0,1,0,0,0
+下位机程序__采集控制__支持文件__获取当前时间标签.vi.xml,1291,0,3,2,0,0
+下位机程序__采集控制__支持文件__设置线程运行CPU.vi.xml,1063,2,2,1,0,0
+下位机程序__采集控制__支持文件__重排数组位数.vi.xml,943,0,1,3,1,0
+下位机程序__采集控制__数据保存.vi.xml,52145,2,48,42,7,2
+下位机程序__采集控制__采集控制.vi.xml,2219,2,1,0,1,3
