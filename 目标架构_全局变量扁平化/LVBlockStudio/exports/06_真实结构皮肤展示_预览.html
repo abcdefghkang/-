@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LVBlockStudio · LabVIEW 风格程序框图绘制引擎</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#eef1f4;color:#1f2933;font:13px/1.5 "Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif}
+body.export-mode{background:#fff;overflow:hidden}
+body.export-mode #top, body.export-mode #side, body.export-mode #insp, body.export-mode #hint{display:none!important}
+body.export-mode #main{display:block;overflow:visible;padding:0}
+body.export-mode #stageWrap{border:0;box-shadow:none;margin:0}
+body.export-mode #stage{display:block}
+#top{height:46px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#1e293b;color:#fff;white-space:nowrap;overflow-x:auto}
+#top .brand{font-weight:700;font-size:14px;letter-spacing:.3px;margin-right:6px}
+#top .brand small{font-weight:400;opacity:.65;margin-left:5px;font-size:11px}
+#top button,#top select,#top label.btn{background:#334155;color:#e2e8f0;border:1px solid #475569;border-radius:4px;padding:4px 9px;font-size:12px;cursor:pointer}
+#top button:hover,#top label.btn:hover{background:#475569}
+#top button.on{background:#1864ab;border-color:#3b82f6;color:#fff}
+#top .sep{width:1px;height:22px;background:#475569;margin:0 2px}
+#main{display:flex;height:calc(100% - 46px)}
+#side{width:170px;background:#fff;border-right:1px solid #d8dee6;overflow:auto;padding:8px 8px 20px;flex:none}
+#insp{width:238px;background:#fff;border-left:1px solid #d8dee6;overflow:auto;padding:10px 10px 20px;flex:none}
+#center{flex:1;overflow:auto;padding:16px;position:relative;min-width:0}
+#stageWrap{display:inline-block;background:#fff;border:1px solid #cbd5e1;box-shadow:0 2px 10px rgba(15,23,42,.08);min-width:100%}
+#stage{display:block;background:#fff;user-select:none}
+#hint{position:fixed;left:182px;bottom:6px;color:#64748b;font-size:11.5px;background:rgba(255,255,255,.88);padding:2px 8px;border-radius:4px;pointer-events:none}
+.side-h{font-size:11px;color:#64748b;font-weight:700;letter-spacing:.4px;margin:10px 4px 4px;text-transform:uppercase}
+.side-h:first-child{margin-top:0}
+.pal{display:flex;flex-direction:column;gap:3px}
+.pal button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:#f8fafc;border:1px solid #dde3ea;border-radius:4px;padding:4px 6px;font-size:12px;cursor:pointer;color:#1f2933}
+.pal button:hover{background:#eaf3ff;border-color:#93c5fd}
+.pal .g{width:22px;height:22px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid #94a3b8;border-radius:2px;background:#fff;font-size:11px;font-weight:700}
+.pal .g.str{border-color:#ff00ff;background:#ffe0ff}
+.pal .g.num{border-color:#0000ff;background:#dff1ff}
+.pal .g.bool{border-color:#008000;background:#dfffe0}
+.pal .g.glob{border-color:#e8590c;background:#fff4e6;color:#e8590c}
+.insp-row{margin:7px 0}
+.insp-row label{display:block;font-size:11px;color:#64748b;margin-bottom:2px}
+.insp-row input,.insp-row select,.insp-row textarea{width:100%;border:1px solid #cbd5e1;border-radius:4px;padding:4px 6px;font-size:12px;font-family:inherit;background:#fff}
+.insp-row textarea{height:58px;resize:vertical}
+.insp-title{font-weight:700;font-size:13px;margin:0 0 6px;padding-bottom:5px;border-bottom:1px solid #e2e8f0}
+.insp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btn-danger{background:#fff5f5;border:1px solid #ffa8a8;color:#c92a2a;border-radius:4px;padding:5px 8px;cursor:pointer;width:100%;margin-top:10px}
+.mini-help{font-size:11px;color:#64748b;line-height:1.6;margin-top:8px}
+textarea#jsonBox{display:none}
+</style>
+</head>
+<body>
+<script>window.__LV_SCENE__ = {
+ "version": "1.0",
+ "title": "真实结构皮肤展示",
+ "width": 1280,
+ "height": 1000,
+ "items": [
+  {
+   "id": "title",
+   "type": "text",
+   "label": "LVBlockStudio · 真实 LabVIEW 结构皮肤展示（LabVIEW 2018 原生渲染像素）",
+   "x": 26,
+   "y": 12,
+   "size": 14,
+   "color": "#1864ab"
+  },
+  {
+   "id": "f1",
+   "type": "structure",
+   "subtype": "sequence",
+   "x": 30,
+   "y": 60,
+   "w": 570,
+   "h": 230,
+   "comment": "Flat Sequence（帧 0）",
+   "selector": "假"
+  },
+  {
+   "id": "t0",
+   "type": "terminal",
+   "dir": "control",
+   "label": "输入数组",
+   "dtype": "array_dbl",
+   "x": 60,
+   "y": 130,
+   "w": 130,
+   "h": 38
+  },
+  {
+   "id": "n0",
+   "type": "node",
+   "icon": "generic",
+   "glyph": "ƒ",
+   "label": "Index Array",
+   "x": 250,
+   "y": 134,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "array",
+     "left",
+     0.5
+    ],
+    [
+     "element",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "o0",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "输出",
+   "dtype": "dbl",
+   "x": 420,
+   "y": 130,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "f2",
+   "type": "structure",
+   "subtype": "while",
+   "x": 650,
+   "y": 60,
+   "w": 570,
+   "h": 230,
+   "comment": "While Loop"
+  },
+  {
+   "id": "t1",
+   "type": "terminal",
+   "dir": "control",
+   "label": "停止/输入",
+   "dtype": "dbl",
+   "x": 680,
+   "y": 130,
+   "w": 130,
+   "h": 38
+  },
+  {
+   "id": "n1",
+   "type": "node",
+   "icon": "generic",
+   "glyph": "ƒ",
+   "label": "Wait (ms)",
+   "x": 870,
+   "y": 134,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "ms",
+     "left",
+     0.5
+    ],
+    [
+     "timer",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "输出",
+   "dtype": "dbl",
+   "x": 1040,
+   "y": 130,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "f3",
+   "type": "structure",
+   "subtype": "for",
+   "x": 30,
+   "y": 330,
+   "w": 570,
+   "h": 230,
+   "comment": "For Loop"
+  },
+  {
+   "id": "t2",
+   "type": "terminal",
+   "dir": "control",
+   "label": "输入数组",
+   "dtype": "array_dbl",
+   "x": 60,
+   "y": 400,
+   "w": 130,
+   "h": 38
+  },
+  {
+   "id": "n2",
+   "type": "node",
+   "icon": "generic",
+   "glyph": "ƒ",
+   "label": "Index Array",
+   "x": 250,
+   "y": 404,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "array",
+     "left",
+     0.5
+    ],
+    [
+     "element",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "输出",
+   "dtype": "dbl",
+   "x": 420,
+   "y": 400,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "f4",
+   "type": "structure",
+   "subtype": "case",
+   "x": 650,
+   "y": 330,
+   "w": 570,
+   "h": 230,
+   "comment": "Case Structure",
+   "selector": "真"
+  },
+  {
+   "id": "t3",
+   "type": "terminal",
+   "dir": "control",
+   "label": "停止/输入",
+   "dtype": "dbl",
+   "x": 680,
+   "y": 400,
+   "w": 130,
+   "h": 38
+  },
+  {
+   "id": "n3",
+   "type": "node",
+   "icon": "generic",
+   "glyph": "ƒ",
+   "label": "Wait (ms)",
+   "x": 870,
+   "y": 404,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "ms",
+     "left",
+     0.5
+    ],
+    [
+     "timer",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "o3",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "输出",
+   "dtype": "dbl",
+   "x": 1040,
+   "y": 400,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "f5",
+   "type": "structure",
+   "subtype": "timed",
+   "x": 30,
+   "y": 600,
+   "w": 570,
+   "h": 300,
+   "comment": "Timed Loop"
+  },
+  {
+   "id": "t4",
+   "type": "terminal",
+   "dir": "control",
+   "label": "输入数组",
+   "dtype": "array_dbl",
+   "x": 60,
+   "y": 670,
+   "w": 130,
+   "h": 38
+  },
+  {
+   "id": "n4",
+   "type": "node",
+   "icon": "generic",
+   "glyph": "ƒ",
+   "label": "Index Array",
+   "x": 250,
+   "y": 674,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "array",
+     "left",
+     0.5
+    ],
+    [
+     "element",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "o4",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "输出",
+   "dtype": "dbl",
+   "x": 420,
+   "y": 670,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "f6",
+   "type": "structure",
+   "subtype": "event",
+   "x": 650,
+   "y": 600,
+   "w": 570,
+   "h": 300,
+   "comment": "Event Structure",
+   "selector": "超时"
+  },
+  {
+   "id": "t5",
+   "type": "terminal",
+   "dir": "control",
+   "label": "停止/输入",
+   "dtype": "dbl",
+   "x": 680,
+   "y": 670,
+   "w": 130,
+   "h": 38
+  },
+  {
+   "id": "n5",
+   "type": "node",
+   "icon": "generic",
+   "glyph": "ƒ",
+   "label": "Wait (ms)",
+   "x": 870,
+   "y": 674,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "ms",
+     "left",
+     0.5
+    ],
+    [
+     "timer",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "o5",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "输出",
+   "dtype": "dbl",
+   "x": 1040,
+   "y": 670,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "label": "边框/端子/隧道均取自 LabVIEW 2018 Print.VI To HTML 的真实渲染 PNG；连线与节点仍可在编辑器中拖动修改。",
+   "x": 26,
+   "y": 970,
+   "size": 11.5,
+   "color": "#64748b"
+  }
+ ],
+ "wires": [
+  {
+   "from": [
+    "t0",
+    "value"
+   ],
+   "to": [
+    "n0",
+    "array"
+   ],
+   "dtype": "array_dbl"
+  },
+  {
+   "from": [
+    "n0",
+    "element"
+   ],
+   "to": [
+    "o0",
+    "value"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "t1",
+    "value"
+   ],
+   "to": [
+    "n1",
+    "ms"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "n1",
+    "timer"
+   ],
+   "to": [
+    "o1",
+    "value"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "t2",
+    "value"
+   ],
+   "to": [
+    "n2",
+    "array"
+   ],
+   "dtype": "array_dbl"
+  },
+  {
+   "from": [
+    "n2",
+    "element"
+   ],
+   "to": [
+    "o2",
+    "value"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "t3",
+    "value"
+   ],
+   "to": [
+    "n3",
+    "ms"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "n3",
+    "timer"
+   ],
+   "to": [
+    "o3",
+    "value"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "t4",
+    "value"
+   ],
+   "to": [
+    "n4",
+    "array"
+   ],
+   "dtype": "array_dbl"
+  },
+  {
+   "from": [
+    "n4",
+    "element"
+   ],
+   "to": [
+    "o4",
+    "value"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "t5",
+    "value"
+   ],
+   "to": [
+    "n5",
+    "ms"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "n5",
+    "timer"
+   ],
+   "to": [
+    "o5",
+    "value"
+   ],
+   "dtype": "dbl"
+  }
+ ]
+};</script>
+
+<div id="top">
+  <span class="brand">LVBlockStudio<small>LabVIEW 框图绘制引擎 v1.0</small></span>
+  <button id="btnSelect" class="on" title="选择 / 拖动 (V)">选择</button>
+  <button id="btnConnect" title="连线模式 (C)：拖端口到端口">连线</button>
+  <span class="sep"></span>
+  <select id="selExample" title="载入示例场景"><option value="">载入示例…</option></select>
+  <label class="btn" for="fileImport">导入 JSON</label><input id="fileImport" type="file" accept=".json,application/json" style="display:none">
+  <button id="btnSaveJson">导出 JSON</button>
+  <button id="btnExportSvg">导出 SVG</button>
+  <button id="btnExportPng">导出 PNG (2x)</button>
+  <span class="sep"></span>
+  <button id="btnUndo" title="Ctrl+Z">撤销</button>
+  <button id="btnRedo" title="Ctrl+Y">重做</button>
+  <button id="btnDelete" title="Delete">删除选中</button>
+  <span class="sep"></span>
+  <select id="selZoom"><option value="0.75">75%</option><option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select>
+  <button id="btnClear">清空</button>
+</div>
+<div id="main">
+  <aside id="side">
+    <div class="side-h">结构 Structure</div>
+    <div class="pal">
+      <button data-add="struct:for"><span class="g" style="border-color:#787878">For</span>For Loop</button>
+      <button data-add="struct:while"><span class="g" style="border-color:#787878">Wi</span>While Loop</button>
+      <button data-add="struct:case"><span class="g" style="border-color:#787878">?</span>Case Structure</button>
+      <button data-add="struct:event"><span class="g" style="border-color:#787878">Ev</span>Event Structure</button>
+      <button data-add="struct:sequence"><span class="g" style="border-color:#787878">▤</span>Flat Sequence</button>
+    </div>
+    <div class="side-h">端子 / 变量</div>
+    <div class="pal">
+      <button data-add="terminal:control"><span class="g str">abc</span>控件端子(输入)</button>
+      <button data-add="terminal:indicator"><span class="g num">1.2</span>指示器端子(输出)</button>
+      <button data-add="constant"><span class="g num">#</span>常量 Constant</button>
+      <button data-add="global:read"><span class="g glob">G</span>全局变量·读</button>
+      <button data-add="global:write"><span class="g glob">G</span>全局变量·写</button>
+    </div>
+    <div class="side-h">节点 Nodes</div>
+    <div class="pal" id="nodePal"></div>
+    <div class="side-h">其他</div>
+    <div class="pal">
+      <button data-add="text"><span class="g">T</span>文字注释</button>
+    </div>
+  </aside>
+  <section id="center"><div id="stageWrap"><svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg></div></section>
+  <aside id="insp"><div class="insp-title">属性</div><div id="inspBody"><p class="mini-help">点选一个元素查看/编辑属性。<br>连接线：切到「连线」后从端口拖到端口。</p></div></aside>
+</div>
+<div id="hint">拖动=移动 · 双击=改标签 · 连线模式拖端口 · Delete=删除 · Ctrl+Z=撤销 · 右侧属性可改类型/坐标/文字</div>
+<textarea id="jsonBox"></textarea>
+<script>
+/* ============================================================
+   LVBlockStudio v1.0 — single file LabVIEW-like block diagram studio
+   Scene JSON schema: see README_API.md
+   Programmatic API: window.LVBlocks
+   ============================================================ */
+(function(){
+"use strict";
+const SVGNS="http://www.w3.org/2000/svg";
+const FONT="'Microsoft YaHei UI','Microsoft YaHei','Segoe UI',sans-serif";
+
+const DT={
+  dbl:{label:"DBL 浮点",color:"#FF8C00",fill:"#FFFDD0",badge:"1.23",wire:2},
+  int:{label:"整数 I32/U32",color:"#0000FF",fill:"#DCEFFF",badge:"#",wire:2},
+  bool:{label:"布尔 Boolean",color:"#008000",fill:"#DDFFDD",badge:"TF",wire:2},
+  string:{label:"字符串 String",color:"#FF00FF",fill:"#FFE2FF",badge:"abc",wire:2},
+  path:{label:"路径 Path",color:"#008080",fill:"#D8FFFF",badge:"path",wire:2},
+  err:{label:"错误簇 Error",color:"#B06000",fill:"#FFF0C0",badge:"err",wire:3},
+  ref:{label:"引用 Refnum",color:"#007A3D",fill:"#D8FFE8",badge:"ref",wire:2.2},
+  ref_vi:{label:"VI 引用",color:"#007A3D",fill:"#D8FFE8",badge:"VI",wire:2.2},
+  array_dbl:{label:"DBL 数组 [1D]",color:"#FF8C00",fill:"#FFFDD0",badge:"[1.23]",wire:3.6},
+  array_int:{label:"整数数组 [1D]",color:"#0000FF",fill:"#DCEFFF",badge:"[#]",wire:3.6},
+  array_bool:{label:"布尔数组 [1D]",color:"#008000",fill:"#DDFFDD",badge:"[TF]",wire:3.6},
+  array_string:{label:"字符串数组 [1D]",color:"#FF00FF",fill:"#FFE2FF",badge:"[abc]",wire:3.6},
+  array2d_string:{label:"2D 字符串数组（表）",color:"#FF00FF",fill:"#FFE2FF",badge:"[abc]²",wire:4.6},
+  cluster_error:{label:"错误簇 (3 元素)",color:"#B06000",fill:"#FFF0C0",badge:"err",wire:3},
+  variant:{label:"Variant",color:"#B06000",fill:"#FFF0C0",badge:"var",wire:2.4}
+};
+const ALIAS={double:"dbl",float:"dbl",i32:"int",u32:"int",int32:"int",uint32:"int",integer:"int",boolean:"bool",str:"string",array_double:"array_dbl","array{string}":"array_string","array{bool}":"array_bool","array{int32}":"array_int",array2d:"array2d_string",table:"array2d_string"};
+function normDT(t){ if(!t) return "dbl"; if(DT[t]) return t; if(ALIAS[t]) return ALIAS[t]; return "dbl"; }
+function DTX(t){ return DT[normDT(t)]; }
+
+/* ---------- node icon library: 30x30 LabVIEW-like tiles ---------- */
+/* __SKINS_BEGIN__ */
+const SKINS = {sequence:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAACMCAIAAADN17N/AAAN0ElEQVR42u2cXWwUVf/HZ3be9nX2ve12KdBSii1STKXUFppC2BrQaIqoKGrwBVRiTEzANHqh4UaFSCJXqOHCeGW8AqQpoQghdduyQhGoFchCgXZLX3bpdndnX2Z3Zv8X55/57x8eG3x4nkrN93NxMtszc37z2/385pwzJNDPP/+8x+NZuXJlJpOhKKq7u1tRFFmWq6qqJiYmZFkWBCGTyWhtOp3W6/WFbWFvJpPheT6bzXIcl8vlGIZRFEWn0+XzeZqmKYoiB6qqki6WZcnJDxIom82yLKsoCsMwqqrSNJ3P5ymKIgc6nY505XI5cvIDhkNef3te8+bNu3r1Ks/zDMM0NzdTFCUIQiAQuH37NvPhhx9GIpEdO3Y8+uijbrf7t99++/bbb20228jIyJYtW6anp7ds2TI5Obl169bR0dFt27YNDw+//fbbpB0ZGXnrrbdGR0e3bt0aDodffvnleDy+cePGbDa7fv16lmVbWlpEUVyxYkVpaWl1dfXixYvLysoee+wxh8OxatUqQRBaW1tVVX322WeTyeTmzZvv3Lnz2muvjY2Nvfnmm6FQaPv27Vq47du3h0KhN954Y3x8/NVXX52amnrxxRdTqdQzzzxDUZTP59Pr9Y2NjS6Xq7a2duHChYsWLaqpqSkpKamvrzebzWvXrmUY5qmnnpJledOmTchrTudF03RbW9uuXbtOnTr10ksvPfHEE9XV1d3d3atXr6Y///xzWZbfeeedycnJcDh88OBBn883ODgoCMKGDRtItRVWocFgSKVShS2pxcIzSS2yLEuKXlVVUvSkCslHUu6kCrX60waZIdBdZ94b7q6ny8yBkNdczOvQoUOZTKampubEiRPbtm1zuVxut/ubb77heZ7esWNHe3v74OBgZ2fniRMnyLiqqqZSKVmWtUgMw5hMJoZhSJK5XC6RSJD5gqIoVVX1er3BYKBpmkwcsixLkkR6yQhms5nn+b80/uHDh4eGhsrLy0l748aNBQsW3Lp1q6ysLBQKlZSUTExMuN3uSCRis9lisZjJZEqn0zzPK4pCURTDMLIs6/V6SZJEUYxGo06nc3JysqioaGxszOv1Dg8Pz58//+bNmwsXLiwMVBhueHjY6/Xevn27uLh4cnLS4XBEo1GLxSJJksFgyGazOp2OfAMcx6VSKZPJFI/HbTbbnTt33G73+Pi4x+MJhUJlZWUzB5qjeXk8nlu3bi1atGg28+I4TpIkWZbNZrMoih0dHRs2bKipqdmzZw/LcVw+n49GozU1NU1NTcRIg8FQVVVVXFyczWZJpGQyOTAwEIvFSOHabLbly5eTa/P5PMdxw8PD165dk2WZLIPmzZtXXV2dzWaJ3wzDXLp0aWxsjPh6n+P//vvvfr/f6XT6/X6Hw+H3+61Wa29vr8lkOnPmzKpVq3799dfHH3/80qVLS5YsGRoaKi0tDYfDoiiS/YAgCLFYzOVyjY6OlpeXX7lyZdmyZefOnWtoaDhz5syaNWt6e3tFUfT7/Xa7XQvkdDp7enrsdntvb6/FYunr61uzZk0gEGhoaOjv71+2bNmVK1fKy8tDoZDL5YrH46RKZVm2WCzhcNjr9Q4NDS1ZsuTSpUt1dXWBQGD16tV9fX0mk6m3t9dms/X09GiB/gF5bdq06Y8//iCDz1peX331FXlQ5nI5lmWHhoai0SjxkH7//fd37tzZ29s7NTX1448/qqrK83x/f/+WLVv27dt38+ZNlmVtNltXV9fmzZvXrVtHSurUqVO//PJLZWUledBWVFQ899xzFy5cWLx4saqqsVhsZGTk+vXroVCI53lVVc1ms8fjaWxsZBiG47j7Gb+7u/unn34ym82JRKKwNZlMyWTSaDQmk0mDwUBmIlmWtW2NNm9oOwyyleF5nkxeqVSKXG40GiVJujfEvwxH5tDCcNr+SZuaGYYpDEQm4r8aaK7kRXZ+FRUVNE1fvHjRYrHE4/HZyevjjz/WhBYE4cCBA3a7vbGxcd++fay2JKBp+tSpU+Tj3r17g8Egx3EMw+h0OpZl0+n0+vXrOzs7yQl1dXWyLJNehmHIomf//v1tbW0URSWTyeXLl5MuMnNRFOX1eru7u+9z/BUrVsiyvGfPHgo83Pj9fkEQXnnllb8leuHrEfIXtrBbkiTylmRiYkJb/hJ0Ol0sFpMkKR6Pk5WWZiqBpumRkRFJkiiKCgaDqqreFTubzU5OTgqCwDDMfY6fy+VgzEML0UhRFEVRZvmXYln2T7sKP5hMJnJgsVii0Whhl6IogiCYTCZyDsdxdymrKIrD4SC9Ho/nXqEpinK73X9p/BnuGzw8WtM0zbKs9rLi7+X/GVNTU5PP53meHx0dfe+99yiKIu+uGYYpLi4OBAK1tbWyLLMse+3aNbvdzrIsz/MkDa/Xu2vXri+++EJV1XQ6bbFYOI7jeZ6oqdfr8/n8I488otPpOI67n/EdDgd0efgh/65BzH4oCoxsCnt6eqanp71eL7ktjuNEUSQvMci9KooSj8fT6TS5zGAwWCwWLQeapjOZTDweJ1MPTdMWi8VoNGorG5qmE4lEIpEgH+9nfFEU6+vrYQyYAfKW4+uvv7ZarU1NTf+3KSS0t7dra21FUQqXDWRaKXyvTN64FS6CGYbRTlBV9a51Fcuy2rL7PscPBoP4zcC/v+QYHBzENwL+OUI/bG8VsCkEDyQ0BAJzHR2+AgChAYDQAEBoACA0gNAAQGgAIDQAEBoACA0gNAAQGgAIDQCEBgBCAwgNAIQGAEID8F8VGv9ZEcATGgAIDQCEBgBCAwgNAIQGAEIDAKEBgNAAQgMAoQGA0ABAaAAgNIDQAEBoACA0ABAaAAgNIDQAEBoACA0AhAYAQgMIDQCEBgBCAwChAYQGAEIDAKEBgNAAQGgAoQGA0ABAaAAgNAAQGkBoACA0ABAaAAgNAIQGEBoACA0AhAYAQgMAoQGEBgBCAwChAYDQAEBoAKEBgNAAQGgAIDQAEBpAaAAgNAAQGgAIDSA0vgIAoQGA0ABAaAAgNIDQAEBoACA0ABAaAAgNIDQAEBoACA0AhAYAQgMIDQCEBgBCAwChAYDQAEIDAKEBgNAAQGgAIDSA0ABAaAAgNAAQGgAIDSA0ABAaAAgNAIQGAEKDfxrsw3AT+XyepulAIJDJZJqbm/GrgJl54YUXPB7PypUrM5kMRVF9fX2Kohw6dKiqqmomoXO53Cxrnc/nc7kcTdP5fB4/G/gznn766YGBgY0bN1IUNT4+fvHixf3793d1dfn9/pmEZtlZfX4zDMMwzCwHBXORsbExURQTicTk5GQ4HI5EIt99993g4KAgCP9rj/ZQVBSFpmnyx88++yyRSJhMpmQyaTQak8mkwWBIp9OCIMiyzHFcLpdjGEZVVXJJPp/X6XSKorAsm81meZ7PZDJ6vT6VSpHLjUajJElmszmRSBS2FoslHo/X1tbm8/mff/45nU6Tq/R6fWE4RVF0Oh25T5qmVVVlGKYwUDqdNhgMMwQqbGchr38ZDnk9eF6xWKy9vb2/v7+zs/PEiRMURZ07d05V1VQqpdPpdNoqVntMEiKRyLp166anp1taWiRJampqkmW5vr6epuna2lq9Xl9VVWW1WhcsWFBcXFxcXLxgwQKr1VpVVaXX62tra2marq+vl2W5qalJkqSWlpbp6el169ZFIpHW1tZwOPzkk09qrc/nu3r1amVlZTweX7VqVSqVamhoUBSlrq6OZdmlS5eaTKaKigqn01laWlpaWup0OisqKkwm09KlS1mWraurUxSloaEhlUo1NzfH4/G1a9dOTU35fL5IJFIYqLW1ddbyikQiPp9vampq7dq18Xi8ubkZef1H8uI4Lp/PR6PRmpqaTz755NNPP929e/eXX37Z1dXFVFdXr169OplM9vT06HS6CxcuBAKBwcHB69eve73ekpISURRJW1RUZLPZioqKrFar2+222Wxut9tut7tcLofD4XQ6nU4nOSB/tNvt2mk2m624uFgURdKWlJRYLJbC1uPxMAwjiiI502q1kpZc63K5yDhkfC2c3W4vDFd4h/eG0Foto9nJi7TkHOT1H8lrYGCgqalpZGQklUp9//33gUDgwoULBw4cSKVS9EcffUTT9AcffDA+Ph4Ohw8ePOjz+chypK2tLZPJCIKgTRDkmOf5bDbLsiyZwrSnOzkgU1gul+M4Tpbley8XBIHMNalUqrDV6/UzB1JV9a4pTJsx/yzcDIGQ19zN64cffti5c2dPT8/09PS7775LVsh79+4NBoO6ysrKbDZrMBjKy8vnz5/vdDpff/311tZWhmGOHj1qtVo7OzvNZvPx48cFQTh9+jRN0319fbIsnz9/PhaLXb58eWxs7MaNGzdu3BgbG7t8+XIsFjt//rwsy319fTRNnz59WhCE48ePm83mzs5Oq9V69OhRp9N5+PBhl8tF2iNHjjgcjo6ODlEUjx07ZjQaT548ybKs3+9XFOXs2bPJZHJgYCASiQSDwVAoFAqFgsFgJBIZGBhIJpNnz55VFMXv97Mse/LkSaPReOzYMVEUOzo6HA7HkSNHtECHDx92Op3Ia67nVbhBlCQpGo1KkjQxMUHTNO3z+VwuV1tbWyKRoCiqu7tbURRZlquqqkZGRrQa1eqP4zhShYqiaDsMrQq1fQbDMKQKySVaLRYWPak2rS3sLQxHyl3bYRQ+Xcg+Q9vWPGAg5DVX8hIE4d4n9O7du4eHh/8HJj6XdSl9XAkAAAAASUVORK5CYII=",case:"data:image/png;base64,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",event:"data:image/png;base64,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",while:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAABYCAIAAAALJe6WAAABsElEQVR42u3cMU7rQBRA0TcoO3INBTXZ0+zJ1Cmg9ppMZ9kmQ2yFGQV8ToGElN9YV88T4/fTOI5RkHMOuNs8pPQ9OJ1Rr7l1cGqjanZPrgItCY6mFrdU91NqO23/fgH3fD91S8UZDsGB4BAcCA7BITgQHIIDwSE4EBzxcK8nnc8vpc/1/YeLxUY/hLR+PanvPq/8++HZRWSXUkhuqUTbFzBzmv1anmTTx/LoqlHrjV+4YTGwbk+u02Jilc96Bhs7wiiH5AxHeA7HYc5wnoDwK0ohLYLruldrgtxv+jOBNUGc4RAcCA7BgeAQHAgOwSE4EByCA8EhOMJeathLJeylEvZSIeylEn9lTdCEo/WEs5eKvVTCcziwl0rYSyXspdpLxRkOwYHgEBwIDsGB4BAcggPBITgQHIKD5etJw3CJ9YLhxV4qFV/AfL+2TvjmrUzcUhEcbAgu5TT9LJl/5pg/iRr/mU3pDHfwLw0pp9Fm7n5NdxrSP5oLanOGaz3hXIQqj0U8ATHh2gVnL9UZzi3VhBOcMxyCM+EEZ8IhOBNOcCac4DDhBGfCCc6EQ3Am3OP6ArW0ny/QpOcGAAAAAElFTkSuQmCC",for:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPQAAABYCAIAAABNk008AAAB90lEQVR42u3c3W3qQBCA0VmLjnhPBxSTSlKMO8g7NW0eLAgYnHghP57VOYoiHi4Rij5Gvs4ypdYay0qJRs1PgB902fPu9340/LFyPYx365I9rvi5e79cNtL3NGSHlqftBU2iy5Kh8W2hZnLM71LK0P40fZNjfg8PvS30TQJD4xviqG/6jFvf9Bz3yjuDkDJufdNz3Pqmq7hva9Y3fU5u2Ljys6cCnZvif/8wWWs9fze56dbuydEOrrlB3CBuePJuiWtuNu1weHn4P5SwdeP4di/6V5cl9HEJso/pmOr5gWtuUhV8+po9nkyHQS6OhIibVGp8bsep7pbQWdn19PVd3+Kmo8vu8/eIcLeEXob6cf7AfW6i3/vc4saRVwhnS0DcIG4QN4gbcYO4QdwgbhA3iBtxg7ghMu8tuT0sO47vfmtEH3tL7i6FgEiwt6Ss+ND85VIIyLS3pCx8aL58tRQCMuwtWcra58uI7HtL1kxuyLe3ZPZPZ4+Xl0JAF3tLrpZC6Jsu9pa4z03YWwL2lkA4WwLiBnEjbhA3iBvEDeIGcSNuEDeIG8QN4gZxg7gRN4ib2NoKm0SvVtw0tFITvmZxE+s3M+V6zeLG5Ba3yW1yY3Kb3JjcJjcmt8mNyW1yY3KLG5Nb3Ca3yY3JbXJjcpvcmNwmNyb3wz4Are7ANhUyt1IAAAAASUVORK5CYII=",timed:"data:image/png;base64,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"};
+const SKIN_META = {sequence:[240,140,9],case:[240,140,12],event:[240,140,12],while:[208,88,16],for:[244,88,16],timed:[600,250,12]};
+/* __SKINS_END__ */
+const NODE_PORTS={
+  index_array:[["array","left",0.30],["index","left",0.74],["element","right",0.50]],
+  build_array:[["array","left",0.30],["element","left",0.72],["appended array","right",0.50]],
+  replace_subset:[["array","left",0.24],["index","left",0.50],["new element/subarray","left",0.78],["output array","right",0.50]],
+  search_1d:[["array","left",0.32],["element","left",0.72],["index","right",0.50]],
+  equal:[["x","left",0.32],["y","left",0.72],["result","right",0.50]],
+  not_equal:[["x","left",0.32],["y","left",0.72],["result","right",0.50]],
+  and:[["x","left",0.32],["y","left",0.72],["result","right",0.50]],
+  or:[["x","left",0.32],["y","left",0.72],["result","right",0.50]],
+  greater:[["x","left",0.32],["y","left",0.72],["result","right",0.50]],
+  increment:[["x","left",0.50],["x+1","right",0.50]],
+  add:[["x","left",0.32],["y","left",0.72],["x+y","right",0.50]],
+  array_size:[["array","left",0.45],["size","right",0.50]],
+  property:[["reference","left",0.32],["value","right",0.45],["error","right",0.80]],
+  invoke:[["reference","left",0.32],["error","right",0.50]],
+  call_vi:[["input","left",0.35],["output","right",0.50],["error out","right",0.78]],
+  read_key:[["config ref","left",0.32],["key","left",0.72],["value","right",0.45]],
+  open_config:[["path","left",0.32],["config ref","right",0.45]],
+  close_config:[["config ref","left",0.32],["error out","right",0.50]],
+  concat:[["string","left",0.35],["concatenated","right",0.50]],
+  format:[["format","left",0.30],["value","left",0.70],["result","right",0.50]],
+  wait_ms:[["ms","left",0.40],["timer","right",0.50]],
+  build_waveform:[["Y","left",0.35],["dt","bottom",0.50],["waveform","right",0.50]],
+  unbundle:[["input cluster","left",0.50],["field","right",0.50]],
+  select:[["t?","left",0.25],["s?","left",0.50],["f?","left",0.75],["result","right",0.50]]
+};
+function glyph(icon){
+  switch(icon){
+    case "index_array": return '<rect x="5" y="5" width="20" height="20" rx="1" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/><rect x="8" y="8" width="4" height="4" fill="#64748b"/><rect x="15" y="8" width="4" height="4" fill="#64748b"/><rect x="8" y="15" width="4" height="4" fill="#64748b"/><rect x="15" y="15" width="4" height="4" fill="#f97316"/><path d="M22 17 h4 M24 15 l2 2 l-2 2" stroke="#1d4ed8" stroke-width="1.5" fill="none"/>';
+    case "build_array": return '<rect x="8" y="6" width="12" height="4" fill="#60a5fa"/><rect x="6" y="13" width="16" height="4" fill="#60a5fa"/><rect x="10" y="20" width="10" height="4" fill="#f97316"/>';
+    case "replace_subset": return '<rect x="5" y="8" width="20" height="14" rx="1" fill="#e2e8f0" stroke="#64748b"/><rect x="8" y="11" width="4" height="4" fill="#64748b"/><rect x="14" y="11" width="4" height="4" fill="#64748b"/><rect x="8" y="17" width="4" height="4" fill="#f97316"/><path d="M16 18 l5 5 M21 18 l-5 5" stroke="#dc2626" stroke-width="1.4"/>';
+    case "search_1d": return '<circle cx="13" cy="13" r="6" fill="#e0f2fe" stroke="#1d4ed8" stroke-width="1.6"/><path d="M17.5 17.5 L24 24" stroke="#1d4ed8" stroke-width="2"/><rect x="10" y="11" width="2" height="2" fill="#1d4ed8"/><rect x="13.5" y="11" width="2" height="2" fill="#1d4ed8"/>';
+    case "equal": return '<text x="15" y="20" text-anchor="middle" font-size="18" font-weight="700" fill="#111">=</text>';
+    case "not_equal": return '<text x="15" y="20" text-anchor="middle" font-size="17" font-weight="700" fill="#111">≠</text>';
+    case "and": return '<text x="15" y="21" text-anchor="middle" font-size="17" font-weight="700" fill="#111">∧</text>';
+    case "or": return '<text x="15" y="21" text-anchor="middle" font-size="17" font-weight="700" fill="#111">∨</text>';
+    case "greater": return '<text x="15" y="20" text-anchor="middle" font-size="17" font-weight="700" fill="#111">&gt;</text>';
+    case "increment": return '<text x="15" y="19" text-anchor="middle" font-size="10" font-weight="700" fill="#111">x+1</text>';
+    case "add": return '<text x="15" y="20" text-anchor="middle" font-size="17" font-weight="700" fill="#111">+</text>';
+    case "array_size": return '<text x="15" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#111">s<tspan font-size="9">n</tspan></text>';
+    case "property": return '<circle cx="15" cy="15" r="5.5" fill="none" stroke="#334155" stroke-width="2"/><circle cx="15" cy="15" r="2" fill="#334155"/><path d="M15 4v3M15 23v3M4 15h3M23 15h3M7.2 7.2l2.2 2.2M20.6 20.6l2.2 2.2M22.8 7.2l-2.2 2.2M9.4 20.6l-2.2 2.2" stroke="#334155" stroke-width="1.6"/>';
+    case "invoke": return '<polygon points="9,6 24,15 9,24" fill="#2563eb"/><rect x="11" y="8" width="4" height="14" fill="#93c5fd" opacity=".8"/>';
+    case "call_vi": return '<rect x="5" y="7" width="20" height="16" rx="1.5" fill="#fff7ed" stroke="#c2410c"/><text x="15" y="19" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a3412">VI</text><circle cx="7" cy="10" r="1.4" fill="#1d4ed8"/><circle cx="7" cy="20" r="1.4" fill="#1d4ed8"/><circle cx="23" cy="15" r="1.4" fill="#1d4ed8"/>';
+    case "read_key": return '<text x="15" y="20" text-anchor="middle" font-size="10" font-weight="700" fill="#111">KEY</text>';
+    case "open_config": return '<rect x="4" y="8" width="22" height="16" rx="1" fill="#fff7ed" stroke="#c2410c"/><path d="M4 11h9l2 3h11" fill="none" stroke="#c2410c"/><text x="16" y="21" text-anchor="middle" font-size="7.5" font-weight="700" fill="#9a3412">INI</text>';
+    case "close_config": return '<rect x="5" y="7" width="20" height="16" rx="1" fill="#f1f5f9" stroke="#475569"/><path d="M11 15h8M15 11l4 4-4 4" fill="none" stroke="#334155" stroke-width="1.6"/>';
+    case "concat": return '<text x="15" y="20" text-anchor="middle" font-size="10" font-weight="700" fill="#111">abc→</text>';
+    case "format": return '<text x="15" y="19" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111">%f→s</text>';
+    case "wait_ms": return '<text x="15" y="20" text-anchor="middle" font-size="10" font-weight="700" fill="#111">20ms</text>';
+    case "build_waveform": return '<path d="M4 16 Q8 6 12 15 T20 15 T27 12" fill="none" stroke="#1d4ed8" stroke-width="1.8"/><path d="M4 21h24" stroke="#64748b" stroke-width="1"/>';
+    case "unbundle": return '<rect x="6" y="6" width="8" height="18" fill="#dbeafe" stroke="#1d4ed8"/><text x="20" y="19" text-anchor="middle" font-size="11" font-weight="700" fill="#111">→</text>';
+    case "select": return '<text x="15" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#111">? :</text>';
+    default: return '<text x="15" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">ƒ</text>';
+  }
+}
+const NODE_LIB={
+  index_array:"Index Array",build_array:"Build Array",replace_subset:"Replace Array Subset",search_1d:"Search 1D Array",
+  equal:"Equal?",not_equal:"Not Equal?",and:"And",or:"Or",greater:"Greater?",increment:"Increment",add:"Add",
+  array_size:"Array Size",property:"Property Node",invoke:"Invoke Node",call_vi:"Run VI / Call VI",
+  read_key:"Read Key.vi",open_config:"Open Config Data.vi",close_config:"Close Config Data.vi",
+  concat:"Concatenate Strings",format:"Format Into String",wait_ms:"Wait (ms)",build_waveform:"Build Waveform",
+  unbundle:"Unbundle By Name",select:"Select"
+};
+
+/* ---------- state ---------- */
+let scene={version:"1.0",title:"未命名场景",width:1000,height:620,items:[],wires:[]};
+let svg,layers={},sel=null,mode="select",zoom=1;
+let drag=null,pendingWire=null,tempWireEl=null;
+let undoStack=[],redoStack=[];
+let idSeq=1;
+
+function nextId(prefix){ let id; do{ id=prefix+(idSeq++); }while(findItem(id)||scene.wires.some(w=>w.id===id)); return id; }
+function findItem(id){ return scene.items.find(i=>i.id===id); }
+function normEndpoint(ep){ if(!ep) return null; if(Array.isArray(ep)) return {item:ep[0],port:ep[1]}; if(typeof ep==="string"){ const p=ep.split(":"); return {item:p[0],port:p[1]||"value"}; } return {item:ep.item,port:ep.port||"value"}; }
+function snapshot(){ return JSON.stringify(scene); }
+function pushUndo(){ undoStack.push(snapshot()); if(undoStack.length>60) undoStack.shift(); redoStack=[]; }
+function undo(){ if(!undoStack.length) return; redoStack.push(snapshot()); scene=JSON.parse(undoStack.pop()); sel=null; render(); renderInspector(); }
+function redo(){ if(!redoStack.length) return; undoStack.push(snapshot()); scene=JSON.parse(redoStack.pop()); sel=null; render(); renderInspector(); }
+
+/* ---------- geometry ---------- */
+function constText(it){ return String(it.display!==undefined?it.display:(it.value!==undefined?it.value:(it.label!==undefined?it.label:"0"))); }
+function nodeLabelLines(it){ if(it.type!=="node"||it.labelBelow===false) return []; return String(it.label||"").split("\n"); }
+function itemSize(it){
+  if(it.type==="node") return {w:it.w||30,h:it.h||30};
+  if(it.type==="constant"){ const lines=constText(it).split("\n"); const maxc=Math.max.apply(null,lines.map(l=>l.length)); const w=it.w||Math.max(28,Math.round(maxc*8+16)); return {w:w,h:it.h||Math.max(24,lines.length*16+10)}; }
+  if(it.type==="terminal"||it.type==="global"){ const w=it.w||Math.max(70,Math.round(String(it.label||"").length*13+46)); return {w:w,h:it.h||38}; }
+  if(it.type==="structure") return {w:it.w||400,h:it.h||220};
+  if(it.type==="text") return {w:it.w||Math.max(40,it.label.length*13),h:it.h||18};
+  return {w:it.w||120,h:it.h||40};
+}
+function setImgHref(img,uri){
+  img.setAttribute("href",uri);
+  img.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",uri);
+}
+function patchSkin(g,uri,iw,ih,sx,sy,sw,sh,dx,dy,dw,dh){
+  const n=mk("svg",{x:dx,y:dy,width:dw,height:dh,viewBox:`${sx} ${sy} ${sw} ${sh}`,preserveAspectRatio:"none","pointer-events":"none"},g);
+  const img=mk("image",{x:0,y:0,width:iw,height:ih},n);
+  setImgHref(img,uri);
+}
+function drawRealSkin(g,it,sub){
+  const uri=SKINS[sub];
+  if(!uri) return false;
+  const meta=SKIN_META[sub]||[240,140,12], iw=meta[0], ih=meta[1], b=meta[2];
+  const x=it.x,y=it.y,w=it.w||400,h=it.h||220;
+  const bb=Math.max(3,Math.min(b,Math.floor(Math.min(w,h)/3)));
+  const sx=[[0,bb],[bb,Math.max(1,iw-2*bb)],[iw-bb,bb]];
+  const sy=[[0,bb],[bb,Math.max(1,ih-2*bb)],[ih-bb,bb]];
+  const dx=[[0,bb],[bb,Math.max(1,w-2*bb)],[w-bb,bb]];
+  const dy=[[0,bb],[bb,Math.max(1,h-2*bb)],[h-bb,bb]];
+  for(let r=0;r<3;r++) for(let c=0;c<3;c++){
+    patchSkin(g,uri,iw,ih,sx[c][0],sy[r][0],sx[c][1],sy[r][1],x+dx[c][0],y+dy[r][0],dx[c][1],dy[r][1]);
+  }
+  return true;
+}
+function nodeDefs(it){
+  if(it && Array.isArray(it.ports) && it.ports.length) return it.ports;
+  return NODE_PORTS[it.icon]||[["in","left",0.5],["out","right",0.5]];
+}
+function defaultPortSide(it,port){
+  if(it.type==="node"){ const defs=nodeDefs(it); const d=defs.find(p=>p[0]===port); return d?d[1]:"right"; }
+  if(it.type==="structure"){ if(it.subtype==="while"&&port==="stop") return "right"; return "right"; }
+  if(it.type==="terminal") return it.dir==="indicator" ? "left" : "right";
+  if(it.type==="global") return it.mode==="write" ? "left" : "right";
+  if(it.type==="constant") return "right";
+  return "right";
+}
+function portPos(it,port){
+  const sz=itemSize(it);
+  if(it.type==="structure" && it.subtype==="while" && port==="stop"){
+    return {x:it.x+sz.w-14,y:it.y+sz.h-14,side:"left"};
+  }
+  if(it.type==="node"){
+    const defs=nodeDefs(it);
+    const d=defs.find(p=>p[0]===port);
+    if(d){
+      const side=d[1],f=d[2];
+      if(side==="left") return {x:it.x,y:it.y+sz.h*f,side};
+      if(side==="right") return {x:it.x+sz.w,y:it.y+sz.h*f,side};
+      if(side==="top") return {x:it.x+sz.w*f,y:it.y,side};
+      if(side==="bottom") return {x:it.x+sz.w*f,y:it.y+sz.h,side};
+    }
+    return {x:it.x+sz.w,y:it.y+sz.h/2,side:"right"};
+  }
+  const side=defaultPortSide(it,port);
+  if(side==="left") return {x:it.x,y:it.y+sz.h/2,side};
+  if(side==="right") return {x:it.x+sz.w,y:it.y+sz.h/2,side};
+  if(side==="top") return {x:it.x+sz.w/2,y:it.y,side};
+  return {x:it.x+sz.w/2,y:it.y+sz.h,side};
+}
+function getPorts(item){
+  const it=typeof item==="string"?findItem(item):item; if(!it) return [];
+  if(it.type==="node"){
+    const defs=nodeDefs(it);
+    return defs.map(d=>{ const p=portPos(it,d[0]); return {name:d[0],side:d[1],x:p.x,y:p.y}; });
+  }
+  if(it.type==="structure"){
+    if(it.subtype==="while"){ const p=portPos(it,"stop"); return [{name:"stop",side:"left",x:p.x,y:p.y}]; }
+    return [];
+  }
+  if(it.type==="terminal"||it.type==="global"||it.type==="constant"){
+    const p=portPos(it,"value"); return [{name:"value",side:p.side,x:p.x,y:p.y}];
+  }
+  return [];
+}
+function inferDtype(a,b){
+  const ia=findItem(a.item), ib=findItem(b.item);
+  if(ia && ia.dtype) return normDT(ia.dtype);
+  if(ib && ib.dtype) return normDT(ib.dtype);
+  return "dbl";
+}
+function routeWire(w){
+  if(w.points && w.points.length>=2) return w.points.map(p=>Array.isArray(p)?{x:p[0],y:p[1]}:{x:p.x,y:p.y});
+  const a=normEndpoint(w.from), b=normEndpoint(w.to);
+  const ia=findItem(a.item), ib=findItem(b.item);
+  if(!ia||!ib) return [];
+  const sp=portPos(ia,a.port), tp=portPos(ib,b.port);
+  const d=12;
+  const ext=(p)=>{ if(p.side==="right") return {x:p.x+d,y:p.y}; if(p.side==="left") return {x:p.x-d,y:p.y}; if(p.side==="top") return {x:p.x,y:p.y-d}; return {x:p.x,y:p.y+d}; };
+  const so=ext(sp), ti=ext(tp);
+  const hs=(sp.side==="right"||sp.side==="left"), ht=(tp.side==="right"||tp.side==="left");
+  if(hs&&ht&&((sp.side==="right"&&tp.side==="left")||(sp.side==="left"&&tp.side==="right"))||(hs&&ht&&Math.abs(sp.x-tp.x)>40)){
+    const mx=Math.round((so.x+ti.x)/2);
+    return [{x:sp.x,y:sp.y},so,{x:mx,y:so.y},{x:mx,y:ti.y},ti,{x:tp.x,y:tp.y}];
+  }
+  if(!hs&&!ht){ const my=Math.round((so.y+ti.y)/2); return [{x:sp.x,y:sp.y},so,{x:so.x,y:my},{x:ti.x,y:my},ti,{x:tp.x,y:tp.y}]; }
+  return [{x:sp.x,y:sp.y},so,{x:ti.x,y:so.y},ti,{x:tp.x,y:tp.y}];
+}
+
+/* ---------- SVG helpers ---------- */
+function mk(tag,attrs,parent){
+  const e=document.createElementNS(SVGNS,tag);
+  if(attrs) for(const k in attrs){ if(attrs[k]!==undefined&&attrs[k]!==null) e.setAttribute(k,attrs[k]); }
+  if(parent) parent.appendChild(e);
+  return e;
+}
+function elText(parent,x,y,str,opts){
+  opts=opts||{};
+  const t=mk("text",{x:x,y:y,"text-anchor":opts.anchor||"middle","dominant-baseline":"central",
+    "font-family":FONT,"font-size":opts.size||12,"font-weight":opts.weight||"400","fill":opts.fill||"#111827",
+    "pointer-events":"none"},parent);
+  t.textContent=str; return t;
+}
+function truncLabel(str,maxW,size){
+  const per=size*0.95; const max=Math.max(2,Math.floor(maxW/per));
+  if(str.length<=max) return str; return str.slice(0,Math.max(1,max-1))+"…";
+}
+
+/* ---------- item renderers ---------- */
+function renderStructure(g,it){
+  const w=it.w||400,h=it.h||220;
+  const grp=mk("g",{"data-item":it.id,class:"item struct"},g);
+  const sub=it.subtype||"for";
+  mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"#ffffff",stroke:"#ffffff","stroke-width":0},grp);
+  const usedSkin=drawRealSkin(grp,it,sub);
+  if(!usedSkin){
+    if(sub==="sequence"){
+      mk("rect",{x:it.x-2,y:it.y-2,width:w+4,height:h+4,rx:1,fill:"none",stroke:"#6b7280","stroke-width":1.3},grp);
+      mk("rect",{x:it.x+4,y:it.y+4,width:Math.max(1,w-8),height:Math.max(1,h-8),rx:0,fill:"none",stroke:"url(#seqHatch)","stroke-width":8},grp);
+      mk("rect",{x:it.x+8,y:it.y+8,width:Math.max(1,w-16),height:Math.max(1,h-16),rx:0,fill:"none",stroke:"#6b7280","stroke-width":1.3},grp);
+    } else if(sub==="case"||sub==="event"){
+      mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"none",stroke:"url(#caseChain)","stroke-width":6},grp);
+      mk("rect",{x:it.x+3,y:it.y+3,width:Math.max(1,w-6),height:Math.max(1,h-6),rx:1,fill:"none",stroke:"#6b7280","stroke-width":1.1},grp);
+    } else if(sub==="timed"){
+      mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"none",stroke:"#2b6cb0","stroke-width":4},grp);
+      elText(grp,it.x+26,it.y+17,"Timed Loop",{anchor:"start",size:11,weight:"600",fill:"#1d4ed8"});
+    } else {
+      mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"none",stroke:"#6b7280","stroke-width":2.6},grp);
+      if(sub==="for"||sub==="while"){
+        if(sub==="for"){
+          mk("rect",{x:it.x+5,y:it.y+5,width:15,height:15,fill:"#0000FF"},grp);
+          elText(grp,it.x+12.5,it.y+13,"N",{size:9.5,weight:"700",fill:"#fff"});
+        }
+        mk("rect",{x:it.x+5,y:it.y+h-20,width:15,height:15,fill:"#0000FF"},grp);
+        elText(grp,it.x+12.5,it.y+h-12,"i",{size:9.5,weight:"700",fill:"#fff"});
+        if(sub==="while"){
+          mk("circle",{cx:it.x+w-14,cy:it.y+h-14,r:7,fill:"#ffffff",stroke:"#e00000","stroke-width":2},grp);
+          mk("rect",{x:it.x+w-17,y:it.y+h-17,width:6,height:6,fill:"#e00000"},grp);
+        }
+      }
+    }
+  }
+  if(sub==="for"||sub==="while"){
+    if(sub==="for"){
+      mk("rect",{x:it.x+5,y:it.y+5,width:15,height:15,fill:"#0000FF"},grp);
+      elText(grp,it.x+12.5,it.y+13,"N",{size:9.5,weight:"700",fill:"#fff"});
+    }
+    mk("rect",{x:it.x+5,y:it.y+h-20,width:15,height:15,fill:"#0000FF"},grp);
+    elText(grp,it.x+12.5,it.y+h-12,"i",{size:9.5,weight:"700",fill:"#fff"});
+    if(sub==="while"){
+      mk("circle",{cx:it.x+w-14,cy:it.y+h-14,r:7,fill:"#ffffff",stroke:"#e00000","stroke-width":2},grp);
+      mk("rect",{x:it.x+w-17,y:it.y+h-17,width:6,height:6,fill:"#e00000"},grp);
+    }
+  }
+  if(sub==="timed" && usedSkin && SKINS.timed){
+    patchSkin(grp,SKINS.timed,600,250,0,0,132,112,it.x+2,it.y+2,132,112);
+  }
+  if((sub==="case"||sub==="event") && usedSkin){
+    const sel=it.selector || (sub==="event" ? "事件分支" : "True");
+    const tw=Math.max(54,String(sel).length*8.2+36);
+    const lx=it.x+(w-tw)/2, ly=it.y+4;
+    mk("rect",{x:lx,y:ly,width:tw,height:18,rx:1.5,fill:"#ffffff",stroke:"#5b7db1","stroke-width":1},grp);
+    elText(grp,lx+tw/2,ly+9.5,truncLabel(String(sel),tw-28,10.5),{size:10.5,weight:"600"});
+    mk("path",{d:`M ${lx+7} ${ly+6} l 4 6 l 4 -6`,fill:"none",stroke:"#334155","stroke-width":1.1},grp);
+    mk("path",{d:`M ${lx+tw-15} ${ly+6} l 4 6 l 4 -6`,fill:"none",stroke:"#334155","stroke-width":1.1},grp);
+  }
+  mk("rect",{x:it.x,y:it.y,width:w,height:h,rx:1,fill:"none",stroke:"transparent","stroke-width":10,"pointer-events":"stroke"},grp);
+  if(it.comment){
+    elText(grp,it.x+28,it.y+16,String(it.comment),{anchor:"start",size:11,fill:"#475569"});
+  }
+  if(sel&&sel.kind==="item"&&sel.id===it.id){
+    mk("rect",{x:it.x-4,y:it.y-4,width:w+8,height:h+8,fill:"none",stroke:"#1864ab","stroke-width":1, "stroke-dasharray":"4 3","pointer-events":"none"},g);
+  }
+  return grp;
+}
+function renderNode(g,it){
+  const icon=it.icon||"call_vi";
+  const label=it.label!==undefined?it.label:(icon==="generic"?"":(NODE_LIB[icon]||icon));
+  const w=it.w||30,h=it.h||30;
+  const grp=mk("g",{"data-item":it.id,class:"item node"},g);
+  const x=it.x,y=it.y;
+  mk("rect",{x:x,y:y,width:w,height:h,rx:1.5,fill:it.fill||"#FFFBD6",stroke:"#4b5563","stroke-width":1.1},grp);
+  const inner=mk("g",{transform:`translate(${x},${y})`},grp);
+  if(icon==="generic" || Array.isArray(it.ports)){
+    elText(inner,w/2,h/2+0.5,String(it.glyph!==undefined?it.glyph:"ƒ"),{size:it.gsize||15,weight:"700",fill:it.gcolor||"#1f2937"});
+  } else {
+    inner.innerHTML=glyph(icon);
+  }
+  if(it.labelBelow===false){
+    if(label) elText(grp,x+w/2,y+h/2+0.5,String(label),{size:it.lsize||10.5,weight:"600",fill:"#111827"});
+  } else if(label){
+    const lines=String(label).split("\n");
+    lines.forEach((ln,i)=>{
+      elText(grp,x+w/2,y+h+12+i*14,String(ln),{size:(String(ln).length>14?10.2:11.2),fill:"#111827"});
+    });
+  }
+  if(sel&&sel.kind==="item"&&sel.id===it.id){
+    mk("rect",{x:x-4,y:y-4,width:w+8,height:h+8,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
+  }
+  return grp;
+}
+function renderTerminal(g,it){
+  const dt=DTX(it.dtype),sz=itemSize(it);
+  const grp=mk("g",{"data-item":it.id,class:"item terminal"},g);
+  mk("rect",{x:it.x,y:it.y,width:sz.w,height:sz.h,rx:2,fill:it.dir==="control"?dt.fill:"#ffffff",stroke:dt.color,"stroke-width":2.2},grp);
+  const label=String(it.label||"");
+  const bw=Math.min(58,Math.round(dt.badge.length*6.8+12));
+  if(it.dir==="control"){
+    mk("path",{d:`M ${it.x} ${it.y} L ${it.x+6} ${it.y+sz.h/2} L ${it.x} ${it.y+sz.h} Z`,fill:dt.color},grp);
+  }
+  const maxW=sz.w-bw-16;
+  const fs=Math.min(13,Math.max(10,Math.floor(maxW/Math.max(4,label.length*0.95))));
+  elText(grp,it.x+sz.w/2-bw/2+3,it.y+sz.h/2+0.5,truncLabel(label,maxW,fs),{size:fs,weight:"600",fill:"#111827"});
+  mk("rect",{x:it.x+sz.w-bw-5,y:it.y+sz.h/2-8,width:bw,height:16,rx:1.5,fill:"#ffffff",stroke:dt.color,"stroke-width":1},grp);
+  elText(grp,it.x+sz.w-bw/2-5,it.y+sz.h/2+0.3,truncLabel(dt.badge,bw-4,8),{size:8,weight:"600",fill:dt.color});
+  if(sel&&sel.kind==="item"&&sel.id===it.id) mk("rect",{x:it.x-4,y:it.y-4,width:sz.w+8,height:sz.h+8,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
+  return grp;
+}
+function renderConstant(g,it){
+  const sz=itemSize(it),dt=DTX(it.dtype);
+  const grp=mk("g",{"data-item":it.id,class:"item constant"},g);
+  mk("rect",{x:it.x,y:it.y,width:sz.w,height:sz.h,rx:1.5,fill:"#ffffff",stroke:dt.color,"stroke-width":1.5},grp);
+  const lines=constText(it).split("\n"), lh=16;
+  const y0=it.y+sz.h/2+0.5-(lines.length-1)*lh/2;
+  lines.forEach((ln,i)=>elText(grp,it.x+sz.w/2,y0+i*lh,ln,{size:it.fs||11.5,weight:"600",fill:dt.color}));
+  if(it.tip) { const tt=mk("title",{},grp); tt.textContent=String(it.tip); }
+  if(sel&&sel.kind==="item"&&sel.id===it.id) mk("rect",{x:it.x-4,y:it.y-4,width:sz.w+8,height:sz.h+8,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
+  return grp;
+}
+function renderGlobal(g,it){
+  const dt=DTX(it.dtype),sz=itemSize(it);
+  const grp=mk("g",{"data-item":it.id,class:"item global"},g);
+  mk("rect",{x:it.x,y:it.y,width:sz.w,height:sz.h,rx:2,fill:"#FFF9F2",stroke:"#E8590C","stroke-width":1.8},grp);
+  mk("rect",{x:it.x+4,y:it.y+sz.h/2-8,width:16,height:16,rx:1.5,fill:"#E8590C"},grp);
+  elText(grp,it.x+12,it.y+sz.h/2+0.2,"G",{size:9.5,weight:"700",fill:"#fff"});
+  const txt=String(it.label||"全局变量");
+  elText(grp,it.x+22+(sz.w-26)/2,it.y+sz.h/2-6,truncLabel(txt,sz.w-28,12),{size:12,weight:"600",fill:"#7c2d12"});
+  elText(grp,it.x+22+(sz.w-26)/2,it.y+sz.h/2+8,(it.mode==="write"?"写 · ":"读 · ")+dt.label,{size:8.8,fill:"#b45309"});
+  if(sel&&sel.kind==="item"&&sel.id===it.id) mk("rect",{x:it.x-4,y:it.y-4,width:sz.w+8,height:sz.h+8,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
+  return grp;
+}
+function renderText(g,it){
+  const grp=mk("g",{"data-item":it.id,class:"item text"},g);
+  const lines=String(it.label||"").split("\n");
+  let y=it.y;
+  lines.forEach(ln=>{ elText(grp,it.x,y+10,ln,{anchor:"start",size:it.size||12,fill:it.color||"#475569"}); y+=(it.size||12)+5; });
+  if(sel&&sel.kind==="item"&&sel.id===it.id){
+    const w=itemSize(it).w,h=y-it.y+2;
+    mk("rect",{x:it.x-3,y:it.y-2,width:w+6,height:h+4,fill:"none",stroke:"#1864ab","stroke-width":1,"stroke-dasharray":"4 3","pointer-events":"none"},g);
+  }
+  return grp;
+}
+
+/* ---------- wires and tunnels ---------- */
+function renderWire(g,w){
+  const pts=routeWire(w); if(pts.length<2) return;
+  const dt=DTX(w.dtype||inferDtype(normEndpoint(w.from)||{},normEndpoint(w.to)||{}));
+  const col=dt.color,sw=w.width||dt.wire;
+  const grp=mk("g",{"data-wire":w.id,class:"wire"},g);
+  const d=pts.map((p,i)=>(i?"L":"M")+" "+p.x+" "+p.y).join(" ");
+  mk("path",{d:d,fill:"none",stroke:col,"stroke-width":sw,"stroke-linejoin":"round","stroke-linecap":"round","pointer-events":"none"},grp);
+  mk("path",{d:d,fill:"none",stroke:"transparent","stroke-width":Math.max(10,sw+8),"pointer-events":"stroke",style:"cursor:pointer"},grp);
+  if(sel&&sel.kind==="wire"&&sel.id===w.id){
+    mk("path",{d:d,fill:"none",stroke:"#1864ab","stroke-width":sw+4,opacity:.32,"pointer-events":"none"},grp);
+  }
+  return {pts,col};
+}
+function drawTunnels(g,wiresGeom){
+  const frames=scene.items.filter(i=>i.type==="structure");
+  const seen=new Set();
+  wiresGeom.forEach(wg=>{
+    if(!wg) return;
+    const {pts,col}=wg;
+    for(let i=0;i<pts.length-1;i++){
+      const a=pts[i],b=pts[i+1];
+      frames.forEach(fr=>{
+        const x=fr.x,y=fr.y,w=fr.w,h=fr.h;
+        let hits=[];
+        if(a.x===b.x && a.x>x+2 && a.x<x+w-2){
+          [y,y+h].forEach(by=>{ if((a.y<by&&b.y>by)||(a.y>by&&b.y<by)) hits.push([a.x,by]); });
+        } else if(a.y===b.y && a.y>y+2 && a.y<y+h-2){
+          [x,x+w].forEach(bx=>{ if((a.x<bx&&b.x>bx)||(a.x>bx&&b.x<bx)) hits.push([bx,a.y]); });
+        }
+        hits.forEach(([hx,hy])=>{
+          const k=Math.round(hx)+","+Math.round(hy);
+          if(seen.has(k)) return; seen.add(k);
+          mk("rect",{x:hx-4,y:hy-4,width:8,height:8,fill:"#ffffff",stroke:col,"stroke-width":1.3,"pointer-events":"none"},g);
+        });
+      });
+    }
+  });
+}
+
+/* ---------- full render ---------- */
+function render(){
+  svg=document.getElementById("stage");
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const W=scene.width||1000,H=scene.height||620;
+  svg.setAttribute("width",Math.round(W*zoom)); svg.setAttribute("height",Math.round(H*zoom));
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const bg=mk("g",{id:"layer-bg"},svg); mk("rect",{x:0,y:0,width:W,height:H,fill:"#ffffff"},bg);
+  const defs=mk("defs",{},svg);
+  defs.innerHTML='<pattern id="seqHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f3eedc"/><rect width="4.5" height="9" fill="#b8b29b"/></pattern><pattern id="caseChain" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#ffffff"/><circle cx="3" cy="3" r="1.7" fill="#40474f"/></pattern>';
+  const lg=mk("g",{id:"layer-struct"},svg);
+  const lw=mk("g",{id:"layer-wires"},svg);
+  const lt=mk("g",{id:"layer-tunnels"},svg);
+  const li=mk("g",{id:"layer-items"},svg);
+  const lo=mk("g",{id:"layer-overlay","pointer-events":"none"},svg);
+  // structures behind items
+  scene.items.filter(i=>i.type==="structure").forEach(it=>renderStructure(lg,it));
+  // wires
+  const geoms=[];
+  scene.wires.forEach(w=>{ geoms.push(renderWire(lw,w)); });
+  drawTunnels(lt,geoms);
+  // other items
+  scene.items.filter(i=>i.type!=="structure").forEach(it=>{
+    if(it.type==="node") renderNode(li,it);
+    else if(it.type==="terminal") renderTerminal(li,it);
+    else if(it.type==="constant") renderConstant(li,it);
+    else if(it.type==="global") renderGlobal(li,it);
+    else if(it.type==="text") renderText(li,it);
+  });
+  // ports overlay in connect mode
+  if(mode==="connect"){
+    const po=mk("g",{id:"ports"},lo); po.setAttribute("pointer-events","all");
+    scene.items.forEach(it=>{
+      getPorts(it).forEach(p=>{
+        mk("circle",{cx:p.x,cy:p.y,r:7,fill:"rgba(24,100,171,.22)",stroke:"#1864ab","stroke-width":1.4,"data-port-item":it.id,"data-port-name":p.name,style:"cursor:crosshair"},po);
+      });
+    });
+  }
+  if(drag && drag.moved){
+    // simple status nothing
+  }
+}
+function renderAll(){ render(); renderInspector(); }
+
+/* ---------- inspector ---------- */
+function renderInspector(){
+  const body=document.getElementById("inspBody");
+  if(!sel){ body.innerHTML='<p class="mini-help">点选一个元素查看/编辑属性。<br>连接线：切到「连线」后从端口拖到端口。</p>'; return; }
+  if(sel.kind==="wire"){
+    const w=scene.wires.find(x=>x.id===sel.id); if(!w){body.innerHTML="";return;}
+    body.innerHTML=`<div class="insp-title">连线 ${w.id}</div>
+      <div class="insp-row"><label>数据类型</label><select id="iWdtype">${Object.keys(DT).map(k=>`<option value="${k}" ${normDT(w.dtype)===k?"selected":""}>${DT[k].label}</option>`).join("")}</select></div>
+      <div class="insp-row"><label>起点 item:port</label><input id="iWfrom" value='${JSON.stringify(w.from)}'></div>
+      <div class="insp-row"><label>终点 item:port</label><input id="iWto" value='${JSON.stringify(w.to)}'></div>
+      <div class="insp-row"><label>自定义拐点 points（JSON数组，可留空自动布线）</label><textarea id="iWpoints" placeholder="[]">${w.points?JSON.stringify(w.points):""}</textarea></div>
+      <button class="btn-danger" id="iWdel">删除连线</button>`;
+    document.getElementById("iWdtype").onchange=e=>{pushUndo();w.dtype=e.target.value;render();};
+    document.getElementById("iWfrom").onchange=e=>{try{pushUndo();w.from=JSON.parse(e.target.value);render();}catch(_){}};
+    document.getElementById("iWto").onchange=e=>{try{pushUndo();w.to=JSON.parse(e.target.value);render();}catch(_){}};
+    document.getElementById("iWpoints").onchange=e=>{try{const v=e.target.value.trim();pushUndo();w.points=v?JSON.parse(v):undefined;delete w.points;if(v)w.points=JSON.parse(v);render();}catch(_){}};
+    document.getElementById("iWdel").onclick=()=>deleteSel();
+    return;
+  }
+  const it=findItem(sel.id); if(!it){body.innerHTML="";return;}
+  const sz=itemSize(it);
+  let h=`<div class="insp-title">${it.type} · ${it.id}</div>`;
+  if(it.type==="text"){
+    h+=`<div class="insp-row"><label>文字</label><textarea id="iLabel">${escHtml(it.label||"")}</textarea></div>
+        <div class="insp-row"><label>字号</label><input id="iSize" type="number" value="${it.size||12}"></div>`;
+  } else {
+    h+=`<div class="insp-row"><label>${it.type==="constant"?"值 / 标签":"标签 label"}</label><input id="iLabel" value="${escHtml(it.label!==undefined?it.label:"")}"></div>`;
+  }
+  if(it.type==="constant") h+=`<div class="insp-row"><label>值 value</label><input id="iValue" value="${escHtml(it.value!==undefined?it.value:"")}"></div>`;
+  if(["terminal","constant","global","node","structure"].includes(it.type)&&it.type!=="structure"){
+    h+=`<div class="insp-row"><label>数据类型 dtype</label><select id="iDtype">${Object.keys(DT).map(k=>`<option value="${k}" ${normDT(it.dtype)===k?"selected":""}>${DT[k].label}</option>`).join("")}</select></div>`;
+  }
+  if(it.type==="terminal") h+=`<div class="insp-row"><label>方向 dir</label><select id="iDir"><option value="control" ${it.dir!=="indicator"?"selected":""}>control 输入(输出端口在右)</option><option value="indicator" ${it.dir==="indicator"?"selected":""}>indicator 输出(输入端口在左)</option></select></div>`;
+  if(it.type==="global") h+=`<div class="insp-row"><label>读写 mode</label><select id="iMode"><option value="read" ${it.mode!=="write"?"selected":""}>read 读(输出在右)</option><option value="write" ${it.mode==="write"?"selected":""}>write 写(输入在左)</option></select></div>`;
+  if(it.type==="node") h+=`<div class="insp-row"><label>图标 icon</label><select id="iIcon">${Object.keys(NODE_LIB).map(k=>`<option value="${k}" ${it.icon===k?"selected":""}>${NODE_LIB[k]}</option>`).join("")}</select></div>`;
+  if(it.type==="structure"){
+    h+=`<div class="insp-row"><label>结构 subtype</label><select id="iSub">${["for","while","case","event","sequence","timed"].map(k=>`<option value="${k}" ${it.subtype===k?"selected":""}>${k}</option>`).join("")}</select></div>
+        <div class="insp-row"><label>选择器/分支 selector（Case/Event）</label><input id="iSelector" value="${escHtml(it.selector||"")}"></div>`;
+  }
+  h+=`<div class="insp-grid"><div class="insp-row"><label>x</label><input id="iX" type="number" value="${it.x}"></div>
+      <div class="insp-row"><label>y</label><input id="iY" type="number" value="${it.y}"></div>
+      <div class="insp-row"><label>w</label><input id="iW" type="number" value="${sz.w}"></div>
+      <div class="insp-row"><label>h</label><input id="iH" type="number" value="${sz.h}"></div></div>`;
+  if(it.type==="structure") h+=`<div class="insp-row"><label>注释 comment</label><input id="iComment" value="${escHtml(it.comment||"")}"></div>`;
+  h+=`<button class="btn-danger" id="iDel">删除选中元素</button>`;
+  body.innerHTML=h;
+  const bind=(id,fn)=>{const e=document.getElementById(id); if(e) e.onchange=()=>{pushUndo();fn(e.value);render();renderInspector();};};
+  bind("iLabel",v=>{ if(it.type==="text") it.label=v; else it.label=v; });
+  bind("iValue",v=>it.value=v);
+  bind("iDtype",v=>it.dtype=v);
+  bind("iDir",v=>it.dir=v);
+  bind("iMode",v=>it.mode=v);
+  bind("iIcon",v=>{it.icon=v; if(!it.label||Object.values(NODE_LIB).includes(it.label)) it.label=NODE_LIB[v];});
+  bind("iSub",v=>it.subtype=v);
+  bind("iSelector",v=>it.selector=v);
+  bind("iX",v=>it.x=Number(v)||0);
+  bind("iY",v=>it.y=Number(v)||0);
+  bind("iW",v=>it.w=Number(v)||20);
+  bind("iH",v=>it.h=Number(v)||20);
+  bind("iComment",v=>it.comment=v);
+  bind("iSize",v=>it.size=Number(v)||12);
+  document.getElementById("iDel").onclick=()=>deleteSel();
+}
+function escHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ---------- editing actions ---------- */
+function deleteSel(){
+  if(!sel) return; pushUndo();
+  if(sel.kind==="item"){ scene.items=scene.items.filter(i=>i.id!==sel.id); scene.wires=scene.wires.filter(w=>{ const a=normEndpoint(w.from),b=normEndpoint(w.to); return a.item!==sel.id&&b.item!==sel.id; }); }
+  else if(sel.kind==="wire") scene.wires=scene.wires.filter(w=>w.id!==sel.id);
+  sel=null; renderAll();
+}
+function addItemToScene(item){
+  pushUndo();
+  if(!item.id) item.id=nextId(item.type==="structure"?"f":(item.type==="node"?"n":(item.type==="wire"?"w":(item.type==="global"?"g":"t"))));
+  if(item.type==="node"&&!item.label) item.label=NODE_LIB[item.icon]||item.icon;
+  if(item.x===undefined) item.x=60; if(item.y===undefined) item.y=60;
+  scene.items.push(item); sel={kind:"item",id:item.id}; renderAll(); return item;
+}
+function addWireObj(w){
+  if(!w.from||!w.to) return null;
+  const a=normEndpoint(w.from),b=normEndpoint(w.to);
+  if(a.item===b.item) return null;
+  pushUndo();
+  if(!w.id) w.id=nextId("w");
+  w.from=a; w.to=b; w.dtype=normDT(w.dtype||inferDtype(a,b));
+  scene.wires.push(w); sel={kind:"wire",id:w.id}; renderAll(); return w;
+}
+
+/* ---------- pointer interaction ---------- */
+function svgPoint(evt){
+  const r=svg.getBoundingClientRect();
+  return {x:(evt.clientX-r.left)/zoom,y:(evt.clientY-r.top)/zoom};
+}
+function onPointerDown(evt){
+  const t=evt.target;
+  if(mode==="connect"){
+    if(t.dataset && t.dataset.portItem){
+      pendingWire={item:t.dataset.portItem,port:t.dataset.portName};
+      evt.preventDefault();
+      return;
+    }
+  }
+  const itemEl=t.closest ? t.closest("[data-item]") : null;
+  if(itemEl && !(t.closest&&t.closest("[data-port-item]"))){
+    const id=itemEl.getAttribute("data-item"); const it=findItem(id); if(!it) return;
+    sel={kind:"item",id}; renderAll();
+    const p=svgPoint(evt);
+    drag={id,ox:p.x-it.x,oy:p.y-it.y,moved:false};
+    evt.preventDefault(); return;
+  }
+  const wireEl=t.closest ? t.closest("[data-wire]") : null;
+  if(wireEl){ sel={kind:"wire",id:wireEl.getAttribute("data-wire")}; renderAll(); return; }
+  sel=null; renderAll();
+}
+function onPointerMove(evt){
+  if(pendingWire){
+    const p=svgPoint(evt);
+    const ov=document.getElementById("layer-overlay"); if(!ov) return;
+    if(tempWireEl && tempWireEl.parentNode) tempWireEl.parentNode.removeChild(tempWireEl);
+    const it=findItem(pendingWire.item); const sp=it?portPos(it,pendingWire.port):p;
+    const col=DTX(it?it.dtype:"dbl").color;
+    tempWireEl=mk("line",{x1:sp.x,y1:sp.y,x2:p.x,y2:p.y,stroke:col,"stroke-width":2,"stroke-dasharray":"4 3","pointer-events":"none"},ov);
+    return;
+  }
+  if(drag){
+    const it=findItem(drag.id); if(!it) return;
+    const p=svgPoint(evt);
+    let nx=Math.round(p.x-drag.ox), ny=Math.round(p.y-drag.oy);
+    if(!evt.altKey){ nx=Math.round(nx/8)*8; ny=Math.round(ny/8)*8; }
+    if(nx!==it.x||ny!==it.y){
+      if(!drag.moved) pushUndo();
+      it.x=nx; it.y=ny; drag.moved=true; render();
+    }
+  }
+}
+function onPointerUp(evt){
+  if(pendingWire){
+    const t=evt.target;
+    if(t.dataset && t.dataset.portItem){
+      const to={item:t.dataset.portItem,port:t.dataset.portName};
+      if(to.item!==pendingWire.item){
+        const src=findItem(pendingWire.item), dst=findItem(to.item);
+        const d1=src?src.dtype:null, d2=dst?dst.dtype:null;
+        let dt=d1||d2||"dbl";
+        if(src&&dst&&src.type==="node"&&(src.icon==="equal"||src.icon==="and"||src.icon==="greater"||src.icon==="not_equal")) dt="bool";
+        addWireObj({from:pendingWire,to:to,dtype:dt});
+      }
+    }
+    pendingWire=null; if(tempWireEl&&tempWireEl.parentNode) tempWireEl.parentNode.removeChild(tempWireEl); tempWireEl=null; render();
+    return;
+  }
+  if(drag){ drag=null; renderAll(); }
+}
+
+/* ---------- toolbar / palette ---------- */
+const ADD_DEFS={
+  "struct:for":{type:"structure",subtype:"for",selector:"",x:0,y:0,w:460,h:220},
+  "struct:while":{type:"structure",subtype:"while",selector:"",x:0,y:0,w:460,h:220},
+  "struct:case":{type:"structure",subtype:"case",selector:"True",x:0,y:0,w:460,h:220},
+  "struct:event":{type:"structure",subtype:"event",selector:"事件分支",x:0,y:0,w:460,h:220},
+  "struct:sequence":{type:"structure",subtype:"sequence",selector:"",x:0,y:0,w:460,h:220},
+  "struct:timed":{type:"structure",subtype:"timed",selector:"",x:0,y:0,w:460,h:220},
+  "terminal:control":{type:"terminal",dir:"control",label:"控件输入",dtype:"string",w:100,h:38},
+  "terminal:indicator":{type:"terminal",dir:"indicator",label:"指示输出",dtype:"dbl",w:100,h:38},
+  "constant":{type:"constant",value:"0",dtype:"int"},
+  "global:read":{type:"global",mode:"read",label:"全局变量",dtype:"array2d_string",w:170,h:42},
+  "global:write":{type:"global",mode:"write",label:"全局变量",dtype:"array2d_string",w:170,h:42},
+  "text":{type:"text",label:"注释文字",size:12}
+};
+function addAtCenter(def){
+  const center=document.getElementById("center");
+  const x=Math.round((center.scrollLeft+center.clientWidth/2)/zoom-60);
+  const y=Math.round((center.scrollTop+center.clientHeight/2)/zoom-20);
+  const obj=JSON.parse(JSON.stringify(def));
+  obj.x=x; obj.y=y;
+  if(obj.type==="structure" && (obj.w||0)===0){ obj.w=460; obj.h=220; }
+  addItemToScene(obj);
+}
+function selectMode(m){ mode=m; document.getElementById("btnSelect").classList.toggle("on",m==="select"); document.getElementById("btnConnect").classList.toggle("on",m==="connect"); render(); }
+
+/* ---------- export / import / api ---------- */
+function cleanSvgString(){
+  const W=scene.width||1000,H=scene.height||620;
+  render();
+  const clone=svg.cloneNode(true);
+  clone.setAttribute("width",W); clone.setAttribute("height",H);
+  clone.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const ov=clone.querySelector("#layer-overlay"); if(ov) ov.remove();
+  clone.setAttribute("xmlns",SVGNS);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(clone);
+}
+function download(name,blob){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function exportSVGFile(name){ download((name||"diagram")+".svg",new Blob([cleanSvgString()],{type:"image/svg+xml;charset=utf-8"})); }
+function exportPNGFile(name,scale,cb){
+  scale=scale||2; const W=scene.width||1000,H=scene.height||620;
+  const svgStr=cleanSvgString(); const blob=new Blob([svgStr],{type:"image/svg+xml;charset=utf-8"});
+  const url=URL.createObjectURL(blob); const img=new Image();
+  img.onload=function(){
+    const cv=document.createElement("canvas"); cv.width=Math.round(W*scale); cv.height=Math.round(H*scale);
+    const ctx=cv.getContext("2d"); ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.drawImage(img,0,0,cv.width,cv.height);
+    URL.revokeObjectURL(url);
+    cv.toBlob(b=>{ if(cb) cb(cv); else download((name||"diagram")+".png",b); },"image/png");
+  };
+  img.onerror=function(){ URL.revokeObjectURL(url); if(cb) cb(null); };
+  img.src=url;
+}
+function setScene(sc){
+  if(typeof sc==="string") sc=JSON.parse(sc);
+  scene=Object.assign({version:"1.0",title:"",width:1000,height:620,items:[],wires:[]},JSON.parse(JSON.stringify(sc)));
+  scene.items.forEach(it=>{ if(!it.id) it.id=nextId("x"); });
+  scene.wires.forEach(w=>{ if(!w.id) w.id=nextId("w"); if(w.from) w.from=normEndpoint(w.from); if(w.to) w.to=normEndpoint(w.to); });
+  idSeq=Math.max(idSeq,1);
+  sel=null; undoStack=[]; redoStack=[]; renderAll();
+  window.dispatchEvent(new CustomEvent("lvblocks:change",{detail:{scene}}));
+}
+function getScene(){ return JSON.parse(JSON.stringify(scene)); }
+
+const API={
+  version:"1.0",
+  DT,NODE_LIB,NODE_PORTS,
+  getScene, setScene, load:setScene,
+  clear(){ setScene({version:"1.0",title:"",width:scene.width,height:scene.height,items:[],wires:[]}); },
+  add(item){ return addItemToScene(item); },
+  addWire(w){ return addWireObj(w); },
+  update(id,patch){ const it=findItem(id); if(!it) return null; pushUndo(); Object.assign(it,patch); render(); return it; },
+  remove(id){ sel={kind:"item",id}; deleteSel(); },
+  getPorts, listDtypes(){return Object.keys(DT);}, listIcons(){return Object.keys(NODE_LIB);},
+  render, exportSVG:cleanSvgString, exportSVGFile, exportPNGFile,
+  examples(){ return Object.keys(EXAMPLES); }, loadExample(name){ if(EXAMPLES[name]) setScene(JSON.parse(JSON.stringify(EXAMPLES[name]))); },
+  undo,redo,deleteSel
+};
+window.LVBlocks=API;
+
+/* ---------- examples (our transformed project diagrams) ---------- */
+const EXAMPLES={
+"界面索引刷新":{
+ version:"1.0",title:"界面索引刷新",width:960,height:420,items:[
+  {id:"t1",type:"terminal",dir:"control",label:"表_00 信号总表",dtype:"array2d_string",x:20,y:36,w:160,h:42},
+  {id:"f1",type:"structure",subtype:"for",x:205,y:85,w:440,h:235,comment:"For Loop 行 i（自动索引）"},
+  {id:"n1",type:"node",icon:"index_array",label:"Index Array",x:250,y:130},
+  {id:"c1",type:"constant",dtype:"int",value:"2",x:405,y:132},
+  {id:"n2",type:"node",icon:"index_array",label:"Index Array",x:250,y:225},
+  {id:"c2",type:"constant",dtype:"int",value:"6",x:405,y:228},
+  {id:"i1",type:"terminal",dir:"indicator",label:"实时_模拟量只读名称",dtype:"array_string",x:700,y:135,w:200,h:42},
+  {id:"i2",type:"terminal",dir:"indicator",label:"AImax数组",dtype:"array_string",x:700,y:228,w:200,h:42},
+  {id:"t2",type:"terminal",dir:"control",label:"实时_模拟量只读值",dtype:"array_dbl",x:20,y:350,w:160,h:42},
+  {id:"c0",type:"constant",dtype:"int",value:"0",x:220,y:348},
+  {id:"n3",type:"node",icon:"index_array",label:"Index Array",x:315,y:345},
+  {id:"i3",type:"terminal",dir:"indicator",label:"通道0当前值",dtype:"dbl",x:470,y:345,w:150,h:42}
+ ],wires:[
+  {from:["t1","value"],to:["n1","array"],dtype:"array2d_string"},
+  {from:["t1","value"],to:["n2","array"],dtype:"array2d_string"},
+  {from:["c1","value"],to:["n1","index"],dtype:"int"},
+  {from:["c2","value"],to:["n2","index"],dtype:"int"},
+  {from:["n1","element"],to:["i1","value"],dtype:"string"},
+  {from:["n2","element"],to:["i2","value"],dtype:"string"},
+  {from:["t2","value"],to:["n3","array"],dtype:"array_dbl"},
+  {from:["c0","value"],to:["n3","index"],dtype:"int"},
+  {from:["n3","element"],to:["i3","value"],dtype:"dbl"}
+ ]
+},
+"配置分区读取":{
+ version:"1.0",title:"配置分区读取",width:960,height:320,items:[
+  {id:"t1",type:"terminal",dir:"control",label:"配置_系统信息",dtype:"array2d_string",x:20,y:70,w:170,h:42},
+  {id:"f1",type:"structure",subtype:"for",x:225,y:65,w:430,h:195},
+  {id:"n1",type:"node",icon:"index_array",label:"Index Array",x:255,y:120},
+  {id:"c1",type:"constant",dtype:"int",value:"0",x:390,y:122},
+  {id:"n2",type:"node",icon:"index_array",label:"Index Array",x:255,y:200},
+  {id:"c2",type:"constant",dtype:"int",value:"1",x:390,y:202},
+  {id:"i1",type:"terminal",dir:"indicator",label:"键列表",dtype:"array_string",x:705,y:110,w:160,h:42},
+  {id:"i2",type:"terminal",dir:"indicator",label:"值列表",dtype:"array_string",x:705,y:200,w:160,h:42},
+  {id:"tx",type:"text",label:"行 = [键, 值]；Col 0 → 键，Col 1 → 值",x:230,y:285,size:12}
+ ],wires:[
+  {from:["t1","value"],to:["n1","array"],dtype:"array2d_string"},
+  {from:["t1","value"],to:["n2","array"],dtype:"array2d_string"},
+  {from:["c1","value"],to:["n1","index"],dtype:"int"},
+  {from:["c2","value"],to:["n2","index"],dtype:"int"},
+  {from:["n1","element"],to:["i1","value"],dtype:"string"},
+  {from:["n2","element"],to:["i2","value"],dtype:"string"}
+ ]
+},
+"用户登录校验":{
+ version:"1.0",title:"用户登录校验",width:960,height:460,items:[
+  {id:"u",type:"terminal",dir:"control",label:"用户名",dtype:"string",x:24,y:38,w:96,h:38},
+  {id:"p",type:"terminal",dir:"control",label:"密码",dtype:"string",x:24,y:100,w:96,h:38},
+  {id:"tab",type:"terminal",dir:"control",label:"表_01_用户管理",dtype:"array2d_string",x:14,y:335,w:165,h:44},
+  {id:"f1",type:"structure",subtype:"for",x:205,y:105,w:455,h:315},
+  {id:"c1",type:"constant",dtype:"int",value:"1",x:225,y:150},
+  {id:"c2",type:"constant",dtype:"int",value:"2",x:225,y:215},
+  {id:"c3",type:"constant",dtype:"int",value:"3",x:225,y:300},
+  {id:"n1",type:"node",icon:"index_array",label:"Index Array",x:300,y:145},
+  {id:"n2",type:"node",icon:"index_array",label:"Index Array",x:300,y:210},
+  {id:"n3",type:"node",icon:"index_array",label:"Index Array",x:300,y:295},
+  {id:"e1",type:"node",icon:"equal",label:"Equal?",x:420,y:145},
+  {id:"e2",type:"node",icon:"equal",label:"Equal?",x:420,y:225},
+  {id:"an",type:"node",icon:"and",label:"And",x:520,y:185},
+  {id:"o1",type:"terminal",dir:"indicator",label:"匹配结果",dtype:"array_bool",x:720,y:140,w:170,h:42},
+  {id:"o2",type:"terminal",dir:"indicator",label:"用户权限列",dtype:"array_string",x:720,y:285,w:170,h:42}
+ ],wires:[
+  {from:["u","value"],to:["e1","x"],dtype:"string"},
+  {from:["p","value"],to:["e2","x"],dtype:"string"},
+  {from:["tab","value"],to:["n1","array"],dtype:"array2d_string"},
+  {from:["tab","value"],to:["n2","array"],dtype:"array2d_string"},
+  {from:["tab","value"],to:["n3","array"],dtype:"array2d_string"},
+  {from:["c1","value"],to:["n1","index"],dtype:"int"},
+  {from:["c2","value"],to:["n2","index"],dtype:"int"},
+  {from:["c3","value"],to:["n3","index"],dtype:"int"},
+  {from:["n1","element"],to:["e1","y"],dtype:"string"},
+  {from:["n2","element"],to:["e2","y"],dtype:"string"},
+  {from:["e1","result"],to:["an","x"],dtype:"bool"},
+  {from:["e2","result"],to:["an","y"],dtype:"bool"},
+  {from:["an","result"],to:["o1","value"],dtype:"bool"},
+  {from:["n3","element"],to:["o2","value"],dtype:"string"}
+ ]
+},
+"界面刷新循环":{
+ version:"1.0",title:"界面刷新循环",width:960,height:430,items:[
+  {id:"v",type:"terminal",dir:"control",label:"实时_模拟量只读值",dtype:"array_dbl",x:20,y:48,w:165,h:42},
+  {id:"rw",type:"terminal",dir:"control",label:"实时_模拟量读写值",dtype:"array_dbl",x:20,y:142,w:165,h:42},
+  {id:"st",type:"terminal",dir:"control",label:"停止",dtype:"bool",x:20,y:236,w:96,h:38},
+  {id:"z",type:"constant",dtype:"int",value:"0",x:80,y:340},
+  {id:"f1",type:"structure",subtype:"while",x:225,y:35,w:310,h:340},
+  {id:"n1",type:"node",icon:"index_array",label:"Index Array",x:270,y:100},
+  {id:"n2",type:"node",icon:"replace_subset",label:"Replace Array Subset",x:385,y:95},
+  {id:"o1",type:"terminal",dir:"indicator",label:"通道0当前值",dtype:"dbl",x:605,y:95,w:150,h:42},
+  {id:"o2",type:"terminal",dir:"indicator",label:"写回数组",dtype:"array_dbl",x:605,y:215,w:150,h:42}
+ ],wires:[
+  {from:["v","value"],to:["n1","array"],dtype:"array_dbl"},
+  {from:["z","value"],to:["n1","index"],dtype:"int"},
+  {from:["z","value"],to:["n2","index"],dtype:"int"},
+  {from:["rw","value"],to:["n2","array"],dtype:"array_dbl"},
+  {from:["n1","element"],to:["n2","new element/subarray"],dtype:"dbl"},
+  {from:["n1","element"],to:["o1","value"],dtype:"dbl"},
+  {from:["n2","output array"],to:["o2","value"],dtype:"array_dbl"},
+  {from:["st","value"],to:["f1","stop"],dtype:"bool"}
+ ]
+}
+};
+
+/* ---------- init UI ---------- */
+function initUI(){
+  svg=document.getElementById("stage");
+  // node palette
+  const np=document.getElementById("nodePal");
+  Object.keys(NODE_LIB).forEach(k=>{
+    const b=document.createElement("button"); b.dataset.add="node:"+k;
+    b.innerHTML='<span class="g">'+(k==="equal"?"=":k==="and"?"∧":k==="property"?"⚙":k==="invoke"?"▶":k==="call_vi"?"VI":"ƒ")+'</span>'+NODE_LIB[k];
+    np.appendChild(b);
+  });
+  // example select
+  const selEx=document.getElementById("selExample");
+  Object.keys(EXAMPLES).forEach(n=>{ const o=document.createElement("option"); o.value=n; o.textContent=n+"（内置示例）"; selEx.appendChild(o); });
+  selEx.onchange=()=>{ if(selEx.value){ setScene(JSON.parse(JSON.stringify(EXAMPLES[selEx.value]))); selEx.value=""; } };
+  // palette clicks
+  document.getElementById("side").addEventListener("click",e=>{
+    const b=e.target.closest("button[data-add]"); if(!b) return;
+    const key=b.dataset.add;
+    if(key.startsWith("node:")) addItemToScene({type:"node",icon:key.slice(5),label:NODE_LIB[key.slice(5)],x:80,y:60});
+    else if(ADD_DEFS[key]) addAtCenter(ADD_DEFS[key]);
+  });
+  document.getElementById("btnSelect").onclick=()=>selectMode("select");
+  document.getElementById("btnConnect").onclick=()=>selectMode("connect");
+  document.getElementById("btnDelete").onclick=()=>deleteSel();
+  document.getElementById("btnUndo").onclick=undo; document.getElementById("btnRedo").onclick=redo;
+  document.getElementById("btnClear").onclick=()=>{ if(confirm("清空当前场景？")) setScene({version:"1.0",title:"",width:scene.width,height:scene.height,items:[],wires:[]}); };
+  document.getElementById("btnSaveJson").onclick=()=>download((scene.title||"scene")+".json",new Blob([JSON.stringify(getScene(),null,2)],{type:"application/json"}));
+  document.getElementById("btnExportSvg").onclick=()=>exportSVGFile(scene.title||"diagram");
+  document.getElementById("btnExportPng").onclick=()=>exportPNGFile(scene.title||"diagram",2);
+  document.getElementById("fileImport").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ setScene(JSON.parse(r.result)); }catch(err){ alert("JSON 解析失败："+err.message); } }; r.readAsText(f,"utf-8"); e.target.value=""; };
+  document.getElementById("selZoom").onchange=e=>{ zoom=parseFloat(e.target.value); render(); };
+  document.addEventListener("keydown",e=>{
+    const tag=(e.target.tagName||"").toLowerCase();
+    if(tag==="input"||tag==="textarea"||tag==="select") return;
+    if(e.key==="Delete"||e.key==="Backspace"){ deleteSel(); e.preventDefault(); }
+    else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){ e.shiftKey?redo():undo(); e.preventDefault(); }
+    else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){ redo(); e.preventDefault(); }
+    else if(e.key.toLowerCase()==="v"){ selectMode("select"); }
+    else if(e.key.toLowerCase()==="c"){ selectMode("connect"); }
+    else if(e.key==="Escape"){ pendingWire=null; sel=null; renderAll(); }
+  });
+  svg.addEventListener("pointerdown",onPointerDown);
+  window.addEventListener("pointermove",onPointerMove);
+  window.addEventListener("pointerup",onPointerUp);
+  svg.addEventListener("dblclick",e=>{
+    const itemEl=e.target.closest?e.target.closest("[data-item]"):null;
+    if(!itemEl) return;
+    const it=findItem(itemEl.getAttribute("data-item")); if(!it) return;
+    const cur=it.type==="constant"?(it.value!==undefined?it.value:""):(it.label||"");
+    const v=prompt("修改标签/值：",cur);
+    if(v!==null){ pushUndo(); if(it.type==="constant") it.value=v; else it.label=v; renderAll(); }
+  });
+  window.addEventListener("message",ev=>{
+    if(ev.data && ev.data.type==="lvblocks:load"){ try{ setScene(ev.data.scene); ev.source.postMessage({type:"lvblocks:loaded",ok:true},"*"); }catch(e){ ev.source.postMessage({type:"lvblocks:loaded",ok:false,error:String(e)},"*"); } }
+    if(ev.data && ev.data.type==="lvblocks:get"){ ev.source.postMessage({type:"lvblocks:scene",scene:getScene()},"*"); }
+  });
+  // load scene from injected / URL / storage
+  let initial=null;
+  if(window.__LV_SCENE__) initial=window.__LV_SCENE__;
+  else { const m=location.search.match(/[?&]scene=([^&]+)/); if(m){ try{ initial=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))); }catch(_){} } }
+  if(window.__LV_EXPORT__){ document.body.classList.add("export-mode"); document.getElementById("top").style.display="none"; document.getElementById("hint").style.display="none"; }
+  if(initial) setScene(initial); else setScene(JSON.parse(JSON.stringify(EXAMPLES["界面索引刷新"])));
+  window.dispatchEvent(new CustomEvent("lvblocks:ready",{detail:{api:API}}));
+}
+document.addEventListener("DOMContentLoaded",function(){
+  if(!document.getElementById("stage")) return;
+  initUI();
+});
+})();
+</script>
+</body>
+</html>

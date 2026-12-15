@@ -17,13 +17,19 @@ LVBlockStudio/
 │  ├─ 02_配置分区读取.json
 │  ├─ 03_用户登录校验.json
 │  ├─ 04_界面刷新循环.json
-│  └─ 05_流体试验台_AIXML.json # 由真实 VI 的 AIXML 自动转换（见 §8）
+│  ├─ 05_流体试验台_AIXML.json # 由真实 VI 的 AIXML 自动转换（见 §7）
+│  └─ 06_真实结构皮肤展示.json # 6 种真实 LabVIEW 结构皮肤展示（见 §8）
 ├─ exports/                  # CLI 实测导出的 PNG / SVG
 │  ├─ 01_界面索引刷新.png …
 │  ├─ 04_界面刷新循环.svg
 │  ├─ 05_流体试验台_AIXML.png / .svg
-│  └─ 05_流体试验台_AIXML_预览.html # 编辑器 + 预载该场景，双击即可看
+│  ├─ 05_流体试验台_AIXML_预览.html # 编辑器 + 预载该场景，双击即可看
+│  ├─ 06_真实结构皮肤展示.png / _预览.html
+│  └─ 04_界面刷新循环.png 等实测导出
 ├─ tools/aixml2scene.py      # AIXML → 场景 JSON（含自动布局）
+├─ tools/extract_skins.py    # 从 LabVIEW 原生渲染 PNG 提取 6 种结构皮肤并嵌入 HTML
+├─ assets/source/            # 用于提取皮肤的 LabVIEW 2018 原生渲染 PNG
+└─ assets/skins/             # sequence/case/event/for/while/timed 真实结构外框 PNG
 └─ README_API.md             # 本文件：场景格式 / JS API / CLI / AI 接入
 ```
 
@@ -109,7 +115,7 @@ LVBlockStudio/
 - `selector`: Case/Event 顶部的选择器文字（如 `"True"`、`"\"Idle\", Default"`、`"菜单选择"`）
 - `comment`: 结构框左上内部注释（可选，画在 N 右边）
 - For/While 提供端口：`while` 的 `stop` 端口（右下红圆，可接布尔停止线）；内部元素照常按场景坐标放置，跨结构边框的连线自动产生隧道方块。
-- `sequence` 用米黄斜纹胶卷边框（LabVIEW Flat Sequence 外观）；`case/event` 用链状粗边框 + 顶部居中选择器标签（左右箭头）；`for/while` 用灰色粗边框 + 蓝色 N/i + 红色停止端子。
+- **六种结构均已换成 LabVIEW 2018 原生渲染像素皮肤**（见 §8）：`sequence`（帧号 0）、`case`（链状边框+选择器）、`event`、`for`（N/i）、`while`（i/停止端子+隧道）、`timed`（计时配置面板）。`timed` 为新增 subtype；`selector` 仍由 SVG 绘制在皮肤之上。
 
 **text（文字注释）**
 ```json
@@ -251,7 +257,7 @@ python tools/lvblocks.py --print-examples
 
 ---
 
-## 8. 把真实 VI 的 AIXML 转成本软件的场景
+## 7. 把真实 VI 的 AIXML 转成本软件的场景
 
 `tools/aixml2scene.py` 把 `vi2aixml.py` 导出的 AIXML 框图转成场景 JSON，并自动生成坐标：
 
@@ -283,6 +289,32 @@ python tools/lvblocks.py examples/my_shell.json exports/my_shell.png --scale 2
 **自动布局**：最长路径分层（左→右）+ 相邻节点重心排序 + 每列按邻居居中堆叠；列距 48、行距 16。坐标为自动生成，可在编辑器里随意拖动覆盖。
 
 **边界**：`vi2aixml.py` 对 `timeLoop`（Timed Loop）等节点导出不完整，流体主界面的主循环/事件结构不在本次 AIXML 内；转换结果忠实反映 AIXML 实际包含的部分（Flat Sequence 首帧 + 内嵌 For Loop + 前面板 9 个端子）。要让整张主循环也进入场景，需要更完整的 VI→AIXML 导出（后续可扩展 pylabview walker）。
+
+
+---
+
+## 8. 真实 LabVIEW 结构皮肤（升级）
+
+用户反馈“手绘 SVG 外框和真实程序框图差距大”。现已把结构外框换成**从 LabVIEW 2018 原生渲染 PNG 里提取的真实像素**：
+
+| subtype | 真实来源 | 保留的真实细节 |
+|---|---|---|
+| `sequence` | `初始配置文件读取.vi` 的最外层 Flat Sequence | 帧号 `0`、胶卷式边框纹理 |
+| `case` | 同 VI 内部 Case 结构 | 链状粗边框、真实隧道方块（选择器文字仍可编辑） |
+| `event` | `新型流体回路控制系统试验台.vi` 的 Event Structure | 事件结构外框与端子 |
+| `for` | `模板_界面索引刷新.vi` 的 For Loop | 蓝色 `N`/`i`、边框隧道 |
+| `while` | `模板_界面刷新循环.vi` 的 While Loop | 蓝色 `i`、红色停止端子、橙色隧道 |
+| `timed` | 主界面的 Timed Loop | 蓝色外框、左上角计时配置面板（ms/dt/周期） |
+
+皮肤以 base64 data URI 嵌在单文件 `lvblockstudio.html` 中，SVG/PNG 导出自带资源、无需外部文件；同时保留 `assets/skins/*.png` 可直接查看。渲染使用 **九宫格切片**：边框厚度固定，不随框大小变形；`for/while` 的 N/i/停止端子与 `case/event` 的选择器标签用 SVG 叠加，仍可编辑。
+
+重新生成皮肤：
+
+```bash
+python tools/extract_skins.py     # 需要 assets/source/ 里的 LabVIEW 原生渲染 PNG
+```
+
+`examples/06_真实结构皮肤展示.json` / `exports/06_真实结构皮肤展示.png` 展示 6 种结构；`exports/06_真实结构皮肤展示_预览.html` 可打开后直接拖动编辑。AIXML 转换器已把 `Timed Loop` 映射为 `subtype:"timed"`。
 
 
 ## 9. 当前边界

@@ -1,0 +1,493 @@
+{
+ "version": "1.0",
+ "title": "真实结构皮肤展示",
+ "width": 1280,
+ "height": 1000,
+ "items": [
+  {
+   "id": "title",
+   "type": "text",
+   "label": "LVBlockStudio · 真实 LabVIEW 结构皮肤展示（LabVIEW 2018 原生渲染像素）",
+   "x": 26,
+   "y": 12,
+   "size": 14,
+   "color": "#1864ab"
+  },
+  {
+   "id": "f1",
+   "type": "structure",
+   "subtype": "sequence",
+   "x": 30,
+   "y": 60,
+   "w": 570,
+   "h": 230,
+   "comment": "Flat Sequence（帧 0）",
+   "selector": "假"
+  },
+  {
+   "id": "t0",
+   "type": "terminal",
+   "dir": "control",
+   "label": "输入数组",
+   "dtype": "array_dbl",
+   "x": 60,
+   "y": 130,
+   "w": 130,
+   "h": 38
+  },
+  {
+   "id": "n0",
+   "type": "node",
+   "icon": "generic",
+   "glyph": "ƒ",
+   "label": "Index Array",
+   "x": 250,
+   "y": 134,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "array",
+     "left",
+     0.5
+    ],
+    [
+     "element",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "o0",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "输出",
+   "dtype": "dbl",
+   "x": 420,
+   "y": 130,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "f2",
+   "type": "structure",
+   "subtype": "while",
+   "x": 650,
+   "y": 60,
+   "w": 570,
+   "h": 230,
+   "comment": "While Loop"
+  },
+  {
+   "id": "t1",
+   "type": "terminal",
+   "dir": "control",
+   "label": "停止/输入",
+   "dtype": "dbl",
+   "x": 680,
+   "y": 130,
+   "w": 130,
+   "h": 38
+  },
+  {
+   "id": "n1",
+   "type": "node",
+   "icon": "generic",
+   "glyph": "ƒ",
+   "label": "Wait (ms)",
+   "x": 870,
+   "y": 134,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "ms",
+     "left",
+     0.5
+    ],
+    [
+     "timer",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "输出",
+   "dtype": "dbl",
+   "x": 1040,
+   "y": 130,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "f3",
+   "type": "structure",
+   "subtype": "for",
+   "x": 30,
+   "y": 330,
+   "w": 570,
+   "h": 230,
+   "comment": "For Loop"
+  },
+  {
+   "id": "t2",
+   "type": "terminal",
+   "dir": "control",
+   "label": "输入数组",
+   "dtype": "array_dbl",
+   "x": 60,
+   "y": 400,
+   "w": 130,
+   "h": 38
+  },
+  {
+   "id": "n2",
+   "type": "node",
+   "icon": "generic",
+   "glyph": "ƒ",
+   "label": "Index Array",
+   "x": 250,
+   "y": 404,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "array",
+     "left",
+     0.5
+    ],
+    [
+     "element",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "输出",
+   "dtype": "dbl",
+   "x": 420,
+   "y": 400,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "f4",
+   "type": "structure",
+   "subtype": "case",
+   "x": 650,
+   "y": 330,
+   "w": 570,
+   "h": 230,
+   "comment": "Case Structure",
+   "selector": "真"
+  },
+  {
+   "id": "t3",
+   "type": "terminal",
+   "dir": "control",
+   "label": "停止/输入",
+   "dtype": "dbl",
+   "x": 680,
+   "y": 400,
+   "w": 130,
+   "h": 38
+  },
+  {
+   "id": "n3",
+   "type": "node",
+   "icon": "generic",
+   "glyph": "ƒ",
+   "label": "Wait (ms)",
+   "x": 870,
+   "y": 404,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "ms",
+     "left",
+     0.5
+    ],
+    [
+     "timer",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "o3",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "输出",
+   "dtype": "dbl",
+   "x": 1040,
+   "y": 400,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "f5",
+   "type": "structure",
+   "subtype": "timed",
+   "x": 30,
+   "y": 600,
+   "w": 570,
+   "h": 300,
+   "comment": "Timed Loop"
+  },
+  {
+   "id": "t4",
+   "type": "terminal",
+   "dir": "control",
+   "label": "输入数组",
+   "dtype": "array_dbl",
+   "x": 60,
+   "y": 670,
+   "w": 130,
+   "h": 38
+  },
+  {
+   "id": "n4",
+   "type": "node",
+   "icon": "generic",
+   "glyph": "ƒ",
+   "label": "Index Array",
+   "x": 250,
+   "y": 674,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "array",
+     "left",
+     0.5
+    ],
+    [
+     "element",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "o4",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "输出",
+   "dtype": "dbl",
+   "x": 420,
+   "y": 670,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "f6",
+   "type": "structure",
+   "subtype": "event",
+   "x": 650,
+   "y": 600,
+   "w": 570,
+   "h": 300,
+   "comment": "Event Structure",
+   "selector": "超时"
+  },
+  {
+   "id": "t5",
+   "type": "terminal",
+   "dir": "control",
+   "label": "停止/输入",
+   "dtype": "dbl",
+   "x": 680,
+   "y": 670,
+   "w": 130,
+   "h": 38
+  },
+  {
+   "id": "n5",
+   "type": "node",
+   "icon": "generic",
+   "glyph": "ƒ",
+   "label": "Wait (ms)",
+   "x": 870,
+   "y": 674,
+   "w": 30,
+   "h": 30,
+   "ports": [
+    [
+     "ms",
+     "left",
+     0.5
+    ],
+    [
+     "timer",
+     "right",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "o5",
+   "type": "terminal",
+   "dir": "indicator",
+   "label": "输出",
+   "dtype": "dbl",
+   "x": 1040,
+   "y": 670,
+   "w": 110,
+   "h": 38
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "label": "边框/端子/隧道均取自 LabVIEW 2018 Print.VI To HTML 的真实渲染 PNG；连线与节点仍可在编辑器中拖动修改。",
+   "x": 26,
+   "y": 970,
+   "size": 11.5,
+   "color": "#64748b"
+  }
+ ],
+ "wires": [
+  {
+   "from": [
+    "t0",
+    "value"
+   ],
+   "to": [
+    "n0",
+    "array"
+   ],
+   "dtype": "array_dbl"
+  },
+  {
+   "from": [
+    "n0",
+    "element"
+   ],
+   "to": [
+    "o0",
+    "value"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "t1",
+    "value"
+   ],
+   "to": [
+    "n1",
+    "ms"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "n1",
+    "timer"
+   ],
+   "to": [
+    "o1",
+    "value"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "t2",
+    "value"
+   ],
+   "to": [
+    "n2",
+    "array"
+   ],
+   "dtype": "array_dbl"
+  },
+  {
+   "from": [
+    "n2",
+    "element"
+   ],
+   "to": [
+    "o2",
+    "value"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "t3",
+    "value"
+   ],
+   "to": [
+    "n3",
+    "ms"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "n3",
+    "timer"
+   ],
+   "to": [
+    "o3",
+    "value"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "t4",
+    "value"
+   ],
+   "to": [
+    "n4",
+    "array"
+   ],
+   "dtype": "array_dbl"
+  },
+  {
+   "from": [
+    "n4",
+    "element"
+   ],
+   "to": [
+    "o4",
+    "value"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "t5",
+    "value"
+   ],
+   "to": [
+    "n5",
+    "ms"
+   ],
+   "dtype": "dbl"
+  },
+  {
+   "from": [
+    "n5",
+    "timer"
+   ],
+   "to": [
+    "o5",
+    "value"
+   ],
+   "dtype": "dbl"
+  }
+ ]
+}

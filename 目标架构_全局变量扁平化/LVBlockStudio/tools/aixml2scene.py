@@ -258,7 +258,8 @@ class Converter:
     def build_structure(self, c, container):
         raw_name = c.attrib.get("_name", "")
         sub = {"Flat Sequence Frame": "sequence", "For Loop": "for", "While Loop": "while",
-               "Case Structure": "case", "Event Structure": "event"}.get(dec(raw_name) or raw_name)
+               "Case Structure": "case", "Event Structure": "event",
+               "Timed Loop": "timed", "Timed Structure": "timed"}.get(dec(raw_name) or raw_name)
         if sub is None:
             # fallback by raw name (mojibake-safe)
             sub = "structure"
