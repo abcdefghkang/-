@@ -1,0 +1,19 @@
+<VI _name="模板_界面索引刷新.vi" description="界面索引刷新模板：表_00 信号总表 → 行 i → 列索引取 名称/上限 → Build Array 写全局名称数组；实时数组按通道 0 取值。">
+  <Control _name="表_00 信号总表" type="array.2{string}" uid="1" uid_parent="root" value="[]" outputs="value:1.value" />
+  <Control _name="实时_模拟量只读值" type="array{double}" uid="2" uid_parent="root" value="[]" outputs="value:2.value" />
+  <Indicator _name="实时_模拟量只读名称" type="array{string}" uid="3" uid_parent="root" inputs="value:names" value="[]" />
+  <Indicator _name="AImax数组" type="array{string}" uid="4" uid_parent="root" inputs="value:maxs" value="[]" />
+  <Indicator _name="通道0当前值" type="double" uid="5" uid_parent="root" inputs="value:val0" value="0" />
+
+  <Constant _name="Zero" type="int32" uid="12" uid_parent="root" value="0" outputs="value:zero" />
+  <Structure _name="For Loop" count="" maxin="" maxout="" uid="100" uid_parent="root">
+    <Tunnel _id="In1" uid="101" uid_parent="100" mode="index" inputs="value:1.value" outputs="value:row" />
+    <Constant _name="ColName" type="int32" uid="10" uid_parent="100" value="2" outputs="value:cname" />
+    <Constant _name="ColMax" type="int32" uid="11" uid_parent="100" value="6" outputs="value:cmax" />
+    <Node _name="Index Array" uid="110" uid_parent="100" inputs="array:row,index:cname" outputs="element:name" />
+    <Node _name="Index Array" uid="111" uid_parent="100" inputs="array:row,index:cmax" outputs="element:mx" />
+    <Tunnel _id="Out1" uid="120" uid_parent="100" mode="index" inputs="value:name" outputs="value:names" />
+    <Tunnel _id="Out2" uid="121" uid_parent="100" mode="index" inputs="value:mx" outputs="value:maxs" />
+  </Structure>
+  <Node _name="Index Array" uid="140" uid_parent="root" inputs="array:2.value,index:zero" outputs="element:val0" />
+</VI>
