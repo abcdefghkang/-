@@ -2,7 +2,7 @@
  "solder": 14,
  "meta": {
   "title": "初始配置读取",
-  "description": "启动时一次读 System Config.ini 与产品测控数据库，写入全局变量。演示用框图，不要求运行。"
+  "description": "启动时一次读 System Config.ini 与产品测控数据库，写入全局变量。Flat Sequence 4 帧分块。演示用框图，不要求运行。"
  },
  "front-panel": [
   {
@@ -41,593 +41,646 @@
   }
  ],
  "block-diagram": {
-  "nodes": [
-   {
-    "name": "lb1",
-    "type": "free-label"
-   },
-   {
-    "name": "ini_path",
-    "type": "path-control"
-   },
-   {
-    "name": "cfg_name",
-    "type": "str-const",
-    "config": {
-     "default": "System Config.ini"
-    }
-   },
-   {
-    "name": "build_ini",
-    "type": "build-path"
-   },
-   {
-    "name": "open_cfg",
-    "type": "subvi",
-    "config": {
-     "vi": "子VI/Open Config Data.ovi"
-    }
-   },
-   {
-    "name": "app_dir",
-    "type": "subvi",
-    "config": {
-     "vi": "子VI/Application Directory.ovi"
-    }
-   },
-   {
-    "name": "db_path",
-    "type": "path-control"
-   },
-   {
-    "name": "gv_prog",
-    "type": "global-variable",
-    "config": {
-     "global": "全局变量.ovi",
-     "item": "路径_程序目录",
-     "write": true
-    }
-   },
-   {
-    "name": "gv_log",
-    "type": "global-variable",
-    "config": {
-     "global": "全局变量.ovi",
-     "item": "路径_日志目录",
-     "write": true
-    }
-   },
-   {
-    "name": "gv_save",
-    "type": "global-variable",
-    "config": {
-     "global": "全局变量.ovi",
-     "item": "路径_存盘",
-     "write": true
-    }
-   },
-   {
-    "name": "gv_shot",
-    "type": "global-variable",
-    "config": {
-     "global": "全局变量.ovi",
-     "item": "路径_截图",
-     "write": true
-    }
-   },
-   {
-    "name": "gv_db",
-    "type": "global-variable",
-    "config": {
-     "global": "全局变量.ovi",
-     "item": "路径_数据库",
-     "write": true
-    }
-   },
-   {
-    "name": "lb2",
-    "type": "free-label"
-   },
-   {
-    "name": "section_arr",
-    "type": "arr-const",
-    "config": {
-     "type": {
-      "array": "string"
-     },
-     "default": [
-      "系统信息",
-      "The PC",
-      "产品运转测控PC",
-      "The PXI",
-      "曲线配置信息",
-      "进气加热",
-      "All Signal Debug"
-     ]
-    }
-   },
-   {
-    "name": "n_sections",
-    "type": "array-size"
-   },
-   {
-    "name": "gv_cfg",
-    "type": "global-variable",
-    "config": {
-     "global": "全局变量.ovi",
-     "item": "配置_系统信息",
-     "write": true
-    }
-   },
-   {
-    "name": "cfg_count",
-    "type": "array-size"
-   },
-   {
-    "name": "cfg_first",
-    "type": "index-array"
-   },
-   {
-    "name": "cfg_zero",
-    "type": "num-const",
-    "config": {
-     "default": 0
-    }
-   },
-   {
-    "name": "ini_count",
-    "type": "indicator"
-   },
-   {
-    "name": "lb3",
-    "type": "free-label"
-   },
-   {
-    "name": "table_arr",
-    "type": "arr-const",
-    "config": {
-     "type": {
-      "array": "string"
-     },
-     "default": [
-      "00 信号总表",
-      "01_用户管理",
-      "01 软件配置表",
-      "01 控件曲线配置表",
-      "01 控件数值配置表",
-      "01 系统校准配置",
-      "04 软件信息查询总表",
-      "… 其余 21 张"
-     ]
-    }
-   },
-   {
-    "name": "n_tables",
-    "type": "array-size"
-   },
-   {
-    "name": "open_db",
-    "type": "subvi",
-    "config": {
-     "vi": "子VI/Open Connection.ovi"
-    }
-   },
-   {
-    "name": "gv_table",
-    "type": "global-variable",
-    "config": {
-     "global": "全局变量.ovi",
-     "item": "表_00 信号总表",
-     "write": true
-    }
-   },
-   {
-    "name": "tbl_count",
-    "type": "array-size"
-   },
-   {
-    "name": "tbl_first",
-    "type": "index-array"
-   },
-   {
-    "name": "tbl_zero",
-    "type": "num-const",
-    "config": {
-     "default": 0
-    }
-   },
-   {
-    "name": "table_count",
-    "type": "indicator"
-   },
-   {
-    "name": "lb4",
-    "type": "free-label"
-   },
-   {
-    "name": "t_mode",
-    "type": "bool-const",
-    "config": {
-     "default": true
-    }
-   },
-   {
-    "name": "gv_rt",
-    "type": "global-variable",
-    "config": {
-     "global": "全局变量.ovi",
-     "item": "状态_实时模式",
-     "write": true
-    }
-   },
-   {
-    "name": "f_save",
-    "type": "bool-const",
-    "config": {
-     "default": false
-    }
-   },
-   {
-    "name": "gv_save2",
-    "type": "global-variable",
-    "config": {
-     "global": "全局变量.ovi",
-     "item": "状态_存盘",
-     "write": true
-    }
-   },
-   {
-    "name": "empty_user",
-    "type": "str-const",
-    "config": {
-     "default": ""
-    }
-   },
-   {
-    "name": "gv_user",
-    "type": "global-variable",
-    "config": {
-     "global": "全局变量.ovi",
-     "item": "状态_当前用户",
-     "write": true
-    }
-   },
-   {
-    "name": "ready_const",
-    "type": "bool-const",
-    "config": {
-     "default": true
-    }
-   },
-   {
-    "name": "ready",
-    "type": "bool-indicator"
-   }
-  ],
-  "wires": [
-   {
-    "from": "ini_path.result",
-    "to": "build_ini.base-path"
-   },
-   {
-    "from": "cfg_name.result",
-    "to": "build_ini.name"
-   },
-   {
-    "from": "build_ini.appended-path",
-    "to": "open_cfg.ini_path"
-   },
-   {
-    "from": "open_cfg.cfg_ref",
-    "to": "f_ini.cfg"
-   },
-   {
-    "from": "app_dir.dir",
-    "to": "gv_prog.value"
-   },
-   {
-    "from": "app_dir.dir",
-    "to": "gv_log.value"
-   },
-   {
-    "from": "app_dir.dir",
-    "to": "gv_save.value"
-   },
-   {
-    "from": "app_dir.dir",
-    "to": "gv_shot.value"
-   },
-   {
-    "from": "db_path.result",
-    "to": "gv_db.value"
-   },
-   {
-    "from": "section_arr.result",
-    "to": "n_sections.array"
-   },
-   {
-    "from": "section_arr.result",
-    "to": "f_ini.sections"
-   },
-   {
-    "from": "n_sections.size",
-    "to": "f_ini.N"
-   },
-   {
-    "from": "f_ini.kv",
-    "to": "gv_cfg.value"
-   },
-   {
-    "from": "f_ini.kv",
-    "to": "cfg_count.array"
-   },
-   {
-    "from": "cfg_count.size",
-    "to": "cfg_first.array"
-   },
-   {
-    "from": "cfg_zero.result",
-    "to": "cfg_first.index"
-   },
-   {
-    "from": "cfg_first.element",
-    "to": "ini_count.value"
-   },
-   {
-    "from": "table_arr.result",
-    "to": "n_tables.array"
-   },
-   {
-    "from": "table_arr.result",
-    "to": "f_db.tables"
-   },
-   {
-    "from": "n_tables.size",
-    "to": "f_db.N"
-   },
-   {
-    "from": "db_path.result",
-    "to": "open_db.db_path"
-   },
-   {
-    "from": "open_db.conn",
-    "to": "f_db.conn"
-   },
-   {
-    "from": "f_db.tbl",
-    "to": "gv_table.value"
-   },
-   {
-    "from": "f_db.tbl",
-    "to": "tbl_count.array"
-   },
-   {
-    "from": "tbl_count.size",
-    "to": "tbl_first.array"
-   },
-   {
-    "from": "tbl_zero.result",
-    "to": "tbl_first.index"
-   },
-   {
-    "from": "tbl_first.element",
-    "to": "table_count.value"
-   },
-   {
-    "from": "t_mode.result",
-    "to": "gv_rt.value"
-   },
-   {
-    "from": "f_save.result",
-    "to": "gv_save2.value"
-   },
-   {
-    "from": "empty_user.result",
-    "to": "gv_user.value"
-   },
-   {
-    "from": "ready_const.result",
-    "to": "ready.value"
-   }
-  ],
+  "nodes": [],
+  "wires": [],
   "structures": [
    {
-    "name": "f_ini",
-    "kind": "for-loop",
-    "tunnels": [
+    "name": "init_seq",
+    "kind": "flat-sequence",
+    "frames": [
      {
-      "name": "sections",
-      "type": {
-       "array": "string"
-      },
-      "dir": "in"
-     },
-     {
-      "name": "cfg",
-      "type": "string",
-      "dir": "in"
-     },
-     {
-      "name": "kv",
-      "type": {
-       "array": "string"
-      },
-      "dir": "out",
-      "indexed": true
-     }
-    ],
-    "body": {
-     "nodes": [
-      {
-       "name": "sec_name",
-       "type": "index-array"
-      },
-      {
-       "name": "read_key",
-       "type": "subvi",
-       "config": {
-        "vi": "子VI/Read Key.ovi"
-       }
-      },
-      {
-       "name": "key_names",
-       "type": "arr-const",
-       "config": {
-        "type": {
-         "array": "string"
+      "body": {
+       "nodes": [
+        {
+         "name": "lb1",
+         "type": "free-label"
         },
-        "default": [
-         "更新日期",
-         "宿主机IP",
-         "System Tag",
-         "…"
-        ]
-       }
-      },
-      {
-       "name": "mk_row",
-       "type": "build-array",
-       "config": {
-        "inputs": 2
-       }
-      },
-      {
-       "name": "key_first",
-       "type": "index-array"
-      },
-      {
-       "name": "key_zero",
-       "type": "num-const",
-       "config": {
-        "default": 0
-       }
+        {
+         "name": "ini_path",
+         "type": "path-control"
+        },
+        {
+         "name": "cfg_name",
+         "type": "str-const",
+         "config": {
+          "default": "System Config.ini"
+         }
+        },
+        {
+         "name": "build_ini",
+         "type": "build-path"
+        },
+        {
+         "name": "open_cfg",
+         "type": "subvi",
+         "config": {
+          "vi": "子VI/Open Config Data.ovi"
+         }
+        },
+        {
+         "name": "app_dir",
+         "type": "subvi",
+         "config": {
+          "vi": "子VI/Application Directory.ovi"
+         }
+        },
+        {
+         "name": "gv_prog",
+         "type": "global-variable",
+         "config": {
+          "global": "全局变量.ovi",
+          "item": "路径_程序目录",
+          "write": true
+         }
+        },
+        {
+         "name": "gv_log",
+         "type": "global-variable",
+         "config": {
+          "global": "全局变量.ovi",
+          "item": "路径_日志目录",
+          "write": true
+         }
+        },
+        {
+         "name": "gv_save",
+         "type": "global-variable",
+         "config": {
+          "global": "全局变量.ovi",
+          "item": "路径_存盘",
+          "write": true
+         }
+        },
+        {
+         "name": "gv_shot",
+         "type": "global-variable",
+         "config": {
+          "global": "全局变量.ovi",
+          "item": "路径_截图",
+          "write": true
+         }
+        },
+        {
+         "name": "gv_db",
+         "type": "global-variable",
+         "config": {
+          "global": "全局变量.ovi",
+          "item": "路径_数据库",
+          "write": true
+         }
+        },
+        {
+         "name": "db_path",
+         "type": "path-control"
+        }
+       ],
+       "wires": [
+        {
+         "from": "ini_path.result",
+         "to": "build_ini.base-path"
+        },
+        {
+         "from": "cfg_name.result",
+         "to": "build_ini.name"
+        },
+        {
+         "from": "build_ini.appended-path",
+         "to": "open_cfg.ini_path"
+        },
+        {
+         "from": "app_dir.dir",
+         "to": "gv_prog.value"
+        },
+        {
+         "from": "app_dir.dir",
+         "to": "gv_log.value"
+        },
+        {
+         "from": "app_dir.dir",
+         "to": "gv_save.value"
+        },
+        {
+         "from": "app_dir.dir",
+         "to": "gv_shot.value"
+        },
+        {
+         "from": "db_path.result",
+         "to": "gv_db.value"
+        }
+       ],
+       "structures": []
       }
-     ],
-     "wires": [
-      {
-       "from": "f_ini.sections",
-       "to": "sec_name.array"
-      },
-      {
-       "from": "f_ini.i",
-       "to": "sec_name.index"
-      },
-      {
-       "from": "f_ini.cfg",
-       "to": "read_key.cfg_ref"
-      },
-      {
-       "from": "sec_name.element",
-       "to": "read_key.section"
-      },
-      {
-       "from": "key_names.result",
-       "to": "key_first.array"
-      },
-      {
-       "from": "key_zero.result",
-       "to": "key_first.index"
-      },
-      {
-       "from": "key_first.element",
-       "to": "read_key.key"
-      },
-      {
-       "from": "read_key.value",
-       "to": "mk_row.element-0"
-      },
-      {
-       "from": "mk_row.result",
-       "to": "f_ini.kv"
-      }
-     ]
-    }
-   },
-   {
-    "name": "f_db",
-    "kind": "for-loop",
-    "tunnels": [
-     {
-      "name": "tables",
-      "type": {
-       "array": "string"
-      },
-      "dir": "in"
      },
      {
-      "name": "conn",
-      "type": "string",
-      "dir": "in"
+      "body": {
+       "nodes": [
+        {
+         "name": "lb2",
+         "type": "free-label"
+        },
+        {
+         "name": "section_arr",
+         "type": "arr-const",
+         "config": {
+          "type": {
+           "array": "string"
+          },
+          "default": [
+           "系统信息",
+           "The PC",
+           "产品运转测控PC",
+           "The PXI",
+           "曲线配置信息",
+           "进气加热",
+           "All Signal Debug"
+          ]
+         }
+        },
+        {
+         "name": "n_sections",
+         "type": "array-size"
+        },
+        {
+         "name": "cfg_ref_src",
+         "type": "str-const",
+         "config": {
+          "default": ""
+         }
+        },
+        {
+         "name": "gv_cfg",
+         "type": "global-variable",
+         "config": {
+          "global": "全局变量.ovi",
+          "item": "配置_系统信息",
+          "write": true
+         }
+        },
+        {
+         "name": "cfg_count",
+         "type": "array-size"
+        },
+        {
+         "name": "cfg_first",
+         "type": "index-array"
+        },
+        {
+         "name": "cfg_zero",
+         "type": "num-const",
+         "config": {
+          "default": 0
+         }
+        },
+        {
+         "name": "ini_count",
+         "type": "indicator"
+        }
+       ],
+       "wires": [
+        {
+         "from": "section_arr.result",
+         "to": "n_sections.array"
+        },
+        {
+         "from": "cfg_ref_src.result",
+         "to": "f_ini.cfg"
+        },
+        {
+         "from": "section_arr.result",
+         "to": "f_ini.sections"
+        },
+        {
+         "from": "n_sections.size",
+         "to": "f_ini.N"
+        },
+        {
+         "from": "f_ini.kv",
+         "to": "gv_cfg.value"
+        },
+        {
+         "from": "f_ini.kv",
+         "to": "cfg_count.array"
+        },
+        {
+         "from": "cfg_count.size",
+         "to": "cfg_first.array"
+        },
+        {
+         "from": "cfg_zero.result",
+         "to": "cfg_first.index"
+        },
+        {
+         "from": "cfg_first.element",
+         "to": "ini_count.value"
+        }
+       ],
+       "structures": [
+        {
+         "name": "f_ini",
+         "kind": "for-loop",
+         "tunnels": [
+          {
+           "name": "sections",
+           "type": {
+            "array": "string"
+           },
+           "dir": "in"
+          },
+          {
+           "name": "cfg",
+           "type": "string",
+           "dir": "in"
+          },
+          {
+           "name": "kv",
+           "type": {
+            "array": "string"
+           },
+           "dir": "out",
+           "indexed": true
+          }
+         ],
+         "body": {
+          "nodes": [
+           {
+            "name": "sec_name",
+            "type": "index-array"
+           },
+           {
+            "name": "read_key",
+            "type": "subvi",
+            "config": {
+             "vi": "子VI/Read Key.ovi"
+            }
+           },
+           {
+            "name": "key_names",
+            "type": "arr-const",
+            "config": {
+             "type": {
+              "array": "string"
+             },
+             "default": [
+              "更新日期",
+              "宿主机IP",
+              "System Tag",
+              "…"
+             ]
+            }
+           },
+           {
+            "name": "mk_row",
+            "type": "build-array",
+            "config": {
+             "inputs": 2
+            }
+           },
+           {
+            "name": "key_first",
+            "type": "index-array"
+           },
+           {
+            "name": "key_zero",
+            "type": "num-const",
+            "config": {
+             "default": 0
+            }
+           }
+          ],
+          "wires": [
+           {
+            "from": "f_ini.sections",
+            "to": "sec_name.array"
+           },
+           {
+            "from": "f_ini.i",
+            "to": "sec_name.index"
+           },
+           {
+            "from": "f_ini.cfg",
+            "to": "read_key.cfg_ref"
+           },
+           {
+            "from": "sec_name.element",
+            "to": "read_key.section"
+           },
+           {
+            "from": "key_names.result",
+            "to": "key_first.array"
+           },
+           {
+            "from": "key_zero.result",
+            "to": "key_first.index"
+           },
+           {
+            "from": "key_first.element",
+            "to": "read_key.key"
+           },
+           {
+            "from": "read_key.value",
+            "to": "mk_row.element-0"
+           },
+           {
+            "from": "mk_row.result",
+            "to": "f_ini.kv"
+           }
+          ]
+         }
+        }
+       ]
+      }
      },
      {
-      "name": "tbl",
-      "type": {
-       "array": "string"
-      },
-      "dir": "out",
-      "indexed": true
+      "body": {
+       "nodes": [
+        {
+         "name": "lb3",
+         "type": "free-label"
+        },
+        {
+         "name": "table_arr",
+         "type": "arr-const",
+         "config": {
+          "type": {
+           "array": "string"
+          },
+          "default": [
+           "00 信号总表",
+           "01_用户管理",
+           "01 软件配置表",
+           "01 控件曲线配置表",
+           "01 控件数值配置表",
+           "01 系统校准配置",
+           "04 软件信息查询总表",
+           "… 其余 21 张"
+          ]
+         }
+        },
+        {
+         "name": "n_tables",
+         "type": "array-size"
+        },
+        {
+         "name": "open_db",
+         "type": "subvi",
+         "config": {
+          "vi": "子VI/Open Connection.ovi"
+         }
+        },
+        {
+         "name": "db_path_2",
+         "type": "path-control"
+        },
+        {
+         "name": "gv_table",
+         "type": "global-variable",
+         "config": {
+          "global": "全局变量.ovi",
+          "item": "表_00 信号总表",
+          "write": true
+         }
+        },
+        {
+         "name": "tbl_count",
+         "type": "array-size"
+        },
+        {
+         "name": "tbl_first",
+         "type": "index-array"
+        },
+        {
+         "name": "tbl_zero",
+         "type": "num-const",
+         "config": {
+          "default": 0
+         }
+        },
+        {
+         "name": "table_count",
+         "type": "indicator"
+        }
+       ],
+       "wires": [
+        {
+         "from": "table_arr.result",
+         "to": "n_tables.array"
+        },
+        {
+         "from": "db_path_2.result",
+         "to": "open_db.db_path"
+        },
+        {
+         "from": "table_arr.result",
+         "to": "f_db.tables"
+        },
+        {
+         "from": "n_tables.size",
+         "to": "f_db.N"
+        },
+        {
+         "from": "open_db.conn",
+         "to": "f_db.conn"
+        },
+        {
+         "from": "f_db.tbl",
+         "to": "gv_table.value"
+        },
+        {
+         "from": "f_db.tbl",
+         "to": "tbl_count.array"
+        },
+        {
+         "from": "tbl_count.size",
+         "to": "tbl_first.array"
+        },
+        {
+         "from": "tbl_zero.result",
+         "to": "tbl_first.index"
+        },
+        {
+         "from": "tbl_first.element",
+         "to": "table_count.value"
+        }
+       ],
+       "structures": [
+        {
+         "name": "f_db",
+         "kind": "for-loop",
+         "tunnels": [
+          {
+           "name": "tables",
+           "type": {
+            "array": "string"
+           },
+           "dir": "in"
+          },
+          {
+           "name": "conn",
+           "type": "string",
+           "dir": "in"
+          },
+          {
+           "name": "tbl",
+           "type": {
+            "array": "string"
+           },
+           "dir": "out",
+           "indexed": true
+          }
+         ],
+         "body": {
+          "nodes": [
+           {
+            "name": "tbl_name",
+            "type": "index-array"
+           },
+           {
+            "name": "access",
+            "type": "subvi",
+            "config": {
+             "vi": "子VI/Access Read ALL.ovi"
+            }
+           },
+           {
+            "name": "to_array",
+            "type": "spreadsheet-string-to-array"
+           }
+          ],
+          "wires": [
+           {
+            "from": "f_db.tables",
+            "to": "tbl_name.array"
+           },
+           {
+            "from": "f_db.i",
+            "to": "tbl_name.index"
+           },
+           {
+            "from": "tbl_name.element",
+            "to": "access.tbl"
+           },
+           {
+            "from": "f_db.conn",
+            "to": "access.conn"
+           },
+           {
+            "from": "access.data",
+            "to": "to_array.spreadsheet-string"
+           },
+           {
+            "from": "to_array.array",
+            "to": "f_db.tbl"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "body": {
+       "nodes": [
+        {
+         "name": "lb4",
+         "type": "free-label"
+        },
+        {
+         "name": "t_mode",
+         "type": "bool-const",
+         "config": {
+          "default": true
+         }
+        },
+        {
+         "name": "gv_rt",
+         "type": "global-variable",
+         "config": {
+          "global": "全局变量.ovi",
+          "item": "状态_实时模式",
+          "write": true
+         }
+        },
+        {
+         "name": "f_save",
+         "type": "bool-const",
+         "config": {
+          "default": false
+         }
+        },
+        {
+         "name": "gv_save2",
+         "type": "global-variable",
+         "config": {
+          "global": "全局变量.ovi",
+          "item": "状态_存盘",
+          "write": true
+         }
+        },
+        {
+         "name": "empty_user",
+         "type": "str-const",
+         "config": {
+          "default": ""
+         }
+        },
+        {
+         "name": "gv_user",
+         "type": "global-variable",
+         "config": {
+          "global": "全局变量.ovi",
+          "item": "状态_当前用户",
+          "write": true
+         }
+        },
+        {
+         "name": "ready_const",
+         "type": "bool-const",
+         "config": {
+          "default": true
+         }
+        },
+        {
+         "name": "ready",
+         "type": "bool-indicator"
+        }
+       ],
+       "wires": [
+        {
+         "from": "t_mode.result",
+         "to": "gv_rt.value"
+        },
+        {
+         "from": "f_save.result",
+         "to": "gv_save2.value"
+        },
+        {
+         "from": "empty_user.result",
+         "to": "gv_user.value"
+        },
+        {
+         "from": "ready_const.result",
+         "to": "ready.value"
+        }
+       ],
+       "structures": []
+      }
      }
-    ],
-    "body": {
-     "nodes": [
-      {
-       "name": "tbl_name",
-       "type": "index-array"
-      },
-      {
-       "name": "access",
-       "type": "subvi",
-       "config": {
-        "vi": "子VI/Access Read ALL.ovi"
-       }
-      },
-      {
-       "name": "to_array",
-       "type": "spreadsheet-string-to-array"
-      }
-     ],
-     "wires": [
-      {
-       "from": "f_db.tables",
-       "to": "tbl_name.array"
-      },
-      {
-       "from": "f_db.i",
-       "to": "tbl_name.index"
-      },
-      {
-       "from": "tbl_name.element",
-       "to": "access.tbl"
-      },
-      {
-       "from": "f_db.conn",
-       "to": "access.conn"
-      },
-      {
-       "from": "access.data",
-       "to": "to_array.spreadsheet-string"
-      },
-      {
-       "from": "to_array.array",
-       "to": "f_db.tbl"
-      }
-     ]
-    }
+    ]
    }
   ]
  },
  "layout": {
   "diagram": {
    "lb1": {
-    "x": 30,
-    "y": 26,
+    "x": 50,
+    "y": 20,
     "label": {
      "text": "1. 路径与目录：Application Directory / Build Path → 写 路径_*",
      "visible": true
     }
    },
    "ini_path": {
-    "x": 60,
+    "x": 70,
     "y": 80,
     "label": {
      "text": "IniPath",
@@ -635,7 +688,7 @@
     }
    },
    "cfg_name": {
-    "x": 210,
+    "x": 240,
     "y": 140,
     "label": {
      "text": "System Config.ini",
@@ -643,7 +696,7 @@
     }
    },
    "build_ini": {
-    "x": 300,
+    "x": 290,
     "y": 80,
     "label": {
      "text": "Build Path",
@@ -651,413 +704,445 @@
     }
    },
    "open_cfg": {
-    "x": 480,
-    "y": 80,
+    "x": 290,
+    "y": 220,
     "label": {
      "text": "",
      "visible": true
     }
    },
    "app_dir": {
-    "x": 300,
-    "y": 200,
+    "x": 70,
+    "y": 300,
     "label": {
      "text": "",
      "visible": true
     }
    },
-   "db_path": {
-    "x": 60,
-    "y": 260,
-    "label": {
-     "text": "DBPath",
-     "visible": true
-    }
-   },
    "gv_prog": {
-    "x": 1120,
-    "y": 50,
+    "x": 70,
+    "y": 420,
     "label": {
      "text": "路径_程序目录",
      "visible": true
     }
    },
    "gv_log": {
-    "x": 1120,
-    "y": 104,
+    "x": 70,
+    "y": 474,
     "label": {
      "text": "路径_日志目录",
      "visible": true
     }
    },
    "gv_save": {
-    "x": 1120,
-    "y": 158,
+    "x": 70,
+    "y": 528,
     "label": {
      "text": "路径_存盘",
      "visible": true
     }
    },
    "gv_shot": {
-    "x": 1120,
-    "y": 212,
+    "x": 70,
+    "y": 582,
     "label": {
      "text": "路径_截图",
      "visible": true
     }
    },
    "gv_db": {
-    "x": 1120,
-    "y": 266,
+    "x": 70,
+    "y": 636,
     "label": {
      "text": "路径_数据库",
      "visible": true
     }
    },
+   "db_path": {
+    "x": 240,
+    "y": 636,
+    "label": {
+     "text": "DBPath",
+     "visible": true
+    }
+   },
    "lb2": {
-    "x": 30,
-    "y": 336,
+    "x": 540,
+    "y": 20,
     "label": {
      "text": "2. 读 System Config.ini：7 分区 / 39 键 → 写 配置_*",
      "visible": true
     }
    },
    "section_arr": {
-    "x": 60,
-    "y": 400,
+    "x": 550,
+    "y": 80,
     "label": {
      "text": "分区名[7]",
      "visible": true
     }
    },
    "n_sections": {
-    "x": 200,
-    "y": 400,
+    "x": 550,
+    "y": 170,
     "label": {
      "text": "分区数",
      "visible": true
     }
    },
    "f_ini": {
-    "x": 300,
-    "y": 370,
-    "w": 940,
-    "h": 280,
+    "x": 550,
+    "y": 250,
+    "w": 440,
+    "h": 470,
     "label": {
      "text": "For Loop · 分区"
     }
    },
    "f_ini.sections": {
-    "x": 320,
-    "y": 430,
+    "x": 560,
+    "y": 300,
     "label": {
      "text": "分区",
      "visible": true
     }
    },
    "f_ini.cfg": {
-    "x": 320,
-    "y": 540,
+    "x": 560,
+    "y": 400,
     "label": {
      "text": "cfg ref",
      "visible": true
     }
    },
    "f_ini.kv": {
-    "x": 1180,
-    "y": 430,
+    "x": 930,
+    "y": 300,
     "label": {
      "text": "[键,值]",
      "visible": true
     }
    },
    "sec_name": {
-    "x": 380,
-    "y": 430,
+    "x": 585,
+    "y": 300,
     "label": {
      "text": "分区名",
      "visible": false
     }
    },
    "read_key": {
-    "x": 620,
-    "y": 430,
+    "x": 690,
+    "y": 300,
     "label": {
      "text": "",
      "visible": true
     }
    },
    "key_names": {
-    "x": 380,
-    "y": 520,
+    "x": 585,
+    "y": 390,
     "label": {
      "text": "键名常量[39]",
      "visible": true
     }
    },
    "mk_row": {
-    "x": 900,
-    "y": 440,
+    "x": 850,
+    "y": 310,
     "label": {
      "text": "Build Array [键,值]",
      "visible": false
     }
    },
    "key_first": {
-    "x": 500,
-    "y": 545,
+    "x": 710,
+    "y": 410,
     "label": {
      "text": "键名[0]",
      "visible": true
     }
    },
    "key_zero": {
-    "x": 440,
-    "y": 585,
+    "x": 660,
+    "y": 450,
     "label": {
      "text": "0",
      "visible": true
     }
    },
+   "cfg_ref_src": {
+    "x": 550,
+    "y": 210,
+    "label": {
+     "text": "cfg ref（帧0 打开）",
+     "visible": true
+    }
+   },
    "gv_cfg": {
-    "x": 1380,
-    "y": 430,
+    "x": 550,
+    "y": 780,
     "label": {
      "text": "配置_系统信息",
      "visible": true
     }
    },
    "cfg_count": {
-    "x": 1380,
-    "y": 560,
+    "x": 550,
+    "y": 860,
     "label": {
      "text": "IniKeyCount",
      "visible": true
     }
    },
    "cfg_first": {
-    "x": 1500,
-    "y": 560,
+    "x": 670,
+    "y": 860,
     "label": {
      "text": "行数",
      "visible": true
     }
    },
    "cfg_zero": {
-    "x": 1460,
-    "y": 610,
+    "x": 630,
+    "y": 910,
     "label": {
      "text": "0",
      "visible": true
     }
    },
    "ini_count": {
-    "x": 1620,
-    "y": 560,
+    "x": 790,
+    "y": 860,
     "label": {
      "text": "IniKeyCount",
      "visible": true
     }
    },
    "lb3": {
-    "x": 30,
-    "y": 756,
+    "x": 1030,
+    "y": 20,
     "label": {
      "text": "3. 读 产品测控数据库.accdb：28 张表 → 写 表_*",
      "visible": true
     }
    },
    "table_arr": {
-    "x": 60,
-    "y": 820,
+    "x": 1040,
+    "y": 80,
     "label": {
      "text": "表名[28]",
      "visible": true
     }
    },
    "n_tables": {
-    "x": 200,
-    "y": 820,
+    "x": 1040,
+    "y": 170,
     "label": {
      "text": "表数",
      "visible": true
     }
    },
    "open_db": {
-    "x": 200,
-    "y": 900,
+    "x": 1040,
+    "y": 250,
     "label": {
      "text": "",
      "visible": true
     }
    },
+   "db_path_2": {
+    "x": 1200,
+    "y": 250,
+    "label": {
+     "text": "DBPath",
+     "visible": true
+    }
+   },
    "f_db": {
-    "x": 300,
-    "y": 790,
-    "w": 940,
-    "h": 280,
+    "x": 1040,
+    "y": 320,
+    "w": 440,
+    "h": 400,
     "label": {
      "text": "For Loop · 表"
     }
    },
    "f_db.tables": {
-    "x": 320,
-    "y": 850,
+    "x": 1050,
+    "y": 370,
     "label": {
      "text": "表名",
      "visible": true
     }
    },
    "f_db.conn": {
-    "x": 320,
-    "y": 960,
+    "x": 1050,
+    "y": 470,
     "label": {
      "text": "conn",
      "visible": true
     }
    },
    "f_db.tbl": {
-    "x": 1180,
-    "y": 850,
+    "x": 1420,
+    "y": 370,
     "label": {
      "text": "表数据",
      "visible": true
     }
    },
    "tbl_name": {
-    "x": 380,
-    "y": 850,
+    "x": 1075,
+    "y": 370,
     "label": {
      "text": "表名",
      "visible": false
     }
    },
    "access": {
-    "x": 620,
-    "y": 850,
+    "x": 1180,
+    "y": 370,
     "label": {
      "text": "",
      "visible": true
     }
    },
    "to_array": {
-    "x": 880,
-    "y": 850,
+    "x": 1320,
+    "y": 370,
     "label": {
      "text": "Spreadsheet String To Array",
      "visible": true
     }
    },
    "gv_table": {
-    "x": 1380,
-    "y": 850,
+    "x": 1040,
+    "y": 780,
     "label": {
      "text": "表_00 信号总表",
      "visible": true
     }
    },
    "tbl_count": {
-    "x": 1380,
-    "y": 980,
+    "x": 1040,
+    "y": 860,
     "label": {
      "text": "TableCount",
      "visible": true
     }
    },
    "tbl_first": {
-    "x": 1500,
-    "y": 980,
+    "x": 1160,
+    "y": 860,
     "label": {
      "text": "行数",
      "visible": true
     }
    },
    "tbl_zero": {
-    "x": 1460,
-    "y": 1030,
+    "x": 1120,
+    "y": 910,
     "label": {
      "text": "0",
      "visible": true
     }
    },
    "table_count": {
-    "x": 1620,
-    "y": 980,
+    "x": 1280,
+    "y": 860,
     "label": {
      "text": "TableCount",
      "visible": true
     }
    },
    "lb4": {
-    "x": 30,
-    "y": 1136,
+    "x": 1520,
+    "y": 20,
     "label": {
      "text": "4. 写默认状态 → 状态_*",
      "visible": true
     }
    },
    "t_mode": {
-    "x": 80,
-    "y": 1200,
+    "x": 1550,
+    "y": 100,
     "label": {
      "text": "True",
      "visible": true
     }
    },
    "gv_rt": {
-    "x": 300,
-    "y": 1200,
+    "x": 1730,
+    "y": 100,
     "label": {
      "text": "状态_实时模式",
      "visible": true
     }
    },
    "f_save": {
-    "x": 80,
-    "y": 1270,
+    "x": 1550,
+    "y": 180,
     "label": {
      "text": "False",
      "visible": true
     }
    },
    "gv_save2": {
-    "x": 300,
-    "y": 1270,
+    "x": 1730,
+    "y": 180,
     "label": {
      "text": "状态_存盘",
      "visible": true
     }
    },
    "empty_user": {
-    "x": 560,
-    "y": 1200,
+    "x": 1550,
+    "y": 260,
     "label": {
      "text": "空用户名",
      "visible": true
     }
    },
    "gv_user": {
-    "x": 780,
-    "y": 1200,
+    "x": 1730,
+    "y": 260,
     "label": {
      "text": "状态_当前用户",
      "visible": true
     }
    },
    "ready_const": {
-    "x": 1080,
-    "y": 1200,
+    "x": 1550,
+    "y": 340,
     "label": {
      "text": "True",
      "visible": true
     }
    },
    "ready": {
-    "x": 1300,
-    "y": 1200,
+    "x": 1730,
+    "y": 340,
     "label": {
      "text": "Ready",
      "visible": true
+    }
+   },
+   "init_seq": {
+    "x": 20,
+    "y": 20,
+    "w": 1940,
+    "h": 1300,
+    "frame-widths": [
+     470,
+     470,
+     470,
+     470
+    ],
+    "active-frame": 0,
+    "label": {
+     "text": "启动初始化（顺序执行）"
     }
    }
   },
