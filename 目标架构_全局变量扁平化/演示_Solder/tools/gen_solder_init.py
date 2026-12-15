@@ -27,7 +27,7 @@ ovi = {
     ],
     "block-diagram": {"nodes": [], "wires": [], "structures": []},
     "layout": {"diagram": {}, "panel": {}, "wires": {}, "windows": {
-        "block-diagram": {"x": 0, "y": 0, "width": 1760, "height": 980},
+        "block-diagram": {"x": 0, "y": 0, "width": 2000, "height": 1420},
         "front-panel": {"x": 0, "y": 0, "width": 1100, "height": 520},
     }},
 }
@@ -94,39 +94,40 @@ pan.update({
 })
 
 # ---------------------------------------------------------------- section 1
-label("lb1", "1. 路径与目录：Application Directory / Build Path → 写 路径_*", 30, 22)
-node("ini_path", "path-control", 60, 70, "IniPath")
-node("db_path", "path-control", 60, 130, "DBPath")
-node("cfg_name", "str-const", 230, 120, "System Config.ini", {"default": "System Config.ini"}, visible=True)
-node("build_ini", "build-path", 250, 70, "Build Path")
-subvi("open_cfg", 400, 70, "Open Config Data.ovi")
-subvi("app_dir", 150, 205, "Application Directory.ovi")
-gvar("gv_prog", "路径_程序目录", 560, 50)
-gvar("gv_log", "路径_日志目录", 560, 95)
-gvar("gv_save", "路径_存盘", 560, 140)
-gvar("gv_shot", "路径_截图", 560, 185)
-gvar("gv_db", "路径_数据库", 560, 230)
-wire("ini_path.result", "build_ini.base-path", bends=[220])
-wire("cfg_name.result", "build_ini.name", bends=[220])
+# 布局约定：控件列 x=40；处理节点列 x=300 / 480；全局变量列 x=1120（间距 54）。
+label("lb1", "1. 路径与目录：Application Directory / Build Path → 写 路径_*", 30, 26)
+node("ini_path", "path-control", 60, 80, "IniPath")
+node("cfg_name", "str-const", 210, 140, "System Config.ini", {"default": "System Config.ini"}, visible=True)
+node("build_ini", "build-path", 300, 80, "Build Path")
+subvi("open_cfg", 480, 80, "Open Config Data.ovi")
+subvi("app_dir", 300, 200, "Application Directory.ovi")
+node("db_path", "path-control", 60, 260, "DBPath")
+gvar("gv_prog", "路径_程序目录", 1120, 50)
+gvar("gv_log", "路径_日志目录", 1120, 104)
+gvar("gv_save", "路径_存盘", 1120, 158)
+gvar("gv_shot", "路径_截图", 1120, 212)
+gvar("gv_db", "路径_数据库", 1120, 266)
+wire("ini_path.result", "build_ini.base-path")
+wire("cfg_name.result", "build_ini.name")
 # Open Config Data.vi：ini_path(path) → cfg_ref(string)，无需 path-to-string
-wire("build_ini.appended-path", "open_cfg.ini_path", bends=[330])
+wire("build_ini.appended-path", "open_cfg.ini_path")
 # cfg_ref 输出同时作为 INI 循环的 cfg 隧道输入（外部源）
-wire("open_cfg.cfg_ref", "f_ini.cfg", bends=[400])
-wire("db_path.result", "gv_db.value", bends=[540])
-wire("app_dir.dir", "gv_prog.value", bends=[540])
-# 其余路径类全局变量用同一目录值填充，避免 "not connected" 提示
-wire("app_dir.dir", "gv_log.value", bends=[560])
-wire("app_dir.dir", "gv_save.value", bends=[580])
-wire("app_dir.dir", "gv_shot.value", bends=[600])
+wire("open_cfg.cfg_ref", "f_ini.cfg")
+wire("app_dir.dir", "gv_prog.value")
+wire("app_dir.dir", "gv_log.value")
+wire("app_dir.dir", "gv_save.value")
+wire("app_dir.dir", "gv_shot.value")
+wire("db_path.result", "gv_db.value")
 
 # ---------------------------------------------------------------- section 2: INI loop
-label("lb2", "2. 读 System Config.ini：7 分区 / 39 键 → 写 配置_*", 30, 290)
+# 循环框 x=300..1240（宽 940），y=370..650；输出侧 x=1380 / 1520。
+label("lb2", "2. 读 System Config.ini：7 分区 / 39 键 → 写 配置_*", 30, 336)
 sections = ["系统信息", "The PC", "产品运转测控PC", "The PXI", "曲线配置信息", "进气加热", "All Signal Debug"]
-node("section_arr", "arr-const", 60, 350, "分区名[7]", {"type": {"array": "string"}, "default": sections})
-node("n_sections", "array-size", 230, 350, "分区数")
-wire("section_arr.result", "n_sections.array", bends=[220])
-wire("section_arr.result", "f_ini.sections", bends=[250])
-wire("n_sections.size", "f_ini.N", bends=[270])
+node("section_arr", "arr-const", 60, 400, "分区名[7]", {"type": {"array": "string"}, "default": sections})
+node("n_sections", "array-size", 200, 400, "分区数")
+wire("section_arr.result", "n_sections.array")
+wire("section_arr.result", "f_ini.sections")
+wire("n_sections.size", "f_ini.N")
 
 ini_body = {"nodes": [], "wires": []}
 ini_struct = {
@@ -139,50 +140,54 @@ ini_struct = {
     "body": ini_body,
 }
 diagram["structures"].append(ini_struct)
-lay["f_ini"] = {"x": 300, "y": 320, "w": 760, "h": 220, "label": {"text": "For Loop · 分区"}}
-lay["f_ini.sections"] = {"x": 300, "y": 380, "label": {"text": "分区", "visible": True}}
-lay["f_ini.cfg"] = {"x": 300, "y": 430, "label": {"text": "cfg ref", "visible": True}}
-lay["f_ini.kv"] = {"x": 1060, "y": 380, "label": {"text": "[键,值]", "visible": True}}
-node("sec_name", "index-array", 340, 380, "分区名", body=ini_body, container=ini_struct, visible=False)
-subvi("read_key", 500, 360, "Read Key.ovi", body=ini_body, container=ini_struct)
-node("key_names", "arr-const", 340, 455, "键名常量[39]",
+lay["f_ini"] = {"x": 300, "y": 370, "w": 940, "h": 280, "label": {"text": "For Loop · 分区"}}
+lay["f_ini.sections"] = {"x": 320, "y": 430, "label": {"text": "分区", "visible": True}}
+lay["f_ini.cfg"] = {"x": 320, "y": 540, "label": {"text": "cfg ref", "visible": True}}
+lay["f_ini.kv"] = {"x": 1180, "y": 430, "label": {"text": "[键,值]", "visible": True}}
+# 循环体内：分区名(x=380) → Read Key(x=620) → Build Array(x=900)
+node("sec_name", "index-array", 380, 430, "分区名", body=ini_body, container=ini_struct, visible=False)
+subvi("read_key", 620, 430, "Read Key.ovi", body=ini_body, container=ini_struct)
+node("key_names", "arr-const", 380, 520, "键名常量[39]",
      {"type": {"array": "string"}, "default": ["更新日期", "宿主机IP", "System Tag", "…"]},
      body=ini_body, container=ini_struct)
-node("mk_row", "build-array", 720, 370, "Build Array [键,值]", {"inputs": 2},
+node("mk_row", "build-array", 900, 440, "Build Array [键,值]", {"inputs": 2},
      body=ini_body, container=ini_struct, visible=False)
-gvar("gv_cfg", "配置_系统信息", 1120, 380, write=True)
-lay["gv_cfg"] = {"x": 1120, "y": 380, "label": {"text": "配置_系统信息", "visible": True}}
 wire("f_ini.sections", "sec_name.array", body=ini_body)
 wire("f_ini.i", "sec_name.index", body=ini_body)
 wire("f_ini.cfg", "read_key.cfg_ref", body=ini_body)
 wire("sec_name.element", "read_key.section", body=ini_body)
-node("key_first", "index-array", 420, 470, "键名[0]", body=ini_body, container=ini_struct)
-node("key_zero", "num-const", 380, 500, "0", {"default": 0}, body=ini_body, container=ini_struct)
+node("key_first", "index-array", 500, 545, "键名[0]", body=ini_body, container=ini_struct)
+node("key_zero", "num-const", 440, 585, "0", {"default": 0}, body=ini_body, container=ini_struct)
 wire("key_names.result", "key_first.array", body=ini_body)
 wire("key_zero.result", "key_first.index", body=ini_body)
 wire("key_first.element", "read_key.key", body=ini_body)
 wire("read_key.value", "mk_row.element-0", body=ini_body)
 wire("mk_row.result", "f_ini.kv", body=ini_body)
-wire("f_ini.kv", "gv_cfg.value", bends=[1180])
-
-node("cfg_count", "array-size", 1120, 350, "IniKeyCount")
-node("cfg_first", "index-array", 1210, 350, "行数")
-node("cfg_zero", "num-const", 1180, 400, "0", {"default": 0})
-node("ini_count", "indicator", 1300, 350, "IniKeyCount")
-wire("f_ini.kv", "cfg_count.array", bends=[1180])
-wire("cfg_count.size", "cfg_first.array", bends=[1220])
-wire("cfg_zero.result", "cfg_first.index", bends=[1200])
-wire("cfg_first.element", "ini_count.value", bends=[1280])
+# 输出侧：全局写 + 计数
+gvar("gv_cfg", "配置_系统信息", 1380, 430, write=True)
+lay["gv_cfg"] = {"x": 1380, "y": 430, "label": {"text": "配置_系统信息", "visible": True}}
+wire("f_ini.kv", "gv_cfg.value")
+node("cfg_count", "array-size", 1380, 560, "IniKeyCount")
+node("cfg_first", "index-array", 1500, 560, "行数")
+node("cfg_zero", "num-const", 1460, 610, "0", {"default": 0})
+node("ini_count", "indicator", 1620, 560, "IniKeyCount")
+wire("f_ini.kv", "cfg_count.array")
+wire("cfg_count.size", "cfg_first.array")
+wire("cfg_zero.result", "cfg_first.index")
+wire("cfg_first.element", "ini_count.value")
 
 # ---------------------------------------------------------------- section 3: DB loop
-label("lb3", "3. 读 产品测控数据库.accdb：28 张表 → 写 表_*", 30, 580)
+# 循环框 x=300..1240，y=790..1070；输出侧 x=1380 / 1520。
+label("lb3", "3. 读 产品测控数据库.accdb：28 张表 → 写 表_*", 30, 756)
 tables = ["00 信号总表", "01_用户管理", "01 软件配置表", "01 控件曲线配置表", "01 控件数值配置表", "01 系统校准配置", "04 软件信息查询总表", "… 其余 21 张"]
-node("table_arr", "arr-const", 60, 640, "表名[28]", {"type": {"array": "string"}, "default": tables})
-node("n_tables", "array-size", 230, 640, "表数")
-wire("table_arr.result", "n_tables.array", bends=[220])
-wire("table_arr.result", "f_db.tables", bends=[250])
-wire("n_tables.size", "f_db.N", bends=[270])
-subvi("open_db", 400, 640, "Open Connection.ovi")
+node("table_arr", "arr-const", 60, 820, "表名[28]", {"type": {"array": "string"}, "default": tables})
+node("n_tables", "array-size", 200, 820, "表数")
+wire("table_arr.result", "n_tables.array")
+wire("table_arr.result", "f_db.tables")
+wire("n_tables.size", "f_db.N")
+subvi("open_db", 200, 900, "Open Connection.ovi")
+wire("db_path.result", "open_db.db_path")
+wire("open_db.conn", "f_db.conn")
 
 db_body = {"nodes": [], "wires": []}
 db_struct = {
@@ -195,48 +200,48 @@ db_struct = {
     "body": db_body,
 }
 diagram["structures"].append(db_struct)
-lay["f_db"] = {"x": 300, "y": 610, "w": 760, "h": 220, "label": {"text": "For Loop · 表"}}
-lay["f_db.tables"] = {"x": 300, "y": 670, "label": {"text": "表名", "visible": True}}
-lay["f_db.conn"] = {"x": 300, "y": 720, "label": {"text": "conn", "visible": True}}
-lay["f_db.tbl"] = {"x": 1060, "y": 670, "label": {"text": "表数据", "visible": True}}
-node("tbl_name", "index-array", 340, 670, "表名", body=db_body, container=db_struct, visible=False)
-subvi("access", 500, 650, "Access Read ALL.ovi", body=db_body, container=db_struct)
-node("to_array", "spreadsheet-string-to-array", 720, 650, "Spreadsheet String To Array", body=db_body, container=db_struct)
-gvar("gv_table", "表_00 信号总表", 1120, 670, write=True)
-lay["gv_table"] = {"x": 1120, "y": 670, "label": {"text": "表_00 信号总表", "visible": True}}
+lay["f_db"] = {"x": 300, "y": 790, "w": 940, "h": 280, "label": {"text": "For Loop · 表"}}
+lay["f_db.tables"] = {"x": 320, "y": 850, "label": {"text": "表名", "visible": True}}
+lay["f_db.conn"] = {"x": 320, "y": 960, "label": {"text": "conn", "visible": True}}
+lay["f_db.tbl"] = {"x": 1180, "y": 850, "label": {"text": "表数据", "visible": True}}
+# 循环体内：表名(x=380) → Access Read ALL(x=620) → Spreadsheet To Array(x=880)
+node("tbl_name", "index-array", 380, 850, "表名", body=db_body, container=db_struct, visible=False)
+subvi("access", 620, 850, "Access Read ALL.ovi", body=db_body, container=db_struct)
+node("to_array", "spreadsheet-string-to-array", 880, 850, "Spreadsheet String To Array", body=db_body, container=db_struct)
 wire("f_db.tables", "tbl_name.array", body=db_body)
 wire("f_db.i", "tbl_name.index", body=db_body)
 wire("tbl_name.element", "access.tbl", body=db_body)
 wire("f_db.conn", "access.conn", body=db_body)
 wire("access.data", "to_array.spreadsheet-string", body=db_body)
 wire("to_array.array", "f_db.tbl", body=db_body)
-wire("f_db.tbl", "gv_table.value", bends=[1180])
-wire("db_path.result", "open_db.db_path", bends=[380])
-wire("open_db.conn", "f_db.conn", bends=[280])
-
-node("tbl_count", "array-size", 1120, 640, "TableCount")
-node("tbl_first", "index-array", 1210, 640, "行数")
-node("tbl_zero", "num-const", 1180, 690, "0", {"default": 0})
-node("table_count", "indicator", 1300, 640, "TableCount")
-wire("f_db.tbl", "tbl_count.array", bends=[1180])
-wire("tbl_count.size", "tbl_first.array", bends=[1220])
-wire("tbl_zero.result", "tbl_first.index", bends=[1200])
-wire("tbl_first.element", "table_count.value", bends=[1280])
+# 输出侧：全局写 + 计数
+gvar("gv_table", "表_00 信号总表", 1380, 850, write=True)
+lay["gv_table"] = {"x": 1380, "y": 850, "label": {"text": "表_00 信号总表", "visible": True}}
+wire("f_db.tbl", "gv_table.value")
+node("tbl_count", "array-size", 1380, 980, "TableCount")
+node("tbl_first", "index-array", 1500, 980, "行数")
+node("tbl_zero", "num-const", 1460, 1030, "0", {"default": 0})
+node("table_count", "indicator", 1620, 980, "TableCount")
+wire("f_db.tbl", "tbl_count.array")
+wire("tbl_count.size", "tbl_first.array")
+wire("tbl_zero.result", "tbl_first.index")
+wire("tbl_first.element", "table_count.value")
 
 # ---------------------------------------------------------------- section 4
-label("lb4", "4. 写默认状态 → 状态_*", 30, 880)
-node("t_mode", "bool-const", 60, 930, "True", {"default": True})
-gvar("gv_rt", "状态_实时模式", 260, 920)
-node("f_save", "bool-const", 60, 980, "False", {"default": False})
-gvar("gv_save2", "状态_存盘", 260, 970)
-node("empty_user", "str-const", 500, 920, "空用户名", {"default": ""})
-gvar("gv_user", "状态_当前用户", 740, 920)
-node("ready_const", "bool-const", 1000, 920, "True", {"default": True})
-node("ready", "bool-indicator", 1300, 920, "Ready")
-wire("t_mode.result", "gv_rt.value", bends=[240])
-wire("f_save.result", "gv_save2.value", bends=[240])
-wire("empty_user.result", "gv_user.value", bends=[720])
-wire("ready_const.result", "ready.value", bends=[1280])
+# 两行排列，常量 → 全局变量/指示器，水平间距 180，垂直间距 60。
+label("lb4", "4. 写默认状态 → 状态_*", 30, 1136)
+node("t_mode", "bool-const", 80, 1200, "True", {"default": True})
+gvar("gv_rt", "状态_实时模式", 300, 1200)
+node("f_save", "bool-const", 80, 1270, "False", {"default": False})
+gvar("gv_save2", "状态_存盘", 300, 1270)
+node("empty_user", "str-const", 560, 1200, "空用户名", {"default": ""})
+gvar("gv_user", "状态_当前用户", 780, 1200)
+node("ready_const", "bool-const", 1080, 1200, "True", {"default": True})
+node("ready", "bool-indicator", 1300, 1200, "Ready")
+wire("t_mode.result", "gv_rt.value")
+wire("f_save.result", "gv_save2.value")
+wire("empty_user.result", "gv_user.value")
+wire("ready_const.result", "ready.value")
 
 # 演示图中子 VI 的连线暂不画（动态端子未在本 .ovi 中定义连接器），保留节点外形即可。
 bad_nodes = {"open_cfg", "app_dir", "read_key", "access", "to_array", "open_db"} if os.environ.get("FILTER_SUBVI_WIRES") == "1" else set()
