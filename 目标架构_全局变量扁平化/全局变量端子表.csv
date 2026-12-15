@@ -60,6 +60,5 @@ INI 分区,配置_AllSignalDebug,array.2{string},"N×2 每行[键,值]",初始�
 回放,回放_时间,string,标量,数据回放界面,回放界面/曲线,回放时间点
 回放,回放_数据,array{double},一维,数据回放界面,回放界面/曲线,历史数据
 界面,波形图标选择数组,array{bool},一维,波形图标选择界面,产品参数曲线/主壳,用户勾选
-界面,回放_时刻,string,标量,数据回放界面,界面显示,当前回放时刻
 通讯,通讯_模拟量只读连接,array{refnum},一维 DataSocket 连接 ID,读写采集数据,读写采集数据,读写datasocket中采集数据.vi
 通讯,通讯_开关量读写连接,array{refnum},一维 DataSocket 连接 ID,读写采集数据,读写采集数据,同上
