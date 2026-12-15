@@ -1,0 +1,39 @@
+# 流体回路控制系统 · 目标架构 Solder 工程
+
+这是一个**完整、自包含**的 Solder 工程，用官方 Solder 打开即可，不会因缺少文件而崩溃。
+
+## 怎么打开
+
+1. 从 https://github.com/anlaco/solder/releases 下载安装 `Solder-<版本>-win-x64.exe`（当前 0.16.1-beta）。
+2. 打开 Solder → **File → Open Project...** → 选本目录的 `流体回路_目标架构.sdproj`。
+3. 在工程树里双击 `初始配置读取.ovi` 打开框图；双击 `全局变量.ovi` 看全局变量容器。
+
+> 关键：请用 **Open Project** 打开 `.sdproj`，而不是单独双击 `.ovi`。工程会把全局变量等依赖一起加载。三个文件必须保持在同一目录（`.sdproj`、两个 `.ovi`），不要单独移动 `.ovi`。
+
+## 目录内容
+
+| 文件 | 作用 |
+|---|---|
+| `流体回路_目标架构.sdproj` | 工程文件（My Computer 目标 + 两个 OVI） |
+| `初始配置读取.ovi` | 第一个改造 VI：启动读 INI(7 分区/39 键)+数据库(28 表)写全局 |
+| `全局变量.ovi` | 唯一全局变量容器（kind=global，10 个变量项） |
+
+## 为什么这样组织（不会再崩）
+
+早期单文件演示会「打开即崩溃」，因为节点引用了磁盘上不存在的外部文件：
+
+- 6 个 LabVIEW 子 VI（`Open Config Data.vi`、`Read Key.vi`、`Open Connection.vi`、`Access Read ALL.vi`、`Spreadsheet String To Array.vi`、`Application Directory.vi`）
+- 10 个全局变量节点引用的 `全局变量.vi`
+
+Solder 打开时会去找这些文件，找不到就崩。现在：
+
+- 6 个子 VI → 改成 `Call Library Function Node`（`AppCacheDll.dll` 的 `appcfg_open` / `appcfg_app_dir` / `appcfg_get` / `db_open` / `db_read_table`）+ 内置 `spreadsheet-string-to-array`，全部自包含；这也正好对应「核心代码 DLL 化」的架构。
+- 全局变量 → 建成真实存在的 `全局变量.ovi`（kind=global），主 VI 用相对路径 `全局变量.ovi` 引用，与它在同一目录。
+
+官方校验结果：`hierarchy errors = 0`、`globalVariableErrors = 0`、`subvi nodes = 0`、两个 `.ovi` 的 schema errors 均为 0，用官方 reader + buildHierarchy + 工程加载全流程验证通过。
+
+## 边界
+
+- 这些框图是**架构演示**，不要求运行；`AppCacheDll.dll` 节点只看外形，不要求本机真有该 DLL；图上可能有红色断线标记，属正常。
+- Solder 支持 While / For / Case / Flat-Stacked Sequence，不支持 Event Structure 与 Timed Loop；目标架构里的这两个结构后续用真实 LabVIEW 渲染或自研引擎补足。
+- `.ovi` 是纯 JSON，生成脚本在 `../演示_Solder/tools/`：`gen_solder_init.py`（主 VI）、`gen_solder_global.py`（全局）、`gen_solder_project.py`（工程）。后续逐个 VI 用同样方式加入工程即可。

@@ -67,23 +67,58 @@
    },
    {
     "name": "open_cfg",
-    "type": "subvi",
+    "type": "call-library",
     "config": {
-     "vi": "Open Config Data.vi"
+     "library": "AppCacheDll.dll",
+     "specify-path-on-diagram": false,
+     "function": "appcfg_open",
+     "thread": "any",
+     "calling-convention": "stdcall",
+     "error-checking": "default",
+     "return-type": {
+      "type": "void"
+     },
+     "parameters": [
+      {
+       "name": "ini_path",
+       "type": "string",
+       "string-format": "string-handle"
+      },
+      {
+       "name": "cfg_ref",
+       "type": "string",
+       "string-format": "string-handle"
+      }
+     ]
     }
    },
    {
     "name": "app_dir",
-    "type": "subvi",
+    "type": "call-library",
     "config": {
-     "vi": "Application Directory.vi"
+     "library": "AppCacheDll.dll",
+     "specify-path-on-diagram": false,
+     "function": "appcfg_app_dir",
+     "thread": "any",
+     "calling-convention": "stdcall",
+     "error-checking": "default",
+     "return-type": {
+      "type": "void"
+     },
+     "parameters": [
+      {
+       "name": "dir",
+       "type": "string",
+       "string-format": "string-handle"
+      }
+     ]
     }
    },
    {
     "name": "gv_prog",
     "type": "global-variable",
     "config": {
-     "global": "全局变量.vi",
+     "global": "全局变量.ovi",
      "item": "路径_程序目录",
      "write": true
     }
@@ -92,7 +127,7 @@
     "name": "gv_log",
     "type": "global-variable",
     "config": {
-     "global": "全局变量.vi",
+     "global": "全局变量.ovi",
      "item": "路径_日志目录",
      "write": true
     }
@@ -101,7 +136,7 @@
     "name": "gv_save",
     "type": "global-variable",
     "config": {
-     "global": "全局变量.vi",
+     "global": "全局变量.ovi",
      "item": "路径_存盘",
      "write": true
     }
@@ -110,7 +145,7 @@
     "name": "gv_shot",
     "type": "global-variable",
     "config": {
-     "global": "全局变量.vi",
+     "global": "全局变量.ovi",
      "item": "路径_截图",
      "write": true
     }
@@ -119,7 +154,7 @@
     "name": "gv_db",
     "type": "global-variable",
     "config": {
-     "global": "全局变量.vi",
+     "global": "全局变量.ovi",
      "item": "路径_数据库",
      "write": true
     }
@@ -154,7 +189,7 @@
     "name": "gv_cfg",
     "type": "global-variable",
     "config": {
-     "global": "全局变量.vi",
+     "global": "全局变量.ovi",
      "item": "配置_系统信息",
      "write": true
     }
@@ -196,16 +231,36 @@
    },
    {
     "name": "open_db",
-    "type": "subvi",
+    "type": "call-library",
     "config": {
-     "vi": "Open Connection.vi"
+     "library": "AppCacheDll.dll",
+     "specify-path-on-diagram": false,
+     "function": "db_open",
+     "thread": "any",
+     "calling-convention": "stdcall",
+     "error-checking": "default",
+     "return-type": {
+      "type": "void"
+     },
+     "parameters": [
+      {
+       "name": "db_path",
+       "type": "string",
+       "string-format": "string-handle"
+      },
+      {
+       "name": "conn",
+       "type": "string",
+       "string-format": "string-handle"
+      }
+     ]
     }
    },
    {
     "name": "gv_table",
     "type": "global-variable",
     "config": {
-     "global": "全局变量.vi",
+     "global": "全局变量.ovi",
      "item": "表_00 信号总表",
      "write": true
     }
@@ -233,7 +288,7 @@
     "name": "gv_rt",
     "type": "global-variable",
     "config": {
-     "global": "全局变量.vi",
+     "global": "全局变量.ovi",
      "item": "状态_实时模式",
      "write": true
     }
@@ -249,7 +304,7 @@
     "name": "gv_save2",
     "type": "global-variable",
     "config": {
-     "global": "全局变量.vi",
+     "global": "全局变量.ovi",
      "item": "状态_存盘",
      "write": true
     }
@@ -265,7 +320,7 @@
     "name": "gv_user",
     "type": "global-variable",
     "config": {
-     "global": "全局变量.vi",
+     "global": "全局变量.ovi",
      "item": "状态_当前用户",
      "write": true
     }
@@ -293,15 +348,27 @@
    },
    {
     "from": "build_ini.appended-path",
-    "to": "open_cfg.path"
+    "to": "open_cfg.arg-0-in"
    },
    {
     "from": "db_path.result",
     "to": "gv_db.value"
    },
    {
-    "from": "app_dir.path",
+    "from": "app_dir.arg-0-out",
     "to": "gv_prog.value"
+   },
+   {
+    "from": "app_dir.arg-0-out",
+    "to": "gv_log.value"
+   },
+   {
+    "from": "app_dir.arg-0-out",
+    "to": "gv_save.value"
+   },
+   {
+    "from": "app_dir.arg-0-out",
+    "to": "gv_shot.value"
    },
    {
     "from": "section_arr.result",
@@ -345,10 +412,10 @@
    },
    {
     "from": "db_path.result",
-    "to": "open_db.path"
+    "to": "open_db.arg-0-in"
    },
    {
-    "from": "open_db.connection",
+    "from": "open_db.arg-1-out",
     "to": "f_db.conn"
    },
    {
@@ -411,9 +478,39 @@
       },
       {
        "name": "read_key",
-       "type": "subvi",
+       "type": "call-library",
        "config": {
-        "vi": "Read Key.vi"
+        "library": "AppCacheDll.dll",
+        "specify-path-on-diagram": false,
+        "function": "appcfg_get",
+        "thread": "any",
+        "calling-convention": "stdcall",
+        "error-checking": "default",
+        "return-type": {
+         "type": "void"
+        },
+        "parameters": [
+         {
+          "name": "cfg_ref",
+          "type": "string",
+          "string-format": "string-handle"
+         },
+         {
+          "name": "section",
+          "type": "string",
+          "string-format": "string-handle"
+         },
+         {
+          "name": "key",
+          "type": "string",
+          "string-format": "string-handle"
+         },
+         {
+          "name": "value",
+          "type": "string",
+          "string-format": "string-handle"
+         }
+        ]
        }
       },
       {
@@ -450,18 +547,18 @@
       },
       {
        "from": "f_ini.cfg",
-       "to": "read_key.config-ref"
+       "to": "read_key.arg-0-in"
       },
       {
        "from": "sec_name.element",
-       "to": "read_key.section"
+       "to": "read_key.arg-1-in"
       },
       {
        "from": "key_names.result",
-       "to": "read_key.key"
+       "to": "read_key.arg-2-in"
       },
       {
-       "from": "read_key.value",
+       "from": "read_key.arg-3-out",
        "to": "mk_row.element-0"
       },
       {
@@ -505,17 +602,39 @@
       },
       {
        "name": "access",
-       "type": "subvi",
+       "type": "call-library",
        "config": {
-        "vi": "Access Read ALL.vi"
+        "library": "AppCacheDll.dll",
+        "specify-path-on-diagram": false,
+        "function": "db_read_table",
+        "thread": "any",
+        "calling-convention": "stdcall",
+        "error-checking": "default",
+        "return-type": {
+         "type": "void"
+        },
+        "parameters": [
+         {
+          "name": "conn",
+          "type": "string",
+          "string-format": "string-handle"
+         },
+         {
+          "name": "tbl",
+          "type": "string",
+          "string-format": "string-handle"
+         },
+         {
+          "name": "data",
+          "type": "string",
+          "string-format": "string-handle"
+         }
+        ]
        }
       },
       {
        "name": "to_array",
-       "type": "subvi",
-       "config": {
-        "vi": "Spreadsheet String To Array.vi"
-       }
+       "type": "spreadsheet-string-to-array"
       }
      ],
      "wires": [
@@ -529,15 +648,15 @@
       },
       {
        "from": "tbl_name.element",
-       "to": "access.table-name"
+       "to": "access.arg-1-in"
       },
       {
        "from": "f_db.conn",
-       "to": "access.connection"
+       "to": "access.arg-0-in"
       },
       {
-       "from": "access.data",
-       "to": "to_array.string"
+       "from": "access.arg-2-out",
+       "to": "to_array.spreadsheet-string"
       },
       {
        "from": "to_array.array",
@@ -594,15 +713,15 @@
     "x": 400,
     "y": 70,
     "label": {
-     "text": "Open Config Data.vi",
+     "text": "appcfg_open (DLL)",
      "visible": true
     }
    },
    "app_dir": {
-    "x": 60,
-    "y": 200,
+    "x": 150,
+    "y": 205,
     "label": {
-     "text": "Application Directory.vi",
+     "text": "appcfg_app_dir",
      "visible": true
     }
    },
@@ -715,7 +834,7 @@
     "x": 500,
     "y": 360,
     "label": {
-     "text": "Read Key.vi",
+     "text": "appcfg_get (DLL)",
      "visible": true
     }
    },
@@ -787,7 +906,7 @@
     "x": 400,
     "y": 640,
     "label": {
-     "text": "Open Connection.vi",
+     "text": "db_open (DLL)",
      "visible": true
     }
    },
@@ -836,7 +955,7 @@
     "x": 500,
     "y": 650,
     "label": {
-     "text": "Access Read ALL.vi",
+     "text": "db_read_table (DLL)",
      "visible": true
     }
    },
@@ -844,7 +963,7 @@
     "x": 720,
     "y": 650,
     "label": {
-     "text": "Spreadsheet String To Array.vi",
+     "text": "Spreadsheet String To Array",
      "visible": true
     }
    },
@@ -999,7 +1118,7 @@
     "x": 500,
     "y": 360,
     "label": {
-     "text": "Read Key.vi"
+     "text": "appcfg_get (DLL)"
     }
    },
    "key_names": {
@@ -1027,14 +1146,14 @@
     "x": 500,
     "y": 650,
     "label": {
-     "text": "Access Read ALL.vi"
+     "text": "db_read_table (DLL)"
     }
    },
    "to_array": {
     "x": 720,
     "y": 650,
     "label": {
-     "text": "Spreadsheet String To Array.vi"
+     "text": "Spreadsheet String To Array"
     }
    }
   },
@@ -1049,7 +1168,7 @@
      220
     ]
    },
-   "open_cfg.path": {
+   "open_cfg.arg-0-in": {
     "bends": [
      380
     ]
@@ -1062,6 +1181,21 @@
    "gv_prog.value": {
     "bends": [
      540
+    ]
+   },
+   "gv_log.value": {
+    "bends": [
+     560
+    ]
+   },
+   "gv_save.value": {
+    "bends": [
+     580
+    ]
+   },
+   "gv_shot.value": {
+    "bends": [
+     600
     ]
    },
    "n_sections.array": {
@@ -1114,7 +1248,7 @@
      1180
     ]
    },
-   "open_db.path": {
+   "open_db.arg-0-in": {
     "bends": [
      380
     ]

@@ -1,0 +1,221 @@
+{
+ "solder": 14,
+ "kind": "global",
+ "meta": {
+  "title": "全局变量",
+  "description": "目标架构的唯一全局变量容器。启动只写一次，后续各 VI 只读。"
+ },
+ "front-panel": [
+  {
+   "name": "path_prog",
+   "role": "control",
+   "type": "string",
+   "default": ""
+  },
+  {
+   "name": "path_log",
+   "role": "control",
+   "type": "string",
+   "default": ""
+  },
+  {
+   "name": "path_save",
+   "role": "control",
+   "type": "string",
+   "default": ""
+  },
+  {
+   "name": "path_shot",
+   "role": "control",
+   "type": "string",
+   "default": ""
+  },
+  {
+   "name": "path_db",
+   "role": "control",
+   "type": "string",
+   "default": ""
+  },
+  {
+   "name": "cfg_sys",
+   "role": "control",
+   "type": {
+    "array": "string",
+    "dims": 2
+   },
+   "default": []
+  },
+  {
+   "name": "tbl_00",
+   "role": "control",
+   "type": {
+    "array": "string",
+    "dims": 2
+   },
+   "default": []
+  },
+  {
+   "name": "st_rt",
+   "role": "control",
+   "type": "boolean",
+   "default": false
+  },
+  {
+   "name": "st_save",
+   "role": "control",
+   "type": "boolean",
+   "default": false
+  },
+  {
+   "name": "st_user",
+   "role": "control",
+   "type": "string",
+   "default": ""
+  }
+ ],
+ "block-diagram": {
+  "nodes": [
+   {
+    "name": "path_prog",
+    "type": "str-control"
+   },
+   {
+    "name": "path_log",
+    "type": "str-control"
+   },
+   {
+    "name": "path_save",
+    "type": "str-control"
+   },
+   {
+    "name": "path_shot",
+    "type": "str-control"
+   },
+   {
+    "name": "path_db",
+    "type": "str-control"
+   },
+   {
+    "name": "cfg_sys",
+    "type": "arr-control"
+   },
+   {
+    "name": "tbl_00",
+    "type": "arr-control"
+   },
+   {
+    "name": "st_rt",
+    "type": "bool-control"
+   },
+   {
+    "name": "st_save",
+    "type": "bool-control"
+   },
+   {
+    "name": "st_user",
+    "type": "str-control"
+   }
+  ],
+  "wires": [],
+  "structures": []
+ },
+ "layout": {
+  "panel": {
+   "path_prog": {
+    "x": 30,
+    "y": 30,
+    "label": {
+     "text": "路径_程序目录",
+     "visible": true
+    }
+   },
+   "path_log": {
+    "x": 30,
+    "y": 88,
+    "label": {
+     "text": "路径_日志目录",
+     "visible": true
+    }
+   },
+   "path_save": {
+    "x": 30,
+    "y": 146,
+    "label": {
+     "text": "路径_存盘",
+     "visible": true
+    }
+   },
+   "path_shot": {
+    "x": 30,
+    "y": 204,
+    "label": {
+     "text": "路径_截图",
+     "visible": true
+    }
+   },
+   "path_db": {
+    "x": 30,
+    "y": 262,
+    "label": {
+     "text": "路径_数据库",
+     "visible": true
+    }
+   },
+   "cfg_sys": {
+    "x": 30,
+    "y": 320,
+    "label": {
+     "text": "配置_系统信息",
+     "visible": true
+    }
+   },
+   "tbl_00": {
+    "x": 30,
+    "y": 378,
+    "label": {
+     "text": "表_00 信号总表",
+     "visible": true
+    }
+   },
+   "st_rt": {
+    "x": 30,
+    "y": 436,
+    "label": {
+     "text": "状态_实时模式",
+     "visible": true
+    }
+   },
+   "st_save": {
+    "x": 30,
+    "y": 494,
+    "label": {
+     "text": "状态_存盘",
+     "visible": true
+    }
+   },
+   "st_user": {
+    "x": 30,
+    "y": 552,
+    "label": {
+     "text": "状态_当前用户",
+     "visible": true
+    }
+   }
+  },
+  "diagram": {},
+  "windows": {
+   "front-panel": {
+    "x": 0,
+    "y": 0,
+    "width": 900,
+    "height": 620
+   },
+   "block-diagram": {
+    "x": 0,
+    "y": 0,
+    "width": 640,
+    "height": 480
+   }
+  }
+ }
+}

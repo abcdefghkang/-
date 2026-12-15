@@ -1,0 +1,1307 @@
+{
+ "solder": 14,
+ "meta": {
+  "title": "初始配置读取",
+  "description": "启动时一次读 System Config.ini 与产品测控数据库，写入全局变量。演示用框图，不要求运行。"
+ },
+ "front-panel": [
+  {
+   "name": "ini_path",
+   "role": "control",
+   "type": "path"
+  },
+  {
+   "name": "db_path",
+   "role": "control",
+   "type": "path"
+  },
+  {
+   "name": "ready",
+   "role": "indicator",
+   "type": "boolean",
+   "default": false
+  },
+  {
+   "name": "ini_count",
+   "role": "indicator",
+   "type": "number",
+   "default": 0
+  },
+  {
+   "name": "table_count",
+   "role": "indicator",
+   "type": "number",
+   "default": 0
+  },
+  {
+   "name": "error_out",
+   "role": "indicator",
+   "type": "string",
+   "default": ""
+  }
+ ],
+ "block-diagram": {
+  "nodes": [
+   {
+    "name": "lb1",
+    "type": "free-label"
+   },
+   {
+    "name": "ini_path",
+    "type": "path-control"
+   },
+   {
+    "name": "db_path",
+    "type": "path-control"
+   },
+   {
+    "name": "cfg_name",
+    "type": "str-const",
+    "config": {
+     "default": "System Config.ini"
+    }
+   },
+   {
+    "name": "build_ini",
+    "type": "build-path"
+   },
+   {
+    "name": "open_cfg",
+    "type": "call-library",
+    "config": {
+     "library": "AppCacheDll.dll",
+     "specify-path-on-diagram": false,
+     "function": "appcfg_open",
+     "thread": "any",
+     "calling-convention": "stdcall",
+     "error-checking": "default",
+     "return-type": {
+      "type": "void"
+     },
+     "parameters": [
+      {
+       "name": "ini_path",
+       "type": "string",
+       "string-format": "string-handle"
+      },
+      {
+       "name": "cfg_ref",
+       "type": "string",
+       "string-format": "string-handle"
+      }
+     ]
+    }
+   },
+   {
+    "name": "app_dir",
+    "type": "call-library",
+    "config": {
+     "library": "AppCacheDll.dll",
+     "specify-path-on-diagram": false,
+     "function": "appcfg_app_dir",
+     "thread": "any",
+     "calling-convention": "stdcall",
+     "error-checking": "default",
+     "return-type": {
+      "type": "void"
+     },
+     "parameters": [
+      {
+       "name": "dir",
+       "type": "string",
+       "string-format": "string-handle"
+      }
+     ]
+    }
+   },
+   {
+    "name": "gv_prog",
+    "type": "global-variable",
+    "config": {
+     "global": "全局变量.ovi",
+     "item": "路径_程序目录",
+     "write": true
+    }
+   },
+   {
+    "name": "gv_log",
+    "type": "global-variable",
+    "config": {
+     "global": "全局变量.ovi",
+     "item": "路径_日志目录",
+     "write": true
+    }
+   },
+   {
+    "name": "gv_save",
+    "type": "global-variable",
+    "config": {
+     "global": "全局变量.ovi",
+     "item": "路径_存盘",
+     "write": true
+    }
+   },
+   {
+    "name": "gv_shot",
+    "type": "global-variable",
+    "config": {
+     "global": "全局变量.ovi",
+     "item": "路径_截图",
+     "write": true
+    }
+   },
+   {
+    "name": "gv_db",
+    "type": "global-variable",
+    "config": {
+     "global": "全局变量.ovi",
+     "item": "路径_数据库",
+     "write": true
+    }
+   },
+   {
+    "name": "lb2",
+    "type": "free-label"
+   },
+   {
+    "name": "section_arr",
+    "type": "arr-const",
+    "config": {
+     "type": {
+      "array": "string"
+     },
+     "default": [
+      "系统信息",
+      "The PC",
+      "产品运转测控PC",
+      "The PXI",
+      "曲线配置信息",
+      "进气加热",
+      "All Signal Debug"
+     ]
+    }
+   },
+   {
+    "name": "n_sections",
+    "type": "array-size"
+   },
+   {
+    "name": "gv_cfg",
+    "type": "global-variable",
+    "config": {
+     "global": "全局变量.ovi",
+     "item": "配置_系统信息",
+     "write": true
+    }
+   },
+   {
+    "name": "cfg_count",
+    "type": "array-size"
+   },
+   {
+    "name": "ini_count",
+    "type": "indicator"
+   },
+   {
+    "name": "lb3",
+    "type": "free-label"
+   },
+   {
+    "name": "table_arr",
+    "type": "arr-const",
+    "config": {
+     "type": {
+      "array": "string"
+     },
+     "default": [
+      "00 信号总表",
+      "01_用户管理",
+      "01 软件配置表",
+      "01 控件曲线配置表",
+      "01 控件数值配置表",
+      "01 系统校准配置",
+      "04 软件信息查询总表",
+      "… 其余 21 张"
+     ]
+    }
+   },
+   {
+    "name": "n_tables",
+    "type": "array-size"
+   },
+   {
+    "name": "open_db",
+    "type": "call-library",
+    "config": {
+     "library": "AppCacheDll.dll",
+     "specify-path-on-diagram": false,
+     "function": "db_open",
+     "thread": "any",
+     "calling-convention": "stdcall",
+     "error-checking": "default",
+     "return-type": {
+      "type": "void"
+     },
+     "parameters": [
+      {
+       "name": "db_path",
+       "type": "string",
+       "string-format": "string-handle"
+      },
+      {
+       "name": "conn",
+       "type": "string",
+       "string-format": "string-handle"
+      }
+     ]
+    }
+   },
+   {
+    "name": "gv_table",
+    "type": "global-variable",
+    "config": {
+     "global": "全局变量.ovi",
+     "item": "表_00 信号总表",
+     "write": true
+    }
+   },
+   {
+    "name": "tbl_count",
+    "type": "array-size"
+   },
+   {
+    "name": "table_count",
+    "type": "indicator"
+   },
+   {
+    "name": "lb4",
+    "type": "free-label"
+   },
+   {
+    "name": "t_mode",
+    "type": "bool-const",
+    "config": {
+     "default": true
+    }
+   },
+   {
+    "name": "gv_rt",
+    "type": "global-variable",
+    "config": {
+     "global": "全局变量.ovi",
+     "item": "状态_实时模式",
+     "write": true
+    }
+   },
+   {
+    "name": "f_save",
+    "type": "bool-const",
+    "config": {
+     "default": false
+    }
+   },
+   {
+    "name": "gv_save2",
+    "type": "global-variable",
+    "config": {
+     "global": "全局变量.ovi",
+     "item": "状态_存盘",
+     "write": true
+    }
+   },
+   {
+    "name": "empty_user",
+    "type": "str-const",
+    "config": {
+     "default": ""
+    }
+   },
+   {
+    "name": "gv_user",
+    "type": "global-variable",
+    "config": {
+     "global": "全局变量.ovi",
+     "item": "状态_当前用户",
+     "write": true
+    }
+   },
+   {
+    "name": "ready_const",
+    "type": "bool-const",
+    "config": {
+     "default": true
+    }
+   },
+   {
+    "name": "ready",
+    "type": "bool-indicator"
+   }
+  ],
+  "wires": [
+   {
+    "from": "ini_path.result",
+    "to": "build_ini.base-path"
+   },
+   {
+    "from": "cfg_name.result",
+    "to": "build_ini.name"
+   },
+   {
+    "from": "build_ini.appended-path",
+    "to": "open_cfg.arg-0-in"
+   },
+   {
+    "from": "db_path.result",
+    "to": "gv_db.value"
+   },
+   {
+    "from": "app_dir.arg-0-out",
+    "to": "gv_prog.value"
+   },
+   {
+    "from": "app_dir.arg-0-out",
+    "to": "gv_log.value"
+   },
+   {
+    "from": "app_dir.arg-0-out",
+    "to": "gv_save.value"
+   },
+   {
+    "from": "app_dir.arg-0-out",
+    "to": "gv_shot.value"
+   },
+   {
+    "from": "section_arr.result",
+    "to": "n_sections.array"
+   },
+   {
+    "from": "section_arr.result",
+    "to": "f_ini.sections"
+   },
+   {
+    "from": "n_sections.size",
+    "to": "f_ini.N"
+   },
+   {
+    "from": "f_ini.kv",
+    "to": "gv_cfg.value"
+   },
+   {
+    "from": "f_ini.kv",
+    "to": "cfg_count.array"
+   },
+   {
+    "from": "cfg_count.size",
+    "to": "ini_count.value"
+   },
+   {
+    "from": "table_arr.result",
+    "to": "n_tables.array"
+   },
+   {
+    "from": "table_arr.result",
+    "to": "f_db.tables"
+   },
+   {
+    "from": "n_tables.size",
+    "to": "f_db.N"
+   },
+   {
+    "from": "f_db.tbl",
+    "to": "gv_table.value"
+   },
+   {
+    "from": "db_path.result",
+    "to": "open_db.arg-0-in"
+   },
+   {
+    "from": "open_db.arg-1-out",
+    "to": "f_db.conn"
+   },
+   {
+    "from": "f_db.tbl",
+    "to": "tbl_count.array"
+   },
+   {
+    "from": "tbl_count.size",
+    "to": "table_count.value"
+   },
+   {
+    "from": "t_mode.result",
+    "to": "gv_rt.value"
+   },
+   {
+    "from": "f_save.result",
+    "to": "gv_save2.value"
+   },
+   {
+    "from": "empty_user.result",
+    "to": "gv_user.value"
+   },
+   {
+    "from": "ready_const.result",
+    "to": "ready.value"
+   }
+  ],
+  "structures": [
+   {
+    "name": "f_ini",
+    "kind": "for-loop",
+    "tunnels": [
+     {
+      "name": "sections",
+      "type": {
+       "array": "string"
+      },
+      "dir": "in",
+      "indexed": true
+     },
+     {
+      "name": "cfg",
+      "type": "string",
+      "dir": "in"
+     },
+     {
+      "name": "kv",
+      "type": {
+       "array": "string"
+      },
+      "dir": "out",
+      "indexed": true
+     }
+    ],
+    "body": {
+     "nodes": [
+      {
+       "name": "sec_name",
+       "type": "index-array"
+      },
+      {
+       "name": "read_key",
+       "type": "call-library",
+       "config": {
+        "library": "AppCacheDll.dll",
+        "specify-path-on-diagram": false,
+        "function": "appcfg_get",
+        "thread": "any",
+        "calling-convention": "stdcall",
+        "error-checking": "default",
+        "return-type": {
+         "type": "void"
+        },
+        "parameters": [
+         {
+          "name": "cfg_ref",
+          "type": "string",
+          "string-format": "string-handle"
+         },
+         {
+          "name": "section",
+          "type": "string",
+          "string-format": "string-handle"
+         },
+         {
+          "name": "key",
+          "type": "string",
+          "string-format": "string-handle"
+         },
+         {
+          "name": "value",
+          "type": "string",
+          "string-format": "string-handle"
+         }
+        ]
+       }
+      },
+      {
+       "name": "key_names",
+       "type": "arr-const",
+       "config": {
+        "type": {
+         "array": "string"
+        },
+        "default": [
+         "更新日期",
+         "宿主机IP",
+         "System Tag",
+         "…"
+        ]
+       }
+      },
+      {
+       "name": "mk_row",
+       "type": "build-array",
+       "config": {
+        "inputs": 2
+       }
+      }
+     ],
+     "wires": [
+      {
+       "from": "f_ini.sections",
+       "to": "sec_name.array"
+      },
+      {
+       "from": "f_ini.i",
+       "to": "sec_name.index"
+      },
+      {
+       "from": "f_ini.cfg",
+       "to": "read_key.arg-0-in"
+      },
+      {
+       "from": "sec_name.element",
+       "to": "read_key.arg-1-in"
+      },
+      {
+       "from": "key_names.result",
+       "to": "read_key.arg-2-in"
+      },
+      {
+       "from": "read_key.arg-3-out",
+       "to": "mk_row.element-0"
+      },
+      {
+       "from": "mk_row.result",
+       "to": "f_ini.kv"
+      }
+     ]
+    }
+   },
+   {
+    "name": "f_db",
+    "kind": "for-loop",
+    "tunnels": [
+     {
+      "name": "tables",
+      "type": {
+       "array": "string"
+      },
+      "dir": "in",
+      "indexed": true
+     },
+     {
+      "name": "conn",
+      "type": "string",
+      "dir": "in"
+     },
+     {
+      "name": "tbl",
+      "type": {
+       "array": "string"
+      },
+      "dir": "out",
+      "indexed": true
+     }
+    ],
+    "body": {
+     "nodes": [
+      {
+       "name": "tbl_name",
+       "type": "index-array"
+      },
+      {
+       "name": "access",
+       "type": "call-library",
+       "config": {
+        "library": "AppCacheDll.dll",
+        "specify-path-on-diagram": false,
+        "function": "db_read_table",
+        "thread": "any",
+        "calling-convention": "stdcall",
+        "error-checking": "default",
+        "return-type": {
+         "type": "void"
+        },
+        "parameters": [
+         {
+          "name": "conn",
+          "type": "string",
+          "string-format": "string-handle"
+         },
+         {
+          "name": "tbl",
+          "type": "string",
+          "string-format": "string-handle"
+         },
+         {
+          "name": "data",
+          "type": "string",
+          "string-format": "string-handle"
+         }
+        ]
+       }
+      },
+      {
+       "name": "to_array",
+       "type": "spreadsheet-string-to-array"
+      }
+     ],
+     "wires": [
+      {
+       "from": "f_db.tables",
+       "to": "tbl_name.array"
+      },
+      {
+       "from": "f_db.i",
+       "to": "tbl_name.index"
+      },
+      {
+       "from": "tbl_name.element",
+       "to": "access.arg-1-in"
+      },
+      {
+       "from": "f_db.conn",
+       "to": "access.arg-0-in"
+      },
+      {
+       "from": "access.arg-2-out",
+       "to": "to_array.spreadsheet-string"
+      },
+      {
+       "from": "to_array.array",
+       "to": "f_db.tbl"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "layout": {
+  "diagram": {
+   "lb1": {
+    "x": 30,
+    "y": 22,
+    "label": {
+     "text": "1. 路径与目录：Application Directory / Build Path → 写 路径_*",
+     "visible": true
+    }
+   },
+   "ini_path": {
+    "x": 60,
+    "y": 70,
+    "label": {
+     "text": "IniPath",
+     "visible": true
+    }
+   },
+   "db_path": {
+    "x": 60,
+    "y": 130,
+    "label": {
+     "text": "DBPath",
+     "visible": true
+    }
+   },
+   "cfg_name": {
+    "x": 230,
+    "y": 120,
+    "label": {
+     "text": "System Config.ini",
+     "visible": true
+    }
+   },
+   "build_ini": {
+    "x": 250,
+    "y": 70,
+    "label": {
+     "text": "Build Path",
+     "visible": true
+    }
+   },
+   "open_cfg": {
+    "x": 400,
+    "y": 70,
+    "label": {
+     "text": "appcfg_open (DLL)",
+     "visible": true
+    }
+   },
+   "app_dir": {
+    "x": 150,
+    "y": 205,
+    "label": {
+     "text": "appcfg_app_dir",
+     "visible": true
+    }
+   },
+   "gv_prog": {
+    "x": 560,
+    "y": 50,
+    "label": {
+     "text": "路径_程序目录",
+     "visible": true
+    }
+   },
+   "gv_log": {
+    "x": 560,
+    "y": 95,
+    "label": {
+     "text": "路径_日志目录",
+     "visible": true
+    }
+   },
+   "gv_save": {
+    "x": 560,
+    "y": 140,
+    "label": {
+     "text": "路径_存盘",
+     "visible": true
+    }
+   },
+   "gv_shot": {
+    "x": 560,
+    "y": 185,
+    "label": {
+     "text": "路径_截图",
+     "visible": true
+    }
+   },
+   "gv_db": {
+    "x": 560,
+    "y": 230,
+    "label": {
+     "text": "路径_数据库",
+     "visible": true
+    }
+   },
+   "lb2": {
+    "x": 30,
+    "y": 290,
+    "label": {
+     "text": "2. 读 System Config.ini：7 分区 / 39 键 → 写 配置_*",
+     "visible": true
+    }
+   },
+   "section_arr": {
+    "x": 60,
+    "y": 350,
+    "label": {
+     "text": "分区名[7]",
+     "visible": true
+    }
+   },
+   "n_sections": {
+    "x": 230,
+    "y": 350,
+    "label": {
+     "text": "分区数",
+     "visible": true
+    }
+   },
+   "f_ini": {
+    "x": 300,
+    "y": 320,
+    "w": 760,
+    "h": 220,
+    "label": {
+     "text": "For Loop · 分区"
+    }
+   },
+   "f_ini.sections": {
+    "x": 300,
+    "y": 380,
+    "label": {
+     "text": "分区",
+     "visible": true
+    }
+   },
+   "f_ini.cfg": {
+    "x": 300,
+    "y": 430,
+    "label": {
+     "text": "cfg ref",
+     "visible": true
+    }
+   },
+   "f_ini.kv": {
+    "x": 1060,
+    "y": 380,
+    "label": {
+     "text": "[键,值]",
+     "visible": true
+    }
+   },
+   "sec_name": {
+    "x": 340,
+    "y": 380,
+    "label": {
+     "text": "分区名",
+     "visible": false
+    }
+   },
+   "read_key": {
+    "x": 500,
+    "y": 360,
+    "label": {
+     "text": "appcfg_get (DLL)",
+     "visible": true
+    }
+   },
+   "key_names": {
+    "x": 340,
+    "y": 455,
+    "label": {
+     "text": "键名常量[39]",
+     "visible": true
+    }
+   },
+   "mk_row": {
+    "x": 720,
+    "y": 370,
+    "label": {
+     "text": "Build Array [键,值]",
+     "visible": false
+    }
+   },
+   "gv_cfg": {
+    "x": 1120,
+    "y": 380,
+    "label": {
+     "text": "配置_系统信息",
+     "visible": true
+    }
+   },
+   "cfg_count": {
+    "x": 1120,
+    "y": 350,
+    "label": {
+     "text": "IniKeyCount",
+     "visible": true
+    }
+   },
+   "ini_count": {
+    "x": 1300,
+    "y": 350,
+    "label": {
+     "text": "IniKeyCount",
+     "visible": true
+    }
+   },
+   "lb3": {
+    "x": 30,
+    "y": 580,
+    "label": {
+     "text": "3. 读 产品测控数据库.accdb：28 张表 → 写 表_*",
+     "visible": true
+    }
+   },
+   "table_arr": {
+    "x": 60,
+    "y": 640,
+    "label": {
+     "text": "表名[28]",
+     "visible": true
+    }
+   },
+   "n_tables": {
+    "x": 230,
+    "y": 640,
+    "label": {
+     "text": "表数",
+     "visible": true
+    }
+   },
+   "open_db": {
+    "x": 400,
+    "y": 640,
+    "label": {
+     "text": "db_open (DLL)",
+     "visible": true
+    }
+   },
+   "f_db": {
+    "x": 300,
+    "y": 610,
+    "w": 760,
+    "h": 220,
+    "label": {
+     "text": "For Loop · 表"
+    }
+   },
+   "f_db.tables": {
+    "x": 300,
+    "y": 670,
+    "label": {
+     "text": "表名",
+     "visible": true
+    }
+   },
+   "f_db.conn": {
+    "x": 300,
+    "y": 720,
+    "label": {
+     "text": "conn",
+     "visible": true
+    }
+   },
+   "f_db.tbl": {
+    "x": 1060,
+    "y": 670,
+    "label": {
+     "text": "表数据",
+     "visible": true
+    }
+   },
+   "tbl_name": {
+    "x": 340,
+    "y": 670,
+    "label": {
+     "text": "表名",
+     "visible": false
+    }
+   },
+   "access": {
+    "x": 500,
+    "y": 650,
+    "label": {
+     "text": "db_read_table (DLL)",
+     "visible": true
+    }
+   },
+   "to_array": {
+    "x": 720,
+    "y": 650,
+    "label": {
+     "text": "Spreadsheet String To Array",
+     "visible": true
+    }
+   },
+   "gv_table": {
+    "x": 1120,
+    "y": 670,
+    "label": {
+     "text": "表_00 信号总表",
+     "visible": true
+    }
+   },
+   "tbl_count": {
+    "x": 1120,
+    "y": 640,
+    "label": {
+     "text": "TableCount",
+     "visible": true
+    }
+   },
+   "table_count": {
+    "x": 1300,
+    "y": 640,
+    "label": {
+     "text": "TableCount",
+     "visible": true
+    }
+   },
+   "lb4": {
+    "x": 30,
+    "y": 880,
+    "label": {
+     "text": "4. 写默认状态 → 状态_*",
+     "visible": true
+    }
+   },
+   "t_mode": {
+    "x": 60,
+    "y": 930,
+    "label": {
+     "text": "True",
+     "visible": true
+    }
+   },
+   "gv_rt": {
+    "x": 260,
+    "y": 920,
+    "label": {
+     "text": "状态_实时模式",
+     "visible": true
+    }
+   },
+   "f_save": {
+    "x": 60,
+    "y": 980,
+    "label": {
+     "text": "False",
+     "visible": true
+    }
+   },
+   "gv_save2": {
+    "x": 260,
+    "y": 970,
+    "label": {
+     "text": "状态_存盘",
+     "visible": true
+    }
+   },
+   "empty_user": {
+    "x": 500,
+    "y": 920,
+    "label": {
+     "text": "空用户名",
+     "visible": true
+    }
+   },
+   "gv_user": {
+    "x": 740,
+    "y": 920,
+    "label": {
+     "text": "状态_当前用户",
+     "visible": true
+    }
+   },
+   "ready_const": {
+    "x": 1000,
+    "y": 920,
+    "label": {
+     "text": "True",
+     "visible": true
+    }
+   },
+   "ready": {
+    "x": 1300,
+    "y": 920,
+    "label": {
+     "text": "Ready",
+     "visible": true
+    }
+   }
+  },
+  "panel": {
+   "ini_path": {
+    "x": 30,
+    "y": 30,
+    "label": {
+     "text": "IniPath"
+    }
+   },
+   "db_path": {
+    "x": 30,
+    "y": 80,
+    "label": {
+     "text": "DBPath"
+    }
+   },
+   "ready": {
+    "x": 30,
+    "y": 150,
+    "label": {
+     "text": "Ready"
+    }
+   },
+   "ini_count": {
+    "x": 30,
+    "y": 200,
+    "label": {
+     "text": "IniKeyCount"
+    }
+   },
+   "table_count": {
+    "x": 30,
+    "y": 250,
+    "label": {
+     "text": "TableCount"
+    }
+   },
+   "error_out": {
+    "x": 30,
+    "y": 300,
+    "label": {
+     "text": "Error Out"
+    }
+   },
+   "sec_name": {
+    "x": 340,
+    "y": 380,
+    "label": {
+     "text": "分区名"
+    }
+   },
+   "read_key": {
+    "x": 500,
+    "y": 360,
+    "label": {
+     "text": "appcfg_get (DLL)"
+    }
+   },
+   "key_names": {
+    "x": 340,
+    "y": 455,
+    "label": {
+     "text": "键名常量[39]"
+    }
+   },
+   "mk_row": {
+    "x": 720,
+    "y": 370,
+    "label": {
+     "text": "Build Array [键,值]"
+    }
+   },
+   "tbl_name": {
+    "x": 340,
+    "y": 670,
+    "label": {
+     "text": "表名"
+    }
+   },
+   "access": {
+    "x": 500,
+    "y": 650,
+    "label": {
+     "text": "db_read_table (DLL)"
+    }
+   },
+   "to_array": {
+    "x": 720,
+    "y": 650,
+    "label": {
+     "text": "Spreadsheet String To Array"
+    }
+   }
+  },
+  "wires": {
+   "build_ini.base-path": {
+    "bends": [
+     220
+    ]
+   },
+   "build_ini.name": {
+    "bends": [
+     220
+    ]
+   },
+   "open_cfg.arg-0-in": {
+    "bends": [
+     380
+    ]
+   },
+   "gv_db.value": {
+    "bends": [
+     540
+    ]
+   },
+   "gv_prog.value": {
+    "bends": [
+     540
+    ]
+   },
+   "gv_log.value": {
+    "bends": [
+     560
+    ]
+   },
+   "gv_save.value": {
+    "bends": [
+     580
+    ]
+   },
+   "gv_shot.value": {
+    "bends": [
+     600
+    ]
+   },
+   "n_sections.array": {
+    "bends": [
+     220
+    ]
+   },
+   "f_ini.sections": {
+    "bends": [
+     250
+    ]
+   },
+   "f_ini.N": {
+    "bends": [
+     270
+    ]
+   },
+   "gv_cfg.value": {
+    "bends": [
+     1180
+    ]
+   },
+   "cfg_count.array": {
+    "bends": [
+     1180
+    ]
+   },
+   "ini_count.value": {
+    "bends": [
+     1280
+    ]
+   },
+   "n_tables.array": {
+    "bends": [
+     220
+    ]
+   },
+   "f_db.tables": {
+    "bends": [
+     250
+    ]
+   },
+   "f_db.N": {
+    "bends": [
+     270
+    ]
+   },
+   "gv_table.value": {
+    "bends": [
+     1180
+    ]
+   },
+   "open_db.arg-0-in": {
+    "bends": [
+     380
+    ]
+   },
+   "f_db.conn": {
+    "bends": [
+     280
+    ]
+   },
+   "tbl_count.array": {
+    "bends": [
+     1180
+    ]
+   },
+   "table_count.value": {
+    "bends": [
+     1280
+    ]
+   },
+   "gv_rt.value": {
+    "bends": [
+     240
+    ]
+   },
+   "gv_save2.value": {
+    "bends": [
+     240
+    ]
+   },
+   "gv_user.value": {
+    "bends": [
+     720
+    ]
+   },
+   "ready.value": {
+    "bends": [
+     1280
+    ]
+   }
+  },
+  "windows": {
+   "block-diagram": {
+    "x": 0,
+    "y": 0,
+    "width": 1760,
+    "height": 980
+   },
+   "front-panel": {
+    "x": 0,
+    "y": 0,
+    "width": 1100,
+    "height": 520
+   }
+  }
+ }
+}
