@@ -85,6 +85,8 @@ previews/ 界面截图（按原 LabVIEW 面板还原后的效果）
 
 | `docs/19_全量框图AIXML统计.md` | 807 份 AIXML：节点7425/常量5217/结构1684 |
 
+| `docs/20_未读节点逐条恢复.md` | 190 处 AIXML not-read：BDHb 按 uid 恢复 186 处（DLL/变量/公式） |
+
 ## 4. 快速运行
 
 ```bash
