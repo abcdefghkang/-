@@ -46,6 +46,21 @@ TypeError: value.toExponential is not a function
 
 修复：`node()` 不再给结构内节点写 `layout.panel`；前面板现在只剩 5 个合法控件。实测两个 VI 的框图 + 前面板四个窗口全部渲染成功、无 JS 错误。
 
+## 第四个问题：连线红叉（类型不匹配）已全部清零
+
+框图里曾有 12 条红叉断线。用 Solder 官方 `Gr.tipos()` 类型解析精确定位后逐条修复：
+
+- 结构隧道误设 `indexed:true` 导致输出维度错 → 输入隧道改非索引
+- CLFN 参数是 string，却连入 path → 加 `path-to-string` 节点转换
+- `array-size` 的 size 输出是数组，连给标量 indicator → 加 `index-array` 取第 0 项
+- 键名数组连给 DLL 的标量 key 参数 → 加 `index-array` 取第 0 个键
+- 全局变量项类型与实际连线不符 → 全局文件里 `路径_数据库`改 path、`表_00 信号总表`改 3D number
+- 自定义 `bends` 坐标与节点实际位置不符让线折回 → 去掉所有自定义 bends，由 Solder 自动布线
+
+验证工具 `tools/check_solder_wires.mjs`（用官方 reader + buildHierarchy + tipos）：**`BROKEN 0 of 48`、`HIERARCHY ERRORS 0`**；浏览器实测渲染 `g.cable.roto` 元素数为 0，红叉全部消失。
+
+> 排错踩坑：本机曾有残留的旧预览进程与新进程同时监听预览端口，导致一直看到旧内容的假象。验证前务必确认端口只被一个进程占用。
+
 ## 边界
 
 - 这些框图是**架构演示**，不要求运行；`AppCacheDll.dll` 节点只看外形，不要求本机真有该 DLL；图上可能有红色断线标记，属正常。

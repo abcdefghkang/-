@@ -33,8 +33,11 @@
   {
    "name": "path_db",
    "role": "control",
-   "type": "string",
-   "default": ""
+   "type": "path",
+   "default": {
+    "kind": 0,
+    "components": []
+   }
   },
   {
    "name": "cfg_sys",
@@ -49,8 +52,8 @@
    "name": "tbl_00",
    "role": "control",
    "type": {
-    "array": "string",
-    "dims": 2
+    "array": "number",
+    "dims": 3
    },
    "default": []
   },
@@ -93,7 +96,7 @@
    },
    {
     "name": "path_db",
-    "type": "str-control"
+    "type": "path-control"
    },
    {
     "name": "cfg_sys",

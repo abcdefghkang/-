@@ -53,8 +53,10 @@ def node(name, typ, x, y, label=None, config=None, body=None, container=None, vi
 def wire(a, b, body=None, bends=None):
     w = {"from": a, "to": b}
     (body or diagram)["wires"].append(w)
-    if bends:
-        ovi["layout"]["wires"][b] = {"bends": bends}
+    # 不写自定义 bends：手写坐标与节点实际位置不匹配会让线折回/穿过节点，看起来像断线。
+    # 让 Solder 按端口实际位置自动布线（LabVIEW 式直角路由）。
+    # if bends:
+    #     ovi["layout"]["wires"][b] = {"bends": bends}
 
 def label(name, text, x, y):
     node(name, "free-label", x, y, text, visible=True)
@@ -102,7 +104,11 @@ gvar("gv_shot", "路径_截图", 560, 185)
 gvar("gv_db", "路径_数据库", 560, 230)
 wire("ini_path.result", "build_ini.base-path", bends=[220])
 wire("cfg_name.result", "build_ini.name", bends=[220])
-wire("build_ini.appended-path", "open_cfg.arg-0-in", bends=[380])
+node("ini_path_str", "path-to-string", 330, 70, "Path To String")
+wire("build_ini.appended-path", "ini_path_str.path", bends=[330])
+wire("ini_path_str.string", "open_cfg.arg-0-in", bends=[380])
+# open_cfg 的 cfg_ref 输出同时作为 INI 循环的 cfg 隧道输入（外部源）
+wire("open_cfg.arg-1-out", "f_ini.cfg", bends=[400])
 wire("db_path.result", "gv_db.value", bends=[540])
 wire("app_dir.arg-0-out", "gv_prog.value", bends=[540])
 # 其余路径类全局变量用同一目录值填充，避免 "not connected" 提示
@@ -123,7 +129,7 @@ ini_body = {"nodes": [], "wires": []}
 ini_struct = {
     "name": "f_ini", "kind": "for-loop",
     "tunnels": [
-        {"name": "sections", "type": {"array": "string"}, "dir": "in", "indexed": True},
+        {"name": "sections", "type": {"array": "string"}, "dir": "in"},
         {"name": "cfg", "type": "string", "dir": "in"},
         {"name": "kv", "type": {"array": "string"}, "dir": "out", "indexed": True},
     ],
@@ -147,15 +153,23 @@ wire("f_ini.sections", "sec_name.array", body=ini_body)
 wire("f_ini.i", "sec_name.index", body=ini_body)
 wire("f_ini.cfg", "read_key.arg-0-in", body=ini_body)
 wire("sec_name.element", "read_key.arg-1-in", body=ini_body)
-wire("key_names.result", "read_key.arg-2-in", body=ini_body)
+node("key_first", "index-array", 420, 470, "键名[0]", body=ini_body, container=ini_struct)
+node("key_zero", "num-const", 380, 500, "0", {"default": 0}, body=ini_body, container=ini_struct)
+wire("key_names.result", "key_first.array", body=ini_body)
+wire("key_zero.result", "key_first.index", body=ini_body)
+wire("key_first.element", "read_key.arg-2-in", body=ini_body)
 wire("read_key.arg-3-out", "mk_row.element-0", body=ini_body)
 wire("mk_row.result", "f_ini.kv", body=ini_body)
 wire("f_ini.kv", "gv_cfg.value", bends=[1180])
 
 node("cfg_count", "array-size", 1120, 350, "IniKeyCount")
+node("cfg_first", "index-array", 1210, 350, "行数")
+node("cfg_zero", "num-const", 1180, 400, "0", {"default": 0})
 node("ini_count", "indicator", 1300, 350, "IniKeyCount")
 wire("f_ini.kv", "cfg_count.array", bends=[1180])
-wire("cfg_count.size", "ini_count.value", bends=[1280])
+wire("cfg_count.size", "cfg_first.array", bends=[1220])
+wire("cfg_zero.result", "cfg_first.index", bends=[1200])
+wire("cfg_first.element", "ini_count.value", bends=[1280])
 
 # ---------------------------------------------------------------- section 3: DB loop
 label("lb3", "3. 读 产品测控数据库.accdb：28 张表 → 写 表_*", 30, 580)
@@ -171,7 +185,7 @@ db_body = {"nodes": [], "wires": []}
 db_struct = {
     "name": "f_db", "kind": "for-loop",
     "tunnels": [
-        {"name": "tables", "type": {"array": "string"}, "dir": "in", "indexed": True},
+        {"name": "tables", "type": {"array": "string"}, "dir": "in"},
         {"name": "conn", "type": "string", "dir": "in"},
         {"name": "tbl", "type": {"array": "string"}, "dir": "out", "indexed": True},
     ],
@@ -194,13 +208,19 @@ wire("f_db.conn", "access.arg-0-in", body=db_body)
 wire("access.arg-2-out", "to_array.spreadsheet-string", body=db_body)
 wire("to_array.array", "f_db.tbl", body=db_body)
 wire("f_db.tbl", "gv_table.value", bends=[1180])
-wire("db_path.result", "open_db.arg-0-in", bends=[380])
+node("db_path_str", "path-to-string", 340, 640, "Path To String")
+wire("db_path.result", "db_path_str.path", bends=[340])
+wire("db_path_str.string", "open_db.arg-0-in", bends=[380])
 wire("open_db.arg-1-out", "f_db.conn", bends=[280])
 
 node("tbl_count", "array-size", 1120, 640, "TableCount")
+node("tbl_first", "index-array", 1210, 640, "行数")
+node("tbl_zero", "num-const", 1180, 690, "0", {"default": 0})
 node("table_count", "indicator", 1300, 640, "TableCount")
 wire("f_db.tbl", "tbl_count.array", bends=[1180])
-wire("tbl_count.size", "table_count.value", bends=[1280])
+wire("tbl_count.size", "tbl_first.array", bends=[1220])
+wire("tbl_zero.result", "tbl_first.index", bends=[1200])
+wire("tbl_first.element", "table_count.value", bends=[1280])
 
 # ---------------------------------------------------------------- section 4
 label("lb4", "4. 写默认状态 → 状态_*", 30, 880)

@@ -160,6 +160,10 @@
     }
    },
    {
+    "name": "ini_path_str",
+    "type": "path-to-string"
+   },
+   {
     "name": "lb2",
     "type": "free-label"
    },
@@ -197,6 +201,17 @@
    {
     "name": "cfg_count",
     "type": "array-size"
+   },
+   {
+    "name": "cfg_first",
+    "type": "index-array"
+   },
+   {
+    "name": "cfg_zero",
+    "type": "num-const",
+    "config": {
+     "default": 0
+    }
    },
    {
     "name": "ini_count",
@@ -266,8 +281,23 @@
     }
    },
    {
+    "name": "db_path_str",
+    "type": "path-to-string"
+   },
+   {
     "name": "tbl_count",
     "type": "array-size"
+   },
+   {
+    "name": "tbl_first",
+    "type": "index-array"
+   },
+   {
+    "name": "tbl_zero",
+    "type": "num-const",
+    "config": {
+     "default": 0
+    }
    },
    {
     "name": "table_count",
@@ -348,7 +378,15 @@
    },
    {
     "from": "build_ini.appended-path",
+    "to": "ini_path_str.path"
+   },
+   {
+    "from": "ini_path_str.string",
     "to": "open_cfg.arg-0-in"
+   },
+   {
+    "from": "open_cfg.arg-1-out",
+    "to": "f_ini.cfg"
    },
    {
     "from": "db_path.result",
@@ -392,6 +430,14 @@
    },
    {
     "from": "cfg_count.size",
+    "to": "cfg_first.array"
+   },
+   {
+    "from": "cfg_zero.result",
+    "to": "cfg_first.index"
+   },
+   {
+    "from": "cfg_first.element",
     "to": "ini_count.value"
    },
    {
@@ -412,6 +458,10 @@
    },
    {
     "from": "db_path.result",
+    "to": "db_path_str.path"
+   },
+   {
+    "from": "db_path_str.string",
     "to": "open_db.arg-0-in"
    },
    {
@@ -424,6 +474,14 @@
    },
    {
     "from": "tbl_count.size",
+    "to": "tbl_first.array"
+   },
+   {
+    "from": "tbl_zero.result",
+    "to": "tbl_first.index"
+   },
+   {
+    "from": "tbl_first.element",
     "to": "table_count.value"
    },
    {
@@ -453,8 +511,7 @@
       "type": {
        "array": "string"
       },
-      "dir": "in",
-      "indexed": true
+      "dir": "in"
      },
      {
       "name": "cfg",
@@ -534,6 +591,17 @@
        "config": {
         "inputs": 2
        }
+      },
+      {
+       "name": "key_first",
+       "type": "index-array"
+      },
+      {
+       "name": "key_zero",
+       "type": "num-const",
+       "config": {
+        "default": 0
+       }
       }
      ],
      "wires": [
@@ -555,6 +623,14 @@
       },
       {
        "from": "key_names.result",
+       "to": "key_first.array"
+      },
+      {
+       "from": "key_zero.result",
+       "to": "key_first.index"
+      },
+      {
+       "from": "key_first.element",
        "to": "read_key.arg-2-in"
       },
       {
@@ -577,8 +653,7 @@
       "type": {
        "array": "string"
       },
-      "dir": "in",
-      "indexed": true
+      "dir": "in"
      },
      {
       "name": "conn",
@@ -765,6 +840,14 @@
      "visible": true
     }
    },
+   "ini_path_str": {
+    "x": 330,
+    "y": 70,
+    "label": {
+     "text": "Path To String",
+     "visible": true
+    }
+   },
    "lb2": {
     "x": 30,
     "y": 290,
@@ -862,11 +945,43 @@
      "visible": true
     }
    },
+   "key_first": {
+    "x": 420,
+    "y": 470,
+    "label": {
+     "text": "键名[0]",
+     "visible": true
+    }
+   },
+   "key_zero": {
+    "x": 380,
+    "y": 500,
+    "label": {
+     "text": "0",
+     "visible": true
+    }
+   },
    "cfg_count": {
     "x": 1120,
     "y": 350,
     "label": {
      "text": "IniKeyCount",
+     "visible": true
+    }
+   },
+   "cfg_first": {
+    "x": 1210,
+    "y": 350,
+    "label": {
+     "text": "行数",
+     "visible": true
+    }
+   },
+   "cfg_zero": {
+    "x": 1180,
+    "y": 400,
+    "label": {
+     "text": "0",
      "visible": true
     }
    },
@@ -975,11 +1090,35 @@
      "visible": true
     }
    },
+   "db_path_str": {
+    "x": 340,
+    "y": 640,
+    "label": {
+     "text": "Path To String",
+     "visible": true
+    }
+   },
    "tbl_count": {
     "x": 1120,
     "y": 640,
     "label": {
      "text": "TableCount",
+     "visible": true
+    }
+   },
+   "tbl_first": {
+    "x": 1210,
+    "y": 640,
+    "label": {
+     "text": "行数",
+     "visible": true
+    }
+   },
+   "tbl_zero": {
+    "x": 1180,
+    "y": 690,
+    "label": {
+     "text": "0",
      "visible": true
     }
    },
@@ -1108,138 +1247,7 @@
     }
    }
   },
-  "wires": {
-   "build_ini.base-path": {
-    "bends": [
-     220
-    ]
-   },
-   "build_ini.name": {
-    "bends": [
-     220
-    ]
-   },
-   "open_cfg.arg-0-in": {
-    "bends": [
-     380
-    ]
-   },
-   "gv_db.value": {
-    "bends": [
-     540
-    ]
-   },
-   "gv_prog.value": {
-    "bends": [
-     540
-    ]
-   },
-   "gv_log.value": {
-    "bends": [
-     560
-    ]
-   },
-   "gv_save.value": {
-    "bends": [
-     580
-    ]
-   },
-   "gv_shot.value": {
-    "bends": [
-     600
-    ]
-   },
-   "n_sections.array": {
-    "bends": [
-     220
-    ]
-   },
-   "f_ini.sections": {
-    "bends": [
-     250
-    ]
-   },
-   "f_ini.N": {
-    "bends": [
-     270
-    ]
-   },
-   "gv_cfg.value": {
-    "bends": [
-     1180
-    ]
-   },
-   "cfg_count.array": {
-    "bends": [
-     1180
-    ]
-   },
-   "ini_count.value": {
-    "bends": [
-     1280
-    ]
-   },
-   "n_tables.array": {
-    "bends": [
-     220
-    ]
-   },
-   "f_db.tables": {
-    "bends": [
-     250
-    ]
-   },
-   "f_db.N": {
-    "bends": [
-     270
-    ]
-   },
-   "gv_table.value": {
-    "bends": [
-     1180
-    ]
-   },
-   "open_db.arg-0-in": {
-    "bends": [
-     380
-    ]
-   },
-   "f_db.conn": {
-    "bends": [
-     280
-    ]
-   },
-   "tbl_count.array": {
-    "bends": [
-     1180
-    ]
-   },
-   "table_count.value": {
-    "bends": [
-     1280
-    ]
-   },
-   "gv_rt.value": {
-    "bends": [
-     240
-    ]
-   },
-   "gv_save2.value": {
-    "bends": [
-     240
-    ]
-   },
-   "gv_user.value": {
-    "bends": [
-     720
-    ]
-   },
-   "ready.value": {
-    "bends": [
-     1280
-    ]
-   }
-  },
+  "wires": {},
   "windows": {
    "block-diagram": {
     "x": 0,

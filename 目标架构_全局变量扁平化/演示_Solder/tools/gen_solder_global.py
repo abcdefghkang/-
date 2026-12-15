@@ -18,9 +18,9 @@ ITEMS = [
     ("path_log",   "路径_日志目录",   "string", ""),
     ("path_save",  "路径_存盘",       "string", ""),
     ("path_shot",  "路径_截图",       "string", ""),
-    ("path_db",    "路径_数据库",     "string", ""),
+    ("path_db",    "路径_数据库",     "path", {"kind": 0, "components": []}),
     ("cfg_sys",    "配置_系统信息",   {"array": "string", "dims": 2}, []),
-    ("tbl_00",     "表_00 信号总表",  {"array": "string", "dims": 2}, []),
+    ("tbl_00",     "表_00 信号总表",  {"array": "number", "dims": 3}, []),
     ("st_rt",      "状态_实时模式",   "boolean", False),
     ("st_save",    "状态_存盘",       "boolean", False),
     ("st_user",    "状态_当前用户",   "string",  ""),
@@ -43,6 +43,7 @@ ovi = {
         "nodes": [
             {"name": name, "type": "str-control" if typ == "string" else
                            "bool-control" if typ == "boolean" else
+                           "path-control" if typ == "path" else
                            "arr-control" if isinstance(typ, dict) else "control"}
             for (name, label, typ, default) in ITEMS
         ],
