@@ -87,6 +87,8 @@ previews/ 界面截图（按原 LabVIEW 面板还原后的效果）
 
 | `docs/20_未读节点逐条恢复.md` | 190 处 AIXML not-read：BDHb 按 uid 恢复 186 处（DLL/变量/公式） |
 
+| `docs/21_上位机周期消息循环.md` | 上位机周期消息控制定时循环：1kHz/20ms，最后4个xDataNode解释完毕 |
+
 ## 4. 快速运行
 
 ```bash
