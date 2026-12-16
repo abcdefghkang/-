@@ -283,13 +283,10 @@ namespace ProductCtrl
         public static Button Led(string text, int x, int y, int w, int h)
         {
             if (h < 16) h = 16;
-            Button c = new Button();
+            LedButton c = new LedButton();
             c.Text = text;
             c.Location = new Point(x, y); c.Size = new Size(w, h);
             c.Font = FS;
-            c.FlatStyle = FlatStyle.Flat;
-            c.FlatAppearance.BorderSize = 1;
-            c.FlatAppearance.BorderColor = Sh;
             c.BackColor = LedOff;
             c.ForeColor = Text;
             c.TextAlign = ContentAlignment.MiddleLeft;
@@ -300,6 +297,14 @@ namespace ProductCtrl
             c.Tag = text;
             if (!LedKeys.Contains(text)) LedKeys.Add(text);
             return c;
+        }
+
+        // 布尔量统一走这里：兼容老代码直接改 BackColor 的写法（等于 LedOn 即点亮）
+        public static void SetLed(Control c, bool on)
+        {
+            LedButton led = c as LedButton;
+            if (led != null) { led.On = on; return; }
+            if (c != null) c.BackColor = on ? LedOn : LedOff;
         }
 
         public static Button Btn(string text, int x, int y, int w, int h)
@@ -495,6 +500,105 @@ namespace ProductCtrl
             if (dg != null)
                 foreach (DataGridViewColumn col in dg.Columns) col.Width = (int)(col.Width * sx);
             foreach (Control ch in c.Controls) FitOne(ch, sx, sy, fs);
+        }
+    }
+
+    // ============================================================
+    // LabVIEW 风格布尔指示灯：凹陷方灯 + 绿/灰渐变，文字排在灯右侧
+    // 老代码直接给 BackColor 赋 LedOn/LedOff 也能生效（见 OnPaint 的 lit 判定）
+    // ============================================================
+    internal sealed class LedButton : Button
+    {
+        private bool on;
+        public bool On
+        {
+            get { return on; }
+            set { if (on == value) return; on = value; Invalidate(); }
+        }
+
+        // 命令类布尔（发送 / 退出）：画成 LabVIEW 凸起按钮，不当灯用
+        public bool KeyButton;
+
+        public LedButton()
+        {
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint
+                   | ControlStyles.OptimizedDoubleBuffer | ControlStyles.SupportsTransparentBackColor, true);
+            FlatStyle = FlatStyle.Flat;
+            FlatAppearance.BorderSize = 0;
+            UseVisualStyleBackColor = false;
+            Cursor = Cursors.Default;
+            TabStop = false;
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            Rectangle r = ClientRectangle;
+            bool lit = on || BackColor == Ui.LedOn || BackColor == Ui.FpLedOn;
+
+            if (KeyButton)
+            {
+                // 凸起按钮：灰底 + 上左高光 / 下右阴影 + 居中文字
+                bool down = MouseButtons != MouseButtons.None;
+                using (SolidBrush b = new SolidBrush(down ? Color.FromArgb(214, 214, 214) : Ui.Face))
+                    g.FillRectangle(b, r);
+                Ui.Etch(g, r.Width, r.Height);
+                Rectangle tr2 = new Rectangle(2, 1, r.Width - 4, r.Height - 3);
+                TextRenderer.DrawText(g, Text, Font, tr2, Ui.Text,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter
+                    | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+                return;
+            }
+
+            // 背景：平时与面板同色；按下时略深，保持“按钮”手感
+            Color bg = MouseButtons != MouseButtons.None ? Color.FromArgb(206, 206, 206) : Ui.Face;
+            using (SolidBrush b = new SolidBrush(bg)) g.FillRectangle(b, r);
+
+            bool hasText = !string.IsNullOrEmpty(Text);
+            int side = hasText ? Math.Min(r.Height - 10, 18) : Math.Min(r.Width, r.Height) - 4;
+            if (side < 6) side = Math.Max(4, Math.Min(r.Width, r.Height) - 2);
+            int lx = hasText ? 4 : (r.Width - side) / 2;
+            int ly = (r.Height - side) / 2;
+
+            DrawLamp(g, lx, ly, side, lit);
+
+            if (hasText)
+            {
+                Rectangle tr = new Rectangle(lx + side + 6, 0, r.Width - (lx + side + 8), r.Height);
+                if (tr.Width > 4)
+                {
+                    TextRenderer.DrawText(g, Text, Font, tr, Ui.Text,
+                        TextFormatFlags.Left | TextFormatFlags.VerticalCenter
+                        | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+                }
+            }
+        }
+
+        // 凹陷外框 + 对角渐变灯芯 + 点亮时左上高光
+        private static void DrawLamp(Graphics g, int x, int y, int side, bool lit)
+        {
+            if (side < 6) return;
+            int w = side, h = side;
+            // 阴影（右下）
+            using (SolidBrush sb = new SolidBrush(Color.FromArgb(120, 120, 120)))
+                g.FillRectangle(sb, x + 1, y + 1, w, h);
+            // 高光（左上）
+            using (SolidBrush hb = new SolidBrush(Color.White))
+                g.FillRectangle(hb, x - 1 <= 0 ? 0 : x - 1, y - 1 <= 0 ? 0 : y - 1, w, h);
+
+            Color c1 = lit ? Color.FromArgb(130, 240, 130) : Color.FromArgb(214, 216, 214);
+            Color c2 = lit ? Color.FromArgb(0, 128, 0) : Color.FromArgb(158, 162, 160);
+            using (System.Drawing.Drawing2D.LinearGradientBrush b =
+                new System.Drawing.Drawing2D.LinearGradientBrush(
+                    new Rectangle(x, y, w, h), c1, c2,
+                    System.Drawing.Drawing2D.LinearGradientMode.ForwardDiagonal))
+                g.FillRectangle(b, x, y, w, h);
+            using (Pen p = new Pen(Color.FromArgb(90, 90, 90))) g.DrawRectangle(p, x, y, w - 1, h - 1);
+            if (lit)
+            {
+                using (SolidBrush gb = new SolidBrush(Color.FromArgb(220, 255, 255, 255)))
+                    g.FillRectangle(gb, x + 2, y + 2, Math.Max(2, w / 3), Math.Max(2, h / 4));
+            }
         }
     }
 }

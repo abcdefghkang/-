@@ -282,16 +282,29 @@ namespace ProductCtrl
         }
 
         // ---- 布尔（LED / 命令按钮） ----
+        // 原前面板里同是布尔控件，但「发送/退出/加载系数…」是命令键，「通讯状态/试验状态…」是指示灯
+        private static readonly string[] CmdWords = {
+            "发送","退出","加载","保存","删除","拟合","添加","确定","取消","切断","下发","复位","返回"
+        };
+
+        private static bool IsCommandLabel(string t)
+        {
+            if (string.IsNullOrEmpty(t)) return false;
+            for (int i = 0; i < CmdWords.Length; i++)
+                if (t.IndexOf(CmdWords[i], StringComparison.Ordinal) >= 0) return true;
+            return false;
+        }
+
         private static Control Led(FpItem it)
         {
-            Button b = new Button();
+            string label = it.Label == null ? "" : it.Label;
+            bool isKey = IsCommandLabel(label);
+            LedButton b = new LedButton();
             Place(b, it);
             b.Text = "";
-            b.FlatStyle = FlatStyle.Flat;
-            b.FlatAppearance.BorderSize = 1;
-            b.FlatAppearance.BorderColor = Ui.Sh;
+            b.KeyButton = isKey;
             b.BackColor = Ui.FpLedOff;
-            b.UseVisualStyleBackColor = false;
+            b.ForeColor = Ui.Text;
             b.TabStop = false;
             b.Tag = it.Label;
             if (!Ui.LedKeys.Contains(it.Label)) Ui.LedKeys.Add(it.Label);

@@ -304,7 +304,7 @@ namespace ProductCtrl
 
         public LoginForm()
         {
-            Text = "登录";
+            Text = "成都联创思博科技有限公司 - 产品测控软件";
             ClientSize = new Size(829, 378);
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -357,9 +357,17 @@ namespace ProductCtrl
             src.BorderStyle = BorderStyle.FixedSingle;
             box.Controls.Add(src);
 
-            // ---- 标题条 / 插图 ----
+            // ---- 标题条 / 公司名称 / 插图 ----
             c.Controls.Add(Lv.PicBox("login_title", 375, 55, 454, 33));
-            c.Controls.Add(Lv.PicBox("login_pic", 386, 108, 200, 165));
+            Label company = new Label();
+            company.Text = "成都联创思博科技有限公司";
+            company.SetBounds(375, 90, 454, 28);
+            company.TextAlign = ContentAlignment.MiddleCenter;
+            company.Font = new Font("宋体", 18f, FontStyle.Bold);
+            company.ForeColor = Color.FromArgb(0, 60, 140);
+            company.BackColor = Color.Transparent;
+            c.Controls.Add(company);
+            c.Controls.Add(Lv.PicBox("login_pic", 386, 122, 200, 165));
 
             // ---- 用户名 / 密码 ----
             c.Controls.Add(Lv.Text("用户名：", 606, 122, 74, 22));

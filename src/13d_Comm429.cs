@@ -94,15 +94,11 @@ namespace ProductCtrl
             this.Controls.Add(sn);
 
             this.Controls.Add(Ui.Label("工作状态", 972, 96, 88, Ui.LabelH));
-            ledState = new Button();
+            ledState = new LedButton();
             ledState.Location = new Point(1062, 100);
             ledState.Size = new Size(18, 18);
             ledState.Text = "";
-            ledState.FlatStyle = FlatStyle.Flat;
-            ledState.FlatAppearance.BorderSize = 1;
-            ledState.FlatAppearance.BorderColor = Ui.Sh;
-            ledState.BackColor = Ui.FpLedOn;
-            ledState.UseVisualStyleBackColor = false;
+            ledState.BackColor = Ui.FpLedOff;
             ledState.TabStop = false;
             this.Controls.Add(ledState);
 
@@ -303,15 +299,11 @@ namespace ProductCtrl
         // 一行箭头指示灯 + 名称
         private void LedRow(Control host, string name, int y)
         {
-            Button led = new Button();
+            LedButton led = new LedButton();
             led.Location = new Point(12, y);
-            led.Size = new Size(26, 16);
+            led.Size = new Size(26, 18);
             led.Text = "";
-            led.FlatStyle = FlatStyle.Flat;
-            led.FlatAppearance.BorderSize = 1;
-            led.FlatAppearance.BorderColor = Ui.Sh;
             led.BackColor = Ui.FpLedOff;
-            led.UseVisualStyleBackColor = false;
             led.TabStop = false;
             host.Controls.Add(led);
             host.Controls.Add(Ui.Label(name, 46, y - 2, 166, Ui.LabelH));

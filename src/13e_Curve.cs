@@ -280,14 +280,11 @@ namespace ProductCtrl
         // ---------------- 底部：试验状态 + 选中曲线最大值信息 ----------------
         private void BuildBottom(Control host)
         {
-            ledTest = new Button();
+            ledTest = new LedButton();
             ledTest.Location = new Point(29, 748);
-            ledTest.Size = new Size(15, 15);
+            ledTest.Size = new Size(16, 18);
             ledTest.Text = "";
-            ledTest.FlatStyle = FlatStyle.Flat;
-            ledTest.FlatAppearance.BorderColor = Ui.Sh;
             ledTest.BackColor = Ui.FpLedOff;
-            ledTest.UseVisualStyleBackColor = false;
             ledTest.TabStop = false;
             host.Controls.Add(ledTest);
             host.Controls.Add(Ui.Label("试验状态", 50, 746, 90, 18));
