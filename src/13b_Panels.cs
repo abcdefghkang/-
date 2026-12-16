@@ -313,13 +313,14 @@ namespace ProductCtrl
             Panel p = Get(label);
             if (p == null) return;
             string[] names = { "统计数字", "帧长度字", "数据包标识", "帧计数反馈字", "系统工作模式反馈", "控制器工作模式反馈" };
-            int cw = (p.Width - 10) / 6;
+            int cw = (p.Width - 12) / 6;
             for (int i = 0; i < names.Length; i++)
             {
-                Label l = Ui.Label(names[i], 4 + i * cw, 24, cw - 4, Ui.LabelH);
+                int x = 6 + i * cw;
+                Label l = Ui.Label(names[i], x, 24, cw - 10, Ui.LabelH);
                 l.Font = Ui.FS;
                 p.Controls.Add(l);
-                Label v = Ui.Value(names[i], 4 + i * cw, 46, cw - 8, Ui.ValueH, "");
+                Label v = Ui.Value(names[i], x + 2, 46, cw - 16, Ui.ValueH, "");
                 p.Controls.Add(v);
             }
         }
@@ -414,8 +415,9 @@ namespace ProductCtrl
         {
             Panel p = Get(label);
             if (p == null) return;
-            int cw = (w - 10) / 4;
-            int rh = (h - 24) / 10;
+            // 40 路分 4 列 × 10 行：每格「名称 + 数值框」上下排，格内左右各留 6px，列间留 18px
+            int cw = (w - 16) / 4;
+            int rh = (h - 26) / 10;
             if (rh > 56) rh = 56;
             for (int c = 0; c < 4; c++)
             {
@@ -424,12 +426,12 @@ namespace ProductCtrl
                     int i = c * 10 + r;
                     if (i >= AnalogNames.Length) break;
                     string nm = AnalogNames[i];
-                    int x = 4 + c * cw;
-                    int y = 24 + r * rh;
-                    Label l = Ui.Label(nm, x, y, cw - 4, Ui.LabelH);
+                    int x = 8 + c * cw;
+                    int y = 26 + r * rh;
+                    Label l = Ui.Label(nm, x + 4, y, cw - 14, Ui.LabelH);
                     l.Font = Ui.FS;
                     p.Controls.Add(l);
-                    Label v = Ui.Value(nm + (is4C ? "(4C)" : ""), x, y + 22, cw - 8, rh - 24, "");
+                    Label v = Ui.Value(nm + (is4C ? "(4C)" : ""), x + 8, y + 25, cw - 26, Ui.ValueH, "");
                     p.Controls.Add(v);
                 }
             }
@@ -1032,12 +1034,18 @@ namespace ProductCtrl
                         int x = 6 + c * 256, y = 22 + r * 20;
 
                         string nm = s.Name == null ? "" : s.Name;
-                        nm = Ellipsis(nm, 190, Ui.FS);
-                        Label name = Ui.Label(nm, x, y, 190, Ui.LabelH);
+                        nm = Ellipsis(nm, 186, Ui.FS);
+                        // 96 路固定 3 列 × 32 行，行距只有 20：名称框压到 20 高，避免与上一行叠在一起
+                        Label name = new Label();
+                        name.Text = nm;
                         name.Font = Ui.FS;
-                        // 经典样式：名称直接压在灰底上，数值才是凹陷白框
+                        name.Location = new Point(x, y - 1);
+                        name.Size = new Size(190, 20);
+                        name.ForeColor = Ui.Text;
                         name.BackColor = Color.Transparent;
+                        name.TextAlign = ContentAlignment.MiddleLeft;
                         name.Padding = new Padding(2, 0, 0, 0);
+                        name.UseCompatibleTextRendering = true;
                         g.Controls.Add(name);
 
                         Button led = Ui.Led("", x + 192, y + 2, 16, 16);
@@ -1046,8 +1054,8 @@ namespace ProductCtrl
                         g.Controls.Add(led);
 
                         Label v = new Label();
-                        v.Location = new Point(x + 212, y);
-                        v.Size = new Size(40, 20);
+                        v.Location = new Point(x + 212, y + 1);
+                        v.Size = new Size(40, 18);
                         v.BackColor = Color.White;
                         v.ForeColor = Ui.Text;
                         v.BorderStyle = BorderStyle.Fixed3D;
@@ -1143,14 +1151,14 @@ namespace ProductCtrl
         }
 
         private static void Ctl(Panel g, string key, string unit, int x, int y, int lw)        {
-            // 经典样式：左侧名称直接压在灰底上，右侧数值为凹陷白框
-            Label l = Ui.Label(key, x, y, lw, 22);
+            // 经典样式：左侧名称直接压在灰底上，右侧数值为凹陷白框（名称与框之间留 6px）
+            Label l = Ui.Label(key, x, y, lw, Ui.LabelH);
             l.BackColor = Color.Transparent;
             l.ForeColor = Ui.Text;
             l.TextAlign = ContentAlignment.MiddleCenter;
             l.Padding = new Padding(2, 0, 2, 0);
             g.Controls.Add(l);
-            Label v = Ui.Value(key, x + lw + 1, y, 92, 22, unit == null ? "" : unit);
+            Label v = Ui.Value(key, x + lw + 6, y, 88, Ui.ValueH, unit == null ? "" : unit);
             g.Controls.Add(v);
         }
 
