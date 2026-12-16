@@ -22,8 +22,10 @@ namespace ProductCtrl
         // 面板按 1920x986 设计（1920x1080 屏 + 任务栏，扣掉菜单/状态栏 46px），运行时 1:1 不缩放
         public const string RiuRoot =
             "stdString|协议版本|1706|50|180|42;" +
-            "indArr|状态文本|1700|100|188|392;" +
-            "indArr|故障文本|1700|500|188|392;" +
+            // 右列按内容量分配：状态 5 行、故障 2 行，原来两块都是 392 高、大半空白
+            "indArr|状态文本|1700|100|188|220;" +
+            "indArr|故障文本|1700|328|188|144;" +
+            "indArr|运行日志|1700|480|188|412;" +
             "stdBool|APSC参数显示|1712|900|160|32;" +
             "stdBool|退出|1712|938|160|36;" +
             "stdBool|试 验 状 态|1500|2|140|34;" +
@@ -664,6 +666,8 @@ namespace ProductCtrl
         public static int StartTab = 0;
         public static int StartSub = 0;
         private TabControl tabs;
+        private TextBox evtBox;
+        private int lastEvtLen = -1;
 
         public RiuMainPanel()
         {
@@ -884,6 +888,7 @@ namespace ProductCtrl
 
         public void RefreshValues()
         {
+            UpdateEventBox();
             long v = VarBus.TotalVersion;
             if (v == lastVersion) return;
             lastVersion = v;
@@ -900,6 +905,34 @@ namespace ProductCtrl
                     SetLedCaption(led, on ? "试验中" : "未开始试验");
                 }
             }
+        }
+
+        // 运行日志：取运行日志（App.InitLog）末尾若干行，右列三块各自都有内容，不再留大片空白
+        private void UpdateEventBox()
+        {
+            if (evtBox == null || evtBox.IsDisposed) evtBox = FindByName(this, "运行日志") as TextBox;
+            if (evtBox == null) return;
+            string all = App.InitLog;
+            if (all == null || all.Length == lastEvtLen) return;
+            lastEvtLen = all.Length;
+            string[] lines = all.Replace("\r\n", "\n").Split('\n');
+            List<string> keep = new List<string>();
+            for (int i = Math.Max(0, lines.Length - 40); i < lines.Length; i++)
+                if (lines[i].Trim().Length > 0) keep.Add(lines[i]);
+            evtBox.Text = string.Join("\r\n", keep.ToArray());
+            evtBox.SelectionStart = evtBox.Text.Length;
+            evtBox.ScrollToCaret();
+        }
+
+        private static Control FindByName(Control root, string name)
+        {
+            foreach (Control c in root.Controls)
+            {
+                if (name.Equals(c.Name)) return c;
+                Control r = FindByName(c, name);
+                if (r != null) return r;
+            }
+            return null;
         }
     }
 
