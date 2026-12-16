@@ -79,10 +79,10 @@ namespace ProductCtrl
             this.Controls.Add(band);
 
             // ---- SN / 工作状态（参考图 SN 822..987，工作状态 996..1075） ----
-            this.Controls.Add(Ui.Label("SN", 816, 96, 26, 18));
+            this.Controls.Add(Ui.Label("SN", 806, 96, 36, Ui.LabelH));
             Label sn = new Label();
             sn.Location = new Point(842, 95);
-            sn.Size = new Size(145, 22);
+            sn.Size = new Size(145, 24);
             sn.BackColor = FieldBg;
             sn.ForeColor = Ui.Text;
             sn.BorderStyle = BorderStyle.Fixed3D;
@@ -93,10 +93,10 @@ namespace ProductCtrl
             sn.UseCompatibleTextRendering = true;
             this.Controls.Add(sn);
 
-            this.Controls.Add(Ui.Label("工作状态", 984, 98, 62, 18));
+            this.Controls.Add(Ui.Label("工作状态", 972, 96, 88, Ui.LabelH));
             ledState = new Button();
-            ledState.Location = new Point(1050, 100);
-            ledState.Size = new Size(14, 14);
+            ledState.Location = new Point(1062, 100);
+            ledState.Size = new Size(18, 18);
             ledState.Text = "";
             ledState.FlatStyle = FlatStyle.Flat;
             ledState.FlatAppearance.BorderSize = 1;
@@ -109,7 +109,7 @@ namespace ProductCtrl
             // ---- 左：发送参数选项卡（参考图 27,95 起，页面 27,119 276x994） ----
             Panel tabHead = new Panel();
             tabHead.Location = new Point(27, 95);
-            tabHead.Size = new Size(96, 24);
+            tabHead.Size = new Size(104, Ui.TabH);
             tabHead.BackColor = Ui.Head;
             tabHead.BorderStyle = BorderStyle.None;
             tabHead.Paint += delegate(object s, PaintEventArgs e)
@@ -122,7 +122,7 @@ namespace ProductCtrl
             tl.Font = Ui.FS;
             tl.ForeColor = Ui.Nav;
             tl.Location = new Point(7, 2);
-            tl.Size = new Size(82, 20);
+            tl.Size = new Size(92, 26);
             tl.BackColor = Color.Transparent;
             tl.UseCompatibleTextRendering = true;
             tabHead.Controls.Add(tl);
@@ -155,8 +155,8 @@ namespace ProductCtrl
             list.RowHeadersVisible = true;
             list.RowHeadersWidth = 51;
             list.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
-            list.RowTemplate.Height = 24;
-            list.ColumnHeadersHeight = 28;
+            list.RowTemplate.Height = 28;
+            list.ColumnHeadersHeight = 32;
             list.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             list.BackgroundColor = Color.White;
             list.GridColor = Ui.Line;
@@ -164,7 +164,7 @@ namespace ProductCtrl
             list.CellBorderStyle = DataGridViewCellBorderStyle.Single;
             list.EnableHeadersVisualStyles = false;
             list.Font = Ui.FS;
-            list.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft YaHei", 11f, FontStyle.Bold, GraphicsUnit.Pixel);
+            list.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft YaHei", 14f, FontStyle.Bold, GraphicsUnit.Pixel);
             list.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(237, 237, 237);
             list.ColumnHeadersDefaultCellStyle.ForeColor = Ui.Nav;
             list.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(237, 237, 237);
@@ -184,7 +184,7 @@ namespace ProductCtrl
             list.Columns.Add("v", "参数值");
             list.Columns.Add("u", "单位");
             list.Columns.Add("s", "SSM");
-            int[] cw = { 51, 320, 84, 91, 100, 68 };
+            int[] cw = { 51, 300, 100, 91, 100, 72 };
             for (int i = 0; i < cw.Length; i++) list.Columns[i].Width = cw[i];
             list.SelectionChanged += delegate { };
             this.Controls.Add(list);
@@ -314,7 +314,7 @@ namespace ProductCtrl
             led.UseVisualStyleBackColor = false;
             led.TabStop = false;
             host.Controls.Add(led);
-            host.Controls.Add(Ui.Label(name, 48, y - 1, 160, 18));
+            host.Controls.Add(Ui.Label(name, 46, y - 2, 166, Ui.LabelH));
         }
 
         private static Label Box(string text, int x, int y, int w, int h)

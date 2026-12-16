@@ -185,8 +185,8 @@ namespace ProductCtrl
             for (int i = 0; i < 10; i++)
             {
                 int c = i % 2, r = i / 2;
-                // 卡片 154x64，列距 164，行距 70（首张 1572,41）
-                host.Controls.Add(MakeLegendItem(i, 1572 + c * 164, 41 + r * 70));
+                // 卡片 158x68，列距 166，行距 74（首张 1568,41）
+                host.Controls.Add(MakeLegendItem(i, 1568 + c * 166, 41 + r * 74));
             }
         }
 
@@ -194,13 +194,13 @@ namespace ProductCtrl
         {
             Panel outer = new Panel();
             outer.Location = new Point(x, y);
-            outer.Size = new Size(154, 64);
+            outer.Size = new Size(158, 68);
             outer.BackColor = Ui.Sh;   // 露出的 4px 为分组框边框
             outer.Tag = i;
 
             Panel inner = new Panel();
             inner.Location = new Point(4, 4);
-            inner.Size = new Size(146, 56);
+            inner.Size = new Size(150, 60);
             inner.BackColor = ItemBg;
             inner.Tag = i;
             inner.Click += delegate { selected = i; UpdateBottom(); };
@@ -228,14 +228,14 @@ namespace ProductCtrl
             name.ForeColor = ItemText;
             name.BackColor = Color.Transparent;
             name.Location = new Point(17, 0);
-            name.Size = new Size(126, 18);
+            name.Size = new Size(130, 22);
             name.UseCompatibleTextRendering = true;
             name.Tag = i;
             name.Click += delegate { SelectSeries(i); };
             inner.Controls.Add(name);
 
             Panel sw = new Panel();
-            sw.Location = new Point(2, 26);
+            sw.Location = new Point(2, 30);
             sw.Size = new Size(21, 22);
             sw.BackColor = SeriesColors[i];
             sw.BorderStyle = BorderStyle.FixedSingle;
@@ -243,8 +243,8 @@ namespace ProductCtrl
 
             Label v = new Label();
             v.Text = "0.0";
-            v.Location = new Point(23, 27);
-            v.Size = new Size(80, 24);
+            v.Location = new Point(25, 29);
+            v.Size = new Size(86, 24);
             v.BackColor = Color.White;
             v.ForeColor = Ui.Text;
             v.BorderStyle = BorderStyle.Fixed3D;

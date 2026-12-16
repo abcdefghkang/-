@@ -70,8 +70,20 @@ namespace ProductCtrl
         }
 
         // 选项卡：LabVIEW 经典灰页签（选中页与面板同色、深蓝字）
+        // 页宽是等分的，字号按最长的页名反算，避免出现「RIU4B_命令与...」截断
         public static void StyleTabs(TabControl tabs, int itemW, int itemH)
         {
+            float tabFont = 16f;
+            for (; tabFont > 12f; tabFont -= 0.5f)
+            {
+                using (Font f = new Font("Microsoft YaHei", tabFont, FontStyle.Bold, GraphicsUnit.Pixel))
+                {
+                    bool fit = true;
+                    foreach (TabPage pg in tabs.TabPages)
+                        if (TextRenderer.MeasureText(pg.Text, f).Width > itemW - 12) { fit = false; break; }
+                    if (fit) break;
+                }
+            }
             tabs.DrawMode = TabDrawMode.OwnerDrawFixed;
             tabs.Multiline = false;
             tabs.ItemSize = new Size(itemW, itemH);
@@ -91,7 +103,7 @@ namespace ProductCtrl
                     using (Pen p = new Pen(Ui.Hi))
                         e.Graphics.DrawLine(p, r.Left + 1, r.Top + 1, r.Right - 2, r.Top + 1);
                 string t = tc.TabPages[e.Index].Text;
-                using (Font f = new Font("Microsoft YaHei", 13f, sel ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel))
+                using (Font f = new Font("Microsoft YaHei", tabFont, sel ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel))
                 using (SolidBrush tb = new SolidBrush(sel ? Ui.Nav : Ui.Sub))
                 using (StringFormat sf = new StringFormat())
                 {
@@ -187,8 +199,8 @@ namespace ProductCtrl
             Panel box = new Panel();
             Place(box, it);
             box.BackColor = Bg;
-            bool capTop = it.H >= 34;
-            int labH = capTop ? 19 : 0;
+            bool capTop = it.H >= 40;
+            int labH = capTop ? Ui.LabelH : 0;
             Label v = new Label();
             v.Font = Ui.FV;
             v.BackColor = Ui.FpField;
@@ -311,11 +323,11 @@ namespace ProductCtrl
             int top = 0;
             if (it.Label != null && it.Label.Length > 0)
             {
-                // 矮簇（如 附加数据段/年月日）：标题条压缩到 12px，把高度让给内部控件
-                top = it.H < 56 ? 12 : 17;
+                // 矮簇（如 附加数据段/年月日）：标题条压缩，把高度让给内部控件
+                top = it.H < 64 ? 18 : Ui.LabelH;
                 Label t = new Label();
                 t.Text = it.Label;
-                t.Font = top < 17 ? Ui.FS : Ui.F;
+                t.Font = top < Ui.LabelH ? Ui.FS : Ui.F;
                 t.ForeColor = Ui.Nav;
                 t.Location = new Point(4, 0);
                 t.Size = new Size(it.W - 8, top);
@@ -335,6 +347,18 @@ namespace ProductCtrl
                 Ui.Etch(e.Graphics, ip.Width, ip.Height);
             };
             g.Controls.Add(inner);
+            // 标题下方压一条分隔线 + 左侧深蓝竖条，让各区块边界一眼可辨
+            if (top > 0)
+            {
+                int ty = top;
+                g.Paint += delegate(object s, PaintEventArgs e)
+                {
+                    Control c = (Control)s;
+                    if (c.Width < 8 || ty < 2) return;
+                    using (Pen pen = new Pen(Ui.Sh2)) e.Graphics.DrawLine(pen, 0, ty - 1, c.Width, ty - 1);
+                    using (SolidBrush b = new SolidBrush(Ui.Nav)) e.Graphics.FillRectangle(b, 0, 0, 3, ty - 1);
+                };
+            }
             if (it.Label != null && it.Label.Length > 0 && !XPanels.ContainsKey(it.Label))
                 XPanels[it.Label] = inner;
             FillFrame(inner, it);
@@ -351,7 +375,7 @@ namespace ProductCtrl
             t.Font = Ui.F;
             t.ForeColor = Ui.Text;
             t.Location = new Point(0, 0);
-            t.Size = new Size(120, 19);
+            t.Size = new Size(146, Ui.LabelH);
             t.UseCompatibleTextRendering = true;
             g.Controls.Add(t);
             string[] opts = { "1B", "4B" };
@@ -362,8 +386,8 @@ namespace ProductCtrl
                 r.Font = Ui.FS;
                 r.ForeColor = Ui.Text;
                 r.BackColor = Color.Transparent;
-                r.Location = new Point(124 + i * 62, 0);
-                r.Size = new Size(60, 20);
+                r.Location = new Point(150 + i * 68, 2);
+                r.Size = new Size(66, Ui.LabelH);
                 if (i == 0) r.Checked = true;
                 g.Controls.Add(r);
             }
@@ -380,12 +404,12 @@ namespace ProductCtrl
             t.Font = Ui.F;
             t.ForeColor = Ui.Text;
             t.Location = new Point(0, 0);
-            t.Size = new Size(it.W, 19);
+            t.Size = new Size(it.W, Ui.LabelH);
             t.UseCompatibleTextRendering = true;
             g.Controls.Add(t);
             ComboBox cb = new ComboBox();
-            cb.Location = new Point(0, 19);
-            cb.Size = new Size(it.W, it.H - 19);
+            cb.Location = new Point(0, Ui.LabelH);
+            cb.Size = new Size(it.W, it.H - Ui.LabelH);
             cb.Font = Ui.FS;
             cb.BackColor = Color.White;
             cb.ForeColor = Ui.Text;
@@ -407,7 +431,7 @@ namespace ProductCtrl
             int top = 0;
             if (it.Label != null && it.Label.Length > 0)
             {
-                top = 17;
+                top = Ui.LabelH;
                 Label cap = new Label();
                 cap.Text = it.Label;
                 cap.Font = Ui.F;
@@ -450,11 +474,19 @@ namespace ProductCtrl
                 Label t = new Label();
                 t.Text = it.Label;
                 t.Font = Ui.F;
-                t.ForeColor = Ui.Text;
-                t.Location = new Point(0, 0);
-                t.Size = new Size(it.W, 19);
+                t.ForeColor = Ui.Nav;
+                t.Location = new Point(8, 0);
+                t.Size = new Size(it.W - 12, Ui.LabelH);
                 t.UseCompatibleTextRendering = true;
                 p.Controls.Add(t);
+                // 标题分隔线 + 左侧深蓝竖条，强化区块边界
+                p.Paint += delegate(object s, PaintEventArgs e)
+                {
+                    Control c = (Control)s;
+                    if (c.Width < 8) return;
+                    using (Pen pen = new Pen(Ui.Sh2)) e.Graphics.DrawLine(pen, 0, Ui.LabelH - 1, c.Width, Ui.LabelH - 1);
+                    using (SolidBrush b = new SolidBrush(Ui.Nav)) e.Graphics.FillRectangle(b, 0, 0, 3, Ui.LabelH - 1);
+                };
             }
             if (!XPanels.ContainsKey(it.Label)) XPanels[it.Label] = p;
             p.Tag = it.Label;
@@ -481,7 +513,7 @@ namespace ProductCtrl
                     e.Graphics.DrawLine(ax, 40, H - 24, W - 6, H - 24);
                     e.Graphics.DrawLine(ax, 40, 6, 40, H - 24);
                 }
-                using (Font f = new Font("Microsoft YaHei", 12f, FontStyle.Regular, GraphicsUnit.Pixel))
+                using (Font f = new Font("Microsoft YaHei", 15f, FontStyle.Regular, GraphicsUnit.Pixel))
                 using (Brush br = new SolidBrush(Ui.Text))
                 {
                     e.Graphics.DrawString(it.Label, f, br, 6, 4);
@@ -518,18 +550,18 @@ namespace ProductCtrl
             g.RowHeadersVisible = false;
             g.CellBorderStyle = DataGridViewCellBorderStyle.Single;
             g.GridColor = Ui.Line;
-            g.RowTemplate.Height = 24;
-            g.ColumnHeadersHeight = 28;
+            g.RowTemplate.Height = 28;
+            g.ColumnHeadersHeight = 34;
             g.EnableHeadersVisualStyles = false;
             g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
             g.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(237, 237, 237);
             g.ColumnHeadersDefaultCellStyle.ForeColor = Ui.Nav;
-            g.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft YaHei", 12f, FontStyle.Bold, GraphicsUnit.Pixel);
+            g.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft YaHei", 15f, FontStyle.Bold, GraphicsUnit.Pixel);
             g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(237, 237, 237);
             g.ColumnHeadersDefaultCellStyle.SelectionForeColor = Ui.Nav;
             g.DefaultCellStyle.BackColor = Color.White;
             g.DefaultCellStyle.ForeColor = Ui.Text;
-            g.DefaultCellStyle.Font = new Font("Microsoft YaHei", 13f, FontStyle.Regular, GraphicsUnit.Pixel);
+            g.DefaultCellStyle.Font = new Font("Microsoft YaHei", 16f, FontStyle.Regular, GraphicsUnit.Pixel);
             g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(217, 232, 255);
             g.DefaultCellStyle.SelectionForeColor = Ui.Text;
             g.BackgroundColor = Color.White;
@@ -594,14 +626,14 @@ namespace ProductCtrl
 
         private static void FillLeds(Panel g, int x, int y, int w, int h, string[] names)
         {
-            int rowH = 24;
+            int rowH = 26;
             for (int i = 0; i < names.Length; i++)
             {
-                Button led = Ui.Led("", x, y + i * rowH, 14, 14);
+                Button led = Ui.Led("", x, y + i * rowH + 3, 18, 18);
                 led.FlatAppearance.BorderColor = Color.FromArgb(90, 90, 90);
                 led.BackColor = Ui.FpLedOff;
                 g.Controls.Add(led);
-                Label l = Ui.Label(names[i], x + 20, y + i * rowH - 2, w - 20, 18);
+                Label l = Ui.Label(names[i], x + 26, y + i * rowH, w - 26, Ui.LabelH);
                 l.BackColor = Color.Transparent;
                 g.Controls.Add(l);
             }
@@ -609,15 +641,15 @@ namespace ProductCtrl
 
         private static void FillRows(Panel g, int x, int y, int w, string[] names, string prefix, string unit)
         {
-            int rowH = 28;
+            int rowH = 30;
             for (int i = 0; i < names.Length; i++)
             {
                 int yy = y + i * rowH;
                 if (yy + rowH > g.Height) break;
-                Label l = Ui.Label(names[i], x, yy, w - 96, 18);
+                Label l = Ui.Label(names[i], x, yy, w - 104, Ui.LabelH);
                 l.BackColor = Color.Transparent;
                 g.Controls.Add(l);
-                Label v = Ui.Value(prefix + names[i], x + w - 92, yy - 1, 92, 20, unit);
+                Label v = Ui.Value(prefix + names[i], x + w - 100, yy, 100, Ui.ValueH, unit);
                 g.Controls.Add(v);
             }
         }

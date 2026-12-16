@@ -26,61 +26,61 @@ namespace ProductCtrl
             "indArr|故障文本|1700|500|188|392;" +
             "stdBool|APSC参数显示|1712|900|160|32;" +
             "stdBool|退出|1712|938|160|36;" +
-            "stdBool|试 验 状 态|1500|1|102|22;" +
-            "stdNum|试验时间|1752|2|150|38";
+            "stdBool|试 验 状 态|1500|2|140|34;" +
+            "stdNum|试验时间|1752|2|150|44";
 
         // 页内坐标：上方为命令/故障/状态/模拟量区，最下方统一收成一条「时间+附加数据段+供电+确认字」底栏
         public const string RiuP0 =
-            "stdNum|左ATS引气伺服阀|1370|782|140|40;" +
-            "stdNum|右ATS引气伺服阀|1520|782|140|40;" +
-            "stdNum|电压设置|704|874|140|44;" +
-            "stdClust|附加数据段<RIU4B>|500|880|130|30;" +
-            "stdBool|发送<RIU4B>|636|882|58|26;" +
-            "xControl|RIU4B发送报文|20|766|1330|100;" +
-            "xControl|APSC通讯故障字|20|510|372|238;" +
-            "xControl|APSC飞机状态字|426|510|366|238;" +
-            "xControl|APSC运行命令字(1B)|12|108|774|394;" +
-            "radioClust|APSC运行命令字4B|179|84|426|26;" +
-            "stdBool|通讯状态(RIU4B)|24|36|160|34;" +
-            "xControl|读取APS系统及关键LRU|13|116|713|402;" +
-            "xControl|设置APS系统及关键LRU|13|119|758|396;" +
-            "stdNum|APSC供电电压(V)|852|874|144|44;" +
-            "stdNum|APSC供电电流(A)|1004|874|144|44;" +
-            "stdBool|APSC电源|1156|880|108|34;" +
-            "stdString|数据包确认字|1300|874|180|44;" +
-            "xControl|APSC包头信息|832|676|756|84;" +
-            "stdClust|年/月/日<RIU4B>|8|874|240|42;" +
-            "stdClust|时/分/秒<RIU4B>|254|874|240|42";
+            "stdNum|左ATS引气伺服阀|1370|776|140|48;" +
+            "stdNum|右ATS引气伺服阀|1520|776|140|48;" +
+            "stdNum|电压设置|730|854|140|48;" +
+            "stdClust|附加数据段<RIU4B>|496|860|160|42;" +
+            "stdBool|发送<RIU4B>|662|864|60|32;" +
+            "xControl|RIU4B发送报文|20|770|1330|80;" +
+            "xControl|APSC通讯故障字|20|512|372|240;" +
+            "xControl|APSC飞机状态字|426|512|366|240;" +
+            "xControl|APSC运行命令字(1B)|12|120|774|384;" +
+            "radioClust|APSC运行命令字4B|179|86|426|30;" +
+            "stdBool|通讯状态(RIU4B)|24|34|170|38;" +
+            "xControl|读取APS系统及关键LRU|13|124|713|398;" +
+            "xControl|设置APS系统及关键LRU|13|127|758|392;" +
+            "stdNum|APSC供电电压(V)|876|854|144|48;" +
+            "stdNum|APSC供电电流(A)|1026|854|144|48;" +
+            "stdBool|APSC电源|1176|864|108|36;" +
+            "stdString|数据包确认字|1300|854|180|48;" +
+            "xControl|APSC包头信息|832|674|756|84;" +
+            "stdClust|年/月/日<RIU4B>|8|852|240|56;" +
+            "stdClust|时/分/秒<RIU4B>|254|852|240|56";
 
         public const string RiuP0Tab1 =   // 选项卡控件 2 的第二页（APSC有效字/控制模拟量）
-            "stdRing|在线加载状态(4B)|16|524|116|38;" +
+            "stdRing|在线加载状态(4B)|16|508|150|50;" +
             "stdClust|系统模式和状态字2|586|3|240|265;" +
             "stdClust|系统模式和状态字1|620|276|203|265;" +
             "xControl|APSC有效字1|0|0|280|252;" +
             "xControl|APSC有效字2|284|4|297|250;" +
-            "xControl|控制模拟量|5|262|608|258";
+            "xControl|控制模拟量|5|262|608|246";
 
         public const string RiuP4 =
-            "stdBool|通讯状态(RIU4C)|24|36|160|34;" +
-            "xControl|APSC运行命令字(4C)|20|104|772|392;" +
-            "xControl|APSC飞机状态字(4C)|430|504|366|236;" +
-            "xControl|APSC通讯故障字(4C)|20|504|376|238;" +
-            "xControl|RIU4C发送报文|18|766|1330|100;" +
-            "stdClust|附加数据段<RIU4C>|8|880|150|30;" +
-            "stdBool|发送<RIU4C>|166|882|58|26;" +
-            "radioClust|APSC运行命令字4C|187|80|429|24;" +
-            "xControl|读取APS系统及关键LRU(4C)|6|111|795|410;" +
-            "xControl|设置APS系统及关键LRU(4C)|5|122|799|405;" +
-            "stdString|数据包确认字(4C)|240|874|180|44;" +
-            "xControl|APSC包头信息(4C)|832|676|756|84";
+            "stdBool|通讯状态(RIU4C)|24|34|170|38;" +
+            "xControl|APSC运行命令字(4C)|20|120|772|384;" +
+            "xControl|APSC飞机状态字(4C)|430|512|366|240;" +
+            "xControl|APSC通讯故障字(4C)|20|512|376|240;" +
+            "xControl|RIU4C发送报文|18|770|1330|80;" +
+            "stdClust|附加数据段<RIU4C>|8|860|150|42;" +
+            "stdBool|发送<RIU4C>|166|864|60|32;" +
+            "radioClust|APSC运行命令字4C|187|88|429|30;" +
+            "xControl|读取APS系统及关键LRU(4C)|6|123|795|406;" +
+            "xControl|设置APS系统及关键LRU(4C)|5|134|799|401;" +
+            "stdString|数据包确认字(4C)|240|854|180|48;" +
+            "xControl|APSC包头信息(4C)|832|674|756|84";
 
         public const string RiuP4Tab1 =
-            "stdRing|在线加载状态(4C)|16|524|116|38;" +
+            "stdRing|在线加载状态(4C)|16|508|150|50;" +
             "stdClust|系统模式和状态字1|618|269|203|265;" +
             "stdClust|系统模式和状态字2|581|0|240|265;" +
             "xControl|APSC有效字1(4C)|0|0|283|252;" +
             "xControl|APSC有效字2(4C)|284|1|297|250;" +
-            "xControl|控制模拟量(4C)|6|262|608|258";
+            "xControl|控制模拟量(4C)|6|262|608|246";
 
         // ---------------- 产品电接口参数监控 ----------------
         // 分四栏紧凑排布：左＝产品监测 + 信号回采；中＝电流/缓存/协议位/台架；
@@ -218,36 +218,38 @@ namespace ProductCtrl
             Panel p = Get(label);
             if (p == null) return;
             // 红色「调用状态」条
-            Label red = Ui.Label("调用状态<" + ver + ">", 2, 20, 250, 22);
+            Label red = Ui.Label("调用状态<" + ver + ">", 2, 22, 260, 26);
             red.BackColor = Color.FromArgb(205, 40, 40);
             red.ForeColor = Color.White;
             red.TextAlign = ContentAlignment.MiddleCenter;
             red.Font = Ui.FB;
             p.Controls.Add(red);
             // 复选框行
+            // 复选框行（14px：完整显示「读取APS系统及关键LRU」而不截断）
+            Font chkFont = new Font("Microsoft YaHei", 14f, FontStyle.Regular, GraphicsUnit.Pixel);
             CheckBox sys = new CheckBox();
             sys.Text = "系统运行命令";
-            sys.Font = Ui.F;
-            sys.Location = new Point(272, 21);
-            sys.Size = new Size(108, 20);
+            sys.Font = chkFont;
+            sys.Location = new Point(268, 24);
+            sys.Size = new Size(118, 24);
             sys.Checked = true;
             p.Controls.Add(sys);
             CheckBox r1 = new CheckBox();
             r1.Text = "读取APS系统及关键LRU";
-            r1.Font = Ui.F;
-            r1.Location = new Point(388, 21);
-            r1.Size = new Size(180, 20);
+            r1.Font = chkFont;
+            r1.Location = new Point(388, 24);
+            r1.Size = new Size(190, 24);
             p.Controls.Add(r1);
             CheckBox r2 = new CheckBox();
             r2.Text = "设置APS系统及关键LRU";
-            r2.Font = Ui.F;
-            r2.Location = new Point(574, 21);
-            r2.Size = new Size(180, 20);
+            r2.Font = chkFont;
+            r2.Location = new Point(580, 24);
+            r2.Size = new Size(190, 24);
             p.Controls.Add(r2);
             // 3 列 × 12 行：每列 5 条命令 + 7 条预留（与原界面一致，行内只有图标和文字）
             int rows = 12;
             int bw = (p.Width - 8) / 3 - 4;
-            int rh = (p.Height - 52) / rows;
+            int rh = (p.Height - 56) / rows;
             if (rh > 30) rh = 30;
             for (int c = 0; c < 3; c++)
             {
@@ -255,7 +257,7 @@ namespace ProductCtrl
                 {
                     bool spare = r >= 5;
                     string txt = spare ? "预留" + (r - 4) : Cmd1B[c][r];
-                    Button b = Ui.Btn("\u25B8 " + txt, 2 + c * (bw + 4), 48 + r * rh, bw, rh - 3);
+                    Button b = Ui.Btn("\u25B8 " + txt, 2 + c * (bw + 4), 56 + r * rh, bw, rh - 3);
                     b.Font = Ui.FS;
                     b.TextAlign = ContentAlignment.MiddleLeft;
                     b.FlatStyle = FlatStyle.Flat;
@@ -278,14 +280,7 @@ namespace ProductCtrl
             Panel p = Get(label);
             if (p == null) return;
             string[] names = { "发送RIU4B数据报警", "发送RIU2B数据报警", "发送数据失败", "预留1", "预留2", "预留3", "预留4", "预留5" };
-            for (int i = 0; i < names.Length; i++)
-            {
-                Button led = Ui.Led("", 6, 26 + i * 28, 14, 14);
-                led.BackColor = Ui.FpLedOff;
-                p.Controls.Add(led);
-                Label l = Ui.Label(names[i], 26, 24 + i * 28, p.Width - 34, 18);
-                p.Controls.Add(l);
-            }
+            FillLedRows(p, names);
         }
 
         private static void FillPlane(string label)
@@ -293,12 +288,22 @@ namespace ProductCtrl
             Panel p = Get(label);
             if (p == null) return;
             string[] names = { "地面", "发动机起动", "起动失败", "Spare", "Spare", "发动机冷运转", "Spare", "Spare" };
+            FillLedRows(p, names);
+        }
+
+        // 灯 + 名称成行排布：行距按可用高度均分（16px 字高下不小于 24）
+        private static void FillLedRows(Panel p, string[] names)
+        {
+            int pitch = (p.Height - 32) / Math.Max(1, names.Length);
+            if (pitch > 30) pitch = 30;
+            if (pitch < 24) pitch = 24;
             for (int i = 0; i < names.Length; i++)
             {
-                Button led = Ui.Led("", 6, 26 + i * 28, 14, 14);
+                int y = 24 + i * pitch;
+                Button led = Ui.Led("", 6, y + (pitch - 18) / 2, 18, 18);
                 led.BackColor = Ui.FpLedOff;
                 p.Controls.Add(led);
-                Label l = Ui.Label(names[i], 26, 24 + i * 28, p.Width - 34, 18);
+                Label l = Ui.Label(names[i], 30, y, p.Width - 38, Ui.LabelH);
                 p.Controls.Add(l);
             }
         }
@@ -311,10 +316,10 @@ namespace ProductCtrl
             int cw = (p.Width - 10) / 6;
             for (int i = 0; i < names.Length; i++)
             {
-                Label l = Ui.Label(names[i], 4 + i * cw, 20, cw - 4, 17);
+                Label l = Ui.Label(names[i], 4 + i * cw, 24, cw - 4, Ui.LabelH);
                 l.Font = Ui.FS;
                 p.Controls.Add(l);
-                Label v = Ui.Value(names[i], 4 + i * cw, 37, cw - 8, 22, "");
+                Label v = Ui.Value(names[i], 4 + i * cw, 46, cw - 8, Ui.ValueH, "");
                 p.Controls.Add(v);
             }
         }
@@ -329,13 +334,13 @@ namespace ProductCtrl
             List<Label> vals = new List<Label>();
             for (int i = 0; i < 3; i++)
             {
-                Label cap = Ui.Label(caps[i], 4 + i * cw, 0, cw - 6, 12);
-                cap.Font = new Font("Microsoft YaHei", 10f, FontStyle.Regular, GraphicsUnit.Pixel);
+                Label cap = Ui.Label(caps[i], 4 + i * cw, 0, cw - 6, 16);
+                cap.Font = new Font("Microsoft YaHei", 13f, FontStyle.Regular, GraphicsUnit.Pixel);
                 p.Controls.Add(cap);
                 Label v = new Label();
-                v.Location = new Point(4 + i * cw, 12);
-                v.Size = new Size(cw - 8, Math.Max(12, p.Height - 13));
-                v.Font = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel);
+                v.Location = new Point(4 + i * cw, 16);
+                v.Size = new Size(cw - 8, Math.Max(22, p.Height - 17));
+                v.Font = Ui.FV;
                 v.ForeColor = Ui.Text;
                 v.BackColor = Color.White;
                 v.BorderStyle = BorderStyle.Fixed3D;
@@ -365,8 +370,8 @@ namespace ProductCtrl
             Panel p = Get(label);
             if (p == null) return;
             DataGridView g = new DataGridView();
-            g.Location = new Point(2, 20);
-            g.Size = new Size(p.Width - 4, p.Height - 24);
+            g.Location = new Point(2, 22);
+            g.Size = new Size(p.Width - 4, p.Height - 22);
             g.ReadOnly = true;
             g.AllowUserToAddRows = false;
             g.RowHeadersVisible = false;
@@ -374,6 +379,9 @@ namespace ProductCtrl
             g.Font = Ui.FS;
             g.BackgroundColor = Color.White;
             g.ScrollBars = ScrollBars.None;
+            g.RowTemplate.Height = 26;
+            g.DefaultCellStyle.Font = Ui.FS;
+            g.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             for (int i = 0; i < 40; i++)
             {
                 DataGridViewTextBoxColumn col = new DataGridViewTextBoxColumn();
@@ -407,7 +415,7 @@ namespace ProductCtrl
             Panel p = Get(label);
             if (p == null) return;
             int cw = (w - 10) / 4;
-            int rh = (h - 22) / 10;
+            int rh = (h - 24) / 10;
             if (rh > 56) rh = 56;
             for (int c = 0; c < 4; c++)
             {
@@ -417,11 +425,11 @@ namespace ProductCtrl
                     if (i >= AnalogNames.Length) break;
                     string nm = AnalogNames[i];
                     int x = 4 + c * cw;
-                    int y = 22 + r * rh;
-                    Label l = Ui.Label(nm, x, y, cw - 4, 17);
+                    int y = 24 + r * rh;
+                    Label l = Ui.Label(nm, x, y, cw - 4, Ui.LabelH);
                     l.Font = Ui.FS;
                     p.Controls.Add(l);
-                    Label v = Ui.Value(nm + (is4C ? "(4C)" : ""), x, y + 16, cw - 8, rh - 19, "");
+                    Label v = Ui.Value(nm + (is4C ? "(4C)" : ""), x, y + 22, cw - 8, rh - 24, "");
                     p.Controls.Add(v);
                 }
             }
@@ -435,14 +443,14 @@ namespace ProductCtrl
         {
             Panel p = Get(label);
             if (p == null) return;
-            int rh = 30;
+            int rh = 28;
             for (int i = 0; i < CtrlNames.Length; i++)
             {
-                int y = 22 + i * rh;
+                int y = 24 + i * rh;
                 if (y + 24 > p.Height) break;
-                Label l = Ui.Label(CtrlNames[i], 6, y, p.Width - 120, 18);
+                Label l = Ui.Label(CtrlNames[i], 6, y, p.Width - 130, Ui.LabelH);
                 p.Controls.Add(l);
-                Label v = Ui.Value(CtrlNames[i], p.Width - 110, y - 1, 100, 21, "");
+                Label v = Ui.Value(CtrlNames[i], p.Width - 120, y, 108, Ui.ValueH, "");
                 p.Controls.Add(v);
             }
         }
@@ -453,11 +461,11 @@ namespace ProductCtrl
             if (p == null) return;
             for (int i = 0; i < 8; i++)
             {
-                int y = 24 + i * 30;
-                Button led = Ui.Led("", 6, y, 14, 14);
+                int y = 24 + i * 26;
+                Button led = Ui.Led("", 6, y + 2, 18, 18);
                 led.BackColor = Ui.FpLedOff;
                 p.Controls.Add(led);
-                Label l = Ui.Label("有效位" + (start + i), 26, y - 2, p.Width - 34, 18);
+                Label l = Ui.Label("有效位" + (start + i), 30, y, p.Width - 38, Ui.LabelH);
                 p.Controls.Add(l);
             }
         }
@@ -549,7 +557,7 @@ namespace ProductCtrl
             int cw = (p.Width - 10) / cols;
             int rh = (p.Height - 30) / rows;
             if (rh > 28) rh = 28;
-            if (rh < 18) rh = 18;
+            if (rh < 22) rh = 22;
             for (int c = 0; c < cols; c++)
             {
                 for (int r = 0; r < rows; r++)
@@ -558,11 +566,11 @@ namespace ProductCtrl
                     if (idx >= names.Length) continue;
                     int x = 6 + c * cw;
                     int y = 24 + r * rh;
-                    if (y + 16 > p.Height) break;
-                    Button led = Ui.Led("", x, y, 12, 12);
+                    if (y + 22 > p.Height) break;
+                    Button led = Ui.Led("", x, y + 3, 16, 16);
                     led.BackColor = Ui.FpLedOff;
                     p.Controls.Add(led);
-                    Label l = Ui.Label(names[idx], x + 16, y - 3, cw - 20, 16);
+                    Label l = Ui.Label(names[idx], x + 22, y, cw - 26, Ui.LabelH);
                     l.Font = Ui.FS;
                     p.Controls.Add(l);
                 }
@@ -574,12 +582,12 @@ namespace ProductCtrl
             Panel p = Get(label);
             if (p == null) return;
             DataGridView g = new DataGridView();
-            g.Location = new Point(2, 22);
-            g.Size = new Size(p.Width - 4, p.Height - 24);
+            g.Location = new Point(2, 24);
+            g.Size = new Size(p.Width - 4, p.Height - 26);
             g.ReadOnly = true;
             g.AllowUserToAddRows = false;
             g.RowHeadersVisible = false;
-            g.Font = Ui.FS;
+            g.Font = Ui.F;
             g.BackgroundColor = Color.White;
             Fp.StyleGrid(g);
             for (int i = 0; i < cols.Length; i++) g.Columns.Add("c" + i, cols[i]);
@@ -650,7 +658,7 @@ namespace ProductCtrl
             if (testLed != null)
             {
                 // 压到标题栏高度内（原 36px 会盖住下面的页签条）
-                testLed.Bounds = new Rectangle(1500, 1, 102, 22);
+                testLed.Bounds = new Rectangle(1500, 2, 140, 34);
                 SetLedCaption(testLed, "未开始试验");
                 // 原工程里「试验状态」是布尔控件（Value Change 事件 → StartLog/StopLog），
                 // 不是纯指示灯，所以这里可以点击启停试验
@@ -675,29 +683,29 @@ namespace ProductCtrl
                 tabs.TabPages.Add(pg);
             }
             // 页签加完后再设固定尺寸，否则 WinForms 会按内容重算宽度导致溢出
-            Fp.StyleTabs(tabs, itemW, 26);
+            Fp.StyleTabs(tabs, itemW, Ui.TabH);
 
             Fp.Render(tabs.TabPages[0], Spec.RiuP0);
             BuildSubTab(tabs.TabPages[0], 806, 78, 861, 592, false);
 
-            FpX(tabs.TabPages[1], "APSC故障字(1B)", 13, 52, 1657, 860);
-            FpX(tabs.TabPages[2], "APSC状态字(1B)", 17, 52, 1657, 860);
-            FpX(tabs.TabPages[3], "HMC码<4B>", 20, 52, 1657, 860);
+            FpX(tabs.TabPages[1], "APSC故障字(1B)", 13, 46, 1657, 862);
+            FpX(tabs.TabPages[2], "APSC状态字(1B)", 17, 46, 1657, 862);
+            FpX(tabs.TabPages[3], "HMC码<4B>", 20, 46, 1657, 862);
 
             Fp.Render(tabs.TabPages[4], Spec.RiuP4);
             BuildSubTab(tabs.TabPages[4], 811, 78, 839, 592, true);
 
-            FpX(tabs.TabPages[5], "APSC故障字(4C)", 14, 52, 1656, 860);
-            FpX(tabs.TabPages[6], "APSC状态字(4C)", 17, 52, 1656, 860);
-            FpX(tabs.TabPages[7], "HMC码<4C>", 17, 52, 1657, 860);
+            FpX(tabs.TabPages[5], "APSC故障字(4C)", 14, 46, 1656, 862);
+            FpX(tabs.TabPages[6], "APSC状态字(4C)", 17, 46, 1656, 862);
+            FpX(tabs.TabPages[7], "HMC码<4C>", 17, 46, 1657, 862);
 
-            FpX(tabs.TabPages[8], "循环故障码(1B)<4C>", 861, 52, 769, 860);
-            FpX(tabs.TabPages[8], "循环故障码(1B)<4B>", 42, 52, 769, 860);
-            FpX(tabs.TabPages[9], "EVETN数据包(1B)<4C>", 861, 52, 769, 860);
-            FpX(tabs.TabPages[9], "EVETN数据包(1B)<4B>", 59, 52, 769, 860);
+            FpX(tabs.TabPages[8], "循环故障码(1B)<4C>", 861, 46, 769, 862);
+            FpX(tabs.TabPages[8], "循环故障码(1B)<4B>", 42, 46, 769, 862);
+            FpX(tabs.TabPages[9], "EVETN数据包(1B)<4C>", 861, 46, 769, 862);
+            FpX(tabs.TabPages[9], "EVETN数据包(1B)<4B>", 59, 46, 769, 862);
 
             TabPage pm = tabs.TabPages[10];
-            Fp.Render(pm, "stdClust|电机参数显示|0|0|435|558;stdClust|电机参数设置|527|0|367|369");
+            Fp.Render(pm, "stdClust|电机参数显示|60|40|435|470;stdClust|电机参数设置|700|40|367|392");
 
             Fillers.FillRiu();
             HookButtons();
@@ -722,15 +730,15 @@ namespace ProductCtrl
             TabPage b = new TabPage("发送参数");
             b.BackColor = Ui.Face;
             sub.TabPages.Add(b);
-            Fp.StyleTabs(sub, 130, 24);
+            Fp.StyleTabs(sub, 140, 28);
             if (is4C)
             {
-                a.Controls.Add(Fp.Make(new FpItem("xControl", "显示模拟量(4C)", 5, 36, 800, 524)));
+                a.Controls.Add(Fp.Make(new FpItem("xControl", "显示模拟量(4C)", 5, 36, 800, 520)));
                 Fp.Render(b, Spec.RiuP4Tab1);
             }
             else
             {
-                a.Controls.Add(Fp.Make(new FpItem("xControl", "显示模拟量", 5, 36, 802, 524)));
+                a.Controls.Add(Fp.Make(new FpItem("xControl", "显示模拟量", 5, 36, 802, 520)));
                 Fp.Render(b, Spec.RiuP0Tab1);
             }
             sub.SendToBack();
@@ -1024,26 +1032,26 @@ namespace ProductCtrl
                         int x = 6 + c * 256, y = 22 + r * 20;
 
                         string nm = s.Name == null ? "" : s.Name;
-                        if (nm.Length > 14) nm = nm.Substring(0, 13) + "…";
-                        Label name = Ui.Label(nm, x, y, 186, 18);
+                        nm = Ellipsis(nm, 190, Ui.FS);
+                        Label name = Ui.Label(nm, x, y, 190, Ui.LabelH);
                         name.Font = Ui.FS;
                         // 经典样式：名称直接压在灰底上，数值才是凹陷白框
                         name.BackColor = Color.Transparent;
                         name.Padding = new Padding(2, 0, 0, 0);
                         g.Controls.Add(name);
 
-                        Button led = Ui.Led("", x + 188, y + 2, 14, 14);
+                        Button led = Ui.Led("", x + 192, y + 2, 16, 16);
                         led.Tag = s.Name;
                         led.BackColor = Ui.FpLedOff;
                         g.Controls.Add(led);
 
                         Label v = new Label();
-                        v.Location = new Point(x + 206, y);
-                        v.Size = new Size(42, 18);
+                        v.Location = new Point(x + 212, y);
+                        v.Size = new Size(40, 20);
                         v.BackColor = Color.White;
                         v.ForeColor = Ui.Text;
                         v.BorderStyle = BorderStyle.Fixed3D;
-                        v.Font = new Font("Microsoft YaHei", 12f, FontStyle.Regular, GraphicsUnit.Pixel);
+                        v.Font = Ui.FS;
                         v.TextAlign = ContentAlignment.MiddleRight;
                         v.Padding = new Padding(0, 0, 2, 0);
                         v.UseCompatibleTextRendering = true;
@@ -1090,12 +1098,23 @@ namespace ProductCtrl
             }
         }
 
-        // 协议位 / 台架离散量的一行：0/1 白框 + 指示灯 + 名称
+        // 协议位 / 台架离散量的一行：名称 + 指示灯 + 0/1 白框
         private void BitRow(Panel g, string key, string name, int x, int y)
         {
+            Label nl = Ui.Label(name, x, y, 100, Ui.LabelH);
+            nl.Font = Ui.FS;
+            nl.BackColor = Color.Transparent;
+            g.Controls.Add(nl);
+
+            Button led = Ui.Led("", x + 102, y, 20, Ui.LabelH);
+            led.BackColor = Ui.FpLedOff;
+            led.Tag = key + "灯";
+            if (!Ui.LedKeys.Contains(key + "灯")) Ui.LedKeys.Add(key + "灯");
+            g.Controls.Add(led);
+
             Label v = new Label();
-            v.Location = new Point(x, y);
-            v.Size = new Size(92, 22);
+            v.Location = new Point(x + 126, y);
+            v.Size = new Size(60, Ui.LabelH);
             v.Text = "0";
             v.Font = Ui.FV;
             v.BackColor = Color.White;
@@ -1106,16 +1125,21 @@ namespace ProductCtrl
             v.UseCompatibleTextRendering = true;
             g.Controls.Add(v);
 
-            Button led = Ui.Led("", x + 96, y, 18, 22);
-            led.BackColor = Ui.FpLedOff;
-            led.Tag = key + "灯";
-            if (!Ui.LedKeys.Contains(key + "灯")) Ui.LedKeys.Add(key + "灯");
-            g.Controls.Add(led);
-
-            g.Controls.Add(Ui.Label(name, x + 118, y + 1, 80, 18));
-
             bitVals.Add(v);
             bitKeys.Add(key + "灯");
+        }
+
+        // 按像素宽度截断并加省略号（比按字数截断更贴合实际列宽）
+        private static string Ellipsis(string s, int maxW, Font f)
+        {
+            if (string.IsNullOrEmpty(s)) return s;
+            if (TextRenderer.MeasureText(s, f).Width <= maxW) return s;
+            for (int n = s.Length - 1; n > 0; n--)
+            {
+                string t = s.Substring(0, n) + "…";
+                if (TextRenderer.MeasureText(t, f).Width <= maxW) return t;
+            }
+            return "…";
         }
 
         private static void Ctl(Panel g, string key, string unit, int x, int y, int lw)        {

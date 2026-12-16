@@ -21,13 +21,21 @@ namespace ProductCtrl
         public const int CANVAS_H = 955;          // 去掉菜单/工具栏/状态栏后的可用高度
 
         // 字体按「像素」定义（与综合台软件 Common\Look.cs 同规范）：
-        // 面板本身按 1:1 像素设计，不再做 pt→px 放大，避免行高超过控件高度造成压字
+        // 面板本身按 1:1 像素设计，不再做 pt→px 放大，避免行高超过控件高度造成压字。
+        // 字号整体上提一档（13→16），配套行高/构件高度同步放大，保证 1920×1080 下可读。
         public static float FontScale = 1.0f;
-        public static Font F = new Font("Microsoft YaHei", 13f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
-        public static Font FS = new Font("Microsoft YaHei", 12f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
-        public static Font FB = new Font("Microsoft YaHei", 13f * FontScale, FontStyle.Bold, GraphicsUnit.Pixel);
-        public static Font FT = new Font("Microsoft YaHei", 21f * FontScale, FontStyle.Bold, GraphicsUnit.Pixel);
-        public static Font FV = new Font("Microsoft YaHei", 13f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
+        public static Font F = new Font("Microsoft YaHei", 16f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
+        public static Font FS = new Font("Microsoft YaHei", 15f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
+        public static Font FB = new Font("Microsoft YaHei", 16f * FontScale, FontStyle.Bold, GraphicsUnit.Pixel);
+        public static Font FT = new Font("Microsoft YaHei", 26f * FontScale, FontStyle.Bold, GraphicsUnit.Pixel);
+        public static Font FV = new Font("Microsoft YaHei", 16f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
+
+        // 统一行高（像素）：单行文字 ≥22 才不会被 YaHei 16px 的行高裁掉
+        public const int LabelH = 22;      // 单行标签
+        public const int ValueH = 24;      // 凹陷数值框
+        public const int HeadH = 28;       // 表头条
+        public const int TitleH = 48;      // 标题条
+        public const int TabH = 30;        // 页签高
 
         // ===== LabVIEW 经典灰配色（同综合台软件 Look.cs / Lv.cs） =====
         public static readonly Color Face = Color.FromArgb(224, 224, 224);      // 面板 / 卡片底
@@ -134,11 +142,11 @@ namespace ProductCtrl
             return p;
         }
 
-        // 表头条：24px 渐变 + 深蓝粗体标题 + 右侧计数（Tag 指向右侧 Label）
+        // 表头条：HeadH 渐变 + 深蓝粗体标题 + 右侧计数（Tag 指向右侧 Label）
         public static Panel HeadBar(Control parent, string title, string right, int x, int y, int w)
         {
             Panel p = new Panel();
-            p.Location = new Point(x, y); p.Size = new Size(w, 24);
+            p.Location = new Point(x, y); p.Size = new Size(w, HeadH);
             p.BackColor = Head;
             p.Paint += delegate(object s, PaintEventArgs e)
             {
@@ -151,13 +159,13 @@ namespace ProductCtrl
             };
             Label l = new Label();
             l.Text = title; l.Font = FB; l.ForeColor = Nav;
-            l.Location = new Point(7, 0); l.Size = new Size(w - 96, 24);
+            l.Location = new Point(7, 0); l.Size = new Size(w - 110, HeadH);
             l.TextAlign = ContentAlignment.MiddleLeft; l.BackColor = Color.Transparent;
             l.UseCompatibleTextRendering = true;
             p.Controls.Add(l);
             Label r = new Label();
             r.Text = right; r.Font = FS; r.ForeColor = Sub;
-            r.Location = new Point(w - 94, 0); r.Size = new Size(86, 24);
+            r.Location = new Point(w - 104, 0); r.Size = new Size(96, HeadH);
             r.TextAlign = ContentAlignment.MiddleRight; r.BackColor = Color.Transparent;
             r.UseCompatibleTextRendering = true;
             p.Controls.Add(r);
@@ -170,7 +178,7 @@ namespace ProductCtrl
         public static Panel TitleBar(Control parent, string text, int w, int y, bool center)
         {
             Panel p = new Panel();
-            p.Location = new Point(0, y); p.Size = new Size(w, 42);
+            p.Location = new Point(0, y); p.Size = new Size(w, TitleH);
             p.BackColor = Head;
             p.Paint += delegate(object s, PaintEventArgs e)
             {
@@ -183,7 +191,7 @@ namespace ProductCtrl
             };
             Label l = new Label();
             l.Text = text; l.Font = FT; l.ForeColor = Nav;
-            l.Size = new Size(w, 42);
+            l.Size = new Size(w, TitleH);
             l.TextAlign = center ? ContentAlignment.MiddleCenter : ContentAlignment.MiddleLeft;
             if (!center) l.Padding = new Padding(14, 0, 0, 0);
             l.BackColor = Color.Transparent;
@@ -196,7 +204,7 @@ namespace ProductCtrl
         public static Panel TabStrip(Control parent, string[] tabs, int w, int y)
         {
             Panel p = new Panel();
-            p.Location = new Point(0, y); p.Size = new Size(w, 30);
+            p.Location = new Point(0, y); p.Size = new Size(w, TabH + 6);
             p.BackColor = Face;
             int x = 6;
             for (int i = 0; i < tabs.Length; i++)
@@ -208,7 +216,7 @@ namespace ProductCtrl
                 b.FlatAppearance.BorderColor = Sh;
                 b.BackColor = i == 0 ? Face : Head;
                 b.ForeColor = i == 0 ? Nav : Sub;
-                b.Size = new Size(148, 24);
+                b.Size = new Size(148, TabH);
                 b.Location = new Point(x, 2);
                 b.UseVisualStyleBackColor = false;
                 p.Controls.Add(b);
@@ -232,7 +240,7 @@ namespace ProductCtrl
             {
                 Label t = new Label();
                 t.Text = text; t.Font = FB; t.ForeColor = Nav;
-                t.Location = new Point(8, 2); t.Size = new Size(w - 16, 18);
+                t.Location = new Point(8, 1); t.Size = new Size(w - 16, LabelH);
                 t.BackColor = Face;
                 t.UseCompatibleTextRendering = true;
                 g.Controls.Add(t);
@@ -242,7 +250,7 @@ namespace ProductCtrl
 
         public static Label Label(string text, int x, int y, int w, int h)
         {
-            if (h < 18) h = 18;
+            if (h < LabelH) h = LabelH;
             Label l = new Label();
             l.Text = text;
             l.Location = new Point(x, y); l.Size = new Size(w, h);
@@ -254,7 +262,7 @@ namespace ProductCtrl
 
         public static Label Value(string key, int x, int y, int w, int h, string suffix)
         {
-            if (h < 16) h = 16;
+            if (h < ValueH) h = ValueH;
             if (!ValueKeys.Contains(key)) ValueKeys.Add(key);
             Label l = new Label();
             l.Name = "V_" + key;
