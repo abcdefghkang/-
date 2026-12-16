@@ -519,6 +519,9 @@ namespace ProductCtrl
         // 命令类布尔（发送 / 退出）：画成 LabVIEW 凸起按钮，不当灯用
         public bool KeyButton;
 
+        // 圆形灯：布尔型状态位/命令位统一用圆形，绿=选中、灰=未选中
+        public bool Round = true;
+
         public LedButton()
         {
             SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint
@@ -560,7 +563,7 @@ namespace ProductCtrl
             int lx = hasText ? 4 : (r.Width - side) / 2;
             int ly = (r.Height - side) / 2;
 
-            DrawLamp(g, lx, ly, side, lit);
+            DrawLamp(g, lx, ly, side, lit, Round);
 
             if (hasText)
             {
@@ -575,10 +578,36 @@ namespace ProductCtrl
         }
 
         // 凹陷外框 + 对角渐变灯芯 + 点亮时左上高光
-        private static void DrawLamp(Graphics g, int x, int y, int side, bool lit)
+        private static void DrawLamp(Graphics g, int x, int y, int side, bool lit, bool round)
         {
             if (side < 6) return;
             int w = side, h = side;
+            Color c1 = lit ? Color.FromArgb(130, 240, 130) : Color.FromArgb(214, 216, 214);
+            Color c2 = lit ? Color.FromArgb(0, 128, 0) : Color.FromArgb(158, 162, 160);
+
+            // 圆形灯：绿=选中、灰=未选中，同心渐变 + 左上高光点
+            if (round)
+            {
+                System.Drawing.Drawing2D.SmoothingMode old = g.SmoothingMode;
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                using (SolidBrush sb = new SolidBrush(Color.FromArgb(110, 110, 110)))
+                    g.FillEllipse(sb, x + 1, y + 1, w, h);
+                using (System.Drawing.Drawing2D.LinearGradientBrush b =
+                    new System.Drawing.Drawing2D.LinearGradientBrush(
+                        new Rectangle(x, y, w, h), c1, c2,
+                        System.Drawing.Drawing2D.LinearGradientMode.ForwardDiagonal))
+                    g.FillEllipse(b, x, y, w, h);
+                using (Pen p = new Pen(Color.FromArgb(85, 85, 85))) g.DrawEllipse(p, x, y, w - 1, h - 1);
+                if (lit)
+                {
+                    using (SolidBrush gb = new SolidBrush(Color.FromArgb(210, 255, 255, 255)))
+                        g.FillEllipse(gb, x + side / 4, y + side / 5,
+                            Math.Max(2, side / 4), Math.Max(2, side / 4));
+                }
+                g.SmoothingMode = old;
+                return;
+            }
+
             // 阴影（右下）
             using (SolidBrush sb = new SolidBrush(Color.FromArgb(120, 120, 120)))
                 g.FillRectangle(sb, x + 1, y + 1, w, h);
@@ -586,8 +615,6 @@ namespace ProductCtrl
             using (SolidBrush hb = new SolidBrush(Color.White))
                 g.FillRectangle(hb, x - 1 <= 0 ? 0 : x - 1, y - 1 <= 0 ? 0 : y - 1, w, h);
 
-            Color c1 = lit ? Color.FromArgb(130, 240, 130) : Color.FromArgb(214, 216, 214);
-            Color c2 = lit ? Color.FromArgb(0, 128, 0) : Color.FromArgb(158, 162, 160);
             using (System.Drawing.Drawing2D.LinearGradientBrush b =
                 new System.Drawing.Drawing2D.LinearGradientBrush(
                     new Rectangle(x, y, w, h), c1, c2,

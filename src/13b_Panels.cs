@@ -225,28 +225,10 @@ namespace ProductCtrl
             red.TextAlign = ContentAlignment.MiddleCenter;
             red.Font = Ui.FB;
             p.Controls.Add(red);
-            // 复选框行
-            // 复选框行（14px：完整显示「读取APS系统及关键LRU」而不截断）
-            Font chkFont = new Font("Microsoft YaHei", 14f, FontStyle.Regular, GraphicsUnit.Pixel);
-            CheckBox sys = new CheckBox();
-            sys.Text = "系统运行命令";
-            sys.Font = chkFont;
-            sys.Location = new Point(268, 24);
-            sys.Size = new Size(118, 24);
-            sys.Checked = true;
-            p.Controls.Add(sys);
-            CheckBox r1 = new CheckBox();
-            r1.Text = "读取APS系统及关键LRU";
-            r1.Font = chkFont;
-            r1.Location = new Point(388, 24);
-            r1.Size = new Size(190, 24);
-            p.Controls.Add(r1);
-            CheckBox r2 = new CheckBox();
-            r2.Text = "设置APS系统及关键LRU";
-            r2.Font = chkFont;
-            r2.Location = new Point(580, 24);
-            r2.Size = new Size(190, 24);
-            p.Controls.Add(r2);
+            // 布尔命令位：圆形指示灯（绿=选中、灰=未选中），点击切换
+            p.Controls.Add(BoolLamp("系统运行命令", 268, 24, 120, true));
+            p.Controls.Add(BoolLamp("读取APS系统及关键LRU", 392, 24, 190, false));
+            p.Controls.Add(BoolLamp("设置APS系统及关键LRU", 586, 24, 186, false));
             // 3 列 × 12 行：每列 5 条命令 + 7 条预留（与原界面一致，行内只有图标和文字）
             int rows = 12;
             int bw = (p.Width - 8) / 3 - 4;
@@ -368,6 +350,23 @@ namespace ProductCtrl
             tick(null, EventArgs.Empty);
             t.Start();
             p.Disposed += delegate { t.Stop(); t.Dispose(); };
+        }
+
+        // 布尔命令位：圆形灯 + 名称，点一下切换（绿=选中、灰=未选中）
+        private static LedButton BoolLamp(string text, int x, int y, int w, bool on)
+        {
+            LedButton b = new LedButton();
+            b.Round = true;
+            b.Text = text;
+            b.Font = new Font("Microsoft YaHei", 13.5f, FontStyle.Regular, GraphicsUnit.Pixel);
+            b.Location = new Point(x, y);
+            b.Size = new Size(w, 24);
+            b.On = on;
+            b.BackColor = Ui.Face;
+            b.TabStop = false;
+            b.Cursor = Cursors.Hand;
+            b.Click += delegate { b.On = !b.On; };
+            return b;
         }
 
         private static void FillSend(string label)
