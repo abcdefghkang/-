@@ -15,6 +15,9 @@ def main():
     env["AIXML2VI_TRY_WIRES"] = "Refnum.DataLog"
     with tempfile.TemporaryDirectory(prefix="downbuild_") as tmpname:
         tmp = Path(tmpname)
+        # 把工程里已构建的 .vi 也放进临时目录，供 Call 节点解析同目录依赖（如 TCPService -> MsgProc）
+        for dep in BASE.glob("*.vi"):
+            shutil.copyfile(dep, tmp / dep.name)
         for name in BUILD:
             srcxml = SRC / (name + ".aixml.xml")
             if not srcxml.exists():

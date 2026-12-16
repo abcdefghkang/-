@@ -1,0 +1,6 @@
+<VI _name="SysStatus.vi" description="Skeleton: system utilities - thread CPU, timestamp, error merge (merged 3 tiny VIs).">
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="1" uid_parent="root" outputs="value:1.value" value="[false,0,&quot;&quot;]" conIdx="0" connection="recommended" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="2" uid_parent="root" inputs="value:1.value" value="[false,0,&quot;&quot;]" conIdx="1" connection="recommended" />
+
+
+</VI>

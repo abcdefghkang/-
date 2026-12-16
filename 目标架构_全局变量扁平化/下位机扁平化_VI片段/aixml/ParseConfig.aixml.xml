@@ -1,0 +1,9 @@
+<VI _name="ParseConfig.vi" description="Skeleton: turn INI section/key/value arrays into per-section 2D tables. No bundled cluster.">
+  <Control _name="Sections" type="array{string}" uid="1" uid_parent="root" outputs="value:1.value" value="[]" conIdx="0" connection="recommended" />
+  <Control _name="Keys" type="array{string}" uid="2" uid_parent="root" outputs="value:2.value" value="[]" conIdx="1" connection="recommended" />
+  <Control _name="Values" type="array{string}" uid="3" uid_parent="root" outputs="value:3.value" value="[]" conIdx="2" connection="recommended" />
+  <Indicator _name="ConfigTable" type="array.2{string}" uid="4" uid_parent="root" inputs="value:ConfigTableNet" value="[]" conIdx="3" connection="recommended" />
+  <Node uid="100" uid_parent="root" _name="Build Array" inputs="element:1.value,element:2.value"
+        outputs="appended array:ConfigTableNet" />
+
+</VI>

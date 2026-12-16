@@ -1,0 +1,19 @@
+<VI _name="GlobalDef.vi" description="Skeleton: unique global container. 7 config tables + 4 realtime arrays + state. Real LV2 global built by MCP.">
+  <Control _name="IniSection" type="array{string}" uid="1" uid_parent="root" outputs="value:1.value" value="[]" conIdx="0" connection="recommended" />
+  <Control _name="IniKey" type="array{string}" uid="2" uid_parent="root" outputs="value:2.value" value="[]" conIdx="1" connection="recommended" />
+  <Control _name="IniValue" type="array{string}" uid="3" uid_parent="root" outputs="value:3.value" value="[]" conIdx="2" connection="recommended" />
+  <Control _name="AIConfig" type="array.2{string}" uid="4" uid_parent="root" outputs="value:4.value" value="[]" conIdx="3" connection="recommended" />
+  <Control _name="DIConfig" type="array.2{string}" uid="5" uid_parent="root" outputs="value:5.value" value="[]" conIdx="4" connection="recommended" />
+  <Control _name="AOConfig" type="array.2{string}" uid="6" uid_parent="root" outputs="value:6.value" value="[]" conIdx="5" connection="recommended" />
+  <Control _name="DOConfig" type="array.2{string}" uid="7" uid_parent="root" outputs="value:7.value" value="[]" conIdx="6" connection="recommended" />
+  <Control _name="StoragePath" type="array.2{string}" uid="8" uid_parent="root" outputs="value:8.value" value="[]" conIdx="7" connection="recommended" />
+  <Control _name="SysInfo" type="array.2{string}" uid="9" uid_parent="root" outputs="value:9.value" value="[]" conIdx="8" connection="recommended" />
+  <Control _name="RealAI" type="array{double}" uid="10" uid_parent="root" outputs="value:10.value" value="[]" conIdx="9" connection="recommended" />
+  <Control _name="RealDI" type="array{bool}" uid="11" uid_parent="root" outputs="value:11.value" value="[]" conIdx="10" connection="recommended" />
+  <Control _name="RealAO" type="array{double}" uid="12" uid_parent="root" outputs="value:12.value" value="[]" conIdx="11" connection="recommended" />
+  <Control _name="RealDO" type="array{bool}" uid="13" uid_parent="root" outputs="value:13.value" value="[]" conIdx="12" connection="recommended" />
+  <Control _name="RunState" type="bool" uid="14" uid_parent="root" outputs="value:14.value" value="false" conIdx="13" connection="recommended" />
+  <Control _name="CalibFlag" type="bool" uid="15" uid_parent="root" outputs="value:15.value" value="false" conIdx="14" connection="recommended" />
+  <!-- LV2 global: front-panel terminals only; built as a true global via LabVIEW MCP -->
+
+</VI>

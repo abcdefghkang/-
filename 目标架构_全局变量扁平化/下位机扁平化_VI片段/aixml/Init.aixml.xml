@@ -1,0 +1,17 @@
+<VI _name="Init.vi" description="Skeleton: read System Config.ini once at startup via Config Data API; write global tables.">
+  <Control _name="IniPath" type="path" uid="1" uid_parent="root" outputs="value:1.value" value="" conIdx="0" connection="recommended" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="2" uid_parent="root" outputs="value:2.value" value="[false,0,&quot;&quot;]" conIdx="1" connection="recommended" />
+  <Indicator _name="Ready" type="bool" uid="3" uid_parent="root" inputs="value:ReadyNet" value="false" conIdx="2" connection="recommended" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="4" uid_parent="root" inputs="value:2.value" value="[false,0,&quot;&quot;]" conIdx="3" connection="recommended" />
+  <Constant _name="NoError" type="cluster{bool.status,int32.code,string.source}" uid="20" uid_parent="root" value="[false,0,&quot;&quot;]" outputs="value:noerr" />
+  <Constant _name="CreateFlag" type="bool" uid="21" uid_parent="root" value="true" outputs="value:cf" />
+  <Constant _name="Zero" type="int32" uid="22" uid_parent="root" value="0" outputs="value:zero" />
+  <Call uid="100" uid_parent="root" target="NI_LVConfig.lvlib:Open Config Data.vi"
+        inputs="error in (no error):noerr,create file if necessary (T):cf,configuration file path:1.value"
+        outputs="error out:openerr,file created?:,refnum:cfref" />
+  <Call uid="101" uid_parent="root" target="NI_LVConfig.lvlib:Close Config Data.vi"
+        inputs="error in (no error):openerr,write file if changed (T):,refnum:cfref"
+        outputs="error out:Error OutNet,file path:" />
+  <Constant uid="102" uid_parent="root" type="bool" value="true" outputs="value:ReadyNet" />
+
+</VI>

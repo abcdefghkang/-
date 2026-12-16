@@ -1,29 +1,14 @@
-<VI _name="DataConvert.vi" description="Convert DBL array to comma-separated string for TCP. No cluster/variant.">
-  
+<VI _name="DataConvert.vi" description="Skeleton: DBL array -&gt; comma-separated string for TCP. Full version already built with shift register.">
   <Control _name="DBLArray" type="array{double}" uid="1" uid_parent="root" outputs="value:1.value" value="[]" conIdx="0" connection="recommended" />
   <Control _name="Command" type="string" uid="2" uid_parent="root" outputs="value:2.value" value="" conIdx="1" connection="recommended" />
-  
-  <Indicator _name="ResultString" type="string" uid="3" uid_parent="root" inputs="value:resultStr" value="" conIdx="2" connection="recommended" />
-  <Indicator _name="FullMessage" type="array{string}" uid="4" uid_parent="root" inputs="value:fullMsg" value="[]" conIdx="3" connection="recommended" />
-  
-  <Constant _name="Comma" type="string" uid="20" uid_parent="root" value="," outputs="value:comma" />
-  <Constant _name="EmptyStr" type="string" uid="21" uid_parent="root" value="" outputs="value:empty" />
-  <Constant _name="Digits" type="int32" uid="22" uid_parent="root" value="6" outputs="value:digits" />
+  <Indicator _name="ResultString" type="string" uid="3" uid_parent="root" inputs="value:ResultStringNet" value="" conIdx="2" connection="recommended" />
+  <Indicator _name="FullMessage" type="array{string}" uid="4" uid_parent="root" inputs="value:FullMessageNet" value="[]" conIdx="3" connection="recommended" />
+  <Constant _name="Zero" type="int32" uid="20" uid_parent="root" value="0" outputs="value:zero" />
+  <Node uid="100" uid_parent="root" _name="Index Array" inputs="array:1.value,index:zero"
+        outputs="element:firstval" />
+  <Node uid="101" uid_parent="root" _name="Number To Fractional String" inputs="number:firstval"
+        outputs="F-format string:ResultStringNet" />
+  <Node uid="102" uid_parent="root" _name="Build Array" inputs="element:2.value,element:ResultStringNet"
+        outputs="appended array:FullMessageNet" />
 
-  
-  <Structure _name="For Loop" count="" maxin="" maxout="" uid="100" uid_parent="root">
-    <Tunnel _id="In1" inputs="value:1.value" mode="index" outputs="value:element" uid="101" uid_parent="100" />
-    <Tunnel _id="In2" inputs="value:comma" outputs="value:commaIn" uid="105" uid_parent="100" />
-    <Tunnel _id="In3" inputs="value:digits" outputs="value:digitsIn" uid="106" uid_parent="100" />
-    <ShiftReg uid="102" uid_parent="100">
-      <Left inputs="value:empty" outputs="value:acc" uid="103" uid_parent="102" />
-      <Right inputs="value:accNext" outputs="value:resultStr" uid="104" uid_parent="102" />
-    </ShiftReg>
-    
-    <Node _name="Number To Fractional String" uid="110" uid_parent="100" inputs="number:element,precision (6):digitsIn" outputs="F-format string:numStr" />
-    
-    <Node _name="Concatenate Strings" uid="111" uid_parent="100" inputs="string 1:acc,string 2:commaIn,string 3:numStr" outputs="concatenated string:accNext" />
-  </Structure>
-  
-  <Node _name="Build Array" uid="130" uid_parent="root" inputs="element:2.value,element:resultStr" outputs="appended array:fullMsg" />
 </VI>

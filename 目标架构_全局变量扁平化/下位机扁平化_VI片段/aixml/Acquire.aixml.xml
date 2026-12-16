@@ -1,0 +1,9 @@
+<VI _name="Acquire.vi" description="Skeleton: acquisition loop. Reads config arrays from global, DAQmx read/write realtime arrays. 20ms.">
+  <Control _name="Stop" type="bool" uid="1" uid_parent="root" outputs="value:1.value" value="false" conIdx="0" connection="recommended" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="2" uid_parent="root" outputs="value:2.value" value="[false,0,&quot;&quot;]" conIdx="1" connection="recommended" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="3" uid_parent="root" inputs="value:2.value" value="[false,0,&quot;&quot;]" conIdx="2" connection="recommended" />
+  <Constant _name="NoError" type="cluster{bool.status,int32.code,string.source}" uid="20" uid_parent="root" value="[false,0,&quot;&quot;]" outputs="value:noerr" />
+  <Constant _name="PeriodMs" type="int32" uid="21" uid_parent="root" value="20" outputs="value:period" />
+  <Node uid="100" uid_parent="root" _name="Wait (ms)" inputs="milliseconds to wait:period" outputs="" />
+
+</VI>

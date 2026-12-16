@@ -1,0 +1,11 @@
+<VI _name="MainVI.vi" description="Skeleton: startup -&gt; init -&gt; launch Acquire/Store/TCP loops. Flat, no message cluster.">
+  <Control _name="Run" type="bool" uid="1" uid_parent="root" outputs="value:1.value" value="false" conIdx="0" connection="recommended" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="2" uid_parent="root" outputs="value:2.value" value="[false,0,&quot;&quot;]" conIdx="1" connection="recommended" />
+  <Indicator _name="Running" type="bool" uid="3" uid_parent="root" inputs="value:RunningNet" value="false" conIdx="2" connection="recommended" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="4" uid_parent="root" inputs="value:2.value" value="[false,0,&quot;&quot;]" conIdx="3" connection="recommended" />
+  <Constant _name="NoError" type="cluster{bool.status,int32.code,string.source}" uid="20" uid_parent="root" value="[false,0,&quot;&quot;]" outputs="value:noerr" />
+  <Call uid="100" uid_parent="root" target="Init.vi" inputs="IniPath:,Error In:noerr"
+        outputs="Ready:ready,Error Out:Error OutNet" />
+  <Constant uid="101" uid_parent="root" type="bool" value="true" outputs="value:RunningNet" />
+
+</VI>

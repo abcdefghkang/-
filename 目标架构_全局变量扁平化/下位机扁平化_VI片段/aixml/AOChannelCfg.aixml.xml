@@ -1,0 +1,8 @@
+<VI _name="AOChannelCfg.vi" description="Skeleton: configure analog output DAQmx tasks from global config array (Dev/port strings).">
+  <Control _name="ChannelStrings" type="array{string}" uid="1" uid_parent="root" outputs="value:1.value" value="[]" conIdx="0" connection="recommended" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="2" uid_parent="root" outputs="value:2.value" value="[false,0,&quot;&quot;]" conIdx="1" connection="recommended" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="3" uid_parent="root" inputs="value:2.value" value="[false,0,&quot;&quot;]" conIdx="2" connection="recommended" />
+  <Constant _name="NoError" type="cluster{bool.status,int32.code,string.source}" uid="20" uid_parent="root" value="[false,0,&quot;&quot;]" outputs="value:noerr" />
+
+
+</VI>
