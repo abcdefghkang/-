@@ -283,26 +283,24 @@ namespace ProductCtrl
             "APSC 20A", "APSC 20A_C", "APSC 2A", "429 - 88"
         };
 
-        public VersionSelectForm() : base("电子控制器协议版本选择", 560, 685)
+        public VersionSelectForm() : base("电子控制器协议版本选择", 620, 382)
         {
-            Label title = Lv.Text("APSC版本状态选择", 100, 170, 360, 34, true);
+            // 7 个版本改成 3 列卡片，右下角放取消：原来 7 个按钮竖排一列，窗口被拉到 685 高、大半是空底色
+            Label title = Lv.Text("APSC版本状态选择", 0, 82, 620, 32, true);
             title.TextAlign = ContentAlignment.MiddleCenter;
-            title.Font = new Font("微软雅黑", 15f, FontStyle.Bold);
+            title.Font = new Font("微软雅黑", 18f, FontStyle.Bold, GraphicsUnit.Pixel);
             Add(title);
 
-            int[] tops = new int[] { 227, 284, 341, 401, 461, 521, 584 };
+            Label hint = Lv.Text("点击任一版本即载入该协议，按 Esc 取消", 40, 116, 540, 22);
+            hint.TextAlign = ContentAlignment.MiddleCenter;
+            hint.Font = Lv.CFont(15);
+            hint.ForeColor = Color.FromArgb(40, 60, 90);
+            Add(hint);
+
             Button def = null;
             for (int i = 0; i < Vers.Length; i++)
             {
-                Button b = new Button();
-                b.Text = Vers[i];
-                b.SetBounds(115, tops[i], 251, 44);
-                b.Font = new Font("微软雅黑", 10.5f, FontStyle.Bold);
-                b.FlatStyle = FlatStyle.Flat;
-                b.FlatAppearance.BorderColor = Color.FromArgb(200, 200, 200);
-                b.FlatAppearance.BorderSize = 1;
-                b.BackColor = Color.White;
-                b.ForeColor = Color.Black;
+                Button b = Card(Vers[i], 40 + (i % 3) * 185, 150 + (i / 3) * 76, 169, 64);
                 b.Tag = Vers[i];
                 b.Click += delegate(object s, EventArgs e)
                 {
@@ -311,14 +309,35 @@ namespace ProductCtrl
                     Close();
                 };
                 if (Vers[i] == "APSC 20A_C") def = b;
-                Add(b);
             }
+            Button cancel = Card("取消", 410, 302, 169, 64);
+            cancel.Font = new Font("微软雅黑", 15f, FontStyle.Regular, GraphicsUnit.Pixel);
+            cancel.ForeColor = Color.FromArgb(70, 70, 70);
+            cancel.Click += delegate
+            {
+                DialogResult = DialogResult.Cancel;
+                Close();
+            };
+            CancelButton = cancel;
             if (def != null) AcceptButton = def;
         }
 
-        protected override void PaintBg(Graphics g)
+        private Button Card(string text, int x, int y, int w, int h)
         {
-            Lv.PaintChrome(g, PanelW, PanelH, 73, 25);
+            Button b = new Button();
+            b.Text = text;
+            b.SetBounds(x, y, w, h);
+            b.Font = new Font("微软雅黑", 16f, FontStyle.Regular, GraphicsUnit.Pixel);
+            b.FlatStyle = FlatStyle.Flat;
+            b.FlatAppearance.BorderColor = Color.FromArgb(120, 170, 205);
+            b.FlatAppearance.BorderSize = 1;
+            b.BackColor = Color.White;
+            b.ForeColor = Color.Black;
+            b.Cursor = Cursors.Hand;
+            b.MouseEnter += delegate { b.BackColor = Lv.CyanLight; };
+            b.MouseLeave += delegate { b.BackColor = Color.White; };
+            Add(b);
+            return b;
         }
     }
 

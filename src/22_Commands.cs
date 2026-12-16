@@ -120,16 +120,16 @@ namespace ProductCtrl
             return link.Write(frame, frame.Length, out msg);
         }
 
-        // 把组好的帧填到 40 列发送报文表（第二行为十六进制）
+        // 把组好的帧填到 40 字节发送报文表（表头为字节序号，数据行写十六进制）
         public static void ShowFrame(string gridName, byte[] frame)
         {
             DataGridView g = FindGrid(Form.ActiveForm, gridName);
             if (g == null) return;
-            if (g.Rows.Count < 2) return;
+            if (g.Rows.Count < 1) return;
             for (int i = 0; i < 40 && i < g.Columns.Count; i++)
             {
                 string s = (frame != null && i < frame.Length) ? frame[i].ToString("X2") : "";
-                g.Rows[1].Cells[i].Value = s;
+                g.Rows[0].Cells[i].Value = s;
             }
         }
 

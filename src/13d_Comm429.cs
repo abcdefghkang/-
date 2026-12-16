@@ -189,72 +189,71 @@ namespace ProductCtrl
         }
 
         // ---------------- 左侧 8 个发送参数分组 ----------------
+        // 行距按 24px（文字 22px 行高 + 2px 间隙）重排，原来 22px 行距会让名称与下一行数值框相压
         private void BuildSendGroups(Control page)
         {
-            // 1. 飞机发送给APU的数据
-            Panel g1 = Group(page, "飞机发送给APU的数据", 24, 1, 216, 180);
+            // 1. 飞机发送给APU的数据（原图多出的一行「环控引气流量」与第二行重名，已去掉）
+            Panel g1 = Group(page, "飞机发送给APU的数据", 24, 1, 216, 168);
             SendRow(g1, "环控引气需求", "kg/h", 22);
-            SendRow(g1, "环控引气流量", "kg/h", 44);
-            SendRow(g1, "大气总温", "℃", 66);
-            SendRow(g1, "气压高度", "m", 88);
-            SendRow(g1, "马赫数", "", 110);
-            SendRow(g1, "校准空速", "", 132);
-            g1.Controls.Add(Box("0.00", 10, 154, 76, 22));
-            g1.Controls.Add(Ui.Label("环控引气流量", 92, 156, 112, 18));
+            SendRow(g1, "环控引气流量", "kg/h", 46);
+            SendRow(g1, "大气总温", "℃", 70);
+            SendRow(g1, "气压高度", "m", 94);
+            SendRow(g1, "马赫数", "", 118);
+            SendRow(g1, "校准空速", "", 142);
 
             // 2. 飞机状态与APSC故障字
-            Panel g2 = Group(page, "飞机状态与APSC故障字", 24, 185, 216, 145);
+            Panel g2 = Group(page, "飞机状态与APSC故障字", 24, 173, 216, 146);
             LedRow(g2, "ARINC429通讯丢失", 24);
-            LedRow(g2, "ARINC429A通讯丢失", 46);
-            LedRow(g2, "ARINC429B通讯丢失", 68);
-            g2.Controls.Add(Ui.Label("空中/地面", 10, 96, 80, 18));
-            ComboBox air = Ui.Combo(new string[] { "空中", "地面" }, 10, 114, 110, 22);
+            LedRow(g2, "ARINC429A通讯丢失", 48);
+            LedRow(g2, "ARINC429B通讯丢失", 72);
+            g2.Controls.Add(Ui.Label("空中/地面", 10, 98, 80, 18));
+            ComboBox air = Ui.Combo(new string[] { "空中", "地面" }, 10, 122, 110, 22);
             g2.Controls.Add(air);
 
             // 3. 飞机操作命令字1APUCMD
-            Panel g3 = Group(page, "飞机操作命令字1APUCMD", 24, 334, 216, 88);
+            Panel g3 = Group(page, "飞机操作命令字1APUCMD", 24, 323, 216, 80);
             LedRow(g3, "引气调节阀", 24);
-            LedRow(g3, "紧急停车", 52);
+            LedRow(g3, "紧急停车", 48);
 
             // 4. 年月日
-            Panel g4 = Group(page, "年月日", 24, 426, 214, 68);
-            g4.Controls.Add(Ui.Label("年", 24, 16, 30, 16));
-            g4.Controls.Add(Ui.Label("月", 80, 16, 30, 16));
-            g4.Controls.Add(Ui.Label("日", 136, 16, 30, 16));
-            g4.Controls.Add(Spin(14, 36));
-            g4.Controls.Add(Spin(70, 36));
-            g4.Controls.Add(Spin(126, 36));
+            Panel g4 = Group(page, "年月日", 24, 407, 214, 68);
+            g4.Controls.Add(Ui.Label("年", 24, 18, 30, 16));
+            g4.Controls.Add(Ui.Label("月", 80, 18, 30, 16));
+            g4.Controls.Add(Ui.Label("日", 136, 18, 30, 16));
+            g4.Controls.Add(Spin(14, 40));
+            g4.Controls.Add(Spin(70, 40));
+            g4.Controls.Add(Spin(126, 40));
 
             // 5. 时分秒
-            Panel g5 = Group(page, "时分秒", 24, 498, 214, 68);
-            g5.Controls.Add(Ui.Label("时", 24, 14, 30, 16));
-            g5.Controls.Add(Ui.Label("分", 80, 14, 30, 16));
-            g5.Controls.Add(Ui.Label("秒", 136, 14, 30, 16));
-            g5.Controls.Add(Spin(14, 34));
-            g5.Controls.Add(Spin(70, 34));
-            g5.Controls.Add(Spin(126, 34));
+            Panel g5 = Group(page, "时分秒", 24, 479, 214, 68);
+            g5.Controls.Add(Ui.Label("时", 24, 18, 30, 16));
+            g5.Controls.Add(Ui.Label("分", 80, 18, 30, 16));
+            g5.Controls.Add(Ui.Label("秒", 136, 18, 30, 16));
+            g5.Controls.Add(Spin(14, 40));
+            g5.Controls.Add(Spin(70, 40));
+            g5.Controls.Add(Spin(126, 40));
 
-            // 6. 其他参数
-            Panel g6 = Group(page, "其他参数", 24, 570, 216, 146);
-            g6.Controls.Add(Ui.Label("SSD", 12, 14, 50, 16));
-            g6.Controls.Add(Ui.Combo(new string[] { "ARINC429A", "ARINC429B" }, 12, 30, 130, 22));
-            g6.Controls.Add(Ui.Label("SSM", 12, 58, 50, 16));
-            g6.Controls.Add(Ui.Combo(new string[] { "正常", "故障", "无效", "测试" }, 12, 74, 130, 22));
-            g6.Controls.Add(Ui.Label("校验位", 12, 96, 60, 20));
-            g6.Controls.Add(Ui.Combo(new string[] { "奇校验", "偶校验" }, 12, 118, 130, 22));
+            // 6. 其他参数（三行：名称在上、下拉在下，行距 44）
+            Panel g6 = Group(page, "其他参数", 24, 551, 216, 152);
+            g6.Controls.Add(Ui.Label("SSD", 12, 16, 50, 18));
+            g6.Controls.Add(Ui.Combo(new string[] { "ARINC429A", "ARINC429B" }, 12, 38, 130, 22));
+            g6.Controls.Add(Ui.Label("SSM", 12, 60, 50, 18));
+            g6.Controls.Add(Ui.Combo(new string[] { "正常", "故障", "无效", "测试" }, 12, 82, 130, 22));
+            g6.Controls.Add(Ui.Label("校验位", 12, 104, 60, 18));
+            g6.Controls.Add(Ui.Combo(new string[] { "奇校验", "偶校验" }, 12, 126, 130, 22));
 
-            // 7. 板卡参数（高度 96：三个微调框 + 名称，原来 90 会压到底边）
-            Panel g7 = Group(page, "板卡参数", 24, 720, 216, 96);
-            g7.Controls.Add(Spin(10, 18));
-            g7.Controls.Add(Ui.Label("发送通道", 84, 20, 120, 18));
-            g7.Controls.Add(Spin(10, 42));
-            g7.Controls.Add(Ui.Label("接收通道", 84, 44, 120, 18));
-            g7.Controls.Add(Spin(10, 66));
-            g7.Controls.Add(Ui.Label("CardId", 84, 68, 120, 18));
+            // 7. 板卡参数（三个微调框 + 名称）
+            Panel g7 = Group(page, "板卡参数", 24, 707, 216, 98);
+            g7.Controls.Add(Spin(10, 20));
+            g7.Controls.Add(Ui.Label("发送通道", 84, 22, 120, 18));
+            g7.Controls.Add(Spin(10, 46));
+            g7.Controls.Add(Ui.Label("接收通道", 84, 48, 120, 18));
+            g7.Controls.Add(Spin(10, 72));
+            g7.Controls.Add(Ui.Label("CardId", 84, 74, 120, 18));
 
             // 8. 状态栏
             status = new Label();
-            status.Location = new Point(24, 818);
+            status.Location = new Point(24, 812);
             status.Size = new Size(216, 21);
             status.Font = Ui.FS;
             status.ForeColor = Ui.Nav;

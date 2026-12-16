@@ -331,28 +331,24 @@ namespace ProductCtrl
             }
         }
 
-        // 年/月/日、时/分/秒 两组簇：三格数值框，每秒跟随系统时间
+        // 年/月/日、时/分/秒 两组簇：三个数值框，每秒跟随系统时间
+        // 簇标题已写明「年/月/日」「时/分/秒」，框内不再重复三个小标（原先标题与小标重复且数值框溢出簇底）
         private static void FillDateTime(string label, bool date)
         {
             Panel p = Get(label);
             if (p == null) return;
-            string[] caps = date ? new string[] { "年", "月", "日" } : new string[] { "时", "分", "秒" };
-            int cw = p.Width / 3;
+            int cw = (p.Width - 4) / 3;
             List<Label> vals = new List<Label>();
             for (int i = 0; i < 3; i++)
             {
-                Label cap = Ui.Label(caps[i], 4 + i * cw, 0, cw - 6, 16);
-                cap.Font = new Font("Microsoft YaHei", 13f, FontStyle.Regular, GraphicsUnit.Pixel);
-                p.Controls.Add(cap);
                 Label v = new Label();
-                v.Location = new Point(4 + i * cw, 16);
-                v.Size = new Size(cw - 8, Math.Max(22, p.Height - 17));
+                v.Location = new Point(2 + i * cw, 2);
+                v.Size = new Size(cw - 6, Math.Max(22, p.Height - 6));
                 v.Font = Ui.FV;
                 v.ForeColor = Ui.Text;
                 v.BackColor = Color.White;
                 v.BorderStyle = BorderStyle.Fixed3D;
-                v.TextAlign = ContentAlignment.MiddleRight;
-                v.Padding = new Padding(0, 0, 4, 0);
+                v.TextAlign = ContentAlignment.MiddleCenter;
                 v.UseCompatibleTextRendering = true;
                 p.Controls.Add(v);
                 vals.Add(v);
@@ -376,36 +372,53 @@ namespace ProductCtrl
         {
             Panel p = Get(label);
             if (p == null) return;
+            // 40 字节报文：表头写字节序号，下面一行显示十六进制内容（原先是「序号当数据行 + 一行 00」）
             DataGridView g = new DataGridView();
             g.Location = new Point(2, 22);
-            g.Size = new Size(p.Width - 4, p.Height - 22);
+            g.Size = new Size(p.Width - 4, p.Height - 26);
             g.ReadOnly = true;
             g.AllowUserToAddRows = false;
+            g.AllowUserToDeleteRows = false;
+            g.AllowUserToResizeRows = false;
+            g.AllowUserToResizeColumns = false;
             g.RowHeadersVisible = false;
-            g.ColumnHeadersVisible = false;
-            g.Font = Ui.FS;
+            g.ColumnHeadersVisible = true;
+            g.ColumnHeadersHeight = 22;
+            g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            g.EnableHeadersVisualStyles = false;
             g.BackgroundColor = Color.White;
+            g.BorderStyle = BorderStyle.None;
             g.ScrollBars = ScrollBars.None;
-            g.RowTemplate.Height = 26;
+            g.RowTemplate.Height = 30;
+            g.Font = Ui.FS;
+            g.TabStop = false;
             g.DefaultCellStyle.Font = Ui.FS;
             g.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            g.DefaultCellStyle.BackColor = Color.White;
+            g.DefaultCellStyle.ForeColor = Ui.Text;
+            g.DefaultCellStyle.SelectionBackColor = Color.White;
+            g.DefaultCellStyle.SelectionForeColor = Ui.Text;
+            g.ColumnHeadersDefaultCellStyle.Font =
+                new Font("Microsoft YaHei", 13f, FontStyle.Regular, GraphicsUnit.Pixel);
+            g.ColumnHeadersDefaultCellStyle.BackColor = Ui.Head;
+            g.ColumnHeadersDefaultCellStyle.ForeColor = Ui.Sub;
+            g.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Ui.Head;
+            g.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            g.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
             for (int i = 0; i < 40; i++)
             {
                 DataGridViewTextBoxColumn col = new DataGridViewTextBoxColumn();
                 col.HeaderText = i.ToString();
-                col.Width = (p.Width - 8) / 40;
+                col.FillWeight = 1f;
+                col.MinimumWidth = 8;
+                col.SortMode = DataGridViewColumnSortMode.NotSortable;
+                col.Resizable = DataGridViewTriState.False;
                 g.Columns.Add(col);
             }
-            object[] first = new object[40];
-            object[] second = new object[40];
-            for (int i = 0; i < 40; i++)
-            {
-                first[i] = i.ToString();
-                second[i] = "00";
-            }
-            g.Rows.Add(first);
-            g.Rows.Add(second);
-            g.Rows[0].ReadOnly = true;
+            object[] cells = new object[40];
+            for (int i = 0; i < 40; i++) cells[i] = "00";
+            g.Rows.Add(cells);
             g.Name = label;
             p.Controls.Add(g);
         }
