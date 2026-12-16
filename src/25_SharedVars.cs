@@ -518,10 +518,11 @@ namespace ProductCtrl
                 SvDef d = SharedVars.Defs[i];
                 string url = SharedVars.ApplyHost(d.Url);
                 if (url.Length == 0) continue;                  // 未绑定 PSP 的变量只在本地
-                if (d.Type == SvType.Cluster) continue;         // 簇需类型定义，暂不接
+                if (d.Type == SvType.Cluster && d.Name != "[设备]试验信息") continue;
                 try
                 {
-                    Type t = ClrType(d.Type);
+                    // 簇只有 `[设备]试验信息` 一个，按原工程 typedef 的字段顺序映射到 .NET 类型
+                    Type t = d.Type == SvType.Cluster ? typeof(TestInfoCluster) : ClrType(d.Type);
                     object r = Activator.CreateInstance(baseReader.MakeGenericType(t), new object[] { url });
                     if (!Connect(r)) throw new Exception("Connect 失败");
                     readers[d.Name] = r;

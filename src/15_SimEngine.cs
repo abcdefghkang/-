@@ -49,7 +49,7 @@ namespace ProductCtrl
             VarBus.Set("EPU管路压力(kPa)", 178 + 11 * Math.Sin(k / 24.0));
             VarBus.Set("左ATS转速(%)", 68 + 7 * Math.Sin(k / 14.0));
             VarBus.Set("右ATS转速(%)", 70 + 7 * Math.Sin(k / 15.0 + 1));
-            VarBus.Set("试验时间", simSeconds, "s", "仿真引擎");
+            VarBus.Set("试验时间", TestSession.ElapsedSeconds, "s", "试验计时");
             VarBus.Set("计时（s）", simSeconds, "s", "仿真引擎");
         }
 
@@ -79,7 +79,7 @@ namespace ProductCtrl
             if (key == "分") return now.Minute.ToString("00");
             if (key == "秒") return now.Second.ToString("00");
             if (Has(key, "试验时间") || Has(key, "计时") || Has(key, "时间"))
-                return simSeconds;
+                return TestSession.ElapsedSeconds;
 
             // 温度
             if (Has(key, "温度"))
@@ -117,6 +117,8 @@ namespace ProductCtrl
         // LED：按名称决定常亮/闪烁/熄灭，模拟真实状态
         private static bool BuildLed(string key, int k)
         {
+            // 试验状态是操作员控件（点击启停试验），不参与仿真，否则会把真人操作冲掉
+            if (key == "试验状态" || key == "试 验 状 态") return TestSession.Running;
             if (Has(key, "未开始试验") || Has(key, "停止") || Has(key, "关")) return false;
             if (Has(key, "故障") && !Has(key, "故障复位"))
                 return ((k / 20) % 5) == 0;      // 偶发故障

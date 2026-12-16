@@ -633,7 +633,14 @@ namespace ProductCtrl
             Fp.Render(this, Spec.RiuRoot);
             // 试验状态灯压在顶栏 24px 内，状态文字直接写在灯上
             Button testLed = Find<Button>(this, "试 验 状 态");
-            if (testLed != null) SetLedCaption(testLed, "未开始试验");
+            if (testLed != null)
+            {
+                SetLedCaption(testLed, "未开始试验");
+                // 原工程里「试验状态」是布尔控件（Value Change 事件 → StartLog/StopLog），
+                // 不是纯指示灯，所以这里可以点击启停试验
+                testLed.Cursor = Cursors.Hand;
+                testLed.Click += delegate { TestSession.Toggle(); };
+            }
 
             tabs = new TabControl();
             tabs.Location = new Point(63, 26);

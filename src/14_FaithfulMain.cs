@@ -265,7 +265,7 @@ namespace ProductCtrl
                     }
                     PxiLink.Poll(k);
                     if (k % 5 == 0) Devices.Poll();
-                    VarBus.Set("试验时间", k * intervalMs / 1000.0);
+                    VarBus.Set("试验时间", TestSession.ElapsedSeconds);
                     VarBus.Set("计时（s）", k * intervalMs / 1000.0);
                 }
                 Thread.Sleep(intervalMs);

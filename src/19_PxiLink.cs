@@ -23,6 +23,32 @@ namespace ProductCtrl
         public const byte TypeDaq = 3;
         public const byte TypeLog = 4;
 
+        // ---- 命令层：三张枚举表取自原工程 typedef ----
+        // 01.TCP Msg.SysTag.ctl   : 0 Product / 1 DevCtrl / 2 TestManage
+        // 01.TCP Msg.CmdType.ctl  : 0 Register … 10 CleanDisk
+        // 01.TCP Msg.Status.ctl   : 0 NULL … 4 AO Correct Finish（原文把 Start 拼成 Statrt）
+        public enum SysTag { Product = 0, DevCtrl = 1, TestManage = 2 }
+        public enum CmdType
+        {
+            Register = 0, QueryDiskCapacity = 1, QueryBoardHealth = 2, CtrlOut = 3, AcqCycle = 4,
+            StartLog = 5, StopLog = 6, AddTag = 7, AICheck = 8, AOCheck = 9, CleanDisk = 10
+        }
+        public enum MsgStatus
+        {
+            Null = 0, AICorrectStatrt = 1, AICorrectFinish = 2, AOCorrectStatrt = 3, AOCorrectFinish = 4
+        }
+
+        // 命令下发：帧内 [2]=CmdType，载荷 = SysTag / CmdType / Status 各一字节。
+        // 注：原工程 03.PackMsg[TCP].vi 还会把 Analog(Dbl[]) / Disperse(TF[]) / SysMath(Dbl[])
+        //     一起 Flatten 进帧，并补 CheckNum1/CheckNum2 两个累加和字节；本机无 PXI，
+        //     无法核对枚举宽度与对齐方式，故这里只保证命令类型/系统标识/状态码的取值正确，
+        //     字节级布局待实机联调时按 PackMsg 逐字段复核。
+        public static bool SendCmd(CmdType cmd, SysTag tag, MsgStatus st, out string msg)
+        {
+            byte[] p = new byte[] { (byte)tag, (byte)cmd, (byte)st };
+            return Send((byte)cmd, p, out msg);
+        }
+
         public static string Host = "192.168.0.201";
         public static int Port = 6001;
         public static bool Simulated = true;

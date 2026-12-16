@@ -132,4 +132,96 @@ namespace ProductCtrl
             v = 0; return false;
         }
     }
+
+    // ============================================================
+    // 试验状态机（对应原工程 RIU 主界面「试验状态」的 Value Change 事件）
+    //
+    // 依据 riu.txt Frame [7] "试验状态": Value Change：
+    //   Frame "True"   : 读 `[设备]试验信息` → 组队列入队 → CmdType=5 (StartLog)
+    //   Frame "False"  : 组队列入队 → CmdType=6 (StopLog)
+    // 试验信息簇的 4 个字段名取自该帧 Bundle By Name 的字符串数组：
+    //   试验名称 / 试验时间 / 操作人员 / 试验说明
+    //
+    // 原工程里「试验时间」是本次试验的计时（界面 00:00:00 起算），
+    // 因此这里由试验状态驱动：开始置零、运行中递增、停止后冻结。
+    // ============================================================
+    public static class TestSession
+    {
+        private static readonly string[] InfoFields = { "试验名称", "试验时间", "操作人员", "试验说明" };
+        private static DateTime startedAt;
+        private static double frozen;
+
+        public static bool Running { get; private set; }
+        // 最近一次读到的试验信息（顺序同上表）
+        public static readonly string[] Info = new string[4];
+
+        public static double ElapsedSeconds
+        {
+            get { return Running ? (DateTime.Now - startedAt).TotalSeconds : frozen; }
+        }
+
+        public static void Toggle() { Set(!Running); }
+
+        public static void Set(bool on)
+        {
+            if (on == Running) return;
+            if (on) { startedAt = DateTime.Now; frozen = 0; }
+            else { frozen = ElapsedSeconds; }
+            Running = on;
+            VarBus.Set("试验状态", on);
+
+            string msg;
+            if (on)
+            {
+                ReadInfo();
+                PxiLink.SendCmd(PxiLink.CmdType.StartLog, PxiLink.SysTag.TestManage, PxiLink.MsgStatus.Null, out msg);
+                App.Log("试验开始 " + InfoLine() + "；下发 StartLog " + msg);
+            }
+            else
+            {
+                PxiLink.SendCmd(PxiLink.CmdType.StopLog, PxiLink.SysTag.TestManage, PxiLink.MsgStatus.Null, out msg);
+                App.Log("试验停止，试验时间 " + TimeSpan.FromSeconds(ElapsedSeconds).ToString(@"hh\:mm\:ss") +
+                    "；下发 StopLog " + msg);
+            }
+        }
+
+        // 读 `[设备]试验信息`：簇{试验名称, 试验时间, 操作人员, 试验说明}，4 个字符串
+        public static void ReadInfo()
+        {
+            for (int i = 0; i < Info.Length; i++) Info[i] = "";
+            try
+            {
+                object v = SharedVars.Read("[设备]试验信息");
+                TestInfoCluster c = v as TestInfoCluster;
+                if (c == null) return;
+                Info[0] = c.试验名称;
+                Info[1] = c.试验时间;
+                Info[2] = c.操作人员;
+                Info[3] = c.试验说明;
+            }
+            catch (Exception ex) { App.Log("读取试验信息失败: " + ex.Message); }
+        }
+
+        private static string InfoLine()
+        {
+            string s = "";
+            for (int i = 0; i < Info.Length; i++)
+            {
+                if (string.IsNullOrEmpty(Info[i])) continue;
+                if (s.Length > 0) s += " ";
+                s += InfoFields[i] + "=" + Info[i];
+            }
+            return s.Length == 0 ? "（试验信息为空）" : s;
+        }
+    }
+
+    // `[设备]试验信息` 的 .NET 侧类型：字段顺序 = 原工程 typedef 的簇元素顺序，
+    // NetworkVariableReader<T> 按字段顺序映射 LabVIEW 簇。
+    public sealed class TestInfoCluster
+    {
+        public string 试验名称;
+        public string 试验时间;
+        public string 操作人员;
+        public string 试验说明;
+    }
 }
