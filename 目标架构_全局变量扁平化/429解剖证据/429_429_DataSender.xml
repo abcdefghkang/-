@@ -1,0 +1,501 @@
+<VI _name="429 DataSender.vi" description="">
+  <Control _name="∑¢ÀÕ" type="int32" uid="1672" uid_parent="root" value="4" outputs="value:" />
+  <Constant _name="¡– ◊◊÷∑˚¥Æ[]" type="array{string}" uid="4352" uid_parent="root" value="[±êºÅ,ÐÅºÅÃû³Æ,SSD ,²ÎÊýÖµ,µ¥Î»,SSM]" />
+  <Indicator _name="∑¢ÀÕ¡–±Ì" type="array{uint32.RxBuf out}" uid="53" uid_parent="root" value="[1611243848,2147426377,1610981472,1610981520,1610981521,1610981522,368787,1610981524,1610981560,1610981561,1610981562,1610981563,1610981564,1610981565,1610981566,1610981567,1791246560,1707491552,1713766624,1610891488,1751400672,1713774816,1713766624,1711669472,1682317536]" conIdx="14" connection="recommended" inputs="value:683.value" />
+  <Node _name="Diagram Disable Structure" uid="4555" uid_parent="root">
+    <Diagram selector=" Disabled " uid="4563" uid_parent="4555">
+      <Tunnel _id="Out1" uid="4625" uid_parent="4563" inputs="value:2023.value" />
+      <Constant type="string" uid="1226" uid_parent="4563" value="" outputs="value:1226.value" />
+      <Constant type="array{string}" uid="1851" uid_parent="4563" value="[]" outputs="value:1851.value" />
+      <Constant _name="∑÷∏Ù∑˚(Tab)" type="string" uid="1972" uid_parent="4563" value="\0A" outputs="value:1972.value" />
+      <Constant type="string" uid="197" uid_parent="4563" value="%S" outputs="value:197.value" />
+      <Constant _name="±∏∑›" type="array{cluster{int32.±Í∫≈,string.–≈∫≈√˚≥∆,int32.Àı∑≈±»,string.µ•Œª}}" uid="6442" uid_parent="4563" value="[[72,APU×ªËÙAPUN,10,%],[73,APUÅÅÆøÎÂ¶ÈAPUEgt,10,¡æ],[74,APU½øÆøÎÂ¶ÈAPUT2,10,¡æ],[75,APU½øÆøÑ¹Á¦APUP2,10,kPa],[76,APUCµçÔ´APUPwrV1,10,V],[77,APUCµç»úÇý¶¯Ä£¿éAPUPwrV2,10,V],[78,APUÆð¶¯µç»úµçÑ¹APUSmtPwrV,10,V],[79,APUÆð¶¯µç»úµçÁ÷APUSmtPwrCr,10,A],[80,½øÆø·çÃÅÎ»ÖÃÐèÇóInltPsReq,10,%],[81,½øÆø·çÃÅÎ»ÖÃInltPs,10,%],[82,APUÒýÆø³ö¿ÚÑ¹Á¦APUBldP,10,kPa],[83,APUÒýÆøµ÷½Ú·§ÐèÇó½Ç¶ÈAPUBldVPsReq,10,%],[84,APUÒýÆøµ÷½Ú·§½Ç¶ÈAPUBldVPs,10,%],[85,APUÈ¼ÓÍ½ø¿ÚÑ¹Á¦APUfuelP,10,kPa],[86,APU»¬ÓÍÑ¹Á¦APUOilP,10,kPa],[87,APU»¬ÓÍÎÂ¶ÈAPUOilT,10,¡æ],[88,APU³ÝÂÖÏä»¬ÓÍÎÂ¶ÈAPUGxOilT,10,¡æ],[89,APUÈÈµçÅ¼Àä¶Ë²¹³¥ÎÂ¶ÈAPUEgtCd,10,¡æ],[90,APUÕñ¶¯APUG,10,g],[91,APUÕñ¶¯APUNReq,10,%],[92,APUÈ¼ÓÍÁ÷Á¿ÐèÇóAPUFuelReq,10,kg/h],[93,APUµç¶¯È¼ÓÍ±Ã×ªËÙÐèÇóAPUFpNReq,1,r/min],[94,APUµç¶¯È¼ÓÍ±Ã×ªËÙAPUFpN,1,r/min],[95,EGTÏÞÖÆÖµAPUEGTLmt,1,¡æ],[96,APUÔË×ªÊ±¼äAPURunTm,1,h],[97,APUÆð¶¯´ÎÊýAPUCyN,1,´Î],[144,APU×´Ì¬×Ö1APUSTWD1-½øÆøÃÅÎ´±ê¶¨,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-ÒýÆøµ÷½Ú·§Î´±ê¶¨,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-½øÆøÃÅÎ»ÖÃ³¬·¶Î§,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-»¬ÓÍÑ¹Á¦µÍ,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-»¬ÓÍÎÂ¶È¸ß,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-³ÝÂÖÏä»¬ÓÍÓÍÁ¿µÍ,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-³ÝÂÖÏä»¬ÓÍÓÍÁ¿¸ß,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-»¬ÓÍÓÍÂË¶ÂÈû,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-»ØÓÍÓÍÂË¶ÂÈû,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-³ÝÂÖÏäÕñ¶¯¹ý´ó,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-APUÈ¼ÓÍÑ¹Á¦¹ýµÍ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-ÉÏµç×Ô¼ìÖÐ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-´ý»ú,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-ÀäÔË×ª,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-¼ÙÆð¶¯,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-Æð¶¯,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-ÎÈÌ¬,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-Í£³µ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-½øÆøÃÅ´ò¿ª,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-½øÆøÃÅ¹Ø±Õ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-½øÆøÃÅ×÷¶¯ÖÐ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-0-µØÃæ|1-¿ÕÖÐ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-ÒýÆøµ÷½Ú·§-0¹Ø±Õ|1´ò¿ª,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-½øÆøÃÅÎ¬»¤ÖÐ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-È¼ÓÍ±Ãµç»úÎ¬»¤ÖÐ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-ÒýÆøµ÷½Ú·§Î¬»¤ÖÐ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-Î¬»¤ÖÐ,1,-],[146,·É»ú²Ù×÷ÃüÁî×Ö1APUCMD-ÒýÆøµ÷½Ú·§-0¹Ø±Õ|1´ò¿ª,1,-],[146,·É»ú²Ù×÷ÃüÁî×Ö1APUCMD-½ô¼±Í£³µ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-Æð¶¯ÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-Í£³µÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-½ô¼±Í£³µÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-ÀäÔË×ªµµÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-¼ÙÆð¶¯µµÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-Æð¶¯µµÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-»¬ÓÍÂË¶ÂÈûÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-»ØÓÍÂË¶ÂÈûÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-È¼ÓÍÂË¶ÂÈûÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-Êý¾Ý¼ÇÂ¼×°ÖÃ×Ô¼ì¹ÊÕÏÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-·çÃÅ¹ýÁ÷Ö¸Ê¾ÐÅºÅ,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-µã»ð×°ÖÃ¹©µç,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-Ö÷È¼ÓÍµç´Å·§¹©µç,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-Æð¶¯È¼ÓÍµç´Å·§¹©µç,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-Æð¶¯È¼ÓÍÅÅÐ¹·§¹©µç,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-³ýÓÍµç´Å·§¹©µç,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-·À´­·§¹©µç,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-Æð¶¯µç»ú¿ØÖÆµçÔ´,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-Æð¶¯µç»ú½Ó´¥Æ÷¿ØÖÆ,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-Êý¾Ý¼ÇÂ¼×°ÖÃµçÔ´,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-APUÉÏµçÖ¸Ê¾,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-APU¹ÊÕÏÖ¸Ê¾,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-APUÆð¶¯Ö¸Ê¾,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-APU¿É¼ÓÔØÖ¸Ê¾,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-·çÃÅ´ò¿ªÖ¸Áî,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-·çÃÅ¹Ø±ÕÖ¸Áî,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ã¿ØÖÆÊ§Ð§,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú»ô¶ûA¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú»ô¶ûB¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú»ô¶ûC¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú¶Â×ª,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú¿ØÖÆÃüÁî³ö´í,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú×ªËÙÆ«²î¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-Ô¤Áô,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ã»ô¶û´«¸ÐÆ÷·´À¡¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-µç»ú¿ØÖÆ¹©µçµçÔ´¹ÊÕÏ ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú¹ýÁ÷¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ã¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-µç»úÍ¨Ñ¶Ö¸ÁîÁîÊ§Áª,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-Æð¶¯µç»ú¹©µçµçÔ´¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-Æð¶¯µç»ú¹©µçµçÔ´¹ýÁ÷¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§¿ØÖÆ¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§µç»ú¶Â×ª,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§µç»ú¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§µç»ú¿ØÖÆÃüÁî³ö´í,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§Î»ÖÃ´«¸ÐÆ÷¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§Ðý±ä´«¸ÐÆ÷¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§Î»ÖÃÆ«²î¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§¹éÁã¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Úµç»ú¹ýÁ÷¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§²»ÄÜ´ò¿ª,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§²»ÄÜ¹Ø±Õ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-Êý¾Ý¼ÇÂ¼×°ÖÃÊý¾Ý²»Æ¥Åä¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-Êý¾Ý¼ÇÂ¼×°ÖÃ¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-È¼ÓÍ½ø¿ÚÑ¹Á¦´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-»¬ÓÍÑ¹Á¦´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-ÓÍÎÂ¶È´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-³ÝÂÖÏä»¬ÓÍÎÂ¶È´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-»¬ÓÍÎ»´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-Õñ¶¯´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-½øÆøÎÂ¶È´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-½øÆøÑ¹Á¦´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-×ªËÙ´«¸ÐÆ÷1¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-×ªËÙ´«¸ÐÆ÷2¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-ÅÅÆøÎÂ¶È1²É¼¯¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-ÅÅÆøÎÂ¶È2²É¼¯¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-ÈÈµçÅ¼Àä¶Ë²¹³¥ÎÂ¶È²É¼¯¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-ÒýÆøÑ¹Á¦²É¼¯¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-Ë«Óà¶È×ªËÙ´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-Ë«Óà¶ÈÅÅÆøÎÂ¶È´«¸ÐÆ÷¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-»¬ÓÍÑ¹Á¦´«¸ÐÆ÷¼¤Àø¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-½øÆøÑ¹Á¦´«¸ÐÆ÷¼¤Àø¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-ÒýÆø³ö¿ÚÑ¹Á¦´«¸ÐÆ÷¼¤Àø¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-È¼ÓÍÑ¹Á¦´«¸ÐÆ÷¼¤Àø¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-ÒýÆøµ÷½Ú·§Î»ÖÃRVDT¼¤Àø¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-ÒýÆøµ÷½Ú·§Ðý±ä¼¤Àø¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-È¼ÓÍ±Ã/ÒýÆøµ÷½Ú·§¿ØÖÆÄ£¿éÊ§Áª,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-È¼ÓÍ±Ã»ô¶û´«¸ÐÆ÷¼¤Àø¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-APUCÑÏÖØ¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-APUCÒ»°ã¹ÊÕÏ,1,-],[188,APUCÄÚ²¿¹ÊÕÏ×Ö2APUCINTFLD2-Ó²¼þ³¬×ªÄ£¿é×ªËÙ1¹ÊÕÏ,1,-],[188,APUCÄÚ²¿¹ÊÕÏ×Ö2APUCINTFLD2-Ó²¼þ³¬×ªÄ£¿é×ªËÙ2¹ÊÕÏ,1,-],[188,APUCÄÚ²¿¹ÊÕÏ×Ö2APUCINTFLD2-Ó²¼þ³¬×ªÄ£¿é¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-½øÆøÃÅÎ»ÖÃ·´À¡¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-APUÄ£Ê½Ñ¡Ôñ¿ª¹ØÉèÖÃ¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Æð¶¯µç»úµçÑ¹²É¼¯¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Æð¶¯µç»úµçÁ÷²É¼¯¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-¹©µçÇ·Ñ¹µçÔ´¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-ARINC429-AÍ¨Ñ¶¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-ARINC429-BÍ¨Ñ¶¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-ARINC429Í¨Ñ¶¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-µã»ð×°ÖÃ¹©µç¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Ö÷È¼ÓÍµç´Å·§¹©µç¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Æð¶¯È¼ÓÍµç´Å·§¹©µç¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Æð¶¯È¼ÓÍÅÅÐ¹·§¹©µç¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-³ýÓÍµç´Å·§¹©µç¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-·À´­·§¹©µç¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Æð¶¯µç»ú¿ØÖÆµçÔ´¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Æð¶¯µç»ú½Ó´¥Æ÷¿ØÖÆ¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Êý¾Ý¼ÇÂ¼×°ÖÃµçÔ´¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-APUÉÏµçÖ¸Ê¾¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-APU¹ÊÕÏÖ¸Ê¾¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-APUÆð¶¯Ö¸Ê¾¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-APU¿É¼ÓÔØÖ¸Ê¾¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-·çÃÅ´ò¿ªÖ¸Áî¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-·çÃÅ¹Ø±ÕÖ¸Áî¹ÊÕÏ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-½øÆøÃÅÎÞ·¨´ò¿ª,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-½øÆøÃÅÎÞ·¨¹Ø±Õ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-½øÆøÃÅ±ê¶¨Ê§°Ü,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-·çÃÅÇý¶¯»ú¹¹¹ýÁ÷¹ÊÕÏ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-µØÃæAPU±£»¤ÐÔÍ£³µ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-¿ØÖÆAPU±£»¤ÐÔÍ£³µ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APU³¬ÎÂ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APU³¬×ª,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APU×ªËÙµÍ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APU¼ÓËÙÊ§°Ü,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APUµã»ðÊ§°Ü,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APUÆð¶¯¹ÊÕÏ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APUÍ£³µ¹ÊÕÏ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APU¹Ø¼ü¹ÊÕÏ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APU½µ¼¶¹ÊÕÏ,1,-],[224,APUCÈí¼þ°æ±¾ºÅAPUCSwV,1,-],[225,APUCÐòÁÐºÅAPUCSN,1,-],[226,APUÊý¾Ý¼ÇÂ¼×°ÖÃÐòÁÐºÅAPUDMMSN,1,-],[227,APUÐòÁÐºÅAPUSN,1,-]]" />
+      <Constant type="array{cluster{int32.±Í∫≈,string.–≈∫≈√˚≥∆,int32.Àı∑≈±»,string.µ•Œª}}" uid="4068" uid_parent="4563" value="[[72,APU×ªËÙAPUN,10,%],[73,APUÅÅÆøÎÂ¶ÈAPUEgt,10,¡æ],[74,APU½øÆøÎÂ¶ÈAPUT2,10,¡æ],[75,APU½øÆøÑ¹Á¦APUP2,10,kPa],[76,APUCµçÔ´APUPwrV1,10,V],[77,APUCµç»úÇý¶¯Ä£¿éAPUPwrV2,10,V],[78,APUÆð¶¯µç»úµçÑ¹APUSmtPwrV,10,V],[79,APUÆð¶¯µç»úµçÁ÷APUSmtPwrCr,10,A],[80,½øÆø·çÃÅÎ»ÖÃÐèÇóInltPsReq,10,%],[81,½øÆø·çÃÅÎ»ÖÃInltPs,10,%],[82,APUÒýÆø³ö¿ÚÑ¹Á¦APUBldP,10,kPa],[83,APUÒýÆøµ÷½Ú·§ÐèÇó½Ç¶ÈAPUBldVPsReq,10,%],[84,APUÒýÆøµ÷½Ú·§½Ç¶ÈAPUBldVPs,10,%],[85,APUÈ¼ÓÍ½ø¿ÚÑ¹Á¦APUfuelP,10,kPa],[86,APU»¬ÓÍÑ¹Á¦APUOilP,10,kPa],[87,APU»¬ÓÍÎÂ¶ÈAPUOilT,10,¡æ],[88,APU³ÝÂÖÏä»¬ÓÍÎÂ¶ÈAPUGxOilT,10,¡æ],[89,APUÈÈµçÅ¼Àä¶Ë²¹³¥ÎÂ¶ÈAPUEgtCd,10,¡æ],[90,APUÕñ¶¯APUG,10,g],[91,APUÕñ¶¯APUNReq,10,%],[92,APUÈ¼ÓÍÁ÷Á¿ÐèÇóAPUFuelReq,10,kg/h],[93,APUµç¶¯È¼ÓÍ±Ã×ªËÙÐèÇóAPUFpNReq,1,r/min],[94,APUµç¶¯È¼ÓÍ±Ã×ªËÙAPUFpN,1,r/min],[95,EGTÏÞÖÆÖµAPUEGTLmt,1,¡æ],[96,APUÔË×ªÊ±¼äAPURunTm,1,h],[97,APUÆð¶¯´ÎÊýAPUCyN,1,´Î],[144,APU×´Ì¬×Ö1APUSTWD1-½øÆøÃÅÎ´±ê¶¨,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-ÒýÆøµ÷½Ú·§Î´±ê¶¨,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-½øÆøÃÅÎ»ÖÃ³¬·¶Î§,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-»¬ÓÍÑ¹Á¦µÍ,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-»¬ÓÍÎÂ¶È¸ß,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-³ÝÂÖÏä»¬ÓÍÓÍÁ¿µÍ,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-³ÝÂÖÏä»¬ÓÍÓÍÁ¿¸ß,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-»¬ÓÍÓÍÂË¶ÂÈû,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-»ØÓÍÓÍÂË¶ÂÈû,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-³ÝÂÖÏäÕñ¶¯¹ý´ó,1,-],[144,APU×´Ì¬×Ö1APUSTWD1-APUÈ¼ÓÍÑ¹Á¦¹ýµÍ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-ÉÏµç×Ô¼ìÖÐ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-´ý»ú,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-ÀäÔË×ª,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-¼ÙÆð¶¯,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-Æð¶¯,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-ÎÈÌ¬,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-Í£³µ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-½øÆøÃÅ´ò¿ª,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-½øÆøÃÅ¹Ø±Õ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-½øÆøÃÅ×÷¶¯ÖÐ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-0-µØÃæ|1-¿ÕÖÐ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-ÒýÆøµ÷½Ú·§-0¹Ø±Õ|1´ò¿ª,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-½øÆøÃÅÎ¬»¤ÖÐ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-È¼ÓÍ±Ãµç»úÎ¬»¤ÖÐ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-ÒýÆøµ÷½Ú·§Î¬»¤ÖÐ,1,-],[145,APU×´Ì¬×Ö2APUSTWD2-Î¬»¤ÖÐ,1,-],[146,·É»ú²Ù×÷ÃüÁî×Ö1APUCMD-ÒýÆøµ÷½Ú·§-0¹Ø±Õ|1´ò¿ª,1,-],[146,·É»ú²Ù×÷ÃüÁî×Ö1APUCMD-½ô¼±Í£³µ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-Æð¶¯ÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-Í£³µÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-½ô¼±Í£³µÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-ÀäÔË×ªµµÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-¼ÙÆð¶¯µµÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-Æð¶¯µµÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-»¬ÓÍÂË¶ÂÈûÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-»ØÓÍÂË¶ÂÈûÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-È¼ÓÍÂË¶ÂÈûÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-Êý¾Ý¼ÇÂ¼×°ÖÃ×Ô¼ì¹ÊÕÏÐÅºÅ,1,-],[147,APUCÊäÈëÀëÉ¢×Ö1APUCDISCIN1-·çÃÅ¹ýÁ÷Ö¸Ê¾ÐÅºÅ,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-µã»ð×°ÖÃ¹©µç,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-Ö÷È¼ÓÍµç´Å·§¹©µç,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-Æð¶¯È¼ÓÍµç´Å·§¹©µç,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-Æð¶¯È¼ÓÍÅÅÐ¹·§¹©µç,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-³ýÓÍµç´Å·§¹©µç,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-·À´­·§¹©µç,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-Æð¶¯µç»ú¿ØÖÆµçÔ´,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-Æð¶¯µç»ú½Ó´¥Æ÷¿ØÖÆ,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-Êý¾Ý¼ÇÂ¼×°ÖÃµçÔ´,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-APUÉÏµçÖ¸Ê¾,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-APU¹ÊÕÏÖ¸Ê¾,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-APUÆð¶¯Ö¸Ê¾,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-APU¿É¼ÓÔØÖ¸Ê¾,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-·çÃÅ´ò¿ªÖ¸Áî,1,-],[148,APUCÊä³öÀëÉ¢×Ö1APUCDISCOUT-·çÃÅ¹Ø±ÕÖ¸Áî,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ã¿ØÖÆÊ§Ð§,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú»ô¶ûA¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú»ô¶ûB¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú»ô¶ûC¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú¶Â×ª,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú¿ØÖÆÃüÁî³ö´í,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú×ªËÙÆ«²î¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-Ô¤Áô,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ã»ô¶û´«¸ÐÆ÷·´À¡¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-µç»ú¿ØÖÆ¹©µçµçÔ´¹ÊÕÏ ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ãµç»ú¹ýÁ÷¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-È¼ÓÍ±Ã¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-µç»úÍ¨Ñ¶Ö¸ÁîÁîÊ§Áª,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-Æð¶¯µç»ú¹©µçµçÔ´¹ÊÕÏ,1,-],[184,APU¸½¼þ¹ÊÕÏ×Ö1APUPTFLD1-Æð¶¯µç»ú¹©µçµçÔ´¹ýÁ÷¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§¿ØÖÆ¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§µç»ú¶Â×ª,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§µç»ú¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§µç»ú¿ØÖÆÃüÁî³ö´í,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§Î»ÖÃ´«¸ÐÆ÷¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§Ðý±ä´«¸ÐÆ÷¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§Î»ÖÃÆ«²î¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§¹éÁã¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Úµç»ú¹ýÁ÷¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§²»ÄÜ´ò¿ª,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-ÒýÆøµ÷½Ú·§²»ÄÜ¹Ø±Õ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-Êý¾Ý¼ÇÂ¼×°ÖÃÊý¾Ý²»Æ¥Åä¹ÊÕÏ,1,-],[185,APU¸½¼þ¹ÊÕÏ×Ö2APUPTFLD2-Êý¾Ý¼ÇÂ¼×°ÖÃ¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-È¼ÓÍ½ø¿ÚÑ¹Á¦´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-»¬ÓÍÑ¹Á¦´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-ÓÍÎÂ¶È´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-³ÝÂÖÏä»¬ÓÍÎÂ¶È´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-»¬ÓÍÎ»´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-Õñ¶¯´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-½øÆøÎÂ¶È´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-½øÆøÑ¹Á¦´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-×ªËÙ´«¸ÐÆ÷1¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-×ªËÙ´«¸ÐÆ÷2¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-ÅÅÆøÎÂ¶È1²É¼¯¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-ÅÅÆøÎÂ¶È2²É¼¯¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-ÈÈµçÅ¼Àä¶Ë²¹³¥ÎÂ¶È²É¼¯¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-ÒýÆøÑ¹Á¦²É¼¯¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-Ë«Óà¶È×ªËÙ´«¸ÐÆ÷¹ÊÕÏ,1,-],[186,APU¸½¼þ¹ÊÕÏ×Ö3APUPTFLD3-Ë«Óà¶ÈÅÅÆøÎÂ¶È´«¸ÐÆ÷¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-»¬ÓÍÑ¹Á¦´«¸ÐÆ÷¼¤Àø¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-½øÆøÑ¹Á¦´«¸ÐÆ÷¼¤Àø¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-ÒýÆø³ö¿ÚÑ¹Á¦´«¸ÐÆ÷¼¤Àø¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-È¼ÓÍÑ¹Á¦´«¸ÐÆ÷¼¤Àø¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-ÒýÆøµ÷½Ú·§Î»ÖÃRVDT¼¤Àø¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-ÒýÆøµ÷½Ú·§Ðý±ä¼¤Àø¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-È¼ÓÍ±Ã/ÒýÆøµ÷½Ú·§¿ØÖÆÄ£¿éÊ§Áª,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-È¼ÓÍ±Ã»ô¶û´«¸ÐÆ÷¼¤Àø¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-APUCÑÏÖØ¹ÊÕÏ,1,-],[187,APUCÄÚ²¿¹ÊÕÏ×Ö1APUCINTFLD1-APUCÒ»°ã¹ÊÕÏ,1,-],[188,APUCÄÚ²¿¹ÊÕÏ×Ö2APUCINTFLD2-Ó²¼þ³¬×ªÄ£¿é×ªËÙ1¹ÊÕÏ,1,-],[188,APUCÄÚ²¿¹ÊÕÏ×Ö2APUCINTFLD2-Ó²¼þ³¬×ªÄ£¿é×ªËÙ2¹ÊÕÏ,1,-],[188,APUCÄÚ²¿¹ÊÕÏ×Ö2APUCINTFLD2-Ó²¼þ³¬×ªÄ£¿é¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-½øÆøÃÅÎ»ÖÃ·´À¡¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-APUÄ£Ê½Ñ¡Ôñ¿ª¹ØÉèÖÃ¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Æð¶¯µç»úµçÑ¹²É¼¯¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Æð¶¯µç»úµçÁ÷²É¼¯¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-¹©µçÇ·Ñ¹µçÔ´¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-ARINC429-AÍ¨Ñ¶¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-ARINC429-BÍ¨Ñ¶¹ÊÕÏ,1,-],[189,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-ARINC429Í¨Ñ¶¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-µã»ð×°ÖÃ¹©µç¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Ö÷È¼ÓÍµç´Å·§¹©µç¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Æð¶¯È¼ÓÍµç´Å·§¹©µç¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Æð¶¯È¼ÓÍÅÅÐ¹·§¹©µç¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-³ýÓÍµç´Å·§¹©µç¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-·À´­·§¹©µç¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Æð¶¯µç»ú¿ØÖÆµçÔ´¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Æð¶¯µç»ú½Ó´¥Æ÷¿ØÖÆ¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-Êý¾Ý¼ÇÂ¼×°ÖÃµçÔ´¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-APUÉÏµçÖ¸Ê¾¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-APU¹ÊÕÏÖ¸Ê¾¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-APUÆð¶¯Ö¸Ê¾¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-APU¿É¼ÓÔØÖ¸Ê¾¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-·çÃÅ´ò¿ªÖ¸Áî¹ÊÕÏ,1,-],[190,APUCÊäÈë¹ÊÕÏ×ÖAPUCINFLD-·çÃÅ¹Ø±ÕÖ¸Áî¹ÊÕÏ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-½øÆøÃÅÎÞ·¨´ò¿ª,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-½øÆøÃÅÎÞ·¨¹Ø±Õ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-½øÆøÃÅ±ê¶¨Ê§°Ü,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-·çÃÅÇý¶¯»ú¹¹¹ýÁ÷¹ÊÕÏ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-µØÃæAPU±£»¤ÐÔÍ£³µ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-¿ØÖÆAPU±£»¤ÐÔÍ£³µ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APU³¬ÎÂ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APU³¬×ª,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APU×ªËÙµÍ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APU¼ÓËÙÊ§°Ü,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APUµã»ðÊ§°Ü,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APUÆð¶¯¹ÊÕÏ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APUÍ£³µ¹ÊÕÏ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APU¹Ø¼ü¹ÊÕÏ,1,-],[191,APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD-APU½µ¼¶¹ÊÕÏ,1,-],[224,APUCÈí¼þ°æ±¾ºÅAPUCSwV,1,-],[225,APUCÐòÁÐºÅAPUCSN,1,-],[226,APUÊý¾Ý¼ÇÂ¼×°ÖÃÐòÁÐºÅAPUDMMSN,1,-],[227,APUÐòÁÐºÅAPUSN,1,-]]" />
+      <Node _name="Spreadsheet String To Array" uid="1155" uid_parent="4563" inputs="delimiter (Tab):1972.value,array type (2D Dbl):1851.value,spreadsheet string:1226.value,format string:197.value" outputs="array:1155.array" />
+      <Structure _name="For Loop" uid="1929" uid_parent="4563" count="1929.value" maxin="" maxout="">
+        <Constant type="cluster{int32.±Í∫≈,string.–≈∫≈√˚≥∆,int32.Àı∑≈±»,string.µ•Œª}" uid="1328" uid_parent="1929" value="[191,,1,-]" outputs="value:1328.value" />
+        <Constant _name="◊÷∑˚¥Æ" type="string" uid="557" uid_parent="1929" value="APU¼°·É¸½¹ÊÕÏ×ÖAPUAPFLD" outputs="value:557.value" />
+        <Constant _name="◊÷∑˚¥Æ" type="string" uid="2376" uid_parent="1929" value="-" outputs="value:2376.value" />
+        <Node _name="Bundle By Name" uid="1577" uid_parent="1929" fields="–≈∫≈√˚≥∆" inputs="input cluster:1328.value,–≈∫≈√˚≥∆:251.concatenated string" outputs="output cluster:1577.output cluster" />
+        <Node _name="Concatenate Strings" uid="251" uid_parent="1929" inputs="string:557.value,string:2376.value,string:6248.value" outputs="concatenated string:251.concatenated string" />
+        <Tunnel _id="In1" uid="6248" uid_parent="1929" mode="index" inputs="value:1155.array" outputs="value:6248.value" />
+        <Tunnel _id="Out1" uid="2023" uid_parent="1929" mode="index" outputs="value:2023.value" inputs="value:1577.output cluster" />
+      </Structure>
+    </Diagram>
+    <Diagram selector=" Enabled " uid="4569" uid_parent="4555">
+      <Tunnel _id="Out1" uid="4626" uid_parent="4569" />
+    </Diagram>
+    <Tunnel _id="Out1" uid="4627" uid_parent="4555" />
+  </Node>
+  <Node _name="Diagram Disable Structure" uid="114" uid_parent="root">
+    <Diagram selector=" Disabled " uid="203" uid_parent="114">
+      <Tunnel _id="Out1" uid="613" uid_parent="203" inputs="value:6407.value" />
+      <Constant _name="¡– ◊◊÷∑˚¥Æ[]" type="array.2{string}" uid="4173" uid_parent="203" value="[[60,»·¿ØÒýÆøÐèÇó,ARINC429A,50,kg/h,Õý³£,,,,,,],[63,¸ñÁÖÍþÖÎÊ±¼ä,ARINC429A,50,-,Õý³£,,,,,,],[64,·É»ú×´Ì¬ÓëAPUC¹ÊÕÏ×Ö,ARINC429A,50,-,Õý³£,60,»·¿ØÒýÆøÐèÇó,ARINC429A,50,kg/h,Õý³£],[67,±¸·Ý5APUSP5-ÈÕÆÚ,ARINC429A,50,-,Õý³£,63,¸ñÁÖÍþÖÎÊ±¼ä,ARINC429A,50,-,Õý³£],[70,·É»ú²Ù×÷ÃüÁî×Ö1APUCMD,ARINC429A,50,-,Õý³£,60,,,,,],[71,,,,,,,,,,,]]" outputs="value:4173.value" />
+      <Constant type="array{cluster{int32.±Í∫≈,string.–≈∫≈√˚≥∆,int16.Àı∑≈±»,string.µ•Œª}}" uid="1621" uid_parent="203" value="[[48,»·¿ØÒýÆøÐèÇó,1,kg/h],[51,¸ñÁÖÍþÖÎÊ±¼ä,1,-],[52,·É»ú×´Ì¬ÓëAPUC¹ÊÕÏ×Ö,1,-],[55,±¸·Ý5APUSP5-ÈÕÆÚ,1,-],[56,·É»ú²Ù×÷ÃüÁî×Ö1APUCMD,1,-],[57,´óÆø×ÜÎÂ,10,¡æ],[58,ÆøÑ¹¸ß¶È,1,m],[59,ÂíºÕÊý,1000,-],[60,Ð£×¼¿ÕËÙ,10,-]]" outputs="value:1621.value" />
+      <Structure _name="For Loop" uid="6236" uid_parent="203" count="" maxin="" maxout="">
+        <Constant _name="ƒ¨»œ(0 U32)" type="uint8" uid="3895" uid_parent="6236" value="0" outputs="value:3895.value" />
+        <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="2469" uid_parent="6236" value="2" outputs="value:2469.value" />
+        <Constant _name="–£—ÈŒª" type="uint32" uid="293" uid_parent="6236" value="0" outputs="value:293.value" />
+        <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="818" uid_parent="6236" value="5" outputs="value:818.value" />
+        <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="1204" uid_parent="6236" value="0" outputs="value:1204.value" />
+        <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="799" uid_parent="6236" value="3" outputs="value:799.value" />
+        <Call uid="3894" uid_parent="6236" target="429 GenNumber.vi" inputs=" ˝æ›±Í«©∫≈:6675.?parmout,SSD:587.value,11-29:394.value,SSM:977.value,∆Ê–£—ÈŒª:293.value" outputs="Data£®U32£©:3894.Data£®U32£©" />
+        <Node _name="?primResID 1186" uid="6675" uid_parent="6236" inputs="?parm2:3895.value,?parm4:4304.element2" outputs="?parmout:6675.?parmout" />
+        <Structure _name="Case Structure" uid="4062" uid_parent="6236" selectin="6675.?parmout">
+          <Tunnel _id="In1" uid="1049" uid_parent="4062" inputs="value:4304.element" />
+          <Tunnel _id="In2" uid="2731" uid_parent="4062" inputs="value:2196.value" />
+          <CaseFrame selector="0\2C Default" uid="4214" uid_parent="4062" selectout="">
+            <Tunnel _id="Out1" uid="384" uid_parent="4214" inputs="value:1169.value" />
+            <Tunnel _id="In1" uid="1042" uid_parent="4214" />
+            <Tunnel _id="In2" uid="58" uid_parent="4214" />
+            <Tunnel _id="Out2" uid="1115" uid_parent="4214" inputs="value:1286.value" />
+            <Constant _name="11-13" type="array{bool}" uid="1169" uid_parent="4214" value="[false,false,false]" outputs="value:1169.value" />
+            <Constant _name="»∑∂®£ø" type="bool" uid="1286" uid_parent="4214" value="false" outputs="value:1286.value" />
+          </CaseFrame>
+          <CaseFrame selector="48" uid="4220" uid_parent="4062" selectout="">
+            <Tunnel _id="Out1" uid="389" uid_parent="4220" inputs="value:424.output array" />
+            <Tunnel _id="In1" uid="1046" uid_parent="4220" outputs="value:1046.value" />
+            <Tunnel _id="In2" uid="2723" uid_parent="4220" outputs="value:2723.value" />
+            <Tunnel _id="Out2" uid="1120" uid_parent="4220" inputs="value:1243.value" />
+            <Constant _name="11-13" type="array{bool}" uid="412" uid_parent="4220" value="[false,false,false]" outputs="value:412.value" />
+            <Constant _name="ƒ¨»œ(0 I32)" type="int16" uid="1066" uid_parent="4220" value="0" outputs="value:1066.value" />
+            <Constant _name="»∑∂®£ø" type="bool" uid="1243" uid_parent="4220" value="true" outputs="value:1243.value" />
+            <Node _name="Decimal String To Number" uid="666" uid_parent="4220" outputs="number:666.number" inputs="?parm2:1066.value,string:1046.value" />
+            <Node _name="Multiply" uid="340" uid_parent="4220" outputs="x*y:340.x*y" inputs="y:2723.value,x:666.number" />
+            <Node _name="?primResID 1814" uid="14" uid_parent="4220" outputs="?parmout:14.?parmout" inputs="?parm1:90.?parm1" />
+            <Node _name="Split Number" uid="90" uid_parent="4220" inputs="x:340.x*y" outputs="?parm1:90.?parm1,?parm2:90.?parm2" />
+            <Node _name="?primResID 1814" uid="105" uid_parent="4220" outputs="?parmout:105.?parmout" inputs="?parm1:90.?parm2" />
+            <Node _name="Insert Into Array" uid="424" uid_parent="4220" outputs="output array:424.output array" inputs="array:412.value,index (col):105.?parmout,new element/subarray:14.?parmout" />
+            <FreeLabel comment="ÐÅºÅ·¶Î§\090¡«5000" uid="326" uid_parent="4220" />
+          </CaseFrame>
+          <CaseFrame selector="57" uid="1907" uid_parent="4062" selectout="">
+            <Tunnel _id="Out1" uid="1914" uid_parent="1907" inputs="value:2009.output array" />
+            <Tunnel _id="In1" uid="1917" uid_parent="1907" outputs="value:1917.value" />
+            <Tunnel _id="In2" uid="1920" uid_parent="1907" outputs="value:1920.value" />
+            <Tunnel _id="Out2" uid="1923" uid_parent="1907" inputs="value:2039.value" />
+            <Constant _name="11-13" type="array{bool}" uid="2065" uid_parent="1907" value="[false,false,false]" outputs="value:2065.value" />
+            <Constant _name="ƒ¨»œ(0 I32)" type="int16" uid="2052" uid_parent="1907" value="0" outputs="value:2052.value" />
+            <Constant _name="»∑∂®£ø" type="bool" uid="2039" uid_parent="1907" value="true" outputs="value:2039.value" />
+            <Node _name="Decimal String To Number" uid="1931" uid_parent="1907" outputs="number:1931.number" inputs="?parm2:2052.value,string:1917.value" />
+            <Node _name="Multiply" uid="1948" uid_parent="1907" outputs="x*y:1948.x*y" inputs="y:1920.value,x:1931.number" />
+            <Node _name="?primResID 1814" uid="1959" uid_parent="1907" outputs="?parmout:1959.?parmout" inputs="?parm1:1967.?parm1" />
+            <Node _name="Split Number" uid="1967" uid_parent="1907" inputs="x:1948.x*y" outputs="?parm1:1967.?parm1,?parm2:1967.?parm2" />
+            <Node _name="?primResID 1814" uid="1980" uid_parent="1907" outputs="?parmout:1980.?parmout" inputs="?parm1:1967.?parm2" />
+            <Node _name="Insert Into Array" uid="2009" uid_parent="1907" outputs="output array:2009.output array" inputs="array:2065.value,index (col):1980.?parmout,new element/subarray:1959.?parmout" />
+            <FreeLabel comment="ÐÅºÅ·¶Î§\09-75¡«120" uid="2092" uid_parent="1907" />
+          </CaseFrame>
+          <CaseFrame selector="58" uid="2255" uid_parent="4062" selectout="">
+            <Tunnel _id="Out1" uid="2262" uid_parent="2255" inputs="value:2351.output array" />
+            <Tunnel _id="In1" uid="2265" uid_parent="2255" outputs="value:2265.value" />
+            <Tunnel _id="In2" uid="2275" uid_parent="2255" outputs="value:2275.value" />
+            <Tunnel _id="Out2" uid="2281" uid_parent="2255" inputs="value:2372.value" />
+            <Constant _name="11-13" type="array{bool}" uid="2398" uid_parent="2255" value="[false,false,false]" outputs="value:2398.value" />
+            <Constant _name="ƒ¨»œ(0 I32)" type="int16" uid="2384" uid_parent="2255" value="0" outputs="value:2384.value" />
+            <Constant _name="»∑∂®£ø" type="bool" uid="2372" uid_parent="2255" value="true" outputs="value:2372.value" />
+            <Node _name="Decimal String To Number" uid="2296" uid_parent="2255" outputs="number:2296.number" inputs="?parm2:2384.value,string:2265.value" />
+            <Node _name="Multiply" uid="2313" uid_parent="2255" outputs="x*y:2313.x*y" inputs="y:2275.value,x:2296.number" />
+            <Node _name="?primResID 1814" uid="2324" uid_parent="2255" outputs="?parmout:2324.?parmout" inputs="?parm1:2332.?parm1" />
+            <Node _name="Split Number" uid="2332" uid_parent="2255" inputs="x:2313.x*y" outputs="?parm1:2332.?parm1,?parm2:2332.?parm2" />
+            <Node _name="?primResID 1814" uid="2343" uid_parent="2255" outputs="?parmout:2343.?parmout" inputs="?parm1:2332.?parm2" />
+            <Node _name="Insert Into Array" uid="2351" uid_parent="2255" outputs="output array:2351.output array" inputs="array:2398.value,index (col):2343.?parmout,new element/subarray:2324.?parmout" />
+            <FreeLabel comment="ÐÅºÅ·¶Î§\09-500¡«12000" uid="2428" uid_parent="2255" />
+          </CaseFrame>
+          <CaseFrame selector="59" uid="2512" uid_parent="4062" selectout="">
+            <Tunnel _id="Out1" uid="2519" uid_parent="2512" inputs="value:2598.output array" />
+            <Tunnel _id="In1" uid="2525" uid_parent="2512" outputs="value:2525.value" />
+            <Tunnel _id="In2" uid="2529" uid_parent="2512" outputs="value:2529.value" />
+            <Tunnel _id="Out2" uid="2532" uid_parent="2512" inputs="value:2619.value" />
+            <Constant _name="11-13" type="array{bool}" uid="2643" uid_parent="2512" value="[false,false,false]" outputs="value:2643.value" />
+            <Constant _name="ƒ¨»œ(0 I32)" type="int16" uid="2629" uid_parent="2512" value="0" outputs="value:2629.value" />
+            <Constant _name="»∑∂®£ø" type="bool" uid="2619" uid_parent="2512" value="true" outputs="value:2619.value" />
+            <Node _name="Decimal String To Number" uid="2541" uid_parent="2512" outputs="number:2541.number" inputs="?parm2:2629.value,string:2525.value" />
+            <Node _name="Multiply" uid="2560" uid_parent="2512" outputs="x*y:2560.x*y" inputs="y:2529.value,x:2541.number" />
+            <Node _name="?primResID 1814" uid="2571" uid_parent="2512" outputs="?parmout:2571.?parmout" inputs="?parm1:2579.?parm1" />
+            <Node _name="Split Number" uid="2579" uid_parent="2512" inputs="x:2560.x*y" outputs="?parm1:2579.?parm1,?parm2:2579.?parm2" />
+            <Node _name="?primResID 1814" uid="2590" uid_parent="2512" outputs="?parmout:2590.?parmout" inputs="?parm1:2579.?parm2" />
+            <Node _name="Insert Into Array" uid="2598" uid_parent="2512" outputs="output array:2598.output array" inputs="array:2643.value,index (col):2590.?parmout,new element/subarray:2571.?parmout" />
+            <FreeLabel comment="0¡«1" uid="2683" uid_parent="2512" />
+          </CaseFrame>
+          <CaseFrame selector="60" uid="2775" uid_parent="4062" selectout="">
+            <Tunnel _id="Out1" uid="2782" uid_parent="2775" inputs="value:2856.output array" />
+            <Tunnel _id="In1" uid="2785" uid_parent="2775" outputs="value:2785.value" />
+            <Tunnel _id="In2" uid="2788" uid_parent="2775" outputs="value:2788.value" />
+            <Tunnel _id="Out2" uid="2793" uid_parent="2775" inputs="value:2877.value" />
+            <Constant _name="11-13" type="array{bool}" uid="2899" uid_parent="2775" value="[false,false,false]" outputs="value:2899.value" />
+            <Constant _name="ƒ¨»œ(0 I32)" type="int16" uid="2887" uid_parent="2775" value="0" outputs="value:2887.value" />
+            <Constant _name="»∑∂®£ø" type="bool" uid="2877" uid_parent="2775" value="true" outputs="value:2877.value" />
+            <Node _name="Decimal String To Number" uid="2801" uid_parent="2775" outputs="number:2801.number" inputs="?parm2:2887.value,string:2785.value" />
+            <Node _name="Multiply" uid="2818" uid_parent="2775" outputs="x*y:2818.x*y" inputs="y:2788.value,x:2801.number" />
+            <Node _name="?primResID 1814" uid="2829" uid_parent="2775" outputs="?parmout:2829.?parmout" inputs="?parm1:2837.?parm1" />
+            <Node _name="Split Number" uid="2837" uid_parent="2775" inputs="x:2818.x*y" outputs="?parm1:2837.?parm1,?parm2:2837.?parm2" />
+            <Node _name="?primResID 1814" uid="2848" uid_parent="2775" outputs="?parmout:2848.?parmout" inputs="?parm1:2837.?parm2" />
+            <Node _name="Insert Into Array" uid="2856" uid_parent="2775" outputs="output array:2856.output array" inputs="array:2899.value,index (col):2848.?parmout,new element/subarray:2829.?parmout" />
+            <FreeLabel comment="0¡«1500" uid="2926" uid_parent="2775" />
+          </CaseFrame>
+          <CaseFrame selector="51" uid="1500" uid_parent="4062" selectout="">
+            <Tunnel _id="Out1" uid="1510" uid_parent="1500" inputs="value:911.»’∆⁄-≤º∂˚ ˝◊È" />
+            <Tunnel _id="In1" uid="1513" uid_parent="1500" />
+            <Tunnel _id="In2" uid="2727" uid_parent="1500" />
+            <Tunnel _id="Out2" uid="1142" uid_parent="1500" inputs="value:911.»∑∂®£ø" />
+            <Constant _name="—°œÓø®øÿº˛" type="uint32{»’∆⁄, ±º‰}" uid="632" uid_parent="1500" value="1" outputs="value:632.value" />
+            <Call uid="911" uid_parent="1500" target="DateToBoolArray.vi" outputs="»∑∂®£ø:911.»∑∂®£ø,∏Ò¡÷Õ˛÷Œ- ±º‰-≤º∂˚ ˝◊È:,»’∆⁄-≤º∂˚ ˝◊È:911.»’∆⁄-≤º∂˚ ˝◊È" inputs="—°œÓø®øÿº˛:632.value" />
+            <FreeLabel comment="ÐÅºÅ·¶Î§\090¡«65535" uid="1585" uid_parent="1500" />
+          </CaseFrame>
+          <CaseFrame selector="52" uid="359" uid_parent="4062" selectout="">
+            <Tunnel _id="Out1" uid="371" uid_parent="359" inputs="value:629.date-≤º∂˚ ˝◊È" />
+            <Tunnel _id="In1" uid="378" uid_parent="359" />
+            <Tunnel _id="In2" uid="390" uid_parent="359" />
+            <Tunnel _id="Out2" uid="1146" uid_parent="359" inputs="value:629.»∑∂®£ø" />
+            <Call uid="629" uid_parent="359" target="0c064.vi" outputs="»∑∂®£ø:629.»∑∂®£ø,date-≤º∂˚ ˝◊È:629.date-≤º∂˚ ˝◊È" inputs="—°œÓø®øÿº˛:" />
+            <FreeLabel comment="ÐÅºÅ·¶Î§\090¡«65535" uid="572" uid_parent="359" />
+          </CaseFrame>
+          <CaseFrame selector="55" uid="321" uid_parent="4062" selectout="">
+            <Tunnel _id="Out1" uid="330" uid_parent="321" inputs="value:381.∏Ò¡÷Õ˛÷Œ- ±º‰-≤º∂˚ ˝◊È" />
+            <Tunnel _id="In1" uid="335" uid_parent="321" />
+            <Tunnel _id="In2" uid="338" uid_parent="321" />
+            <Tunnel _id="Out2" uid="1150" uid_parent="321" inputs="value:381.»∑∂®£ø" />
+            <Constant _name="—°œÓø®øÿº˛" type="uint32{»’∆⁄, ±º‰}" uid="763" uid_parent="321" value="0" outputs="value:763.value" />
+            <Call uid="381" uid_parent="321" target="DateToBoolArray.vi" outputs="»∑∂®£ø:381.»∑∂®£ø,∏Ò¡÷Õ˛÷Œ- ±º‰-≤º∂˚ ˝◊È:381.∏Ò¡÷Õ˛÷Œ- ±º‰-≤º∂˚ ˝◊È,»’∆⁄-≤º∂˚ ˝◊È:" inputs="—°œÓø®øÿº˛:763.value" />
+            <FreeLabel comment="ÐÅºÅ·¶Î§\090¡«65535" uid="497" uid_parent="321" />
+          </CaseFrame>
+          <CaseFrame selector="56" uid="1402" uid_parent="4062" selectout="">
+            <Tunnel _id="Out1" uid="1410" uid_parent="1402" inputs="value:1553.date-≤º∂˚ ˝◊È" />
+            <Tunnel _id="In1" uid="1413" uid_parent="1402" />
+            <Tunnel _id="In2" uid="1416" uid_parent="1402" />
+            <Tunnel _id="Out2" uid="1419" uid_parent="1402" inputs="value:1553.»∑∂®£ø" />
+            <Call uid="1553" uid_parent="1402" target="0c070.vi" outputs="»∑∂®£ø:1553.»∑∂®£ø,date-≤º∂˚ ˝◊È:1553.date-≤º∂˚ ˝◊È" inputs="—°œÓø®øÿº˛:" />
+            <FreeLabel comment="ÐÅºÅ·¶Î§\090¡«65535" uid="1479" uid_parent="1402" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="394" uid_parent="4062" outputs="value:394.value" />
+          <Tunnel _id="Out2" uid="1153" uid_parent="4062" outputs="value:1153.value" />
+        </Structure>
+        <Node _name="Index Array" uid="4304" uid_parent="6236" outputs="element:4304.element4,element:4304.element3,element:4304.element2,element:4304.element" inputs="array:6579.value,index:2469.value,index:818.value,index:1204.value,index:799.value" />
+        <Structure _name="Case Structure" uid="386" uid_parent="6236" selectin="4304.element4">
+          <CaseFrame selector="&quot;¼Ù&quot;\2C Default" uid="456" uid_parent="386" selectout="">
+            <Tunnel _id="Out1" uid="575" uid_parent="456" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;ARINC429A&quot;" uid="462" uid_parent="386" selectout="">
+            <Tunnel _id="Out1" uid="579" uid_parent="462" inputs="value:701.value" />
+            <Constant _name="SSD" type="uint16{ARINC429A,ARINC429B}" uid="701" uid_parent="462" value="0" outputs="value:701.value" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;ARINC429B&quot;" uid="518" uid_parent="386" selectout="">
+            <Tunnel _id="Out1" uid="583" uid_parent="518" inputs="value:242.value" />
+            <Constant _name="SSD" type="uint16{ARINC429A,ARINC429B}" uid="242" uid_parent="518" value="1" outputs="value:242.value" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="587" uid_parent="386" cond="true" outputs="value:587.value" />
+        </Structure>
+        <Structure _name="Case Structure" uid="882" uid_parent="6236" selectin="4304.element3">
+          <CaseFrame selector="&quot;¼Ù&quot;\2C Default" uid="890" uid_parent="882" selectout="">
+            <Tunnel _id="Out1" uid="969" uid_parent="890" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;Õý³£&quot;" uid="897" uid_parent="882" selectout="">
+            <Tunnel _id="Out1" uid="973" uid_parent="897" inputs="value:306.value" />
+            <Constant _name="SSM" type="uint16" uid="306" uid_parent="897" value="3" outputs="value:306.value" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;²âÊÔ&quot;" uid="1002" uid_parent="882" selectout="">
+            <Tunnel _id="Out1" uid="1009" uid_parent="1002" inputs="value:1019.value" />
+            <Constant _name="SSM" type="uint16" uid="1019" uid_parent="1002" value="2" outputs="value:1019.value" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;ÎÞÐ§&quot;" uid="1054" uid_parent="882" selectout="">
+            <Tunnel _id="Out1" uid="1061" uid_parent="1054" inputs="value:1071.value" />
+            <Constant _name="SSM" type="uint16" uid="1071" uid_parent="1054" value="1" outputs="value:1071.value" />
+          </CaseFrame>
+          <CaseFrame selector="&quot;¹ÊÕÏ&quot;" uid="1106" uid_parent="882" selectout="">
+            <Tunnel _id="Out1" uid="1114" uid_parent="1106" inputs="value:1124.value" />
+            <Constant _name="SSM" type="uint16" uid="1124" uid_parent="1106" value="0" outputs="value:1124.value" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="977" uid_parent="882" cond="true" outputs="value:977.value" />
+        </Structure>
+        <Tunnel _id="Out1" uid="6407" uid_parent="6236" mode="index" outputs="value:6407.value" cond="1153.value" inputs="value:3894.Data£®U32£©" />
+        <Tunnel _id="In1" uid="6579" uid_parent="6236" mode="index" inputs="value:2245.value" outputs="value:6579.value" />
+        <Tunnel _id="In2" uid="2196" uid_parent="6236" mode="index" inputs="value:2645.value" outputs="value:2196.value" />
+      </Structure>
+      <Structure _name="For Loop" uid="1976" uid_parent="203" count="" maxin="" maxout="" label="">
+        <Constant _name="Ω˚”√µƒÀ˜“˝ (¡–)" type="int32" uid="2166" uid_parent="1976" value="1" outputs="value:2166.value" />
+        <Node _name="Index Array" uid="2113" uid_parent="1976" outputs="element:2113.element" inputs="array:2107.value,index:2166.value" />
+        <Structure _name="For Loop" uid="343" uid_parent="1976" count="" maxin="" maxout="">
+          <Node _name="Unbundle By Name" uid="545" uid_parent="343" fields="–≈∫≈√˚≥∆,Àı∑≈±»" outputs="–≈∫≈√˚≥∆:545.–≈∫≈√˚≥∆,Àı∑≈±»:545.Àı∑≈±»" inputs="input cluster:395.value" />
+          <Node _name="Equal?" uid="578" uid_parent="343" outputs="x = y?:578.x = y?" inputs="y:545.–≈∫≈√˚≥∆,x:2401.value" />
+          <Tunnel _id="In1" uid="395" uid_parent="343" mode="index" inputs="value:2017.value" outputs="value:395.value" />
+          <Tunnel _id="In2" uid="2401" uid_parent="343" mode="index" inputs="value:2113.element" outputs="value:2401.value" />
+          <Tunnel _id="Out1" uid="961" uid_parent="343" outputs="value:961.value" inputs="value:578.x = y?" />
+          <Tunnel _id="Out2" uid="2661" uid_parent="343" outputs="value:2661.value" inputs="value:545.Àı∑≈±»" />
+          <Condition uid="1333" uid_parent="343" value="stop" inputs="value:578.x = y?" />
+        </Structure>
+        <Tunnel _id="In1" uid="2017" uid_parent="1976" inputs="value:1621.value" outputs="value:2017.value" />
+        <Tunnel _id="In2" uid="2107" uid_parent="1976" mode="index" inputs="value:4173.value" outputs="value:2107.value" />
+        <Tunnel _id="Out1" uid="2245" uid_parent="1976" mode="index" outputs="value:2245.value" cond="961.value" inputs="value:2107.value" />
+        <Tunnel _id="Out2" uid="2645" uid_parent="1976" mode="index" outputs="value:2645.value" cond="961.value" inputs="value:2661.value" />
+      </Structure>
+    </Diagram>
+    <Diagram selector=" Enabled " uid="783" uid_parent="114">
+      <Tunnel _id="Out1" uid="832" uid_parent="783" inputs="value:898.value" />
+      <Constant type="array{cluster{int32.±Í∫≈,string.–≈∫≈√˚≥∆,int16.Àı∑≈±»,string.µ•Œª}}" uid="4167" uid_parent="783" value="[[48,»·¿ØÒýÆøÐèÇó,1,kg/h],[49,»·¿ØÒýÆøÁ÷Á¿,1,kg/h],[51,¸ñÁÖÍþÖÎÊ±¼ä,1,-],[52,·É»ú×´Ì¬ÓëAPUC¹ÊÕÏ×Ö,1,-],[55,±¸·Ý5APUSP5-ÈÕÆÚ,1,-],[56,·É»ú²Ù×÷ÃüÁî×Ö1APUCMD,1,-],[57,´óÆø×ÜÎÂ,10,¡æ],[58,ÆøÑ¹¸ß¶È,1,m],[59,ÂíºÕÊý,1000,-],[60,Ð£×¼¿ÕËÙ,10,-]]" outputs="value:4167.value" />
+      <Control _name="∑¢ÀÕ≤Œ ˝" type="uint32{—°œÓø® 1,—°œÓø® 2}" uid="3627" uid_parent="783" value="0" outputs="value:" />
+      <Structure _name="For Loop" uid="853" uid_parent="783" count="" maxin="" maxout="">
+        <Control _name="∆‰À˚≤Œ ˝" type="cluster{uint32.–£—ÈŒª,uint16.SSM,uint16.SSD}" uid="4053" uid_parent="853" value="[0,3,0]" conIdx="5" connection="recommended" outputs="value:4053.value" />
+        <Control _name="∑…ª˙∑¢ÀÕ∏¯APUµƒ ˝æ›" type="cluster{int16.ª∑øÿ“˝∆¯–Ë«Û,int16.ª∑øÿ“˝∆¯¡˜¡ø,int16.¥Û∆¯◊‹Œ¬,int16.∆¯—π∏ﬂ∂»,int16.¬Ì∫’ ˝,int16.–£◊ºø’ÀŸ}" uid="3914" uid_parent="853" value="[0,0,0,0,0,0]" conIdx="0" connection="recommended" outputs="value:3914.value" />
+        <Call uid="1760" uid_parent="853" target="429 GenNumber.vi" inputs=" ˝æ›±Í«©∫≈:1392.±Í∫≈,SSD:4398.SSD,11-29:1860.value,SSM:4398.SSM,∆Ê–£—ÈŒª:4398.–£—ÈŒª" outputs="Data£®U32£©:1760.Data£®U32£©" />
+        <Node _name="Unbundle By Name" uid="1392" uid_parent="853" fields="±Í∫≈,Àı∑≈±»" outputs="±Í∫≈:1392.±Í∫≈,Àı∑≈±»:1392.Àı∑≈±»" inputs="input cluster:1743.value" />
+        <Node _name="Unbundle By Name" uid="4398" uid_parent="853" fields="SSD,SSM,–£—ÈŒª" inputs="input cluster:4053.value" outputs="SSD:4398.SSD,SSM:4398.SSM,–£—ÈŒª:4398.–£—ÈŒª" />
+        <Structure _name="Case Structure" uid="1842" uid_parent="853" selectin="1392.±Í∫≈">
+          <Tunnel _id="In1" uid="1891" uid_parent="1842" inputs="value:1392.Àı∑≈±»" />
+          <Tunnel _id="In2" uid="7068" uid_parent="1842" inputs="value:3914.value" />
+          <CaseFrame selector="0\2C Default" uid="1925" uid_parent="1842" selectout="">
+            <Tunnel _id="Out1" uid="1866" uid_parent="1925" inputs="value:1947.value" />
+            <Tunnel _id="In1" uid="1894" uid_parent="1925" />
+            <Tunnel _id="In2" uid="7028" uid_parent="1925" />
+            <Constant _name="11-13" type="array{bool}" uid="1947" uid_parent="1925" value="[false,false,false]" outputs="value:1947.value" />
+          </CaseFrame>
+          <CaseFrame selector="48" uid="2064" uid_parent="1842" selectout="">
+            <Tunnel _id="Out1" uid="1867" uid_parent="2064" inputs="value:2242.output array" />
+            <Tunnel _id="In1" uid="1895" uid_parent="2064" outputs="value:1895.value" />
+            <Tunnel _id="In2" uid="7032" uid_parent="2064" outputs="value:7032.value" />
+            <Constant _name="11-13" type="array{bool}" uid="2091" uid_parent="2064" value="[false,false,false]" outputs="value:2091.value" />
+            <Node _name="Multiply" uid="2204" uid_parent="2064" inputs="y:1895.value,x:4916.ª∑øÿ“˝∆¯–Ë«Û" outputs="x*y:2204.x*y" />
+            <Node _name="?primResID 1814" uid="2215" uid_parent="2064" outputs="?parmout:2215.?parmout" inputs="?parm1:2223.?parm1" />
+            <Node _name="Split Number" uid="2223" uid_parent="2064" inputs="x:2204.x*y" outputs="?parm1:2223.?parm1,?parm2:2223.?parm2" />
+            <Node _name="?primResID 1814" uid="2234" uid_parent="2064" outputs="?parmout:2234.?parmout" inputs="?parm1:2223.?parm2" />
+            <Node _name="Insert Into Array" uid="2242" uid_parent="2064" outputs="output array:2242.output array" inputs="array:2091.value,index (col):2234.?parmout,new element/subarray:2215.?parmout" />
+            <Node _name="Unbundle By Name" uid="4916" uid_parent="2064" fields="ª∑øÿ“˝∆¯–Ë«Û" outputs="ª∑øÿ“˝∆¯–Ë«Û:4916.ª∑øÿ“˝∆¯–Ë«Û" inputs="input cluster:7032.value" />
+            <FreeLabel comment="ÐÅºÅ·¶Î§\090¡«5000" uid="2270" uid_parent="2064" />
+          </CaseFrame>
+          <CaseFrame selector="49" uid="8269" uid_parent="1842" selectout="">
+            <Tunnel _id="Out1" uid="8276" uid_parent="8269" inputs="value:8330.output array" />
+            <Tunnel _id="In1" uid="8279" uid_parent="8269" outputs="value:8279.value" />
+            <Tunnel _id="In2" uid="8285" uid_parent="8269" outputs="value:8285.value" />
+            <Constant _name="11-13" type="array{bool}" uid="8370" uid_parent="8269" value="[false,false,false]" outputs="value:8370.value" />
+            <Node _name="?primResID 1814" uid="8303" uid_parent="8269" inputs="?parm1:8311.?parm1" outputs="?parmout:8303.?parmout" />
+            <Node _name="Split Number" uid="8311" uid_parent="8269" outputs="?parm1:8311.?parm1,?parm2:8311.?parm2" inputs="x:6250.value" />
+            <Node _name="?primResID 1814" uid="8322" uid_parent="8269" inputs="?parm1:8311.?parm2" outputs="?parmout:8322.?parmout" />
+            <Node _name="Insert Into Array" uid="8330" uid_parent="8269" outputs="output array:8330.output array" inputs="array:8370.value,index (col):8322.?parmout,new element/subarray:8303.?parmout" />
+            <Node _name="Unbundle By Name" uid="8348" uid_parent="8269" fields="ª∑øÿ“˝∆¯¡˜¡ø" outputs="ª∑øÿ“˝∆¯¡˜¡ø:8348.ª∑øÿ“˝∆¯¡˜¡ø" inputs="input cluster:8285.value" />
+            <Node _name="Diagram Disable Structure" uid="6155" uid_parent="8269">
+              <Diagram selector=" Disabled " uid="6180" uid_parent="6155">
+                <Tunnel _id="Out1" uid="6245" uid_parent="6180" inputs="value:5651.unsigned 32bit integer" />
+                <Tunnel _id="In1" uid="1705" uid_parent="6180" />
+                <Tunnel _id="In2" uid="2781" uid_parent="6180" />
+                <Node _name="To Unsigned Long Integer" uid="5651" uid_parent="6180" outputs="unsigned 32bit integer:5651.unsigned 32bit integer" />
+              </Diagram>
+              <Diagram selector=" Enabled " uid="6195" uid_parent="6155">
+                <Tunnel _id="Out1" uid="6246" uid_parent="6195" inputs="value:4374.x*y" />
+                <Tunnel _id="In1" uid="1713" uid_parent="6195" outputs="value:1713.value" />
+                <Tunnel _id="In2" uid="2798" uid_parent="6195" outputs="value:2798.value" />
+                <Node _name="Multiply" uid="4374" uid_parent="6195" inputs="y:2798.value,x:1713.value" outputs="x*y:4374.x*y" />
+              </Diagram>
+              <Tunnel _id="Out1" uid="6250" uid_parent="6155" outputs="value:6250.value" />
+              <Tunnel _id="In1" uid="1777" uid_parent="6155" inputs="value:8279.value" />
+              <Tunnel _id="In2" uid="2811" uid_parent="6155" inputs="value:8348.ª∑øÿ“˝∆¯¡˜¡ø" />
+            </Node>
+            <FreeLabel comment="ÐÅºÅ·¶Î§\090¡«5000" uid="8397" uid_parent="8269" />
+          </CaseFrame>
+          <CaseFrame selector="57" uid="2364" uid_parent="1842" selectout="">
+            <Tunnel _id="Out1" uid="1868" uid_parent="2364" inputs="value:2586.output array" />
+            <Tunnel _id="In1" uid="1896" uid_parent="2364" outputs="value:1896.value" />
+            <Tunnel _id="In2" uid="7036" uid_parent="2364" outputs="value:7036.value" />
+            <Constant _name="11-13" type="array{bool}" uid="2393" uid_parent="2364" value="[false,false,false]" outputs="value:2393.value" />
+            <Node _name="Multiply" uid="2505" uid_parent="2364" inputs="y:1896.value,x:7519.¥Û∆¯◊‹Œ¬" outputs="x*y:2505.x*y" />
+            <Node _name="?primResID 1814" uid="2518" uid_parent="2364" outputs="?parmout:2518.?parmout" inputs="?parm1:2535.?parm1" />
+            <Node _name="Split Number" uid="2535" uid_parent="2364" inputs="x:2505.x*y" outputs="?parm1:2535.?parm1,?parm2:2535.?parm2" />
+            <Node _name="?primResID 1814" uid="2564" uid_parent="2364" outputs="?parmout:2564.?parmout" inputs="?parm1:2535.?parm2" />
+            <Node _name="Insert Into Array" uid="2586" uid_parent="2364" outputs="output array:2586.output array" inputs="array:2393.value,index (col):2564.?parmout,new element/subarray:2518.?parmout" />
+            <Node _name="Unbundle By Name" uid="7519" uid_parent="2364" fields="¥Û∆¯◊‹Œ¬" inputs="input cluster:7036.value" outputs="¥Û∆¯◊‹Œ¬:7519.¥Û∆¯◊‹Œ¬" />
+          </CaseFrame>
+          <CaseFrame selector="58" uid="2716" uid_parent="1842" selectout="">
+            <Tunnel _id="Out1" uid="1869" uid_parent="2716" inputs="value:2925.output array" />
+            <Tunnel _id="In1" uid="1897" uid_parent="2716" outputs="value:1897.value" />
+            <Tunnel _id="In2" uid="7040" uid_parent="2716" outputs="value:7040.value" />
+            <Constant _name="11-13" type="array{bool}" uid="2729" uid_parent="2716" value="[false,false,false]" outputs="value:2729.value" />
+            <Constant _name="»∑∂®£ø" type="bool" uid="2773" uid_parent="2716" value="true" />
+            <Node _name="Multiply" uid="2819" uid_parent="2716" inputs="y:1897.value,x:7637.∆¯—π∏ﬂ∂»" outputs="x*y:2819.x*y" />
+            <Node _name="?primResID 1814" uid="2849" uid_parent="2716" outputs="?parmout:2849.?parmout" inputs="?parm1:2872.?parm1" />
+            <Node _name="Split Number" uid="2872" uid_parent="2716" inputs="x:2819.x*y" outputs="?parm1:2872.?parm1,?parm2:2872.?parm2" />
+            <Node _name="?primResID 1814" uid="2900" uid_parent="2716" outputs="?parmout:2900.?parmout" inputs="?parm1:2872.?parm2" />
+            <Node _name="Insert Into Array" uid="2925" uid_parent="2716" outputs="output array:2925.output array" inputs="array:2729.value,index (col):2900.?parmout,new element/subarray:2849.?parmout" />
+            <Node _name="Unbundle By Name" uid="7637" uid_parent="2716" fields="∆¯—π∏ﬂ∂»" inputs="input cluster:7040.value" outputs="∆¯—π∏ﬂ∂»:7637.∆¯—π∏ﬂ∂»" />
+            <FreeLabel comment="ÐÅºÅ·¶Î§\09-500¡«12000" uid="2954" uid_parent="2716" />
+          </CaseFrame>
+          <CaseFrame selector="59" uid="2995" uid_parent="1842" selectout="">
+            <Tunnel _id="Out1" uid="1870" uid_parent="2995" inputs="value:3116.output array" />
+            <Tunnel _id="In1" uid="1898" uid_parent="2995" outputs="value:1898.value" />
+            <Tunnel _id="In2" uid="7044" uid_parent="2995" outputs="value:7044.value" />
+            <Constant _name="11-13" type="array{bool}" uid="3004" uid_parent="2995" value="[false,false,false]" outputs="value:3004.value" />
+            <Constant _name="»∑∂®£ø" type="bool" uid="3046" uid_parent="2995" value="true" />
+            <Node _name="Multiply" uid="3072" uid_parent="2995" inputs="y:1898.value,x:7754.¬Ì∫’ ˝" outputs="x*y:3072.x*y" />
+            <Node _name="?primResID 1814" uid="3083" uid_parent="2995" outputs="?parmout:3083.?parmout" inputs="?parm1:3091.?parm1" />
+            <Node _name="Split Number" uid="3091" uid_parent="2995" inputs="x:3072.x*y" outputs="?parm1:3091.?parm1,?parm2:3091.?parm2" />
+            <Node _name="?primResID 1814" uid="3106" uid_parent="2995" outputs="?parmout:3106.?parmout" inputs="?parm1:3091.?parm2" />
+            <Node _name="Insert Into Array" uid="3116" uid_parent="2995" outputs="output array:3116.output array" inputs="array:3004.value,index (col):3106.?parmout,new element/subarray:3083.?parmout" />
+            <Node _name="Unbundle By Name" uid="7754" uid_parent="2995" fields="¬Ì∫’ ˝" outputs="¬Ì∫’ ˝:7754.¬Ì∫’ ˝" inputs="input cluster:7044.value" />
+          </CaseFrame>
+          <CaseFrame selector="60" uid="3175" uid_parent="1842" selectout="">
+            <Tunnel _id="Out1" uid="1871" uid_parent="3175" inputs="value:3288.output array" />
+            <Tunnel _id="In1" uid="1899" uid_parent="3175" outputs="value:1899.value" />
+            <Tunnel _id="In2" uid="7048" uid_parent="3175" outputs="value:7048.value" />
+            <Constant _name="11-13" type="array{bool}" uid="3184" uid_parent="3175" value="[false,false,false]" outputs="value:3184.value" />
+            <Constant _name="»∑∂®£ø" type="bool" uid="3226" uid_parent="3175" value="true" />
+            <Node _name="Multiply" uid="3250" uid_parent="3175" inputs="y:1899.value,x:7945.–£◊ºø’ÀŸ" outputs="x*y:3250.x*y" />
+            <Node _name="?primResID 1814" uid="3261" uid_parent="3175" outputs="?parmout:3261.?parmout" inputs="?parm1:3269.?parm1" />
+            <Node _name="Split Number" uid="3269" uid_parent="3175" inputs="x:3250.x*y" outputs="?parm1:3269.?parm1,?parm2:3269.?parm2" />
+            <Node _name="?primResID 1814" uid="3280" uid_parent="3175" outputs="?parmout:3280.?parmout" inputs="?parm1:3269.?parm2" />
+            <Node _name="Insert Into Array" uid="3288" uid_parent="3175" outputs="output array:3288.output array" inputs="array:3184.value,index (col):3280.?parmout,new element/subarray:3261.?parmout" />
+            <Node _name="Unbundle By Name" uid="7945" uid_parent="3175" fields="–£◊ºø’ÀŸ" outputs="–£◊ºø’ÀŸ:7945.–£◊ºø’ÀŸ" inputs="input cluster:7048.value" />
+          </CaseFrame>
+          <CaseFrame selector="51" uid="3344" uid_parent="1842" selectout="">
+            <Tunnel _id="Out1" uid="1872" uid_parent="3344" inputs="value:8594.output array" />
+            <Tunnel _id="In1" uid="1900" uid_parent="3344" />
+            <Tunnel _id="In2" uid="7052" uid_parent="3344" />
+            <Constant _name="y" type="int32" uid="4436" uid_parent="3344" value="10" outputs="value:4436.value" />
+            <Constant _name="y" type="int32" uid="4478" uid_parent="3344" value="10" outputs="value:4478.value" />
+            <Constant _name="y" type="int32" uid="4535" uid_parent="3344" value="10" outputs="value:4535.value" />
+            <Constant _name="≥§∂»" type="int32" uid="4611" uid_parent="3344" value="3" outputs="value:4611.value" />
+            <Constant _name="≥§∂»" type="int32" uid="4653" uid_parent="3344" value="4" outputs="value:4653.value" />
+            <Constant _name="≥§∂»" type="int32" uid="8526" uid_parent="3344" value="4" outputs="value:8526.value" />
+            <Constant _name="≥§∂»" type="int32" uid="8555" uid_parent="3344" value="4" outputs="value:8555.value" />
+            <Constant _name="≥§∂»" type="int32" uid="8585" uid_parent="3344" value="4" outputs="value:8585.value" />
+            <Control _name=" ±∑÷√Î" type="cluster{uint32. ±,int16.∑÷,uint32.√Î}" uid="3801" uid_parent="3344" value="[0,0,0]" conIdx="4" connection="recommended" outputs="value:3801.value" />
+            <Node _name="Unbundle By Name" uid="4418" uid_parent="3344" fields="√Î,∑÷, ±" inputs="input cluster:3801.value" outputs="√Î:4418.√Î,∑÷:4418.∑÷, ±:4418. ±" />
+            <Node _name="Quotient &amp; Remainder" uid="4445" uid_parent="3344" inputs="y:4436.value,x:4418. ±" outputs="floor(x/y):4445.floor(x/y),x-y*floor(x/y):4445.x-y*floor(x/y)" />
+            <Node _name="?primResID 1814" uid="4459" uid_parent="3344" inputs="?parm1:4445.x-y*floor(x/y)" outputs="?parmout:4459.?parmout" />
+            <Node _name="?primResID 1814" uid="4467" uid_parent="3344" inputs="?parm1:4445.floor(x/y)" outputs="?parmout:4467.?parmout" />
+            <Node _name="Quotient &amp; Remainder" uid="4487" uid_parent="3344" outputs="floor(x/y):4487.floor(x/y),x-y*floor(x/y):4487.x-y*floor(x/y)" inputs="y:4478.value,x:4418.∑÷" />
+            <Node _name="?primResID 1814" uid="4507" uid_parent="3344" inputs="?parm1:4487.x-y*floor(x/y)" outputs="?parmout:4507.?parmout" />
+            <Node _name="?primResID 1814" uid="4515" uid_parent="3344" inputs="?parm1:4487.floor(x/y)" outputs="?parmout:4515.?parmout" />
+            <Node _name="Quotient &amp; Remainder" uid="4544" uid_parent="3344" inputs="y:4535.value,x:4418.√Î" outputs="floor(x/y):4544.floor(x/y),x-y*floor(x/y):4544.x-y*floor(x/y)" />
+            <Node _name="?primResID 1814" uid="4559" uid_parent="3344" inputs="?parm1:4544.x-y*floor(x/y)" />
+            <Node _name="?primResID 1814" uid="4570" uid_parent="3344" inputs="?parm1:4544.floor(x/y)" outputs="?parmout:4570.?parmout" />
+            <Node _name="Array Subset" uid="4581" uid_parent="3344" inputs="array:4459.?parmout,length:4611.value" outputs="subarray:4581.subarray" />
+            <Node _name="Array Subset" uid="4633" uid_parent="3344" inputs="array:4507.?parmout,length:4653.value" outputs="subarray:4633.subarray" />
+            <Node _name="Array Subset" uid="4662" uid_parent="3344" inputs="array:4467.?parmout,length:8526.value" outputs="subarray:4662.subarray" />
+            <Node _name="Array Subset" uid="8535" uid_parent="3344" inputs="array:4515.?parmout,length:8555.value" outputs="subarray:8535.subarray" />
+            <Node _name="Array Subset" uid="8564" uid_parent="3344" inputs="array:4570.?parmout,length:8585.value" outputs="subarray:8564.subarray" />
+            <Node _name="Insert Into Array" uid="8594" uid_parent="3344" outputs="output array:8594.output array" inputs="array:8564.subarray,index (col):4633.subarray,new element/subarray:8535.subarray,new element/subarray:4581.subarray,new element/subarray:4662.subarray" />
+          </CaseFrame>
+          <CaseFrame selector="52" uid="3414" uid_parent="1842" selectout="">
+            <Tunnel _id="Out1" uid="1873" uid_parent="3414" inputs="value:11889.output array" />
+            <Tunnel _id="In1" uid="1901" uid_parent="3414" />
+            <Tunnel _id="In2" uid="7056" uid_parent="3414" />
+            <Constant type="array{bool}" uid="11863" uid_parent="3414" value="[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]" outputs="value:11863.value" />
+            <Constant _name="À˜“˝" type="int32" uid="11925" uid_parent="3414" value="0" outputs="value:11925.value" />
+            <Constant _name="À˜“˝" type="int32" uid="11937" uid_parent="3414" value="13" outputs="value:11937.value" />
+            <Constant _name="À˜“˝" type="int32" uid="11949" uid_parent="3414" value="14" outputs="value:11949.value" />
+            <Constant _name="À˜“˝" type="int32" uid="11961" uid_parent="3414" value="15" outputs="value:11961.value" />
+            <Control _name="∑…ª˙◊¥Ã¨”ÎAPUCπ ’œ◊÷" type="cluster{uint16{ø’÷–,µÿ√Ê}.ø’÷–|µÿ√Ê,bool.ARINC429Õ®—∂∂™ ß,bool.ARINC429AÕ®—∂∂™ ß,bool.ARINC429BÕ®—∂∂™ ß}" uid="3747" uid_parent="3414" value="[0,false,false,false]" conIdx="1" connection="recommended" outputs="value:3747.value" />
+            <Structure _name="Case Structure" uid="11809" uid_parent="3414" selectin="11970.ø’÷–|µÿ√Ê">
+              <CaseFrame selector="&quot;ø’÷–&quot;\2C Default" uid="11823" uid_parent="11809" selectout="">
+                <Tunnel _id="Out1" uid="11819" uid_parent="11823" inputs="value:11832.value" />
+                <Constant type="bool" uid="11832" uid_parent="11823" value="false" outputs="value:11832.value" />
+              </CaseFrame>
+              <CaseFrame selector="&quot;µÿ√Ê&quot;" uid="11841" uid_parent="11809" selectout="">
+                <Tunnel _id="Out1" uid="11820" uid_parent="11841" inputs="value:11850.value" />
+                <Constant type="bool" uid="11850" uid_parent="11841" value="true" outputs="value:11850.value" />
+              </CaseFrame>
+              <Tunnel _id="Out1" uid="11816" uid_parent="11809" outputs="value:11816.value" />
+            </Structure>
+            <Node _name="Replace Array Subset" uid="11889" uid_parent="3414" outputs="output array:11889.output array" inputs="array:11863.value,new element/subarray:11816.value,index:11925.value,new element/subarray:11970.ARINC429AÕ®—∂∂™ ß,index:11937.value,new element/subarray:11970.ARINC429BÕ®—∂∂™ ß,index:11949.value,new element/subarray:11970.ARINC429Õ®—∂∂™ ß,index:11961.value" />
+            <Node _name="Unbundle By Name" uid="11970" uid_parent="3414" fields="ø’÷–|µÿ√Ê,ARINC429AÕ®—∂∂™ ß,ARINC429BÕ®—∂∂™ ß,ARINC429Õ®—∂∂™ ß" inputs="input cluster:3747.value" outputs="ø’÷–|µÿ√Ê:11970.ø’÷–|µÿ√Ê,ARINC429AÕ®—∂∂™ ß:11970.ARINC429AÕ®—∂∂™ ß,ARINC429BÕ®—∂∂™ ß:11970.ARINC429BÕ®—∂∂™ ß,ARINC429Õ®—∂∂™ ß:11970.ARINC429Õ®—∂∂™ ß" />
+          </CaseFrame>
+          <CaseFrame selector="55" uid="3467" uid_parent="1842" selectout="">
+            <Tunnel _id="Out1" uid="1874" uid_parent="3467" inputs="value:6212.output array" />
+            <Tunnel _id="In1" uid="1902" uid_parent="3467" />
+            <Tunnel _id="In2" uid="7060" uid_parent="3467" />
+            <Constant _name="y" type="int32" uid="6089" uid_parent="3467" value="10" outputs="value:6089.value" />
+            <Constant _name="y" type="int32" uid="6131" uid_parent="3467" value="10" outputs="value:6131.value" />
+            <Constant _name="y" type="int32" uid="6173" uid_parent="3467" value="10" outputs="value:6173.value" />
+            <Constant _name="≥§∂»" type="int32" uid="6282" uid_parent="3467" value="4" outputs="value:6282.value" />
+            <Constant _name="≥§∂»" type="int32" uid="6316" uid_parent="3467" value="4" outputs="value:6316.value" />
+            <Constant _name="≥§∂»" type="int32" uid="6347" uid_parent="3467" value="4" outputs="value:6347.value" />
+            <Constant _name="≥§∂»" type="int32" uid="6378" uid_parent="3467" value="1" outputs="value:6378.value" />
+            <Constant _name="≥§∂»" type="int32" uid="6413" uid_parent="3467" value="4" outputs="value:6413.value" />
+            <Constant _name="≥§∂»" type="int32" uid="6449" uid_parent="3467" value="2" outputs="value:6449.value" />
+            <Constant _name="y" type="int32" uid="6474" uid_parent="3467" value="100" outputs="value:6474.value" />
+            <Control _name="ƒÍ‘¬»’" type="cluster{uint16.ƒÍ,uint8.‘¬,uint8.»’}" uid="3675" uid_parent="3467" value="[0,0,0]" conIdx="3" connection="recommended" outputs="value:3675.value" />
+            <Node _name="Unbundle By Name" uid="6071" uid_parent="3467" fields="ƒÍ,‘¬,»’" inputs="input cluster:3675.value" outputs="ƒÍ:6071.ƒÍ,‘¬:6071.‘¬,»’:6071.»’" />
+            <Node _name="Quotient &amp; Remainder" uid="6098" uid_parent="3467" inputs="y:6089.value,x:6497.x-y*floor(x/y)" outputs="floor(x/y):6098.floor(x/y),x-y*floor(x/y):6098.x-y*floor(x/y)" />
+            <Node _name="?primResID 1814" uid="6112" uid_parent="3467" outputs="?parmout:6112.?parmout" inputs="?parm1:6098.x-y*floor(x/y)" />
+            <Node _name="?primResID 1814" uid="6120" uid_parent="3467" outputs="?parmout:6120.?parmout" inputs="?parm1:6098.floor(x/y)" />
+            <Node _name="Quotient &amp; Remainder" uid="6140" uid_parent="3467" inputs="y:6131.value,x:6071.‘¬" outputs="floor(x/y):6140.floor(x/y),x-y*floor(x/y):6140.x-y*floor(x/y)" />
+            <Node _name="?primResID 1814" uid="6154" uid_parent="3467" outputs="?parmout:6154.?parmout" inputs="?parm1:6140.x-y*floor(x/y)" />
+            <Node _name="?primResID 1814" uid="6162" uid_parent="3467" outputs="?parmout:6162.?parmout" inputs="?parm1:6140.floor(x/y)" />
+            <Node _name="Quotient &amp; Remainder" uid="6182" uid_parent="3467" inputs="y:6173.value,x:6071.»’" outputs="floor(x/y):6182.floor(x/y),x-y*floor(x/y):6182.x-y*floor(x/y)" />
+            <Node _name="?primResID 1814" uid="6196" uid_parent="3467" outputs="?parmout:6196.?parmout" inputs="?parm1:6182.x-y*floor(x/y)" />
+            <Node _name="?primResID 1814" uid="6204" uid_parent="3467" outputs="?parmout:6204.?parmout" inputs="?parm1:6182.floor(x/y)" />
+            <Node _name="Insert Into Array" uid="6212" uid_parent="3467" outputs="output array:6212.output array" inputs="array:6247.subarray,index (col):6296.subarray,new element/subarray:6326.subarray,new element/subarray:6356.subarray,new element/subarray:6387.subarray,new element/subarray:6422.subarray" />
+            <Node _name="Array Subset" uid="6247" uid_parent="3467" outputs="subarray:6247.subarray" inputs="array:6112.?parmout,length:6282.value" />
+            <Node _name="Array Subset" uid="6296" uid_parent="3467" outputs="subarray:6296.subarray" inputs="array:6120.?parmout,length:6316.value" />
+            <Node _name="Array Subset" uid="6326" uid_parent="3467" outputs="subarray:6326.subarray" inputs="array:6154.?parmout,length:6347.value" />
+            <Node _name="Array Subset" uid="6356" uid_parent="3467" outputs="subarray:6356.subarray" inputs="array:6162.?parmout,length:6378.value" />
+            <Node _name="Array Subset" uid="6387" uid_parent="3467" outputs="subarray:6387.subarray" inputs="array:6196.?parmout,length:6413.value" />
+            <Node _name="Array Subset" uid="6422" uid_parent="3467" inputs="array:6204.?parmout,length:6449.value" outputs="subarray:6422.subarray" />
+            <Node _name="Quotient &amp; Remainder" uid="6497" uid_parent="3467" outputs="x-y*floor(x/y):6497.x-y*floor(x/y)" inputs="y:6474.value,x:6071.ƒÍ" />
+          </CaseFrame>
+          <CaseFrame selector="56" uid="3537" uid_parent="1842" selectout="">
+            <Tunnel _id="Out1" uid="1875" uid_parent="3537" inputs="value:11122.output array" />
+            <Tunnel _id="In1" uid="1903" uid_parent="3537" />
+            <Tunnel _id="In2" uid="7064" uid_parent="3537" />
+            <Constant type="array{bool}" uid="11096" uid_parent="3537" value="[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]" outputs="value:11096.value" />
+            <Constant _name="À˜“˝" type="int32" uid="11147" uid_parent="3537" value="11" outputs="value:11147.value" />
+            <Constant _name="À˜“˝" type="int32" uid="11159" uid_parent="3537" value="14" outputs="value:11159.value" />
+            <Control _name="∑…ª˙≤Ÿ◊˜√¸¡Ó◊÷1APUCMD" type="cluster{bool.“˝∆¯µ˜Ω⁄∑ß,bool.ΩÙº±Õ£≥µ}" uid="3869" uid_parent="3537" value="[false,false]" conIdx="2" connection="recommended" outputs="value:3869.value" />
+            <Node _name="Replace Array Subset" uid="11122" uid_parent="3537" inputs="array:11096.value,new element/subarray:11168.“˝∆¯µ˜Ω⁄∑ß,index:11147.value,new element/subarray:11168.ΩÙº±Õ£≥µ,index:11159.value" outputs="output array:11122.output array" />
+            <Node _name="Unbundle By Name" uid="11168" uid_parent="3537" fields="“˝∆¯µ˜Ω⁄∑ß,ΩÙº±Õ£≥µ" outputs="“˝∆¯µ˜Ω⁄∑ß:11168.“˝∆¯µ˜Ω⁄∑ß,ΩÙº±Õ£≥µ:11168.ΩÙº±Õ£≥µ" inputs="input cluster:3869.value" />
+          </CaseFrame>
+          <Tunnel _id="Out1" uid="1860" uid_parent="1842" outputs="value:1860.value" />
+        </Structure>
+        <Tunnel _id="Out1" uid="898" uid_parent="853" mode="index" outputs="value:898.value" inputs="value:1760.Data£®U32£©" />
+        <Tunnel _id="In1" uid="1743" uid_parent="853" mode="index" inputs="value:4167.value" outputs="value:1743.value" />
+      </Structure>
+    </Diagram>
+    <Diagram selector=" Disabled " uid="373" uid_parent="114">
+      <Tunnel _id="Out1" uid="619" uid_parent="373" />
+    </Diagram>
+    <Tunnel _id="Out1" uid="683" uid_parent="114" outputs="value:683.value" />
+  </Node>
+  <FreeLabel comment="1¡¢Ð£ÑéÊÇ·ñ¼ÆËã\0A2¡¢Í¨µÀºÅÔõÃ´Á¬£¨0»òÕß1£©\0A3¡¢¼ÇÂ¼ÊÕ·¢ÈÕÖ¾\2C·½±ãÅÅ²éÎÊÌâ\0A3¡¢¼ì²éÐÅºÅÃû³ÆÓÐÎÞÖØ¸´" uid="687" uid_parent="root" />
+  <!-- vi2aixml: primitive primResID 1186 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: diagram node of class sharedVariable (uid 5079) not read -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: primitive primResID 1814 has no name in the table -->
+  <!-- vi2aixml: signal 1798 touches an unread terminal -->
+</VI>
+<?lvmcp pane="4834"?>
+<?lvmcp paneflags="0:0A00,1:0A00,2:0A00,3:0A00,4:0A00,5:0A00,14:0900"?>
+<?lvmcp calllink uid="3894" tp="1" path="|429 GenNumber.vi"?>
+<?lvmcp calllink uid="911" tp="1" path="|DateToBoolArray.vi"?>
+<?lvmcp calllink uid="629" tp="1" path="|0c064.vi"?>
+<?lvmcp calllink uid="381" tp="1" path="|DateToBoolArray.vi"?>
+<?lvmcp calllink uid="1553" tp="1" path="|0c070.vi"?>
+<?lvmcp calllink uid="1760" tp="1" path="|429 GenNumber.vi"?>
+<?lvmcp fpclass uid="1672" class="listbox" rsrc="21791" strings="[[1, 6], [&quot;60&quot;, &quot;\u00aa\u2211\u00f8\u00ff\u201c\u02dd\u2206\u00af\u2013\u00cb\u00ab\u00db&quot;, &quot;ARINC429A&quot;, &quot;50&quot;, &quot;kg/h&quot;, &quot;\u2019\u02dd\u2265\u00a3&quot;], [&quot;\u00b1\u00cd\u222b\u2248&quot;, &quot;\u2013\u2248\u222b\u2248\u221a\u02da\u2265\u2206&quot;, &quot;SSD &quot;, &quot;\u2264\u0152\u00a0\u02dd\u00f7\u00b5&quot;, &quot;\u00b5\u2022\u0152\u00aa&quot;, &quot;SSM&quot;]]"?>

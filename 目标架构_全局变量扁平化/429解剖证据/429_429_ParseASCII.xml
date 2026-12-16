@@ -1,0 +1,56 @@
+<VI _name="429 ParseASCII.vi" description="">
+  <Indicator _name="∞Ê±æ∫≈" type="string" uid="1242" uid_parent="root" value="" conIdx="14" connection="recommended" inputs="value:1749.value" />
+  <Indicator _name="∞Ê±æ∫≈∑¢ÀÕΩ· ¯£ø" type="bool" uid="1360" uid_parent="root" value="false" conIdx="17" connection="recommended" inputs="value:708.x &gt;= y?" />
+  <Control _name="∞Ê±æ∫≈≥§∂»" type="int32" uid="1379" uid_parent="root" value="7" conIdx="3" connection="recommended" outputs="value:1379.value" />
+  <Indicator _name="∞Ê±æ∫≈∑¢ÀÕø™ º£ø" type="bool" uid="723" uid_parent="root" value="false" inputs="value:2097.x .and. y?" />
+  <Control _name="ASCII¬Î1" type="array{bool}" uid="699" uid_parent="root" value="[]" conIdx="0" connection="recommended" outputs="value:699.value" />
+  <Control _name="ASCII¬Î2" type="array{bool}" uid="935" uid_parent="root" value="[]" conIdx="1" connection="recommended" outputs="value:935.value" />
+  <Constant _name="’˝‘Ú±Ì¥Ô Ω" type="string" uid="2064" uid_parent="root" value="^\\&quot;" outputs="value:2064.value" />
+  <Constant _name="À—À˜◊÷∑˚¥Æ" type="string" uid="409" uid_parent="root" value="\00" outputs="value:409.value" />
+  <Node _name="Byte Array To String" uid="781" uid_parent="root" outputs="string:781.string" inputs="unsigned byte array:1128.appended array" />
+  <Node _name="Boolean Array To Number" uid="961" uid_parent="root" inputs="Boolean array:935.value" outputs="number:961.number" />
+  <Node _name="Boolean Array To Number" uid="700" uid_parent="root" inputs="Boolean array:699.value" outputs="number:700.number" />
+  <Node _name="Build Array" uid="1128" uid_parent="root" inputs="element:799.unsigned 8bit integer,element:1205.unsigned 8bit integer" outputs="appended array:1128.appended array" />
+  <Node _name="String Length" uid="177" uid_parent="root" inputs="string:1749.value" outputs="length:177.length" />
+  <Structure _name="Case Structure" uid="1013" uid_parent="root" selectin="2097.x .and. y?">
+    <Tunnel _id="In1" uid="1734" uid_parent="1013" inputs="value:781.string" />
+    <CaseFrame selector="False" uid="1080" uid_parent="1013" selectout="">
+      <Tunnel _id="In1" uid="1733" uid_parent="1080" outputs="value:1733.value" />
+      <Tunnel _id="Out1" uid="1748" uid_parent="1080" inputs="value:60.concatenated string" />
+      <Node _name="Global Variable" uid="368" uid_parent="1080" element="APUCSwV" target="429GV.vi" outputs="APUCSwV:368.APUCSwV" />
+      <Node _name="Concatenate Strings" uid="60" uid_parent="1080" outputs="concatenated string:60.concatenated string" inputs="string:368.APUCSwV,string:1733.value" />
+    </CaseFrame>
+    <CaseFrame selector="True" uid="1067" uid_parent="1013" selectout="">
+      <Tunnel _id="In1" uid="1732" uid_parent="1067" outputs="value:1732.value" />
+      <Tunnel _id="Out1" uid="1747" uid_parent="1067" inputs="value:1732.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="1749" uid_parent="1013" outputs="value:1749.value" />
+  </Structure>
+  <Node _name="To Unsigned Byte Integer" uid="799" uid_parent="root" outputs="unsigned 8bit integer:799.unsigned 8bit integer" inputs="number:700.number" />
+  <Node _name="To Unsigned Byte Integer" uid="1205" uid_parent="root" outputs="unsigned 8bit integer:1205.unsigned 8bit integer" inputs="number:961.number" />
+  <Structure _name="Case Structure" uid="1557" uid_parent="root" selectin="708.x &gt;= y?">
+    <Tunnel _id="In1" uid="1984" uid_parent="1557" inputs="value:1749.value" />
+    <CaseFrame selector="False" uid="1960" uid_parent="1557" selectout="">
+      <Tunnel _id="In1" uid="1983" uid_parent="1960" outputs="value:1983.value" />
+      <Tunnel _id="Out1" uid="1344" uid_parent="1960" inputs="value:1983.value" />
+    </CaseFrame>
+    <CaseFrame selector="True" uid="1568" uid_parent="1557" selectout="">
+      <Tunnel _id="In1" uid="1982" uid_parent="1568" />
+      <Tunnel _id="Out1" uid="370" uid_parent="1568" inputs="value:371.value" />
+      <Constant _name="string" type="string" uid="371" uid_parent="1568" value="" outputs="value:371.value" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="1348" uid_parent="1557" outputs="value:1348.value" />
+  </Structure>
+  <Node _name="Global Variable" uid="895" uid_parent="root" element="APUCSwV" target="429GV.vi" inputs="APUCSwV:1348.value" />
+  <Node _name="Greater Or Equal?" uid="708" uid_parent="root" outputs="x &gt;= y?:708.x &gt;= y?" inputs="y:1379.value,x:177.length" comment="ÅÐ¶ÏÊÇ·ñ½áÊø" />
+  <Node _name="Match Pattern" uid="2025" uid_parent="root" outputs="before substring:2025.before substring,after substring:2025.after substring" inputs="string:781.string,regular expression:2064.value" />
+  <Node _name="Empty String/Path?" uid="2073" uid_parent="root" outputs="empty?:2073.empty?" inputs="string/path:2025.before substring" />
+  <Node _name="Empty String/Path?" uid="2081" uid_parent="root" inputs="string/path:373.result string" outputs="empty?:2081.empty?" />
+  <Node _name="Not" uid="2089" uid_parent="root" outputs=".not. x?:2089..not. x?" inputs="x:2081.empty?" />
+  <Node _name="And" uid="2097" uid_parent="root" outputs="x .and. y?:2097.x .and. y?" inputs="y:2089..not. x?,x:2073.empty?" comment="ÅÐ¶ÏÊÇ·ñÒÔ&quot;¿ªÊ¼" />
+  <Node _name="Search and Replace String" uid="373" uid_parent="root" outputs="result string:373.result string" inputs="input string:2025.after substring,search string:409.value" />
+  <FreeLabel comment="×¢3£ºAPUCÐòÁÐºÅÎª³¤¶ÈÎª10µÄ×Ö·û´®£¬Ã¿´Î·¢ËÍ2¸öASCIIÂë×Ö·û£¬·¢ËÍ5´ÎÎªÒ»ÍêÕûµÄAPUCÐòÁÐºÅÐÅÏ¢£»APUCÐòÁÐºÅÒÔ&quot;¿ªÊ¼£¬ÒÔ&quot;½áÎ²£¬×Ö·û´®¸ñÊ½Èç£º&quot;C1101001&quot;¡£" uid="209" uid_parent="root" />
+  <FreeLabel comment="×¢3£ºAPUCÈí¼þ°æ±¾ºÅÎª³¤¶ÈÎª7µÄ×Ö·û´®£¬Ã¿´Î·¢ËÍ2¸öASCIIÂë×Ö·û£¬·¢ËÍ4´ÎÎªÒ»ÍêÕûµÄÈí¼þ°æ±¾ºÅÐÅÏ¢£»Èí¼þ°æ±¾ºÅÒÔ&quot;¿ªÊ¼£¬ÒÔ&quot;½áÎ²£¬×Ö·û´®¸ñÊ½Èç£º&quot;V2.01&quot;¡£" uid="199" uid_parent="root" />
+</VI>
+<?lvmcp pane="4834"?>
+<?lvmcp paneflags="0:20800,1:20800,3:0800,14:0900,17:0900"?>
