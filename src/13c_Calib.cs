@@ -77,7 +77,8 @@ namespace ProductCtrl
                 for (int i = 0; i < kinds.Length; i++)
                 {
                     Button b = Ui.Btn(kinds[i], 4, 24 + i * 60, sel.Width - 8, 52);
-                    b.Font = Ui.F;
+                    // 左侧条只有 90px 宽，14px 才能让「模拟量输入」一行放下，不被挤成三行
+                    b.Font = new Font("Microsoft YaHei", 14f, FontStyle.Regular, GraphicsUnit.Pixel);
                     b.TextAlign = ContentAlignment.MiddleCenter;
                     int idx = i;
                     b.Click += delegate { tabs.SelectedIndex = idx; };
