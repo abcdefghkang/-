@@ -361,6 +361,83 @@ namespace ProductCtrl
                 return;
             }
 
+            // LabVIEW 共享引擎联调：--lvtest=<vi路径> [--lvset=控件=值;...] [--lvget=控件1,控件2]
+            if (args.Length > 0 && args[0].StartsWith("--lvtest"))
+            {
+                string viPath = "";
+                string setSpec = "", getSpec = "";
+                bool onlyRun = false;
+                for (int i = 0; i < args.Length; i++)
+                {
+                    if (args[i].StartsWith("--lvtest=")) viPath = args[i].Substring(9).Trim('"');
+                    else if (args[i].StartsWith("--lvset=")) setSpec = args[i].Substring(8);
+                    else if (args[i].StartsWith("--lvget=")) getSpec = args[i].Substring(8);
+                    else if (args[i] == "--lvrun") onlyRun = true;
+                }
+                System.Text.StringBuilder lb = new System.Text.StringBuilder();
+                string ver, err;
+                if (!LabViewBridge.Connect(out ver, out err))
+                {
+                    lb.AppendLine("连接失败: " + err);
+                }
+                else
+                {
+                    lb.AppendLine("已连接 LabVIEW 自动化服务器, 版本=" + ver);
+                    object vi = null;
+                    try
+                    {
+                        if (viPath.Length > 0)
+                        {
+                            vi = LabViewBridge.OpenVi(viPath);
+                            lb.AppendLine("已打开 VI: " + LabViewBridge.ViName(vi) + "  <-  " + viPath);
+                            if (setSpec.Length > 0)
+                            {
+                                foreach (string kv in setSpec.Split(';'))
+                                {
+                                    if (kv.Trim().Length == 0) continue;
+                                    int eq = kv.IndexOf('=');
+                                    if (eq <= 0) continue;
+                                    string n = kv.Substring(0, eq).Trim();
+                                    string v = kv.Substring(eq + 1).Trim();
+                                    object val = v;
+                                    double d; bool b;
+                                    if (v == "真" || v.Equals("true", StringComparison.OrdinalIgnoreCase)) val = true;
+                                    else if (v == "假" || v.Equals("false", StringComparison.OrdinalIgnoreCase)) val = false;
+                                    else if (double.TryParse(v, out d)) val = d;
+                                    LabViewBridge.SetValue(vi, n, val);
+                                    lb.AppendLine("  写入 " + n + " = " + val);
+                                }
+                            }
+                            if (setSpec.Length > 0) LabViewBridge.Run(vi, true);
+                            else if (onlyRun) LabViewBridge.Run(vi, true);
+                            if (setSpec.Length > 0 || onlyRun) lb.AppendLine("VI 运行结束");
+                            if (getSpec.Length > 0)
+                            {
+                                foreach (string n in getSpec.Split(','))
+                                {
+                                    if (n.Trim().Length == 0) continue;
+                                    try { lb.AppendLine("  读取 " + n.Trim() + " = " + LabViewBridge.GetValue(vi, n.Trim())); }
+                                    catch (Exception gex) { lb.AppendLine("  读取 " + n.Trim() + " 失败: " + gex.Message); }
+                                }
+                            }
+                        }
+                        else lb.AppendLine("未指定 VI 路径，仅验证连接");
+                    }
+                    catch (Exception ex)
+                    {
+                        lb.AppendLine("VI 调用异常: " + ex.Message + " (0x" + System.Runtime.InteropServices.Marshal.GetHRForException(ex).ToString("X8") + ")");
+                    }
+                    finally
+                    {
+                        LabViewBridge.ReleaseVi(ref vi);
+                    }
+                }
+                System.IO.File.WriteAllText(System.IO.Path.Combine(App.ExeDir, "lvtest.txt"),
+                    lb.ToString(), System.Text.Encoding.UTF8);
+                Console.WriteLine(lb.ToString());
+                return;
+            }
+
             if (args.Length > 0 && args[0] == "--check")
             {
                 Console.WriteLine(msg); Console.WriteLine(pmsg); Console.WriteLine(App.InitLog);
