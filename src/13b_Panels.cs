@@ -113,46 +113,46 @@ namespace ProductCtrl
             "stdBool|退出|946|538|115|42";
 
         public const string CalibAI =
-            "stdClust|AI信号信息|0|0|1062|62;" +
-            "stdNum|采集值|5|126|151|26;" +
-            "stdNum|标定值|216|126|151|26;" +
-            "stdNum|实际值|5|185|151|26;" +
-            "stdBool|AI添加采集与实际值|284|177|115|44;" +
-            "stdString|原系数K|15|329|182|32;" +
-            "stdString|原系数B|214|329|182|32;" +
-            "stdString|新系数K|15|388|182|32;" +
-            "stdString|新系数B|214|388|182|32;" +
-            "tableControl|AI线性拟合表|429|106|184|391;" +
-            "stdGraph|AI线性拟合曲线|613|105|434|396;" +
-            "stdBool|AI删除系数&表格|30|450|115|44;" +
-            "stdBool|AI保存系数|157|450|115|44;" +
-            "stdBool|AI线性拟合|284|450|115|44";
+            "stdClust|AI信号信息|5|5|1062|62;" +
+            "stdNum|采集值|10|131|151|26;" +
+            "stdNum|标定值|221|131|151|26;" +
+            "stdNum|实际值|10|190|151|26;" +
+            "stdBool|AI添加采集与实际值|289|182|115|44;" +
+            "stdString|原系数K|20|334|182|32;" +
+            "stdString|原系数B|219|334|182|32;" +
+            "stdString|新系数K|20|393|182|32;" +
+            "stdString|新系数B|219|393|182|32;" +
+            "tableControl|AI线性拟合表|434|111|184|391;" +
+            "stdGraph|AI线性拟合曲线|618|110|434|396;" +
+            "stdBool|AI删除系数&表格|35|455|115|44;" +
+            "stdBool|AI保存系数|162|455|115|44;" +
+            "stdBool|AI线性拟合|289|455|115|44";
 
         public const string CalibDI =
-            "stdClust|DI信号信息|0|0|1062|62;" +
-            "stdBool|DI值|381|188|208|208";
+            "stdClust|DI信号信息|5|5|1062|62;" +
+            "stdBool|DI值|386|193|208|208";
 
         public const string CalibAO =
-            "stdClust|AO信号信息|0|0|1062|62;" +
-            "stdNum|输出值[校准前]|4|101|151|26;" +
-            "stdNum|实际值|215|101|151|26;" +
-            "stdNum|输出值[校准后]|4|225|151|26;" +
-            "stdBool|AO输出值[校准前]|80|137|115|44;" +
-            "stdBool|AO添加输出与实际值|284|137|115|44;" +
-            "stdBool|AO输出值[校准后]|284|218|115|44;" +
-            "stdString|原系数K|15|329|182|32;" +
-            "stdString|原系数B|214|329|182|32;" +
-            "stdString|新系数K|15|388|182|32;" +
-            "stdString|新系数B|214|388|182|32;" +
-            "tableControl|AO线性拟合表|429|106|184|391;" +
-            "stdGraph|AO线性拟合曲线|613|105|434|396;" +
-            "stdBool|AO删除系数&表格|30|450|115|44;" +
-            "stdBool|AO保存系数|157|450|115|44;" +
-            "stdBool|AO线性拟合|284|450|115|44";
+            "stdClust|AO信号信息|5|5|1062|62;" +
+            "stdNum|输出值[校准前]|9|106|151|26;" +
+            "stdNum|实际值|220|106|151|26;" +
+            "stdNum|输出值[校准后]|9|230|151|26;" +
+            "stdBool|AO输出值[校准前]|85|142|115|44;" +
+            "stdBool|AO添加输出与实际值|289|142|115|44;" +
+            "stdBool|AO输出值[校准后]|289|223|115|44;" +
+            "stdString|原系数K|20|334|182|32;" +
+            "stdString|原系数B|219|334|182|32;" +
+            "stdString|新系数K|20|393|182|32;" +
+            "stdString|新系数B|219|393|182|32;" +
+            "tableControl|AO线性拟合表|434|111|184|391;" +
+            "stdGraph|AO线性拟合曲线|618|110|434|396;" +
+            "stdBool|AO删除系数&表格|35|455|115|44;" +
+            "stdBool|AO保存系数|162|455|115|44;" +
+            "stdBool|AO线性拟合|289|455|115|44";
 
         public const string CalibDO =
-            "stdClust|DO信号信息|0|0|1062|62;" +
-            "stdBool|DO值|275|233|442|115";
+            "stdClust|DO信号信息|5|5|1062|62;" +
+            "stdBool|DO值|280|238|442|115";
 
     }
 

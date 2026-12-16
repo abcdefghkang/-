@@ -161,9 +161,9 @@ namespace ProductCtrl
             bool ai = kind == "AI";
 
             // 原图的分组框线来自面板背景图片，这里补画
-            Cluster(pg, "系统标定", 0, ai ? 106 : 86, 404, ai ? 124 : 192);
-            Cluster(pg, "校准系数", 0, 309, 404, 189);
-            Cluster(pg, "拟合曲线", 424, 86, 628, 420);
+            Cluster(pg, "系统标定", 5, ai ? 111 : 91, 404, ai ? 124 : 192);
+            Cluster(pg, "校准系数", 5, 314, 404, 189);
+            Cluster(pg, "拟合曲线", 429, 91, 628, 420);
 
             Fp.Render(pg, ai ? Spec.CalibAI : Spec.CalibAO);
             BuildInfo(pg, kind, c);
@@ -552,9 +552,9 @@ namespace ProductCtrl
             AsButton(load, "加载系数");
             if (load != null) load.Click += delegate { ReloadCoef(); };
 
+            // 原文「返回上一层」是 hidden 控件（calib.txt：TF (hidden)），参考图上也没有这个键
             Button back = FindBtn(this, "返回上一层");
-            AsButton(back, "返回上一层");
-            if (back != null) back.Click += delegate { App.Log("校准界面：返回上一层"); };
+            if (back != null) back.Visible = false;
 
             Button quit = FindBtn(this, "退出");
             AsButton(quit, "退 出");
