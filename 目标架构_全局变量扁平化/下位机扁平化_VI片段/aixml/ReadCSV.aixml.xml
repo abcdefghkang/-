@@ -1,0 +1,12 @@
+<VI _name="ReadCSV.vi" description="Read one CSV config file into a 2D string array via Read From Spreadsheet File (string). File path is a CONSTANT.">
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="2" uid_parent="root" outputs="value:2.value" value="[false,0,&quot;&quot;]" conIdx="0" connection="recommended" />
+  <Indicator _name="Data" type="array.2{string}" uid="3" uid_parent="root" inputs="value:csvArray" value="[]" conIdx="1" connection="recommended" />
+  <Indicator _name="Rows" type="int32" uid="4" uid_parent="root" inputs="value:rows" value="0" conIdx="2" connection="recommended" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="5" uid_parent="root" inputs="value:2.value" value="[false,0,&quot;&quot;]" conIdx="3" connection="recommended" />
+  <Constant _name="Comma" type="string" uid="20" uid_parent="root" value="," outputs="value:comma" />
+  <Constant _name="CsvPath" type="path" uid="21" uid_parent="root" value="C:/TestConfigFile/AI Config.csv" outputs="value:csvPath" />
+  <Call uid="100" uid_parent="root" target="Read From Spreadsheet File.vi" adapt="true" instance="Read From Spreadsheet File (string).vi" inputs="delimiter (\t):comma,file path (dialog if empty):csvPath" outputs="all rows:csvArray,first row:" />
+  <Node _name="Array Size" uid="102" uid_parent="root" inputs="array:csvArray" outputs="size(s):sizes" />
+  <Node _name="Index Array" uid="103" uid_parent="root" inputs="array:sizes,index:zero" outputs="element:rows" />
+  <Constant _name="Zero" type="int32" uid="22" uid_parent="root" value="0" outputs="value:zero" />
+</VI>

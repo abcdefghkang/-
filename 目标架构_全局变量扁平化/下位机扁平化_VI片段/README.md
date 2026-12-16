@@ -1,8 +1,18 @@
-# 下位机扁平化 · 14 个 VI 片段（真实可构建、LabVIEW 2018 可执行）
+# 下位机扁平化 · 16 个 VI（3 个真逻辑已实测跑通）
 
-整个下位机用**扁平架构**重写为 14 个 VI 片段。数据来自真实下位机工程（`原有工程/.../下位机程序/`，85 VI / 7 分区 INI / 消息队列簇）。
+整个下位机用**扁平架构**重写。数据来自真实下位机工程（`原有工程/.../下位机程序/`，85 VI / 7 分区 INI / 消息队列簇）。
 
-## 14 个 VI
+## 三类数据源全部真跑通（★ = 真实逻辑，非骨架）
+
+| VI | 数据源 | LabVIEW 2018 实测结果 |
+|---|---|---|
+| ★ `Init.vi` | `System Config.ini` | **IniCount=33**，Sections/Keys/Values 各 33 元素（7 分区全读出），路径用**常量**，30ms |
+| ★ `ReadCSV.vi` | `AI Config.csv` | **Rows=45**（表头+44 信号），45×21 二维数组真实数据，路径用**常量**，4ms |
+| ★ `ReadAccess.vi` | `产品测控数据库` | **RowCount=28**（28 张表），ACE OLEDB 真连库，路径用**常量**，226ms |
+
+> 路径全部改成**常量**（用户要求），不再用输入控件。因 AIXML 用 cp1252 编码，常量路径必须 ASCII，实测时数据复制到 `C:\TestConfigFile\` / `C:\TestData.mdb`；部署时改成实际的 ASCII 路径即可。
+
+## 16 个 VI 清单
 
 | VI（英文名） | 对应中文职责 | 端子/骨架要点 |
 |---|---|---|
@@ -20,6 +30,8 @@
 | `DataConvert.vi` | 数据转换 | DBL 数组 ↔ 逗号字符串（合并原 12 个 Convert VI） |
 | `MsgProc.vi` | 消息处理 | `[0]命令字/[1]参数`，Index Array + Equal?，无簇无 variant |
 | `SysStatus.vi` | 系统状态 | 线程/时间/错误合并（合并 3 个小工具） |
+| ★ `ReadCSV.vi` | 读 CSV 配置 | `Read From Spreadsheet File.vi`（string 实例）读 45×21 真实数据，路径常量 |
+| ★ `ReadAccess.vi` | 读 Access 数据库 | NI Database API（ACE OLEDB）读 28 张表，路径常量 |
 
 **扁平化要点**：原 `Message Cluster={string,variant}` → `array{string}`；原 `Ini Cluster=[[],[],[],[]]` → 7 个独立二维配置数组；原来 7 个队列引用 → 直接读写全局。
 

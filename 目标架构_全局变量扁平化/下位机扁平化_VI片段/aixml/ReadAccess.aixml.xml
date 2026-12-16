@@ -1,0 +1,42 @@
+<VI _name="ReadAccess.vi" description="Down-machine: open Access via NI Database API (ACE OLEDB), read table(s) into 2D string array. DB path is a CONSTANT. Logic from AppCache_Init (E2E passed, 28 tables).">
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="3" uid_parent="root" outputs="value:3.value" value="[false,0,&quot;&quot;]" conIdx="0" connection="recommended" />
+  <Indicator _name="RowCount" type="int32" uid="5" uid_parent="root" inputs="value:tblCount" value="0" conIdx="1" connection="recommended" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="7" uid_parent="root" inputs="value:dbErr" value="[false,0,&quot;&quot;]" conIdx="2" connection="recommended" />
+  <Constant _name="DBPathConst" type="string" uid="2" uid_parent="root" value="C://TestData.mdb" outputs="value:2.value" />
+  <Constant _name="OpenPrefix" type="string" uid="17" uid_parent="root" value="Provider=Microsoft.ACE.OLEDB.12.0;Persist Security Info=False;Data Source=" outputs="value:openP" />
+  <Constant _name="SelPrefix" type="string" uid="18" uid_parent="root" value="SELECT * FROM [" outputs="value:selP" />
+  <Constant _name="SelSuffix" type="string" uid="19" uid_parent="root" value="]" outputs="value:selS" />
+  <Constant _name="TableList" type="array{string}" uid="20" uid_parent="root" value="[00 ÐÅºÅ×Ü±í]" outputs="value:tblList" />
+  <Constant _name="TableSeed" type="cluster{string.Name,array.2{string}.Data}" uid="13" uid_parent="root" value="[&quot;&quot;,[]]" outputs="value:seed" />
+  <Constant _name="SelPrefix" type="string" uid="18" uid_parent="root" value="SELECT * FROM [" outputs="value:selP" />
+  <Constant _name="SelSuffix" type="string" uid="19" uid_parent="root" value="]" outputs="value:selS" />
+  <Constant _name="OpenPrefix" type="string" uid="17" uid_parent="root" value="Provider=Microsoft.ACE.OLEDB.12.0;Persist Security Info=False;Data Source=" outputs="value:openP" />
+  <Constant _name="SelPrefix" type="string" uid="18" uid_parent="root" value="SELECT * FROM [" outputs="value:selP" />
+  <Constant _name="SelSuffix" type="string" uid="19" uid_parent="root" value="]" outputs="value:selS" />
+  <Constant _name="TableList" type="array{string}" uid="20" uid_parent="root" value="[00 ÐÅºÅ×Ü±í,01 ´«¸ÐÆ÷ÅäÖÃ±í,01 ´®¿ÚÅäÖÃ,01 ´æ´¢ÎÄ¼þÅäÖÃ±í,01 ·¢ËÍÖÁ²úÆ·ÔË×ªÊý¾Ý±í,01 ·¢ËÍÖÁÉè±¸ÔË×ªÊý¾Ý±í,01 ¿Ø¼þÇúÏßÅäÖÃ±í,01 ¿Ø¼þÊýÖµÅäÖÃ±í,01 ¿Ø¼þÒÇ±íÅäÖÃ±í,01 Èí¼þÅäÖÃ±í,01 ÏµÍ³Ð£×¼ÅäÖÃ,01 ÐÅºÅ×Ü±í,01_ÓÃ»§¹ÜÀí,02 °å¿¨×ÊÔ´¶¨Òå,02 Ó²¼þÅäÖÃ±í,04 Èí¼þÐÅÏ¢²éÑ¯×Ü±í,04 Èí¼þÐÅÏ¢²éÑ¯×Ü±í111,04 Èí¼þÐÅÏ¢²éÑ¯×Ü±í222,°å¿¨Àà±ð,°å¿¨Á¬½ÓÆ÷Ó°Éä±í,µ¥Î»¶¨Òå±í,µ÷ÀíÏäÄÚ²¿²åÍ·Ó°Éä±í,¶ÏÁ¬°åË÷ÒýÓ°Éä±í,Ä£¿é¶Ë¿Ú¶¨Òå,Èí¼þ¿Ø¼þÀà±ð,ÏßÀÂÑÕÉ«±í,ÏßÐÍ¶¨Òå±í,Õ³Ìù´íÎó]" outputs="value:tblList" />
+  <Node _name="Concatenate Strings" uid="50" uid_parent="root" inputs="string:openP,string:2.value" outputs="concatenated string:connstr" />
+  <Call uid="51" uid_parent="root" target="NI_Database_API.lvlib:DB Tools Open Connec (String).vi" inputs="connection information:connstr,error in (no error):3.value" outputs="connection reference:conn,error out:openDbErr" />
+  <Structure _name="For Loop" count="" maxin="" maxout="" uid="300" uid_parent="root">
+    <Tunnel _id="In1" inputs="value:tblList" mode="index" outputs="value:tname" uid="301" uid_parent="300" />
+    <Tunnel _id="In2" inputs="value:selP" outputs="value:selPIn" uid="302" uid_parent="300" />
+    <Tunnel _id="In3" inputs="value:selS" outputs="value:selSIn" uid="303" uid_parent="300" />
+    <Tunnel _id="In5" inputs="value:seed" outputs="value:seedIn" uid="305" uid_parent="300" />
+    <ShiftReg uid="306" uid_parent="300">
+      <Left inputs="value:conn" outputs="value:connIn" uid="307" uid_parent="306" />
+      <Right inputs="value:connIn" outputs="value:connOut" uid="308" uid_parent="306" />
+    </ShiftReg>
+    <ShiftReg uid="309" uid_parent="300">
+      <Left inputs="value:openDbErr" outputs="value:errLoopIn" uid="310" uid_parent="309" />
+      <Right inputs="value:freeErr" outputs="value:errAfter" uid="311" uid_parent="309" />
+    </ShiftReg>
+    <Constant _name="Shape2D" type="array.2{string}" uid="312" uid_parent="300" value="[]" outputs="value:shapeLocal" />
+    <Node _name="Concatenate Strings" uid="313" uid_parent="300" inputs="string:selPIn,string:tname,string:selSIn" outputs="concatenated string:sql" />
+    <Call uid="320" uid_parent="300" adapt="true" instance="NI_Database_API.lvlib:Conn Execute.vi" target="NI_Database_API.lvlib:DB Tools Execute Query.vi" inputs="cache size (1):,error in (no error):errLoopIn,cursor type:,SQL query:sql,connection reference:connIn" outputs="error out:execErr,recordset reference:rs" />
+    <Call uid="330" uid_parent="300" adapt="true" instance="NI_Database_API.lvlib:Rec Fetch Recordset Data (R).vi" target="NI_Database_API.lvlib:DB Tools Fetch Recordset Data.vi" inputs="error in (no error):execErr,recordset reference:rs" outputs="error out:fetchErr,recordset data:rdata,recordset reference out:rsOut" />
+    <Node _name="Variant To Data" uid="335" uid_parent="300" inputs="Variant:rdata,type:shapeLocal,error in:fetchErr" outputs="data:strData,error out:convErr" />
+    <Call uid="340" uid_parent="300" adapt="true" instance="NI_Database_API.lvlib:Rec Destroy - Connection.vi" target="NI_Database_API.lvlib:DB Tools Free Object.vi" inputs="error in (no error):convErr,recordset reference:rsOut" outputs="error out:freeErr" />
+    <Node _name="Bundle By Name" uid="350" uid_parent="300" fields="Name,Data" inputs="input cluster:seedIn,Name:tname,Data:strData" outputs="output cluster:recT" />
+    <Tunnel _id="Out1" inputs="value:recT" mode="index" outputs="value:tblArr" uid="360" uid_parent="300" />
+  </Structure>
+  <Call uid="52" uid_parent="root" target="NI_Database_API.lvlib:DB Tools Close Connection.vi" inputs="connection reference:connOut,error in (no error):errAfter" outputs="error out:dbErr" />
+  <Node _name="Array Size" uid="53" uid_parent="root" inputs="array:tblArr" outputs="size(s):tblCount" /></VI>

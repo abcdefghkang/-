@@ -24,6 +24,8 @@
 		<Item Name="DataConvert.vi" Type="VI" URL="./DataConvert.vi"/>
 		<Item Name="MsgProc.vi" Type="VI" URL="./MsgProc.vi"/>
 		<Item Name="SysStatus.vi" Type="VI" URL="./SysStatus.vi"/>
+		<Item Name="ReadCSV.vi" Type="VI" URL="./ReadCSV.vi"/>
+		<Item Name="ReadAccess.vi" Type="VI" URL="./ReadAccess.vi"/>
 		<Item Name="Dependencies" Type="Dependencies"/>
 		<Item Name="程序生成规范" Type="Build"/>
 	</Item>

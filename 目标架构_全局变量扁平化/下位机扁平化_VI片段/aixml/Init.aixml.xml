@@ -1,5 +1,5 @@
 <VI _name="Init.vi" description="Down-machine startup: read ALL sections/keys of System Config.ini via Config Data API. Outputs flat parallel arrays (Section/Key/Value) - no cluster, no variant. Core copied from AppCache_Init which passed LabVIEW E2E (INI 39 keys).">
-  <Control _name="IniPath" type="path" uid="1" uid_parent="root" outputs="value:1.value" value="" conIdx="0" connection="recommended" />
+  <Constant _name="IniPath" type="path" uid="1" uid_parent="root" value="C://TestConfigFile//System Config.ini" outputs="value:1.value" />
   <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="3" uid_parent="root" outputs="value:3.value" value="[false,0,&quot;&quot;]" conIdx="1" connection="recommended" />
   <Indicator _name="Ready" type="bool" uid="4" uid_parent="root" inputs="value:readyBool" value="false" conIdx="2" connection="recommended" />
   <Indicator _name="IniCount" type="int32" uid="5" uid_parent="root" inputs="value:iniCountNet" value="0" conIdx="3" connection="recommended" />
