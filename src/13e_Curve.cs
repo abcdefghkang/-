@@ -27,9 +27,9 @@ namespace ProductCtrl
         // 各参数满量程：纵轴为百分比(0~110)，曲线按满量程折算后绘制
         private static readonly double[] FullScale = { 110, 110, 500, 500, 400, 120, 400, 300, 100, 100 };
 
-        private static readonly Color PageBg = Color.FromArgb(153, 153, 204);
-        private static readonly Color ItemBg = Color.FromArgb(204, 204, 204);
-        private static readonly Color ItemText = Color.FromArgb(0, 0, 90);
+        private static readonly Color PageBg = Color.FromArgb(241, 244, 249);
+        private static readonly Color ItemBg = Color.FromArgb(255, 255, 255);
+        private static readonly Color ItemText = Color.FromArgb(31, 41, 55);
 
         public static int StartTab = 1;
 
@@ -62,13 +62,13 @@ namespace ProductCtrl
             white.Location = new Point(1229, 8);
             white.Size = new Size(174, 55);
             white.BackColor = Color.White;
-            white.BorderStyle = BorderStyle.Fixed3D;
+            white.BorderStyle = BorderStyle.FixedSingle;
             this.Controls.Add(white);
 
             // 左上「编辑曲线参数」按钮（参考图 76,26 18x18）
             Button edit = new Button();
             edit.Text = "✎";
-            edit.Font = new Font("宋体", 9f);
+            edit.Font = new Font("微软雅黑", 9f);
             edit.Location = new Point(76, 26);
             edit.Size = new Size(18, 18);
             edit.FlatStyle = FlatStyle.Flat;
@@ -87,12 +87,12 @@ namespace ProductCtrl
             {
                 Button b = new Button();
                 b.Text = glyph[i];
-                b.Font = new Font("宋体", 9f);
+                b.Font = new Font("微软雅黑", 9f);
                 b.Location = new Point(51 + i * 25, 139);
                 b.Size = new Size(20, 20);
                 b.FlatStyle = FlatStyle.Flat;
-                b.FlatAppearance.BorderColor = Color.FromArgb(90, 90, 150);
-                b.BackColor = Color.FromArgb(224, 224, 240);
+                b.FlatAppearance.BorderColor = Color.FromArgb(178, 188, 202);
+                b.BackColor = Color.White;
                 b.TabStop = false;
                 b.Tag = tips[i];
                 tip.SetToolTip(b, tips[i]);
@@ -132,8 +132,8 @@ namespace ProductCtrl
             // 标题（参考图 761..1109 / 209..238）
             Label title = new Label();
             title.Text = "产品控制器总线重要参数";
-            title.Font = new Font("宋体", 22f, FontStyle.Bold);
-            title.ForeColor = Color.FromArgb(12, 18, 70);
+            title.Font = new Font("微软雅黑", 16f, FontStyle.Bold);
+            title.ForeColor = Color.FromArgb(31, 41, 55);
             title.BackColor = PageBg;
             title.Location = new Point(735, 200);
             title.Size = new Size(400, 42);
@@ -162,7 +162,7 @@ namespace ProductCtrl
         {
             Button b = new Button();
             b.Text = text;
-            b.Font = new Font("宋体", 9f);
+            b.Font = new Font("微软雅黑", 9f);
             b.Location = new Point(x, 216);
             b.Size = new Size(100, 20);
             b.FlatStyle = FlatStyle.Flat;
@@ -232,7 +232,7 @@ namespace ProductCtrl
 
             Label name = new Label();
             name.Text = SeriesNames[i];
-            name.Font = new Font("宋体", 9.5f);
+            name.Font = new Font("微软雅黑", 9.5f);
             name.ForeColor = ItemText;
             name.BackColor = Color.Transparent;
             name.Location = new Point(17, 0);
@@ -257,7 +257,7 @@ namespace ProductCtrl
             v.BorderStyle = BorderStyle.FixedSingle;
             v.TextAlign = ContentAlignment.MiddleLeft;
             v.Padding = new Padding(3, 0, 0, 0);
-            v.Font = new Font("宋体", 10f);
+            v.Font = new Font("微软雅黑", 10f);
             v.UseCompatibleTextRendering = true;
             inner.Controls.Add(v);
             legendVals[i] = v;
@@ -277,7 +277,7 @@ namespace ProductCtrl
             logBox.ScrollBars = ScrollBars.Vertical;
             logBox.ReadOnly = true;
             logBox.BackColor = Color.White;
-            logBox.Font = new Font("宋体", 9f);
+            logBox.Font = new Font("微软雅黑", 9f);
             host.Controls.Add(logBox);
         }
 
@@ -309,10 +309,10 @@ namespace ProductCtrl
             l.Location = new Point(x, y);
             l.Size = new Size(w, h);
             l.BackColor = Color.FromArgb(204, 204, 204);
-            l.BorderStyle = BorderStyle.Fixed3D;
+            l.BorderStyle = BorderStyle.FixedSingle;
             l.TextAlign = ContentAlignment.MiddleLeft;
             l.Padding = new Padding(4, 0, 0, 0);
-            l.Font = new Font("宋体", 10f);
+            l.Font = new Font("微软雅黑", 10f);
             l.UseCompatibleTextRendering = true;
             host.Controls.Add(l);
             return l;
@@ -408,7 +408,7 @@ namespace ProductCtrl
             public ChartCanvas()
             {
                 // 参考图：控件底为浅灰 221，绘图区（黑底）在控件内 (81,13)-(1507,870)
-                this.BackColor = Color.FromArgb(221, 221, 221);
+                this.BackColor = Color.FromArgb(241, 244, 249);
                 for (int i = 0; i < 10; i++) { series.Add(new List<double>()); vis[i] = true; }
                 this.SetStyle(ControlStyles.AllPaintingInWmPaint |
                               ControlStyles.OptimizedDoubleBuffer |
@@ -488,7 +488,7 @@ namespace ProductCtrl
                 // 参考图：绘图区 94,262 - 1520,1119（控件 13,249 起，故内缩 81/30/13/51）
                 int left = LeftOf(W), right = RightOf(W);
                 int top = TopOf(H), bottom = BottomOf(H);
-                using (Brush page = new SolidBrush(Color.FromArgb(221, 221, 221)))
+                using (Brush page = new SolidBrush(Color.FromArgb(241, 244, 249)))
                     g.FillRectangle(page, this.ClientRectangle);
                 if (right <= left || bottom <= top) return;
                 using (Brush bk = new SolidBrush(Color.Black))
@@ -511,7 +511,7 @@ namespace ProductCtrl
                 using (Pen ax = new Pen(Color.FromArgb(170, 170, 170)))
                     g.DrawRectangle(ax, left, top, right - left, bottom - top);
 
-                using (Font f = new Font("宋体", 8.5f))
+                using (Font f = new Font("微软雅黑", 8.5f))
                 using (Brush br = new SolidBrush(Color.Black))
                 {
                     // 纵轴 0.0 ~ 110.0，每 5 一格，刻度在纵轴左侧
@@ -599,7 +599,7 @@ namespace ProductCtrl
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 g.Clear(PageBg);
 
-                using (Font ft = new Font("宋体", 17f, FontStyle.Bold))
+                using (Font ft = new Font("微软雅黑", 17f, FontStyle.Bold))
                 using (Brush br = new SolidBrush(Ink))
                 {
                     string t = "产品测控系统原理框图";
@@ -641,7 +641,7 @@ namespace ProductCtrl
                 LegendRow(g, lx, ly + 102, Color.FromArgb(240, 120, 0), "电源与执行机构");
                 LegendRow(g, lx, ly + 136, Color.FromArgb(120, 120, 120), "以太网 / 数据存储");
 
-                using (Font fn = new Font("宋体", 10f))
+                using (Font fn = new Font("微软雅黑", 10f))
                 using (Brush br = new SolidBrush(Color.FromArgb(40, 40, 90)))
                 {
                     g.DrawString("说明：飞机总线经接口适配箱进入 PXI 机箱的 429/422/IO 板卡，" +
@@ -655,7 +655,7 @@ namespace ProductCtrl
             {
                 using (Pen p = new Pen(c, 3f))
                     g.DrawLine(p, x, y + 8, x + 44, y + 8);
-                using (Font f = new Font("宋体", 10.5f))
+                using (Font f = new Font("微软雅黑", 10.5f))
                 using (Brush b = new SolidBrush(Color.FromArgb(30, 30, 70)))
                     g.DrawString(text, f, b, x + 54, y);
             }
@@ -670,13 +670,13 @@ namespace ProductCtrl
                     using (Pen pen = new Pen(Line, 2f))
                         g.DrawPath(pen, path);
                 }
-                using (Font ft = new Font("宋体", 11f, FontStyle.Bold))
+                using (Font ft = new Font("微软雅黑", 11f, FontStyle.Bold))
                 using (Brush tb = new SolidBrush(Ink))
                 {
                     SizeF sz = g.MeasureString(title, ft);
                     g.DrawString(title, ft, tb, x + (w - sz.Width) / 2f, y + 8);
                 }
-                using (Font f = new Font("宋体", 9.5f))
+                using (Font f = new Font("微软雅黑", 9.5f))
                 using (Brush b = new SolidBrush(Color.FromArgb(40, 40, 80)))
                 {
                     for (int i = 0; i < lines.Length; i++)
@@ -696,7 +696,7 @@ namespace ProductCtrl
                     if (both) ArrowHead(g, p, x2, y2, x1, y1);
                 }
                 if (label == null || label.Length == 0) return;
-                using (Font f = new Font("宋体", 9.5f))
+                using (Font f = new Font("微软雅黑", 9.5f))
                 {
                     SizeF sz = g.MeasureString(label, f);
                     float lx = (x1 + x2) / 2f - sz.Width / 2f;

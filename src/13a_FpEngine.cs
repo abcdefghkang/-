@@ -56,6 +56,7 @@ namespace ProductCtrl
 
         public static void Title(Control c, string text, float size, int y, Color color)
         {
+            if (size > 16f) size = 16f;   // 原版面 20pt 起的大标题收敛到 16pt，避免笨重
             c.Paint += delegate(object s, PaintEventArgs e)
             {
                 Control ctl = (Control)s;
@@ -181,7 +182,7 @@ namespace ProductCtrl
             Label v = new Label();
             v.Font = Ui.FV;
             v.BackColor = Ui.FpField;
-            v.BorderStyle = BorderStyle.Fixed3D;
+            v.BorderStyle = BorderStyle.FixedSingle;
             v.TextAlign = isStr ? ContentAlignment.MiddleLeft : ContentAlignment.MiddleRight;
             v.Padding = isStr ? new Padding(4, 0, 0, 0) : new Padding(0, 0, 4, 0);
             v.UseCompatibleTextRendering = true;
@@ -263,7 +264,7 @@ namespace ProductCtrl
             Place(b, it);
             b.Text = "";
             b.FlatStyle = FlatStyle.Flat;
-            b.FlatAppearance.BorderColor = Color.FromArgb(90, 90, 90);
+            b.FlatAppearance.BorderColor = Color.FromArgb(178, 188, 202);
             b.BackColor = Ui.FpLedOff;
             b.TabStop = false;
             b.Tag = it.Label;
@@ -318,8 +319,13 @@ namespace ProductCtrl
             Panel inner = new Panel();
             inner.Location = new Point(0, top);
             inner.Size = new Size(it.W, it.H - top);
-            inner.BackColor = Bg;
-            inner.BorderStyle = BorderStyle.FixedSingle;
+            inner.BackColor = Color.White;
+            // 扁平浅边框：不再用 FixedSingle（黑边），改为自绘 1px 浅灰
+            inner.Paint += delegate(object s, PaintEventArgs e)
+            {
+                using (Pen pen = new Pen(Color.FromArgb(203, 212, 224)))
+                    e.Graphics.DrawRectangle(pen, 0, 0, inner.Width - 1, inner.Height - 1);
+            };
             g.Controls.Add(inner);
             if (it.Label != null && it.Label.Length > 0 && !XPanels.ContainsKey(it.Label))
                 XPanels[it.Label] = inner;
@@ -469,6 +475,7 @@ namespace ProductCtrl
             g.RowHeadersVisible = false;
             g.Font = Ui.FS;
             g.BackgroundColor = Color.White;
+            StyleGrid(g);
             g.Columns.Add("c0", "采集值");
             g.Columns.Add("c1", "实际值");
             g.Columns[0].Width = 84;
@@ -478,8 +485,27 @@ namespace ProductCtrl
             return g;
         }
 
-        private static Control ListBoxCtl(FpItem it)
+        // 统一表格样式：浅表头、只留横线、加大行高，供各面板复用
+        public static void StyleGrid(DataGridView g)
         {
+            g.BorderStyle = BorderStyle.None;
+            g.AllowUserToResizeRows = false;
+            g.RowHeadersVisible = false;
+            g.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            g.GridColor = Color.FromArgb(234, 238, 244);
+            g.RowTemplate.Height = 26;
+            g.ColumnHeadersHeight = 32;
+            g.EnableHeadersVisualStyles = false;
+            g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            g.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(246, 248, 252);
+            g.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(90, 100, 115);
+            g.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft YaHei", 9f, FontStyle.Bold);
+            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(246, 248, 252);
+            g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(226, 238, 255);
+            g.DefaultCellStyle.SelectionForeColor = Color.FromArgb(31, 41, 55);
+        }
+
+        private static Control ListBoxCtl(FpItem it)        {
             ListBox l = new ListBox();
             Place(l, it);
             l.Font = Ui.F;

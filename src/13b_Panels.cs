@@ -311,7 +311,7 @@ namespace ProductCtrl
             for (int i = 0; i < names.Length; i++)
             {
                 Label l = Ui.Label(names[i], 4 + i * cw, 20, cw - 4, 17);
-                l.Font = new Font("宋体", 8f);
+                l.Font = new Font("微软雅黑", 8f);
                 p.Controls.Add(l);
                 Label v = Ui.Value(names[i], 4 + i * cw, 37, cw - 8, 22, "");
                 p.Controls.Add(v);
@@ -329,12 +329,12 @@ namespace ProductCtrl
             for (int i = 0; i < 3; i++)
             {
                 Label cap = Ui.Label(caps[i], 4 + i * cw, 0, cw - 6, 12);
-                cap.Font = new Font("宋体", 8f);
+                cap.Font = new Font("微软雅黑", 8f);
                 p.Controls.Add(cap);
                 Label v = new Label();
                 v.Location = new Point(4 + i * cw, 12);
                 v.Size = new Size(cw - 8, Math.Max(12, p.Height - 13));
-                v.Font = new Font("宋体", 8f);
+                v.Font = new Font("微软雅黑", 8f);
                 v.BackColor = Color.White;
                 v.BorderStyle = BorderStyle.FixedSingle;
                 v.TextAlign = ContentAlignment.MiddleRight;
@@ -369,7 +369,7 @@ namespace ProductCtrl
             g.AllowUserToAddRows = false;
             g.RowHeadersVisible = false;
             g.ColumnHeadersVisible = false;
-            g.Font = new Font("宋体", 8f);
+            g.Font = new Font("微软雅黑", 8f);
             g.BackgroundColor = Color.White;
             g.ScrollBars = ScrollBars.None;
             for (int i = 0; i < 40; i++)
@@ -561,7 +561,7 @@ namespace ProductCtrl
                     led.BackColor = Ui.FpLedOff;
                     p.Controls.Add(led);
                     Label l = Ui.Label(names[idx], x + 16, y - 3, cw - 20, 16);
-                    l.Font = new Font("宋体", 8f);
+                    l.Font = new Font("微软雅黑", 8f);
                     p.Controls.Add(l);
                 }
             }
@@ -577,7 +577,7 @@ namespace ProductCtrl
             g.ReadOnly = true;
             g.AllowUserToAddRows = false;
             g.RowHeadersVisible = false;
-            g.Font = new Font("宋体", 9f);
+            g.Font = new Font("微软雅黑", 9f);
             g.BackgroundColor = Color.White;
             for (int i = 0; i < cols.Length; i++) g.Columns.Add("c" + i, cols[i]);
             System.Data.DataTable t = App.Table(tableName);
@@ -1023,7 +1023,7 @@ namespace ProductCtrl
                         string nm = s.Name == null ? "" : s.Name;
                         if (nm.Length > 12) nm = nm.Substring(0, 11) + "…";
                         Label name = Ui.Label(nm, x, y, 152, 18);
-                        name.Font = new Font("宋体", 8f);
+                        name.Font = new Font("微软雅黑", 8f);
                         // 参考图每行名称也是白底带框
                         name.BackColor = Color.White;
                         name.BorderStyle = BorderStyle.FixedSingle;
@@ -1040,7 +1040,7 @@ namespace ProductCtrl
                         v.Size = new Size(62, 18);
                         v.BackColor = Color.White;
                         v.BorderStyle = BorderStyle.FixedSingle;
-                        v.Font = new Font("宋体", 8f);
+                        v.Font = new Font("微软雅黑", 8f);
                         v.TextAlign = ContentAlignment.MiddleRight;
                         v.Padding = new Padding(0, 0, 2, 0);
                         v.UseCompatibleTextRendering = true;

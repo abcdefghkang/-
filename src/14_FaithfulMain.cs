@@ -343,6 +343,10 @@ namespace ProductCtrl
                 else if (dlg == "glovar") f = new UserSettingForm();
                 else if (dlg == "varmon") f = new VarMonitorForm();
                 else if (dlg == "commdebug") f = new CommDebugForm();
+                else if (dlg == "monitor") f = new PanelWindow("产品电接口参数监控", new MonitorPanel());
+                else if (dlg == "curve") f = new PanelWindow("产品参数曲线", new CurveFaithfulPanel());
+                else if (dlg == "calib") f = new PanelWindow("系统校准", new CalibFaithfulPanel());
+                else if (dlg == "comm429") f = new PanelWindow("429通信", new Comm429FaithfulPanel());
                 else if (dlg == "splash") f = new SplashForm();
                 if (f != null)
                 {

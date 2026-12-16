@@ -15,9 +15,10 @@ namespace ProductCtrl
     // ============================================================
     public class Comm429FaithfulPanel : Panel
     {
-        private static readonly Color PageBg = Color.White;
-        private static readonly Color Band = Color.FromArgb(0, 102, 204);
-        private static readonly Color FieldBg = Color.FromArgb(221, 221, 221);
+        private static readonly Color PageBg = Color.FromArgb(241, 244, 249);
+        private static readonly Color Band = Color.FromArgb(31, 111, 235);
+        private static readonly Color FieldBg = Color.White;
+        private static readonly Color Line = Color.FromArgb(203, 212, 224);
 
         private long lastVersion = 0;
         private Button ledState;
@@ -36,10 +37,12 @@ namespace ProductCtrl
             // ---- 顶部白色条：退出 ----
             Button exit = new Button();
             exit.Text = "退出";
-            exit.Font = new Font("宋体", 9f);
+            exit.Font = Ui.F;
             exit.Location = new Point(960, 4);
             exit.Size = new Size(76, 26);
-            exit.FlatStyle = FlatStyle.System;
+            exit.FlatStyle = FlatStyle.Flat;
+            exit.FlatAppearance.BorderColor = Line;
+            exit.BackColor = Color.White;
             exit.Click += delegate
             {
                 FaithfulMainForm f = this.FindForm() as FaithfulMainForm;
@@ -54,7 +57,7 @@ namespace ProductCtrl
             band.BackColor = Band;
             Label tt = new Label();
             tt.Text = "429通信";
-            tt.Font = new Font("宋体", 22f, FontStyle.Bold);
+            tt.Font = new Font("微软雅黑", 16f, FontStyle.Bold);
             tt.ForeColor = Color.White;
             tt.BackColor = Color.Transparent;
             tt.Location = new Point(0, 0);
@@ -70,10 +73,10 @@ namespace ProductCtrl
             sn.Location = new Point(842, 95);
             sn.Size = new Size(145, 22);
             sn.BackColor = FieldBg;
-            sn.BorderStyle = BorderStyle.Fixed3D;
+            sn.BorderStyle = BorderStyle.FixedSingle;
             sn.TextAlign = ContentAlignment.MiddleLeft;
             sn.Padding = new Padding(4, 0, 0, 0);
-            sn.Font = new Font("宋体", 9f);
+            sn.Font = Ui.F;
             sn.Text = "x 00000000";
             sn.UseCompatibleTextRendering = true;
             this.Controls.Add(sn);
@@ -84,7 +87,7 @@ namespace ProductCtrl
             ledState.Size = new Size(14, 14);
             ledState.Text = "";
             ledState.FlatStyle = FlatStyle.Flat;
-            ledState.FlatAppearance.BorderColor = Color.FromArgb(90, 90, 90);
+            ledState.FlatAppearance.BorderColor = Color.FromArgb(178, 188, 202);
             ledState.BackColor = Ui.FpLedOn;
             ledState.TabStop = false;
             this.Controls.Add(ledState);
@@ -93,11 +96,15 @@ namespace ProductCtrl
             Panel tabHead = new Panel();
             tabHead.Location = new Point(27, 95);
             tabHead.Size = new Size(96, 24);
-            tabHead.BackColor = FieldBg;
-            tabHead.BorderStyle = BorderStyle.FixedSingle;
+            tabHead.BackColor = Color.White;
+            tabHead.BorderStyle = BorderStyle.None;
+            tabHead.Paint += delegate(object s, PaintEventArgs e)
+            {
+                using (Pen pen = new Pen(Line)) e.Graphics.DrawRectangle(pen, 0, 0, tabHead.Width - 1, tabHead.Height - 1);
+            };
             Label tl = new Label();
             tl.Text = "发送参数";
-            tl.Font = new Font("宋体", 9f);
+            tl.Font = Ui.F;
             tl.Location = new Point(7, 2);
             tl.Size = new Size(82, 20);
             tl.BackColor = Color.Transparent;
@@ -109,7 +116,11 @@ namespace ProductCtrl
             page.Location = new Point(27, 119);
             page.Size = new Size(276, 994);
             page.BackColor = PageBg;
-            page.BorderStyle = BorderStyle.FixedSingle;
+            page.BorderStyle = BorderStyle.None;
+            page.Paint += delegate(object s, PaintEventArgs e)
+            {
+                using (Pen pen = new Pen(Line)) e.Graphics.DrawRectangle(pen, 0, 0, page.Width - 1, page.Height - 1);
+            };
             this.Controls.Add(page);
 
             BuildSendGroups(page);
@@ -128,16 +139,23 @@ namespace ProductCtrl
             list.RowHeadersVisible = true;
             list.RowHeadersWidth = 51;
             list.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
-            list.RowTemplate.Height = 20;
-            list.ColumnHeadersHeight = 20;
+            list.RowTemplate.Height = 24;
+            list.ColumnHeadersHeight = 30;
             list.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             list.BackgroundColor = Color.White;
-            list.GridColor = Color.FromArgb(160, 160, 160);
-            list.Font = new Font("宋体", 8f);
-            list.ColumnHeadersDefaultCellStyle.Font = new Font("宋体", 8f);
-            list.ColumnHeadersDefaultCellStyle.BackColor = FieldBg;
-            list.RowHeadersDefaultCellStyle.BackColor = FieldBg;
-            list.RowHeadersDefaultCellStyle.Font = new Font("宋体", 8f);
+            list.GridColor = Color.FromArgb(234, 238, 244);
+            list.BorderStyle = BorderStyle.None;
+            list.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            list.EnableHeadersVisualStyles = false;
+            list.Font = Ui.FS;
+            list.ColumnHeadersDefaultCellStyle.Font = new Font("微软雅黑", 9f, FontStyle.Bold);
+            list.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(246, 248, 252);
+            list.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(90, 100, 115);
+            list.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(246, 248, 252);
+            list.RowHeadersDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 253);
+            list.RowHeadersDefaultCellStyle.Font = Ui.FS;
+            list.DefaultCellStyle.SelectionBackColor = Color.FromArgb(226, 238, 255);
+            list.DefaultCellStyle.SelectionForeColor = Color.FromArgb(31, 41, 55);
             list.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             list.Columns.Add("l", "标号");
             list.Columns.Add("n", "信号名称");
@@ -238,12 +256,12 @@ namespace ProductCtrl
             g.Paint += delegate(object s, PaintEventArgs e)
             {
                 Control ctl = (Control)s;
-                using (Pen pen = new Pen(Color.FromArgb(120, 120, 120)))
+                using (Pen pen = new Pen(Line))
                     e.Graphics.DrawRectangle(pen, 0, 16, ctl.Width - 1, ctl.Height - 17);
             };
             Label t = new Label();
             t.Text = title;
-            t.Font = new Font("宋体", 9f);
+            t.Font = Ui.F;
             t.Location = new Point(6, 0);
             t.Size = new Size(w - 12, 16);
             t.BackColor = PageBg;
@@ -268,7 +286,7 @@ namespace ProductCtrl
             led.Size = new Size(26, 16);
             led.Text = "";
             led.FlatStyle = FlatStyle.Flat;
-            led.FlatAppearance.BorderColor = Color.FromArgb(80, 80, 80);
+            led.FlatAppearance.BorderColor = Color.FromArgb(178, 188, 202);
             led.BackColor = Ui.FpLedOff;
             led.TabStop = false;
             host.Controls.Add(led);
@@ -282,10 +300,10 @@ namespace ProductCtrl
             l.Location = new Point(x, y);
             l.Size = new Size(w, h);
             l.BackColor = FieldBg;
-            l.BorderStyle = BorderStyle.Fixed3D;
+            l.BorderStyle = BorderStyle.FixedSingle;
             l.TextAlign = ContentAlignment.MiddleLeft;
             l.Padding = new Padding(4, 0, 0, 0);
-            l.Font = new Font("宋体", 8.5f);
+            l.Font = new Font("微软雅黑", 9f);
             l.UseCompatibleTextRendering = true;
             return l;
         }
