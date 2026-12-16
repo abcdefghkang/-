@@ -24,23 +24,34 @@ namespace ProductCtrl
     {
         public const string PspHostInProject = "192.168.0.200";
 
-        // 采集量 → 共享变量：候选 VarBus 键按顺序取第一个有值的
-        // （不同版本工程的参数名不完全一致，用候选表避免写死一条）
+        // 采集量 → 共享变量：键取自 下位机程序\资源配置\AI Config.csv 的「信号名称 / 参数名」
+        //   APU转速1  = math001  名 APU转速1     参数名 Napu1_p   = Napu1*100/9045
+        //   APU转速2  = math002  名 APU转速2     参数名 Napu2_p
+        //   TPM转速1  = math003  名 TPM转速1     参数名 Ntpm1_p
+        //   TPM转速2  = math004  名 TPM转速2     参数名 Ntpm2_p
+        //   左ATS转速 = math007  名 左ATS转速(%) 参数名 Natsl_p   = Natsl*100/15747
+        //   右ATS转速 = math008  名 右ATS转速(%) 参数名 Natsr_p
         private static readonly Dictionary<string, string[]> Analog = new Dictionary<string, string[]>();
 
-        // 命令类：RIU / 产品的 ATS 开关
+        // 硬件回读 → 共享变量（DI Config.csv：DIled001/002 左右ATS电磁铁控制采集）
+        // 原工程 monitor.txt Frame 7 里这两个写入紧挨着「Read DI」，是按 DI 状态回写的
+        private static readonly Dictionary<string, string> DiMirror = new Dictionary<string, string>();
+
+        // 命令类：RIU / 产品的 ATS 开关（riu.txt 里命令状态机 Frame "0/3/4" 写）
         private static readonly Dictionary<string, string> Commands = new Dictionary<string, string>();
 
         static SvBinding()
         {
-            Analog["[APSC]APU转速1"] = new string[] { "APU转速1", "APU转速(MAX)", "APU转速(%)" };
-            Analog["[APSC]APU转速2"] = new string[] { "APU转速2", "APU转速(MAX)", "APU转速(%)" };
-            Analog["[APSC]TPM转速1"] = new string[] { "TPM转速1", "EPU转速(MAX)", "EPU转速(%)" };
-            Analog["[APSC]TPM转速2"] = new string[] { "TPM转速2", "EPU转速(MAX)", "EPU转速(%)" };
-            Analog["[APSC]左ATS转速"] = new string[] { "左ATS转速(%)", "左ATS转速(R)", "左ATS转速" };
-            Analog["[APSC]右ATS转速"] = new string[] { "右ATS转速(%)", "右ATS转速(R)", "右ATS转速" };
+            Analog["[APSC]APU转速1"] = new string[] { "APU转速1", "Napu1_p" };
+            Analog["[APSC]APU转速2"] = new string[] { "APU转速2", "Napu2_p" };
+            Analog["[APSC]TPM转速1"] = new string[] { "TPM转速1", "Ntpm1_p" };
+            Analog["[APSC]TPM转速2"] = new string[] { "TPM转速2", "Ntpm2_p" };
+            Analog["[APSC]左ATS转速"] = new string[] { "左ATS转速(%)", "Natsl_p" };
+            Analog["[APSC]右ATS转速"] = new string[] { "右ATS转速(%)", "Natsr_p" };
 
-            // 命令类：RIU/产品 的 ATS 开关
+            DiMirror["[APSC]启动左ATS"] = "左ATS电磁铁控制(+)控制采集";
+            DiMirror["[APSC]启动右ATS"] = "右ATS电磁铁控制(+)控制采集";
+
             Commands["启动左ATS"] = "[APSC]启动左ATS";
             Commands["启动右ATS"] = "[APSC]启动右ATS";
             Commands["打开左ATS"] = "[RIU]打开左ATS";
@@ -49,6 +60,7 @@ namespace ProductCtrl
 
         private static int tickCount;
         private static string lastError = "";
+        private static readonly Dictionary<string, bool> lastDi = new Dictionary<string, bool>();
 
         public static string LastError { get { return lastError; } }
 
@@ -66,11 +78,16 @@ namespace ProductCtrl
                     if (!TryPick(kv.Value, out v)) continue;
                     SharedVars.Write(kv.Key, v);
                 }
-                // DI 状态：左右 ATS 起动/打开开关
-                foreach (KeyValuePair<string, string> kv in Commands)
+                // DI 回读：只在变边沿写一次。原工程里 [APSC]启动左/右ATS 有两个写入口
+                // （监控页按 DI 回写、RIU 页按命令写），若每拍都写会把 RIU 下发的命令冲掉
+                foreach (KeyValuePair<string, string> kv in DiMirror)
                 {
                     bool b;
-                    if (VarBus.TryGetBool(kv.Key, out b)) SharedVars.Write(kv.Value, b);
+                    if (!VarBus.TryGetBool(kv.Value, out b)) continue;
+                    bool prev;
+                    if (lastDi.TryGetValue(kv.Key, out prev) && prev == b) continue;
+                    lastDi[kv.Key] = b;
+                    SharedVars.Write(kv.Key, b);
                 }
             }
             catch (Exception ex) { lastError = ex.Message; }

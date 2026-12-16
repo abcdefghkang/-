@@ -56,6 +56,9 @@ namespace ProductCtrl
             VarBus.Set("系统运行命令", (double)code);
             VarBus.Set("系统运行命令名称", name);
             VarBus.Set("系统运行命令.通道", channel);
+            // 命令同时下发到共享变量：原工程 RIU 命令状态机在 Frame "0/3/4" 里写
+            // [APSC]启动左/右ATS、[RIU]打开左/右ATS（名字不匹配时 SetAts 内部直接返回）
+            SvBinding.SetAts(name, true);
 
             byte[] frame = BuildCommandFrame(code);
             bool sent = Send(channel, frame);
