@@ -74,8 +74,9 @@ namespace ProductCtrl
                 new SvDef("是否校准?",        LibLower, "", SvType.Bool, "", "下位机遗留库")
             });
 
-        // 为空则沿用 .lvlib 里的主机名；填 IP/机器名可整体改写 PSP 主机
-        public static string Host = "";
+        // 为空则沿用 .lvlib 里的主机名；这里按原工程块图默认指向 192.168.0.200
+        // （.lvlib 里的 sbck-PC / cpck-PC 是建库时的开发机名，块图里的实际发布地址是 192.168.0.200）
+        public static string Host = "192.168.0.200";
         public static string LastError = "";
 
         private static ISvTransport transport;

@@ -112,11 +112,13 @@ namespace ProductCtrl
             // 共享变量：实时采集优先接 NI 变量引擎（PSP），模拟模式走进程内通道
             SharedVars.Init(!App.SimulateMode);
             SharedVars.StartMirror(200);
+            SvBinding.SetRunState(true);
             lblSv.Text = SharedVars.StatusText();
 
             this.FormClosing += delegate
             {
                 running = false;
+                SvBinding.SetRunState(false);
                 SharedVars.Close();
                 if (card429 != null) card429.Dispose();
             };
@@ -210,6 +212,9 @@ namespace ProductCtrl
             curvePanel.RefreshValues();
             commPanel.RefreshValues();
             if (calibPanel != null) calibPanel.RefreshValues();
+            // 共享变量：采集量回写被测产品（每 10 拍≈1.2s），并取下位机发布的量
+            SvBinding.PushAnalog(10);
+            SvBinding.Pull();
             lblClock.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
         }
 
