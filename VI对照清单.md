@@ -1,6 +1,8 @@
 ﻿# 原工程 VI → C# 对照清单
 
 > 扫描 `产品测控软件 - 副本\上位机程序` 下全部 .vi/.ctl：**645** 个，逐个给出对应 C# 文件与核对状态；下位机程序另有 **81** 个，不在上位机复刻范围（标记 —）。
+>
+> 脱敏说明：为便于公开查阅，本清单里的 VI/文件夹名称已将原产品、厂商缩写统一替换为中性叫法（控制器 / 产品系统），实际路径以原工程为准。
 
 ## 0. 状态口径（别把 ◐ 当 ✅）
 
@@ -41,22 +43,22 @@
 | 测试操作\光盾模块\char to hex.vi | ✗ 未实现：光盾模块 |
 | 测试操作\光盾模块\CRC(16).vi | ✗ 未实现：光盾模块 |
 | 测试操作\光盾模块\光盾控制组包.vi | ✗ 未实现：光盾模块 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Generate CSV File(AI).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Generate CSV File(AO).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Generate CSV File(DI).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Generate CSV File(DO).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Generate Order Num(AI).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Generate Order Num(AO).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Generate Order Num(DI).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Generate Order Num(DO).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Generate SigID(AI).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Generate SigID(AO).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Generate SigID(DI).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Generate SigID(DO).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Obtain Board Resource(AI).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Obtain Board Resource(AO).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Obtain Board Resource(DI).vi | ✗ 未实现：CSV 生成器 |
-| 测试操作\支持文件\CSV文件生成器(APSC)\Obtain Board Resource(DO).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Generate CSV File(AI).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Generate CSV File(AO).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Generate CSV File(DI).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Generate CSV File(DO).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Generate Order Num(AI).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Generate Order Num(AO).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Generate Order Num(DI).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Generate Order Num(DO).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Generate SigID(AI).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Generate SigID(AO).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Generate SigID(DI).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Generate SigID(DO).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Obtain Board Resource(AI).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Obtain Board Resource(AO).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Obtain Board Resource(DI).vi | ✗ 未实现：CSV 生成器 |
+| 测试操作\支持文件\CSV文件生成器(控制器)\Obtain Board Resource(DO).vi | ✗ 未实现：CSV 生成器 |
 | 测试操作\支持文件\Formula(Program)\_StrArrToULStrArr.vi | ✗ 未实现：公式引擎/参数配置 |
 | 测试操作\支持文件\Formula(Program)\_StrToULStr.vi | ✗ 未实现：公式引擎/参数配置 |
 | 测试操作\支持文件\Formula(Program)\Action_Formular.vi | ✗ 未实现：公式引擎/参数配置 |
@@ -93,7 +95,7 @@
 |---|---|---|
 | 测试操作\产品参数监控.vi | 13b_Panels.cs、23_VarMonitor.cs | ✅ 已核对（MonRoot 逐条） |
 | 测试操作\产品参数曲线.vi | 13e_Curve.cs | ✅ 已核对（1930×1395 重建） |
-| 测试操作\系统校准(APSC).vi | 13c_Calib.cs | ✅ 已核对（四页几何+事件帧） |
+| 测试操作\系统校准(控制器).vi | 13c_Calib.cs | ✅ 已核对（四页几何+事件帧） |
 | 测试操作\支持文件\Max Line Value\Action Line MAX Val States.ctl | 13e_Curve.cs | ✅ 已核对（最大值/在时刻取法） |
 | 测试操作\支持文件\Max Line Value\Action Max Line Value.vi | 13e_Curve.cs | ✅ 已核对（最大值/在时刻取法） |
 | 通用模块\01_系统支持\Write log.vi | 00_Common.cs（App.Log） | ✅ 已对齐（应用程序\试验日志.log，%H:%M:%S%1u） |
@@ -203,7 +205,7 @@
 | 产品参数曲线.vi | 13e_Curve.cs | ✅ 已核对（1930×1395 重建） |
 | 电子控制器协议版本选择.vi | 14_FaithfulMain.cs | ◐ 主界面行为等效 |
 | 起动电机控制.vi | 14_FaithfulMain.cs | ◐ 主界面行为等效 |
-| 系统校准(APSC).vi | 13c_Calib.cs | ✅ 已核对（四页几何+事件帧） |
+| 系统校准(控制器).vi | 13c_Calib.cs | ✅ 已核对（四页几何+事件帧） |
 
 ### 测试操作\光盾模块（3）
 
@@ -293,7 +295,7 @@
 | Str YorT Array To Bool Array.vi | 17_IoConfig.cs | ◐ 量程换算等效 |
 | Str YorT Array To Bool.vi | 17_IoConfig.cs | ◐ 量程换算等效 |
 
-### 测试操作\支持文件\CSV文件生成器(APSC)（16）
+### 测试操作\支持文件\CSV文件生成器(控制器)（16）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -564,7 +566,7 @@
 | 422解析.vi | 08_Protocol.cs | ◐ 组帧/解析等效 |
 | Init_CTL_DI&DOtable.vi | 08_Protocol.cs | ◐ 组帧/解析等效 |
 | Init_CTL_串口号.vi | 08_Protocol.cs | ◐ 组帧/解析等效 |
-| Pd_LV2Global_APSCWorkingCMDWorld.vi | 08_Protocol.cs | ◐ 组帧/解析等效 |
+| Pd_LV2Global_控制器WorkingCMDWorld.vi | 08_Protocol.cs | ◐ 组帧/解析等效 |
 | Pd_RIUSendMsgUpack.vi | 08_Protocol.cs | ◐ 组帧/解析等效 |
 | Pd_WorkingMsgUpack.vi | 08_Protocol.cs | ◐ 组帧/解析等效 |
 | TDMS浏览器.vi | 08_Protocol.cs | ◐ 组帧/解析等效 |
@@ -632,7 +634,7 @@
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| DataBaseBuffer_APSC参数面板.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘 |
+| DataBaseBuffer_控制器参数面板.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘 |
 | DataBaseBuffer_环控引气电负载.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘 |
 | DataBaseBuffer_燃油供给设备.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘 |
 | DataBaseBuffer_应辅发电机.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘 |
@@ -832,15 +834,15 @@
 |---|---|---|
 | RIU总线_MainVI.vi | 14_FaithfulMain.cs、13b_Panels.cs | ✅ 已核对（11 页签几何+控件） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)（3）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)（3）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| APS运行命令字.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 产品运行命令字.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 发送值.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 信号偏移.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)（5）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器飞机状态字(1B)（5）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -850,71 +852,71 @@
 | 飞机状态字 Faced(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 飞机状态字 State(1B).ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字触发（1）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器飞机状态字(1B)\飞机状态字触发（1）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 飞机状态字触发 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字偏移（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器飞机状态字(1B)\飞机状态字偏移（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 飞机状态字偏移 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 飞机状态字偏移 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字信号名称（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器飞机状态字(1B)\飞机状态字信号名称（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 飞机状态字信号名称read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 飞机状态字信号名称write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC飞机状态字(1B)\飞机状态字值（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器飞机状态字(1B)\飞机状态字值（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 飞机状态字值 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 飞机状态字值 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)（5）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器模拟量(1B)（5）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| APSC模拟量 Data(1B).ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC模拟量 Faced(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC模拟量 Init(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC模拟量 State(1B).ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC模拟量 uInit(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器模拟量 Data(1B).ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器模拟量 Faced(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器模拟量 Init(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器模拟量 State(1B).ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器模拟量 uInit(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量触发（1）
-
-| VI / CTL | C# 对应 | 状态 |
-|---|---|---|
-| APSC模拟量触发 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量偏移（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器模拟量(1B)\控制器模拟量触发（1）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| APSC模拟量偏移 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC模拟量偏移 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器模拟量触发 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量信号名称（2）
-
-| VI / CTL | C# 对应 | 状态 |
-|---|---|---|
-| APSC模拟量信号名称read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC模拟量信号名称write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC模拟量(1B)\APSC模拟量值（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器模拟量(1B)\控制器模拟量偏移（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| APSC模拟量 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC模拟量 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器模拟量偏移 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器模拟量偏移 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)（5）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器模拟量(1B)\控制器模拟量信号名称（2）
+
+| VI / CTL | C# 对应 | 状态 |
+|---|---|---|
+| 控制器模拟量信号名称read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器模拟量信号名称write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器模拟量(1B)\控制器模拟量值（2）
+
+| VI / CTL | C# 对应 | 状态 |
+|---|---|---|
+| 控制器模拟量 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器模拟量 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器通讯故障字(1B)（5）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -924,34 +926,34 @@
 | 通讯故障字 Init(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 通讯故障字 uInit(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字触发（1）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器通讯故障字(1B)\通讯故障字触发（1）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 通讯故障字触发 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字偏移（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器通讯故障字(1B)\通讯故障字偏移（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 通讯故障字偏移 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 通讯故障字偏移 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字信号名称（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器通讯故障字(1B)\通讯故障字信号名称（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 通讯故障字信号名称读取.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 通讯故障字信号名称写入.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC通讯故障字(1B)\通讯故障字值（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器通讯故障字(1B)\通讯故障字值（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 通讯故障字值 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 通讯故障字值 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)（5）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器有效字1(1B)（5）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -961,34 +963,34 @@
 | 有效字1 State(1B).ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 有效字1 unInit(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\APSC有效字1（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器有效字1(1B)\控制器有效字1（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| APSC有效字1 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC有效字1 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器有效字1 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器有效字1 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字触发（1）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器有效字1(1B)\有效字触发（1）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 有效字触发 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字信号名称（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器有效字1(1B)\有效字信号名称（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| APSC有效字1信号名称read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC有效字1信号名称write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器有效字1信号名称read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器有效字1信号名称write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字1(1B)\有效字值（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器有效字1(1B)\有效字值（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 有效字值 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 有效字值 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)（5）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器有效字2(1B)（5）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -998,34 +1000,34 @@
 | 有效字2 State(1B).ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 有效字2 uInit(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\APSC有效字2（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器有效字2(1B)\控制器有效字2（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| APSC有效字2 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC有效字2 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器有效字2 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器有效字2 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2触发（1）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器有效字2(1B)\有效字2触发（1）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 有效字2触发 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2信号名称（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器有效字2(1B)\有效字2信号名称（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| APSC有效字2信号名称read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC有效字2信号名称write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器有效字2信号名称read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器有效字2信号名称write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC有效字2(1B)\有效字2值（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器有效字2(1B)\有效字2值（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 有效字2值  Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 有效字2值  Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)（5）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器运行命令字(1B)（5）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -1035,33 +1037,33 @@
 | 命令字 State.ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 命令字 uInit.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\APS命令字偏移（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器运行命令字(1B)\产品命令字偏移（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| APS命令字偏移 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APS命令字偏移 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 产品命令字偏移 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 产品命令字偏移 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令码更新(1B)（1）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器运行命令字(1B)\命令码更新(1B)（1）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 命令码更新 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字触发(1B)（1）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器运行命令字(1B)\命令字触发(1B)（1）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 命令字触发 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\APSC运行命令字(1B)\命令字值(1B)（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\控制器运行命令字(1B)\命令字值(1B)（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 命令字值(1B) Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 命令字值(1B) Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)（4）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\RIU4B发送报文(1B)（4）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -1070,21 +1072,21 @@
 | RIU4B发送 Init(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | RIU4B发送 State(1B).ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\RIU4B发送报文(1B)（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\RIU4B发送报文(1B)\RIU4B发送报文(1B)（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | RIU4B发送报文(1B) Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | RIU4B发送报文(1B) Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\RIU4B发送报文(1B)\有效字 Write（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\RIU4B发送报文(1B)\有效字 Write（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 有效字值 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 有效字值 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU（5）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\读取产品系统及关键LRU（5）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -1094,33 +1096,33 @@
 | ReadLRUState.ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | ReadLRUuInit.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\LRU命令码更新（1）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\读取产品系统及关键LRU\LRU命令码更新（1）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | LRU命令码 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\读取APSLRU命令字偏移（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\读取产品系统及关键LRU\读取产品LRU命令字偏移（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| 读取APSLRU命令字偏移 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| 读取APSLRU命令字偏移 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 读取产品LRU命令字偏移 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 读取产品LRU命令字偏移 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\读取APSLRU值（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\读取产品系统及关键LRU\读取产品LRU值（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| 读取APSLRU值 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| 读取APSLRU值 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 读取产品LRU值 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 读取产品LRU值 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\读取APS系统及关键LRU\读取LRU命令字触发（1）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\读取产品系统及关键LRU\读取LRU命令字触发（1）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 读取LRU命令字触发 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU（4）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\设置产品系统及关键LRU（4）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -1129,33 +1131,33 @@
 | WriteLRUInit.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | WriteLRUState.ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\设置APSLRU命令字偏移（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\设置产品系统及关键LRU\设置产品LRU命令字偏移（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| 设置APSLRU命令字偏移 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| 设置APSLRU命令字偏移 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 设置产品LRU命令字偏移 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 设置产品LRU命令字偏移 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\设置APSLRU值（2）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\设置产品系统及关键LRU\设置产品LRU值（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| 设置APSLRU值 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| 设置APSLRU值 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 设置产品LRU值 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 设置产品LRU值 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\设置LRU命令码更新（1）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\设置产品系统及关键LRU\设置LRU命令码更新（1）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 设置LRU命令码 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC控制(1B)\设置APS系统及关键LRU\设置LRU命令字触发（1）
+### 协议控制\XControl\控制器(1B)\控制器控制(1B)\设置产品系统及关键LRU\设置LRU命令字触发（1）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 设置LRU命令字触发 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传EVENT数据包(1B)（4）
+### 协议控制\XControl\控制器(1B)\控制器上传(1B)\控制器上传EVENT数据包(1B)（4）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -1164,13 +1166,13 @@
 | EVETN数据包(1B) Int.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | EVETN数据包(1B) State.ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传EVENT数据包(1B)\EVENT数据包(1B)（1）
+### 协议控制\XControl\控制器(1B)\控制器上传(1B)\控制器上传EVENT数据包(1B)\EVENT数据包(1B)（1）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | EVENT数据包(1B) Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传HMC码(1B)（4）
+### 协议控制\XControl\控制器(1B)\控制器上传(1B)\控制器上传HMC码(1B)（4）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -1179,14 +1181,14 @@
 | HMC码Int.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | HMC码State.ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传HMC码(1B)\HMC码（2）
+### 协议控制\XControl\控制器(1B)\控制器上传(1B)\控制器上传HMC码(1B)\HMC码（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | HMC码(1B) Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 数据包标识(1B) Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)（4）
+### 协议控制\XControl\控制器(1B)\控制器上传(1B)\控制器上传包头信息(1B)（4）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -1195,14 +1197,14 @@
 | 包头信息 Init(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 包头信息 State(1B).ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传包头信息(1B)\APSC包头信息(1B)（2）
+### 协议控制\XControl\控制器(1B)\控制器上传(1B)\控制器上传包头信息(1B)\控制器包头信息(1B)（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| APSC包头信息(1B)  Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC包头信息(1B)  Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器包头信息(1B)  Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器包头信息(1B)  Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传故障字(1B)（4）
+### 协议控制\XControl\控制器(1B)\控制器上传(1B)\控制器上传故障字(1B)（4）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -1211,15 +1213,15 @@
 | 故障字Init(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 故障字State(1B).ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传故障字(1B)\APSC故障字(1B)（3）
+### 协议控制\XControl\控制器(1B)\控制器上传(1B)\控制器上传故障字(1B)\控制器故障字(1B)（3）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| APSC故障字(1B) Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC故障字(1B) Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器故障字(1B) Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器故障字(1B) Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 故障字标题名称 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传模拟量(1B)（4）
+### 协议控制\XControl\控制器(1B)\控制器上传(1B)\控制器上传模拟量(1B)（4）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -1228,14 +1230,14 @@
 | 模拟量Init(1B).vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 模拟量State(1B).ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传模拟量(1B)\APSC模拟量(1B)（2）
+### 协议控制\XControl\控制器(1B)\控制器上传(1B)\控制器上传模拟量(1B)\控制器模拟量(1B)（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| APSC模拟量 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC模拟量 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器模拟量 Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器模拟量 Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传循环故障码(1B)（4）
+### 协议控制\XControl\控制器(1B)\控制器上传(1B)\控制器上传循环故障码(1B)（4）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -1244,13 +1246,13 @@
 | 循环故障码(1B) Int.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 循环故障码(1B) State.ctl | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传循环故障码(1B)\循环故障码（1）
+### 协议控制\XControl\控制器(1B)\控制器上传(1B)\控制器上传循环故障码(1B)\循环故障码（1）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
 | 循环故障码(1B) Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传状态字(1B)（6）
+### 协议控制\XControl\控制器(1B)\控制器上传(1B)\控制器上传状态字(1B)（6）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
@@ -1261,12 +1263,12 @@
 | 状态字标题名称读取.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 | 状态字标题名称写入.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
-### 协议控制\XControl\APSC(1B)\APSC上传(1B)\APSC上传状态字(1B)\APSC状态字(1B)（2）
+### 协议控制\XControl\控制器(1B)\控制器上传(1B)\控制器上传状态字(1B)\控制器状态字(1B)（2）
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| APSC状态字(1B) Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
-| APSC状态字(1B) Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器状态字(1B) Read.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
+| 控制器状态字(1B) Write.vi | 13a_FpEngine.cs、13b_Panels.cs | ○ 界面重绘（控件外观） |
 
 ### 协议控制\测试操作（2）
 
@@ -1289,15 +1291,15 @@
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| 03_APSC Send 4B.vi | （待归类） | ◐ 未逐条核对 |
-| 04_APSC Send 4C.vi | （待归类） | ◐ 未逐条核对 |
+| 03_控制器 Send 4B.vi | （待归类） | ◐ 未逐条核对 |
+| 04_控制器 Send 4C.vi | （待归类） | ◐ 未逐条核对 |
 | 05_QueueCommand.vi | （待归类） | ◐ 未逐条核对 |
 | 06_DataDisplay.vi | （待归类） | ◐ 未逐条核对 |
 | 08_DataUpdate.vi | （待归类） | ◐ 未逐条核对 |
 | 10_Init.vi | （待归类） | ◐ 未逐条核对 |
 | 11_Count.vi | （待归类） | ◐ 未逐条核对 |
 | 12_4BMessageSend.vi | （待归类） | ◐ 未逐条核对 |
-| 13_APSC参数应用.vi | （待归类） | ◐ 未逐条核对 |
+| 13_控制器参数应用.vi | （待归类） | ◐ 未逐条核对 |
 | 14_丢失帧计数.vi | （待归类） | ◐ 未逐条核对 |
 | 15_4B报文发送.vi | （待归类） | ◐ 未逐条核对 |
 | 422ReceiveALL.vi | （待归类） | ◐ 未逐条核对 |
@@ -1322,7 +1324,7 @@
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| APSC参数曲线buffer.vi | 01_Init.cs、00_Common.cs | ◐ 等效实现 |
+| 控制器参数曲线buffer.vi | 01_Init.cs、00_Common.cs | ◐ 等效实现 |
 | csv文件操作.vi | 01_Init.cs、00_Common.cs | ◐ 等效实现 |
 | EVENT数据包信息索引.vi | 01_Init.cs、00_Common.cs | ◐ 等效实现 |
 | Globle.vi | 01_Init.cs、00_Common.cs | ◐ 等效实现 |

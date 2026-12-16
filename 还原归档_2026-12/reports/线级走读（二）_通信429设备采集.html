@@ -61,7 +61,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding-top:16px;color:v
 <p><code>15_4B报文发送.vi</code> 里<b>没有任何字符串常量，只有属性读取</b>——它通过 10 个属性节点把界面上的 XControl 值直接取出来组帧：</p>
 <pre>read+命令字值(1B)      read+通讯故障字值     read+飞机状态字值
 read+被测产品有效字1       read+被测产品有效字2      read+被测产品模拟量值
-read+设置APSLRU值      read+读取APSLRU值     read+RIU4B发送报文(1B)
+read+设置产品LRU值      read+读取产品LRU值     read+RIU4B发送报文(1B)
 read+Value</pre>
 <p>随后用两层条件结构分流：</p>
 <div class="flow">外层：帧类型  "4B"（Default） / "4C"
