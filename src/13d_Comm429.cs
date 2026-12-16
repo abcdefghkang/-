@@ -6,303 +6,329 @@ using System.Windows.Forms;
 namespace ProductCtrl
 {
     // ============================================================
-    // 429 通信：按 J4900-2019-A / 2034 全电台试验台通讯协议显示
-    // 左：选中信号的标号/范围/分辨率/码制 + 32 位数据格式
-    // 右：ECU 接收 / 发送飞机数据列表（标号、值、SSM、周期）
+    // 429 通信（按 _工程解析报告\assets\m429main\panel.png 重建，1092x1116）
+    //   顶部白色条：退出 / SN / 工作状态
+    //   蓝色标题带：429通信
+    //   左：发送参数选项卡（飞机发送给APU的数据 / 飞机状态与APUC故障字 /
+    //       飞机操作命令字1APUCMD / 年月日 / 时分秒 / 其他参数 / 板卡参数 / 状态栏）
+    //   右：接收列表框（标号 / 信号名称 / SSD / 参数值 / 单位 / SSM）
     // ============================================================
     public class Comm429FaithfulPanel : Panel
     {
-        private ArincSignal selected;
+        private static readonly Color PageBg = Color.White;
+        private static readonly Color Band = Color.FromArgb(0, 102, 204);
+        private static readonly Color FieldBg = Color.FromArgb(221, 221, 221);
+
         private long lastVersion = 0;
-        private bool running = true;
-
-        private ComboBox cbProto;
-        private ComboBox cbDir;
-        private Button btnStop;
-        private Button btnState;
-
+        private Button ledState;
         private DataGridView list;
-        private DataGridView bits;
-
-        private Label lbId, lbName, lbRange, lbUnit, lbLsb, lbPeriod, lbCode, lbSrc, lbDst, lbSsm;
         private Label status;
-        private Label lbStatRx, lbStatTx, lbStatPar, lbStatSsm;
-        private int rxWords, txWords, lastParErr, lastSsmErr;
-        private DateTime lastStat = DateTime.Now;
 
         public Comm429FaithfulPanel()
         {
-            this.BackColor = Ui.FpBg;
-            this.Size = new Size(1900, 1000);
+            this.BackColor = PageBg;
+            this.Size = new Size(1092, 1116);
             Build();
         }
 
         private void Build()
         {
-            // ---- 顶部：协议 / 方向 / 工作状态 / 停止 / 总线统计 ----
-            AddText("协议", 4, 8, 34);
-            cbProto = Ui.Combo(new string[] { "全部协议", "J4900-2019-A", "2034全电台" }, 40, 4, 180, 24);
-            cbProto.SelectedIndexChanged += delegate { Rebuild(); };
-            this.Controls.Add(cbProto);
-
-            AddText("方向", 232, 8, 34);
-            cbDir = Ui.Combo(new string[] { "接收（飞机→ECU）", "发送（ECU→飞机）", "全部方向" }, 268, 4, 170, 24);
-            cbDir.SelectedIndexChanged += delegate { Rebuild(); };
-            this.Controls.Add(cbDir);
-
-            btnState = Ui.Btn("工作状态", 456, 2, 88, 28);
-            btnState.Click += delegate { ShowState(); };
-            this.Controls.Add(btnState);
-
-            btnStop = Ui.Btn("停止", 550, 2, 76, 28);
-            btnStop.Click += delegate
+            // ---- 顶部白色条：退出 ----
+            Button exit = new Button();
+            exit.Text = "退出";
+            exit.Font = new Font("宋体", 9f);
+            exit.Location = new Point(960, 4);
+            exit.Size = new Size(76, 26);
+            exit.FlatStyle = FlatStyle.System;
+            exit.Click += delegate
             {
-                running = !running;
-                btnStop.Text = running ? "停止" : "继续";
-                App.Log("429 采集" + (running ? "继续" : "停止"));
+                FaithfulMainForm f = this.FindForm() as FaithfulMainForm;
+                if (f != null) f.ShowPanel("riu");
             };
-            this.Controls.Add(btnStop);
+            this.Controls.Add(exit);
 
-            // ---- 右上：总线统计 ----
-            lbStatRx = StatLabel("接收 0 字/秒", 700, 160);
-            lbStatTx = StatLabel("发送 0 字/秒", 870, 160);
-            lbStatPar = StatLabel("奇校验错 0", 1040, 150);
-            lbStatSsm = StatLabel("SSM 异常 0", 1200, 150);
+            // ---- 蓝色标题带（参考图 y=46..86） ----
+            Panel band = new Panel();
+            band.Location = new Point(0, 46);
+            band.Size = new Size(1092, 41);
+            band.BackColor = Band;
+            Label tt = new Label();
+            tt.Text = "429通信";
+            tt.Font = new Font("宋体", 22f, FontStyle.Bold);
+            tt.ForeColor = Color.White;
+            tt.BackColor = Color.Transparent;
+            tt.Location = new Point(0, 0);
+            tt.Size = new Size(1092, 41);
+            tt.TextAlign = ContentAlignment.MiddleCenter;
+            tt.UseCompatibleTextRendering = true;
+            band.Controls.Add(tt);
+            this.Controls.Add(band);
 
-            // ---- 左：选中信号 ----
-            Cluster("选中信号", 4, 40, 360, 300);
-            lbId = AddRow("标号", 42);
-            lbName = AddRow("信号名称", 68);
-            lbRange = AddRow("正常范围", 94);
-            lbUnit = AddRow("单位", 120);
-            lbLsb = AddRow("分辨率", 146);
-            lbPeriod = AddRow("周期", 172);
-            lbCode = AddRow("码制", 198);
-            lbSrc = AddRow("源", 224);
-            lbDst = AddRow("目标", 250);
-            lbSsm = AddRow("SSM", 276);
-            lbSsm.Text = "";
+            // ---- SN / 工作状态（参考图 SN 822..987，工作状态 996..1075） ----
+            this.Controls.Add(Ui.Label("SN", 822, 96, 20, 18));
+            Label sn = new Label();
+            sn.Location = new Point(842, 95);
+            sn.Size = new Size(145, 22);
+            sn.BackColor = FieldBg;
+            sn.BorderStyle = BorderStyle.Fixed3D;
+            sn.TextAlign = ContentAlignment.MiddleLeft;
+            sn.Padding = new Padding(4, 0, 0, 0);
+            sn.Font = new Font("宋体", 9f);
+            sn.Text = "x 00000000";
+            sn.UseCompatibleTextRendering = true;
+            this.Controls.Add(sn);
 
-            Cluster("数据格式（32 位）", 4, 348, 360, 442);
-            bits = new DataGridView();
-            bits.Location = new Point(10, 370);
-            bits.Size = new Size(348, 412);
-            bits.ReadOnly = true;
-            bits.AllowUserToAddRows = false;
-            bits.AllowUserToResizeRows = false;
-            bits.RowHeadersVisible = false;
-            bits.BackgroundColor = Color.White;
-            bits.Font = new Font("宋体", 8f);
-            bits.ColumnHeadersDefaultCellStyle.Font = new Font("宋体", 8f);
-            bits.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
-            bits.Columns.Add("b", "位");
-            bits.Columns.Add("t", "说明");
-            bits.Columns[0].Width = 50;
-            bits.Columns[1].Width = 288;
-            this.Controls.Add(bits);
+            this.Controls.Add(Ui.Label("工作状态", 996, 98, 54, 18));
+            ledState = new Button();
+            ledState.Location = new Point(1052, 100);
+            ledState.Size = new Size(14, 14);
+            ledState.Text = "";
+            ledState.FlatStyle = FlatStyle.Flat;
+            ledState.FlatAppearance.BorderColor = Color.FromArgb(90, 90, 90);
+            ledState.BackColor = Ui.FpLedOn;
+            ledState.TabStop = false;
+            this.Controls.Add(ledState);
 
-            // ---- 板卡参数（对应参考图左下，CHR429 单卡：4 收 8 发，奇校验） ----
-            Cluster("板卡参数", 4, 812, 360, 144);
-            AddRow("发送通道", 834).Text = "8";
-            AddRow("接收通道", 860).Text = "4";
-            AddRow("CardId", 886).Text = "0";
-            AddRow("校验位", 912).Text = "奇校验";
+            // ---- 左：发送参数选项卡（参考图 27,95 起，页面 27,119 276x994） ----
+            Panel tabHead = new Panel();
+            tabHead.Location = new Point(27, 95);
+            tabHead.Size = new Size(96, 24);
+            tabHead.BackColor = FieldBg;
+            tabHead.BorderStyle = BorderStyle.FixedSingle;
+            Label tl = new Label();
+            tl.Text = "发送参数";
+            tl.Font = new Font("宋体", 9f);
+            tl.Location = new Point(7, 2);
+            tl.Size = new Size(82, 20);
+            tl.BackColor = Color.Transparent;
+            tl.UseCompatibleTextRendering = true;
+            tabHead.Controls.Add(tl);
+            this.Controls.Add(tabHead);
 
-            status = new Label();
-            status.Location = new Point(4, 966);
-            status.Size = new Size(1890, 24);
-            status.Font = new Font("宋体", 9f);
-            status.ForeColor = Color.FromArgb(20, 40, 90);
-            status.TextAlign = ContentAlignment.MiddleLeft;
-            status.Text = "429 协议未载入";
-            this.Controls.Add(status);
+            Panel page = new Panel();
+            page.Location = new Point(27, 119);
+            page.Size = new Size(276, 994);
+            page.BackColor = PageBg;
+            page.BorderStyle = BorderStyle.FixedSingle;
+            this.Controls.Add(page);
 
-            // ---- 右：信号列表 ----
+            BuildSendGroups(page);
+
+            // ---- 右：接收列表框（参考图 303,122 765x991） ----
+            this.Controls.Add(Ui.Label("接收", 303, 100, 60, 18));
             list = new DataGridView();
-            list.Location = new Point(376, 40);
-            list.Size = new Size(1514, 918);
+            list.Location = new Point(303, 122);
+            list.Size = new Size(765, 991);
             list.ReadOnly = true;
             list.AllowUserToAddRows = false;
             list.AllowUserToDeleteRows = false;
+            list.AllowUserToResizeRows = false;
             list.MultiSelect = false;
             list.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            list.RowHeadersVisible = false;
+            list.RowHeadersVisible = true;
+            list.RowHeadersWidth = 51;
+            list.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+            list.RowTemplate.Height = 20;
+            list.ColumnHeadersHeight = 20;
+            list.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             list.BackgroundColor = Color.White;
-            list.Font = new Font("宋体", 8.5f);
-            list.ColumnHeadersDefaultCellStyle.Font = new Font("宋体", 8.5f);
+            list.GridColor = Color.FromArgb(160, 160, 160);
+            list.Font = new Font("宋体", 8f);
+            list.ColumnHeadersDefaultCellStyle.Font = new Font("宋体", 8f);
+            list.ColumnHeadersDefaultCellStyle.BackColor = FieldBg;
+            list.RowHeadersDefaultCellStyle.BackColor = FieldBg;
+            list.RowHeadersDefaultCellStyle.Font = new Font("宋体", 8f);
             list.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
-            list.Columns.Add("p", "协议");
-            list.Columns.Add("d", "方向");
             list.Columns.Add("l", "标号");
             list.Columns.Add("n", "信号名称");
-            list.Columns.Add("v", "值");
+            list.Columns.Add("c", "SSD");
+            list.Columns.Add("v", "参数值");
             list.Columns.Add("u", "单位");
             list.Columns.Add("s", "SSM");
-            list.Columns.Add("r", "范围");
-            list.Columns.Add("t", "周期");
-            int[] cw = { 130, 56, 56, 470, 120, 76, 62, 250, 70 };
+            int[] cw = { 51, 401, 51, 91, 51, 51 };
             for (int i = 0; i < cw.Length; i++) list.Columns[i].Width = cw[i];
-            list.Columns[8].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            list.SelectionChanged += delegate { ShowSelected(); };
+            list.SelectionChanged += delegate { };
             this.Controls.Add(list);
 
             Rebuild();
         }
 
-        // ---------------- 界面辅助 ----------------
-        private Label AddText(string text, int x, int y, int w)
+        // ---------------- 左侧 8 个发送参数分组 ----------------
+        private void BuildSendGroups(Control page)
         {
-            Label l = Ui.Label(text, x, y, w, 20);
-            l.Font = new Font("宋体", 9f);
-            this.Controls.Add(l);
-            return l;
+            // 1. 飞机发送给APU的数据
+            Panel g1 = Group(page, "飞机发送给APU的数据", 24, 1, 216, 201);
+            SendRow(g1, "环控引气需求", "kg/h", 24);
+            SendRow(g1, "环控引气流量", "kg/h", 48);
+            SendRow(g1, "大气总温", "℃", 72);
+            SendRow(g1, "气压高度", "m", 96);
+            SendRow(g1, "马赫数", "", 120);
+            SendRow(g1, "校准空速", "", 144);
+            g1.Controls.Add(Box("0.00", 10, 168, 76, 22));
+            g1.Controls.Add(Ui.Label("环控引气流量", 92, 170, 112, 18));
+
+            // 2. 飞机状态与APUC故障字
+            Panel g2 = Group(page, "飞机状态与APUC故障字", 24, 229, 216, 177);
+            LedRow(g2, "ARINC429通讯丢失", 26);
+            LedRow(g2, "ARINC429A通讯丢失", 52);
+            LedRow(g2, "ARINC429B通讯丢失", 78);
+            g2.Controls.Add(Ui.Label("空中/地面", 10, 108, 80, 18));
+            ComboBox air = Ui.Combo(new string[] { "空中", "地面" }, 10, 128, 110, 22);
+            g2.Controls.Add(air);
+
+            // 3. 飞机操作命令字1APUCMD
+            Panel g3 = Group(page, "飞机操作命令字1APUCMD", 24, 408, 216, 111);
+            LedRow(g3, "引气调节阀", 26);
+            LedRow(g3, "紧急停车", 58);
+
+            // 4. 年月日
+            Panel g4 = Group(page, "年月日", 24, 520, 214, 75);
+            g4.Controls.Add(Ui.Label("年", 24, 18, 30, 16));
+            g4.Controls.Add(Ui.Label("月", 80, 18, 30, 16));
+            g4.Controls.Add(Ui.Label("日", 136, 18, 30, 16));
+            g4.Controls.Add(Spin(14, 38));
+            g4.Controls.Add(Spin(70, 38));
+            g4.Controls.Add(Spin(126, 38));
+
+            // 5. 时分秒
+            Panel g5 = Group(page, "时分秒", 24, 596, 214, 74);
+            g5.Controls.Add(Ui.Label("时", 24, 16, 30, 16));
+            g5.Controls.Add(Ui.Label("分", 80, 16, 30, 16));
+            g5.Controls.Add(Ui.Label("秒", 136, 16, 30, 16));
+            g5.Controls.Add(Spin(14, 36));
+            g5.Controls.Add(Spin(70, 36));
+            g5.Controls.Add(Spin(126, 36));
+
+            // 6. 其他参数
+            Panel g6 = Group(page, "其他参数", 24, 674, 216, 165);
+            g6.Controls.Add(Ui.Label("SSD", 12, 16, 50, 16));
+            g6.Controls.Add(Ui.Combo(new string[] { "ARINC429A", "ARINC429B" }, 12, 34, 130, 22));
+            g6.Controls.Add(Ui.Label("SSM", 12, 60, 50, 16));
+            g6.Controls.Add(Ui.Combo(new string[] { "正常", "故障", "无效", "测试" }, 12, 78, 130, 22));
+            g6.Controls.Add(Ui.Label("校验位", 12, 104, 60, 16));
+            g6.Controls.Add(Ui.Combo(new string[] { "奇校验", "偶校验" }, 12, 122, 130, 22));
+
+            // 7. 板卡参数
+            Panel g7 = Group(page, "板卡参数", 24, 843, 216, 110);
+            g7.Controls.Add(Spin(10, 20));
+            g7.Controls.Add(Ui.Label("发送通道", 84, 22, 120, 18));
+            g7.Controls.Add(Spin(10, 48));
+            g7.Controls.Add(Ui.Label("接收通道", 84, 50, 120, 18));
+            g7.Controls.Add(Spin(10, 76));
+            g7.Controls.Add(Ui.Label("CardId", 84, 78, 120, 18));
+
+            // 8. 状态栏
+            status = new Label();
+            status.Location = new Point(24, 956);
+            status.Size = new Size(216, 21);
+            status.Font = new Font("宋体", 8f);
+            status.ForeColor = Color.FromArgb(20, 40, 90);
+            status.TextAlign = ContentAlignment.MiddleLeft;
+            status.Text = "429 协议未载入";
+            page.Controls.Add(status);
         }
 
-        private Label StatLabel(string text, int x, int w)
+        // 分组框：标题在框外上方，边框从 16px 开始（与 LabVIEW 簇一致）
+        private Panel Group(Control host, string title, int x, int y, int w, int h)
         {
-            Label l = new Label();
-            l.Location = new Point(x, 6);
-            l.Size = new Size(w, 20);
-            l.Font = new Font("宋体", 9f);
-            l.ForeColor = Color.FromArgb(20, 40, 90);
-            l.TextAlign = ContentAlignment.MiddleLeft;
-            l.Text = text;
-            this.Controls.Add(l);
-            return l;
-        }
-
-        private Label AddRow(string caption, int y)
-        {
-            Label c = Ui.Label(caption, 16, y, 76, 20);
-            c.Font = new Font("宋体", 9f);
-            this.Controls.Add(c);
-            Label v = new Label();
-            v.Location = new Point(96, y);
-            v.Size = new Size(256, 20);
-            v.Font = new Font("宋体", 9f);
-            v.BackColor = Color.FromArgb(238, 238, 238);
-            v.BorderStyle = BorderStyle.FixedSingle;
-            v.TextAlign = ContentAlignment.MiddleLeft;
-            v.Padding = new Padding(3, 0, 0, 0);
-            v.UseCompatibleTextRendering = true;
-            this.Controls.Add(v);
-            return v;
-        }
-
-        private void Cluster(string title, int x, int y, int w, int h)
-        {
-            Panel p = new Panel();
-            p.Location = new Point(x, y);
-            p.Size = new Size(w, h);
-            p.BackColor = Ui.FpBg;
-            p.Paint += delegate(object s, PaintEventArgs e)
+            Panel g = new Panel();
+            g.Location = new Point(x, y);
+            g.Size = new Size(w, h);
+            g.BackColor = PageBg;
+            g.Paint += delegate(object s, PaintEventArgs e)
             {
                 Control ctl = (Control)s;
-                using (Pen pen = new Pen(Color.FromArgb(150, 150, 150)))
-                    e.Graphics.DrawRectangle(pen, 0, 0, ctl.Width - 1, ctl.Height - 1);
+                using (Pen pen = new Pen(Color.FromArgb(120, 120, 120)))
+                    e.Graphics.DrawRectangle(pen, 0, 16, ctl.Width - 1, ctl.Height - 17);
             };
             Label t = new Label();
             t.Text = title;
-            t.Font = new Font("宋体", 9.5f);
-            t.Location = new Point(8, 0);
-            t.Size = new Size(w - 16, 19);
-            t.BackColor = Ui.FpBg;
+            t.Font = new Font("宋体", 9f);
+            t.Location = new Point(6, 0);
+            t.Size = new Size(w - 12, 16);
+            t.BackColor = PageBg;
             t.UseCompatibleTextRendering = true;
-            p.Controls.Add(t);
-            this.Controls.Add(p);
+            g.Controls.Add(t);
+            host.Controls.Add(g);
+            return g;
         }
 
-        // ---------------- 列表 ----------------
-        private string ProtoFilter()
+        // 一行：左数值框 + 右名称（参考图 飞机发送给APU的数据）
+        private void SendRow(Control host, string name, string unit, int y)
         {
-            return cbProto == null || cbProto.SelectedIndex <= 0 ? "" : cbProto.SelectedItem.ToString();
+            host.Controls.Add(Box(unit.Length == 0 ? "0" : "0 " + unit, 10, y, 76, 20));
+            host.Controls.Add(Ui.Label(name, 92, y + 1, 112, 18));
         }
 
-        private string DirFilter()
+        // 一行箭头指示灯 + 名称
+        private void LedRow(Control host, string name, int y)
         {
-            if (cbDir == null) return "RX";
-            if (cbDir.SelectedIndex == 0) return "RX";
-            if (cbDir.SelectedIndex == 1) return "TX";
-            return "";
+            Button led = new Button();
+            led.Location = new Point(12, y);
+            led.Size = new Size(26, 16);
+            led.Text = "";
+            led.FlatStyle = FlatStyle.Flat;
+            led.FlatAppearance.BorderColor = Color.FromArgb(80, 80, 80);
+            led.BackColor = Ui.FpLedOff;
+            led.TabStop = false;
+            host.Controls.Add(led);
+            host.Controls.Add(Ui.Label(name, 48, y - 1, 160, 18));
         }
 
+        private static Label Box(string text, int x, int y, int w, int h)
+        {
+            Label l = new Label();
+            l.Text = text;
+            l.Location = new Point(x, y);
+            l.Size = new Size(w, h);
+            l.BackColor = FieldBg;
+            l.BorderStyle = BorderStyle.Fixed3D;
+            l.TextAlign = ContentAlignment.MiddleLeft;
+            l.Padding = new Padding(4, 0, 0, 0);
+            l.Font = new Font("宋体", 8.5f);
+            l.UseCompatibleTextRendering = true;
+            return l;
+        }
+
+        private static NumericUpDown Spin(int x, int y)
+        {
+            NumericUpDown n = new NumericUpDown();
+            n.Location = new Point(x, y);
+            n.Size = new Size(52, 22);
+            n.Font = new Font("宋体", 8.5f);
+            n.Minimum = 0;
+            n.Maximum = 9999;
+            n.Value = 0;
+            return n;
+        }
+
+        // ---------------- 列表框 ----------------
         private void Rebuild()
         {
             if (list == null) return;
-            string proto = ProtoFilter();
-            string dir = DirFilter();
             list.Rows.Clear();
-            int n = 0;
+            List<ArincSignal> rx = new List<ArincSignal>();
             foreach (ArincSignal s in ProtocolRepo.Signals)
+                if (s.Direction == "RX") rx.Add(s);
+            rx.Sort(delegate(ArincSignal a, ArincSignal b) { return a.Label.CompareTo(b.Label); });
+            int n = 0;
+            foreach (ArincSignal s in rx)
             {
-                if (proto.Length > 0 && s.Protocol != proto) continue;
-                if (dir.Length > 0 && s.Direction != dir) continue;
-                int i = list.Rows.Add(s.Protocol, s.Direction == "RX" ? "接收" : "发送",
-                    s.LabelOct, s.Name, Fmt(s.Value), Unit(s.Unit), s.SsmText, s.Range, s.Period);
+                // 参考图 SSD 列统一为 ARINC429A（列宽 51，显示为「ARINC4」）
+                int i = list.Rows.Add(s.LabelOct, s.Name, "ARINC429A", Fmt(s.Value),
+                    Unit(s.Unit), s.SsmText);
                 list.Rows[i].Tag = s;
+                list.Rows[i].HeaderCell.Value = (i + 1).ToString();
                 n++;
             }
-            status.Text = "429 协议：" + (proto.Length == 0 ? "全部" : proto) +
-                " / " + (dir == "RX" ? "接收（飞机→ECU）" : dir == "TX" ? "发送（ECU→飞机）" : "全部方向") +
-                "　共 " + n + " 条（协议库 " + ProtocolRepo.Signals.Count + " 条，RX " +
-                ProtocolRepo.CountRx + " / TX " + ProtocolRepo.CountTx + "）";
-            if (list.Rows.Count > 0) list.Rows[0].Selected = true;
-            ShowSelected();
+            status.Text = "接收 " + n + " 条（RX " + ProtocolRepo.CountRx +
+                " / TX " + ProtocolRepo.CountTx + "）";
         }
 
         private static string Unit(string u)
         {
             if (string.IsNullOrEmpty(u) || u == "/") return "";
             return u;
-        }
-
-        private void ShowSelected()
-        {
-            selected = null;
-            if (list != null && list.SelectedRows.Count > 0)
-                selected = list.SelectedRows[0].Tag as ArincSignal;
-            ArincSignal s = selected;
-            if (s == null)
-            {
-                lbId.Text = ""; lbName.Text = ""; lbRange.Text = ""; lbUnit.Text = "";
-                lbLsb.Text = ""; lbPeriod.Text = ""; lbCode.Text = ""; lbSrc.Text = "";
-                lbDst.Text = ""; lbSsm.Text = "";
-                bits.Rows.Clear();
-                return;
-            }
-            lbId.Text = s.Protocol + "  " + s.LabelOct + "（0c" + s.LabelOct + "）";
-            lbName.Text = s.Name;
-            lbRange.Text = s.Range;
-            lbUnit.Text = Unit(s.Unit);
-            lbLsb.Text = s.Lsb == 0 ? "" : s.Lsb.ToString("G6");
-            lbPeriod.Text = s.Period;
-            lbCode.Text = s.Code + (s.SigType.Length > 0 ? " / " + s.SigType : "");
-            lbSrc.Text = s.Source;
-            lbDst.Text = s.Target;
-            lbSsm.Text = s.SsmText + "（" + s.SSM + "）";
-
-            bits.Rows.Clear();
-            for (int b = 1; b <= 32; b++)
-            {
-                string t = s.Bits[b];
-                if (t == null) t = "";
-                if (b == 32 && t.Length == 0) t = "奇校验位";
-                bits.Rows.Add(b.ToString(), t);
-            }
-        }
-
-        private void ShowState()
-        {
-            MessageBox.Show(
-                "ARINC429 总线：" + (App.SimulateMode ? "数据模拟" : "CHR429 实时") +
-                "\n协议版本：J4900-2019-A / 2034 全电台试验台" +
-                "\n信号条数：" + ProtocolRepo.Signals.Count + "（RX " + ProtocolRepo.CountRx +
-                " / TX " + ProtocolRepo.CountTx + "）" +
-                "\n当前筛选：" + (ProtoFilter().Length == 0 ? "全部协议" : ProtoFilter()) +
-                " / " + (DirFilter() == "RX" ? "接收" : DirFilter() == "TX" ? "发送" : "全部方向") +
-                "\n发送速率：12.5 kbps　字长：32 位（含奇校验）" +
-                "\n采集状态：" + (running ? "运行" : "停止"),
-                "429 工作状态");
         }
 
         private static string Fmt(double v)
@@ -315,7 +341,6 @@ namespace ProductCtrl
         // ---------------- 刷新 ----------------
         public void RefreshValues()
         {
-            if (!running) return;
             if (VarBus.TotalVersion == lastVersion) return;
             lastVersion = VarBus.TotalVersion;
 
@@ -324,44 +349,15 @@ namespace ProductCtrl
                 ArincSignal s = row.Tag as ArincSignal;
                 if (s == null) continue;
                 string v = Fmt(s.Value);
-                if (row.Cells[4].Value as string != v) row.Cells[4].Value = v;
+                if (row.Cells[3].Value as string != v) row.Cells[3].Value = v;
                 string ss = s.SsmText;
-                if (row.Cells[6].Value as string != ss) row.Cells[6].Value = ss;
+                if (row.Cells[5].Value as string != ss) row.Cells[5].Value = ss;
                 // SSM 非「正常」的行标红，便于一眼看出异常字
                 Color want = s.SSM == 3 ? Color.Black : Color.Red;
                 if (row.DefaultCellStyle.ForeColor != want) row.DefaultCellStyle.ForeColor = want;
             }
-            if (selected != null) lbSsm.Text = selected.SsmText + "（" + selected.SSM + "）";
-            UpdateBusStat();
-        }
-
-        // 总线统计：按 1 秒窗口统计收发字速率，并统计奇校验错误与 SSM 异常
-        private void UpdateBusStat()
-        {
-            int rx = 0, tx = 0, parErr = 0, ssmErr = 0;
-            foreach (ArincSignal s in ProtocolRepo.Signals)
-            {
-                if (s.Direction == "RX")
-                {
-                    rx++;
-                    if (!s.ParityOk) parErr++;
-                    if (s.SSM != 3) ssmErr++;
-                }
-                else tx++;
-            }
-            rxWords += rx;
-            txWords += tx;
-            lastParErr = parErr;
-            lastSsmErr = ssmErr;
-
-            DateTime now = DateTime.Now;
-            double el = (now - lastStat).TotalSeconds;
-            if (el < 1.0) return;
-            lbStatRx.Text = "接收 " + (int)(rxWords / el) + " 字/秒";
-            lbStatTx.Text = "发送 " + (int)(txWords / el) + " 字/秒";
-            lbStatPar.Text = "奇校验错 " + lastParErr;
-            lbStatSsm.Text = "SSM异常 " + lastSsmErr;
-            rxWords = 0; txWords = 0; lastStat = now;
+            bool on = !App.SimulateMode || ProtocolRepo.Signals.Count > 0;
+            ledState.BackColor = on ? Ui.FpLedOn : Ui.FpLedOff;
         }
     }
 }
