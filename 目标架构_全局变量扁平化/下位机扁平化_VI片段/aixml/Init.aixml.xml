@@ -1,17 +1,71 @@
-<VI _name="Init.vi" description="Skeleton: read System Config.ini once at startup via Config Data API; write global tables.">
+<VI _name="Init.vi" description="Down-machine startup: read ALL sections/keys of System Config.ini via Config Data API. Outputs flat parallel arrays (Section/Key/Value) - no cluster, no variant. Core copied from AppCache_Init which passed LabVIEW E2E (INI 39 keys).">
   <Control _name="IniPath" type="path" uid="1" uid_parent="root" outputs="value:1.value" value="" conIdx="0" connection="recommended" />
-  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="2" uid_parent="root" outputs="value:2.value" value="[false,0,&quot;&quot;]" conIdx="1" connection="recommended" />
-  <Indicator _name="Ready" type="bool" uid="3" uid_parent="root" inputs="value:ReadyNet" value="false" conIdx="2" connection="recommended" />
-  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="4" uid_parent="root" inputs="value:2.value" value="[false,0,&quot;&quot;]" conIdx="3" connection="recommended" />
-  <Constant _name="NoError" type="cluster{bool.status,int32.code,string.source}" uid="20" uid_parent="root" value="[false,0,&quot;&quot;]" outputs="value:noerr" />
-  <Constant _name="CreateFlag" type="bool" uid="21" uid_parent="root" value="true" outputs="value:cf" />
-  <Constant _name="Zero" type="int32" uid="22" uid_parent="root" value="0" outputs="value:zero" />
-  <Call uid="100" uid_parent="root" target="NI_LVConfig.lvlib:Open Config Data.vi"
-        inputs="error in (no error):noerr,create file if necessary (T):cf,configuration file path:1.value"
-        outputs="error out:openerr,file created?:,refnum:cfref" />
-  <Call uid="101" uid_parent="root" target="NI_LVConfig.lvlib:Close Config Data.vi"
-        inputs="error in (no error):openerr,write file if changed (T):,refnum:cfref"
-        outputs="error out:Error OutNet,file path:" />
-  <Constant uid="102" uid_parent="root" type="bool" value="true" outputs="value:ReadyNet" />
+  <Control _name="Error In" type="cluster{bool.status,int32.code,string.source}" uid="3" uid_parent="root" outputs="value:3.value" value="[false,0,&quot;&quot;]" conIdx="1" connection="recommended" />
+  <Indicator _name="Ready" type="bool" uid="4" uid_parent="root" inputs="value:readyBool" value="false" conIdx="2" connection="recommended" />
+  <Indicator _name="IniCount" type="int32" uid="5" uid_parent="root" inputs="value:iniCountNet" value="0" conIdx="3" connection="recommended" />
+  <Indicator _name="Sections" type="array{string}" uid="6" uid_parent="root" inputs="value:sectionsOut" value="[]" conIdx="4" connection="recommended" />
+  <Indicator _name="Keys" type="array{string}" uid="7" uid_parent="root" inputs="value:keysOut" value="[]" conIdx="5" connection="recommended" />
+  <Indicator _name="Values" type="array{string}" uid="8" uid_parent="root" inputs="value:valuesOut" value="[]" conIdx="6" connection="recommended" />
+  <Indicator _name="Error Out" type="cluster{bool.status,int32.code,string.source}" uid="9" uid_parent="root" inputs="value:closeErr" value="[false,0,&quot;&quot;]" conIdx="7" connection="recommended" />
+  <Constant _name="CreateIfNeeded" type="bool" uid="10" uid_parent="root" value="false" outputs="value:createFlag" />
+  <Constant _name="EmptyRecs" type="array{cluster{string.Section,string.Key,string.Value}}" uid="11" uid_parent="root" value="[]" outputs="value:accInit" />
+  <Constant _name="RecSeed" type="cluster{string.Section,string.Key,string.Value}" uid="12" uid_parent="root" value="[&quot;&quot;,&quot;&quot;,&quot;&quot;]" outputs="value:recSeed" />
+  <Constant _name="StrSeed" type="array{string}" uid="13" uid_parent="root" value="[]" outputs="value:strSeed" />
+  <Constant _name="FalseConst" type="bool" uid="16" uid_parent="root" value="false" outputs="value:falseC" />
+  <Call uid="30" uid_parent="root" target="NI_LVConfig.lvlib:Open Config Data.vi" inputs="error in (no error):3.value,create file if necessary (T):createFlag,configuration file path:1.value" outputs="error out:openErr,file created?:,refnum:cfgRef" />
+  <Call uid="31" uid_parent="root" target="NI_LVConfig.lvlib:Get Section Names.vi" inputs="error in (no error):openErr,refnum:cfgRef" outputs="error out:secErr,section names:sections,refnum out:cfgRef2" />
+  <Structure _name="For Loop" count="" maxin="" maxout="" uid="200" uid_parent="root">
+    <Tunnel _id="In1" inputs="value:sections" mode="index" outputs="value:secName" uid="201" uid_parent="200" />
+    <Tunnel _id="In3" inputs="value:secErr" outputs="value:secErrOuter" uid="202" uid_parent="200" />
+    <Tunnel _id="In4" inputs="value:recSeed" outputs="value:recSeedOuter" uid="203" uid_parent="200" />
+    <Call uid="210" uid_parent="200" target="NI_LVConfig.lvlib:Get Key Names.vi" inputs="error in (no error):secErrOuter,section:secName,refnum:outerRefIn" outputs="error out:getErr,key names:keys,section exists?:,refnum out:keysRef" />
+    <Structure _name="For Loop" count="" maxin="" maxout="" uid="220" uid_parent="200">
+      <Tunnel _id="In1" inputs="value:keys" mode="index" outputs="value:keyName" uid="221" uid_parent="220" />
+      <Tunnel _id="In2" inputs="value:secName" outputs="value:secNameInner" uid="222" uid_parent="220" />
+      <Tunnel _id="In3" inputs="value:getErr" outputs="value:getErrInner" uid="223" uid_parent="220" />
+      <Tunnel _id="In4" inputs="value:recSeedOuter" outputs="value:recSeedInner" uid="224" uid_parent="220" />
+      <Call uid="230" uid_parent="220" adapt="true" instance="NI_LVConfig.lvlib:Read Key (String).vi" target="NI_LVConfig.lvlib:Read Key.vi" inputs="read raw string? (F):,section:secNameInner,error in (no error):getErrInner,default value:,key:keyName,refnum:innerRefIn" outputs="error out:,value:val,found?:,refnum out:readRefOut" />
+      <Node _name="Bundle By Name" uid="240" uid_parent="220" fields="Section,Key,Value" inputs="input cluster:recSeedInner,Section:secNameInner,Key:keyName,Value:val" outputs="output cluster:rec" />
+      <Tunnel _id="Out1" inputs="value:rec" mode="index" outputs="value:secRecs" uid="250" uid_parent="220" />
+      <ShiftReg uid="226" uid_parent="220">
+        <Left inputs="value:keysRef" outputs="value:innerRefIn" uid="227" uid_parent="226" />
+        <Right inputs="value:readRefOut" outputs="value:afterInnerRef" uid="228" uid_parent="226" />
+      </ShiftReg>
+    </Structure>
+    <Node _name="Build Array" concat="true" uid="260" uid_parent="200" inputs="array:accIn,array:secRecs" outputs="appended array:accNext" />
+    <ShiftReg uid="270" uid_parent="200">
+      <Left inputs="value:accInit" outputs="value:accIn" uid="271" uid_parent="270" />
+      <Right inputs="value:accNext" outputs="value:iniRecs" uid="272" uid_parent="270" />
+    </ShiftReg>
+    <ShiftReg uid="280" uid_parent="200">
+      <Left inputs="value:cfgRef2" outputs="value:outerRefIn" uid="281" uid_parent="280" />
+      <Right inputs="value:afterInnerRef" outputs="value:afterAllRef" uid="282" uid_parent="280" />
+    </ShiftReg>
+  </Structure>
+  <Call uid="40" uid_parent="root" target="NI_LVConfig.lvlib:Close Config Data.vi" inputs="error in (no error):secErr,write file if changed (T):,refnum:afterAllRef" outputs="error out:closeErr,file path:" />
+  <Node _name="Array Size" uid="41" uid_parent="root" inputs="array:iniRecs" outputs="size(s):iniCountNet" />
 
+  <Structure _name="For Loop" count="" maxin="" maxout="" uid="400" uid_parent="root">
+    <Tunnel _id="In1" inputs="value:iniRecs" mode="index" outputs="value:recI" uid="401" uid_parent="400" />
+    <Node _name="Unbundle By Name" uid="410" uid_parent="400" fields="Section,Key,Value" inputs="input cluster:recI" outputs="Section:rSec,Key:rKey,Value:rVal" />
+    <ShiftReg uid="431" uid_parent="400">
+      <Left inputs="value:strSeed" outputs="value:secAcc" uid="432" uid_parent="431" />
+      <Right inputs="value:secNext" outputs="value:sectionsOut" uid="433" uid_parent="431" />
+    </ShiftReg>
+    <ShiftReg uid="441" uid_parent="400">
+      <Left inputs="value:strSeed" outputs="value:keyAcc" uid="442" uid_parent="441" />
+      <Right inputs="value:keyNext" outputs="value:keysOut" uid="443" uid_parent="441" />
+    </ShiftReg>
+    <ShiftReg uid="451" uid_parent="400">
+      <Left inputs="value:strSeed" outputs="value:valAcc" uid="452" uid_parent="451" />
+      <Right inputs="value:valNext" outputs="value:valuesOut" uid="453" uid_parent="451" />
+    </ShiftReg>
+    <Node _name="Build Array" uid="411" uid_parent="400" inputs="element:secAcc,element:rSec" outputs="appended array:secNext" />
+    <Node _name="Build Array" uid="412" uid_parent="400" inputs="element:keyAcc,element:rKey" outputs="appended array:keyNext" />
+    <Node _name="Build Array" uid="413" uid_parent="400" inputs="element:valAcc,element:rVal" outputs="appended array:valNext" />
+  </Structure>
+  <Node _name="Unbundle By Name" uid="70" uid_parent="root" fields="status" inputs="input cluster:closeErr" outputs="status:errStatus" />
+  <Node _name="Equal?" uid="65" uid_parent="root" inputs="x:errStatus,y:falseC" outputs="x = y?:noErrBool" />
+  <Node _name="Greater Than 0?" uid="66" uid_parent="root" inputs="x:iniCountNet" outputs="x &gt; 0?:hasIni" />
+  <Node _name="And" uid="67" uid_parent="root" inputs="x:noErrBool,y:hasIni" outputs="x .and. y?:readyBool" />
 </VI>

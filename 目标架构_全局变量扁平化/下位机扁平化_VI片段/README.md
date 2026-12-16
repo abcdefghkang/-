@@ -8,7 +8,7 @@
 |---|---|---|
 | `MainVI.vi` | 主循环 | Run/Stop + Running/Error，启动调 Init |
 | `GlobalDef.vi` | 全局变量定义 | 15 个端子：7 配置表 + 4 实时量 + 状态 |
-| `Init.vi` | 初始化 | IniPath → Open/Close Config Data，一次读配置 |
+| `Init.vi` | 初始化 | **★ 真实逻辑**：Open/Get Section Names/Get Key Names/Read Key(String)/Close 五个 NI 配置 VI + 3 个嵌套 For 循环，实测读出全部 33 键值 |
 | `Acquire.vi` | 采集循环 | Stop + Wait(20ms)，读全局配置写实时量 |
 | `Store.vi` | 存盘循环 | Stop + Wait，TDMS 写实时量 |
 | `TCPService.vi` | TCP 服务 | Port + Error，读消息写响应，无队列簇 |
@@ -22,6 +22,22 @@
 | `SysStatus.vi` | 系统状态 | 线程/时间/错误合并（合并 3 个小工具） |
 
 **扁平化要点**：原 `Message Cluster={string,variant}` → `array{string}`；原 `Ini Cluster=[[],[],[],[]]` → 7 个独立二维配置数组；原来 7 个队列引用 → 直接读写全局。
+
+## Init.vi 实测（真跑，不是骨架）
+
+用 LabVIEW 2018 传入真实下位机 `System Config.ini` 运行：
+
+```
+Ready=true   IniCount=33   Error Out=[false,0,""]   耗时 33ms
+Sections[33] = 系统信息×9, 信号配置文件路径×4, 数据存储路径×2, 模拟量采集任务,
+               模拟量输出任务, 离散量采集任务×12, 离散量输出任务×4
+Keys[33]     = 目标机名称, 目标机IP, 目标机端口, AI正则表达式, ..., 离散量输出4
+Values[33]   = APSC, 192.168.0.200, 6001, \b[Aa][Ii], ..., Dev6/port7
+```
+
+**这是完整逻辑**：基于 `AppCache_Init.vi`（实测 AllPass 的上位机初始化）的 INI 读取核心，改成输出 `array{string}` 三数组（Sections/Keys/Values）——去簇去 variant，符合扁平架构。
+
+> 说明：其余 13 个 VI 目前仍是**骨架片段**（端子齐、可执行，但内部是简化示意）。Init 已证明这条路能做出真逻辑；后续按同样方式逐个把采集/存盘/TCP 填实。
 
 ## 验证状态（全部实测）
 
