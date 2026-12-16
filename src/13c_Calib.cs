@@ -179,6 +179,8 @@ namespace ProductCtrl
             c.Grid = FindCtl<DataGridView>(pg, kind + "线性拟合表");
             if (c.Grid != null)
             {
+                // 表从 184 加宽到 240 后，两列按可用宽度均分，采集值/实际值不再挤在一侧
+                c.Grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
                 c.Grid.Rows.Clear();
                 c.Grid.AllowUserToAddRows = false;
                 c.Grid.Columns[0].HeaderText = ai ? "采集值" : "输出值";
