@@ -10,15 +10,15 @@
   <Constant _name="RxInitCfg" type="cluster{uint16{150K,100K,50K,48K,12.5K,10K}.BaudRate,uint32.DataBit,uint16{None,Odd,Even}.Parity}" uid="20" uid_parent="root" value="[4,8,0]" outputs="value:rxCfg" />
   <Constant _name="TxInitCfg" type="cluster{uint16{150K,100K,50K,48K,12.5K,10K}.BaudRate,uint32.DataBit,uint16{None,Odd,Even}.Parity}" uid="21" uid_parent="root" value="[4,8,0]" outputs="value:txCfg" />
   <Constant _name="IntZero" type="int32" uid="26" uid_parent="root" value="0" outputs="value:iZero" />
-  <Constant _name="NormalMode" type="uint16{自检模式,正常模式}" uid="22" uid_parent="root" value="1" outputs="value:mode" />
-  <Constant _name="WordFormat" type="uint16{格式1,格式2}" uid="23" uid_parent="root" value="0" outputs="value:wfmt" />
+  <Constant _name="NormalMode" type="uint16{◊‘ºÏƒ£ Ω,’˝≥£ƒ£ Ω}" uid="22" uid_parent="root" value="1" outputs="value:mode" />
+  <Constant _name="WordFormat" type="uint16{∏Ò Ω1,∏Ò Ω2}" uid="23" uid_parent="root" value="0" outputs="value:wfmt" />
   <Constant _name="ChRx" type="uint8" uid="24" uid_parent="root" value="0" outputs="value:chRx" />
   <Constant _name="ChTx" type="uint8" uid="25" uid_parent="root" value="1" outputs="value:chTx" />
   <Call uid="100" uid_parent="root" target="CHR492_Card_Init.vi" inputs="devId:1.value" outputs="hCard out:hCard,dwSN:sn,function return:initRet" />
   <Call uid="101" uid_parent="root" target="CHR429_Channel_Init.vi" inputs="hCard:hCard,Channel:chRx,429ƒ£ Ω:mode,◊÷∏Ò Ω:wfmt" outputs="hCard out:hCard1,function return:" />
   <Call uid="102" uid_parent="root" target="CHR429_Channel_Init.vi" inputs="hCard:hCard1,Channel:chTx,429ƒ£ Ω:mode,◊÷∏Ò Ω:wfmt" outputs="hCard out:hCard2,function return:" />
-  <Call uid="103" uid_parent="root" target="CHR429_RxInit.vi" inputs="hCard:hCard2,Channel:chRx,Ω” ’÷–∂œ:iZero,÷–∂œ ˝æ›¡ø:,pstRxInit:rxCfg" outputs="hCard out:hCard3,function return:" />
+  <Call uid="103" uid_parent="root" target="CHR429_RxInit.vi" inputs="hCard:hCard2,Channel:chRx,Ω” ’÷–∂œ:iZero,÷–∂œ ˝æ›¡ø:iZero,pstRxInit:rxCfg" outputs="hCard out:hCard3,function return:" />
   <Call uid="104" uid_parent="root" target="CHR429_TxInit.vi" inputs="hCard:hCard3,Channel:chTx,pstTxInit:txCfg" outputs="hCard out:hCard4,function return:" />
   <Call uid="105" uid_parent="root" target="CHR429_Rx_Start.vi" inputs="hCard:hCard4,Channel:chRx" outputs="hCard out:hCard5" />
-  <Node _name="Not Equal?" uid="106" uid_parent="root" inputs="x:initRet,y:" outputs="x != y?:working" />
+  <Node _name="Not Equal?" uid="106" uid_parent="root" inputs="x:initRet,y:iZero" outputs="x != y?:working" />
 </VI>
