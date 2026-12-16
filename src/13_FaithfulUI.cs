@@ -23,11 +23,11 @@ namespace ProductCtrl
         // 字体按「像素」定义（与综合台软件 Common\Look.cs 同规范）：
         // 面板本身按 1:1 像素设计，不再做 pt→px 放大，避免行高超过控件高度造成压字
         public static float FontScale = 1.0f;
-        public static Font F = new Font("Microsoft YaHei", 12f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
-        public static Font FS = new Font("Microsoft YaHei", 11f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
-        public static Font FB = new Font("Microsoft YaHei", 12f * FontScale, FontStyle.Bold, GraphicsUnit.Pixel);
-        public static Font FT = new Font("Microsoft YaHei", 18f * FontScale, FontStyle.Bold, GraphicsUnit.Pixel);
-        public static Font FV = new Font("Microsoft YaHei", 12f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
+        public static Font F = new Font("Microsoft YaHei", 13f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
+        public static Font FS = new Font("Microsoft YaHei", 12f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
+        public static Font FB = new Font("Microsoft YaHei", 13f * FontScale, FontStyle.Bold, GraphicsUnit.Pixel);
+        public static Font FT = new Font("Microsoft YaHei", 21f * FontScale, FontStyle.Bold, GraphicsUnit.Pixel);
+        public static Font FV = new Font("Microsoft YaHei", 13f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
 
         // ===== LabVIEW 经典灰配色（同综合台软件 Look.cs / Lv.cs） =====
         public static readonly Color Face = Color.FromArgb(224, 224, 224);      // 面板 / 卡片底
@@ -403,6 +403,8 @@ namespace ProductCtrl
             string u = VarBus.UnitOf(key);
             string res = (u == null || u == "/" || u == "无") ? "" : u;
             if (res.Length > 0 && SiblingHasUnit(l, res)) res = "";
+            // 字母单位（Bar / kPa / mA …）前面留一个空格，避免和数值粘成「310.00Bar」
+            else if (res.Length > 1 && res[0] < 128 && char.IsLetter(res[0])) res = " " + res;
             l.AccessibleName = "\u0001" + res;
             return res;
         }
@@ -431,6 +433,17 @@ namespace ProductCtrl
             double sy = targetH / designH;
             double fs = sy < sx ? sy : sx;
             if (fs < 1.0) fs = 1.0;
+            foreach (Control c in root.Controls) FitOne(c, sx, sy, fs);
+        }
+
+        // 铺满窗口：横纵各自缩放（避免等比缩放后右侧/下方留大片空白），
+        // 字号取较小的一档，文字不会被拉长压扁
+        public static void FitStretch(Control root, double designW, double designH, double targetW, double targetH)
+        {
+            if (designW <= 0 || designH <= 0 || targetW <= 0 || targetH <= 0) return;
+            double sx = targetW / designW;
+            double sy = targetH / designH;
+            double fs = Math.Min(sx, sy);
             foreach (Control c in root.Controls) FitOne(c, sx, sy, fs);
         }
 

@@ -41,7 +41,7 @@ namespace ProductCtrl
         {
             this.BackColor = Ui.FpBg;
             Fp.ClearRegistries();
-            this.Size = new Size(1600, 760);
+            this.Size = new Size(1600, 665);
             CalibStore.Load();
             Build();
         }
@@ -52,7 +52,7 @@ namespace ProductCtrl
 
             TabControl tabs = new TabControl();
             tabs.Location = new Point(107, 2);
-            tabs.Size = new Size(1072, 513);
+            tabs.Size = new Size(1072, 540);
             tabs.Font = Ui.FS;
             this.Controls.Add(tabs);
 
@@ -73,11 +73,12 @@ namespace ProductCtrl
             Panel sel = Fp.GetX("信号量选择");
             if (sel != null)
             {
-                string[] kinds = { "模拟量输入 AI", "离散量输入 DI", "模拟量输出 AO", "离散量输出 DO" };
+                string[] kinds = { "模拟量输入\r\nAI", "离散量输入\r\nDI", "模拟量输出\r\nAO", "离散量输出\r\nDO" };
                 for (int i = 0; i < kinds.Length; i++)
                 {
                     Button b = Ui.Btn(kinds[i], 4, 24 + i * 60, sel.Width - 8, 52);
                     b.Font = Ui.F;
+                    b.TextAlign = ContentAlignment.MiddleCenter;
                     int idx = i;
                     b.Click += delegate { tabs.SelectedIndex = idx; };
                     sel.Controls.Add(b);
@@ -622,7 +623,7 @@ namespace ProductCtrl
         // ---------------- 拟合曲线（自绘 XY 图） ----------------
         private static void DrawPlot(CalPage c, Graphics g, int W, int H)
         {
-            g.Clear(Color.Black);
+            g.Clear(Color.White);
             int L = 48, R = 12, T = 8, B = 24;
             int pw = W - L - R, ph = H - T - B;
             if (pw < 20 || ph < 20) return;
@@ -646,12 +647,12 @@ namespace ProductCtrl
             if (Math.Abs(y1 - y0) < 1e-9) y1 = y0 + 1;
 
             Rectangle pr = new Rectangle(L, T, pw, ph);
-            using (Pen grid = new Pen(Color.FromArgb(55, 95, 55)))
-            using (Pen axis = new Pen(Color.FromArgb(170, 170, 170)))
-            using (Pen fitPen = new Pen(Color.FromArgb(255, 200, 0), 1.6f))
-            using (Pen dotPen = new Pen(Color.White, 1.2f))
-            using (Font f = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel))
-            using (Brush br = new SolidBrush(Color.FromArgb(215, 215, 215)))
+            using (Pen grid = new Pen(Color.FromArgb(228, 228, 228)))
+            using (Pen axis = new Pen(Color.FromArgb(150, 150, 150)))
+            using (Pen fitPen = new Pen(Color.FromArgb(210, 40, 40), 1.6f))
+            using (Pen dotPen = new Pen(Ui.Nav, 1.2f))
+            using (Font f = new Font("Microsoft YaHei", 12f, FontStyle.Regular, GraphicsUnit.Pixel))
+            using (Brush br = new SolidBrush(Color.FromArgb(40, 40, 40)))
             {
                 g.DrawRectangle(axis, pr);
                 for (int i = 0; i <= 5; i++)

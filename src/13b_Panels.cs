@@ -84,21 +84,23 @@ namespace ProductCtrl
             "xControl|控制模拟量(4C)|6|268|608|277";
 
         // ---------------- 产品电接口参数监控 ----------------
+        // 分四栏紧凑排布：左＝产品监测 + 信号回采；中＝电流/缓存/协议位/台架；
+        // 右＝ATS 相关；最右＝产品离散量动作记录。整体高度压到 950，保证 1:1 显示不缩小
         public const string MonRoot =
-            "stdClust|产品监测|0|0|793|285;" +
-            "stdClust|信号回采|0|294|793|693;" +
-            "stdClust|电流监测|815|0|767|150;" +
-            "stdClust|缓存参数|815|149|770|185;" +
-            "stdClust|产品协议位监控|815|333|772|284;" +
-            "stdClust|台架产品软控|815|618|776|203;" +
-            "stdClust|ATS阀控制|815|819|446|120;" +
-            "stdClust|ATS力矩马达电流模拟|1275|821|323|168;" +
-            "stdClust|转速保护|913|1037|204|93;" +
-            "stdNum|ATS起动时间设置（s）|851|942|182|31;" +
-            "stdNum|计时（s）|1080|942|112|31;" +
-            "stdNum|上电时刻|1510|1029|54|46;" +
-            "stdBool|试验状态|1328|1034|75|49;" +
-            "indArr|产品离散量动作记录|1606|12|281|972";
+            "stdClust|产品监测|0|0|772|230;" +
+            "stdClust|信号回采|0|238|772|680;" +
+            "stdClust|电流监测|788|0|404|150;" +
+            "stdClust|缓存参数|788|158|404|180;" +
+            "stdClust|产品协议位监控|788|346|404|270;" +
+            "stdClust|台架产品软控|788|624|404|240;" +
+            "stdClust|ATS阀控制|1204|0|408|140;" +
+            "stdClust|ATS力矩马达电流模拟|1204|170|408|120;" +
+            "stdClust|转速保护|1204|320|408|100;" +
+            "stdNum|ATS起动时间设置（s）|788|872|240|31;" +
+            "stdNum|计时（s）|1040|872|120|31;" +
+            "stdBool|试验状态|1170|872|75|46;" +
+            "stdNum|上电时刻|1262|872|140|46;" +
+            "indArr|产品离散量动作记录|1626|0|264|918";
 
         // ---------------- 产品参数曲线 ----------------
         public static readonly string[] CurveTabs = { "原理图界面", "图表界面" };
@@ -109,9 +111,9 @@ namespace ProductCtrl
         public const string CalibRoot =
             "stdClust|信号量选择|-105|36|98|461;" +
             "stdSlide|电压滑动条|-115|516|1177|13;" +
-            "stdBool|加载校准系数|816|538|115|42;" +
-            "stdBool|返回上一层|816|585|115|42;" +
-            "stdBool|退出|946|538|115|42";
+            "stdBool|加载校准系数|816|556|115|42;" +
+            "stdBool|返回上一层|816|603|115|42;" +
+            "stdBool|退出|946|556|115|42";
 
         public const string CalibAI =
             "stdClust|AI信号信息|5|5|1062|62;" +
@@ -594,7 +596,15 @@ namespace ProductCtrl
                 }
             }
             int total = g.Width - 20;
-            int[] wts = cols.Length == 4 ? new int[] { 8, 18, 54, 20 } : new int[] { 10, 60, 30 };
+            // 按列内容分配宽度：索引/字节号窄、名称宽，避免名称被截成「…」
+            int[] wts;
+            if (cols.Length == 3) wts = new int[] { 8, 64, 28 };
+            else if (cols.Length == 4)
+            {
+                bool hmc = "字节号".Equals(cols[1]);
+                wts = hmc ? new int[] { 6, 12, 42, 40 } : new int[] { 6, 24, 12, 58 };
+            }
+            else wts = new int[] { 10, 60, 30 };
             for (int i = 0; i < cols.Length && i < wts.Length; i++)
                 g.Columns[i].Width = total * wts[i] / 100;
             p.Controls.Add(g);
@@ -845,6 +855,9 @@ namespace ProductCtrl
         // 信号回采：名称 / LED / 回采值 三列一组，直接从 IO 的 DI 信号取真值
         private readonly List<Label> fbVals = new List<Label>();
         private readonly List<SignalDef> fbSigs = new List<SignalDef>();
+        // 协议位 / 台架离散量：白框里只显示 0/1，灯与数值同一路
+        private readonly List<Label> bitVals = new List<Label>();
+        private readonly List<string> bitKeys = new List<string>();
         // 产品离散量动作记录
         private TextBox actLog;
         private bool[] lastDi;
@@ -855,7 +868,7 @@ namespace ProductCtrl
         {
             this.BackColor = Ui.FpBg;
             Fp.ClearRegistries();
-            this.Size = new Size(1890, 1170);
+            this.Size = new Size(1890, 950);
             this.BackColor = Ui.Face;
             Fp.Title(this, "产品电接口参数监控", 18f, 4, Ui.Nav);
             Build();
@@ -943,8 +956,8 @@ namespace ProductCtrl
                 };
                 for (int i = 0; i < left.Length; i++)
                 {
-                    Ctl(g, left[i][0], left[i][1], 8, 24 + i * 34, 170);
-                    Ctl(g, right[i][0], right[i][1], 396, 24 + i * 34, 170);
+                    Ctl(g, left[i][0], left[i][1], 8, 24 + i * 27, 170);
+                    Ctl(g, right[i][0], right[i][1], 392, 24 + i * 27, 170);
                 }
                 return;
             }
@@ -952,7 +965,7 @@ namespace ProductCtrl
             {
                 string[] cur = { "备用XSAI04", "备用XSAI05", "备用XSAI13", "备用XSAI12", "备用XSAI14", "备用XSAI15" };
                 for (int i = 0; i < cur.Length; i++)
-                    Ctl(g, cur[i], " mA", 8 + (i % 2) * 380, 24 + (i / 2) * 40, 160);
+                    Ctl(g, cur[i], " mA", 8 + (i % 2) * 196, 24 + (i / 2) * 38, 96);
                 return;
             }
             if (label == "缓存参数")
@@ -966,7 +979,7 @@ namespace ProductCtrl
                     new string[]{"备用X2AI20"," Hz"}, new string[]{"备用X2AI21"," Hz"}
                 };
                 for (int i = 0; i < cache.Length; i++)
-                    Ctl(g, cache[i][0], cache[i][1], 8 + (i % 2) * 380, 26 + (i / 2) * 30, 160);
+                    Ctl(g, cache[i][0], cache[i][1], 8 + (i % 2) * 196, 26 + (i / 2) * 28, 96);
                 return;
             }
             if (label == "产品协议位监控")
@@ -975,14 +988,7 @@ namespace ProductCtrl
                 for (int i = 0; i < bits.Length; i++)
                 {
                     int c = i % 2, r = i / 2;
-                    int x = 8 + c * 382, y = 26 + r * 62;
-                    Label v = Ui.Value("协议位" + i, x, y, 190, 22, "");
-                    g.Controls.Add(v);
-                    Button led = Ui.Led("", x + 196, y, 18, 22);
-                    led.BackColor = Ui.FpLedOff;
-                    g.Controls.Add(led);
-                    Label l = Ui.Label(bits[i], x + 220, y + 1, 130, 18);
-                    g.Controls.Add(l);
+                    BitRow(g, bits[i], bits[i], 8 + c * 200, 26 + r * 60);
                 }
                 return;
             }
@@ -991,14 +997,7 @@ namespace ProductCtrl
                 for (int i = 0; i < 10; i++)
                 {
                     int c = i % 2, r = i / 2;
-                    int x = 8 + c * 382, y = 26 + r * 32;
-                    Label v = Ui.Value("台架" + i, x, y, 190, 22, "");
-                    g.Controls.Add(v);
-                    Button led = Ui.Led("", x + 196, y, 18, 22);
-                    led.BackColor = Ui.FpLedOff;
-                    g.Controls.Add(led);
-                    Label l = Ui.Label("台架离散量" + i, x + 220, y + 1, 130, 18);
-                    g.Controls.Add(l);
+                    BitRow(g, "台架离散量" + i, "台架离散量" + i, 8 + c * 200, 26 + r * 42);
                 }
                 return;
             }
@@ -1010,8 +1009,8 @@ namespace ProductCtrl
                 for (int c = 0; c < 2; c++)
                 {
                     Panel sep = new Panel();
-                    sep.Location = new Point(252 + c * 258, 20);
-                    sep.Size = new Size(2, 652);
+                    sep.Location = new Point(252 + c * 256, 20);
+                    sep.Size = new Size(2, 640);
                     sep.BackColor = Color.FromArgb(120, 120, 150);
                     sep.Tag = "sep";
                     g.Controls.Add(sep);
@@ -1023,29 +1022,29 @@ namespace ProductCtrl
                         int i = c * rows + r;
                         if (i >= di.Count) continue;
                         SignalDef s = di[i];
-                        int x = 6 + c * 258, y = 22 + r * 20;
+                        int x = 6 + c * 256, y = 22 + r * 20;
 
                         string nm = s.Name == null ? "" : s.Name;
-                        if (nm.Length > 12) nm = nm.Substring(0, 11) + "…";
-                        Label name = Ui.Label(nm, x, y, 152, 18);
+                        if (nm.Length > 14) nm = nm.Substring(0, 13) + "…";
+                        Label name = Ui.Label(nm, x, y, 186, 18);
                         name.Font = Ui.FS;
                         // 经典样式：名称直接压在灰底上，数值才是凹陷白框
                         name.BackColor = Color.Transparent;
                         name.Padding = new Padding(2, 0, 0, 0);
                         g.Controls.Add(name);
 
-                        Button led = Ui.Led("", x + 156, y + 1, 14, 14);
+                        Button led = Ui.Led("", x + 188, y + 2, 14, 14);
                         led.Tag = s.Name;
                         led.BackColor = Ui.FpLedOff;
                         g.Controls.Add(led);
 
                         Label v = new Label();
-                        v.Location = new Point(x + 174, y);
-                        v.Size = new Size(62, 18);
+                        v.Location = new Point(x + 206, y);
+                        v.Size = new Size(42, 18);
                         v.BackColor = Color.White;
                         v.ForeColor = Ui.Text;
                         v.BorderStyle = BorderStyle.Fixed3D;
-                        v.Font = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel);
+                        v.Font = new Font("Microsoft YaHei", 12f, FontStyle.Regular, GraphicsUnit.Pixel);
                         v.TextAlign = ContentAlignment.MiddleRight;
                         v.Padding = new Padding(0, 0, 2, 0);
                         v.UseCompatibleTextRendering = true;
@@ -1061,7 +1060,7 @@ namespace ProductCtrl
             if (label == "转速保护")
             {
                 Ctl(g, "转速保护下限", "%", 6, 24, 90);
-                Ctl(g, "转速保护上限", "%", 6, 56, 90);
+                Ctl(g, "转速保护上限", "%", 6, 58, 90);
                 return;
             }
             if (label == "ATS阀控制")
@@ -1069,31 +1068,58 @@ namespace ProductCtrl
                 string[] side = { "左", "右" };
                 for (int i = 0; i < 2; i++)
                 {
-                    int y = 22 + i * 46;
-                    Label l = Ui.Label(side[i] + "ATS台架控制", 6, y + 2, 92, 18);
+                    int y = 26 + i * 52;
+                    Label l = Ui.Label(side[i] + "ATS台架控制", 6, y + 2, 90, 18);
                     g.Controls.Add(l);
-                    Label l2 = Ui.Label("指令", 100, y + 2, 32, 18);
+                    Label l2 = Ui.Label("指令", 98, y + 2, 30, 18);
                     g.Controls.Add(l2);
-                    Label v1 = Ui.Value(side[i] + "ATS电磁铁指令采集", 134, y, 74, 22, "");
+                    Label v1 = Ui.Value(side[i] + "ATS电磁铁指令采集", 128, y, 70, 22, "");
                     g.Controls.Add(v1);
-                    Label l3 = Ui.Label("输出", 216, y + 2, 32, 18);
+                    Label l3 = Ui.Label("输出", 200, y + 2, 30, 18);
                     g.Controls.Add(l3);
-                    Label v2 = Ui.Value(side[i] + "ATS电磁铁输出采集", 252, y, 74, 22, "");
+                    Label v2 = Ui.Value(side[i] + "ATS电磁铁输出采集", 230, y, 70, 22, "");
                     g.Controls.Add(v2);
-                    g.Controls.Add(Ui.Btn("切断", 338, y - 1, 86, 26));
+                    g.Controls.Add(Ui.Btn("切断", 302, y - 1, 100, 26));
                 }
                 return;
             }
             if (label == "ATS力矩马达电流模拟")
             {
-                Ctl(g, "左ATS力矩马达控制电流（mA）", "", 8, 26, 190);
-                Ctl(g, "右ATS力矩马达控制电流（mA）", "", 8, 84, 190);
+                Ctl(g, "左ATS力矩马达控制电流（mA）", "", 8, 24, 190);
+                Ctl(g, "右ATS力矩马达控制电流（mA）", "", 8, 74, 190);
                 return;
             }
         }
 
-        private static void Ctl(Panel g, string key, string unit, int x, int y, int lw)
+        // 协议位 / 台架离散量的一行：0/1 白框 + 指示灯 + 名称
+        private void BitRow(Panel g, string key, string name, int x, int y)
         {
+            Label v = new Label();
+            v.Location = new Point(x, y);
+            v.Size = new Size(92, 22);
+            v.Text = "0";
+            v.Font = Ui.FV;
+            v.BackColor = Color.White;
+            v.ForeColor = Ui.Text;
+            v.BorderStyle = BorderStyle.Fixed3D;
+            v.TextAlign = ContentAlignment.MiddleRight;
+            v.Padding = new Padding(0, 0, 6, 0);
+            v.UseCompatibleTextRendering = true;
+            g.Controls.Add(v);
+
+            Button led = Ui.Led("", x + 96, y, 18, 22);
+            led.BackColor = Ui.FpLedOff;
+            led.Tag = key + "灯";
+            if (!Ui.LedKeys.Contains(key + "灯")) Ui.LedKeys.Add(key + "灯");
+            g.Controls.Add(led);
+
+            g.Controls.Add(Ui.Label(name, x + 118, y + 1, 80, 18));
+
+            bitVals.Add(v);
+            bitKeys.Add(key + "灯");
+        }
+
+        private static void Ctl(Panel g, string key, string unit, int x, int y, int lw)        {
             // 经典样式：左侧名称直接压在灰底上，右侧数值为凹陷白框
             Label l = Ui.Label(key, x, y, lw, 22);
             l.BackColor = Color.Transparent;
@@ -1114,6 +1140,12 @@ namespace ProductCtrl
             {
                 bool on;
                 if (VarBus.TryGetBool(fbSigs[i].Name, out on)) fbVals[i].Text = on ? "1" : "0";
+            }
+            for (int i = 0; i < bitVals.Count; i++)
+            {
+                bool on;
+                if (!VarBus.TryGetBool(bitKeys[i], out on)) on = false;
+                bitVals[i].Text = on ? "1" : "0";
             }
             TrackDiscreteActions();
         }

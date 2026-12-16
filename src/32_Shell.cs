@@ -16,6 +16,8 @@ namespace ProductCtrl
     public sealed class RiuMainWindow : Form
     {
         private readonly RiuMainPanel riu = new RiuMainPanel();
+        private readonly int designW;
+        private readonly int designH;
         private ToolStripStatusLabel lblUser, lblRight, lblMode, lblComm, lblClock;
         private System.Windows.Forms.Timer timer;
         private int tick;
@@ -23,6 +25,8 @@ namespace ProductCtrl
 
         public RiuMainWindow()
         {
+            designW = riu.Width;
+            designH = riu.Height;
             string ver = CommHub.ReadProtocolVersion();
             Text = "APS起动系统产品测控软件  [" + ver + "]  [" + App.RunModeText + "]";
             AutoScaleMode = AutoScaleMode.None;
@@ -114,18 +118,17 @@ namespace ProductCtrl
             RefreshStatus();
         }
 
-        // RIU 面板按原设计尺寸绘制；窗口小于面板时等比缩放铺满，布局本身不变
+        // RIU 面板按原设计尺寸绘制；窗口小于面板时按宽度/高度分别铺满，
+        // 分区位置与原面板一致，右侧不再留一条空白
         private void FitPanel()
         {
             Control host = riu.Parent;
             int aw = host == null ? 0 : host.ClientSize.Width;
             int ah = host == null ? 0 : host.ClientSize.Height;
-            if (aw < 300 || ah < 300 || riu.Width <= 0 || riu.Height <= 0) return;
-            double fs = Math.Min((double)aw / riu.Width, (double)ah / riu.Height);
-            if (fs > 1.05) fs = 1.05;
-            if (Math.Abs(fs - 1.0) < 0.02) return;
-            Ui.Scale(riu, fs);
-            riu.Size = new Size((int)(riu.Width * fs), (int)(riu.Height * fs));
+            if (aw < 300 || ah < 300 || designW <= 0 || designH <= 0) return;
+            if (aw == riu.Width && ah == riu.Height) return;
+            Ui.FitStretch(riu, designW, designH, aw, ah);
+            riu.Size = new Size(aw, ah);
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
@@ -284,8 +287,8 @@ namespace ProductCtrl
             AutoScroll = true;
 
             Rectangle wa = Screen.PrimaryScreen.WorkingArea;
-            int maxW = Math.Max(640, wa.Width - 60);
-            int maxH = Math.Max(480, wa.Height - 100);
+            int maxW = Math.Max(640, wa.Width - 24);
+            int maxH = Math.Max(480, wa.Height - 40);
             // 面板比一屏还大时整体等比缩小（不改布局），文字仍保持可读
             double fs = Math.Min(1.0, Math.Min((double)maxW / Math.Max(1, panel.Width),
                                                 (double)maxH / Math.Max(1, panel.Height)));
@@ -307,7 +310,9 @@ namespace ProductCtrl
             FormClosed += delegate { timer.Stop(); timer.Dispose(); };
         }
 
-        private static void RefreshPanel(Control p)
+        public Control Content { get { return Controls.Count > 0 ? Controls[0] : null; } }
+
+        public static void RefreshPanel(Control p)
         {
             MonitorPanel m = p as MonitorPanel;
             if (m != null) { m.RefreshValues(); return; }

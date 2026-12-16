@@ -78,8 +78,13 @@ namespace ProductCtrl
             if (key == "时") return now.Hour.ToString("00");
             if (key == "分") return now.Minute.ToString("00");
             if (key == "秒") return now.Second.ToString("00");
+            // ATS 起动时间设定值：人工设定的常数
+            if (Has(key, "起动时间设置")) return 30.0;
             if (Has(key, "试验时间") || Has(key, "计时") || Has(key, "时间"))
                 return TestSession.ElapsedSeconds;
+            // 上电时刻：显示成计时串，而不是一个莫名的小数
+            if (Has(key, "时刻"))
+                return TimeSpan.FromSeconds((int)simSeconds).ToString(@"hh\:mm\:ss");
 
             // 温度
             if (Has(key, "温度"))

@@ -50,7 +50,7 @@ namespace ProductCtrl
         {
             this.BackColor = PageBg;
             // 面板基准尺寸：去掉原图上方 242px 空白带（那里只有一个无用的白色字符串框）
-            this.Size = new Size(1930, 1020);
+            this.Size = new Size(1930, 900);
             Fp.ClearRegistries();
             Build();
         }
@@ -107,7 +107,7 @@ namespace ProductCtrl
             // 页面内容区（页签在右上，内容从 y=58 开始）
             Panel pageHost = new Panel();
             pageHost.Location = new Point(0, 58);
-            pageHost.Size = new Size(1930, 962);
+            pageHost.Size = new Size(1930, 842);
             pageHost.BackColor = PageBg;
             this.Controls.Add(pageHost);
 
@@ -130,7 +130,7 @@ namespace ProductCtrl
             canvas = new ChartCanvas();
             canvas.Owner = this;
             canvas.Location = new Point(13, 7);
-            canvas.Size = new Size(1537, 820);
+            canvas.Size = new Size(1537, 700);
             p1.Controls.Add(canvas);
 
             BuildLegend(p1);
@@ -266,7 +266,7 @@ namespace ProductCtrl
             head.Controls[1].Visible = false;
             logBox = new TextBox();
             logBox.Location = new Point(1562, 428);
-            logBox.Size = new Size(343, 420);
+            logBox.Size = new Size(343, 279);
             logBox.Multiline = true;
             logBox.ScrollBars = ScrollBars.Vertical;
             logBox.ReadOnly = true;
@@ -281,7 +281,7 @@ namespace ProductCtrl
         private void BuildBottom(Control host)
         {
             ledTest = new Button();
-            ledTest.Location = new Point(29, 860);
+            ledTest.Location = new Point(29, 748);
             ledTest.Size = new Size(15, 15);
             ledTest.Text = "";
             ledTest.FlatStyle = FlatStyle.Flat;
@@ -290,14 +290,14 @@ namespace ProductCtrl
             ledTest.UseVisualStyleBackColor = false;
             ledTest.TabStop = false;
             host.Controls.Add(ledTest);
-            host.Controls.Add(Ui.Label("试验状态", 50, 858, 90, 18));
+            host.Controls.Add(Ui.Label("试验状态", 50, 746, 90, 18));
 
-            host.Controls.Add(Ui.Label("图中曲线", 184, 862, 70, 18));
-            lblCurveVal = ValueBox(host, 258, 848, 278, 34);
-            host.Controls.Add(Ui.Label("最大值", 593, 862, 53, 18));
-            lblMaxVal = ValueBox(host, 650, 848, 278, 34);
-            host.Controls.Add(Ui.Label("在时刻", 1019, 862, 52, 18));
-            lblTimeVal = ValueBox(host, 1076, 848, 278, 34);
+            host.Controls.Add(Ui.Label("图中曲线", 184, 750, 70, 18));
+            lblCurveVal = ValueBox(host, 258, 736, 278, 34);
+            host.Controls.Add(Ui.Label("最大值", 593, 750, 53, 18));
+            lblMaxVal = ValueBox(host, 650, 736, 278, 34);
+            host.Controls.Add(Ui.Label("在时刻", 1019, 750, 52, 18));
+            lblTimeVal = ValueBox(host, 1076, 736, 278, 34);
         }
 
         private static Label ValueBox(Control host, int x, int y, int w, int h)
@@ -489,10 +489,11 @@ namespace ProductCtrl
                 using (Brush page = new SolidBrush(PageBg))
                     g.FillRectangle(page, this.ClientRectangle);
                 if (right <= left || bottom <= top) return;
-                using (Brush bk = new SolidBrush(Color.Black))
+                // 绘图区：白底浅灰网格（与综合台软件一致，不再用黑底）
+                using (Brush bk = new SolidBrush(Color.White))
                     g.FillRectangle(bk, left, top, right - left, bottom - top);
 
-                using (Pen grid = new Pen(Color.FromArgb(58, 58, 58)))
+                using (Pen grid = new Pen(Color.FromArgb(226, 226, 226)))
                 {
                     // 横轴 16 格（每格 3 分钟），纵轴 22 格（每格 5%）
                     for (int i = 1; i < 16; i++)
@@ -506,10 +507,10 @@ namespace ProductCtrl
                         g.DrawLine(grid, left, y, right, y);
                     }
                 }
-                using (Pen ax = new Pen(Color.FromArgb(170, 170, 170)))
+                using (Pen ax = new Pen(Color.FromArgb(150, 150, 150)))
                     g.DrawRectangle(ax, left, top, right - left, bottom - top);
 
-                using (Font f = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel))
+                using (Font f = new Font("Microsoft YaHei", 12f, FontStyle.Regular, GraphicsUnit.Pixel))
                 using (Brush br = new SolidBrush(Color.Black))
                 {
                     // 纵轴 0.0 ~ 110.0，每 5 一格，刻度在纵轴左侧
@@ -528,23 +529,33 @@ namespace ProductCtrl
                     g.DrawString("百分比(%)", f, br, -sz2.Width / 2f, -sz2.Height / 2f);
                     g.Transform = save;
 
-                    // 横轴：00h 一行、mm mss s 一行（17 个刻度，每格 3 分钟）
+                    // 横轴：整条记录 45 分钟，每格 3 分钟，刻度写「分:秒」
                     for (int i = 0; i <= 16; i++)
                     {
                         int x = left + (right - left) * i / 16;
-                        int mm = i * 3, ss = 0;
-                        string s1 = "00h", s2 = mm.ToString("00") + "m" + ss.ToString("00") + "s";
-                        SizeF w1 = g.MeasureString(s1, f), w2 = g.MeasureString(s2, f);
-                        float lx1 = x - w1.Width / 2f, lx2 = x - w2.Width / 2f;
-                        if (lx2 + w2.Width > W - 2)
-                        {
-                            lx1 = W - 2 - w1.Width;
-                            lx2 = W - 2 - w2.Width;
-                        }
-                        if (lx1 < 0) lx1 = 0;
-                        if (lx2 < 0) lx2 = 0;
-                        g.DrawString(s1, f, br, lx1, bottom + 6);
-                        g.DrawString(s2, f, br, lx2, bottom + 24);
+                        int mm = i * 3;
+                        string s = (mm / 60).ToString("00") + ":" + (mm % 60).ToString("00");
+                        SizeF w1 = g.MeasureString(s, f);
+                        float lx = x - w1.Width / 2f;
+                        if (lx < 0) lx = 0;
+                        if (lx + w1.Width > W - 2) lx = W - 2 - w1.Width;
+                        g.DrawString(s, f, br, lx, bottom + 7);
+                    }
+                }
+
+                // 还没采到历史点：给出明确空态，避免看起来像坏掉的空图
+                bool any = false;
+                for (int i = 0; i < 10; i++) if (vis[i] && series[i].Count >= 2) { any = true; break; }
+                if (!any)
+                {
+                    using (Font fe = new Font("Microsoft YaHei", 16f, FontStyle.Regular, GraphicsUnit.Pixel))
+                    using (Brush be = new SolidBrush(Color.FromArgb(150, 150, 150)))
+                    using (StringFormat sf = new StringFormat())
+                    {
+                        sf.Alignment = StringAlignment.Center;
+                        sf.LineAlignment = StringAlignment.Center;
+                        g.DrawString("等待采集数据…（曲线按 45 分钟滚动）", fe, be,
+                            new RectangleF(left, top, right - left, bottom - top), sf);
                     }
                 }
 
@@ -631,8 +642,8 @@ namespace ProductCtrl
                 DrawArrow(g, 585, 282, 585, 432, "ATS 指令", true, 0);
                 DrawArrow(g, 1400, 282, 1400, 372, "试验数据 / 校准系数", true, 0);
 
-                // 图例
-                int lx = 90, ly = 640;
+                // 图例（页高只有 842，整体上移，保证说明文字不被裁掉）
+                int lx = 90, ly = 570;
                 LegendRow(g, lx, ly, Color.FromArgb(220, 30, 30), "429 总线（4 收 / 8 发，标号 91 项）");
                 LegendRow(g, lx, ly + 34, Color.FromArgb(40, 120, 230), "422 报文（AA55 帧头 + 双字节校验）");
                 LegendRow(g, lx, ly + 68, Color.FromArgb(0, 160, 70), "离散量 / 模拟量 IO");
@@ -645,7 +656,7 @@ namespace ProductCtrl
                     g.DrawString("说明：飞机总线经接口适配箱进入 PXI 机箱的 429/422/IO 板卡，" +
                         "下位机完成帧解析后通过 TCP 6001 送上位机；\r\n" +
                         "上位机按「APS系统运行命令表」组 422 帧下发，试验数据写入 TestData.mdb 与 TDMS 曲线文件。",
-                        fn, br, 90, ly + 190);
+                        fn, br, 90, ly + 165);
                 }
             }
 

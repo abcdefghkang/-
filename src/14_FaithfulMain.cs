@@ -355,7 +355,24 @@ namespace ProductCtrl
                     string shot = "";
                     for (int i = 0; i < args.Length; i++)
                         if (args[i].StartsWith("--shot=")) shot = args[i].Substring(7);
-                    if (shot.Length > 0) { ShotForm(f, shot); return; }
+                    if (shot.Length > 0)
+                    {
+                        // 界面核对：再跑一段仿真并刷新面板，让曲线/列表里有历史数据可看
+                        PanelWindow pw = f as PanelWindow;
+                        if (withData && pw != null && pw.Content != null)
+                        {
+                            for (int k = 40; k < 220; k++)
+                            {
+                                SimEngine.Tick(k, 0.12);
+                                ProtocolRepo.Simulate(k);
+                                RiuProtocol.Simulate(k);
+                                PxiLink.Poll(k);
+                                PanelWindow.RefreshPanel(pw.Content);
+                            }
+                        }
+                        ShotForm(f, shot);
+                        return;
+                    }
                     Application.Run(f); return;
                 }
             }

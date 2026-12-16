@@ -91,7 +91,7 @@ namespace ProductCtrl
                     using (Pen p = new Pen(Ui.Hi))
                         e.Graphics.DrawLine(p, r.Left + 1, r.Top + 1, r.Right - 2, r.Top + 1);
                 string t = tc.TabPages[e.Index].Text;
-                using (Font f = new Font("Microsoft YaHei", 12f, sel ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel))
+                using (Font f = new Font("Microsoft YaHei", 13f, sel ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel))
                 using (SolidBrush tb = new SolidBrush(sel ? Ui.Nav : Ui.Sub))
                 using (StringFormat sf = new StringFormat())
                 {
@@ -465,24 +465,24 @@ namespace ProductCtrl
         {
             Panel p = new Panel();
             Place(p, it);
-            p.BackColor = Color.Black;
+            p.BackColor = Color.White;
             p.Tag = it.Label;
             p.Paint += delegate(object s, PaintEventArgs e)
             {
                 Panel gp = (Panel)s;
                 int W = gp.Width, H = gp.Height;
-                using (Pen grid = new Pen(Color.FromArgb(70, 70, 70)))
+                using (Pen grid = new Pen(Color.FromArgb(228, 228, 228)))
                 {
                     for (int x = 40; x < W; x += 50) e.Graphics.DrawLine(grid, x, 6, x, H - 24);
                     for (int y = 10; y < H - 24; y += 40) e.Graphics.DrawLine(grid, 40, y, W - 6, y);
                 }
-                using (Pen ax = new Pen(Color.FromArgb(160, 160, 160)))
+                using (Pen ax = new Pen(Color.FromArgb(150, 150, 150)))
                 {
                     e.Graphics.DrawLine(ax, 40, H - 24, W - 6, H - 24);
                     e.Graphics.DrawLine(ax, 40, 6, 40, H - 24);
                 }
-                using (Font f = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel))
-                using (Brush br = new SolidBrush(Color.White))
+                using (Font f = new Font("Microsoft YaHei", 12f, FontStyle.Regular, GraphicsUnit.Pixel))
+                using (Brush br = new SolidBrush(Ui.Text))
                 {
                     e.Graphics.DrawString(it.Label, f, br, 6, 4);
                 }
@@ -524,12 +524,12 @@ namespace ProductCtrl
             g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
             g.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(237, 237, 237);
             g.ColumnHeadersDefaultCellStyle.ForeColor = Ui.Nav;
-            g.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft YaHei", 11f, FontStyle.Bold, GraphicsUnit.Pixel);
+            g.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft YaHei", 12f, FontStyle.Bold, GraphicsUnit.Pixel);
             g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(237, 237, 237);
             g.ColumnHeadersDefaultCellStyle.SelectionForeColor = Ui.Nav;
             g.DefaultCellStyle.BackColor = Color.White;
             g.DefaultCellStyle.ForeColor = Ui.Text;
-            g.DefaultCellStyle.Font = new Font("Microsoft YaHei", 12f, FontStyle.Regular, GraphicsUnit.Pixel);
+            g.DefaultCellStyle.Font = new Font("Microsoft YaHei", 13f, FontStyle.Regular, GraphicsUnit.Pixel);
             g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(217, 232, 255);
             g.DefaultCellStyle.SelectionForeColor = Ui.Text;
             g.BackgroundColor = Color.White;
