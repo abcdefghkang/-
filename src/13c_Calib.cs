@@ -189,6 +189,16 @@ namespace ProductCtrl
                 c.Grid.AllowUserToAddRows = false;
                 c.Grid.Columns[0].HeaderText = ai ? "采集值" : "输出值";
                 c.Grid.Columns[1].HeaderText = "实际值";
+                // 原工程 Frame [5]「线性拟合表」Mouse Down：双击删掉该行；只剩 1 行时不删
+                DataGridView g = c.Grid;
+                g.CellDoubleClick += delegate(object s, DataGridViewCellEventArgs e)
+                {
+                    if (e.RowIndex < 0 || g.Rows.Count <= 1) return;
+                    g.Rows.RemoveAt(e.RowIndex);
+                    if (e.RowIndex < c.X.Count) { c.X.RemoveAt(e.RowIndex); c.Y.RemoveAt(e.RowIndex); }
+                    if (c.Plot != null) c.Plot.Invalidate();
+                    App.Log(c.Kind + " 删除拟合表第 " + (e.RowIndex + 1) + " 行，剩 " + g.Rows.Count + " 组");
+                };
             }
 
             c.Plot = FindCtl<Panel>(pg, kind + "线性拟合曲线");
@@ -403,7 +413,8 @@ namespace ProductCtrl
         // ---------------- 拟合操作 ----------------
         private void AddPoint(CalPage c)
         {
-            if (c.Sig == null) { MessageBox.Show("请先选择信号量！", "系统校准"); return; }
+            // 原工程 Frame [4]：信号ID=0 → 「请选择要校准的信号！」
+            if (c.Sig == null) { MessageBox.Show("请选择要校准的信号！", "系统校准"); return; }
             double x, y;
             if (c.AcqBox == null || !double.TryParse(c.AcqBox.Text.Trim(), out x)) x = 0;
             if (c.ActualEdit == null || !double.TryParse(c.ActualEdit.Text.Trim(), out y))
@@ -421,13 +432,33 @@ namespace ProductCtrl
 
         private void DoFit(CalPage c)
         {
-            int n = c.X.Count;
-            if (n < 3) { MessageBox.Show("请输入3组参数后再试！", "系统校准"); return; }
+            // 原工程 Frame [8] "AI线性拟合" Value Change 的判定顺序：
+            //   行数>=3 且 信号ID>0 → 拟合
+            //   行数>=3 但 未选信号 → 「请选择要校准的信号！」
+            //   行数<3            → 「请向表格添加3组参数后再试！」
+            int rows = c.Grid == null ? c.X.Count : c.Grid.Rows.Count;
+            if (!(c.Sig != null && rows >= 3))
+            {
+                MessageBox.Show(rows >= 3 ? "请选择要校准的信号！" : "请向表格添加3组参数后再试！", "系统校准");
+                return;
+            }
+
+            // 原工程把表格每行的两列用 '%f' 扫回成 采样值序列(X) / 实际值序列(Y)，
+            // 再交给 线性拟合.vi；这里同样以表格为准，保证「双击删行」后立刻生效
+            List<double> xs = new List<double>(), ys = new List<double>();
+            for (int i = 0; i < c.Grid.Rows.Count; i++)
+            {
+                double x, y;
+                double.TryParse(Convert.ToString(c.Grid.Rows[i].Cells[0].Value), out x);
+                double.TryParse(Convert.ToString(c.Grid.Rows[i].Cells[1].Value), out y);
+                xs.Add(x); ys.Add(y);
+            }
+            int n = xs.Count;
             double sx = 0, sy = 0, sxx = 0, sxy = 0;
             for (int i = 0; i < n; i++)
             {
-                sx += c.X[i]; sy += c.Y[i];
-                sxx += c.X[i] * c.X[i]; sxy += c.X[i] * c.Y[i];
+                sx += xs[i]; sy += ys[i];
+                sxx += xs[i] * xs[i]; sxy += xs[i] * ys[i];
             }
             double den = n * sxx - sx * sx;
             if (Math.Abs(den) < 1e-12)
@@ -447,13 +478,15 @@ namespace ProductCtrl
 
         private void SaveCoef(CalPage c)
         {
-            if (c.Sig == null) { MessageBox.Show("请先选择信号量！", "系统校准"); return; }
+            // 原工程 Frame [7]：信号ID=0 → 「请选择要校准的信号！」；
+            // K/B 扫不出数字 → 「新系数K或B无效，\n请输入有效的数字！」
+            if (c.Sig == null) { MessageBox.Show("请选择要校准的信号！", "系统校准"); return; }
             double k, b;
             string ks = c.K1Edit == null ? "" : c.K1Edit.Text.Trim();
             string bs = c.B1Edit == null ? "" : c.B1Edit.Text.Trim();
             if (!double.TryParse(ks, out k) || !double.TryParse(bs, out b))
             {
-                MessageBox.Show("新系数K或B无效，请输入有效的数字！", "系统校准");
+                MessageBox.Show("新系数K或B无效， \n请输入有效的数字！", "系统校准");
                 return;
             }
             c.K1 = k; c.B1 = b; c.Fitted = true;

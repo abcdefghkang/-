@@ -293,8 +293,9 @@ namespace ProductCtrl
             List<double> s = canvas.SeriesOf(selected);
             if (s == null || s.Count == 0)
             {
+                // 原工程：时间标签为空时 最大值 / 在时刻 都写 NaN
                 lblMaxVal.Text = "NaN";
-                lblTimeVal.Text = "00:00:00.000";
+                lblTimeVal.Text = "NaN";
                 return;
             }
             double mx = double.MinValue;
@@ -302,7 +303,7 @@ namespace ProductCtrl
             for (int i = 0; i < s.Count; i++)
                 if (s[i] > mx) { mx = s[i]; idx = i; }
             lblMaxVal.Text = mx.ToString("0.00");
-            lblTimeVal.Text = TimeSpan.FromSeconds(idx * ChartCanvas.SecondsPerSample).ToString(@"hh\:mm\:ss\.fff");
+            lblTimeVal.Text = TimeSpan.FromSeconds(canvas.StampOf(idx)).ToString(@"hh\:mm\:ss\.fff");
         }
 
         private void UpdateLog()
@@ -335,6 +336,8 @@ namespace ProductCtrl
         {
             public const double SecondsPerSample = 3.048;
             private readonly List<List<double>> series = new List<List<double>>();
+            // 时间标签（对应原工程 缓冲区[XYGraph].vi 输出的「时间标签」）
+            private readonly List<double> stamps = new List<double>();
             private readonly bool[] vis = new bool[10];
             public CurveFaithfulPanel Owner;
 
@@ -349,6 +352,13 @@ namespace ProductCtrl
             }
 
             public List<double> SeriesOf(int i) { return (i >= 0 && i < 10) ? series[i] : null; }
+
+            // 原工程 Action Max Line Value.vi：Array Max&Min 取到 max index 后，
+            // 用同一索引去「时间标签」数组里取「在时刻」
+            public double StampOf(int i)
+            {
+                return (i >= 0 && i < stamps.Count) ? stamps[i] : 0.0;
+            }
             public void SetVisible(int i, bool v)
             {
                 if (i >= 0 && i < 10) { vis[i] = v; Invalidate(); }
@@ -356,6 +366,7 @@ namespace ProductCtrl
 
             public void PushFromGlobal()
             {
+                double next = stamps.Count == 0 ? 0.0 : stamps[stamps.Count - 1] + SecondsPerSample;
                 for (int i = 0; i < 10; i++)
                 {
                     double d;
@@ -365,6 +376,8 @@ namespace ProductCtrl
                         if (series[i].Count > 900) series[i].RemoveAt(0);
                     }
                 }
+                stamps.Add(next);
+                if (stamps.Count > 900) stamps.RemoveAt(0);
             }
 
             // 图上点选：取点击处纵向距离最近、且误差在 24px 内的可见曲线
