@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Reflection;
 using System.Threading;
 
@@ -106,30 +107,31 @@ namespace ProductCtrl
                 LastError = "";
                 if (tryPsp || force.Length > 0)
                 {
-                    if (force != "ni")
+                    // Measurement Studio 已授权时装了就能用，优先走类型化 API
+                    if (force != "ds")
                     {
-                        DsTransport ds = new DsTransport();
-                        string err;
-                        if (ds.Open(out err))
+                        PspTransport p = new PspTransport();
+                        string err2;
+                        if (p.Open(out err2))
                         {
-                            transport = ds;
-                            App.Log("共享变量通道: DataSocket/PSP（" + Defs.Count + " 个变量）");
+                            transport = p;
+                            App.Log("共享变量通道: NI NetworkVariable .NET API（" + PspTransport.ApiInfo() + "）");
                             return true;
                         }
-                        LastError = err;
-                        App.Log("共享变量 DataSocket 通道不可用: " + err);
-                        if (force == "ds") { transport = new LocalTransport(); string e0; transport.Open(out e0); return true; }
+                        if (LastError.Length == 0) LastError = err2;
+                        App.Log("共享变量 NI .NET API 不可用: " + err2);
+                        if (force == "ni") { transport = new LocalTransport(); string e1; transport.Open(out e1); return true; }
                     }
-                    PspTransport p = new PspTransport();
-                    string err2;
-                    if (p.Open(out err2))
+                    DsTransport ds = new DsTransport();
+                    string err;
+                    if (ds.Open(out err))
                     {
-                        transport = p;
-                        App.Log("共享变量通道: NI NetworkVariable .NET API（" + PspTransport.ApiInfo() + "）");
+                        transport = ds;
+                        App.Log("共享变量通道: DataSocket/PSP（" + Defs.Count + " 个变量）");
                         return true;
                     }
-                    if (LastError.Length == 0) LastError = err2;
-                    App.Log("共享变量 NI .NET API 不可用: " + err2);
+                    LastError = err;
+                    App.Log("共享变量 DataSocket 通道不可用: " + err);
                 }
                 transport = new LocalTransport();
                 string e2;
@@ -491,6 +493,17 @@ namespace ProductCtrl
                 error = "缺少 NationalInstruments.NetworkVariable.dll（需安装 NI Measurement Studio / Network Variable .NET API）";
                 return false;
             }
+            // Measurement Studio 组件的运行时要的是「许可证上下文」：
+            // 默认的 RuntimeLicenseContext 只认构建期 LC.exe 固化进 exe 的 .Licenses 资源，
+            // 而 NetworkVariableReader<T> 只有 ctor(string)、LC 无法无参构造，永远固化不进去。
+            // 本机 NI License Manager 里已有 MS 的永久授权（.lc，HOSTID 匹配），
+            // 换成设计时上下文后组件即可正常创建（实测 WaveformGraph/NetworkVariableReader 均通过）。
+            try
+            {
+                if (!(System.ComponentModel.LicenseManager.CurrentContext is DesigntimeLicenseContext))
+                    System.ComponentModel.LicenseManager.CurrentContext = new DesigntimeLicenseContext();
+            }
+            catch { }
             Type baseReader = api.GetType("NationalInstruments.NetworkVariable.NetworkVariableReader`1", false);
             Type baseWriter = api.GetType("NationalInstruments.NetworkVariable.NetworkVariableWriter`1", false);
             if (baseReader == null || baseWriter == null)
@@ -512,6 +525,8 @@ namespace ProductCtrl
                     if (!Connect(r)) throw new Exception("Connect 失败");
                     readers[d.Name] = r;
                     object w = Activator.CreateInstance(baseWriter.MakeGenericType(t), new object[] { url });
+                    // 默认 FlushOnWrite=false 时值只停在本地缓冲，服务端收不到
+                    SetProperty(w, "FlushOnWrite", true);
                     if (Connect(w)) writers[d.Name] = w;
                     okCount++;
                 }
@@ -519,8 +534,10 @@ namespace ProductCtrl
                 {
                     failCount++;
                     lastError = d.Name + ": " + Msg(ex);
-                    // 授权类错误对每个变量都一样，直接停，别在启动时逐个等 1 秒
-                    if (lastError.IndexOf("licens", StringComparison.OrdinalIgnoreCase) >= 0) break;
+                    // 授权错、或主机连不上，对每个变量都一样，直接停，别在启动时逐个等 1 秒
+                    string low = lastError.ToLower();
+                    if (low.IndexOf("licens") >= 0 || low.IndexOf("timed out") >= 0 ||
+                        low.IndexOf("timeout") >= 0 || low.IndexOf("not found") >= 0) break;
                 }
             }
             open = okCount > 0;
@@ -724,7 +741,8 @@ namespace ProductCtrl
 
             string st, msg;
             object o = Activator.CreateInstance(t);
-            if (!ConnectTo(o, SharedVars.PspUrlOf(probe), ModeRead, out st, out msg))
+            // NI .NET API 只认 UNC（\\主机\进程\变量）；psp:// 形式它报 "Network variable name is invalid"
+            if (!ConnectTo(o, SharedVars.ApplyHost(probe.Url), ModeRead, out st, out msg))
             {
                 lastError = probe.Name + ": " + msg;
                 error = "PSP 连接失败（" + msg + "）";
