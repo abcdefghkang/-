@@ -83,23 +83,24 @@ namespace ProductCtrl
             "xControl|控制模拟量(4C)|6|262|608|246";
 
         // ---------------- 产品电接口参数监控 ----------------
-        // 分四栏紧凑排布：左＝产品监测 + 信号回采；中＝电流/缓存/协议位/台架；
-        // 右＝ATS 相关；最右＝产品离散量动作记录。整体高度压到 950，保证 1:1 显示不缩小
+        // 左带 1192：产品监测（2 行 × 7 列，名称在上/数值在下）+ 信号回采（4 列 × 24 行 = 96 路 DI）
+        // 右带 686 分两个子列（各宽 335）：左子列 ATS/电流/缓存，右子列 协议位/台架软控/动作记录，
+        // 最底一行放 ATS 起动时间、计时、试验状态、上电时刻（y 取 874，加 32 偏移后正好落在 950 底边）
         public const string MonRoot =
-            "stdClust|产品监测|0|0|772|230;" +
-            "stdClust|信号回采|0|238|772|680;" +
-            "stdClust|电流监测|788|0|404|150;" +
-            "stdClust|缓存参数|788|158|404|180;" +
-            "stdClust|产品协议位监控|788|346|404|270;" +
-            "stdClust|台架产品软控|788|624|404|240;" +
-            "stdClust|ATS阀控制|1204|0|408|140;" +
-            "stdClust|ATS力矩马达电流模拟|1204|170|408|120;" +
-            "stdClust|转速保护|1204|320|408|100;" +
-            "stdNum|ATS起动时间设置（s）|788|872|240|31;" +
-            "stdNum|计时（s）|1040|872|120|31;" +
-            "stdBool|试验状态|1170|872|92|46;" +
-            "stdNum|上电时刻|1268|872|140|46;" +
-            "indArr|产品离散量动作记录|1626|0|264|918";
+            "stdClust|产品监测|0|0|1192|120;" +
+            "stdClust|信号回采|0|128|1192|790;" +
+            "stdClust|ATS阀控制|1204|0|335|140;" +
+            "stdClust|ATS力矩马达电流模拟|1204|148|335|120;" +
+            "stdClust|转速保护|1204|276|335|100;" +
+            "stdClust|电流监测|1204|384|335|150;" +
+            "stdClust|缓存参数|1204|542|335|326;" +
+            "stdClust|产品协议位监控|1547|0|335|270;" +
+            "stdClust|台架产品软控|1547|278|335|232;" +
+            "indArr|产品离散量动作记录|1547|518|327|350;" +
+            "stdNum|ATS起动时间设置（s）|1204|874|240|44;" +
+            "stdNum|计时（s）|1452|874|120|44;" +
+            "stdBool|试验状态|1580|874|106|44;" +
+            "stdNum|上电时刻|1694|874|140|44";
 
         // ---------------- 产品参数曲线 ----------------
         public static readonly string[] CurveTabs = { "原理图界面", "图表界面" };
@@ -989,31 +990,32 @@ namespace ProductCtrl
             if (g == null) return;
             if (label == "产品监测")
             {
-                string[][] left = {
+                // 2 行 × 7 列：每格名称在上（22 高）、数值框在下（24 高），列宽 168、行高 46
+                string[][] row0 = {
                     new string[]{"APSC供电电流","A"}, new string[]{"APU转速1","%"}, new string[]{"EPU转速1","%"},
                     new string[]{"APU转速(MAX)","%"}, new string[]{"左ATS转速(%)","%"}, new string[]{"左ATS转速(R)","r/min"}, new string[]{"备用math","%"}
                 };
-                string[][] right = {
+                string[][] row1 = {
                     new string[]{"APSC供电电压","V"}, new string[]{"APU转速2","%"}, new string[]{"EPU转速2","%"},
                     new string[]{"EPU转速(MAX)","%"}, new string[]{"右ATS转速(%)","%"}, new string[]{"右ATS转速(R)","r/min"}, new string[]{"备用math2","%"}
                 };
-                for (int i = 0; i < left.Length; i++)
-                {
-                    Ctl(g, left[i][0], left[i][1], 8, 24 + i * 27, 170);
-                    Ctl(g, right[i][0], right[i][1], 392, 24 + i * 27, 170);
-                }
+                for (int i = 0; i < row0.Length; i++)
+                    CtlV(g, row0[i][0], row0[i][1], 6 + i * 168, 2, 160, 150);
+                for (int i = 0; i < row1.Length; i++)
+                    CtlV(g, row1[i][0], row1[i][1], 6 + i * 168, 48, 160, 150);
                 return;
             }
             if (label == "电流监测")
             {
+                // 3 列 × 2 行（名称在上、数值在下）：335 宽放不下「名称+数值」横排两列
                 string[] cur = { "备用XSAI04", "备用XSAI05", "备用XSAI13", "备用XSAI12", "备用XSAI14", "备用XSAI15" };
                 for (int i = 0; i < cur.Length; i++)
-                    Ctl(g, cur[i], " mA", 8 + (i % 2) * 196, 24 + (i / 2) * 38, 96);
+                    CtlV(g, cur[i], " mA", 6 + (i % 3) * 110, 6 + (i / 3) * 52, 106, 106);
                 return;
             }
             if (label == "缓存参数")
             {
-                // 与参考图一致：左右各 5 行，转速用 Hz、备用模拟量用 V
+                // 335 宽放不下「名称+数值」两列（名称 95px + 数值框 75px），改为单列 10 行；转速用 Hz、备用模拟量用 V
                 string[][] cache = {
                     new string[]{"EPU转速1"," Hz"}, new string[]{"EPU转速2"," Hz"},
                     new string[]{"APU转速1"," Hz"}, new string[]{"APU转速2"," Hz"},
@@ -1022,7 +1024,7 @@ namespace ProductCtrl
                     new string[]{"备用X2AI20"," Hz"}, new string[]{"备用X2AI21"," Hz"}
                 };
                 for (int i = 0; i < cache.Length; i++)
-                    Ctl(g, cache[i][0], cache[i][1], 8 + (i % 2) * 196, 26 + (i / 2) * 28, 96);
+                    Ctl(g, cache[i][0], cache[i][1], 6, 8 + i * 30, 160, 130);
                 return;
             }
             if (label == "产品协议位监控")
@@ -1031,7 +1033,7 @@ namespace ProductCtrl
                 for (int i = 0; i < bits.Length; i++)
                 {
                     int c = i % 2, r = i / 2;
-                    BitRow(g, bits[i], bits[i], 8 + c * 200, 26 + r * 60);
+                    BitRow(g, bits[i], bits[i], 4 + c * 166, 6 + r * 56);
                 }
                 return;
             }
@@ -1040,41 +1042,31 @@ namespace ProductCtrl
                 for (int i = 0; i < 10; i++)
                 {
                     int c = i % 2, r = i / 2;
-                    BitRow(g, "台架离散量" + i, "台架离散量" + i, 8 + c * 200, 26 + r * 42);
+                    BitRow(g, "台架离散量" + i, "台架离散量" + i, 4 + c * 166, 6 + r * 38);
                 }
                 return;
             }
             if (label == "信号回采")
             {
-                // 参考图每行＝名称框 + 指示灯 + 数值框，3 列 × 32 行正好覆盖 96 路 DI
+                // 每行＝名称框 + 指示灯 + 数值框；4 列 × 24 行正好覆盖 96 路 DI，行距 30 不再贴行
                 List<SignalDef> di = IoConfig.Di;
-                const int rows = 32;
-                for (int c = 0; c < 2; c++)
-                {
-                    Panel sep = new Panel();
-                    sep.Location = new Point(252 + c * 256, 20);
-                    sep.Size = new Size(2, 640);
-                    sep.BackColor = Color.FromArgb(120, 120, 150);
-                    sep.Tag = "sep";
-                    g.Controls.Add(sep);
-                }
+                const int rows = 24;
                 for (int r = 0; r < rows; r++)
                 {
-                    for (int c = 0; c < 3; c++)
+                    for (int c = 0; c < 4; c++)
                     {
                         int i = c * rows + r;
                         if (i >= di.Count) continue;
                         SignalDef s = di[i];
-                        int x = 6 + c * 256, y = 22 + r * 20;
+                        int x = 8 + c * 296, y = 2 + r * 30;
 
                         string nm = s.Name == null ? "" : s.Name;
-                        nm = Ellipsis(nm, 186, Ui.FS);
-                        // 96 路固定 3 列 × 32 行，行距只有 20：名称框压到 20 高，避免与上一行叠在一起
+                        nm = Ellipsis(nm, 228, Ui.FS);
                         Label name = new Label();
                         name.Text = nm;
                         name.Font = Ui.FS;
-                        name.Location = new Point(x, y - 1);
-                        name.Size = new Size(190, 20);
+                        name.Location = new Point(x, y);
+                        name.Size = new Size(232, Ui.LabelH);
                         name.ForeColor = Ui.Text;
                         name.BackColor = Color.Transparent;
                         name.TextAlign = ContentAlignment.MiddleLeft;
@@ -1082,13 +1074,13 @@ namespace ProductCtrl
                         name.UseCompatibleTextRendering = true;
                         g.Controls.Add(name);
 
-                        Button led = Ui.Led("", x + 192, y + 2, 16, 16);
+                        Button led = Ui.Led("", x + 236, y + 3, 16, 16);
                         led.Tag = s.Name;
                         led.BackColor = Ui.FpLedOff;
                         g.Controls.Add(led);
 
                         Label v = new Label();
-                        v.Location = new Point(x + 212, y + 1);
+                        v.Location = new Point(x + 256, y + 2);
                         v.Size = new Size(40, 18);
                         v.BackColor = Color.White;
                         v.ForeColor = Ui.Text;
@@ -1108,55 +1100,56 @@ namespace ProductCtrl
             }
             if (label == "转速保护")
             {
-                Ctl(g, "转速保护下限", "%", 6, 24, 90);
-                Ctl(g, "转速保护上限", "%", 6, 58, 90);
+                Ctl(g, "转速保护下限", "%", 6, 8, 110, 80);
+                Ctl(g, "转速保护上限", "%", 6, 36, 110, 80);
                 return;
             }
             if (label == "ATS阀控制")
             {
+                // 335 宽放不下「名称+指令+值+输出+值+按钮」一行，改为每侧两行（上行指令、下行输出）
                 string[] side = { "左", "右" };
                 for (int i = 0; i < 2; i++)
                 {
-                    int y = 26 + i * 52;
-                    Label l = Ui.Label(side[i] + "ATS台架控制", 6, y + 2, 90, 18);
+                    int y = 2 + i * 52;
+                    Label l = Ui.Label(side[i] + "ATS台架控制", 2, y, 122, Ui.LabelH);
                     g.Controls.Add(l);
-                    Label l2 = Ui.Label("指令", 98, y + 2, 30, 18);
+                    Label l2 = Ui.Label("指令", 126, y, 42, Ui.LabelH);
                     g.Controls.Add(l2);
-                    Label v1 = Ui.Value(side[i] + "ATS电磁铁指令采集", 128, y, 70, 22, "");
+                    Label v1 = Ui.Value(side[i] + "ATS电磁铁指令采集", 168, y, 70, 22, "");
                     g.Controls.Add(v1);
-                    Label l3 = Ui.Label("输出", 200, y + 2, 30, 18);
+                    Label l3 = Ui.Label("输出", 126, y + 26, 42, Ui.LabelH);
                     g.Controls.Add(l3);
-                    Label v2 = Ui.Value(side[i] + "ATS电磁铁输出采集", 230, y, 70, 22, "");
+                    Label v2 = Ui.Value(side[i] + "ATS电磁铁输出采集", 168, y + 26, 70, 22, "");
                     g.Controls.Add(v2);
-                    g.Controls.Add(Ui.Btn("切断", 302, y - 1, 100, 26));
+                    g.Controls.Add(Ui.Btn("切断", 242, y + 25, 60, 26));
                 }
                 return;
             }
             if (label == "ATS力矩马达电流模拟")
             {
-                Ctl(g, "左ATS力矩马达控制电流（mA）", "", 8, 24, 190);
-                Ctl(g, "右ATS力矩马达控制电流（mA）", "", 8, 74, 190);
+                Ctl(g, "左ATS力矩马达控制电流（mA）", "", 6, 8, 250, 68);
+                Ctl(g, "右ATS力矩马达控制电流（mA）", "", 6, 46, 250, 68);
                 return;
             }
         }
 
-        // 协议位 / 台架离散量的一行：名称 + 指示灯 + 0/1 白框
+        // 协议位 / 台架离散量的一行：名称 + 指示灯 + 0/1 白框（总宽 126，335 的组正好放两列）
         private void BitRow(Panel g, string key, string name, int x, int y)
         {
-            Label nl = Ui.Label(name, x, y, 100, Ui.LabelH);
+            Label nl = Ui.Label(name, x, y, 96, Ui.LabelH);
             nl.Font = Ui.FS;
             nl.BackColor = Color.Transparent;
             g.Controls.Add(nl);
 
-            Button led = Ui.Led("", x + 102, y, 20, Ui.LabelH);
+            Button led = Ui.Led("", x + 98, y, 20, Ui.LabelH);
             led.BackColor = Ui.FpLedOff;
             led.Tag = key + "灯";
             if (!Ui.LedKeys.Contains(key + "灯")) Ui.LedKeys.Add(key + "灯");
             g.Controls.Add(led);
 
             Label v = new Label();
-            v.Location = new Point(x + 126, y);
-            v.Size = new Size(60, Ui.LabelH);
+            v.Location = new Point(x + 122, y);
+            v.Size = new Size(42, Ui.LabelH);
             v.Text = "0";
             v.Font = Ui.FV;
             v.BackColor = Color.White;
@@ -1184,15 +1177,29 @@ namespace ProductCtrl
             return "…";
         }
 
-        private static void Ctl(Panel g, string key, string unit, int x, int y, int lw)        {
-            // 经典样式：左侧名称直接压在灰底上，右侧数值为凹陷白框（名称与框之间留 6px）
+        // 横排：左侧名称直接压在灰底上，右侧数值为凹陷白框（名称与框之间留 6px）
+        private static void Ctl(Panel g, string key, string unit, int x, int y, int lw, int vw)
+        {
             Label l = Ui.Label(key, x, y, lw, Ui.LabelH);
             l.BackColor = Color.Transparent;
             l.ForeColor = Ui.Text;
             l.TextAlign = ContentAlignment.MiddleCenter;
             l.Padding = new Padding(2, 0, 2, 0);
             g.Controls.Add(l);
-            Label v = Ui.Value(key, x + lw + 6, y, 88, Ui.ValueH, unit == null ? "" : unit);
+            Label v = Ui.Value(key, x + lw + 6, y, vw, Ui.ValueH, unit == null ? "" : unit);
+            g.Controls.Add(v);
+        }
+
+        // 竖排：名称在上、数值框在下（窄组里比横排更省宽）
+        private static void CtlV(Panel g, string key, string unit, int x, int y, int nw, int vw)
+        {
+            Label l = Ui.Label(key, x, y, nw, Ui.LabelH);
+            l.BackColor = Color.Transparent;
+            l.ForeColor = Ui.Text;
+            l.TextAlign = ContentAlignment.MiddleCenter;
+            l.Padding = new Padding(2, 0, 2, 0);
+            g.Controls.Add(l);
+            Label v = Ui.Value(key, x, y + Ui.LabelH, vw, Ui.ValueH, unit == null ? "" : unit);
             g.Controls.Add(v);
         }
 

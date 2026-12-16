@@ -240,11 +240,11 @@ namespace ProductCtrl
             g6.Controls.Add(Ui.Combo(new string[] { "ARINC429A", "ARINC429B" }, 12, 30, 130, 22));
             g6.Controls.Add(Ui.Label("SSM", 12, 58, 50, 16));
             g6.Controls.Add(Ui.Combo(new string[] { "正常", "故障", "无效", "测试" }, 12, 74, 130, 22));
-            g6.Controls.Add(Ui.Label("校验位", 12, 102, 60, 16));
+            g6.Controls.Add(Ui.Label("校验位", 12, 96, 60, 20));
             g6.Controls.Add(Ui.Combo(new string[] { "奇校验", "偶校验" }, 12, 118, 130, 22));
 
-            // 7. 板卡参数
-            Panel g7 = Group(page, "板卡参数", 24, 720, 216, 90);
+            // 7. 板卡参数（高度 96：三个微调框 + 名称，原来 90 会压到底边）
+            Panel g7 = Group(page, "板卡参数", 24, 720, 216, 96);
             g7.Controls.Add(Spin(10, 18));
             g7.Controls.Add(Ui.Label("发送通道", 84, 20, 120, 18));
             g7.Controls.Add(Spin(10, 42));
