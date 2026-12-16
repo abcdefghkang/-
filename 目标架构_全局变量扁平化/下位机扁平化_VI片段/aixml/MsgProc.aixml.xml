@@ -1,0 +1,12 @@
+<VI _name="MsgProc.vi" description="Down-machine flat message decoder. Message = string array: [0]=command, [1..]=params. No cluster, no variant.">
+  <Control _name="Message" type="array{string}" uid="1" uid_parent="root" outputs="value:1.value" value="[]" conIdx="0" connection="recommended" />
+  <Indicator _name="Command" type="string" uid="3" uid_parent="root" inputs="value:cmd" value="" conIdx="2" connection="recommended" />
+  <Indicator _name="IsGetAI" type="bool" uid="4" uid_parent="root" inputs="value:isget" value="false" conIdx="3" connection="recommended" />
+  <Indicator _name="FirstParam" type="string" uid="5" uid_parent="root" inputs="value:param1" value="" conIdx="4" connection="recommended" />
+  <Constant _name="Zero" type="int32" uid="20" uid_parent="root" value="0" outputs="value:zero" />
+  <Constant _name="One" type="int32" uid="23" uid_parent="root" value="1" outputs="value:one" />
+  <Constant _name="GetAICmd" type="string" uid="21" uid_parent="root" value="GetAI" outputs="value:getai" />
+  <Node _name="Index Array" uid="30" uid_parent="root" inputs="array:1.value,index:zero" outputs="element:cmd" />
+  <Node _name="Equal?" uid="31" uid_parent="root" inputs="x:cmd,y:getai" outputs="x = y?:isget" />
+  <Node _name="Index Array" uid="32" uid_parent="root" inputs="array:1.value,index:one" outputs="element:param1" />
+</VI>
