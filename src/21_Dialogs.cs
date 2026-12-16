@@ -271,6 +271,31 @@ namespace ProductCtrl
             };
             Controls.Add(c);
             c.Controls.Add(Lv.Banner(78, 2, 410, 102));
+
+            // 下方半屏原来完全空白，补上启动进度与版本/版权信息
+            Label load = Lv.Text("正在初始化系统…", 0, 132, 552, 26);
+            load.TextAlign = ContentAlignment.MiddleCenter;
+            load.Font = new Font("微软雅黑", 15f, FontStyle.Regular, GraphicsUnit.Pixel);
+            load.ForeColor = Color.FromArgb(30, 80, 120);
+            c.Controls.Add(load);
+
+            Label step = Lv.Text("读取系统配置 / 数据库表 / 协议定义与板卡通道", 0, 160, 552, 20);
+            step.TextAlign = ContentAlignment.MiddleCenter;
+            step.Font = new Font("微软雅黑", 13f, FontStyle.Regular, GraphicsUnit.Pixel);
+            step.ForeColor = Color.FromArgb(110, 130, 145);
+            c.Controls.Add(step);
+
+            Label ver = Lv.Text("版本 V1.0  ·  2026", 0, 252, 552, 20);
+            ver.TextAlign = ContentAlignment.MiddleCenter;
+            ver.Font = new Font("微软雅黑", 13f, FontStyle.Regular, GraphicsUnit.Pixel);
+            ver.ForeColor = Color.FromArgb(90, 120, 145);
+            c.Controls.Add(ver);
+
+            Label foot = Lv.Text("© 2026 成都联创思博科技有限公司", 0, 280, 552, 20);
+            foot.TextAlign = ContentAlignment.MiddleCenter;
+            foot.Font = new Font("微软雅黑", 12f, FontStyle.Regular, GraphicsUnit.Pixel);
+            foot.ForeColor = Color.FromArgb(150, 150, 150);
+            c.Controls.Add(foot);
         }
     }
 
@@ -543,19 +568,19 @@ namespace ProductCtrl
 
             BoldTitle("登录重试次数：", 60, 50, 175);
             BoldTitle("登录最大重试次数：", 40, 86, 195);
-            Box("登录重试次数", 243, 50, 38, 26);
-            Box("登录最大重试次数", 243, 86, 38, 26);
+            Box("登录重试次数", 243, 50, 44, 26);
+            Box("登录最大重试次数", 243, 86, 44, 26);
 
-            Label hint = Lv.Text("登录重试次数>=登录最大重试次数则退出\r\n登录，否则则可以继续重试登录", 122, 117, 235, 34);
-            hint.Font = new Font("宋体", 8f);
+            Label hint = Lv.Text("重试次数 ≥ 最大重试次数时自动退出登录", 118, 118, 262, 24);
+            hint.Font = new Font("宋体", 8.5f);
             Add(hint);
 
-            Label info = Lv.Text("用户信息", 122, 151, 90, 22, true);
-            info.Font = new Font("宋体", 11f, FontStyle.Bold);
+            Label info = Lv.Text("用户信息", 122, 150, 90, 22, true);
+            info.Font = new Font("宋体", 12f, FontStyle.Bold);
             Add(info);
 
             Panel box = new Panel();
-            box.SetBounds(122, 180, 210, 157);
+            box.SetBounds(122, 176, 214, 157);
             box.BackColor = Color.FromArgb(219, 219, 219);
             box.BorderStyle = BorderStyle.Fixed3D;
             Add(box);
@@ -563,30 +588,55 @@ namespace ProductCtrl
             string urole = App.CurrentUser == null ? "" : App.CurrentUser.Right;
             Row(box, 10, "用户名：", uname);
             Row(box, 36, "密  码：", uname.Length == 0 ? "" : "******");
-            Row(box, 62, "最近一次登录时间：", UserStats.LastLogin(uname));
+            Row(box, 62, "最近登录时间：", UserStats.LastLogin(uname));
             Row(box, 88, "登录次数：", UserStats.Count(uname).ToString(), 50);
             Row(box, 114, "用户权限：", urole);
 
-            SmallTitle("预警值（时间）", 386, 100);
-            TextBox tbWarnT = Box("预警值时间", 390, 122, 44, 26);
-            Ok("确定", 460, 100, "预警值时间", tbWarnT);
+            // 右侧：预警 / 门限 / 运行统计，一行一组「名称 + 数值 + 应用箭头」
+            // 原来六个组各自压着标题、数值框和「确定 N」标签，行距只有 30，读不出对应关系
+            Label th = Lv.Text("预警 / 门限 / 运行统计", 386, 56, 300, 24, true);
+            th.Font = new Font("宋体", 12f, FontStyle.Bold);
+            Add(th);
+            ThreshRow("预警值（时间）", 92, "预警值时间");
+            ThreshRow("预警值（次数）", 136, "预警值次数");
+            ThreshRow("门限值（时间）", 180, "门限值时间");
+            ThreshRow("门限值（次数）", 224, "门限值次数");
+            ThreshRow("运行（时间）", 268, "运行时间");
+            ThreshRow("运行（次数）", 312, "运行次数");
 
-            SmallTitle("预警值（次数）", 386, 151);
-            TextBox tbWarnC = Box("预警值次数", 390, 173, 44, 26);
-            Ok("确定 2", 460, 151, "预警值次数", tbWarnC);
+            Button close = new Button();
+            close.Text = "关 闭";
+            close.SetBounds(636, 424, 84, 28);
+            close.Font = new Font("宋体", 11f);
+            close.FlatStyle = FlatStyle.Flat;
+            close.FlatAppearance.BorderColor = Color.FromArgb(140, 140, 140);
+            close.BackColor = Color.FromArgb(240, 240, 240);
+            close.Click += delegate { Close(); };
+            Add(close);
+        }
 
-            SmallTitle("门限值（时间）", 386, 241);
-            TextBox tbLimT = Box("门限值时间", 390, 263, 44, 26);
-            Ok("确定 3", 460, 241, "门限值时间", tbLimT);
+        // 一行阈值设置：名称（右对齐）+ 数值框 + 应用箭头；运行统计只读，不给箭头
+        private void ThreshRow(string cap, int y, string key)
+        {
+            Label l = Lv.Text(cap, 380, y, 112, 24);
+            l.TextAlign = ContentAlignment.MiddleRight;
+            l.Font = new Font("宋体", 10f);
+            Add(l);
 
-            SmallTitle("门限值（次数）", 386, 282);
-            TextBox tbLimC = Box("门限值次数", 390, 304, 44, 26);
-            Ok("确定 4", 460, 282, "门限值次数", tbLimC);
+            object v = VarBus.Get(key);
+            TextBox tb = MakeBox(498, y + 1, 54, 22, v == null ? "0" : Convert.ToString(v));
+            tb.Tag = key;
+            Add(tb);
+            boxes.Add(tb);
 
-            SmallTitle("运行（时间）", 386, 322);
-            Box("运行时间", 390, 344, 44, 26);
-            SmallTitle("运行（次数）", 386, 364);
-            Box("运行次数", 390, 386, 44, 26);
+            if (key == "运行时间" || key == "运行次数") return;
+            OvalOkButton b = new OvalOkButton();
+            b.SetBounds(560, y - 3, 34, 28);
+            ToolTip tip = new ToolTip();
+            tip.SetToolTip(b, "应用该值");
+            string k = key;
+            b.Click += delegate { Write(k, tb); };
+            Add(b);
         }
 
         protected override void PaintBg(Graphics g)
@@ -601,28 +651,8 @@ namespace ProductCtrl
         {
             Label l = Lv.Text(s, x, y, w, 24, true);
             l.TextAlign = ContentAlignment.MiddleRight;
-            l.Font = new Font("宋体", 10f, FontStyle.Bold);
+            l.Font = new Font("宋体", 11f, FontStyle.Bold);
             Add(l);
-        }
-
-        private void SmallTitle(string s, int x, int y)
-        {
-            Label l = Lv.Text(s, x - 6, y, 80, 18);
-            l.Font = new Font("宋体", 7.5f);
-            Add(l);
-        }
-
-        private void Ok(string s, int x, int y, string key, TextBox tb)
-        {
-            Label l = Lv.Text(s, x, y, 56, 18);
-            l.Font = new Font("宋体", 8f);
-            Add(l);
-            OvalOkButton b = new OvalOkButton();
-            b.SetBounds(x, y + 20, 46, 32);
-            Add(b);
-            string k = key;
-            TextBox box = tb;
-            if (k != null) b.Click += delegate { Write(k, box); };
         }
 
         private void Row(Panel box, int y, string cap, string val)
@@ -632,11 +662,11 @@ namespace ProductCtrl
 
         private void Row(Panel box, int y, string cap, string val, int iw)
         {
-            Label l = Lv.Text(cap, 0, y, 98, 22);
+            Label l = Lv.Text(cap, 0, y, 112, 22);
             l.TextAlign = ContentAlignment.MiddleRight;
-            l.Font = new Font("宋体", 7.5f, FontStyle.Bold);
+            l.Font = new Font("宋体", 9f);
             box.Controls.Add(l);
-            TextBox t = MakeBox(100, y, iw, 22, val);
+            TextBox t = MakeBox(114, y, iw, 22, val);
             box.Controls.Add(t);
         }
 
@@ -678,19 +708,20 @@ namespace ProductCtrl
     {
         private readonly DataGridView grid;
 
-        public UserAdminForm() : base("用户管理", 745, 449)
+        public UserAdminForm() : base("用户管理", 745, 400)
         {
             // 左侧四个图标按钮
             IconBtn("user_add", 2, 2, 104, 70, "增加用户", 2, 75, 104, 18, false, delegate { AddUser(); });
             IconBtn("user_del", 2, 105, 96, 74, "删除用户", 2, 181, 96, 18, false, delegate { DelUser(); });
-            IconBtn("user_pwd", 2, 200, 88, 66, "修改密码", 2, 267, 88, 18, true, delegate { ChangePassword(); });
+            IconBtn("user_pwd", 2, 200, 88, 66, "修改密码", 2, 267, 88, 18, false, delegate { ChangePassword(); });
             IconBtn("user_back", 2, 288, 86, 62, "返 回", 2, 352, 86, 18, false, delegate { Close(); });
 
-            grid = Lv.Grid(122, 46, 557, 322, Lv.BodyBlue, 19, true);
+            // 行背景改白：原来用页面蓝，空表时整块看着像没画出来
+            grid = Lv.Grid(122, 46, 557, 318, Color.White, 19, true);
             Lv.AddCol(grid, "用户名", 58);
             Lv.AddCol(grid, "密码", 72);
             Lv.AddCol(grid, "权限", 84);
-            Lv.AddCol(grid, "登陆次数", 76);
+            Lv.AddCol(grid, "登录次数", 76);
             Lv.AddCol(grid, "最后登录时间", 258);
             Add(grid);
             Fill();
@@ -713,7 +744,7 @@ namespace ProductCtrl
         {
             DataTable t = new DataTable("用户");
             t.Columns.Add("用户名"); t.Columns.Add("密码"); t.Columns.Add("权限");
-            t.Columns.Add("登陆次数"); t.Columns.Add("最后登录时间");
+            t.Columns.Add("登录次数"); t.Columns.Add("最后登录时间");
             DataTable src = App.Table("01_用户管理");
             if (src != null)
             {
@@ -825,9 +856,12 @@ namespace ProductCtrl
         private readonly DataGridView grid;
         private readonly List<string[]> modules = new List<string[]>();
 
-        public BoardSelfTestForm() : base("板卡自检", 560, 588)
+        public BoardSelfTestForm() : base("板卡自检", 560, 344)
         {
-            grid = Lv.Grid(25, 45, 514, 446, Color.White, 19, false);
+            grid = Lv.Grid(25, 45, 514, 200, Color.White, 19, false);
+            // 只读结果表，不显示选中高亮（否则第一行的选中色会盖住序号）
+            grid.DefaultCellStyle.SelectionBackColor = Color.White;
+            grid.DefaultCellStyle.SelectionForeColor = Color.Black;
             Lv.AddCol(grid, "序号", 51);
             Lv.AddCol(grid, "模块名称", 210);
             Lv.AddCol(grid, "卡号/串口号", 126);
@@ -843,8 +877,8 @@ namespace ProductCtrl
             };
             Add(grid);
 
-            Button ok = LvButton("确 定", 334, 539, 73, 27);
-            Button exit = LvButton("退 出", 444, 539, 73, 27);
+            Button ok = LvButton("重新自检", 177, 280, 100, 28);
+            Button exit = LvButton("关 闭", 293, 280, 90, 28);
             ok.Click += delegate(object s, EventArgs e) { RunTest(); };
             exit.Click += delegate(object s, EventArgs e) { Close(); };
             Add(ok); Add(exit);
@@ -919,6 +953,7 @@ namespace ProductCtrl
                 t.Rows.Add(r);
             }
             grid.DataSource = t;
+            grid.ClearSelection();   // 自检结果只读，默认不选中行，免得第一行序号被选中色盖住
             App.Log("板卡自检完成：" + results.Count + " 项");
         }
 
