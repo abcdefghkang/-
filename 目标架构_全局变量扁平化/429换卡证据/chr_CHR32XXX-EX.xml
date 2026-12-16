@@ -1,0 +1,154 @@
+<VI _name="CHR32XXX-EX.vi" description="">
+  <Control _name="∞Âø®∫≈" type="uint8" uid="49" uid_parent="root" value="0" outputs="value:49.value" />
+  <Indicator _name="∞Âø®SN" type="uint32" uid="77" uid_parent="root" value="0" inputs="value:1635.dwSN" />
+  <Control _name="Ω” ’Õ®µ¿" type="uint8" uid="92" uid_parent="root" value="0" outputs="value:92.value" />
+  <Control _name="∑¢ÀÕÕ®µ¿" type="uint8" uid="313" uid_parent="root" value="0" outputs="value:313.value" />
+  <Constant _name="Ω” ’÷–∂œ" type="int32" uid="1268" uid_parent="root" value="0" outputs="value:1268.value" comment="ÎÞÖÐ¶Ï" />
+  <Control _name="∑¢ÀÕ∞¥≈•" type="bool" uid="2447" uid_parent="root" value="false" outputs="value:" />
+  <Control _name="Õ£÷π∑¢ÀÕ" type="bool" uid="2483" uid_parent="root" value="false" outputs="value:" />
+  <Control _name="429ƒ£ Ω Rx" type="uint16{◊‘ºÏƒ£ Ω,’˝≥£ƒ£ Ω}" uid="1623" uid_parent="root" value="0" outputs="value:1623.value" />
+  <Control _name="◊÷∏Ò Ω Rx" type="uint16{∏Ò Ω 1,∏Ò Ω 2}" uid="1779" uid_parent="root" value="0" outputs="value:1779.value" />
+  <Control _name="pstRxInit" type="cluster{uint16{150Kbps,100Kbps,50Kbps,48Kbps,12.5Kbps,10Kbps}.BaudRate,uint32.DataBit,uint16{Œﬁ–£—È,∆Ê–£—È,≈º–£—È}.Parity}" uid="1108" uid_parent="root" value="[1,32,0]" outputs="value:1108.value" />
+  <Constant _name=" ‰≥ˆ ˝◊È" type="array{uint32}" uid="3767" uid_parent="root" value="[]" outputs="value:3767.value" />
+  <Control _name="429ƒ£ Ω Tx" type="uint16{◊‘ºÏƒ£ Ω,’˝≥£ƒ£ Ω}" uid="121" uid_parent="root" value="0" outputs="value:121.value" />
+  <Control _name="◊÷∏Ò Ω Rx" type="uint16{∏Ò Ω 1,∏Ò Ω 2}" uid="1469" uid_parent="root" value="0" outputs="value:1469.value" />
+  <Control _name="pstTxInit" type="cluster{uint16{150Kbps,100Kbps,50Kbps,48Kbps,12.5Kbps,10Kbps}.BaudRate,uint32.DataBit,uint16{Œﬁ–£—È,∆Ê–£—È,≈º–£—È}.Parity}" uid="1089" uid_parent="root" value="[1,32,0]" outputs="value:1089.value" />
+  <Control _name=" ˝æ›∏¸–¬" type="bool" uid="3079" uid_parent="root" value="false" outputs="value:" />
+  <Constant _name="ÕÀ≥ˆ" type="bool" uid="2900" uid_parent="root" value="false" outputs="value:2900.value" />
+  <Constant type="uint32" uid="2198" uid_parent="root" value="2864434177" outputs="value:2198.value" comment="429×Ö" />
+  <Indicator _name="hCard out" type="uint32" uid="43" uid_parent="root" value="0" inputs="value:1635.hCard out" />
+  <Constant _name="pstTxcb" type="cluster{uint16{µ»¥˝÷¥––,¡¢º¥÷¥––}.∑¢ÀÕ≥ı º◊¥Ã¨,uint32.∑¢ÀÕ÷‹∆⁄£®1ms£©,uint32.∑¢ÀÕ÷‹∆⁄≥ı÷µ£®1ms£©,uint32.◊÷º‰∏Ù£®100us£©,uint32.TxData}" uid="542" uid_parent="root" value="[1,0,0,0,0]" outputs="value:542.value" />
+  <Constant _name="∑¢ÀÕ≥ı º◊¥Ã¨" type="uint16{µ»¥˝÷¥––,¡¢º¥÷¥––}" uid="1731" uid_parent="root" value="1" outputs="value:1731.value" />
+  <Constant _name="∑¢ÀÕ÷‹∆⁄£®1ms£©" type="uint32" uid="1868" uid_parent="root" value="500" outputs="value:1868.value" comment="·Ç0ÎªÖÜÆÚÏûÏ¢\0A0ÎªÊÂ¼þÏûÏ¢" />
+  <Constant _name="∑¢ÀÕ÷‹∆⁄≥ı÷µ£®1ms£©" type="uint32" uid="1993" uid_parent="root" value="0" outputs="value:1993.value" />
+  <Constant _name="◊÷º‰∏Ù£®100us£©" type="uint32" uid="2025" uid_parent="root" value="0" outputs="value:2025.value" />
+  <Constant type="uint32" uid="1299" uid_parent="root" value="2864403797" outputs="value:1299.value" comment="429×Ö" />
+  <Constant _name="pstTxcb" type="cluster{uint16{µ»¥˝÷¥––,¡¢º¥÷¥––}.∑¢ÀÕ≥ı º◊¥Ã¨,uint32.∑¢ÀÕ÷‹∆⁄£®1ms£©,uint32.∑¢ÀÕ÷‹∆⁄≥ı÷µ£®1ms£©,uint32.◊÷º‰∏Ù£®100us£©,uint32.TxData}" uid="1314" uid_parent="root" value="[1,0,0,0,0]" outputs="value:1314.value" />
+  <Constant _name="∑¢ÀÕ≥ı º◊¥Ã¨" type="uint16{µ»¥˝÷¥––,¡¢º¥÷¥––}" uid="1432" uid_parent="root" value="0" outputs="value:1432.value" />
+  <Constant _name="∑¢ÀÕ÷‹∆⁄£®1ms£©" type="uint32" uid="1449" uid_parent="root" value="0" outputs="value:1449.value" comment="·Ç0ÎªÖÜÆÚÏûÏ¢\0A0ÎªÊÂ¼þÏûÏ¢" />
+  <Constant _name="∑¢ÀÕ÷‹∆⁄≥ı÷µ£®1ms£©" type="uint32" uid="1474" uid_parent="root" value="0" outputs="value:1474.value" />
+  <Constant _name="◊÷º‰∏Ù£®100us£©" type="uint32" uid="1496" uid_parent="root" value="1" outputs="value:1496.value" />
+  <Constant _name="MsgNum" type="uint16" uid="1566" uid_parent="root" value="0" outputs="value:1566.value" comment="ÏûÏ¢ID£¬Ðè´Ó0¿ªÊ¼" />
+  <Constant _name="∑¢ÀÕ∞¥≈•" type="bool" uid="3714" uid_parent="root" value="false" outputs="value:3714.value" />
+  <Control _name="∑¢ÀÕ ¬º˛œ˚œ¢" type="bool" uid="1916" uid_parent="root" value="false" outputs="value:" />
+  <Structure _name="While Loop" uid="967" uid_parent="root" count="">
+    <Constant _name="µ»¥˝ ±º‰£®∫¡√Î£©" type="uint32" uid="1015" uid_parent="967" value="10" outputs="value:1015.value" />
+    <Control _name="ÕÀ≥ˆ" type="bool" uid="3180" uid_parent="967" value="false" outputs="value:3180.value" />
+    <Node _name="Wait (ms)" uid="1165" uid_parent="967" inputs="milliseconds to wait:1015.value" />
+    <Call uid="3032" uid_parent="967" target="CHR429_Read.vi" outputs="pReturned out:3032.pReturned out,pBuffer out:3032.pBuffer out,hCard out:" inputs="Channel:973.value,hCard:2567.value" />
+    <Structure _name="Case Structure" uid="996" uid_parent="967" selectin="1352.x &gt; 0?">
+      <Tunnel _id="In1" uid="1153" uid_parent="996" inputs="value:3032.pBuffer out" />
+      <CaseFrame selector="False" uid="1118" uid_parent="996" selectout="">
+        <Tunnel _id="In1" uid="1151" uid_parent="1118" />
+      </CaseFrame>
+      <CaseFrame selector="True" uid="1124" uid_parent="996" selectout="">
+        <Tunnel _id="In1" uid="1152" uid_parent="1124" outputs="value:1152.value" />
+        <Indicator _name="pBuffer out" type="array{uint32}" uid="3291" uid_parent="1124" value="[]" inputs="value:1152.value" />
+        <Indicator _name=" ˝æ›Ω” ’ ˝◊È" type="array{uint32}" uid="3500" uid_parent="1124" value="[]" inputs="value:3346.output array" />
+        <Node _name="Insert Into Array" uid="3346" uid_parent="1124" inputs="array:3624. ˝æ›Ω” ’ ˝◊È,new element/subarray:1152.value" outputs="output array:3346.output array" />
+        <Node _name="Local Variable" uid="3624" uid_parent="1124" element=" ˝æ›Ω” ’ ˝◊È" outputs=" ˝æ›Ω” ’ ˝◊È:3624. ˝æ›Ω” ’ ˝◊È" />
+      </CaseFrame>
+    </Structure>
+    <Node _name="Greater Than 0?" uid="1352" uid_parent="967" outputs="x &gt; 0?:1352.x &gt; 0?" inputs="x:3032.pReturned out" />
+    <Tunnel _id="In1" uid="973" uid_parent="967" inputs="value:92.value" outputs="value:973.value" />
+    <Tunnel _id="In2" uid="2567" uid_parent="967" inputs="value:2406.hCard out" outputs="value:2567.value" />
+    <Condition uid="989" uid_parent="967" value="stop" inputs="value:3180.value" />
+  </Structure>
+  <Structure _name="While Loop" uid="2333" uid_parent="root" count="">
+    <Structure _name="Event Structure" uid="2360" uid_parent="2333">
+      <CaseFrame selector=" Timeout " uid="2368" uid_parent="2360">
+        <Tunnel _id="Out1" uid="270" uid_parent="2368" />
+        <Node _name="Event Data Node" uid="2389" uid_parent="2368" fields="Source,Type,Time" />
+      </CaseFrame>
+      <CaseFrame selector=" &quot;Õ£÷π∑¢ÀÕ&quot;\3A Value Change " uid="2619" uid_parent="2360">
+        <Tunnel _id="Out1" uid="276" uid_parent="2619" />
+        <Constant _name="∑¢ÀÕ∞¥≈•" type="bool" uid="3600" uid_parent="2619" value="false" outputs="value:3600.value" />
+        <Node _name="Event Data Node" uid="2635" uid_parent="2619" fields="Source,Type,Time,CtlRef,OldVal" />
+        <Node _name="Local Variable" uid="1441" uid_parent="2619" element="hCard out" outputs="hCard out:1441.hCard out" />
+        <Node _name="Local Variable" uid="1719" uid_parent="2619" element="∑¢ÀÕÕ®µ¿" outputs="∑¢ÀÕÕ®µ¿:1719.∑¢ÀÕÕ®µ¿" />
+        <Call uid="2743" uid_parent="2619" target="CHR429_TxStop.vi" inputs="Channel:1719.∑¢ÀÕÕ®µ¿,hCard:1441.hCard out" outputs="function return:,hCard out:" />
+        <Node _name="Local Variable" uid="3569" uid_parent="2619" element="∑¢ÀÕ∞¥≈•" inputs="∑¢ÀÕ∞¥≈•:3600.value" />
+      </CaseFrame>
+      <CaseFrame selector=" &quot;∑¢ÀÕ∞¥≈•&quot;\3A Value Change " uid="2573" uid_parent="2360">
+        <Tunnel _id="Out1" uid="286" uid_parent="2573" />
+        <Constant _name="Õ£÷π∑¢ÀÕ" type="bool" uid="3507" uid_parent="2573" value="false" outputs="value:3507.value" />
+        <Node _name="Event Data Node" uid="2589" uid_parent="2573" fields="Source,Type,Time,CtlRef,OldVal" />
+        <Node _name="Local Variable" uid="776" uid_parent="2573" element="hCard out" outputs="hCard out:776.hCard out" />
+        <Node _name="Local Variable" uid="892" uid_parent="2573" element="∑¢ÀÕÕ®µ¿" outputs="∑¢ÀÕÕ®µ¿:892.∑¢ÀÕÕ®µ¿" />
+        <Call uid="2901" uid_parent="2573" target="CHR429_TxStart.vi" inputs="Channel:892.∑¢ÀÕÕ®µ¿,hCard:776.hCard out" outputs="function return:,hCard out:" />
+        <Node _name="Local Variable" uid="369" uid_parent="2573" element="Õ£÷π∑¢ÀÕ" inputs="Õ£÷π∑¢ÀÕ:3507.value" />
+      </CaseFrame>
+      <CaseFrame selector=" &quot;˝æ›∏¸–¬&quot;\3A Value Change " uid="3282" uid_parent="2360">
+        <Tunnel _id="Out1" uid="290" uid_parent="3282" />
+        <Control _name="œ˚œ¢ID" type="uint16" uid="555" uid_parent="3282" value="0" outputs="value:555.value" />
+        <Control _name="cbData" type="uint32" uid="1562" uid_parent="3282" value="1437226410" outputs="value:1562.value" />
+        <Constant _name=" ˝æ›∏¸–¬" type="bool" uid="922" uid_parent="3282" value="false" outputs="value:922.value" />
+        <Node _name="Event Data Node" uid="3334" uid_parent="3282" fields="Source,Type,Time,CtlRef,OldVal,NewVal" />
+        <Call uid="1049" uid_parent="3282" target="CHR429_32XXXEX_UpData.vi" inputs="cbData:1562.value,MsgNum:555.value,Channel:1160.∑¢ÀÕÕ®µ¿,hCard:584.hCard out" outputs="function return:,hCard out:" />
+        <Node _name="Local Variable" uid="584" uid_parent="3282" element="hCard out" outputs="hCard out:584.hCard out" />
+        <Node _name="Local Variable" uid="1160" uid_parent="3282" element="∑¢ÀÕÕ®µ¿" outputs="∑¢ÀÕÕ®µ¿:1160.∑¢ÀÕÕ®µ¿" />
+        <Node _name="Local Variable" uid="884" uid_parent="3282" element=" ˝æ›∏¸–¬" inputs=" ˝æ›∏¸–¬:922.value" />
+      </CaseFrame>
+      <CaseFrame selector=" &quot;∑¢ÀÕ ¬º˛œ˚œ¢&quot;\3A Value Change " uid="2226" uid_parent="2360">
+        <Tunnel _id="Out1" uid="2234" uid_parent="2226" />
+        <Constant _name="∑¢ÀÕ ¬º˛œ˚œ¢" type="bool" uid="2340" uid_parent="2226" value="false" outputs="value:2340.value" />
+        <Constant _name="IsRunning" type="int32" uid="2808" uid_parent="2226" value="1" outputs="value:2808.value" />
+        <Constant _name="MsgNum" type="uint16" uid="2833" uid_parent="2226" value="1" outputs="value:2833.value" comment="ÏûÏ¢ID£¬¶ÔÓ¦ÅäÖÃµÄÏûÏ¢ID" />
+        <Node _name="Event Data Node" uid="2246" uid_parent="2226" fields="Source,Type,Time,CtlRef,OldVal,NewVal" />
+        <Node _name="Local Variable" uid="2302" uid_parent="2226" element="∑¢ÀÕ ¬º˛œ˚œ¢" inputs="∑¢ÀÕ ¬º˛œ˚œ¢:2340.value" />
+        <Call uid="2412" uid_parent="2226" target="CHR429.lvlib:Tx Channel Msg Running.vi" inputs="IsRunning:2808.value,MsgNum:2833.value,Channel:2555.∑¢ÀÕÕ®µ¿,hCard:2518.hCard out" outputs="function return:,hCard out:" />
+        <Node _name="Local Variable" uid="2518" uid_parent="2226" element="hCard out" outputs="hCard out:2518.hCard out" />
+        <Node _name="Local Variable" uid="2555" uid_parent="2226" element="∑¢ÀÕÕ®µ¿" outputs="∑¢ÀÕÕ®µ¿:2555.∑¢ÀÕÕ®µ¿" />
+      </CaseFrame>
+      <CaseFrame selector=" &quot;ÕÀ≥ˆ&quot;\3A Value Change " uid="3375" uid_parent="2360">
+        <Tunnel _id="Out1" uid="296" uid_parent="3375" inputs="value:64.ÕÀ≥ˆ" />
+        <Node _name="Event Data Node" uid="3391" uid_parent="3375" fields="Source,Type,Time,CtlRef,OldVal,NewVal" />
+        <Node _name="Local Variable" uid="64" uid_parent="3375" element="ÕÀ≥ˆ" outputs="ÕÀ≥ˆ:64.ÕÀ≥ˆ" />
+        <Call uid="795" uid_parent="3375" target="CHR429_Card_Close.vi" inputs="hCard:888.hCard out" />
+        <Node _name="Local Variable" uid="888" uid_parent="3375" element="hCard out" outputs="hCard out:888.hCard out" />
+      </CaseFrame>
+      <Tunnel _id="Out1" uid="302" uid_parent="2360" cond="true" outputs="value:302.value" />
+    </Structure>
+    <Condition uid="2352" uid_parent="2333" value="stop" inputs="value:302.value" />
+  </Structure>
+  <Call uid="1635" uid_parent="root" target="CHR492_Card_Init.vi" outputs="function return:,dwSN:1635.dwSN,hCard out:1635.hCard out" inputs="devId:49.value" />
+  <Call uid="1176" uid_parent="root" target="CHR429_Channel_Init.vi" inputs="◊÷∏Ò Ω:1779.value,429ƒ£ Ω:1623.value,Channel:92.value,hCard:1635.hCard out" outputs="function return:,hCard out:1176.hCard out" />
+  <Call uid="1329" uid_parent="root" target="CHR429_Channel_Init.vi" inputs="◊÷∏Ò Ω:1469.value,429ƒ£ Ω:121.value,Channel:313.value,hCard:1635.hCard out" outputs="function return:,hCard out:1329.hCard out" />
+  <Call uid="1939" uid_parent="root" target="CHR429_RxInit.vi" inputs="÷–∂œ ˝æ›¡ø:,Ω” ’÷–∂œ:1268.value,pstRxInit:1108.value,Channel:92.value,hCard:1176.hCard out" outputs="function return:,hCard out:1939.hCard out" />
+  <Call uid="2406" uid_parent="root" target="CHR429_Rx_Start.vi" outputs="hCard out:2406.hCard out" inputs="Channel:92.value,hCard:1939.hCard out" />
+  <Node _name="Local Variable" uid="3745" uid_parent="root" element=" ˝æ›Ω” ’ ˝◊È" inputs=" ˝æ›Ω” ’ ˝◊È:3767.value" />
+  <Call uid="124" uid_parent="root" target="CHR429_TxInit.vi" inputs="pstTxInit:1089.value,Channel:313.value,hCard:1329.hCard out" outputs="function return:,hCard out:124.hCard out" />
+  <Node _name="Local Variable" uid="2734" uid_parent="root" element="ÕÀ≥ˆ" inputs="ÕÀ≥ˆ:2900.value" />
+  <Node _name="Bundle By Name" uid="1688" uid_parent="root" fields="∑¢ÀÕ≥ı º◊¥Ã¨,∑¢ÀÕ÷‹∆⁄£®1ms£©,∑¢ÀÕ÷‹∆⁄≥ı÷µ£®1ms£©,◊÷º‰∏Ù£®100us£©,TxData" inputs="input cluster:542.value,∑¢ÀÕ≥ı º◊¥Ã¨:1731.value,∑¢ÀÕ÷‹∆⁄£®1ms£©:1868.value,∑¢ÀÕ÷‹∆⁄≥ı÷µ£®1ms£©:1993.value,◊÷º‰∏Ù£®100us£©:2025.value,TxData:2198.value" outputs="output cluster:1688.output cluster" />
+  <Call uid="63" uid_parent="root" target="CHR429_32XXXEX_TxWrite.vi" inputs="pstTxcb:1688.output cluster,MsgNum:1566.value,Channel:313.value,hCard:124.hCard out" outputs="function return:,hCard out:63.hCard out" />
+  <Call uid="919" uid_parent="root" target="CHR429_32XXXEX_TxWrite.vi" inputs="pstTxcb:1242.output cluster,MsgNum:1599.x+1,Channel:313.value,hCard:63.hCard out" outputs="function return:,hCard out:" />
+  <Node _name="Bundle By Name" uid="1242" uid_parent="root" fields="∑¢ÀÕ≥ı º◊¥Ã¨,∑¢ÀÕ÷‹∆⁄£®1ms£©,∑¢ÀÕ÷‹∆⁄≥ı÷µ£®1ms£©,◊÷º‰∏Ù£®100us£©,TxData" outputs="output cluster:1242.output cluster" inputs="input cluster:1314.value,∑¢ÀÕ≥ı º◊¥Ã¨:1432.value,∑¢ÀÕ÷‹∆⁄£®1ms£©:1449.value,∑¢ÀÕ÷‹∆⁄≥ı÷µ£®1ms£©:1474.value,◊÷º‰∏Ù£®100us£©:1496.value,TxData:1299.value" />
+  <Node _name="Increment" uid="1599" uid_parent="root" outputs="x+1:1599.x+1" inputs="x:1566.value" />
+  <Node _name="Local Variable" uid="3696" uid_parent="root" element="∑¢ÀÕ∞¥≈•" inputs="∑¢ÀÕ∞¥≈•:3714.value" />
+  <Node _name="Local Variable" uid="3684" uid_parent="root" element="Õ£÷π∑¢ÀÕ" inputs="Õ£÷π∑¢ÀÕ:3714.value" />
+  <Node _name="Local Variable" uid="1510" uid_parent="root" element=" ˝æ›∏¸–¬" inputs=" ˝æ›∏¸–¬:3714.value" />
+  <Node _name="Local Variable" uid="2106" uid_parent="root" element="∑¢ÀÕ ¬º˛œ˚œ¢" inputs="∑¢ÀÕ ¬º˛œ˚œ¢:3714.value" />
+  <FreeLabel comment="ÅäÖÃ2ÌõÏûÏ¢(×î¶à¿ÉÅä4095ÌõÏûÏ¢)£¬ÏûÏ¢ID0ÎªÖÜÆÚÏûÏ¢£»ÏûÏ¢ID1ÎªÊÂ¼þÏûÏ¢" uid="669" uid_parent="root" />
+  <FreeLabel comment="ÊÂ¼þÏûÏ¢" uid="3043" uid_parent="root" />
+  <FreeLabel comment="ÖÜÆÚÏûÏ¢" uid="1523" uid_parent="root" />
+  <FreeLabel comment="¹«¹²ÊôÐÔÅäÖÃ" uid="3117" uid_parent="root" />
+  <FreeLabel comment="¿ªÊ¼½ÓÊÕ" uid="1210" uid_parent="root" />
+  <FreeLabel comment="·¢ËÍÅäÖÃ" uid="1206" uid_parent="root" />
+  <FreeLabel comment="½ÓÊÕÅäÖÃ" uid="1204" uid_parent="root" />
+  <FreeLabel comment="¹«¹²ÊôÐÔÅäÖÃ" uid="1202" uid_parent="root" />
+</VI>
+<?lvmcp pane="4815"?>
+<?lvmcp calllink uid="3032" tp="1" path="|VIs|_subVIs|CHR429_Read.vi"?>
+<?lvmcp calllink uid="2743" tp="1" path="|VIs|_subVIs|CHR429_TxStop.vi"?>
+<?lvmcp calllink uid="2901" tp="1" path="|VIs|_subVIs|CHR429_TxStart.vi"?>
+<?lvmcp calllink uid="1049" tp="1" path="|VIs|_subVIs|CHR429_32XXXEX_UpData.vi"?>
+<?lvmcp calllink uid="2412" tp="1" path="|VIs|VIs|Tx Channel Msg Running.vi"?>
+<?lvmcp calllink uid="795" tp="1" path="|VIs|_subVIs|CHR429_Card_Close.vi"?>
+<?lvmcp calllink uid="1635" tp="1" path="|VIs|_subVIs|CHR492_Card_Init.vi"?>
+<?lvmcp calllink uid="1176" tp="1" path="|VIs|_subVIs|CHR429_Channel_Init.vi"?>
+<?lvmcp calllink uid="1329" tp="1" path="|VIs|_subVIs|CHR429_Channel_Init.vi"?>
+<?lvmcp calllink uid="1939" tp="1" path="|VIs|_subVIs|CHR429_RxInit.vi"?>
+<?lvmcp calllink uid="2406" tp="1" path="|VIs|_subVIs|CHR429_Rx_Start.vi"?>
+<?lvmcp calllink uid="124" tp="1" path="|VIs|_subVIs|CHR429_TxInit.vi"?>
+<?lvmcp calllink uid="63" tp="1" path="|VIs|_subVIs|CHR429_32XXXEX_TxWrite.vi"?>
+<?lvmcp calllink uid="919" tp="1" path="|VIs|_subVIs|CHR429_32XXXEX_TxWrite.vi"?>

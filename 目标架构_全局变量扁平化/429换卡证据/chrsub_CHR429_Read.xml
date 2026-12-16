@@ -1,0 +1,39 @@
+<VI _name="CHR429_Read.vi" description="">
+  <Control _name="hCard" type="uint32" uid="209" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:209.value" />
+  <Control _name="Channel" type="uint8" uid="239" uid_parent="root" value="0" conIdx="10" connection="recommended" outputs="value:239.value" />
+  <Indicator _name="hCard out" type="uint32" uid="766" uid_parent="root" value="0" conIdx="3" connection="recommended" inputs="value:860.value" />
+  <Indicator _name="pBuffer out" type="array{uint32}" uid="382" uid_parent="root" value="[]" conIdx="2" connection="recommended" inputs="value:360.value" />
+  <Indicator _name="pReturned out" type="uint32" uid="174" uid_parent="root" value="0" conIdx="1" connection="recommended" inputs="value:170.value" />
+  <Structure _name="Case Structure" uid="155" uid_parent="root" selectin="476.x &gt; 0?">
+    <Tunnel _id="In1" uid="407" uid_parent="155" inputs="value:196.hCard out" />
+    <Tunnel _id="In2" uid="552" uid_parent="155" inputs="value:196.FIFOCount out" />
+    <Tunnel _id="In3" uid="580" uid_parent="155" inputs="value:239.value" />
+    <CaseFrame selector="False" uid="163" uid_parent="155" selectout="">
+      <Tunnel _id="In1" uid="400" uid_parent="163" outputs="value:400.value" />
+      <Tunnel _id="In2" uid="544" uid_parent="163" />
+      <Tunnel _id="In3" uid="572" uid_parent="163" />
+      <Tunnel _id="Out1" uid="852" uid_parent="163" inputs="value:400.value" />
+      <Tunnel _id="Out2" uid="352" uid_parent="163" />
+      <Tunnel _id="Out3" uid="159" uid_parent="163" />
+    </CaseFrame>
+    <CaseFrame selector="True" uid="169" uid_parent="155" selectout="">
+      <Tunnel _id="In1" uid="404" uid_parent="169" outputs="value:404.value" />
+      <Tunnel _id="In2" uid="548" uid_parent="169" outputs="value:548.value" />
+      <Tunnel _id="In3" uid="576" uid_parent="169" outputs="value:576.value" />
+      <Tunnel _id="Out1" uid="856" uid_parent="169" inputs="value:157.hCard out" />
+      <Tunnel _id="Out2" uid="356" uid_parent="169" inputs="value:236.subarray" />
+      <Tunnel _id="Out3" uid="164" uid_parent="169" inputs="value:157.pReturned out" />
+      <Call uid="157" uid_parent="169" target="CHR429.lvlib:Rx Channel Read.vi" outputs="pBuffer out:157.pBuffer out,function return:,hCard out:157.hCard out,pReturned out:157.pReturned out" inputs="pReturned:,Length:548.value,pBuffer:,Channel:576.value,hCard:404.value" />
+      <Node _name="Array Subset" uid="236" uid_parent="169" inputs="array:157.pBuffer out,length:157.pReturned out" outputs="subarray:236.subarray" />
+    </CaseFrame>
+    <Tunnel _id="Out1" uid="860" uid_parent="155" outputs="value:860.value" />
+    <Tunnel _id="Out2" uid="360" uid_parent="155" cond="true" outputs="value:360.value" />
+    <Tunnel _id="Out3" uid="170" uid_parent="155" cond="true" outputs="value:170.value" />
+  </Structure>
+  <Node _name="Greater Than 0?" uid="476" uid_parent="root" inputs="x:196.FIFOCount out" outputs="x &gt; 0?:476.x &gt; 0?" />
+  <Call uid="196" uid_parent="root" target="CHR429.lvlib:Rx Channel FIFO Count.vi" inputs="FIFOCount:,Channel:239.value,hCard:209.value" outputs="FIFOCount out:196.FIFOCount out,function return:,hCard out:196.hCard out" />
+</VI>
+<?lvmcp pane="4815"?>
+<?lvmcp paneflags="1:0900,2:0900,3:0D0B,10:0800,11:0800"?>
+<?lvmcp calllink uid="157" tp="1" path="||VIs|Rx Channel Read.vi"?>
+<?lvmcp calllink uid="196" tp="1" path="||VIs|Rx Channel FIFO Count.vi"?>

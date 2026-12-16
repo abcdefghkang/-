@@ -1,0 +1,11 @@
+<VI _name="CHR429_Rx_Start.vi" description="">
+  <Control _name="hCard" type="uint32" uid="224" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:224.value" />
+  <Indicator _name="hCard out" type="uint32" uid="282" uid_parent="root" value="0" conIdx="3" connection="recommended" inputs="value:178.hCard out" />
+  <Control _name="Channel" type="uint8" uid="313" uid_parent="root" value="0" conIdx="10" connection="recommended" outputs="value:313.value" />
+  <Call uid="107" uid_parent="root" target="CHR429.lvlib:Rx Channel Clear FIFO.vi" outputs="function return:,hCard out:107.hCard out" inputs="Channel:313.value,hCard:224.value" />
+  <Call uid="178" uid_parent="root" target="CHR429.lvlib:Rx Channel Start.vi" inputs="Channel:313.value,hCard:107.hCard out" outputs="function return:,hCard out:178.hCard out" />
+</VI>
+<?lvmcp pane="4815"?>
+<?lvmcp paneflags="3:0D0B,10:0800,11:0800"?>
+<?lvmcp calllink uid="107" tp="1" path="||VIs|Rx Channel Clear FIFO.vi"?>
+<?lvmcp calllink uid="178" tp="1" path="||VIs|Rx Channel Start.vi"?>

@@ -1,0 +1,15 @@
+<VI _name="CHR492_Card_Init.vi" description="">
+  <Control _name="devId" type="uint8" uid="543" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:543.value" />
+  <Indicator _name="dwSN" type="uint32" uid="626" uid_parent="root" value="0" conIdx="2" connection="recommended" inputs="value:591.dwSN" />
+  <Indicator _name="function return" type="int32" uid="729" uid_parent="root" value="0" conIdx="0" connection="recommended" inputs="value:67.function return" />
+  <Indicator _name="hCard out" type="uint32" uid="760" uid_parent="root" value="0" conIdx="3" connection="recommended" inputs="value:67.hCard out" />
+  <Node _name="Unbundle By Name" uid="591" uid_parent="root" fields="dwSN" outputs="dwSN:591.dwSN" inputs="input cluster:79.pstParinfo out" />
+  <Call uid="113" uid_parent="root" target="CHR429.lvlib:Open Dev.vi" inputs="devId:543.value,hCard:" outputs="function return:,hCard out:113.hCard out" />
+  <Call uid="79" uid_parent="root" target="CHR429.lvlib:Get Dev Par Info.vi" outputs="function return:,pstParinfo out:79.pstParinfo out,hCard out:79.hCard out" inputs="pstParinfo:,hCard:113.hCard out" />
+  <Call uid="67" uid_parent="root" target="CHR429.lvlib:Reset Dev.vi" outputs="function return:67.function return,hCard out:67.hCard out" inputs="hCard:79.hCard out" />
+</VI>
+<?lvmcp pane="4815"?>
+<?lvmcp paneflags="0:0900,2:0900,3:0900,11:0800"?>
+<?lvmcp calllink uid="113" tp="1" path="||VIs|Open Dev.vi"?>
+<?lvmcp calllink uid="79" tp="1" path="||VIs|Get Dev Par Info.vi"?>
+<?lvmcp calllink uid="67" tp="1" path="||VIs|Reset Dev.vi"?>

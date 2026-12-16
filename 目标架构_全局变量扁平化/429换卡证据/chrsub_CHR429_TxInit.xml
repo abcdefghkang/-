@@ -1,0 +1,12 @@
+<VI _name="CHR429_TxInit.vi" description="">
+  <Control _name="hCard" type="uint32" uid="159" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:159.value" />
+  <Control _name="Channel" type="uint8" uid="189" uid_parent="root" value="0" conIdx="10" connection="recommended" outputs="value:189.value" />
+  <Indicator _name="hCard out" type="uint32" uid="997" uid_parent="root" value="0" conIdx="3" connection="recommended" inputs="value:176.hCard out" />
+  <Indicator _name="function return" type="int32" uid="1226" uid_parent="root" value="0" conIdx="2" connection="recommended" inputs="value:176.function return" />
+  <Control _name="pstTxInit" type="cluster{uint16{150Kbps,100Kbps,50Kbps,48Kbps,12.5Kbps,10Kbps}.BaudRate,uint32.DataBit,uint16{Œﬁ–£—È,∆Ê–£—È,≈º–£—È}.Parity}" uid="135" uid_parent="root" value="[0,32,2]" conIdx="9" connection="recommended" outputs="value:135.value" />
+  <Call uid="176" uid_parent="root" target="CHR429.lvlib:Tx Channel Init.vi" inputs="pstTxInit:135.value,Channel:189.value,hCard:159.value" outputs="pstTxInit out:,function return:176.function return,hCard out:176.hCard out" />
+  <FreeLabel comment="·¢ËÍ²ÎÊýÅäÖÃ" uid="400" uid_parent="root" />
+</VI>
+<?lvmcp pane="4815"?>
+<?lvmcp paneflags="2:0900,3:0D0B,9:0800,10:0800,11:0800"?>
+<?lvmcp calllink uid="176" tp="1" path="||VIs|Tx Channel Init.vi"?>

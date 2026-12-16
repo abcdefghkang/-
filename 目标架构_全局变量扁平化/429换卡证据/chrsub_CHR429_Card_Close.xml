@@ -1,0 +1,9 @@
+<VI _name="CHR429_Card_Close.vi" description="">
+  <Control _name="hCard" type="uint32" uid="131" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:131.value" />
+  <Call uid="76" uid_parent="root" target="CHR429.lvlib:Reset Dev.vi" outputs="function return:,hCard out:76.hCard out" inputs="hCard:131.value" />
+  <Call uid="56" uid_parent="root" target="CHR429.lvlib:Close Dev.vi" inputs="hCard:76.hCard out" outputs="function return:,hCard out:" />
+</VI>
+<?lvmcp pane="4815"?>
+<?lvmcp paneflags="11:0800"?>
+<?lvmcp calllink uid="76" tp="1" path="||VIs|Reset Dev.vi"?>
+<?lvmcp calllink uid="56" tp="1" path="||VIs|Close Dev.vi"?>

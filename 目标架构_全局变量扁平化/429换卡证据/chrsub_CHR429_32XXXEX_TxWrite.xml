@@ -1,0 +1,12 @@
+<VI _name="CHR429_32XXXEX_TxWrite.vi" description="">
+  <Control _name="hCard" type="uint32" uid="99" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:99.value" />
+  <Indicator _name="hCard out" type="uint32" uid="200" uid_parent="root" value="0" conIdx="3" connection="recommended" inputs="value:53.hCard out" />
+  <Control _name="Channel" type="uint8" uid="246" uid_parent="root" value="0" conIdx="10" connection="recommended" outputs="value:246.value" />
+  <Control _name="MsgNum" type="uint16" uid="291" uid_parent="root" value="0" conIdx="9" connection="recommended" outputs="value:291.value" />
+  <Indicator _name="function return" type="int32" uid="512" uid_parent="root" value="0" conIdx="2" connection="recommended" inputs="value:53.function return" />
+  <Control _name="pstTxcb" type="cluster{uint16{µ»¥˝÷¥––,¡¢º¥÷¥––}.∑¢ÀÕ≥ı º◊¥Ã¨,uint32.∑¢ÀÕ÷‹∆⁄£®1ms£©,uint32.∑¢ÀÕ÷‹∆⁄≥ı÷µ£®1ms£©,uint32.◊÷º‰∏Ù£®100us£©,uint32.TxData}" uid="197" uid_parent="root" value="[1,0,0,0,0]" conIdx="8" connection="recommended" outputs="value:197.value" />
+  <Call uid="53" uid_parent="root" target="CHR429.lvlib:Tx Channel Write CB.vi" inputs="pstTxcb:197.value,MsgNum:291.value,Channel:246.value,hCard:99.value" outputs="pstTxcb out:,function return:53.function return,hCard out:53.hCard out" />
+</VI>
+<?lvmcp pane="4815"?>
+<?lvmcp paneflags="2:0900,3:0D0B,8:0800,9:0800,10:0800,11:0800"?>
+<?lvmcp calllink uid="53" tp="1" path="||VIs|Tx Channel Write CB.vi"?>

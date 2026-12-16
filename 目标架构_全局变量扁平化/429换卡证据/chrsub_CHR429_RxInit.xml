@@ -1,0 +1,26 @@
+<VI _name="CHR429_RxInit.vi" description="">
+  <Control _name="Channel" type="uint8" uid="863" uid_parent="root" value="0" conIdx="10" connection="recommended" outputs="value:863.value" />
+  <Control _name="hCard" type="uint32" uid="957" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:957.value" />
+  <Constant _name="Enabled" type="uint8" uid="1842" uid_parent="root" value="0" outputs="value:1842.value" />
+  <Constant _name="Enabled" type="int32" uid="1940" uid_parent="root" value="0" outputs="value:1940.value" />
+  <Constant _name="SD" type="uint8" uid="2018" uid_parent="root" value="0" outputs="value:2018.value" />
+  <Constant _name="Enabled" type="int32" uid="2045" uid_parent="root" value="0" outputs="value:2045.value" />
+  <Constant _name="Label" type="uint8" uid="2072" uid_parent="root" value="0" outputs="value:2072.value" />
+  <Control _name="Ω” ’÷–∂œ" type="int32" uid="2109" uid_parent="root" value="0" conIdx="8" connection="recommended" outputs="value:2109.value" />
+  <Control _name="÷–∂œ ˝æ›¡ø" type="uint16" uid="2192" uid_parent="root" value="10" conIdx="6" connection="recommended" outputs="value:2192.value" />
+  <Indicator _name="hCard out" type="uint32" uid="2264" uid_parent="root" value="0" conIdx="3" connection="recommended" inputs="value:233.hCard out" />
+  <Indicator _name="function return" type="int32" uid="96" uid_parent="root" value="0" conIdx="2" connection="recommended" inputs="value:233.function return" />
+  <Control _name="pstRxInit" type="cluster{uint16{150Kbps,100Kbps,50Kbps,48Kbps,12.5Kbps,10Kbps}.BaudRate,uint32.DataBit,uint16{Œﬁ–£—È,∆Ê–£—È,≈º–£—È}.Parity}" uid="955" uid_parent="root" value="[0,32,0]" conIdx="9" connection="recommended" outputs="value:955.value" />
+  <Call uid="49" uid_parent="root" target="CHR429.lvlib:Rx Channel Init.vi" inputs="pstRxInit:955.value,Channel:863.value,hCard:957.value" outputs="pstRxInit out:,function return:,hCard out:49.hCard out" comment="½ÓÊÕ²ÎÊýÅäÖÃ" />
+  <Call uid="95" uid_parent="root" target="CHR429.lvlib:Rx Channel Add Time Stamp.vi" inputs="Enabled:1842.value,Channel:863.value,hCard:49.hCard out" outputs="function return:,hCard out:95.hCard out" comment="Ìí¼ÓÊ±±ê\2C0\3Afalse\2C1\3Atrue" />
+  <Call uid="141" uid_parent="root" target="CHR429.lvlib:Rx Channel Enable Filter.vi" inputs="Enabled:1940.value,Channel:863.value,hCard:95.hCard out" outputs="function return:,hCard out:141.hCard out" comment="Ìí¼Ó¹ýÂË\2C0\3Afalse\2C1\3Atrue" />
+  <Call uid="187" uid_parent="root" target="CHR429.lvlib:Rx Channel Add Filter.vi" inputs="Enabled:2045.value,Label:2072.value,SD:2018.value,Channel:863.value,hCard:141.hCard out" outputs="function return:,hCard out:187.hCard out" />
+  <Call uid="233" uid_parent="root" target="CHR429.lvlib:Rx Channel Set Int.vi" outputs="function return:233.function return,hCard out:233.hCard out" inputs="Depth:2192.value,Enabled:2109.value,Channel:863.value,hCard:187.hCard out" comment="½ÓÊÕÖÐ¶Ï\2C0\3Afalse\2C1\3Atrue" />
+</VI>
+<?lvmcp pane="4815"?>
+<?lvmcp paneflags="2:0900,3:0D0B,6:0800,8:0800,9:0800,10:0800,11:0800"?>
+<?lvmcp calllink uid="49" tp="1" path="||VIs|Rx Channel Init.vi"?>
+<?lvmcp calllink uid="95" tp="1" path="||VIs|Rx Channel Add Time Stamp.vi"?>
+<?lvmcp calllink uid="141" tp="1" path="||VIs|Rx Channel Enable Filter.vi"?>
+<?lvmcp calllink uid="187" tp="1" path="||VIs|Rx Channel Add Filter.vi"?>
+<?lvmcp calllink uid="233" tp="1" path="||VIs|Rx Channel Set Int.vi"?>

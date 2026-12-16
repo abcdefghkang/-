@@ -1,0 +1,14 @@
+<VI _name="CHR429_Channel_Init.vi" description="">
+  <Control _name="hCard" type="uint32" uid="163" uid_parent="root" value="0" conIdx="11" connection="recommended" outputs="value:163.value" />
+  <Indicator _name="hCard out" type="uint32" uid="232" uid_parent="root" value="0" conIdx="3" connection="recommended" inputs="value:78.hCard out" />
+  <Control _name="Channel" type="uint8" uid="347" uid_parent="root" value="0" conIdx="10" connection="recommended" outputs="value:347.value" />
+  <Control _name="429ƒ£ Ω" type="uint16{◊‘ºÏƒ£ Ω,’˝≥£ƒ£ Ω}" uid="597" uid_parent="root" value="0" conIdx="9" connection="recommended" outputs="value:597.value" />
+  <Control _name="◊÷∏Ò Ω" type="uint16{∏Ò Ω 1,∏Ò Ω 2}" uid="480" uid_parent="root" value="0" conIdx="8" connection="recommended" outputs="value:480.value" />
+  <Indicator _name="function return" type="int32" uid="813" uid_parent="root" value="0" conIdx="0" connection="recommended" inputs="value:78.function return" />
+  <Call uid="108" uid_parent="root" target="CHR429.lvlib:Channel Mode.vi" inputs="Mode:597.value,Channel:347.value,hCard:163.value" outputs="function return:,hCard out:108.hCard out" />
+  <Call uid="78" uid_parent="root" target="CHR429.lvlib:Channel Set Word Format.vi" outputs="function return:78.function return,hCard out:78.hCard out" inputs="WordFormat:480.value,Channel:347.value,hCard:108.hCard out" />
+</VI>
+<?lvmcp pane="4815"?>
+<?lvmcp paneflags="0:0900,3:0D0B,8:0800,9:0800,10:0800,11:0800"?>
+<?lvmcp calllink uid="108" tp="1" path="||VIs|Channel Mode.vi"?>
+<?lvmcp calllink uid="78" tp="1" path="||VIs|Channel Set Word Format.vi"?>
