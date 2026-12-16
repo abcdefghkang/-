@@ -1,0 +1,7 @@
+<VI _name="CHR_Recv429_88.vi" description="CHR32XXX-EX receive wrapper, same terminals/conIdx as old Recv429_88. Internal calls CHR429_Read.vi.">
+  <Indicator _name="RxCount" type="uint32" uid="1" uid_parent="root" inputs="value:pRet" value="0" conIdx="0" connection="recommended" />
+  <Indicator _name="RxList" type="array{uint32.RxBuf out}" uid="2" uid_parent="root" inputs="value:pBuf" value="[]" conIdx="1" connection="recommended" />
+  <Control _name="hCard" type="uint32" uid="3" uid_parent="root" outputs="value:3.value" value="0" conIdx="2" connection="recommended" />
+  <Control _name="Channel" type="uint8" uid="4" uid_parent="root" outputs="value:4.value" value="0" conIdx="3" connection="required" />
+  <Call uid="100" uid_parent="root" target="CHR429_Read.vi" inputs="hCard:3.value,Channel:4.value" outputs="pReturned out:pRet,pBuffer out:pBuf" />
+</VI>

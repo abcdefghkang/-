@@ -1,0 +1,19 @@
+<VI _name="CHR_Trans429_88.vi" description="CHR32XXX-EX transmit wrapper, same terminals/conIdx as old Trans429_88. Loops send list, calls CHR429_32XXXEX_TxWrite per word.">
+  <Control _name="hCardIn" type="uint32" uid="1" uid_parent="root" outputs="value:1.value" value="0" conIdx="0" connection="recommended" />
+  <Control _name="Channel" type="uint8" uid="2" uid_parent="root" outputs="value:2.value" value="0" conIdx="1" connection="recommended" />
+  <Control _name="SendList" type="array{uint32.Data}" uid="3" uid_parent="root" outputs="value:3.value" value="[]" conIdx="2" connection="recommended" />
+  <Indicator _name="hCardOut" type="uint32" uid="4" uid_parent="root" inputs="value:hOut" value="0" conIdx="14" connection="recommended" />
+  <Constant _name="TxcbSeed" type="cluster{uint16{Wait,Now}.TxInit,uint32.Period,uint32.PeriodInit,uint32.WordGap,uint32.TxData}" uid="20" uid_parent="root" value="[1,0,0,0,0]" outputs="value:txcbSeed" />
+  <Structure _name="For Loop" count="" maxin="" maxout="" uid="200" uid_parent="root">
+    <Tunnel _id="In1" inputs="value:3.value" mode="index" outputs="value:word" uid="201" uid_parent="200" />
+    <Tunnel _id="In2" inputs="value:1.value" outputs="value:hcIn" uid="202" uid_parent="200" />
+    <Tunnel _id="In3" inputs="value:2.value" outputs="value:ch" uid="203" uid_parent="200" />
+    <Tunnel _id="In4" inputs="value:txcbSeed" outputs="value:txcbIn" uid="204" uid_parent="200" />
+    <Node _name="Bundle By Name" uid="210" uid_parent="200" fields="TxData" inputs="input cluster:txcbIn,TxData:word" outputs="output cluster:txcb" />
+    <Call uid="211" uid_parent="200" target="CHR429_32XXXEX_TxWrite.vi" inputs="hCard:hcIn,Channel:ch,MsgNum:,pstTxcb:txcb" outputs="hCard out:hcNext,function return:" />
+    <ShiftReg uid="220" uid_parent="200">
+      <Left inputs="value:1.value" outputs="value:hcInSR" uid="221" uid_parent="220" />
+      <Right inputs="value:hcNext" outputs="value:hOut" uid="222" uid_parent="220" />
+    </ShiftReg>
+  </Structure>
+</VI>
