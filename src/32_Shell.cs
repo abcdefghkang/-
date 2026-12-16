@@ -32,10 +32,12 @@ namespace ProductCtrl
             ClientSize = new Size(Math.Min(riu.Width, wa.Width), Math.Min(riu.Height + 56, wa.Height));
             MinimumSize = new Size(1024, 680);
             StartPosition = FormStartPosition.CenterScreen;
-            BackColor = Color.FromArgb(238, 241, 246);
+            BackColor = Ui.Face;
 
             MenuStrip menu = new MenuStrip();
-            menu.Font = new Font("微软雅黑", 10.5F);
+            menu.Font = Ui.F;
+            menu.BackColor = Ui.Face;
+            menu.RenderMode = ToolStripRenderMode.System;
             ToolStripMenuItem mView = new ToolStripMenuItem("界面");
             mView.DropDownItems.Add("产品电接口参数监控", null, delegate { OpenPanel("产品电接口参数监控", new MonitorPanel()); });
             mView.DropDownItems.Add("产品参数曲线", null, delegate { OpenPanel("产品参数曲线", new CurveFaithfulPanel()); });
@@ -71,6 +73,10 @@ namespace ProductCtrl
             MainMenuStrip = menu;
 
             StatusStrip status = new StatusStrip();
+            status.BackColor = Ui.Face;
+            status.Font = Ui.FS;
+            status.ForeColor = Ui.Text;
+            status.RenderMode = ToolStripRenderMode.System;
             lblUser = new ToolStripStatusLabel("用户: " + (App.CurrentUser == null ? "未登录" : App.CurrentUser.Name));
             lblRight = new ToolStripStatusLabel("权限: " + (App.CurrentUser == null ? "-" : App.CurrentUser.Right));
             lblMode = new ToolStripStatusLabel("模式: " + App.RunModeText);
@@ -87,7 +93,7 @@ namespace ProductCtrl
             // 停靠顺序：先加填充区，再加菜单/状态栏，菜单与状态栏才会各占自己的边
             Panel host = new Panel();
             host.Dock = DockStyle.Fill;
-            host.BackColor = Color.FromArgb(238, 241, 246);
+            host.BackColor = Ui.Face;
             host.AutoScroll = true;
             riu.Location = new Point(0, 0);
             host.Controls.Add(riu);
@@ -133,6 +139,20 @@ namespace ProductCtrl
         {
             tick++;
             CommHub.PollAll(tick);
+            // 数据模拟：定时跑仿真并刷新界面（实时模式由下位机发布变量）
+            if (App.SimulateMode && tick % 2 == 0)
+            {
+                try
+                {
+                    SimEngine.Tick(tick, 0.2);
+                    ProtocolRepo.Simulate(tick);
+                    RiuProtocol.Simulate(tick);
+                    PxiLink.Poll(tick);
+                    if (tick % 10 == 0) Devices.Poll();
+                }
+                catch { }
+            }
+            riu.RefreshValues();
             if (tick % 3 == 0) RefreshStatus();
             if (DateTime.Now.Subtract(lastClock).TotalSeconds >= 1.0)
             {
@@ -251,21 +271,52 @@ namespace ProductCtrl
         }
     }
 
-    // 把任意面板包成独立窗口（原面板按设计尺寸摆放，窗口超出屏幕时带滚动条）
+    // 把任意面板包成独立窗口（原面板按设计尺寸摆放；超出一屏时等比缩小并保留滚动条）
     public sealed class PanelWindow : Form
     {
+        private System.Windows.Forms.Timer timer;
+
         public PanelWindow(string title, Control panel)
         {
             Text = title;
             StartPosition = FormStartPosition.CenterParent;
-            BackColor = Ui.Bg;
+            BackColor = Ui.Face;
             AutoScroll = true;
+
+            Rectangle wa = Screen.PrimaryScreen.WorkingArea;
+            int maxW = Math.Max(640, wa.Width - 60);
+            int maxH = Math.Max(480, wa.Height - 100);
+            // 面板比一屏还大时整体等比缩小（不改布局），文字仍保持可读
+            double fs = Math.Min(1.0, Math.Min((double)maxW / Math.Max(1, panel.Width),
+                                                (double)maxH / Math.Max(1, panel.Height)));
+            if (fs < 0.999 && fs >= 0.72)
+            {
+                Ui.Scale(panel, fs);
+                panel.Size = new Size((int)(panel.Width * fs), (int)(panel.Height * fs));
+            }
             panel.Location = new Point(0, 0);
             Controls.Add(panel);
-            Rectangle wa = Screen.PrimaryScreen.WorkingArea;
-            int w = Math.Min(Math.Max(panel.Width + 20, 900), wa.Width - 40);
-            int h = Math.Min(Math.Max(panel.Height + 20, 600), wa.Height - 40);
-            ClientSize = new Size(w, h);
+            ClientSize = new Size(Math.Min(Math.Max(panel.Width + 20, 900), maxW),
+                                  Math.Min(Math.Max(panel.Height + 20, 600), maxH));
+
+            // 面板自己的刷新节拍（外壳不持有这些面板的引用）
+            timer = new System.Windows.Forms.Timer();
+            timer.Interval = 200;
+            timer.Tick += delegate { RefreshPanel(panel); };
+            Load += delegate { timer.Start(); };
+            FormClosed += delegate { timer.Stop(); timer.Dispose(); };
+        }
+
+        private static void RefreshPanel(Control p)
+        {
+            MonitorPanel m = p as MonitorPanel;
+            if (m != null) { m.RefreshValues(); return; }
+            CurveFaithfulPanel c = p as CurveFaithfulPanel;
+            if (c != null) { c.RefreshValues(); return; }
+            CalibFaithfulPanel k = p as CalibFaithfulPanel;
+            if (k != null) { k.RefreshValues(); return; }
+            Comm429FaithfulPanel a = p as Comm429FaithfulPanel;
+            if (a != null) { a.RefreshValues(); return; }
         }
     }
 }

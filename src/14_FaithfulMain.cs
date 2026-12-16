@@ -322,10 +322,12 @@ namespace ProductCtrl
                 if (args[i].StartsWith("--dialog=")) dlg = args[i].Substring(9);
             if (dlg.Length > 0)
             {
-                // 监视窗口：先跑一拍仿真，便于核对满量变量时的显示效果
-                if (dlg == "glovar")
+                // 数据类界面：先跑几十拍仿真，便于核对满量变量时的显示效果
+                bool withData = dlg == "glovar" || dlg == "monitor" || dlg == "curve"
+                                || dlg == "comm429" || dlg == "calib";
+                if (withData)
                 {
-                    for (int k = 0; k < 30; k++)
+                    for (int k = 0; k < 40; k++)
                     {
                         SimEngine.Tick(k, 0.12);
                         ProtocolRepo.Simulate(k);

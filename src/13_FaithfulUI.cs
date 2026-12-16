@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace ProductCtrl
@@ -19,40 +20,174 @@ namespace ProductCtrl
         public const int CONTENT_H = DESIGN_H - TASKBAR_H;
         public const int CANVAS_H = 955;          // 去掉菜单/工具栏/状态栏后的可用高度
 
-        // 字体整体放大一档（原 9/8/9/17），布局坐标保持不变
-        public static Font F = new Font("Microsoft YaHei", 10f);
-        public static Font FS = new Font("Microsoft YaHei", 9f);
-        public static Font FB = new Font("Microsoft YaHei", 10f, FontStyle.Bold);
-        public static Font FT = new Font("Microsoft YaHei", 18f, FontStyle.Bold);
+        // 字体按「像素」定义（与综合台软件 Common\Look.cs 同规范）：
+        // 面板本身按 1:1 像素设计，不再做 pt→px 放大，避免行高超过控件高度造成压字
+        public static float FontScale = 1.0f;
+        public static Font F = new Font("Microsoft YaHei", 12f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
+        public static Font FS = new Font("Microsoft YaHei", 11f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
+        public static Font FB = new Font("Microsoft YaHei", 12f * FontScale, FontStyle.Bold, GraphicsUnit.Pixel);
+        public static Font FT = new Font("Microsoft YaHei", 18f * FontScale, FontStyle.Bold, GraphicsUnit.Pixel);
+        public static Font FV = new Font("Microsoft YaHei", 12f * FontScale, FontStyle.Regular, GraphicsUnit.Pixel);
 
-        // 配色统一到浅灰蓝背景 + 更干净的边框，控件位置与尺寸不动
-        public static Color Bg = Color.FromArgb(241, 244, 249);
-        public static readonly Color FpBg = Color.FromArgb(241, 244, 249);
+        // ===== LabVIEW 经典灰配色（同综合台软件 Look.cs / Lv.cs） =====
+        public static readonly Color Face = Color.FromArgb(224, 224, 224);      // 面板 / 卡片底
+        public static readonly Color Hi = Color.FromArgb(255, 255, 255);        // 凸起高光
+        public static readonly Color Sh = Color.FromArgb(140, 140, 140);        // 边框 / 阴影
+        public static readonly Color Sh2 = Color.FromArgb(180, 180, 180);       // 次阴影
+        public static readonly Color Head = Color.FromArgb(236, 236, 236);      // 表头条
+        public static readonly Color TitleA = Color.FromArgb(250, 250, 250);    // 标题条渐变上
+        public static readonly Color TitleB = Color.FromArgb(212, 212, 212);    // 标题条渐变下
+        public static readonly Color Line = Color.FromArgb(200, 200, 200);      // 普通分隔线
+        public static readonly Color Text = Color.FromArgb(26, 26, 26);         // 正文
+        public static readonly Color Sub = Color.FromArgb(90, 106, 122);        // 次要文字
+        public static readonly Color Nav = Color.FromArgb(0, 60, 140);          // 深蓝强调
+        public static readonly Color Ok = Color.FromArgb(0, 138, 0);
+        public static readonly Color Warn = Color.FromArgb(200, 120, 0);
+        public static readonly Color Err = Color.FromArgb(200, 40, 40);
+
+        public static Color Bg = Face;
+        public static readonly Color FpBg = Face;
         public static readonly Color FpField = Color.White;
-        public static readonly Color FpFrame = Color.FromArgb(176, 186, 200);
-        public static readonly Color FpLedOn = Color.FromArgb(23, 163, 74);
-        public static readonly Color FpLedOff = Color.FromArgb(150, 160, 172);
-        public static Font FV = new Font("宋体", 11f);
-        public static Color PanelBg = Color.FromArgb(232, 239, 248);
-        public static Color Blue = Color.FromArgb(31, 111, 235);
+        public static readonly Color FpFrame = Sh;
+        public static readonly Color FpLedOn = Ok;
+        public static readonly Color FpLedOff = Color.FromArgb(200, 202, 205);
+        public static Color PanelBg = Face;
+        public static Color Blue = Nav;
         public static Color FieldBg = Color.White;
-        public static Color LedOn = Color.FromArgb(23, 163, 74);
-        public static Color LedOff = Color.FromArgb(170, 176, 186);
+        public static Color LedOn = Ok;
+        public static Color LedOff = Color.FromArgb(200, 202, 205);
+        public static readonly Color PaletteBlue = Color.FromArgb(30, 111, 235);
 
         public static readonly List<string> ValueKeys = new List<string>();
         public static readonly List<string> LedKeys = new List<string>();
 
+        // ---------------- LabVIEW 经典 3D 构件 ----------------
+        // 凸起边框：上左高光 + 下右阴影
+        public static void Etch(Graphics g, int w, int h)
+        {
+            using (Pen p = new Pen(Hi))
+            {
+                g.DrawLine(p, 0, 0, w - 2, 0);
+                g.DrawLine(p, 0, 0, 0, h - 2);
+            }
+            using (Pen p = new Pen(Color.FromArgb(246, 246, 246)))
+            {
+                g.DrawLine(p, 1, 1, w - 3, 1);
+                g.DrawLine(p, 1, 1, 1, h - 3);
+            }
+            using (Pen p = new Pen(Sh))
+            {
+                g.DrawLine(p, 1, h - 1, w - 1, h - 1);
+                g.DrawLine(p, w - 1, 1, w - 1, h - 1);
+            }
+            using (Pen p = new Pen(Sh2))
+            {
+                g.DrawLine(p, 2, h - 2, w - 2, h - 2);
+                g.DrawLine(p, w - 2, 2, w - 2, h - 2);
+            }
+        }
+
+        // 凸起面板
+        public static Panel Raised(Control parent, int x, int y, int w, int h)
+        {
+            Panel p = new Panel();
+            p.Location = new Point(x, y); p.Size = new Size(w, h);
+            p.BackColor = Face;
+            p.Paint += delegate(object s, PaintEventArgs e)
+            {
+                Control c = (Control)s;
+                Etch(e.Graphics, c.Width, c.Height);
+            };
+            parent.Controls.Add(p);
+            return p;
+        }
+
+        // 凹陷容器（图表 / 表格外框）
+        public static Panel Sunken(Control parent, int x, int y, int w, int h, Color back)
+        {
+            Panel p = new Panel();
+            p.Location = new Point(x, y); p.Size = new Size(w, h);
+            p.BackColor = back;
+            p.Paint += delegate(object s, PaintEventArgs e)
+            {
+                Graphics g = e.Graphics;
+                Control c = (Control)s;
+                int w2 = c.Width, h2 = c.Height;
+                if (w2 < 4 || h2 < 4) return;
+                using (Pen a = new Pen(Sh))
+                {
+                    g.DrawLine(a, 0, 0, w2 - 1, 0);
+                    g.DrawLine(a, 0, 0, 0, h2 - 1);
+                }
+                using (Pen d = new Pen(Sh2))
+                {
+                    g.DrawLine(d, 1, 1, w2 - 2, 1);
+                    g.DrawLine(d, 1, 1, 1, h2 - 2);
+                }
+                using (Pen b = new Pen(Hi))
+                {
+                    g.DrawLine(b, 1, h2 - 1, w2 - 1, h2 - 1);
+                    g.DrawLine(b, w2 - 1, 1, w2 - 1, h2 - 1);
+                }
+            };
+            parent.Controls.Add(p);
+            return p;
+        }
+
+        // 表头条：24px 渐变 + 深蓝粗体标题 + 右侧计数（Tag 指向右侧 Label）
+        public static Panel HeadBar(Control parent, string title, string right, int x, int y, int w)
+        {
+            Panel p = new Panel();
+            p.Location = new Point(x, y); p.Size = new Size(w, 24);
+            p.BackColor = Head;
+            p.Paint += delegate(object s, PaintEventArgs e)
+            {
+                Control c = (Control)s;
+                if (c.Width < 2 || c.Height < 2) return;
+                using (LinearGradientBrush b = new LinearGradientBrush(
+                    new Rectangle(0, 0, c.Width, c.Height), TitleA, TitleB, LinearGradientMode.Vertical))
+                    e.Graphics.FillRectangle(b, 0, 0, c.Width, c.Height);
+                using (Pen pen = new Pen(Sh2)) e.Graphics.DrawLine(pen, 0, c.Height - 1, c.Width, c.Height - 1);
+            };
+            Label l = new Label();
+            l.Text = title; l.Font = FB; l.ForeColor = Nav;
+            l.Location = new Point(7, 0); l.Size = new Size(w - 96, 24);
+            l.TextAlign = ContentAlignment.MiddleLeft; l.BackColor = Color.Transparent;
+            l.UseCompatibleTextRendering = true;
+            p.Controls.Add(l);
+            Label r = new Label();
+            r.Text = right; r.Font = FS; r.ForeColor = Sub;
+            r.Location = new Point(w - 94, 0); r.Size = new Size(86, 24);
+            r.TextAlign = ContentAlignment.MiddleRight; r.BackColor = Color.Transparent;
+            r.UseCompatibleTextRendering = true;
+            p.Controls.Add(r);
+            p.Tag = r;
+            parent.Controls.Add(p);
+            return p;
+        }
+
+        // 标题条（经典灰渐变 + 深蓝字，不再用整块蓝色）
         public static Panel TitleBar(Control parent, string text, int w, int y, bool center)
         {
             Panel p = new Panel();
-            p.Location = new Point(0, y); p.Size = new Size(w, 46);
-            p.BackColor = Blue;
+            p.Location = new Point(0, y); p.Size = new Size(w, 42);
+            p.BackColor = Head;
+            p.Paint += delegate(object s, PaintEventArgs e)
+            {
+                Control c = (Control)s;
+                using (LinearGradientBrush b = new LinearGradientBrush(
+                    new Rectangle(0, 0, Math.Max(2, c.Width), Math.Max(2, c.Height)),
+                    TitleA, TitleB, LinearGradientMode.Vertical))
+                    e.Graphics.FillRectangle(b, 0, 0, c.Width, c.Height);
+                using (Pen pen = new Pen(Sh2)) e.Graphics.DrawLine(pen, 0, c.Height - 1, c.Width, c.Height - 1);
+            };
             Label l = new Label();
-            l.Text = text; l.Font = FT; l.ForeColor = Color.White;
-            l.Size = new Size(w, 46);
+            l.Text = text; l.Font = FT; l.ForeColor = Nav;
+            l.Size = new Size(w, 42);
             l.TextAlign = center ? ContentAlignment.MiddleCenter : ContentAlignment.MiddleLeft;
             if (!center) l.Padding = new Padding(14, 0, 0, 0);
             l.BackColor = Color.Transparent;
+            l.UseCompatibleTextRendering = true;
             p.Controls.Add(l);
             parent.Controls.Add(p);
             return p;
@@ -61,19 +196,21 @@ namespace ProductCtrl
         public static Panel TabStrip(Control parent, string[] tabs, int w, int y)
         {
             Panel p = new Panel();
-            p.Location = new Point(0, y); p.Size = new Size(w, 28);
-            p.BackColor = Color.FromArgb(242, 242, 242);
+            p.Location = new Point(0, y); p.Size = new Size(w, 30);
+            p.BackColor = Face;
             int x = 6;
             for (int i = 0; i < tabs.Length; i++)
             {
                 Button b = new Button();
                 b.Text = tabs[i];
-                b.Font = FS;
+                b.Font = F;
                 b.FlatStyle = FlatStyle.Flat;
-                b.FlatAppearance.BorderColor = Color.FromArgb(180, 180, 180);
-                b.BackColor = i == 0 ? Color.White : Color.FromArgb(228, 228, 228);
+                b.FlatAppearance.BorderColor = Sh;
+                b.BackColor = i == 0 ? Face : Head;
+                b.ForeColor = i == 0 ? Nav : Sub;
                 b.Size = new Size(148, 24);
                 b.Location = new Point(x, 2);
+                b.UseVisualStyleBackColor = false;
                 p.Controls.Add(b);
                 x += 150;
             }
@@ -85,14 +222,19 @@ namespace ProductCtrl
         {
             Panel g = new Panel();
             g.Location = new Point(x, y); g.Size = new Size(w, h);
-            g.BackColor = PanelBg;
-            g.BorderStyle = BorderStyle.FixedSingle;
+            g.BackColor = Face;
+            g.Paint += delegate(object s, PaintEventArgs e)
+            {
+                Control c = (Control)s;
+                using (Pen pen = new Pen(Sh)) e.Graphics.DrawRectangle(pen, 0, 0, c.Width - 1, c.Height - 1);
+            };
             if (text != null && text.Length > 0)
             {
                 Label t = new Label();
-                t.Text = text; t.Font = FB; t.ForeColor = Color.FromArgb(20, 40, 70);
+                t.Text = text; t.Font = FB; t.ForeColor = Nav;
                 t.Location = new Point(8, 2); t.Size = new Size(w - 16, 18);
-                t.BackColor = Color.Transparent;
+                t.BackColor = Face;
+                t.UseCompatibleTextRendering = true;
                 g.Controls.Add(t);
             }
             return g;
@@ -104,7 +246,7 @@ namespace ProductCtrl
             Label l = new Label();
             l.Text = text;
             l.Location = new Point(x, y); l.Size = new Size(w, h);
-            l.Font = F; l.BackColor = Color.Transparent;
+            l.Font = F; l.BackColor = Color.Transparent; l.ForeColor = Text;
             l.TextAlign = ContentAlignment.MiddleLeft;
             l.UseCompatibleTextRendering = true;
             return l;
@@ -118,9 +260,10 @@ namespace ProductCtrl
             l.Name = "V_" + key;
             l.Text = suffix == null ? "" : suffix;
             l.Location = new Point(x, y); l.Size = new Size(w, h);
-            l.Font = F;
+            l.Font = FV;
             l.BackColor = FieldBg;
-            l.BorderStyle = BorderStyle.FixedSingle;
+            l.ForeColor = Text;
+            l.BorderStyle = BorderStyle.Fixed3D;   // LabVIEW 凹陷数值框
             l.TextAlign = ContentAlignment.MiddleRight;
             l.Padding = new Padding(0, 0, 4, 0);
             l.UseCompatibleTextRendering = true;
@@ -137,10 +280,13 @@ namespace ProductCtrl
             c.Location = new Point(x, y); c.Size = new Size(w, h);
             c.Font = FS;
             c.FlatStyle = FlatStyle.Flat;
-            c.FlatAppearance.BorderColor = Color.FromArgb(120, 120, 120);
+            c.FlatAppearance.BorderSize = 1;
+            c.FlatAppearance.BorderColor = Sh;
             c.BackColor = LedOff;
+            c.ForeColor = Text;
             c.TextAlign = ContentAlignment.MiddleLeft;
             c.UseCompatibleTextRendering = true;
+            c.UseVisualStyleBackColor = false;
             c.Enabled = true;
             c.TabStop = false;
             c.Tag = text;
@@ -153,7 +299,14 @@ namespace ProductCtrl
             Button b = new Button();
             b.Text = text;
             b.Location = new Point(x, y); b.Size = new Size(w, h);
-            b.Font = F; b.FlatStyle = FlatStyle.System;
+            b.Font = F;
+            b.FlatStyle = FlatStyle.Flat;
+            b.FlatAppearance.BorderSize = 1;
+            b.FlatAppearance.BorderColor = Sh;
+            b.BackColor = Color.FromArgb(233, 233, 233);
+            b.ForeColor = Text;
+            b.UseVisualStyleBackColor = false;
+            b.Cursor = Cursors.Hand;
             return b;
         }
 
@@ -161,6 +314,7 @@ namespace ProductCtrl
         {
             TextBox t = new TextBox();
             t.Location = new Point(x, y); t.Size = new Size(w, h); t.Font = FS;
+            t.BorderStyle = BorderStyle.Fixed3D;
             t.Multiline = true; t.ScrollBars = ScrollBars.Vertical;
             return t;
         }
@@ -168,7 +322,9 @@ namespace ProductCtrl
         public static ComboBox Combo(string[] items, int x, int y, int w, int h)
         {
             ComboBox c = new ComboBox();
-            c.Location = new Point(x, y); c.Size = new Size(w, h); c.Font = F;
+            c.Location = new Point(x, y); c.Size = new Size(w, h); c.Font = FS;
+            c.BackColor = Color.White;
+            c.ForeColor = Text;
             c.DropDownStyle = ComboBoxStyle.DropDownList;
             if (items != null && items.Length > 0)
             {
@@ -226,7 +382,11 @@ namespace ProductCtrl
             if (b != null)
             {
                 bool on;
-                if (VarBus.TryGetBool(k, out on)) b.BackColor = on ? LedOn : LedOff;
+                if (VarBus.TryGetBool(k, out on))
+                {
+                    b.BackColor = on ? LedOn : LedOff;
+                    b.ForeColor = on ? Color.White : Text;
+                }
             }
         }
 
@@ -285,18 +445,31 @@ namespace ProductCtrl
             c.Location = new Point((int)Math.Round(c.Left * fs), (int)Math.Round(c.Top * fs));
             c.Size = new Size(Math.Max(2, (int)Math.Round(c.Width * fs)), Math.Max(2, (int)Math.Round(c.Height * fs)));
             if (c.Font != null && c.Font.Size > 5f)
-                c.Font = new Font(c.Font.FontFamily, (float)(c.Font.Size * fs), c.Font.Style);
+                c.Font = new Font(c.Font.FontFamily, (float)(c.Font.Size * fs), c.Font.Style, c.Font.Unit);
+            FitTabItem(c);
             DataGridView dg = c as DataGridView;
             if (dg != null)
                 foreach (DataGridViewColumn col in dg.Columns) col.Width = Math.Max(24, (int)(col.Width * fs));
             foreach (Control ch in c.Controls) ScaleOne(ch, fs);
         }
+
+        // 缩放后选项卡变窄：页签固定宽度不跟着缩就会溢出成滚动箭头，这里按新宽度收一档
+        private static void FitTabItem(Control c)
+        {
+            TabControl tc = c as TabControl;
+            if (tc == null || tc.TabPages.Count == 0) return;
+            int fitW = tc.Width / tc.TabPages.Count - 4;
+            if (fitW >= 40 && fitW < tc.ItemSize.Width)
+                tc.ItemSize = new Size(fitW, tc.ItemSize.Height);
+        }
+
         private static void FitOne(Control c, double sx, double sy, double fs)
         {
             c.Location = new Point((int)(c.Left * sx), (int)(c.Top * sy));
             c.Size = new Size((int)(c.Width * sx), (int)(c.Height * sy));
             if (c.Font != null)
-                c.Font = new Font(c.Font.FontFamily, (float)(c.Font.Size * fs), c.Font.Style);
+                c.Font = new Font(c.Font.FontFamily, (float)(c.Font.Size * fs), c.Font.Style, c.Font.Unit);
+            FitTabItem(c);
             DataGridView dg = c as DataGridView;
             if (dg != null)
                 foreach (DataGridViewColumn col in dg.Columns) col.Width = (int)(col.Width * sx);

@@ -27,9 +27,9 @@ namespace ProductCtrl
         // 各参数满量程：纵轴为百分比(0~110)，曲线按满量程折算后绘制
         private static readonly double[] FullScale = { 110, 110, 500, 500, 400, 120, 400, 300, 100, 100 };
 
-        private static readonly Color PageBg = Color.FromArgb(241, 244, 249);
-        private static readonly Color ItemBg = Color.FromArgb(255, 255, 255);
-        private static readonly Color ItemText = Color.FromArgb(31, 41, 55);
+        private static readonly Color PageBg = Ui.Face;
+        private static readonly Color ItemBg = Ui.Face;
+        private static readonly Color ItemText = Ui.Text;
 
         public static int StartTab = 1;
 
@@ -49,32 +49,29 @@ namespace ProductCtrl
         public CurveFaithfulPanel()
         {
             this.BackColor = PageBg;
-            // 面板基准尺寸 = 原前面板参考图 1930x1395（TabPage 内容区 0,242 起，高 1108）
-            this.Size = new Size(1930, 1395);
+            // 面板基准尺寸：去掉原图上方 242px 空白带（那里只有一个无用的白色字符串框）
+            this.Size = new Size(1930, 1020);
             Fp.ClearRegistries();
             Build();
         }
 
         private void Build()
         {
-            // 原面板顶部中间的白色字符串框（参考图 1229,8 174x55）
-            Panel white = new Panel();
-            white.Location = new Point(1229, 8);
-            white.Size = new Size(174, 55);
-            white.BackColor = Color.White;
-            white.BorderStyle = BorderStyle.FixedSingle;
-            this.Controls.Add(white);
+            // 顶部标题条（经典灰渐变 + 深蓝字）
+            Ui.HeadBar(this, "产品控制器总线重要参数", "10 路参数", 0, 0, 1930);
 
-            // 左上「编辑曲线参数」按钮（参考图 76,26 18x18）
+            // 左上「编辑曲线参数」按钮
             Button edit = new Button();
             edit.Text = "✎";
-            edit.Font = new Font("微软雅黑", 9f);
-            edit.Location = new Point(76, 26);
-            edit.Size = new Size(18, 18);
+            edit.Font = Ui.FS;
+            edit.Location = new Point(8, 30);
+            edit.Size = new Size(22, 22);
             edit.FlatStyle = FlatStyle.Flat;
-            edit.FlatAppearance.BorderColor = Color.FromArgb(120, 120, 120);
-            edit.BackColor = Color.White;
+            edit.FlatAppearance.BorderColor = Ui.Sh;
+            edit.BackColor = Color.FromArgb(233, 233, 233);
+            edit.ForeColor = Ui.Text;
             edit.TabStop = false;
+            edit.UseVisualStyleBackColor = false;
             ToolTip tipEdit = new ToolTip();
             tipEdit.SetToolTip(edit, "编辑曲线参数");
             this.Controls.Add(edit);
@@ -87,13 +84,15 @@ namespace ProductCtrl
             {
                 Button b = new Button();
                 b.Text = glyph[i];
-                b.Font = new Font("微软雅黑", 9f);
-                b.Location = new Point(51 + i * 25, 139);
-                b.Size = new Size(20, 20);
+                b.Font = Ui.FS;
+                b.Location = new Point(36 + i * 26, 30);
+                b.Size = new Size(22, 22);
                 b.FlatStyle = FlatStyle.Flat;
-                b.FlatAppearance.BorderColor = Color.FromArgb(178, 188, 202);
-                b.BackColor = Color.White;
+                b.FlatAppearance.BorderColor = Ui.Sh;
+                b.BackColor = Color.FromArgb(233, 233, 233);
+                b.ForeColor = Ui.Text;
                 b.TabStop = false;
+                b.UseVisualStyleBackColor = false;
                 b.Tag = tips[i];
                 tip.SetToolTip(b, tips[i]);
                 if (tips[i] == "返回上一级")
@@ -105,15 +104,14 @@ namespace ProductCtrl
                 this.Controls.Add(b);
             }
 
-            // 页面内容区：参考图导出时选项卡标签条在面板之外，故直接用页面容器，
-            // 内容起点固定为 242（与原 TabPage 的 0,242 一致）
+            // 页面内容区（页签在右上，内容从 y=58 开始）
             Panel pageHost = new Panel();
-            pageHost.Location = new Point(0, 242);
-            pageHost.Size = new Size(1930, 1108);
-            pageHost.BackColor = Color.White;
+            pageHost.Location = new Point(0, 58);
+            pageHost.Size = new Size(1930, 962);
+            pageHost.BackColor = PageBg;
             this.Controls.Add(pageHost);
 
-            // 原理图界面（原另一个选项卡页，参考图未导出）
+            // 原理图界面（原另一个选项卡页）
             schematicPage = new Panel();
             schematicPage.Dock = DockStyle.Fill;
             schematicPage.BackColor = PageBg;
@@ -122,29 +120,17 @@ namespace ProductCtrl
 
             Panel p1 = new Panel();
             p1.Dock = DockStyle.Fill;
-            p1.BackColor = Color.White;
+            p1.BackColor = PageBg;
             pageHost.Controls.Add(p1);
 
-            // 两个小页签（原标签条不在参考图内，缩小放到紫色底带上以便切换）
-            tab0 = PageTab(Spec.CurveTabs[0], 25);
-            tab1 = PageTab(Spec.CurveTabs[1], 129);
-
-            // 标题（参考图 761..1109 / 209..238）
-            Label title = new Label();
-            title.Text = "产品控制器总线重要参数";
-            title.Font = new Font("微软雅黑", 16f, FontStyle.Bold);
-            title.ForeColor = Color.FromArgb(31, 41, 55);
-            title.BackColor = PageBg;
-            title.Location = new Point(735, 200);
-            title.Size = new Size(400, 42);
-            title.TextAlign = ContentAlignment.MiddleCenter;
-            title.UseCompatibleTextRendering = true;
-            this.Controls.Add(title);
+            // 两个页签（经典灰页签）
+            tab0 = PageTab(Spec.CurveTabs[0], 1600);
+            tab1 = PageTab(Spec.CurveTabs[1], 1704);
 
             canvas = new ChartCanvas();
             canvas.Owner = this;
             canvas.Location = new Point(13, 7);
-            canvas.Size = new Size(1537, 921);
+            canvas.Size = new Size(1537, 820);
             p1.Controls.Add(canvas);
 
             BuildLegend(p1);
@@ -162,12 +148,14 @@ namespace ProductCtrl
         {
             Button b = new Button();
             b.Text = text;
-            b.Font = new Font("微软雅黑", 9f);
-            b.Location = new Point(x, 216);
-            b.Size = new Size(100, 20);
+            b.Font = Ui.FS;
+            b.Location = new Point(x, 30);
+            b.Size = new Size(100, 22);
             b.FlatStyle = FlatStyle.Flat;
-            b.FlatAppearance.BorderColor = Color.FromArgb(90, 90, 150);
-            b.BackColor = Color.FromArgb(178, 220, 245);
+            b.FlatAppearance.BorderColor = Ui.Sh;
+            b.BackColor = Ui.Head;
+            b.ForeColor = Ui.Sub;
+            b.UseVisualStyleBackColor = false;
             b.TabStop = false;
             b.Click += delegate
             {
@@ -183,18 +171,21 @@ namespace ProductCtrl
             schematicPage.Visible = (idx == 0);
             foreach (Control c in schematicPage.Parent.Controls)
                 if (c != schematicPage) c.Visible = (idx != 0);
-            tab0.BackColor = idx == 0 ? Color.FromArgb(226, 244, 255) : Color.FromArgb(178, 220, 245);
-            tab1.BackColor = idx == 1 ? Color.FromArgb(226, 244, 255) : Color.FromArgb(178, 220, 245);
+            tab0.BackColor = idx == 0 ? Ui.Face : Ui.Head;
+            tab0.ForeColor = idx == 0 ? Ui.Nav : Ui.Sub;
+            tab1.BackColor = idx == 1 ? Ui.Face : Ui.Head;
+            tab1.ForeColor = idx == 1 ? Ui.Nav : Ui.Sub;
         }
 
         // ---------------- 曲线图例（10 个分组框：复选框 + 名称 + 色块 + 数值） ----------------
         private void BuildLegend(Control host)
         {
-            host.Controls.Add(Ui.Label("曲线图例", 1560, 4, 200, 20));
+            Panel head = Ui.HeadBar(host, "曲线图例", "10 路", 1560, 4, 334);
+            head.Controls[1].Visible = false;
             for (int i = 0; i < 10; i++)
             {
                 int c = i % 2, r = i / 2;
-                // 参考图：卡片 154x64，列距 164，行距 70（首张 1572,283）
+                // 卡片 154x64，列距 164，行距 70（首张 1572,41）
                 host.Controls.Add(MakeLegendItem(i, 1572 + c * 164, 41 + r * 70));
             }
         }
@@ -204,7 +195,7 @@ namespace ProductCtrl
             Panel outer = new Panel();
             outer.Location = new Point(x, y);
             outer.Size = new Size(154, 64);
-            outer.BackColor = Color.FromArgb(153, 153, 204);   // 露出的 4px 为分组框边框
+            outer.BackColor = Ui.Sh;   // 露出的 4px 为分组框边框
             outer.Tag = i;
 
             Panel inner = new Panel();
@@ -220,6 +211,7 @@ namespace ProductCtrl
             ck.Size = new Size(14, 14);
             ck.Tag = i;
             ck.Checked = true;
+            ck.BackColor = Color.Transparent;
             ck.CheckedChanged += delegate(object s, EventArgs e)
             {
                 CheckBox c = (CheckBox)s;
@@ -232,7 +224,7 @@ namespace ProductCtrl
 
             Label name = new Label();
             name.Text = SeriesNames[i];
-            name.Font = new Font("微软雅黑", 9.5f);
+            name.Font = Ui.FS;
             name.ForeColor = ItemText;
             name.BackColor = Color.Transparent;
             name.Location = new Point(17, 0);
@@ -254,10 +246,11 @@ namespace ProductCtrl
             v.Location = new Point(23, 27);
             v.Size = new Size(80, 24);
             v.BackColor = Color.White;
-            v.BorderStyle = BorderStyle.FixedSingle;
+            v.ForeColor = Ui.Text;
+            v.BorderStyle = BorderStyle.Fixed3D;
             v.TextAlign = ContentAlignment.MiddleLeft;
             v.Padding = new Padding(3, 0, 0, 0);
-            v.Font = new Font("微软雅黑", 10f);
+            v.Font = Ui.F;
             v.UseCompatibleTextRendering = true;
             inner.Controls.Add(v);
             legendVals[i] = v;
@@ -269,15 +262,18 @@ namespace ProductCtrl
         // ---------------- 总线状态字日志 ----------------
         private void BuildLog(Control host)
         {
-            host.Controls.Add(Ui.Label("总线状态字日志", 1562, 384, 200, 20));
+            Panel head = Ui.HeadBar(host, "总线状态字日志", "", 1562, 404, 343);
+            head.Controls[1].Visible = false;
             logBox = new TextBox();
-            logBox.Location = new Point(1562, 422);
-            logBox.Size = new Size(343, 550);
+            logBox.Location = new Point(1562, 428);
+            logBox.Size = new Size(343, 420);
             logBox.Multiline = true;
             logBox.ScrollBars = ScrollBars.Vertical;
             logBox.ReadOnly = true;
             logBox.BackColor = Color.White;
-            logBox.Font = new Font("微软雅黑", 9f);
+            logBox.ForeColor = Ui.Text;
+            logBox.BorderStyle = BorderStyle.Fixed3D;
+            logBox.Font = Ui.FS;
             host.Controls.Add(logBox);
         }
 
@@ -285,22 +281,23 @@ namespace ProductCtrl
         private void BuildBottom(Control host)
         {
             ledTest = new Button();
-            ledTest.Location = new Point(29, 951);
+            ledTest.Location = new Point(29, 860);
             ledTest.Size = new Size(15, 15);
             ledTest.Text = "";
             ledTest.FlatStyle = FlatStyle.Flat;
-            ledTest.FlatAppearance.BorderColor = Color.FromArgb(90, 90, 90);
+            ledTest.FlatAppearance.BorderColor = Ui.Sh;
             ledTest.BackColor = Ui.FpLedOff;
+            ledTest.UseVisualStyleBackColor = false;
             ledTest.TabStop = false;
             host.Controls.Add(ledTest);
-            host.Controls.Add(Ui.Label("试验状态", 50, 950, 90, 18));
+            host.Controls.Add(Ui.Label("试验状态", 50, 858, 90, 18));
 
-            host.Controls.Add(Ui.Label("图中曲线", 184, 954, 70, 18));
-            lblCurveVal = ValueBox(host, 258, 939, 278, 36);
-            host.Controls.Add(Ui.Label("最大值", 593, 954, 53, 18));
-            lblMaxVal = ValueBox(host, 650, 939, 278, 36);
-            host.Controls.Add(Ui.Label("在时刻", 1019, 954, 52, 18));
-            lblTimeVal = ValueBox(host, 1076, 939, 278, 36);
+            host.Controls.Add(Ui.Label("图中曲线", 184, 862, 70, 18));
+            lblCurveVal = ValueBox(host, 258, 848, 278, 34);
+            host.Controls.Add(Ui.Label("最大值", 593, 862, 53, 18));
+            lblMaxVal = ValueBox(host, 650, 848, 278, 34);
+            host.Controls.Add(Ui.Label("在时刻", 1019, 862, 52, 18));
+            lblTimeVal = ValueBox(host, 1076, 848, 278, 34);
         }
 
         private static Label ValueBox(Control host, int x, int y, int w, int h)
@@ -308,11 +305,12 @@ namespace ProductCtrl
             Label l = new Label();
             l.Location = new Point(x, y);
             l.Size = new Size(w, h);
-            l.BackColor = Color.FromArgb(204, 204, 204);
-            l.BorderStyle = BorderStyle.FixedSingle;
+            l.BackColor = Color.White;
+            l.ForeColor = Ui.Text;
+            l.BorderStyle = BorderStyle.Fixed3D;
             l.TextAlign = ContentAlignment.MiddleLeft;
             l.Padding = new Padding(4, 0, 0, 0);
-            l.Font = new Font("微软雅黑", 10f);
+            l.Font = Ui.F;
             l.UseCompatibleTextRendering = true;
             host.Controls.Add(l);
             return l;
@@ -345,7 +343,7 @@ namespace ProductCtrl
             {
                 if (legendOuter[k] == null) continue;
                 bool on = (k == i);
-                legendOuter[k].BackColor = on ? Color.FromArgb(40, 60, 140) : PageBg;
+                legendOuter[k].BackColor = on ? Ui.Nav : Ui.Sh;
                 legendInner[k].BackColor = on ? Color.FromArgb(255, 255, 214) : ItemBg;
             }
             UpdateBottom();
@@ -408,7 +406,7 @@ namespace ProductCtrl
             public ChartCanvas()
             {
                 // 参考图：控件底为浅灰 221，绘图区（黑底）在控件内 (81,13)-(1507,870)
-                this.BackColor = Color.FromArgb(241, 244, 249);
+                this.BackColor = PageBg;
                 for (int i = 0; i < 10; i++) { series.Add(new List<double>()); vis[i] = true; }
                 this.SetStyle(ControlStyles.AllPaintingInWmPaint |
                               ControlStyles.OptimizedDoubleBuffer |
@@ -488,7 +486,7 @@ namespace ProductCtrl
                 // 参考图：绘图区 94,262 - 1520,1119（控件 13,249 起，故内缩 81/30/13/51）
                 int left = LeftOf(W), right = RightOf(W);
                 int top = TopOf(H), bottom = BottomOf(H);
-                using (Brush page = new SolidBrush(Color.FromArgb(241, 244, 249)))
+                using (Brush page = new SolidBrush(PageBg))
                     g.FillRectangle(page, this.ClientRectangle);
                 if (right <= left || bottom <= top) return;
                 using (Brush bk = new SolidBrush(Color.Black))
@@ -511,7 +509,7 @@ namespace ProductCtrl
                 using (Pen ax = new Pen(Color.FromArgb(170, 170, 170)))
                     g.DrawRectangle(ax, left, top, right - left, bottom - top);
 
-                using (Font f = new Font("微软雅黑", 8.5f))
+                using (Font f = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel))
                 using (Brush br = new SolidBrush(Color.Black))
                 {
                     // 纵轴 0.0 ~ 110.0，每 5 一格，刻度在纵轴左侧
@@ -579,9 +577,9 @@ namespace ProductCtrl
         // ============================================================
         private class SchematicCanvas : Panel
         {
-            private static readonly Color Line = Color.FromArgb(56, 84, 150);
-            private static readonly Color BoxFill = Color.FromArgb(246, 246, 252);
-            private static readonly Color Ink = Color.FromArgb(18, 24, 72);
+            private static readonly Color Line = Ui.Nav;
+            private static readonly Color BoxFill = Color.FromArgb(236, 236, 236);
+            private static readonly Color Ink = Ui.Text;
 
             public SchematicCanvas()
             {
@@ -599,7 +597,7 @@ namespace ProductCtrl
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 g.Clear(PageBg);
 
-                using (Font ft = new Font("微软雅黑", 17f, FontStyle.Bold))
+                using (Font ft = new Font("Microsoft YaHei", 18f, FontStyle.Bold, GraphicsUnit.Pixel))
                 using (Brush br = new SolidBrush(Ink))
                 {
                     string t = "产品测控系统原理框图";
@@ -641,7 +639,7 @@ namespace ProductCtrl
                 LegendRow(g, lx, ly + 102, Color.FromArgb(240, 120, 0), "电源与执行机构");
                 LegendRow(g, lx, ly + 136, Color.FromArgb(120, 120, 120), "以太网 / 数据存储");
 
-                using (Font fn = new Font("微软雅黑", 10f))
+                using (Font fn = new Font("Microsoft YaHei", 12f, FontStyle.Regular, GraphicsUnit.Pixel))
                 using (Brush br = new SolidBrush(Color.FromArgb(40, 40, 90)))
                 {
                     g.DrawString("说明：飞机总线经接口适配箱进入 PXI 机箱的 429/422/IO 板卡，" +
@@ -655,7 +653,7 @@ namespace ProductCtrl
             {
                 using (Pen p = new Pen(c, 3f))
                     g.DrawLine(p, x, y + 8, x + 44, y + 8);
-                using (Font f = new Font("微软雅黑", 10.5f))
+                using (Font f = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel))
                 using (Brush b = new SolidBrush(Color.FromArgb(30, 30, 70)))
                     g.DrawString(text, f, b, x + 54, y);
             }
@@ -670,13 +668,13 @@ namespace ProductCtrl
                     using (Pen pen = new Pen(Line, 2f))
                         g.DrawPath(pen, path);
                 }
-                using (Font ft = new Font("微软雅黑", 11f, FontStyle.Bold))
+                using (Font ft = new Font("Microsoft YaHei", 12f, FontStyle.Bold, GraphicsUnit.Pixel))
                 using (Brush tb = new SolidBrush(Ink))
                 {
                     SizeF sz = g.MeasureString(title, ft);
                     g.DrawString(title, ft, tb, x + (w - sz.Width) / 2f, y + 8);
                 }
-                using (Font f = new Font("微软雅黑", 9.5f))
+                using (Font f = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel))
                 using (Brush b = new SolidBrush(Color.FromArgb(40, 40, 80)))
                 {
                     for (int i = 0; i < lines.Length; i++)
@@ -696,7 +694,7 @@ namespace ProductCtrl
                     if (both) ArrowHead(g, p, x2, y2, x1, y1);
                 }
                 if (label == null || label.Length == 0) return;
-                using (Font f = new Font("微软雅黑", 9.5f))
+                using (Font f = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel))
                 {
                     SizeF sz = g.MeasureString(label, f);
                     float lx = (x1 + x2) / 2f - sz.Width / 2f;

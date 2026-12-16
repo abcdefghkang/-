@@ -35,8 +35,8 @@ namespace ProductCtrl
             StartPosition = FormStartPosition.CenterParent;
             ClientSize = new Size(900, 860);
             MinimumSize = new Size(820, 760);
-            BackColor = Color.FromArgb(245, 246, 248);
-            Font = new Font("微软雅黑", 10.5F);
+            BackColor = Ui.Face;
+            Font = Ui.F;
 
             defs = CommHub.DefaultValues();
             Dictionary<string, string> cur = CommHub.CurrentValues();
@@ -73,12 +73,12 @@ namespace ProductCtrl
             root.SetColumnSpan(root.GetControlFromPosition(0, 2), 2);
 
             lblPath.Text = "配置文件：" + CommHub.OverridePath();
-            lblPath.ForeColor = Color.DimGray;
+            lblPath.ForeColor = Ui.Sub;
             lblPath.Dock = DockStyle.Fill;
             lblPath.TextAlign = ContentAlignment.MiddleLeft;
 
             lblState.Text = "默认值：TestData.mdb + System Config.ini　　校验位 0无/1奇/2偶/3标志/4空格　　停止位 1或2";
-            lblState.ForeColor = Color.FromArgb(90, 90, 90);
+            lblState.ForeColor = Ui.Sub;
             lblState.Dock = DockStyle.Fill;
             lblState.TextAlign = ContentAlignment.MiddleLeft;
 
@@ -86,14 +86,23 @@ namespace ProductCtrl
             btns.Dock = DockStyle.Fill;
             btns.FlowDirection = FlowDirection.RightToLeft;
             Button bClose = new Button(); bClose.Text = "关闭"; bClose.Width = 100; bClose.Height = 34;
-            bClose.Font = new Font("微软雅黑", 10.5F);
+            bClose.Font = Ui.F;
             bClose.Click += delegate { Close(); };
             Button bReset = new Button(); bReset.Text = "恢复默认"; bReset.Width = 116; bReset.Height = 34;
-            bReset.Font = new Font("微软雅黑", 10.5F);
+            bReset.Font = Ui.F;
             bReset.Click += delegate { ResetAll(); };
             Button bApply = new Button(); bApply.Text = "应用并重开通道"; bApply.Width = 156; bApply.Height = 34;
-            bApply.Font = new Font("微软雅黑", 10.5F, FontStyle.Bold);
+            bApply.Font = Ui.FB;
             bApply.Click += delegate { ApplyAll(); };
+            Button[] all = { bClose, bReset, bApply };
+            for (int i = 0; i < all.Length; i++)
+            {
+                all[i].FlatStyle = FlatStyle.Flat;
+                all[i].FlatAppearance.BorderColor = Ui.Sh;
+                all[i].BackColor = Color.FromArgb(233, 233, 233);
+                all[i].ForeColor = Ui.Text;
+                all[i].UseVisualStyleBackColor = false;
+            }
             btns.Controls.Add(bClose);
             btns.Controls.Add(bReset);
             btns.Controls.Add(bApply);
@@ -121,7 +130,9 @@ namespace ProductCtrl
             g.Dock = DockStyle.Fill;
             g.Margin = new Padding(4);
             g.Padding = new Padding(8, 4, 8, 6);
-            g.ForeColor = Color.FromArgb(40, 60, 90);
+            g.BackColor = Ui.Face;
+            g.ForeColor = Ui.Nav;
+            g.Font = Ui.F;
 
             // 每行一个定宽 Panel（名称 / 输入框 / 默认值），逐行流式排列，宽度不随窗口抖动
             FlowLayoutPanel f = new FlowLayoutPanel();
@@ -146,10 +157,14 @@ namespace ProductCtrl
                 l.Text = label;
                 l.SetBounds(0, 5, 158, 22);
                 l.TextAlign = ContentAlignment.MiddleLeft;
+                l.ForeColor = Ui.Text;
 
                 TextBox tb = new TextBox();
                 tb.SetBounds(160, 4, 100, 24);
-                tb.Font = new Font("微软雅黑", 10F);
+                tb.Font = Ui.FS;
+                tb.BorderStyle = BorderStyle.Fixed3D;
+                tb.BackColor = Color.White;
+                tb.ForeColor = Ui.Text;
                 string v;
                 tb.Text = cur.TryGetValue(key, out v) ? v : "";
                 boxes[key] = tb;
@@ -157,7 +172,7 @@ namespace ProductCtrl
                 string dv;
                 Label d = new Label();
                 d.Text = "默认 " + (defs.TryGetValue(key, out dv) ? dv : "-");
-                d.ForeColor = Color.Gray;
+                d.ForeColor = Ui.Sub;
                 d.SetBounds(264, 5, 134, 22);
                 d.TextAlign = ContentAlignment.MiddleLeft;
 

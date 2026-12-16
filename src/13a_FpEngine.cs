@@ -56,11 +56,11 @@ namespace ProductCtrl
 
         public static void Title(Control c, string text, float size, int y, Color color)
         {
-            if (size > 16f) size = 16f;   // 原版面 20pt 起的大标题收敛到 16pt，避免笨重
+            if (size > 18f) size = 18f;   // 原版面 20pt 起的大标题收敛到 18px，避免笨重
             c.Paint += delegate(object s, PaintEventArgs e)
             {
                 Control ctl = (Control)s;
-                using (Font f = new Font("宋体", size, FontStyle.Bold))
+                using (Font f = new Font("Microsoft YaHei", size, FontStyle.Bold, GraphicsUnit.Pixel))
                 using (Brush br = new SolidBrush(color))
                 {
                     SizeF sz = e.Graphics.MeasureString(text, f);
@@ -69,27 +69,37 @@ namespace ProductCtrl
             };
         }
 
-        // 原选项卡：浅蓝底 + 深蓝字 + 等宽标签
+        // 选项卡：LabVIEW 经典灰页签（选中页与面板同色、深蓝字）
         public static void StyleTabs(TabControl tabs, int itemW, int itemH)
         {
             tabs.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tabs.Multiline = false;
             tabs.ItemSize = new Size(itemW, itemH);
             tabs.SizeMode = TabSizeMode.Fixed;
+            tabs.Padding = new Point(0, 0);
             tabs.DrawItem += delegate(object s, DrawItemEventArgs e)
             {
                 TabControl tc = (TabControl)s;
                 if (e.Index < 0 || e.Index >= tc.TabPages.Count) return;
                 bool sel = (tc.SelectedIndex == e.Index);
                 Rectangle r = e.Bounds;
-                using (SolidBrush b = new SolidBrush(sel ? Color.FromArgb(226, 244, 255) : Color.FromArgb(178, 220, 245)))
+                using (SolidBrush b = new SolidBrush(sel ? Ui.Face : Ui.Head))
                     e.Graphics.FillRectangle(b, r);
-                e.Graphics.DrawRectangle(Pens.White, r.Left, r.Top, r.Width, r.Height - 1);
+                using (Pen p = new Pen(sel ? Ui.Sh : Ui.Sh2))
+                    e.Graphics.DrawRectangle(p, r.Left, r.Top, r.Width - 1, r.Height - 1);
+                if (sel)
+                    using (Pen p = new Pen(Ui.Hi))
+                        e.Graphics.DrawLine(p, r.Left + 1, r.Top + 1, r.Right - 2, r.Top + 1);
                 string t = tc.TabPages[e.Index].Text;
-                using (Font f = new Font("宋体", 9f))
-                using (SolidBrush tb = new SolidBrush(Color.FromArgb(10, 40, 110)))
+                using (Font f = new Font("Microsoft YaHei", 12f, sel ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel))
+                using (SolidBrush tb = new SolidBrush(sel ? Ui.Nav : Ui.Sub))
+                using (StringFormat sf = new StringFormat())
                 {
-                    SizeF sz = e.Graphics.MeasureString(t, f);
-                    e.Graphics.DrawString(t, f, tb, r.Left + (r.Width - sz.Width) / 2f, r.Top + (r.Height - sz.Height) / 2f);
+                    sf.Alignment = StringAlignment.Center;
+                    sf.LineAlignment = StringAlignment.Center;
+                    sf.Trimming = StringTrimming.EllipsisCharacter;
+                    sf.FormatFlags = StringFormatFlags.NoWrap;
+                    e.Graphics.DrawString(t, f, tb, r, sf);
                 }
             };
         }
@@ -182,7 +192,8 @@ namespace ProductCtrl
             Label v = new Label();
             v.Font = Ui.FV;
             v.BackColor = Ui.FpField;
-            v.BorderStyle = BorderStyle.FixedSingle;
+            v.ForeColor = Ui.Text;
+            v.BorderStyle = BorderStyle.Fixed3D;
             v.TextAlign = isStr ? ContentAlignment.MiddleLeft : ContentAlignment.MiddleRight;
             v.Padding = isStr ? new Padding(4, 0, 0, 0) : new Padding(0, 0, 4, 0);
             v.UseCompatibleTextRendering = true;
@@ -194,6 +205,7 @@ namespace ProductCtrl
                 Label cap = new Label();
                 cap.Text = it.Label;
                 cap.Font = Ui.F;
+                cap.ForeColor = Ui.Text;
                 cap.UseCompatibleTextRendering = true;
                 cap.TextAlign = ContentAlignment.MiddleLeft;
                 if (capTop)
@@ -264,37 +276,33 @@ namespace ProductCtrl
             Place(b, it);
             b.Text = "";
             b.FlatStyle = FlatStyle.Flat;
-            b.FlatAppearance.BorderColor = Color.FromArgb(178, 188, 202);
+            b.FlatAppearance.BorderSize = 1;
+            b.FlatAppearance.BorderColor = Ui.Sh;
             b.BackColor = Ui.FpLedOff;
+            b.UseVisualStyleBackColor = false;
             b.TabStop = false;
             b.Tag = it.Label;
             if (!Ui.LedKeys.Contains(it.Label)) Ui.LedKeys.Add(it.Label);
-            if (it.W < 90 && it.H < 30 && it.Label != null && it.Label.Length > 0)
+            // 文字直接写在按钮上（不再叠加透明 Label，否则透明底色会露出父窗口的灰，出现半块灰）
+            if (it.Label != null && it.Label.Length > 0)
             {
-                // 小尺寸命令按钮（发送<RIU4B>/<RIU4C>）：文字直接写在按钮上，避免出现空白绿块；
-                // 按钮只有 60px 宽，去掉尖括号通道标记只留「发送」，否则会被裁掉
                 string t = it.Label;
-                int lt = t.IndexOf('<');
-                b.Text = lt > 0 ? t.Substring(0, lt) : t;
-                b.Font = new Font("宋体", 7f);
+                // 小尺寸命令按钮（发送<RIU4B>/<RIU4C>）：按钮只有 60px 宽，去掉尖括号通道标记只留「发送」
+                if (it.W < 90 && it.H < 30)
+                {
+                    int lt = t.IndexOf('<');
+                    if (lt > 0) t = t.Substring(0, lt);
+                }
+                b.Text = t;
+                b.Font = Ui.FS;
+                b.ForeColor = Ui.Text;
                 b.TextAlign = ContentAlignment.MiddleCenter;
-            }
-            else if (it.W >= 90 || it.H >= 30)
-            {
-                Label cap = new Label();
-                cap.Text = it.Label;
-                cap.Location = new Point(0, it.H - 19);
-                cap.Size = new Size(it.W, 19);
-                cap.TextAlign = ContentAlignment.MiddleCenter;
-                cap.Font = Ui.FS;
-                cap.BackColor = Color.Transparent;
-                cap.UseCompatibleTextRendering = true;
-                b.Controls.Add(cap);
+                b.Padding = new Padding(2, 0, 2, 0);
             }
             return b;
         }
 
-        // ---- 簇框（原 LabVIEW：标题在框外上方，边框在内）----
+        // ---- 簇框（原 LabVIEW：灰底 + 标题在框外上方 + 蚀刻边框）----
         private static Control Frame(FpItem it)
         {
             Panel g = new Panel();
@@ -307,11 +315,11 @@ namespace ProductCtrl
                 top = it.H < 56 ? 12 : 17;
                 Label t = new Label();
                 t.Text = it.Label;
-                t.Font = top < 17 ? new Font("宋体", 8f) : Ui.F;
+                t.Font = top < 17 ? Ui.FS : Ui.F;
+                t.ForeColor = Ui.Nav;
                 t.Location = new Point(4, 0);
                 t.Size = new Size(it.W - 8, top);
                 t.BackColor = Bg;
-                t.ForeColor = Color.Black;
                 t.TextAlign = ContentAlignment.MiddleLeft;
                 t.UseCompatibleTextRendering = true;
                 g.Controls.Add(t);
@@ -319,12 +327,12 @@ namespace ProductCtrl
             Panel inner = new Panel();
             inner.Location = new Point(0, top);
             inner.Size = new Size(it.W, it.H - top);
-            inner.BackColor = Color.White;
-            // 扁平浅边框：不再用 FixedSingle（黑边），改为自绘 1px 浅灰
+            inner.BackColor = Ui.Face;
+            // LabVIEW 簇内框：蚀刻凸起（上左高光 / 下右阴影）
             inner.Paint += delegate(object s, PaintEventArgs e)
             {
-                using (Pen pen = new Pen(Color.FromArgb(203, 212, 224)))
-                    e.Graphics.DrawRectangle(pen, 0, 0, inner.Width - 1, inner.Height - 1);
+                Control ip = (Control)s;
+                Ui.Etch(e.Graphics, ip.Width, ip.Height);
             };
             g.Controls.Add(inner);
             if (it.Label != null && it.Label.Length > 0 && !XPanels.ContainsKey(it.Label))
@@ -341,6 +349,7 @@ namespace ProductCtrl
             Label t = new Label();
             t.Text = it.Label;
             t.Font = Ui.F;
+            t.ForeColor = Ui.Text;
             t.Location = new Point(0, 0);
             t.Size = new Size(120, 19);
             t.UseCompatibleTextRendering = true;
@@ -351,6 +360,8 @@ namespace ProductCtrl
                 RadioButton r = new RadioButton();
                 r.Text = opts[i];
                 r.Font = Ui.FS;
+                r.ForeColor = Ui.Text;
+                r.BackColor = Color.Transparent;
                 r.Location = new Point(124 + i * 62, 0);
                 r.Size = new Size(60, 20);
                 if (i == 0) r.Checked = true;
@@ -367,6 +378,7 @@ namespace ProductCtrl
             Label t = new Label();
             t.Text = it.Label;
             t.Font = Ui.F;
+            t.ForeColor = Ui.Text;
             t.Location = new Point(0, 0);
             t.Size = new Size(it.W, 19);
             t.UseCompatibleTextRendering = true;
@@ -374,7 +386,9 @@ namespace ProductCtrl
             ComboBox cb = new ComboBox();
             cb.Location = new Point(0, 19);
             cb.Size = new Size(it.W, it.H - 19);
-            cb.Font = Ui.F;
+            cb.Font = Ui.FS;
+            cb.BackColor = Color.White;
+            cb.ForeColor = Ui.Text;
             cb.DropDownStyle = ComboBoxStyle.DropDownList;
             cb.Items.Add("正常加载模式");
             cb.Items.Add("OFP加载模式");
@@ -397,6 +411,7 @@ namespace ProductCtrl
                 Label cap = new Label();
                 cap.Text = it.Label;
                 cap.Font = Ui.F;
+                cap.ForeColor = Ui.Text;
                 cap.Location = new Point(0, 0);
                 cap.Size = new Size(it.W, top);
                 cap.UseCompatibleTextRendering = true;
@@ -408,11 +423,20 @@ namespace ProductCtrl
             t.Multiline = true;
             t.ScrollBars = ScrollBars.Vertical;
             t.ReadOnly = true;
-            t.Font = Ui.F;
+            t.Font = Ui.FS;
+            t.BorderStyle = BorderStyle.Fixed3D;
             t.BackColor = Color.White;
+            t.ForeColor = Ui.Text;
             t.Name = it.Label;
             box.Controls.Add(t);
             return box;
+        }
+
+        // 原 VI 内部 xControl 的标题：其中「APSC运行命令字(1B)/(4C)」与旁边单选簇的
+        // 标题重复，画出会压字，这里不再显示
+        private static bool SkipTitle(string label)
+        {
+            return label != null && label.StartsWith("APSC运行命令字(");
         }
 
         private static Control XCtl(FpItem it)
@@ -421,11 +445,12 @@ namespace ProductCtrl
             Place(p, it);
             p.BackColor = Bg;
             p.BorderStyle = BorderStyle.None;
-            if (it.Label != null && it.Label.Length > 0)
+            if (it.Label != null && it.Label.Length > 0 && !SkipTitle(it.Label))
             {
                 Label t = new Label();
                 t.Text = it.Label;
                 t.Font = Ui.F;
+                t.ForeColor = Ui.Text;
                 t.Location = new Point(0, 0);
                 t.Size = new Size(it.W, 19);
                 t.UseCompatibleTextRendering = true;
@@ -456,7 +481,7 @@ namespace ProductCtrl
                     e.Graphics.DrawLine(ax, 40, H - 24, W - 6, H - 24);
                     e.Graphics.DrawLine(ax, 40, 6, 40, H - 24);
                 }
-                using (Font f = new Font("宋体", 8f))
+                using (Font f = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel))
                 using (Brush br = new SolidBrush(Color.White))
                 {
                     e.Graphics.DrawString(it.Label, f, br, 6, 4);
@@ -485,24 +510,29 @@ namespace ProductCtrl
             return g;
         }
 
-        // 统一表格样式：浅表头、只留横线、加大行高，供各面板复用
+        // 统一表格样式：经典灰表头 + 白底细线，供各面板复用
         public static void StyleGrid(DataGridView g)
         {
             g.BorderStyle = BorderStyle.None;
             g.AllowUserToResizeRows = false;
             g.RowHeadersVisible = false;
-            g.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            g.GridColor = Color.FromArgb(234, 238, 244);
-            g.RowTemplate.Height = 26;
-            g.ColumnHeadersHeight = 32;
+            g.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+            g.GridColor = Ui.Line;
+            g.RowTemplate.Height = 24;
+            g.ColumnHeadersHeight = 28;
             g.EnableHeadersVisualStyles = false;
             g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            g.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(246, 248, 252);
-            g.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(90, 100, 115);
-            g.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft YaHei", 9f, FontStyle.Bold);
-            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(246, 248, 252);
-            g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(226, 238, 255);
-            g.DefaultCellStyle.SelectionForeColor = Color.FromArgb(31, 41, 55);
+            g.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(237, 237, 237);
+            g.ColumnHeadersDefaultCellStyle.ForeColor = Ui.Nav;
+            g.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft YaHei", 11f, FontStyle.Bold, GraphicsUnit.Pixel);
+            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(237, 237, 237);
+            g.ColumnHeadersDefaultCellStyle.SelectionForeColor = Ui.Nav;
+            g.DefaultCellStyle.BackColor = Color.White;
+            g.DefaultCellStyle.ForeColor = Ui.Text;
+            g.DefaultCellStyle.Font = new Font("Microsoft YaHei", 12f, FontStyle.Regular, GraphicsUnit.Pixel);
+            g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(217, 232, 255);
+            g.DefaultCellStyle.SelectionForeColor = Ui.Text;
+            g.BackgroundColor = Color.White;
         }
 
         private static Control ListBoxCtl(FpItem it)        {

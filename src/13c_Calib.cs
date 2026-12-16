@@ -59,9 +59,10 @@ namespace ProductCtrl
             for (int i = 0; i < Spec.CalibTabs.Length; i++)
             {
                 TabPage pg = new TabPage(Spec.CalibTabs[i]);
-                pg.BackColor = Ui.FpBg;
+                pg.BackColor = Ui.Face;
                 tabs.TabPages.Add(pg);
             }
+            Fp.StyleTabs(tabs, 120, 24);
 
             pages["AI"] = BuildAnalog(tabs.TabPages[0], "AI");
             pages["AO"] = BuildAnalog(tabs.TabPages[2], "AO");
@@ -76,7 +77,7 @@ namespace ProductCtrl
                 for (int i = 0; i < kinds.Length; i++)
                 {
                     Button b = Ui.Btn(kinds[i], 4, 24 + i * 60, sel.Width - 8, 52);
-                    b.Font = new Font("微软雅黑", 9f);
+                    b.Font = Ui.F;
                     int idx = i;
                     b.Click += delegate { tabs.SelectedIndex = idx; };
                     sel.Controls.Add(b);
@@ -105,11 +106,12 @@ namespace ProductCtrl
             Panel box = new Panel();
             box.Location = new Point(1180, 2);
             box.Size = new Size(400, 640);
-            box.BackColor = Ui.FpBg;
+            box.BackColor = Ui.Face;
             this.Controls.Add(box);
 
             Label title = Ui.Label("传感器类型", 8, 2, 200, 20);
-            title.Font = new Font("微软雅黑", 9.5f);
+            title.Font = Ui.FS;
+            title.ForeColor = Ui.Nav;
             box.Controls.Add(title);
 
             for (int i = 0; i < names.Length; i++)
@@ -118,7 +120,7 @@ namespace ProductCtrl
                 Panel tile = new Panel();
                 tile.Location = new Point(8 + c * 130, 26 + r * 150);
                 tile.Size = new Size(122, 140);
-                tile.BackColor = Color.FromArgb(240, 240, 246);
+                tile.BackColor = Color.FromArgb(233, 233, 233);
                 tile.BorderStyle = BorderStyle.FixedSingle;
 
                 Panel sw = new Panel();
@@ -129,7 +131,7 @@ namespace ProductCtrl
 
                 Label sym = new Label();
                 sym.Text = syms[i];
-                sym.Font = new Font("微软雅黑", 13f, FontStyle.Bold);
+                sym.Font = new Font("Microsoft YaHei", 15f, FontStyle.Bold, GraphicsUnit.Pixel);
                 sym.ForeColor = Color.White;
                 sym.BackColor = Color.Transparent;
                 sym.TextAlign = ContentAlignment.MiddleCenter;
@@ -140,13 +142,13 @@ namespace ProductCtrl
 
                 Label nm = Ui.Label(names[i], 4, 72, 114, 22);
                 nm.TextAlign = ContentAlignment.MiddleCenter;
-                nm.Font = new Font("微软雅黑", 9.5f);
+                nm.Font = Ui.F;
                 tile.Controls.Add(nm);
 
                 Label sub = Ui.Label(subs[i], 4, 96, 114, 18);
                 sub.TextAlign = ContentAlignment.MiddleCenter;
-                sub.ForeColor = Color.FromArgb(90, 90, 110);
-                sub.Font = new Font("微软雅黑", 8.5f);
+                sub.ForeColor = Ui.Sub;
+                sub.Font = Ui.FS;
                 tile.Controls.Add(sub);
 
                 box.Controls.Add(tile);
@@ -247,7 +249,7 @@ namespace ProductCtrl
                 // 原工程没有 AO 通道：给出明确空态，而不是留一张看似坏掉的空页
                 Label note = new Label();
                 note.Text = "本工程未配置 AO 通道（AI 44 / DI 96 / DO 32，AO 0）\r\nAO 校准页暂无可校准信号";
-                note.Font = new Font("微软雅黑", 11f);
+                note.Font = Ui.F;
                 note.ForeColor = Color.FromArgb(130, 40, 40);
                 note.BackColor = Ui.FpBg;
                 note.TextAlign = ContentAlignment.MiddleCenter;
@@ -276,7 +278,7 @@ namespace ProductCtrl
             if (big != null) big.Visible = false;
 
             Label cap = Ui.Label(kind + " 信号状态", r.Left, r.Top - 22, r.Width, 20);
-            cap.Font = new Font("微软雅黑", 10.5f);
+            cap.Font = Ui.F;
             pg.Controls.Add(cap);
 
             Panel host = new Panel();
@@ -310,7 +312,7 @@ namespace ProductCtrl
                 };
                 host.Controls.Add(led);
                 Label l = Ui.Label(sd.Name, x + 18, y, cw - 20, 16);
-                l.Font = new Font("微软雅黑", 8f);
+                l.Font = Ui.FS;
                 host.Controls.Add(l);
                 c.Leds.Add(led);
                 c.LedSigs.Add(sd);
@@ -343,18 +345,18 @@ namespace ProductCtrl
             for (int i = 0; i < cap.Length; i++)
             {
                 Label t = Ui.Label(cap[i], x, 1, w[i], 20);
-                t.Font = new Font("微软雅黑", 10.5f);
+                t.Font = Ui.F;
                 inner.Controls.Add(t);
                 x += w[i] + 2;
             }
 
             c.NameCb = Ui.Combo(null, 2, 23, w[0], 22);
-            c.NameCb.Font = new Font("微软雅黑", 10.5f);
+            c.NameCb.Font = Ui.F;
             c.NameCb.DropDownWidth = 320;
             inner.Controls.Add(c.NameCb);
 
             c.IdCb = Ui.Combo(null, 4 + w[0], 23, w[1] - 2, 22);
-            c.IdCb.Font = new Font("微软雅黑", 10.5f);
+            c.IdCb.Font = Ui.F;
             inner.Controls.Add(c.IdCb);
 
             c.RangeBox = Field(inner, 6 + w[0] + w[1], 23, w[2] - 4);
@@ -648,7 +650,7 @@ namespace ProductCtrl
             using (Pen axis = new Pen(Color.FromArgb(170, 170, 170)))
             using (Pen fitPen = new Pen(Color.FromArgb(255, 200, 0), 1.6f))
             using (Pen dotPen = new Pen(Color.White, 1.2f))
-            using (Font f = new Font("微软雅黑", 7.5f))
+            using (Font f = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel))
             using (Brush br = new SolidBrush(Color.FromArgb(215, 215, 215)))
             {
                 g.DrawRectangle(axis, pr);
@@ -726,19 +728,22 @@ namespace ProductCtrl
             Panel p = new Panel();
             p.Location = new Point(x, y);
             p.Size = new Size(w, h);
-            p.BackColor = Ui.FpBg;
+            p.BackColor = Ui.Face;
             p.Paint += delegate(object s, PaintEventArgs e)
             {
                 Control ctl = (Control)s;
-                using (Pen pen = new Pen(Color.FromArgb(150, 150, 150)))
+                using (Pen pen = new Pen(Ui.Sh))
                     e.Graphics.DrawRectangle(pen, 0, 0, ctl.Width - 1, ctl.Height - 1);
+                using (Pen hi = new Pen(Ui.Hi))
+                    e.Graphics.DrawLine(hi, 1, 1, ctl.Width - 2, 1);
             };
             Label t = new Label();
             t.Text = title;
-            t.Font = new Font("微软雅黑", 10.5f);
+            t.Font = Ui.FS;
+            t.ForeColor = Ui.Nav;
             t.Location = new Point(8, 0);
             t.Size = new Size(w - 16, 19);
-            t.BackColor = Ui.FpBg;
+            t.BackColor = Ui.Face;
             t.TextAlign = ContentAlignment.MiddleLeft;
             t.UseCompatibleTextRendering = true;
             p.Controls.Add(t);
@@ -750,9 +755,10 @@ namespace ProductCtrl
             Label l = new Label();
             l.Location = new Point(x, y);
             l.Size = new Size(w, 22);
-            l.Font = new Font("微软雅黑", 10.5f);
-            l.BackColor = Color.FromArgb(238, 238, 238);
-            l.BorderStyle = BorderStyle.FixedSingle;
+            l.Font = Ui.FS;
+            l.ForeColor = Ui.Text;
+            l.BackColor = Color.White;
+            l.BorderStyle = BorderStyle.Fixed3D;
             l.TextAlign = ContentAlignment.MiddleLeft;
             l.Padding = new Padding(3, 0, 0, 0);
             l.UseCompatibleTextRendering = true;
@@ -760,15 +766,15 @@ namespace ProductCtrl
             return l;
         }
 
-        // 数字显示框：原图为灰底无边框
+        // 数字显示框：LabVIEW 凹陷白底
         private static Label StyleDigital(Control root, string tag, string init)
         {
             Label v = FindCtl<Label>(root, tag);
             if (v == null) return null;
-            v.BorderStyle = BorderStyle.None;
-            v.BackColor = Color.FromArgb(232, 232, 232);
-            v.ForeColor = Color.Black;
-            v.Font = new Font("微软雅黑", 11f, FontStyle.Bold);
+            v.BorderStyle = BorderStyle.Fixed3D;
+            v.BackColor = Color.White;
+            v.ForeColor = Ui.Text;
+            v.Font = new Font("Microsoft YaHei", 12f, FontStyle.Bold, GraphicsUnit.Pixel);
             v.TextAlign = ContentAlignment.MiddleRight;
             v.Padding = new Padding(0, 0, 4, 0);
             v.Text = init;
@@ -778,7 +784,7 @@ namespace ProductCtrl
                 foreach (Control ch in box.Controls)
                 {
                     Label cap = ch as Label;
-                    if (cap != null && cap != v) cap.Font = new Font("微软雅黑", 10.5f);
+                    if (cap != null && cap != v) cap.Font = Ui.F;
                 }
             }
             return v;
@@ -813,18 +819,20 @@ namespace ProductCtrl
             return tb;
         }
 
-        // 原图为灰底命令按钮，不是 LED
+        // 经典灰命令按钮
         private static void AsButton(Button b, string text)
         {
             if (b == null) return;
             b.Controls.Clear();
             b.Text = text;
-            b.FlatStyle = FlatStyle.System;
-            b.BackColor = SystemColors.Control;
-            b.ForeColor = Color.Black;
+            b.FlatStyle = FlatStyle.Flat;
+            b.FlatAppearance.BorderSize = 1;
+            b.FlatAppearance.BorderColor = Ui.Sh;
+            b.BackColor = Color.FromArgb(233, 233, 233);
+            b.ForeColor = Ui.Text;
             b.Font = Ui.F;
             b.TextAlign = ContentAlignment.MiddleCenter;
-            b.UseVisualStyleBackColor = true;
+            b.UseVisualStyleBackColor = false;
         }
 
         private static string Fmt(double v)

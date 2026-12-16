@@ -311,7 +311,7 @@ namespace ProductCtrl
             for (int i = 0; i < names.Length; i++)
             {
                 Label l = Ui.Label(names[i], 4 + i * cw, 20, cw - 4, 17);
-                l.Font = new Font("微软雅黑", 8f);
+                l.Font = Ui.FS;
                 p.Controls.Add(l);
                 Label v = Ui.Value(names[i], 4 + i * cw, 37, cw - 8, 22, "");
                 p.Controls.Add(v);
@@ -329,14 +329,15 @@ namespace ProductCtrl
             for (int i = 0; i < 3; i++)
             {
                 Label cap = Ui.Label(caps[i], 4 + i * cw, 0, cw - 6, 12);
-                cap.Font = new Font("微软雅黑", 8f);
+                cap.Font = new Font("Microsoft YaHei", 10f, FontStyle.Regular, GraphicsUnit.Pixel);
                 p.Controls.Add(cap);
                 Label v = new Label();
                 v.Location = new Point(4 + i * cw, 12);
                 v.Size = new Size(cw - 8, Math.Max(12, p.Height - 13));
-                v.Font = new Font("微软雅黑", 8f);
+                v.Font = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel);
+                v.ForeColor = Ui.Text;
                 v.BackColor = Color.White;
-                v.BorderStyle = BorderStyle.FixedSingle;
+                v.BorderStyle = BorderStyle.Fixed3D;
                 v.TextAlign = ContentAlignment.MiddleRight;
                 v.Padding = new Padding(0, 0, 4, 0);
                 v.UseCompatibleTextRendering = true;
@@ -369,7 +370,7 @@ namespace ProductCtrl
             g.AllowUserToAddRows = false;
             g.RowHeadersVisible = false;
             g.ColumnHeadersVisible = false;
-            g.Font = new Font("微软雅黑", 8f);
+            g.Font = Ui.FS;
             g.BackgroundColor = Color.White;
             g.ScrollBars = ScrollBars.None;
             for (int i = 0; i < 40; i++)
@@ -561,7 +562,7 @@ namespace ProductCtrl
                     led.BackColor = Ui.FpLedOff;
                     p.Controls.Add(led);
                     Label l = Ui.Label(names[idx], x + 16, y - 3, cw - 20, 16);
-                    l.Font = new Font("微软雅黑", 8f);
+                    l.Font = Ui.FS;
                     p.Controls.Add(l);
                 }
             }
@@ -577,8 +578,9 @@ namespace ProductCtrl
             g.ReadOnly = true;
             g.AllowUserToAddRows = false;
             g.RowHeadersVisible = false;
-            g.Font = new Font("微软雅黑", 9f);
+            g.Font = Ui.FS;
             g.BackgroundColor = Color.White;
+            Fp.StyleGrid(g);
             for (int i = 0; i < cols.Length; i++) g.Columns.Add("c" + i, cols[i]);
             System.Data.DataTable t = App.Table(tableName);
             if (t != null)
@@ -615,9 +617,8 @@ namespace ProductCtrl
             this.BackColor = Ui.FpBg;
             Fp.ClearRegistries();
             this.Size = new Size(1960, 1100);
-            this.BackColor = Color.FromArgb(40, 156, 205);
-            Fp.Gradient(this, Color.FromArgb(22, 138, 196), Color.FromArgb(132, 212, 244));
-            Fp.Title(this, "产品运转测控", 12f, 2, Color.FromArgb(12, 52, 110));
+            this.BackColor = Ui.Face;
+            Fp.Title(this, "产品运转测控", 18f, 2, Ui.Nav);
             Build();
             if (StartTab > 0 && StartTab < tabs.TabPages.Count)
                 tabs.SelectedIndex = StartTab;
@@ -639,6 +640,8 @@ namespace ProductCtrl
             Button testLed = Find<Button>(this, "试 验 状 态");
             if (testLed != null)
             {
+                // 压到标题栏高度内（原 36px 会盖住下面的页签条）
+                testLed.Bounds = new Rectangle(1624, 1, 102, 22);
                 SetLedCaption(testLed, "未开始试验");
                 // 原工程里「试验状态」是布尔控件（Value Change 事件 → StartLog/StopLog），
                 // 不是纯指示灯，所以这里可以点击启停试验
@@ -650,16 +653,20 @@ namespace ProductCtrl
             tabs.Location = new Point(63, 26);
             tabs.Size = new Size(1683, 1063);
             tabs.Font = Ui.FS;
-            Fp.StyleTabs(tabs, 144, 24);
+            // 页签等分整个标签条，避免最后一个页签被挤到滚动箭头里
+            int itemW = (tabs.Width - 10) / Spec.RiuTabs.Length - 6;
+            if (itemW < 80) itemW = 80;
             this.Controls.Add(tabs);
 
             for (int i = 0; i < Spec.RiuTabs.Length; i++)
             {
                 TabPage pg = new TabPage(Spec.RiuTabs[i]);
-                pg.BackColor = Ui.FpBg;
+                pg.BackColor = Ui.Face;
                 pg.Padding = new Padding(0);
                 tabs.TabPages.Add(pg);
             }
+            // 页签加完后再设固定尺寸，否则 WinForms 会按内容重算宽度导致溢出
+            Fp.StyleTabs(tabs, itemW, 26);
 
             Fp.Render(tabs.TabPages[0], Spec.RiuP0);
             BuildSubTab(tabs.TabPages[0], 806, 82, 861, 693, false);
@@ -701,11 +708,12 @@ namespace ProductCtrl
             sub.Font = Ui.FS;
             page.Controls.Add(sub);
             TabPage a = new TabPage("APSC上传模拟量");
-            a.BackColor = Ui.FpBg;
+            a.BackColor = Ui.Face;
             sub.TabPages.Add(a);
             TabPage b = new TabPage("发送参数");
-            b.BackColor = Ui.FpBg;
+            b.BackColor = Ui.Face;
             sub.TabPages.Add(b);
+            Fp.StyleTabs(sub, 130, 24);
             if (is4C)
             {
                 a.Controls.Add(Fp.Make(new FpItem("xControl", "显示模拟量(4C)", 5, 43, 800, 617)));
@@ -779,6 +787,7 @@ namespace ProductCtrl
                 Devices.Power.Output = !Devices.Power.Output;
                 Devices.Power.Apply();
                 p.BackColor = Devices.Power.Output ? Ui.FpLedOn : Ui.FpLedOff;
+                p.ForeColor = Devices.Power.Output ? Color.White : Ui.Text;
                 VarBus.Set("APSC电源", Devices.Power.Output);
                 App.Log("APSC电源 " + (Devices.Power.Output ? "开" : "关"));
             };
@@ -789,14 +798,10 @@ namespace ProductCtrl
             return Find<Button>(this, key);
         }
 
-        // LED 按钮内部的文字标签（Fp.Led 为宽按钮自动加的标题）
+        // LED 按钮文字（Fp.Led 已把名称写在按钮 Text 上）
         private static void SetLedCaption(Button led, string text)
         {
-            foreach (Control c in led.Controls)
-            {
-                Label l = c as Label;
-                if (l != null) { l.Text = text; l.ForeColor = Color.White; return; }
-            }
+            led.Text = text;
         }
 
         private static T Find<T>(Control root, string key) where T : Control
@@ -824,6 +829,7 @@ namespace ProductCtrl
                 if (led != null)
                 {
                     led.BackColor = on ? Ui.FpLedOn : Ui.FpLedOff;
+                    led.ForeColor = on ? Color.White : Ui.Text;
                     SetLedCaption(led, on ? "试验中" : "未开始试验");
                 }
             }
@@ -850,9 +856,8 @@ namespace ProductCtrl
             this.BackColor = Ui.FpBg;
             Fp.ClearRegistries();
             this.Size = new Size(1890, 1170);
-            this.BackColor = Color.FromArgb(180, 172, 219);
-            Fp.Gradient(this, Color.FromArgb(196, 190, 232), Color.FromArgb(168, 160, 212));
-            Fp.Title(this, "产品电接口参数监控", 12f, 4, Color.FromArgb(20, 40, 120));
+            this.BackColor = Ui.Face;
+            Fp.Title(this, "产品电接口参数监控", 18f, 4, Ui.Nav);
             Build();
         }
 
@@ -1023,10 +1028,9 @@ namespace ProductCtrl
                         string nm = s.Name == null ? "" : s.Name;
                         if (nm.Length > 12) nm = nm.Substring(0, 11) + "…";
                         Label name = Ui.Label(nm, x, y, 152, 18);
-                        name.Font = new Font("微软雅黑", 8f);
-                        // 参考图每行名称也是白底带框
-                        name.BackColor = Color.White;
-                        name.BorderStyle = BorderStyle.FixedSingle;
+                        name.Font = Ui.FS;
+                        // 经典样式：名称直接压在灰底上，数值才是凹陷白框
+                        name.BackColor = Color.Transparent;
                         name.Padding = new Padding(2, 0, 0, 0);
                         g.Controls.Add(name);
 
@@ -1039,8 +1043,9 @@ namespace ProductCtrl
                         v.Location = new Point(x + 174, y);
                         v.Size = new Size(62, 18);
                         v.BackColor = Color.White;
-                        v.BorderStyle = BorderStyle.FixedSingle;
-                        v.Font = new Font("微软雅黑", 8f);
+                        v.ForeColor = Ui.Text;
+                        v.BorderStyle = BorderStyle.Fixed3D;
+                        v.Font = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel);
                         v.TextAlign = ContentAlignment.MiddleRight;
                         v.Padding = new Padding(0, 0, 2, 0);
                         v.UseCompatibleTextRendering = true;
@@ -1089,10 +1094,10 @@ namespace ProductCtrl
 
         private static void Ctl(Panel g, string key, string unit, int x, int y, int lw)
         {
-            // 原界面的数值控件是「名称+数值」同一根边框：左侧名称白底带框，右侧数值框
+            // 经典样式：左侧名称直接压在灰底上，右侧数值为凹陷白框
             Label l = Ui.Label(key, x, y, lw, 22);
-            l.BackColor = Color.White;
-            l.BorderStyle = BorderStyle.FixedSingle;
+            l.BackColor = Color.Transparent;
+            l.ForeColor = Ui.Text;
             l.TextAlign = ContentAlignment.MiddleCenter;
             l.Padding = new Padding(2, 0, 2, 0);
             g.Controls.Add(l);
