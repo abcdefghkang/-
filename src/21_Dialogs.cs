@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -89,6 +89,43 @@ namespace ProductCtrl
                 if (w <= 0) p.Width = img.Width;
                 if (h <= 0) p.Height = img.Height;
             }
+            return p;
+        }
+
+        // 顶栏横幅：蓝底 + 白色标识 + 产品名/公司名（不再使用带厂商字样的图片）
+        public static Panel Banner(int x, int y, int w, int h)
+        {
+            Panel p = new Panel();
+            p.SetBounds(x, y, w, h);
+            p.BackColor = Color.FromArgb(41, 171, 226);
+            p.Paint += delegate(object s, PaintEventArgs e)
+            {
+                Graphics g = e.Graphics;
+                Rectangle r = ((Control)s).ClientRectangle;
+                using (System.Drawing.Drawing2D.LinearGradientBrush b =
+                    new System.Drawing.Drawing2D.LinearGradientBrush(
+                        Rectangle.Inflate(r, 0, 0), Color.FromArgb(58, 183, 235), Color.FromArgb(20, 118, 178),
+                        System.Drawing.Drawing2D.LinearGradientMode.Vertical))
+                    g.FillRectangle(b, r);
+                // 左侧圆形标识：白圈 + 三道渐变白条
+                int d = Math.Min(h - 22, 64);
+                int cx = 28, cy = (h - d) / 2;
+                using (Pen pen = new Pen(Color.White, 3f)) g.DrawEllipse(pen, cx, cy, d, d);
+                using (SolidBrush wb = new SolidBrush(Color.White))
+                {
+                    g.FillRectangle(wb, cx + 14, cy + 16, d - 28, 5);
+                    g.FillRectangle(wb, cx + 18, cy + 28, d - 36, 5);
+                    g.FillRectangle(wb, cx + 24, cy + 40, d - 48, 5);
+                }
+                int tx = cx + d + 16;
+                using (Font f1 = new Font("微软雅黑", 24f, FontStyle.Bold, GraphicsUnit.Pixel))
+                using (Font f2 = new Font("微软雅黑", 16f, FontStyle.Regular, GraphicsUnit.Pixel))
+                using (SolidBrush tb = new SolidBrush(Color.White))
+                {
+                    g.DrawString("产品测控软件", f1, tb, tx, h / 2 - 34);
+                    g.DrawString("成都联创思博科技有限公司", f2, tb, tx, h / 2 + 4);
+                }
+            };
             return p;
         }
 
@@ -238,12 +275,11 @@ namespace ProductCtrl
             c.Painter = delegate(Graphics g)
             {
                 Lv.PaintWhite(g, 552, 316);
-                using (SolidBrush b = new SolidBrush(Lv.CyanLight)) g.FillRectangle(b, 0, 113, 552, 84);
-                using (SolidBrush b = new SolidBrush(Lv.Violet)) g.FillRectangle(b, 0, 197, 552, 20);
-                using (SolidBrush b = new SolidBrush(Lv.BlueLight)) g.FillRectangle(b, 0, 217, 552, 99);
+                using (SolidBrush b = new SolidBrush(Color.FromArgb(240, 246, 250)))
+                    g.FillRectangle(b, 0, 113, 552, 203);
             };
             Controls.Add(c);
-            c.Controls.Add(Lv.PicBox("banner", 78, 2, 410, 102));
+            c.Controls.Add(Lv.Banner(78, 2, 410, 102));
         }
     }
 
@@ -305,7 +341,7 @@ namespace ProductCtrl
         public LoginForm()
         {
             Text = "成都联创思博科技有限公司 - 产品测控软件";
-            ClientSize = new Size(829, 378);
+            ClientSize = new Size(646, 378);
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false; MinimizeBox = false;
@@ -315,72 +351,33 @@ namespace ProductCtrl
             LvCanvas c = new LvCanvas();
             c.Dock = DockStyle.Fill;
             c.BackColor = Color.White;
-            c.Painter = delegate(Graphics g) { Lv.PaintWhite(g, 829, 378); };
+            c.Painter = delegate(Graphics g) { Lv.PaintWhite(g, 646, 378); };
             Controls.Add(c);
 
-            // ---- 左下：错误输出簇 ----
-            // 标题条只有 16px，字缩小一号，避免上半截被窗口边缘裁掉
-            Label errCap = Lv.Text("错误输出", 2, 1, 120, 15);
-            errCap.Font = Lv.CFont(14);
-            c.Controls.Add(errCap);
-            Panel box = Lv.ErrorCluster(2, 18, 148, 122);
-            c.Controls.Add(box);
-            box.Controls.Add(Lv.Text("状 态", 4, 0, 62, 20));
-            box.Controls.Add(Lv.Text("代 码", 66, 0, 62, 20));
-            Panel led = new Panel();
-            led.SetBounds(10, 26, 16, 16);
-            led.BackColor = Color.White;
-            led.BorderStyle = BorderStyle.FixedSingle;
-            box.Controls.Add(led);
-            Label okMark = new Label();
-            okMark.Text = "\u2714";
-            okMark.ForeColor = Color.FromArgb(0, 128, 0);
-            okMark.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
-            okMark.SetBounds(11, 25, 16, 18);
-            okMark.BackColor = Color.Transparent;
-            box.Controls.Add(okMark);
-            Panel code = new Panel();
-            code.SetBounds(60, 22, 66, 22);
-            code.BackColor = Color.White;
-            code.BorderStyle = BorderStyle.FixedSingle;
-            box.Controls.Add(code);
-            Label codeVal = new Label();
-            codeVal.Text = "0";
-            codeVal.SetBounds(2, 2, 58, 18);
-            codeVal.Font = Lv.CFont(15);
-            codeVal.BackColor = Color.Transparent;
-            code.Controls.Add(codeVal);
-            box.Controls.Add(Lv.Text("源", 4, 46, 24, 16));
-            Panel src = new Panel();
-            src.SetBounds(6, 62, 134, 56);
-            src.BackColor = Color.White;
-            src.BorderStyle = BorderStyle.FixedSingle;
-            box.Controls.Add(src);
-
             // ---- 标题条 / 公司名称 / 插图 ----
-            c.Controls.Add(Lv.PicBox("login_title", 375, 55, 454, 33));
+            c.Controls.Add(Lv.PicBox("login_title", 96, 55, 454, 33));
             Label company = new Label();
             company.Text = "成都联创思博科技有限公司";
-            company.SetBounds(375, 90, 454, 28);
+            company.SetBounds(96, 90, 454, 28);
             company.TextAlign = ContentAlignment.MiddleCenter;
             company.Font = new Font("宋体", 18f, FontStyle.Bold);
             company.ForeColor = Color.FromArgb(0, 60, 140);
             company.BackColor = Color.Transparent;
             c.Controls.Add(company);
-            c.Controls.Add(Lv.PicBox("login_pic", 386, 122, 200, 165));
+            c.Controls.Add(Lv.PicBox("login_pic", 107, 122, 200, 165));
 
             // ---- 用户名 / 密码 ----
-            c.Controls.Add(Lv.Text("用户名：", 606, 122, 74, 22));
-            c.Controls.Add(Lv.Text("密　码：", 606, 172, 74, 22));
-            tbUser = Input(c, 681, 120, 124, 32);
-            tbPass = Input(c, 681, 170, 124, 32);
+            c.Controls.Add(Lv.Text("用户名：", 327, 122, 74, 22));
+            c.Controls.Add(Lv.Text("密　码：", 327, 172, 74, 22));
+            tbUser = Input(c, 402, 120, 124, 32);
+            tbPass = Input(c, 402, 170, 124, 32);
             tbPass.UseSystemPasswordChar = true;
             tbUser.Text = "admin";
             tbPass.Text = "123456";
 
             // ---- 登录 / 取消 ----
-            Button ok = LvButton("登 录", 621, 241, 73, 28);
-            Button cancel = LvButton("取 消", 729, 241, 73, 28);
+            Button ok = LvButton("登 录", 342, 241, 73, 28);
+            Button cancel = LvButton("取 消", 450, 241, 73, 28);
             ok.Click += delegate(object s, EventArgs e) { DoLogin(); };
             cancel.Click += delegate(object s, EventArgs e)
             {
@@ -390,8 +387,8 @@ namespace ProductCtrl
             c.Controls.Add(ok); c.Controls.Add(cancel);
 
             // ---- 布尔 / 确定（原面板遗留控件，功能同登录确认）----
-            c.Controls.Add(Lv.Text("布尔", 598, 318, 60, 20));
-            Button boolOk = LvButton("确 定", 601, 341, 73, 24);
+            c.Controls.Add(Lv.Text("布尔", 319, 318, 60, 20));
+            Button boolOk = LvButton("确 定", 322, 341, 73, 24);
             boolOk.Click += delegate(object s, EventArgs e) { DoLogin(); };
             c.Controls.Add(boolOk);
 
@@ -930,7 +927,7 @@ namespace ProductCtrl
     {
         public AboutForm() : base("关于", 552, 457)
         {
-            Add(Lv.PicBox("banner", 78, 2, 410, 102));
+            Add(Lv.Banner(78, 2, 410, 102));
 
             // 原面板右下：错误输出簇
             Add(Lv.Text("错误输出", 272, 330, 120, 18));
@@ -981,11 +978,15 @@ namespace ProductCtrl
 
         protected override void PaintBg(Graphics g)
         {
+            // 横幅已换成自绘的公司名横幅，背景保持干净的浅色，去掉原多色装饰条
             Lv.PaintWhite(g, PanelW, PanelH);
-            using (SolidBrush b = new SolidBrush(Lv.CyanLight)) g.FillRectangle(b, 2, 113, PanelW - 4, 84);
-            using (SolidBrush b = new SolidBrush(Lv.Violet)) g.FillRectangle(b, 2, 197, PanelW - 4, 20);
-            using (SolidBrush b = new SolidBrush(Lv.BlueLight)) g.FillRectangle(b, 2, 217, PanelW - 4, 94);
-            using (SolidBrush b = new SolidBrush(Lv.Gray)) g.FillRectangle(b, 2, 311, PanelW - 4, PanelH - 313);
+            using (SolidBrush b = new SolidBrush(Color.FromArgb(238, 240, 242)))
+                g.FillRectangle(b, 2, 113, PanelW - 4, 84);
+            using (SolidBrush b = new SolidBrush(Color.FromArgb(228, 236, 245)))
+                g.FillRectangle(b, 2, 197, PanelW - 4, 114);
+            using (SolidBrush b = new SolidBrush(Lv.Gray))
+                g.FillRectangle(b, 2, 311, PanelW - 4, PanelH - 313);
         }
     }
 }
+
