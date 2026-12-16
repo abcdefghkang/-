@@ -15,7 +15,7 @@ namespace ProductCtrl
     // ============================================================
     public sealed class RiuMainWindow : Form
     {
-        private readonly RiuMainPanel riu = new RiuMainPanel();
+        private readonly DashboardPanel dash = new DashboardPanel();
         private ToolStripStatusLabel lblUser, lblRight, lblMode, lblComm, lblClock;
         private System.Windows.Forms.Timer timer;
         private int tick;
@@ -29,11 +29,16 @@ namespace ProductCtrl
             StartPosition = FormStartPosition.Manual;
             Location = Screen.PrimaryScreen.WorkingArea.Location;
             Rectangle wa = Screen.PrimaryScreen.WorkingArea;
-            ClientSize = new Size(Math.Min(riu.Width, wa.Width), Math.Min(riu.Height + 56, wa.Height));
-            BackColor = Ui.Bg;
+            ClientSize = new Size(Math.Min(1440, wa.Width - 80), Math.Min(900, wa.Height - 80));
+            MinimumSize = new Size(1024, 680);
+            StartPosition = FormStartPosition.CenterScreen;
+            BackColor = Color.FromArgb(242, 244, 248);
 
             MenuStrip menu = new MenuStrip();
+            menu.Font = new Font("微软雅黑", 10.5F);
             ToolStripMenuItem mView = new ToolStripMenuItem("界面");
+            mView.DropDownItems.Add("产品运转测控（完整界面）", null, delegate { OpenPanel("产品运转测控（完整界面）", new RiuMainPanel()); });
+            mView.DropDownItems.Add(new ToolStripSeparator());
             mView.DropDownItems.Add("产品电接口参数监控", null, delegate { OpenPanel("产品电接口参数监控", new MonitorPanel()); });
             mView.DropDownItems.Add("产品参数曲线", null, delegate { OpenPanel("产品参数曲线", new CurveFaithfulPanel()); });
             mView.DropDownItems.Add("系统校准", null, delegate { OpenPanel("系统校准", new CalibFaithfulPanel()); });
@@ -84,10 +89,9 @@ namespace ProductCtrl
             // 停靠顺序：先加填充区，再加菜单/状态栏，菜单与状态栏才会各占自己的边
             Panel host = new Panel();
             host.Dock = DockStyle.Fill;
-            host.BackColor = Ui.Bg;
-            host.AutoScroll = true;
-            riu.Location = new Point(0, 0);
-            host.Controls.Add(riu);
+            host.BackColor = Color.FromArgb(242, 244, 248);
+            dash.Dock = DockStyle.Fill;
+            host.Controls.Add(dash);
             Controls.Add(host);
             Controls.Add(status);
             Controls.Add(menu);
@@ -96,27 +100,12 @@ namespace ProductCtrl
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
-            FitPanel();
             CommHub.OpenAll();
             timer = new System.Windows.Forms.Timer();
             timer.Interval = 100;
             timer.Tick += delegate { Tick(); };
             timer.Start();
             RefreshStatus();
-        }
-
-        // RIU 面板按原设计尺寸绘制，窗口小于面板时等比缩放铺满（与主壳一致）
-        private void FitPanel()
-        {
-            Control host = riu.Parent;
-            int aw = host == null ? 0 : host.ClientSize.Width;
-            int ah = host == null ? 0 : host.ClientSize.Height;
-            if (aw < 300 || ah < 300 || riu.Width <= 0 || riu.Height <= 0) return;
-            double fs = Math.Min((double)aw / riu.Width, (double)ah / riu.Height);
-            if (fs > 1.5) fs = 1.5;
-            if (Math.Abs(fs - 1.0) < 0.001) return;
-            Ui.Scale(riu, fs);
-            riu.Size = new Size((int)(riu.Width * fs), (int)(riu.Height * fs));
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)

@@ -153,6 +153,13 @@ namespace ProductCtrl
             st.Simulated = true;
         }
 
+        // 手动发送一帧（界面「立即发送」按钮），不改定时发送节奏
+        public void SendNow()
+        {
+            if (!st.Opened) return;
+            SendTx();
+        }
+
         public void Poll(int tick)
         {
             if (!st.Opened) return;

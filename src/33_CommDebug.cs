@@ -33,10 +33,10 @@ namespace ProductCtrl
         {
             Text = "通讯调试 · 上下位机 / 429 / 串口参数";
             StartPosition = FormStartPosition.CenterParent;
-            ClientSize = new Size(900, 800);
-            MinimumSize = new Size(820, 700);
+            ClientSize = new Size(900, 860);
+            MinimumSize = new Size(820, 760);
             BackColor = Color.FromArgb(245, 246, 248);
-            Font = new Font("微软雅黑", 9F);
+            Font = new Font("微软雅黑", 10.5F);
 
             defs = CommHub.DefaultValues();
             Dictionary<string, string> cur = CommHub.CurrentValues();
@@ -48,9 +48,9 @@ namespace ProductCtrl
             root.Padding = new Padding(10, 8, 10, 8);
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            root.RowStyles.Add(new RowStyle(SizeType.Percent, 44F));
-            root.RowStyles.Add(new RowStyle(SizeType.Percent, 27F));
-            root.RowStyles.Add(new RowStyle(SizeType.Percent, 29F));
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 33F));
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 31F));
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 36F));
 
             root.Controls.Add(Group("RIU4B（产品 422 · B 通道）", cur, new string[] {
                 "串口号|riub.com", "波特率|riub.baud", "数据位|riub.databits",
@@ -77,8 +77,7 @@ namespace ProductCtrl
             lblPath.Dock = DockStyle.Fill;
             lblPath.TextAlign = ContentAlignment.MiddleLeft;
 
-            lblState.Text = "默认值来源：TestData.mdb（串口通道配置表 / 串口消息描述表 / 协议版本加载）+ System Config.ini"
-                + "    校验位枚举：0=无 1=奇 2=偶 3=标志 4=空格；停止位 1/2";
+            lblState.Text = "默认值：TestData.mdb + System Config.ini　　校验位 0无/1奇/2偶/3标志/4空格　　停止位 1或2";
             lblState.ForeColor = Color.FromArgb(90, 90, 90);
             lblState.Dock = DockStyle.Fill;
             lblState.TextAlign = ContentAlignment.MiddleLeft;
@@ -86,11 +85,14 @@ namespace ProductCtrl
             FlowLayoutPanel btns = new FlowLayoutPanel();
             btns.Dock = DockStyle.Fill;
             btns.FlowDirection = FlowDirection.RightToLeft;
-            Button bClose = new Button(); bClose.Text = "关闭"; bClose.Width = 96; bClose.Height = 30;
+            Button bClose = new Button(); bClose.Text = "关闭"; bClose.Width = 100; bClose.Height = 34;
+            bClose.Font = new Font("微软雅黑", 10.5F);
             bClose.Click += delegate { Close(); };
-            Button bReset = new Button(); bReset.Text = "恢复默认"; bReset.Width = 110; bReset.Height = 30;
+            Button bReset = new Button(); bReset.Text = "恢复默认"; bReset.Width = 116; bReset.Height = 34;
+            bReset.Font = new Font("微软雅黑", 10.5F);
             bReset.Click += delegate { ResetAll(); };
-            Button bApply = new Button(); bApply.Text = "应用并重开通道"; bApply.Width = 150; bApply.Height = 30;
+            Button bApply = new Button(); bApply.Text = "应用并重开通道"; bApply.Width = 156; bApply.Height = 34;
+            bApply.Font = new Font("微软雅黑", 10.5F, FontStyle.Bold);
             bApply.Click += delegate { ApplyAll(); };
             btns.Controls.Add(bClose);
             btns.Controls.Add(bReset);
@@ -137,16 +139,17 @@ namespace ProductCtrl
 
                 Panel row = new Panel();
                 row.Width = 398;
-                row.Height = 27;
+                row.Height = 30;
                 row.Margin = new Padding(0, 1, 0, 1);
 
                 Label l = new Label();
                 l.Text = label;
-                l.SetBounds(0, 4, 158, 20);
+                l.SetBounds(0, 5, 158, 22);
                 l.TextAlign = ContentAlignment.MiddleLeft;
 
                 TextBox tb = new TextBox();
-                tb.SetBounds(160, 2, 100, 22);
+                tb.SetBounds(160, 4, 100, 24);
+                tb.Font = new Font("微软雅黑", 10F);
                 string v;
                 tb.Text = cur.TryGetValue(key, out v) ? v : "";
                 boxes[key] = tb;
@@ -155,7 +158,7 @@ namespace ProductCtrl
                 Label d = new Label();
                 d.Text = "默认 " + (defs.TryGetValue(key, out dv) ? dv : "-");
                 d.ForeColor = Color.Gray;
-                d.SetBounds(264, 4, 134, 20);
+                d.SetBounds(264, 5, 134, 22);
                 d.TextAlign = ContentAlignment.MiddleLeft;
 
                 row.Controls.Add(l);
