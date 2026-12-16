@@ -238,29 +238,57 @@ namespace ProductCtrl
             {
                 for (int r = 0; r < rows; r++)
                 {
+                    int x = 2 + c * (bw + 4);
+                    int y = 56 + r * rh;
                     bool spare = r >= 5;
                     string txt = spare ? "预留" + (r - 4) : Cmd1B[c][r];
-                    // 预留项不是可执行命令：画成灰色文字，不再伪装成按钮
-                    Button b = Ui.Btn(spare ? txt : "\u25B8 " + txt, 2 + c * (bw + 4), 56 + r * rh, bw, rh - 3);
-                    b.Font = Ui.FS;
-                    b.TextAlign = spare ? ContentAlignment.MiddleCenter : ContentAlignment.MiddleLeft;
-                    b.FlatStyle = FlatStyle.Flat;
-                    b.FlatAppearance.BorderSize = 0;
-                    b.BackColor = Ui.FpBg;
                     if (spare)
                     {
-                        b.Enabled = false;
-                        b.TabStop = false;
-                        b.ForeColor = Color.FromArgb(150, 150, 150);
+                        // 预留项不是可执行命令：灰色文字，不带灯
+                        Label gray = Ui.Label(txt, x, y + 3, bw, Ui.LabelH);
+                        gray.Font = Ui.FS;
+                        gray.ForeColor = Color.FromArgb(150, 150, 150);
+                        gray.TextAlign = ContentAlignment.MiddleCenter;
+                        p.Controls.Add(gray);
+                        continue;
                     }
-                    if (!spare)
+                    // 命令项是布尔控件：圆形灯 + 完整名称，点击下发（执行时灯亮，0.8s 后熄灭）
+                    LedButton lamp = new LedButton();
+                    lamp.Round = true;
+                    lamp.Location = new Point(x + 2, y + (rh - 18) / 2);
+                    lamp.Size = new Size(18, 18);
+                    lamp.BackColor = Ui.FpLedOff;
+                    lamp.TabStop = false;
+                    lamp.Cursor = Cursors.Hand;
+                    p.Controls.Add(lamp);
+
+                    Label name = Ui.Label(txt, x + 26, y + 2, bw - 28, Ui.LabelH);
+                    name.BackColor = Color.Transparent;
+                    name.Cursor = Cursors.Hand;
+                    p.Controls.Add(name);
+
+                    string nm = txt;
+                    Label bar = red;
+                    string ch = ver;
+                    LedButton lit = lamp;
+                    EventHandler fire = delegate
                     {
-                        string name = txt;
-                        Label bar = red;
-                        string ch = ver;
-                        b.Click += delegate { CmdInvoke.Invoke(ch, name, bar, ch); };
-                    }
-                    p.Controls.Add(b);
+                        lit.On = true;
+                        lit.BackColor = Ui.FpLedOn;
+                        Timer off = new Timer();
+                        off.Interval = 800;
+                        off.Tick += delegate(object s2, EventArgs e2)
+                        {
+                            off.Stop();
+                            lit.On = false;
+                            lit.BackColor = Ui.FpLedOff;
+                            off.Dispose();
+                        };
+                        off.Start();
+                        CmdInvoke.Invoke(ch, nm, bar, ch);
+                    };
+                    lamp.Click += fire;
+                    name.Click += fire;
                 }
             }
         }
