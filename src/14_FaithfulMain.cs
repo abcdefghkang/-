@@ -353,6 +353,22 @@ namespace ProductCtrl
                 }
             }
 
+            // 核心通讯自检：--selftest[=轮询次数]，把每条通道的收发计数写到 selftest.txt
+            if (args.Length > 0 && args[0].StartsWith("--selftest"))
+            {
+                int rounds = 20;
+                int eq = args[0].IndexOf('=');
+                if (eq > 0) int.TryParse(args[0].Substring(eq + 1), out rounds);
+                if (rounds <= 0) rounds = 20;
+                string report = CommHub.Selftest(rounds);
+                string path = System.IO.Path.Combine(App.ExeDir, "selftest.txt");
+                System.IO.File.WriteAllText(path, report, System.Text.Encoding.UTF8);
+                Console.WriteLine(report);
+                App.Log("核心通讯自检完成：" + path);
+                CommHub.CloseAll();
+                Environment.Exit(0);
+            }
+
             // 版面自检：扫描各面板同级控件是否有部分重叠（压字/压框）
             if (args.Length > 0 && args[0] == "--audit")
             {

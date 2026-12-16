@@ -105,6 +105,27 @@ namespace ProductCtrl
                 return got.ToArray();
             }
         }
+
+        // 非阻塞取走接收缓冲里的全部字节（422 连续帧流用，不做固定长度等待）
+        public byte[] ReadAvailable()
+        {
+            lock (sync)
+            {
+                if (port == null || !port.IsOpen) return new byte[0];
+                try
+                {
+                    int n = port.BytesToRead;
+                    if (n <= 0) return new byte[0];
+                    byte[] buf = new byte[n];
+                    int got = port.Read(buf, 0, n);
+                    if (got == n) return buf;
+                    byte[] cut = new byte[got];
+                    Array.Copy(buf, cut, got);
+                    return cut;
+                }
+                catch (Exception ex) { LastError = ex.Message; return new byte[0]; }
+            }
+        }
     }
 
     // Modbus RTU CRC16（多项式 0xA001，低字节先发）
@@ -138,20 +159,28 @@ namespace ProductCtrl
 
         public static byte[] BuildWrite(byte slave, ushort reg, ushort value)
         {
-            byte[] f = new byte[8];
+            return BuildWriteMulti(slave, reg, new ushort[] { value });
+        }
+
+        // 功能码 0x10（写多个寄存器），单寄存器时寄存器数 = 1：
+        //   [0]从站 [1]0x10 [2..3]寄存器 [4..5]寄存器数 [6]字节数 [7..]数据 [末2]CRC16
+        public static byte[] BuildWriteMulti(byte slave, ushort reg, ushort[] values)
+        {
+            int n = values == null ? 0 : values.Length;
+            byte[] f = new byte[9 + 2 * n];
             f[0] = slave; f[1] = 0x10;
             f[2] = (byte)(reg >> 8); f[3] = (byte)reg;
-            f[4] = 0; f[5] = 1;
-            f[6] = (byte)(value >> 8); f[7] = (byte)value;
-            byte[] full = new byte[9];
-            Array.Copy(f, full, 6);
-            full[6] = 2;
-            full[7] = (byte)(value >> 8); full[8] = (byte)value;
-            ushort crc = Crc16(full, 7);
-            byte[] outp = new byte[9];
-            Array.Copy(full, outp, 7);
-            outp[7] = (byte)crc; outp[8] = (byte)(crc >> 8);
-            return outp;
+            f[4] = (byte)(n >> 8); f[5] = (byte)n;
+            f[6] = (byte)(2 * n);
+            for (int i = 0; i < n; i++)
+            {
+                f[7 + 2 * i] = (byte)(values[i] >> 8);
+                f[8 + 2 * i] = (byte)values[i];
+            }
+            ushort crc = Crc16(f, 7 + 2 * n);
+            f[7 + 2 * n] = (byte)crc;
+            f[8 + 2 * n] = (byte)(crc >> 8);
+            return f;
         }
 
         public static bool Check(byte[] frame)
@@ -232,18 +261,39 @@ namespace ProductCtrl
 
         public ushort ReadRegister(ushort reg)
         {
+            ushort[] v = ReadRegisters(reg, 1);
+            return v.Length > 0 ? v[0] : (ushort)0;
+        }
+
+        // 03 功能码读连续寄存器：响应 [从站][03][字节数][数据...][CRC16]
+        public ushort[] ReadRegisters(ushort reg, ushort count)
+        {
+            if (count == 0) return new ushort[0];
             if (Link.Simulated)
             {
-                int idx = reg % 16;
-                Registers[idx] = (ushort)((Environment.TickCount / 100 + reg) % 1000);
-                return Registers[idx];
+                ushort[] sim = new ushort[count];
+                for (int i = 0; i < count; i++)
+                {
+                    sim[i] = (ushort)((Environment.TickCount / 100 + reg + i) % 1000);
+                    Registers[(reg + i) % 16] = sim[i];
+                }
+                return sim;
             }
-            byte[] req = Modbus.BuildRead(Slave, reg, 1);
+            byte[] req = Modbus.BuildRead(Slave, reg, count);
             string m;
-            Link.Write(req, req.Length, out m);
-            byte[] resp = Link.Read(7, 500);
-            if (resp.Length >= 7 && Modbus.Check(resp)) return (ushort)((resp[3] << 8) | resp[4]);
-            return 0;
+            if (!Link.Write(req, req.Length, out m)) return new ushort[0];
+            byte[] resp = Link.Read(5 + 2 * count, 500);
+            if (resp.Length < 5 + 2 * count) return new ushort[0];
+            if (resp[0] != Slave || resp[1] != 0x03) return new ushort[0];
+            if (resp[2] != 2 * count) return new ushort[0];
+            if (!Modbus.Check(resp)) return new ushort[0];
+            ushort[] val = new ushort[count];
+            for (int i = 0; i < count; i++)
+            {
+                val[i] = (ushort)((resp[3 + 2 * i] << 8) | resp[4 + 2 * i]);
+                Registers[(reg + i) % 16] = val[i];
+            }
+            return val;
         }
 
         public bool WriteRegister(ushort reg, ushort value)
@@ -252,8 +302,9 @@ namespace ProductCtrl
             byte[] req = Modbus.BuildWrite(Slave, reg, value);
             string m;
             if (!Link.Write(req, req.Length, out m)) return false;
+            // 0x10 正常响应 8 字节：从站 10 寄存器 寄存器数 CRC16
             byte[] resp = Link.Read(8, 500);
-            return resp.Length >= 8 && Modbus.Check(resp);
+            return resp.Length >= 8 && resp[0] == Slave && resp[1] == 0x10 && Modbus.Check(resp);
         }
     }
 

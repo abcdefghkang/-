@@ -215,15 +215,22 @@ namespace ProductCtrl
         // 组一帧报文；values 为空则按 0 值成帧，并自动写校验和1/2
         public static byte[] Build(int msgId, IDictionary<string, double> values)
         {
-            int len = BytesOf(msgId);
-            if (len <= 0) return new byte[0];
-            byte[] frame = new byte[len];
+            return Build(msgId, values, BytesOf(msgId));
+        }
+
+        // frameLen 可覆盖：串口消息描述表的真实帧长（如 101 = 56 字节，信号定义只覆盖前 45 字节）
+        public static byte[] Build(int msgId, IDictionary<string, double> values, int frameLen)
+        {
+            if (frameLen <= 0) frameLen = BytesOf(msgId);
+            if (frameLen <= 0) return new byte[0];
+            byte[] frame = new byte[frameLen];
             List<RiuField> list = FieldsOf(msgId);
 
             for (int i = 0; i < list.Count; i++)
             {
                 RiuField f = list[i];
                 if (f.Name == "校验和1" || f.Name == "校验和2") continue;
+                if ((f.OffsetBits + f.LenBits + 7) / 8 > frameLen) continue;   // 超出帧长的字段不写
                 double v = 0;
                 if (values != null) values.TryGetValue(f.Name, out v);
                 uint raw;
@@ -237,47 +244,84 @@ namespace ProductCtrl
             return frame;
         }
 
-        // 校验和1/2：逐字节累加取低 8 位（校验和2 含校验和1 自身）
-        public static void ApplyChecksum(int msgId, byte[] frame)
+        // 校验和1/2：
+        //   依据 协议提取\通信.txt 表10 注「校验1 = 0～12 字节异或；校验2 = 0 减 0～13 字节之和」
+        //   以及 还原归档 07_校验计算.vi「整帧 Σbyte≡0 且 ⊕byte≡0」：
+        //     校验和1 = B0..B[n-3] 逐字节异或      → 落在倒数第 2 字节
+        //     校验和2 = 0 - Σ(B0..B[n-2]) 的低 8 位 → 落在末字节
+        //   （因此整帧 XOR 必为 0、SUM 必为 0 mod 256，可直接复核）
+        // 只有信号定义里带「校验和1/2」的报文才计算：100/200/300/400/500/600（收）与 201/401/501/601（发）；
+        // 101/301 的定义里没有校验和字段，保持原样。
+        public static bool HasChecksum(int msgId)
         {
-            List<RiuField> list = FieldsOf(msgId);
-            RiuField c1 = null, c2 = null;
-            for (int i = 0; i < list.Count; i++)
-            {
-                if (list[i].Name == "校验和1") c1 = list[i];
-                else if (list[i].Name == "校验和2") c2 = list[i];
-            }
-            if (c1 != null)
-            {
-                int b1 = c1.OffsetBits / 8;
-                int sum = 0;
-                for (int i = 0; i < b1 && i < frame.Length; i++) sum += frame[i];
-                RiuBits.Set(frame, c1.OffsetBits, c1.LenBits, (uint)(sum & 0xFF));
-            }
-            if (c2 != null)
-            {
-                int b2 = c2.OffsetBits / 8;
-                int sum = 0;
-                for (int i = 0; i < b2 && i < frame.Length; i++) sum += frame[i];
-                RiuBits.Set(frame, c2.OffsetBits, c2.LenBits, (uint)(sum & 0xFF));
-            }
+            Dictionary<string, RiuField> nm;
+            return ByName.TryGetValue(msgId, out nm) && nm.ContainsKey("校验和1") && nm.ContainsKey("校验和2");
         }
 
+        public static void ApplyChecksum(int msgId, byte[] frame)
+        {
+            if (frame == null || frame.Length < 3 || !HasChecksum(msgId)) return;
+            int n = frame.Length;
+            int x = 0;
+            for (int i = 0; i < n - 2; i++) x ^= frame[i];
+            frame[n - 2] = (byte)x;
+            int sum = 0;
+            for (int i = 0; i < n - 1; i++) sum += frame[i];
+            frame[n - 1] = (byte)((0 - sum) & 0xFF);
+        }
+
+        // 整帧复核：B0..B[n-2] 异或为 0（校验和1 自身被异或掉）且整帧累加为 0 mod 256
         public static bool CheckSum(int msgId, byte[] frame)
         {
+            if (frame == null || frame.Length < 3 || !HasChecksum(msgId)) return true;
+            int n = frame.Length;
+            int x = 0, sum = 0;
+            for (int i = 0; i < n - 1; i++) x ^= frame[i];
+            for (int i = 0; i < n; i++) sum += frame[i];
+            return x == 0 && (sum & 0xFF) == 0;
+        }
+
+        // 字段字节偏移（丢帧统计要读帧计数字，不写死字节号）
+        public static int ByteOffsetOf(int msgId, string fieldName)
+        {
+            Dictionary<string, RiuField> nm;
+            if (!ByName.TryGetValue(msgId, out nm)) return -1;
+            RiuField f;
+            if (!nm.TryGetValue(fieldName, out f)) return -1;
+            return f.OffsetBits / 8;
+        }
+
+        // 生成一帧模拟报文（长度可覆盖）：无硬件时也走同一套组帧/校验/解析链路
+        public static byte[] SimFrame(int msgId, int tick, int frameLen)
+        {
+            if (frameLen <= 0) frameLen = BytesOf(msgId);
+            if (frameLen <= 0) return new byte[0];
             List<RiuField> list = FieldsOf(msgId);
-            RiuField c1 = null, c2 = null;
+            Dictionary<string, double> vals = new Dictionary<string, double>();
             for (int i = 0; i < list.Count; i++)
             {
-                if (list[i].Name == "校验和1") c1 = list[i];
-                else if (list[i].Name == "校验和2") c2 = list[i];
+                RiuField f = list[i];
+                if (f.Name == "校验和1" || f.Name == "校验和2") continue;
+                if ((f.OffsetBits + f.LenBits + 7) / 8 > frameLen) continue;
+                if (IsHeaderName(f.Name)) continue;   // 包头/长度/计数单独写
+                vals[f.Name] = SimValue(f, tick);
             }
-            if (c1 == null && c2 == null) return true;
-            byte[] copy = (byte[])frame.Clone();
-            ApplyChecksum(msgId, copy);
-            if (c1 != null && RiuBits.Get(copy, c1.OffsetBits, c1.LenBits) != RiuBits.Get(frame, c1.OffsetBits, c1.LenBits)) return false;
-            if (c2 != null && RiuBits.Get(copy, c2.OffsetBits, c2.LenBits) != RiuBits.Get(frame, c2.OffsetBits, c2.LenBits)) return false;
-            return true;
+            byte[] frame = Build(msgId, vals, frameLen);
+            // 同步头：协议提取\通信.txt 表10 规定 字节0=0x55、字节1=0xAA（16 位常数 AA55 低字节先发）
+            SetFirstOf(frame, msgId, new string[] { "包头字1", "包头1" }, 0x55);
+            SetFirstOf(frame, msgId, new string[] { "包头字2", "包头2" }, 0xAA);
+            SetFirstOf(frame, msgId, new string[] { "帧计数字", "包计数字" }, (uint)(tick & 0xFF));
+            SetFirstOf(frame, msgId, new string[] { "帧长度字", "包长度字" }, (uint)frameLen);
+            ApplyChecksum(msgId, frame);
+            return frame;
+        }
+
+        private static void SetFirstOf(byte[] frame, int msgId, string[] names, uint v)
+        {
+            for (int i = 0; i < names.Length; i++)
+            {
+                if (ByteOffsetOf(msgId, names[i]) >= 0) { SetByField(frame, msgId, names[i], v); return; }
+            }
         }
 
         public static byte[] LastFrame(int msgId)
@@ -293,26 +337,8 @@ namespace ProductCtrl
             int total = 0;
             foreach (int msgId in MsgIds)
             {
-                int len = BytesOf(msgId);
-                if (len <= 0) continue;
-                byte[] frame = new byte[len];
-                List<RiuField> list = FieldsOf(msgId);
-                for (int i = 0; i < list.Count; i++)
-                {
-                    RiuField f = list[i];
-                    double v = SimValue(f, tick);
-                    uint raw;
-                    if (f.IsBit) raw = v != 0 ? 1u : 0u;
-                    else if (f.Signed) raw = unchecked((uint)(int)Math.Round(v / f.Lsb));
-                    else raw = unchecked((uint)(long)Math.Round(v / f.Lsb));
-                    RiuBits.Set(frame, f.OffsetBits, f.LenBits, raw);
-                }
-                // 包头/帧计数：真实的帧计数递增，便于观察帧流
-                SetByField(frame, msgId, "包头字1", 0xAA);
-                SetByField(frame, msgId, "包头字2", 0x55);
-                SetByField(frame, msgId, "帧计数字", (byte)(tick & 0xFF));
-                SetByField(frame, msgId, "帧长度字", (byte)len);
-                ApplyChecksum(msgId, frame);
+                byte[] frame = SimFrame(msgId, tick, BytesOf(msgId));
+                if (frame.Length == 0) continue;
                 total += Decode(msgId, frame);
             }
             return total;

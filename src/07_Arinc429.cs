@@ -268,6 +268,29 @@ namespace ProductCtrl
             return result;
         }
 
+        // 收发通道复位 + 启动（对应原 VI Init429_88：Channel_Reset → Rx/Tx Start）。
+        // 返回库函数原始返回码，0 = 成功；调用方据此判断是否真在收发。
+        public int ResetChannel(byte ch)
+        {
+            if (Simulated || !Opened) return -1;
+            try { return Chr429Native.CHR429_Channel_Reset(Handle, ch); }
+            catch { return -2; }
+        }
+
+        public int StartRx(byte ch)
+        {
+            if (Simulated || !Opened) return -1;
+            try { return Chr429Native.CHR429_Rx_Channel_Start(Handle, ch); }
+            catch { return -2; }
+        }
+
+        public int StartTx(byte ch)
+        {
+            if (Simulated || !Opened) return -1;
+            try { return Chr429Native.CHR429_Tx_Channel_Start(Handle, ch); }
+            catch { return -2; }
+        }
+
         // 实时采集：读一批字 -> 按标号解码 -> 写入全局（由主循环周期性调用）
         public int Poll()
         {
