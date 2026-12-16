@@ -342,6 +342,7 @@ namespace ProductCtrl
                 else if (dlg == "about") f = new AboutForm();
                 else if (dlg == "glovar") f = new UserSettingForm();
                 else if (dlg == "varmon") f = new VarMonitorForm();
+                else if (dlg == "commdebug") f = new CommDebugForm();
                 else if (dlg == "splash") f = new SplashForm();
                 if (f != null)
                 {
@@ -351,6 +352,18 @@ namespace ProductCtrl
                     if (shot.Length > 0) { ShotForm(f, shot); return; }
                     Application.Run(f); return;
                 }
+            }
+
+            // 主界面外壳（RIU 总线 + 菜单栏弹窗）：--shell [--shot=路径]
+            if (args.Length > 0 && args[0] == "--shell")
+            {
+                string shot = "";
+                for (int i = 0; i < args.Length; i++)
+                    if (args[i].StartsWith("--shot=")) shot = args[i].Substring(7);
+                RiuMainWindow sw = new RiuMainWindow();
+                if (shot.Length > 0) { ShotForm(sw, shot); return; }
+                Application.Run(sw);
+                return;
             }
 
             // 核心功能窗口：--core [--shot=路径]
@@ -572,9 +585,7 @@ namespace ProductCtrl
                 LoginModule.Check(au, ap, out info, out lm);
                 App.CurrentUser = info;
                 UserStats.Record(au);
-                FaithfulMainForm m = new FaithfulMainForm();
-                m.ProtocolVersion = "APSC 20A_C";
-                m.Text = "APS起动系统产品测控软件  [APSC 20A_C]  [" + App.RunModeText + "]";
+                RiuMainWindow m = new RiuMainWindow();
                 string sm = "";
                 for (int i = 0; i < args.Length; i++)
                     if (args[i].StartsWith("--shot=")) sm = args[i].Substring(7);
@@ -583,21 +594,16 @@ namespace ProductCtrl
                 return;
             }
 
-            VersionSelectForm vs = new VersionSelectForm();
-            if (vs.ShowDialog() != DialogResult.OK) return;
-
+            // 正式流程：登录 → 直接进主界面（RIU 总线），其它界面从菜单栏弹独立窗口
             LoginForm login = new LoginForm();
-            if (login.ShowDialog() == DialogResult.OK)
-            {
-                FaithfulMainForm main = new FaithfulMainForm();
-                main.ProtocolVersion = vs.SelectedVersion;
-                main.Text = "APS起动系统产品测控软件  [" + vs.SelectedVersion + "]";
-                string shotMain = "";
-                for (int i = 0; i < args.Length; i++)
-                    if (args[i].StartsWith("--shot=")) shotMain = args[i].Substring(7);
-                if (shotMain.Length > 0) { ShotForm(main, shotMain); return; }
-                Application.Run(main);
-            }
+            if (login.ShowDialog() != DialogResult.OK) return;
+
+            RiuMainWindow main = new RiuMainWindow();
+            string shotMain = "";
+            for (int i = 0; i < args.Length; i++)
+                if (args[i].StartsWith("--shot=")) shotMain = args[i].Substring(7);
+            if (shotMain.Length > 0) { ShotForm(main, shotMain); return; }
+            Application.Run(main);
         }
 
         // 递归扫描：同一容器内两个可见子控件「部分相交」（既非包含、也不是包住）才算压字

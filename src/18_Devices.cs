@@ -204,7 +204,12 @@ namespace ProductCtrl
 
         public bool Open(string com, out string msg)
         {
-            return Link.Open(com, 9600, Parity.None, 8, StopBits.One, out msg);
+            return Open(com, 9600, out msg);
+        }
+
+        public bool Open(string com, int baud, out string msg)
+        {
+            return Link.Open(com, baud, Parity.None, 8, StopBits.One, out msg);
         }
 
         private void Send(string cmd)

@@ -297,6 +297,10 @@ namespace ProductCtrl
 
         public bool Open(out string msg)
         {
+            RxCh = (byte)CommHub.IntValue("a429.rxch", RxCh);
+            TxCh = (byte)CommHub.IntValue("a429.txch", TxCh);
+            TxPeriodTicks = CommHub.IntValue("a429.period", TxPeriodTicks);
+            st.Endpoint = "AEC429_PCI_88S3 ch" + RxCh + "/" + TxCh;
             card = new Chr429Card(App.ExeDir);
             st.Opened = true;
             st.Simulated = card.Simulated;
@@ -463,9 +467,10 @@ namespace ProductCtrl
 
         public bool Open(out string msg)
         {
-            string com = CommHub.IniOr("串口", "电源", "COM11");
-            st.Endpoint = com + " 9600 8N1";
-            bool ok = Devices.Power.Open(com, out msg);
+            string com = CommHub.Value("power.com", CommHub.IniOr("串口", "电源", "COM11"));
+            int baud = CommHub.IntValue("power.baud", 9600);
+            st.Endpoint = com + " " + baud + " 8N1";
+            bool ok = Devices.Power.Open(com, baud, out msg);
             st.Opened = true;
             st.Simulated = Devices.Power.Link.Simulated;
             if (!ok) st.LastError = Devices.Power.Link.LastError;
@@ -524,8 +529,10 @@ namespace ProductCtrl
         {
             // 光盾不在 TestData.mdb 串口通道配置表里（该表只登记 RIU 4B/4C），
             // 端口只能取 INI，缺省沿用原工程默认 COM10。
-            string com = CommHub.IniOr("串口", "光盾", "COM10");
-            byte slave = (byte)CommHub.IniInt("串口", "光盾从站", 1);
+            string com = CommHub.Value("shield.com", CommHub.IniOr("串口", "光盾", "COM10"));
+            byte slave = (byte)CommHub.IntValue("shield.slave", CommHub.IniInt("串口", "光盾从站", 1));
+            ReadBase = (ushort)CommHub.IntValue("shield.regbase", ReadBase);
+            ReadCount = (ushort)CommHub.IntValue("shield.regcount", ReadCount);
             st.Endpoint = com + " 9600 8N1 从站" + slave;
             bool ok = Devices.Shield.Open(com, slave, out msg);
             st.Opened = true;
@@ -613,6 +620,7 @@ namespace ProductCtrl
         {
             StringBuilder sb = new StringBuilder();
             ProtocolVersion = ReadProtocolVersion();
+            LoadOverrides();   // 通讯调试覆盖配置（应用程序\通讯调试.ini），无文件则纯默认值
             string m;
 
             ApplyRiuConfig(Riu4B, "4B");
@@ -665,11 +673,57 @@ namespace ProductCtrl
             return a;
         }
 
-        // 串口通道配置表 + 串口消息描述表 → 一条 RIU 通道的完整参数
-        private static void ApplyRiuConfig(Riu422Channel ch, string which)
+        // ---- 通讯参数：默认值来自 DB/INI，可在「通讯调试」里覆盖并保存到 应用程序\通讯调试.ini ----
+        public static readonly Dictionary<string, string> Overrides = new Dictionary<string, string>();
+
+        public static string OverridePath()
         {
-            string com = which == "4B" ? "COM7" : "COM8";
-            int baud = 115200, dataBits = 8, parity = 2, stop = 1;
+            string dir = System.IO.Path.Combine(string.IsNullOrEmpty(App.ExeDir) ? "." : App.ExeDir, "应用程序");
+            return System.IO.Path.Combine(dir, "通讯调试.ini");
+        }
+
+        public static void LoadOverrides()
+        {
+            Overrides.Clear();
+            try
+            {
+                string p = OverridePath();
+                if (!System.IO.File.Exists(p)) return;
+                string[] lines = System.IO.File.ReadAllLines(p, Encoding.Default);
+                foreach (string raw in lines)
+                {
+                    string line = raw.Trim();
+                    if (line.Length == 0 || line.StartsWith(";") || line.StartsWith("[")) continue;
+                    int eq = line.IndexOf('=');
+                    if (eq <= 0) continue;
+                    Overrides[line.Substring(0, eq).Trim()] = line.Substring(eq + 1).Trim();
+                }
+                App.Log("通讯调试覆盖配置：已载入 " + Overrides.Count + " 项（" + p + "）");
+            }
+            catch (Exception ex) { App.Log("通讯调试覆盖配置读取失败：" + ex.Message); }
+        }
+
+        // 生效值：覆盖优先，其次默认值
+        public static string Value(string key, string def)
+        {
+            string v;
+            if (Overrides.TryGetValue(key, out v) && v.Length > 0) return v;
+            return def;
+        }
+
+        public static int IntValue(string key, int def)
+        {
+            int n;
+            return int.TryParse(Value(key, ""), out n) ? n : def;
+        }
+
+        // 串口通道配置表 + 串口消息描述表 的原始取值（不含覆盖），「恢复默认」用它回填
+        private static void ReadRiuDefaults(string which, out string com, out int baud, out int dataBits,
+            out int parity, out int stop, out int rx, out int rxLen, out int tx, out int txLen)
+        {
+            com = which == "4B" ? "COM7" : "COM8";
+            baud = 115200; dataBits = 8; parity = 2; stop = 1;
+            rx = 0; tx = 0; rxLen = 0; txLen = 0;
 
             DataTable pt = App.Table("串口通道配置表");
             if (pt != null)
@@ -690,7 +744,6 @@ namespace ProductCtrl
                 }
             }
 
-            int rx = 0, tx = 0, rxLen = 0, txLen = 0;
             DataTable mt = App.Table("串口消息描述表");
             if (mt != null)
             {
@@ -707,30 +760,151 @@ namespace ProductCtrl
             }
             if (rxLen <= 0) rxLen = RiuProtocol.BytesOf(rx);
             if (txLen <= 0) txLen = RiuProtocol.BytesOf(tx);
-            string note = "";
             // 信号定义表里 201 的校验和字段落在第 58/59 字节，DB 数据块长度写 58，
             // 取两者较大值避免截掉校验和；不一致时写进状态栏，不静默。
             int rxCsv = RiuProtocol.BytesOf(rx), txCsv = RiuProtocol.BytesOf(tx);
-            if (rxCsv > rxLen) { note += " 收帧长 DB " + rxLen + "→信号定义 " + rxCsv; rxLen = rxCsv; }
-            if (txCsv > txLen) { note += " 发帧长 DB " + txLen + "→按信号定义 " + txCsv; txLen = txCsv; }
-            if (note.Length > 0) App.Log(ch.Name + " 帧长取较大值：" + note);
+            if (rxCsv > rxLen) rxLen = rxCsv;
+            if (txCsv > txLen) txLen = txCsv;
+        }
+
+        // 串口通道配置表 + 串口消息描述表 → 一条 RIU 通道的完整参数（叠加通讯调试覆盖）
+        private static void ApplyRiuConfig(Riu422Channel ch, string which)
+        {
+            string com; int baud, dataBits, parity, stop, rx, rxLen, tx, txLen;
+            ReadRiuDefaults(which, out com, out baud, out dataBits, out parity, out stop,
+                out rx, out rxLen, out tx, out txLen);
+
+            string k = which == "4B" ? "riub." : "riuc.";
+            com = Value(k + "com", com);
+            baud = IntValue(k + "baud", baud);
+            dataBits = IntValue(k + "databits", dataBits);
+            parity = IntValue(k + "parity", parity);
+            stop = IntValue(k + "stop", stop);
+            rx = IntValue("riu.rxmsgid", rx);
+            rxLen = IntValue("riu.rxlen", rxLen);
+            tx = IntValue("riu.txmsgid", tx);
+            txLen = IntValue("riu.txlen", txLen);
+            ch.SendPeriodMs = IntValue("riu.period", ch.SendPeriodMs);
 
             // DB 的“校验位/停止位”按 VISA 枚举存：校验位 0=无 1=奇 2=偶 3=标志 4=空格；
             // 停止位 1=1 位、2=2 位。通信.txt 表10 注写“8 数据位 + 1 位奇校验 + 1 位停止位”，
             // 与 DB 的 2(偶) 不同，现场联调以能否收齐帧为准，此处先按 DB。
             ch.Configure(com, baud, ParityFrom(parity), dataBits,
                 stop == 2 ? StopBits.Two : StopBits.One,
-                rx, rxLen, tx, txLen, ("DB 校验位=" + parity + " 停=" + stop + note).Trim());
+                rx, rxLen, tx, txLen, "校验位=" + parity + " 停=" + stop);
         }
 
         private static void ApplyPxiConfig()
         {
-            string ip = IniOr("系统信息", "目标机IP", "");
-            int port = IniInt("系统信息", "目标机端口", 6001);
+            string ip = Value("pxi.ip", IniOr("系统信息", "目标机IP", PxiLink.Host));
+            int port = IntValue("pxi.port", IniInt("系统信息", "目标机端口", PxiLink.Port));
             // INI 写 192.168.0.200 / 报告写 201 / 共享变量写 .100，三处不一致，按 INI 取并记录
             if (ip.Length > 0) PxiLink.Host = ip;
             if (port > 0) PxiLink.Port = port;
-            Pxi.Status.Endpoint = PxiLink.Host + ":" + PxiLink.Port + "（INI 系统信息）";
+            Pxi.Status.Endpoint = PxiLink.Host + ":" + PxiLink.Port;
+        }
+
+        // 通讯调试界面用：全部参数的默认值与当前生效值
+        public static Dictionary<string, string> DefaultValues()
+        {
+            Dictionary<string, string> d = new Dictionary<string, string>();
+            string ver = ReadProtocolVersion();
+            string save = ProtocolVersion;
+            ProtocolVersion = ver;   // 默认值始终按数据库当前版本算
+
+            string com; int baud, dataBits, parity, stop, rx, rxLen, tx, txLen;
+            ReadRiuDefaults("4B", out com, out baud, out dataBits, out parity, out stop, out rx, out rxLen, out tx, out txLen);
+            d["riub.com"] = com; d["riub.baud"] = baud.ToString(); d["riub.databits"] = dataBits.ToString();
+            d["riub.parity"] = parity.ToString(); d["riub.stop"] = stop.ToString();
+            string com8; int b8, db8, p8, s8, rx8, rl8, tx8, tl8;
+            ReadRiuDefaults("4C", out com8, out b8, out db8, out p8, out s8, out rx8, out rl8, out tx8, out tl8);
+            d["riuc.com"] = com8; d["riuc.baud"] = b8.ToString(); d["riuc.databits"] = db8.ToString();
+            d["riuc.parity"] = p8.ToString(); d["riuc.stop"] = s8.ToString();
+            d["riu.rxmsgid"] = rx.ToString(); d["riu.rxlen"] = rxLen.ToString();
+            d["riu.txmsgid"] = tx.ToString(); d["riu.txlen"] = txLen.ToString();
+            d["riu.period"] = "50";
+            d["pxi.ip"] = IniOr("系统信息", "目标机IP", PxiLink.Host);
+            d["pxi.port"] = IniInt("系统信息", "目标机端口", PxiLink.Port).ToString();
+            d["a429.rxch"] = "1"; d["a429.txch"] = "1"; d["a429.period"] = "10";
+            d["power.com"] = IniOr("串口", "电源", "COM11"); d["power.baud"] = "9600";
+            d["shield.com"] = IniOr("串口", "光盾", "COM10");
+            d["shield.slave"] = IniInt("串口", "光盾从站", 1).ToString();
+            d["shield.regbase"] = "0"; d["shield.regcount"] = "4";
+
+            ProtocolVersion = save;
+            return d;
+        }
+
+        public static Dictionary<string, string> CurrentValues()
+        {
+            Dictionary<string, string> c = DefaultValues();
+            foreach (KeyValuePair<string, string> kv in Overrides)
+                if (c.ContainsKey(kv.Key) && kv.Value.Length > 0) c[kv.Key] = kv.Value;
+            return c;
+        }
+
+        // 保存覆盖配置并立即重开通道（无硬件仍按模拟，不静默）
+        public static string SaveOverrides(Dictionary<string, string> values, bool reopen)
+        {
+            Dictionary<string, string> def = DefaultValues();
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("; 通讯调试覆盖配置（由「通讯调试」界面生成，删除本文件即回到默认值）");
+            sb.AppendLine("; 默认值来源：TestData.mdb 串口通道配置表/串口消息描述表/协议版本加载 + System Config.ini");
+            sb.AppendLine("[通讯调试]");
+            List<string> keys = new List<string>();
+            foreach (KeyValuePair<string, string> kv in values) keys.Add(kv.Key);
+            keys.Sort(StringComparer.Ordinal);
+            for (int i = 0; i < keys.Count; i++)
+            {
+                string k = keys[i];
+                string v = values[k] == null ? "" : values[k].Trim();
+                string dv;
+                if (!def.TryGetValue(k, out dv)) dv = "";
+                // 与默认值相同的项不写，保持文件最小；需要显式留白时写 "-"
+                if (v == dv) continue;
+                if (v.Length == 0) continue;
+                sb.AppendLine(k + "=" + v);
+            }
+
+            string path = OverridePath();
+            string msg;
+            try
+            {
+                string dir = System.IO.Path.GetDirectoryName(path);
+                if (!string.IsNullOrEmpty(dir) && !System.IO.Directory.Exists(dir)) System.IO.Directory.CreateDirectory(dir);
+                System.IO.File.WriteAllText(path, sb.ToString(), Encoding.Default);
+                msg = "已保存到 " + path;
+            }
+            catch (Exception ex)
+            {
+                return "保存失败：" + ex.Message;
+            }
+            LoadOverrides();
+            if (reopen && Started)
+            {
+                CloseAll();
+                OpenAll();
+                msg += "；通道已按新参数重开";
+            }
+            App.Log("通讯调试保存：" + msg);
+            return msg;
+        }
+
+        public static string ResetOverrides(bool reopen)
+        {
+            string path = OverridePath();
+            try { if (System.IO.File.Exists(path)) System.IO.File.Delete(path); }
+            catch (Exception ex) { return "删除失败：" + ex.Message; }
+            Overrides.Clear();
+            string msg = "已恢复默认配置（删除 " + path + "）";
+            if (reopen && Started)
+            {
+                CloseAll();
+                OpenAll();
+                msg += "；通道已按默认参数重开";
+            }
+            App.Log("通讯调试：" + msg);
+            return msg;
         }
 
         private static Parity ParityFrom(int v)

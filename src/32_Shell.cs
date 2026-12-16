@@ -1,0 +1,268 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.Windows.Forms;
+
+namespace ProductCtrl
+{
+    // ============================================================
+    // 主界面外壳：RIU 总线界面常驻窗口，其它界面从菜单栏弹出独立窗口
+    //   界面：参数监控 / 参数曲线 / 系统校准 / 429通信 / 链路状态（核心）
+    //   通讯：通讯调试…（改上下位机地址、端口、429 通道、串口参数）、自检、重开通道
+    //   系统：用户管理 / 板卡自检 / 协议版本 / 全局变量 / 初始化日志 / 运行模式 / 退出
+    // ============================================================
+    public sealed class RiuMainWindow : Form
+    {
+        private readonly RiuMainPanel riu = new RiuMainPanel();
+        private ToolStripStatusLabel lblUser, lblRight, lblMode, lblComm, lblClock;
+        private System.Windows.Forms.Timer timer;
+        private int tick;
+        private DateTime lastClock = DateTime.MinValue;
+
+        public RiuMainWindow()
+        {
+            string ver = CommHub.ReadProtocolVersion();
+            Text = "APS起动系统产品测控软件  [" + ver + "]  [" + App.RunModeText + "]";
+            AutoScaleMode = AutoScaleMode.None;
+            StartPosition = FormStartPosition.Manual;
+            Location = Screen.PrimaryScreen.WorkingArea.Location;
+            Rectangle wa = Screen.PrimaryScreen.WorkingArea;
+            ClientSize = new Size(Math.Min(riu.Width, wa.Width), Math.Min(riu.Height + 56, wa.Height));
+            BackColor = Ui.Bg;
+
+            MenuStrip menu = new MenuStrip();
+            ToolStripMenuItem mView = new ToolStripMenuItem("界面");
+            mView.DropDownItems.Add("产品电接口参数监控", null, delegate { OpenPanel("产品电接口参数监控", new MonitorPanel()); });
+            mView.DropDownItems.Add("产品参数曲线", null, delegate { OpenPanel("产品参数曲线", new CurveFaithfulPanel()); });
+            mView.DropDownItems.Add("系统校准", null, delegate { OpenPanel("系统校准", new CalibFaithfulPanel()); });
+            mView.DropDownItems.Add("429通信", null, delegate { OpenPanel("429通信", new Comm429FaithfulPanel()); });
+            mView.DropDownItems.Add(new ToolStripSeparator());
+            mView.DropDownItems.Add("链路状态总览", null, delegate { new CoreWindow().Show(this); });
+            menu.Items.Add(mView);
+
+            ToolStripMenuItem mComm = new ToolStripMenuItem("通讯");
+            mComm.DropDownItems.Add("通讯调试…", null, delegate { ShowCommDebug(); });
+            mComm.DropDownItems.Add("通讯自检（生成报告）", null, delegate { RunSelftest(); });
+            mComm.DropDownItems.Add(new ToolStripSeparator());
+            mComm.DropDownItems.Add("按当前参数重开全部通道", null, delegate { ReopenComm(); });
+            menu.Items.Add(mComm);
+
+            ToolStripMenuItem mSys = new ToolStripMenuItem("系统");
+            mSys.DropDownItems.Add("协议版本选择", null, delegate { M_Version(); });
+            mSys.DropDownItems.Add("用户管理", null, delegate { UserAdminForm f = new UserAdminForm(); f.ShowDialog(this); });
+            mSys.DropDownItems.Add("用户管理设置", null, delegate { UserSettingForm f = new UserSettingForm(); f.ShowDialog(this); });
+            mSys.DropDownItems.Add("板卡自检", null, delegate { BoardSelfTestForm f = new BoardSelfTestForm(); f.ShowDialog(this); });
+            mSys.DropDownItems.Add("全局变量监视", null, delegate { VarMonitorForm.ShowWindow(this); });
+            mSys.DropDownItems.Add("查看初始化日志", null, delegate { MessageBox.Show(this, App.InitLog, "初始化日志"); });
+            mSys.DropDownItems.Add("设置APSC供电电压…", null, delegate { M_SetVoltage(); });
+            mSys.DropDownItems.Add("切换运行模式（数据模拟 / 实时采集）", null, delegate { M_ToggleMode(); });
+            mSys.DropDownItems.Add("重新初始化", null, delegate { M_Reinit(); });
+            mSys.DropDownItems.Add("退出", null, delegate { Close(); });
+            menu.Items.Add(mSys);
+
+            ToolStripMenuItem mAbout = new ToolStripMenuItem("关于");
+            mAbout.Click += delegate { AboutForm f = new AboutForm(); f.ShowDialog(this); };
+            menu.Items.Add(mAbout);
+            MainMenuStrip = menu;
+
+            StatusStrip status = new StatusStrip();
+            lblUser = new ToolStripStatusLabel("用户: " + (App.CurrentUser == null ? "未登录" : App.CurrentUser.Name));
+            lblRight = new ToolStripStatusLabel("权限: " + (App.CurrentUser == null ? "-" : App.CurrentUser.Right));
+            lblMode = new ToolStripStatusLabel("模式: " + App.RunModeText);
+            lblComm = new ToolStripStatusLabel("通讯: 未启动");
+            lblClock = new ToolStripStatusLabel("");
+            status.Items.Add(lblUser);
+            status.Items.Add(lblRight);
+            status.Items.Add(lblMode);
+            status.Items.Add(new ToolStripStatusLabel("    "));
+            status.Items.Add(lblComm);
+            status.Items.Add(new ToolStripStatusLabel("        "));
+            status.Items.Add(lblClock);
+
+            // 停靠顺序：先加填充区，再加菜单/状态栏，菜单与状态栏才会各占自己的边
+            Panel host = new Panel();
+            host.Dock = DockStyle.Fill;
+            host.BackColor = Ui.Bg;
+            host.AutoScroll = true;
+            riu.Location = new Point(0, 0);
+            host.Controls.Add(riu);
+            Controls.Add(host);
+            Controls.Add(status);
+            Controls.Add(menu);
+        }
+
+        protected override void OnShown(EventArgs e)
+        {
+            base.OnShown(e);
+            FitPanel();
+            CommHub.OpenAll();
+            timer = new System.Windows.Forms.Timer();
+            timer.Interval = 100;
+            timer.Tick += delegate { Tick(); };
+            timer.Start();
+            RefreshStatus();
+        }
+
+        // RIU 面板按原设计尺寸绘制，窗口小于面板时等比缩放铺满（与主壳一致）
+        private void FitPanel()
+        {
+            Control host = riu.Parent;
+            int aw = host == null ? 0 : host.ClientSize.Width;
+            int ah = host == null ? 0 : host.ClientSize.Height;
+            if (aw < 300 || ah < 300 || riu.Width <= 0 || riu.Height <= 0) return;
+            double fs = Math.Min((double)aw / riu.Width, (double)ah / riu.Height);
+            if (fs > 1.5) fs = 1.5;
+            if (Math.Abs(fs - 1.0) < 0.001) return;
+            Ui.Scale(riu, fs);
+            riu.Size = new Size((int)(riu.Width * fs), (int)(riu.Height * fs));
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (timer != null) timer.Stop();
+            CommHub.CloseAll();
+            base.OnFormClosing(e);
+        }
+
+        private void Tick()
+        {
+            tick++;
+            CommHub.PollAll(tick);
+            if (tick % 3 == 0) RefreshStatus();
+            if (DateTime.Now.Subtract(lastClock).TotalSeconds >= 1.0)
+            {
+                lastClock = DateTime.Now;
+                lblClock.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+            }
+        }
+
+        private void RefreshStatus()
+        {
+            int online = 0, sim = 0;
+            for (int i = 0; i < CommHub.All.Length; i++)
+            {
+                ChanStatus s = CommHub.All[i].Status;
+                if (s.Simulated) sim++;
+                else if (s.Opened) online++;
+            }
+            lblComm.Text = string.Format("通讯: 在线 {0} / 模拟 {1} / 共 {2}   {3}R/{4}T 帧长 {5}/{6}",
+                online, sim, CommHub.All.Length,
+                CommHub.Riu4B.RxMsgId, CommHub.Riu4B.TxMsgId,
+                CommHub.Riu4B.RxLen, CommHub.Riu4B.TxLen);
+            lblMode.Text = "模式: " + App.RunModeText;
+        }
+
+        // 其它界面一律独立窗口，不做选项卡
+        private void OpenPanel(string title, Control panel)
+        {
+            try
+            {
+                PanelWindow w = new PanelWindow(title, panel);
+                w.Show(this);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "打开「" + title + "」失败：" + ex.Message, "界面", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void ShowCommDebug()
+        {
+            CommDebugForm f = new CommDebugForm();
+            f.ShowDialog(this);
+            RefreshStatus();
+        }
+
+        private void ReopenComm()
+        {
+            CommHub.CloseAll();
+            CommHub.OpenAll();
+            RefreshStatus();
+        }
+
+        private void RunSelftest()
+        {
+            string report = CommHub.Selftest(20);
+            string path = Path.Combine(App.ExeDir, "selftest.txt");
+            try { File.WriteAllText(path, report, System.Text.Encoding.UTF8); } catch { }
+            RefreshStatus();
+            if (MessageBox.Show(this, report + "\r\n报告已写入：" + path + "\r\n\r\n是否打开报告？", "核心通讯自检",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+            {
+                try { Process.Start("notepad.exe", "\"" + path + "\""); } catch { }
+            }
+        }
+
+        private void M_Version()
+        {
+            VersionSelectForm f = new VersionSelectForm();
+            if (f.ShowDialog(this) == DialogResult.OK)
+            {
+                // 协议版本落在数据库「协议版本加载」表，重开通道即按新版本取报文号与帧长
+                CommHub.CloseAll();
+                CommHub.OpenAll();
+                Text = "APS起动系统产品测控软件  [" + CommHub.ProtocolVersion + "]  [" + App.RunModeText + "]";
+                RefreshStatus();
+                MessageBox.Show(this, "已切换协议版本：" + CommHub.ProtocolVersion + "（报文 "
+                    + CommHub.Riu4B.RxMsgId + "R/" + CommHub.Riu4B.TxMsgId + "T）", "协议版本");
+            }
+        }
+
+        private void M_SetVoltage()
+        {
+            string v = Microsoft.VisualBasic.Interaction.InputBox(
+                "设置 APSC 供电电压（V），当前设定 " + Devices.Power.SetVoltage.ToString("0.0") + " V",
+                "程控电源", Devices.Power.SetVoltage.ToString("0.0"));
+            double d;
+            if (double.TryParse(v, out d) && d >= 0 && d <= 40)
+            {
+                Devices.Power.SetVoltage = d;
+                Devices.Power.Output = true;
+                Devices.Power.Apply();
+                App.Log("程控电源设定电压 " + d.ToString("0.0") + " V");
+            }
+        }
+
+        private void M_ToggleMode()
+        {
+            App.SimulateMode = !App.SimulateMode;
+            lblMode.Text = "模式: " + App.RunModeText;
+            App.Log("切换运行模式：" + App.RunModeText);
+            ReopenComm();
+        }
+
+        private void M_Reinit()
+        {
+            string msg;
+            InitModule.Run(out msg);
+            string pmsg;
+            ProtocolRepo.Load(out pmsg);
+            string rmsg;
+            RiuProtocol.Load(out rmsg);
+            CommHub.CloseAll();
+            CommHub.OpenAll();
+            RefreshStatus();
+            MessageBox.Show(this, msg + "\r\n" + pmsg + "\r\n" + rmsg, "重新初始化");
+        }
+    }
+
+    // 把任意面板包成独立窗口（原面板按设计尺寸摆放，窗口超出屏幕时带滚动条）
+    public sealed class PanelWindow : Form
+    {
+        public PanelWindow(string title, Control panel)
+        {
+            Text = title;
+            StartPosition = FormStartPosition.CenterParent;
+            BackColor = Ui.Bg;
+            AutoScroll = true;
+            panel.Location = new Point(0, 0);
+            Controls.Add(panel);
+            Rectangle wa = Screen.PrimaryScreen.WorkingArea;
+            int w = Math.Min(Math.Max(panel.Width + 20, 900), wa.Width - 40);
+            int h = Math.Min(Math.Max(panel.Height + 20, 600), wa.Height - 40);
+            ClientSize = new Size(w, h);
+        }
+    }
+}
