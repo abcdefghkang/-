@@ -30,12 +30,11 @@ namespace ProductCtrl
             string ver = CommHub.ReadProtocolVersion();
             Text = "APS起动系统产品测控软件  [" + ver + "]  [" + App.RunModeText + "]";
             AutoScaleMode = AutoScaleMode.None;
-            StartPosition = FormStartPosition.Manual;
-            Location = Screen.PrimaryScreen.WorkingArea.Location;
             Rectangle wa = Screen.PrimaryScreen.WorkingArea;
             ClientSize = new Size(Math.Min(riu.Width, wa.Width), Math.Min(riu.Height + 56, wa.Height));
             MinimumSize = new Size(1024, 680);
-            StartPosition = FormStartPosition.CenterScreen;
+            // 最大化：客户区正好等于工作区（1920x1080 屏 + 任务栏），面板按 1:1 显示不被缩放
+            WindowState = FormWindowState.Maximized;
             BackColor = Ui.Face;
 
             MenuStrip menu = new MenuStrip();
