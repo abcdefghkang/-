@@ -19,23 +19,25 @@ namespace ProductCtrl
         public const int CONTENT_H = DESIGN_H - TASKBAR_H;
         public const int CANVAS_H = 955;          // 去掉菜单/工具栏/状态栏后的可用高度
 
-        public static Font F = new Font("Microsoft YaHei", 9f);
-        public static Font FS = new Font("Microsoft YaHei", 8f);
-        public static Font FB = new Font("Microsoft YaHei", 9f, FontStyle.Bold);
-        public static Font FT = new Font("Microsoft YaHei", 17f, FontStyle.Bold);
+        // 字体整体放大一档（原 9/8/9/17），布局坐标保持不变
+        public static Font F = new Font("Microsoft YaHei", 10f);
+        public static Font FS = new Font("Microsoft YaHei", 9f);
+        public static Font FB = new Font("Microsoft YaHei", 10f, FontStyle.Bold);
+        public static Font FT = new Font("Microsoft YaHei", 18f, FontStyle.Bold);
 
-        public static Color Bg = Color.FromArgb(228, 228, 228);
-        public static readonly Color FpBg = Color.FromArgb(228, 228, 228);
+        // 配色统一到浅灰蓝背景 + 更干净的边框，控件位置与尺寸不动
+        public static Color Bg = Color.FromArgb(241, 244, 249);
+        public static readonly Color FpBg = Color.FromArgb(241, 244, 249);
         public static readonly Color FpField = Color.White;
-        public static readonly Color FpFrame = Color.FromArgb(96, 96, 96);
-        public static readonly Color FpLedOn = Color.FromArgb(0, 190, 60);
-        public static readonly Color FpLedOff = Color.FromArgb(70, 120, 70);
+        public static readonly Color FpFrame = Color.FromArgb(176, 186, 200);
+        public static readonly Color FpLedOn = Color.FromArgb(23, 163, 74);
+        public static readonly Color FpLedOff = Color.FromArgb(150, 160, 172);
         public static Font FV = new Font("宋体", 11f);
-        public static Color PanelBg = Color.FromArgb(214, 228, 242);
-        public static Color Blue = Color.FromArgb(44, 111, 175);
+        public static Color PanelBg = Color.FromArgb(232, 239, 248);
+        public static Color Blue = Color.FromArgb(31, 111, 235);
         public static Color FieldBg = Color.White;
-        public static Color LedOn = Color.FromArgb(46, 160, 67);
-        public static Color LedOff = Color.FromArgb(170, 170, 170);
+        public static Color LedOn = Color.FromArgb(23, 163, 74);
+        public static Color LedOff = Color.FromArgb(170, 176, 186);
 
         public static readonly List<string> ValueKeys = new List<string>();
         public static readonly List<string> LedKeys = new List<string>();
