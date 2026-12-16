@@ -16,10 +16,10 @@
 
 | 状态 | 数量 | 占比 |
 |---|---|---|
-| ✅ | 7 | 1.1% |
+| ✅ | 8 | 1.2% |
 | ◐ | 388 | 60.2% |
 | ○ | 201 | 31.2% |
-| ✗ | 49 | 7.6% |
+| ✗ | 48 | 7.4% |
 | 合计 | 645 | 100% |
 
 按子系统：
@@ -29,12 +29,12 @@
 | （上位机根） | 1 | 1 | 0 | 0 | 0 |
 | 429通信 | 47 | 0 | 47 | 0 | 0 |
 | 采集控制 | 10 | 0 | 10 | 0 | 0 |
-| 测试操作 | 291 | 5 | 182 | 55 | 49 |
+| 测试操作 | 291 | 5 | 183 | 55 | 48 |
 | 设备驱动 | 38 | 0 | 38 | 0 | 0 |
-| 通用模块 | 37 | 0 | 37 | 0 | 0 |
+| 通用模块 | 37 | 1 | 36 | 0 | 0 |
 | 协议控制 | 221 | 1 | 74 | 146 | 0 |
 
-## 2. 明确缺口（✗，共 49 条）
+## 2. 明确缺口（✗，共 48 条）
 
 | VI | 说明 |
 |---|---|
@@ -82,13 +82,12 @@
 | 测试操作\支持文件\Formula(Program)\UsrDefinedVariableToStdVariable.vi | ✗ 未实现：公式引擎/参数配置 |
 | 测试操作\支持文件\Formula(Program)\VariableIsDefined.vi | ✗ 未实现：公式引擎/参数配置 |
 | 测试操作\支持文件\Formula(Program)\变量索引转公式解析变量命名.vi | ✗ 未实现：公式引擎/参数配置 |
-| 测试操作\支持文件\Log File\Action Log File ( 产品参数记录 ).vi | ✗ 未落盘：只有内存日志 |
-| 测试操作\支持文件\Log File\Action Log File ( 日志 ).vi | ✗ 未落盘：只有内存日志 |
-| 测试操作\支持文件\Log File\Action Log File ( 软件参数记录 ).vi | ✗ 未落盘：只有内存日志 |
-| 测试操作\支持文件\Log File\Action Log File States.ctl | ✗ 未落盘：只有内存日志 |
-| 测试操作\支持文件\Log File\Action Log File.vi | ✗ 未落盘：只有内存日志 |
+| 测试操作\支持文件\Log File\Action Log File ( 产品参数记录 ).vi | ✗ 未实现：产品/软件参数记录日志 |
+| 测试操作\支持文件\Log File\Action Log File ( 软件参数记录 ).vi | ✗ 未实现：产品/软件参数记录日志 |
+| 测试操作\支持文件\Log File\Action Log File States.ctl | ✗ 未实现：产品/软件参数记录日志 |
+| 测试操作\支持文件\Log File\Action Log File.vi | ✗ 未实现：产品/软件参数记录日志 |
 
-## 3. 已逐条核对（✅，共 7 条）
+## 3. 已逐条核对（✅，共 8 条）
 
 | VI | C# 对应 | 说明 |
 |---|---|---|
@@ -97,6 +96,7 @@
 | 测试操作\系统校准(APSC).vi | 13c_Calib.cs | ✅ 已核对（四页几何+事件帧） |
 | 测试操作\支持文件\Max Line Value\Action Line MAX Val States.ctl | 13e_Curve.cs | ✅ 已核对（最大值/在时刻取法） |
 | 测试操作\支持文件\Max Line Value\Action Max Line Value.vi | 13e_Curve.cs | ✅ 已核对（最大值/在时刻取法） |
+| 通用模块\01_系统支持\Write log.vi | 00_Common.cs（App.Log） | ✅ 已对齐（应用程序\试验日志.log，%H:%M:%S%1u） |
 | 系统初始化.vi | 01_Init.cs | ✅ 已核对（初始化 11 步/数据库/版本） |
 | 协议控制\RIU总线_MainVI.vi | 14_FaithfulMain.cs、13b_Panels.cs | ✅ 已核对（11 页签几何+控件） |
 
@@ -388,11 +388,11 @@
 
 | VI / CTL | C# 对应 | 状态 |
 |---|---|---|
-| Action Log File ( 产品参数记录 ).vi | 00_Common.cs（App.Log） | ✗ 未落盘：只有内存日志 |
-| Action Log File ( 日志 ).vi | 00_Common.cs（App.Log） | ✗ 未落盘：只有内存日志 |
-| Action Log File ( 软件参数记录 ).vi | 00_Common.cs（App.Log） | ✗ 未落盘：只有内存日志 |
-| Action Log File States.ctl | 00_Common.cs（App.Log） | ✗ 未落盘：只有内存日志 |
-| Action Log File.vi | 00_Common.cs（App.Log） | ✗ 未落盘：只有内存日志 |
+| Action Log File ( 产品参数记录 ).vi | （无） | ✗ 未实现：产品/软件参数记录日志 |
+| Action Log File ( 日志 ).vi | 00_Common.cs（App.Log） | ◐ 试验日志通道已落盘，参数记录通道未接 |
+| Action Log File ( 软件参数记录 ).vi | （无） | ✗ 未实现：产品/软件参数记录日志 |
+| Action Log File States.ctl | （无） | ✗ 未实现：产品/软件参数记录日志 |
+| Action Log File.vi | （无） | ✗ 未实现：产品/软件参数记录日志 |
 
 ### 测试操作\支持文件\Main Parameter（5）
 
@@ -720,7 +720,7 @@
 |---|---|---|
 | Glo_全局变量.vi | 00_Common.cs | ◐ 等效实现（.NET 原生替代） |
 | Global Variable.vi | 00_Common.cs | ◐ 等效实现（.NET 原生替代） |
-| Write log.vi | 00_Common.cs | ◐ 等效实现（.NET 原生替代） |
+| Write log.vi | 00_Common.cs（App.Log） | ✅ 已对齐（应用程序\试验日志.log，%H:%M:%S%1u） |
 
 ### 通用模块\01_系统支持\配置全局（1）
 

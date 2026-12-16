@@ -267,9 +267,39 @@ namespace ProductCtrl
             return new List<SignalDef>();
         }
 
+        // ---- 运行日志落盘：对应原工程 通用模块\01_系统支持\Write log.vi ----
+        // 原 VI 常量：目录「应用程序」、文件名「试验日志」、后缀 .log、时间格式 %H:%M:%S%1u；
+        // 写失败走 Clear Errors 吞掉，不阻塞主流程。
+        private static readonly object logLock = new object();
+        private static bool logBroken = false;
+
+        public static string LogFilePath()
+        {
+            string dir = Path.Combine(string.IsNullOrEmpty(ExeDir) ? "." : ExeDir, "应用程序");
+            return Path.Combine(dir, "试验日志.log");
+        }
+
         public static void Log(string s)
         {
-            InitLog += "[" + DateTime.Now.ToString("HH:mm:ss") + "] " + s + "\r\n";
+            DateTime now = DateTime.Now;
+            InitLog += "[" + now.ToString("HH:mm:ss") + "] " + s + "\r\n";
+            lock (logLock)
+            {
+                if (logBroken) return;
+                try
+                {
+                    string f = LogFilePath();
+                    string dir = Path.GetDirectoryName(f);
+                    if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir)) Directory.CreateDirectory(dir);
+                    // %H:%M:%S%1u → 时分秒 + 十分之一秒
+                    string line = now.ToString("HH:mm:ss") + "." + (now.Millisecond / 100) + " " + s + "\r\n";
+                    File.AppendAllText(f, line, Encoding.Default);
+                }
+                catch
+                {
+                    logBroken = true;
+                }
+            }
         }
     }
 
