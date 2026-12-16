@@ -98,7 +98,12 @@
     <Compile Include="src\22_Commands.cs" />
     <Compile Include="src\24_LabViewBridge.cs" />
     <Compile Include="src\25_SharedVars.cs" />
-    <Compile Include="src\26_SharedVarBinding.cs" />    <Compile Include="src\30_CommCore.cs" />    <Compile Include="src\23_VarMonitor.cs">
+    <Compile Include="src\26_SharedVarBinding.cs" />
+    <Compile Include="src\30_CommCore.cs" />
+    <Compile Include="src\31_CoreWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="src\23_VarMonitor.cs">
       <SubType>Form</SubType>
     </Compile>
   </ItemGroup>

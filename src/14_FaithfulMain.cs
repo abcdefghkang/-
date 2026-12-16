@@ -353,6 +353,25 @@ namespace ProductCtrl
                 }
             }
 
+            // 核心功能窗口：--core [--shot=路径]
+            if (args.Length > 0 && args[0] == "--core")
+            {
+                string shot = "";
+                CoreWindow w = new CoreWindow();
+                for (int i = 0; i < args.Length; i++)
+                {
+                    if (args[i].StartsWith("--shot=")) shot = args[i].Substring(7);
+                    else if (args[i].StartsWith("--coretab="))
+                    {
+                        int t;
+                        if (int.TryParse(args[i].Substring(10), out t)) w.StartTab = t;
+                    }
+                }
+                if (shot.Length > 0) { ShotForm(w, shot); return; }
+                Application.Run(w);
+                return;
+            }
+
             // 核心通讯自检：--selftest[=轮询次数]，把每条通道的收发计数写到 selftest.txt
             if (args.Length > 0 && args[0].StartsWith("--selftest"))
             {
