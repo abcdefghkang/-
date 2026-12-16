@@ -182,6 +182,11 @@ namespace ProductCtrl
             c.K1Edit = AddEditor(StyleDigital(pg, "新系数K", ""), "");
             c.B1Edit = AddEditor(StyleDigital(pg, "新系数B", ""), "");
 
+            // BuildInfo 建下拉框时已自动选中第 1 个信号，那时 K0/B0 数字框还没创建，
+            // 这里重刷一次，把数据库/CSV 里读到的原系数真正显示到界面上
+            if (c.NameCb != null && c.NameCb.SelectedIndex >= 0)
+                SelectSignal(c, c.NameCb.SelectedIndex);
+
             c.Grid = FindCtl<DataGridView>(pg, kind + "线性拟合表");
             if (c.Grid != null)
             {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Data.OleDb;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -1114,17 +1115,126 @@ namespace ProductCtrl
     }
 
     // ============================================================
-    // 校准系数落盘：本机没有 ACE OLEDB 驱动，写不进 TestData.mdb，
-    // 改为 exe 目录下的「校准系数.csv」覆盖表，重启后仍然生效。
+    // 校准系数落盘：优先写 TestData.mdb 的「校准系数」表（ACE 12.0，32 位已装），
+    // 同时镜像 exe 目录下的「校准系数.csv」；驱动/库不可用时只读写 CSV。
     // ============================================================
     internal static class CalibStore
     {
+        private const string Table = "校准系数";
+
         private static string FilePath()
         {
             return System.IO.Path.Combine(App.ExeDir, "校准系数.csv");
         }
 
+        private static string ConnStr()
+        {
+            return "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + App.MdbPath +
+                ";Persist Security Info=False;";
+        }
+
         public static void Load()
+        {
+            if (!LoadDb()) LoadCsv();
+        }
+
+        // ---------------- 数据库 ----------------
+        private static bool LoadDb()
+        {
+            if (string.IsNullOrEmpty(App.MdbPath) || !System.IO.File.Exists(App.MdbPath)) return false;
+            try
+            {
+                using (OleDbConnection c = new OleDbConnection(ConnStr()))
+                {
+                    c.Open();
+                    using (OleDbCommand q = new OleDbCommand(
+                        "SELECT 类型,信号ID,校准K,校准B FROM [" + Table + "]", c))
+                    using (OleDbDataReader r = q.ExecuteReader())
+                    {
+                        while (r.Read())
+                        {
+                            string kind = r.IsDBNull(0) ? "" : Convert.ToString(r.GetValue(0));
+                            string id = r.IsDBNull(1) ? "" : Convert.ToString(r.GetValue(1));
+                            double k = r.IsDBNull(2) ? 0 : Convert.ToDouble(r.GetValue(2));
+                            double b = r.IsDBNull(3) ? 0 : Convert.ToDouble(r.GetValue(3));
+                            SignalDef s = Find(kind, id);
+                            if (s == null) continue;
+                            s.CalK = k == 0 ? 1 : k;
+                            s.CalB = b;
+                        }
+                    }
+                }
+                App.Log("校准系数: 已从 TestData.mdb 读取");
+                return true;
+            }
+            catch (Exception ex)
+            {
+                App.Log("校准系数读取（数据库）不可用，改用 CSV: " + ex.Message);
+                return false;
+            }
+        }
+
+        // 老库没有这张表，首次保存时按五列建表（不改动任何已有表）
+        private static void EnsureTable(OleDbConnection c)
+        {
+            try
+            {
+                using (OleDbCommand q = new OleDbCommand("SELECT TOP 1 类型 FROM [" + Table + "]", c))
+                    q.ExecuteScalar();
+            }
+            catch
+            {
+                using (OleDbCommand d = new OleDbCommand(
+                    "CREATE TABLE [" + Table + "] (类型 TEXT(10), 信号ID TEXT(60), 信号名称 TEXT(120), " +
+                    "校准K DOUBLE, 校准B DOUBLE)", c))
+                    d.ExecuteNonQuery();
+            }
+        }
+
+        private static void SaveDb(string kind, SignalDef s)
+        {
+            if (string.IsNullOrEmpty(App.MdbPath) || !System.IO.File.Exists(App.MdbPath)) return;
+            try
+            {
+                using (OleDbConnection c = new OleDbConnection(ConnStr()))
+                {
+                    c.Open();
+                    EnsureTable(c);
+                    int n;
+                    using (OleDbCommand u = new OleDbCommand(
+                        "UPDATE [" + Table + "] SET 信号名称=?, 校准K=?, 校准B=? WHERE 类型=? AND 信号ID=?", c))
+                    {
+                        u.Parameters.AddWithValue("p1", s.Name);
+                        u.Parameters.AddWithValue("p2", s.CalK);
+                        u.Parameters.AddWithValue("p3", s.CalB);
+                        u.Parameters.AddWithValue("p4", kind);
+                        u.Parameters.AddWithValue("p5", s.SignalId);
+                        n = u.ExecuteNonQuery();
+                    }
+                    if (n == 0)
+                    {
+                        using (OleDbCommand i = new OleDbCommand(
+                            "INSERT INTO [" + Table + "] (类型,信号ID,信号名称,校准K,校准B) VALUES (?,?,?,?,?)", c))
+                        {
+                            i.Parameters.AddWithValue("p1", kind);
+                            i.Parameters.AddWithValue("p2", s.SignalId);
+                            i.Parameters.AddWithValue("p3", s.Name);
+                            i.Parameters.AddWithValue("p4", s.CalK);
+                            i.Parameters.AddWithValue("p5", s.CalB);
+                            i.ExecuteNonQuery();
+                        }
+                    }
+                }
+                App.Log("校准系数已写入 TestData.mdb: " + kind + "/" + s.SignalId);
+            }
+            catch (Exception ex)
+            {
+                App.Log("校准系数写入数据库失败（CSV 已保留）: " + ex.Message);
+            }
+        }
+
+        // ---------------- CSV（镜像 / 兜底） ----------------
+        private static void LoadCsv()
         {
             try
             {
@@ -1151,6 +1261,12 @@ namespace ProductCtrl
         public static void Save(string kind, SignalDef s)
         {
             if (s == null) return;
+            SaveCsv(kind, s);
+            SaveDb(kind, s);
+        }
+
+        private static void SaveCsv(string kind, SignalDef s)
+        {
             try
             {
                 string f = FilePath();
