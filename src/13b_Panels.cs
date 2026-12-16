@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.OleDb;
 using System.Drawing;
 using System.Windows.Forms;
@@ -219,16 +220,16 @@ namespace ProductCtrl
             Panel p = Get(label);
             if (p == null) return;
             // 红色「调用状态」条：未下发前是中性灰，下发后用绿/红表示结果
-            Label red = Ui.Label("调用状态<" + ver + ">：就绪", 2, 22, 260, 26);
+            Label red = Ui.Label("调用状态<" + ver + ">：就绪", 2, 22, 200, 26);
             red.BackColor = Color.FromArgb(226, 232, 238);
             red.ForeColor = Ui.Text;
             red.TextAlign = ContentAlignment.MiddleCenter;
             red.Font = Ui.FB;
             p.Controls.Add(red);
             // 布尔命令位：圆形指示灯（绿=选中、灰=未选中），点击切换
-            p.Controls.Add(BoolLamp("系统运行命令", 268, 24, 120, true));
-            p.Controls.Add(BoolLamp("读取APS系统及关键LRU", 392, 24, 190, false));
-            p.Controls.Add(BoolLamp("设置APS系统及关键LRU", 586, 24, 186, false));
+            p.Controls.Add(BoolLamp("系统运行命令", 210, 22, 128, true));
+            p.Controls.Add(BoolLamp("读取APS系统及关键LRU", 342, 22, 200, false));
+            p.Controls.Add(BoolLamp("设置APS系统及关键LRU", 546, 22, 200, false));
             // 3 列 × 12 行：每列 5 条命令 + 7 条预留（与原界面一致，行内只有图标和文字）
             int rows = 12;
             int bw = (p.Width - 8) / 3 - 4;
@@ -262,7 +263,7 @@ namespace ProductCtrl
                     lamp.Cursor = Cursors.Hand;
                     p.Controls.Add(lamp);
 
-                    Label name = Ui.Label(txt, x + 26, y + 2, bw - 28, Ui.LabelH);
+                    Label name = Ui.Label(txt, x + 28, y + 2, bw - 30, Ui.LabelH);
                     name.BackColor = Color.Transparent;
                     name.Cursor = Cursors.Hand;
                     p.Controls.Add(name);
@@ -386,7 +387,7 @@ namespace ProductCtrl
             LedButton b = new LedButton();
             b.Round = true;
             b.Text = text;
-            b.Font = new Font("Microsoft YaHei", 13.5f, FontStyle.Regular, GraphicsUnit.Pixel);
+            b.Font = new Font("Microsoft YaHei", 14.5f, FontStyle.Regular, GraphicsUnit.Pixel);
             b.Location = new Point(x, y);
             b.Size = new Size(w, 24);
             b.On = on;
@@ -459,18 +460,60 @@ namespace ProductCtrl
             "右ATS电流","右回油监控","引气温度","引气压力","左ATS力矩","右ATS力矩","滑油泵电流","燃油泵转速","EPU进口温度","Spare"
         };
 
-        // 模拟量量纲：从 IO 配置表取（40 路显示全靠它，缺单位用户看不出量纲）
-        private static Dictionary<string, string> aiUnits;
+        // 模拟量量纲：先按「显示名称 → 协议信号名称」对表，再取数据库
+        // 「协议信号解析定义表」的 单位 列；库里没有的才回退到 IO 配置表。
+        private static readonly Dictionary<string, string> AnalogDbName = new Dictionary<string, string> {
+            {"供电电压","APSC供电电压"}, {"输出电流","功率输出用电电流监测"},
+            {"进口温度","APU进口温度"}, {"进口压力","APU进口压力"},
+            {"冷却温度","冷端补偿温度"}, {"燃油泵电流","燃油泵电机母线电流"},
+            {"排气温度","APU排气温度"}, {"EPU排压","EPU管路压力"}, {"EPU排温","EPU排气温度"},
+            {"排气门控制","排气门控制脉宽"}, {"进气门位置","进气门实际位置"},
+            {"排气门位置","排气门实际位置"}, {"进气门%","进气门百分比位置"},
+            {"排气门%","排气门百分比位置"}, {"内部温度","APSC内部温度"},
+            {"左ATS电流","左ATS引气控制阀伺服阀电流"}, {"右ATS电流","右ATS引气控制阀伺服阀电流"},
+            {"左ATS力矩","左ATS引气控制伺服阀电流"}, {"右ATS力矩","右ATS引气控制伺服阀电流"},
+            {"引气温度","APU引气温度"}, {"引气压力","APU引气压力"},
+            {"滑油泵电流","滑油泵电机母线电流"}, {"燃油泵转速","燃油泵电机实际转速"},
+            {"EPU进口温度","APGU进口温度"}, {"左供气监控","左ATS引气伺服位置反馈"},
+            {"左回油监控","左ATS引气伺服位置反馈"}, {"右回油监控","右ATS引气伺服位置反馈"}
+        };
+
+        private static Dictionary<string, string> dbUnits;
+        private static readonly Dictionary<string, string> csvUnits = new Dictionary<string, string>();
+
+        private static string DbUnit(string name)
+        {
+            DataTable t = App.Table("协议信号解析定义表");
+            if (t == null) return "";
+            if (dbUnits == null)
+            {
+                dbUnits = new Dictionary<string, string>();
+                foreach (DataRow r in t.Rows)
+                {
+                    string n = Convert.ToString(r["信号名称"]).Trim();
+                    string u = Convert.ToString(r["单位"]).Trim();
+                    if (n.Length == 0 || u.Length == 0 || dbUnits.ContainsKey(n)) continue;
+                    // 库里 Kpa / kPa 混用，统一成 kPa
+                    if (string.Equals(u, "Kpa", StringComparison.OrdinalIgnoreCase)) u = "kPa";
+                    dbUnits[n] = u;
+                }
+            }
+            string unit;
+            return dbUnits.TryGetValue(name, out unit) ? unit : "";
+        }
+
         private static string UnitOf(string name)
         {
-            if (aiUnits == null)
+            string key;
+            string u = DbUnit(AnalogDbName.TryGetValue(name, out key) ? key : name);
+            if (u.Length == 0)
             {
-                aiUnits = new Dictionary<string, string>();
-                foreach (SignalDef d in IoConfig.Ai)
-                    if (d.Name != null && !aiUnits.ContainsKey(d.Name)) aiUnits[d.Name] = d.Unit;
+                if (csvUnits.Count == 0)
+                    foreach (SignalDef d in IoConfig.Ai)
+                        if (d.Name != null && !csvUnits.ContainsKey(d.Name)) csvUnits[d.Name] = d.Unit;
+                if (!csvUnits.TryGetValue(name, out u)) u = "";
             }
-            string u;
-            if (!aiUnits.TryGetValue(name, out u) || u == null || u == "/" || u == "无") return "";
+            if (u == null || u == "/" || u == "无") return "";
             return (u.Length > 0 && u[0] < 128 && char.IsLetter(u[0])) ? " " + u : u;
         }
 
@@ -492,7 +535,7 @@ namespace ProductCtrl
                     int x = 8 + c * cw;
                     int y = 26 + r * rh;
                     Label l = Ui.Label(nm, x + 4, y, cw - 14, Ui.LabelH);
-                    l.Font = Ui.FS;
+                    l.Font = Ui.F;
                     p.Controls.Add(l);
                     Label v = Ui.Value(nm + (is4C ? "(4C)" : ""), x + 8, y + 25, cw - 26, Ui.ValueH, UnitOf(nm));
                     p.Controls.Add(v);
