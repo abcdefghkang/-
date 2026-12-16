@@ -590,6 +590,10 @@ namespace ProductCtrl
                     Rectangle r = Rectangle.Intersect(ra, rb);
                     if (r.Width <= 1 || r.Height <= 1) continue;
                     if (ra.Contains(rb) || rb.Contains(ra)) continue;   // 背景框包住内容属正常
+                    // 原面板上有控件（如「试验状态」灯）有意压在选项卡标签条上，只遮住标签条不算压字
+                    TabControl tca = kids[i] as TabControl, tcb = kids[j] as TabControl;
+                    if (tca != null && InHeader(tca, ra, r)) continue;
+                    if (tcb != null && InHeader(tcb, rb, r)) continue;
                     int area = r.Width * r.Height;
                     int minArea = Math.Min(ra.Width * ra.Height, rb.Width * rb.Height);
                     if (area * 100 / Math.Max(1, minArea) < 25) continue;
@@ -614,6 +618,13 @@ namespace ProductCtrl
                                   parent.ClientSize.Width + "x" + parent.ClientSize.Height);
             }
             foreach (Control c in kids) ScanOverlap(c, path + "/" + Desc(c), sb);
+        }
+
+        // 相交区域是否完全落在选项卡标签条内
+        private static bool InHeader(TabControl tc, Rectangle tabR, Rectangle hit)
+        {
+            Rectangle head = new Rectangle(tabR.Left, tabR.Top, tabR.Width, tc.ItemSize.Height + 2);
+            return head.Contains(hit);
         }
 
         private static string Desc(Control c)

@@ -15,7 +15,7 @@ namespace ProductCtrl
         public static readonly string[] RiuTabs = {
             "RIU4B_命令与模拟量","RIU4B_故障字","RIU4B_状态字","RIU4B_HMC码",
             "RIU4C_命令与模拟量","RIU4C_故障字","RIU4C_状态字","RIU4C_HMC码",
-            "循环故障码","EVENT数据包","电机参数"
+            "循环故障码","EVENT数据包","电机控制器参数"
         };
 
         public const string RiuRoot =
@@ -24,28 +24,31 @@ namespace ProductCtrl
             "indArr|故障文本|1742|543|209|351;" +
             "stdBool|APSC参数显示|1763|933|157|36;" +
             "stdBool|退出|1763|989|157|40;" +
-            "stdBool|试 验 状 态|1624|0|102|24;" +
+            "stdBool|试 验 状 态|1624|7|102|36;" +
             "stdNum|试验时间|1753|4|147|41";
 
+        // 页内坐标 = 原 VI 提取值（相对选项卡页内容区，1:1 未做任何凑近偏移）
         public const string RiuP0 =
-            "stdNum|右ATS引气伺服阀|1506|698|114|47;" +
-            "stdNum|左ATS引气伺服阀|1326|698|114|47;" +
-            "stdNum|电压设置|867|891|87|55;" +
-            "stdClust|附加数据段<RIU4B>|576|828|130|33;" +
-            "stdBool|发送<RIU4B>|712|832|60|27;" +
-            "xControl|RIU4B发送报文|7|870|764|109;" +
-            "xControl|APSC通讯故障字|9|510|371|265;" +
-            "xControl|APSC飞机状态字|415|510|365|264;" +
-            "xControl|APSC运行命令字(1B)|9|55|773|418;" +
-            "radioClust|APSC运行命令字4B|166|49|426|27;" +
-            "stdBool|通讯状态(RIU4B)|11|0|160|36;" +
-            "xControl|读取APS系统及关键LRU|0|68|713|402;" +
-            "xControl|设置APS系统及关键LRU|0|71|758|396;" +
-            "stdNum|APSC供电电压(V)|1022|892|115|54;" +
-            "stdNum|APSC供电电流(A)|1173|892|115|54;" +
-            "stdBool|APSC电源|1325|906|115|40;" +
-            "stdString|数据包确认字|1412|847|153|47;" +
-            "xControl|APSC包头信息|834|745|744|86;" +
+            "stdNum|右ATS引气伺服阀|1519|746|114|47;" +
+            "stdNum|左ATS引气伺服阀|1339|746|114|47;" +
+            "stdNum|电压设置|880|939|87|55;" +
+            "stdClust|附加数据段<RIU4B>|589|876|130|33;" +
+            "stdBool|发送<RIU4B>|725|880|60|27;" +
+            "xControl|RIU4B发送报文|20|918|764|109;" +
+            "xControl|APSC通讯故障字|22|558|371|265;" +
+            "xControl|APSC飞机状态字|428|558|365|264;" +
+            "xControl|APSC运行命令字(1B)|22|103|773|418;" +
+            "radioClust|APSC运行命令字4B|179|97|426|27;" +
+            "stdBool|通讯状态(RIU4B)|24|48|160|36;" +
+            "xControl|读取APS系统及关键LRU|13|116|713|402;" +
+            "xControl|设置APS系统及关键LRU|13|119|758|396;" +
+            "stdNum|APSC供电电压(V)|1035|940|115|54;" +
+            "stdNum|APSC供电电流(A)|1186|940|115|54;" +
+            "stdBool|APSC电源|1338|954|115|40;" +
+            "stdString|数据包确认字|1425|895|153|47;" +
+            "xControl|APSC包头信息|847|793|744|86;" +
+            // 年/月/日、时/分/秒 在原 VI 里记录的是簇内部相对坐标（(0,24)/(0,21)），
+            // 直接套用会落到页面左上角压住命令区，这里沿用参考图实测的页内位置。
             "stdClust|年/月/日<RIU4B>|7|826|250|44;" +
             "stdClust|时/分/秒<RIU4B>|268|826|250|44";
 
@@ -58,18 +61,18 @@ namespace ProductCtrl
             "xControl|控制模拟量|5|279|608|277";
 
         public const string RiuP4 =
-            "stdBool|通讯状态(RIU4C)|20|0|160|36;" +
-            "xControl|APSC运行命令字(4C)|19|57|771|421;" +
-            "xControl|APSC飞机状态字(4C)|426|509|365|260;" +
-            "xControl|APSC通讯故障字(4C)|16|506|375|265;" +
-            "xControl|RIU4C发送报文|14|868|765|107;" +
-            "stdBool|发送<RIU4C>|721|825|60|27;" +
-            "stdClust|附加数据段<RIU4C>|587|822|130|33;" +
-            "radioClust|APSC运行命令字4C|182|54|429|22;" +
-            "xControl|读取APS系统及关键LRU(4C)|1|63|795|410;" +
-            "xControl|设置APS系统及关键LRU(4C)|0|74|799|405;" +
-            "stdString|数据包确认字(4C)|1420|828|154|47;" +
-            "xControl|APSC包头信息(4C)|841|729|760|95";
+            "stdBool|通讯状态(RIU4C)|25|48|160|36;" +
+            "xControl|APSC运行命令字(4C)|24|105|771|421;" +
+            "xControl|APSC飞机状态字(4C)|431|557|365|260;" +
+            "xControl|APSC通讯故障字(4C)|21|554|375|265;" +
+            "xControl|RIU4C发送报文|19|916|765|107;" +
+            "stdBool|发送<RIU4C>|726|873|60|27;" +
+            "stdClust|附加数据段<RIU4C>|592|870|130|33;" +
+            "radioClust|APSC运行命令字4C|187|102|429|22;" +
+            "xControl|读取APS系统及关键LRU(4C)|6|111|795|410;" +
+            "xControl|设置APS系统及关键LRU(4C)|5|122|799|405;" +
+            "stdString|数据包确认字(4C)|1425|876|154|47;" +
+            "xControl|APSC包头信息(4C)|846|777|760|95";
 
         public const string RiuP4Tab1 =
             "stdRing|在线加载状态(4C)|12|550|116|44;" +
@@ -658,23 +661,23 @@ namespace ProductCtrl
             }
 
             Fp.Render(tabs.TabPages[0], Spec.RiuP0);
-            BuildSubTab(tabs.TabPages[0], 793, 34, 861, 693, false);
+            BuildSubTab(tabs.TabPages[0], 806, 82, 861, 693, false);
 
-            FpX(tabs.TabPages[1], "APSC故障字(1B)", 0, 0, 1657, 973);
-            FpX(tabs.TabPages[2], "APSC状态字(1B)", 0, 0, 1657, 959);
-            FpX(tabs.TabPages[3], "HMC码<4B>", 0, 0, 1657, 964);
+            FpX(tabs.TabPages[1], "APSC故障字(1B)", 13, 59, 1657, 973);
+            FpX(tabs.TabPages[2], "APSC状态字(1B)", 17, 63, 1657, 959);
+            FpX(tabs.TabPages[3], "HMC码<4B>", 20, 58, 1657, 964);
 
             Fp.Render(tabs.TabPages[4], Spec.RiuP4);
-            BuildSubTab(tabs.TabPages[4], 806, 35, 839, 669, true);
+            BuildSubTab(tabs.TabPages[4], 811, 83, 839, 669, true);
 
-            FpX(tabs.TabPages[5], "APSC故障字(4C)", 0, 0, 1656, 960);
-            FpX(tabs.TabPages[6], "APSC状态字(4C)", 0, 0, 1656, 960);
-            FpX(tabs.TabPages[7], "HMC码<4C>", 0, 0, 1657, 964);
+            FpX(tabs.TabPages[5], "APSC故障字(4C)", 14, 59, 1656, 960);
+            FpX(tabs.TabPages[6], "APSC状态字(4C)", 17, 57, 1656, 960);
+            FpX(tabs.TabPages[7], "HMC码<4C>", 17, 61, 1657, 964);
 
-            FpX(tabs.TabPages[8], "循环故障码(1B)<4C>", 830, 0, 769, 966);
-            FpX(tabs.TabPages[8], "循环故障码(1B)<4B>", 11, 0, 769, 966);
-            FpX(tabs.TabPages[9], "EVETN数据包(1B)<4C>", 830, 0, 769, 966);
-            FpX(tabs.TabPages[9], "EVETN数据包(1B)<4B>", 28, 0, 769, 966);
+            FpX(tabs.TabPages[8], "循环故障码(1B)<4C>", 861, 61, 769, 966);
+            FpX(tabs.TabPages[8], "循环故障码(1B)<4B>", 42, 61, 769, 966);
+            FpX(tabs.TabPages[9], "EVETN数据包(1B)<4C>", 861, 55, 769, 966);
+            FpX(tabs.TabPages[9], "EVETN数据包(1B)<4B>", 59, 55, 769, 966);
 
             TabPage pm = tabs.TabPages[10];
             Fp.Render(pm, "stdClust|电机参数显示|0|0|435|558;stdClust|电机参数设置|527|0|367|369");
@@ -704,12 +707,12 @@ namespace ProductCtrl
             sub.TabPages.Add(b);
             if (is4C)
             {
-                a.Controls.Add(Fp.Make(new FpItem("xControl", "显示模拟量(4C)", 0, 0, 800, 617)));
+                a.Controls.Add(Fp.Make(new FpItem("xControl", "显示模拟量(4C)", 5, 43, 800, 617)));
                 Fp.Render(b, Spec.RiuP4Tab1);
             }
             else
             {
-                a.Controls.Add(Fp.Make(new FpItem("xControl", "显示模拟量", 0, 0, 802, 620)));
+                a.Controls.Add(Fp.Make(new FpItem("xControl", "显示模拟量", 5, 38, 802, 620)));
                 Fp.Render(b, Spec.RiuP0Tab1);
             }
             sub.SendToBack();
