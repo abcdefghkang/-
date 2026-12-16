@@ -460,15 +460,17 @@ namespace ProductCtrl
             if (args.Length > 0 && args[0].StartsWith("--svtest"))
             {
                 bool usePsp = false;
-                string host = "", setSpec = "";
+                string host = "", setSpec = "", force = "";
                 for (int i = 0; i < args.Length; i++)
                 {
                     if (args[i] == "--psp") usePsp = true;
+                    else if (args[i] == "--ds") { usePsp = true; force = "ds"; }
+                    else if (args[i] == "--ni") { usePsp = true; force = "ni"; }
                     else if (args[i].StartsWith("--host=")) host = args[i].Substring(7);
                     else if (args[i].StartsWith("--svset=")) setSpec = args[i].Substring(8);
                 }
                 SharedVars.Host = host;
-                SharedVars.Init(usePsp);
+                SharedVars.Init(usePsp, force);
                 System.Text.StringBuilder vb = new System.Text.StringBuilder();
                 vb.AppendLine(SharedVars.SelfTest());
                 if (setSpec.Length > 0)

@@ -91,25 +91,45 @@ namespace ProductCtrl
             get { return transport != null && transport.Connected; }
         }
 
-        // 建立通道：tryPsp=true 时优先 PSP，失败自动回退进程内通道
+        // 建立通道：tryPsp=true 时先试外部通道（DataSocket 免授权，其次 NI .NET API），
+        // 都不可用则回退进程内通道。force="ds"/"ni" 可指定。
         public static bool Init(bool tryPsp)
+        {
+            return Init(tryPsp, "");
+        }
+
+        public static bool Init(bool tryPsp, string force)
         {
             lock (Sync)
             {
                 if (transport != null) return transport.Connected;
                 LastError = "";
-                if (tryPsp)
+                if (tryPsp || force.Length > 0)
                 {
+                    if (force != "ni")
+                    {
+                        DsTransport ds = new DsTransport();
+                        string err;
+                        if (ds.Open(out err))
+                        {
+                            transport = ds;
+                            App.Log("共享变量通道: DataSocket/PSP（" + Defs.Count + " 个变量）");
+                            return true;
+                        }
+                        LastError = err;
+                        App.Log("共享变量 DataSocket 通道不可用: " + err);
+                        if (force == "ds") { transport = new LocalTransport(); string e0; transport.Open(out e0); return true; }
+                    }
                     PspTransport p = new PspTransport();
-                    string err;
-                    if (p.Open(out err))
+                    string err2;
+                    if (p.Open(out err2))
                     {
                         transport = p;
-                        App.Log("共享变量通道: PSP（" + PspTransport.ApiInfo() + "）");
+                        App.Log("共享变量通道: NI NetworkVariable .NET API（" + PspTransport.ApiInfo() + "）");
                         return true;
                     }
-                    LastError = err;
-                    App.Log("共享变量 PSP 通道不可用，回退进程内通道: " + err);
+                    if (LastError.Length == 0) LastError = err2;
+                    App.Log("共享变量 NI .NET API 不可用: " + err2);
                 }
                 transport = new LocalTransport();
                 string e2;
@@ -151,6 +171,17 @@ namespace ProductCtrl
             int j = url.IndexOf('\\', 2);
             if (j < 0) return url;
             return @"\\" + Host + url.Substring(j);
+        }
+
+        // .lvlib 里存的是 UNC 形式 \\主机\进程\变量；
+        // DataSocket 认的是 psp://主机/进程/变量（实测 UNC 会被当文件路径报 Can't Open File）
+        internal static string PspUrlOf(SvDef d)
+        {
+            string u = ApplyHost(d.Url);
+            if (u.Length == 0) return "";
+            if (u.StartsWith("psp://", StringComparison.OrdinalIgnoreCase)) return u;
+            if (u.StartsWith(@"\\")) return "psp://" + u.Substring(2).Replace('\\', '/');
+            return u;
         }
 
         public static object Read(string name)
@@ -235,7 +266,8 @@ namespace ProductCtrl
             if (transport == null) Init(false);
             sb.AppendLine("通道: " + TransportName + "  连接: " + (Connected ? "是" : "否"));
             if (LastError.Length > 0) sb.AppendLine("最近错误: " + LastError);
-            sb.AppendLine("API: " + PspTransport.ApiInfo());
+            sb.AppendLine("DataSocket: " + DsTransport.ApiInfo());
+            sb.AppendLine("NI .NET API: " + PspTransport.ApiInfo());
             if (!string.IsNullOrEmpty(Host)) sb.AppendLine("主机改写: " + Host);
             sb.AppendLine();
             sb.AppendLine("序号  变量名                类型        地址                                            读回值");
@@ -362,27 +394,92 @@ namespace ProductCtrl
             catch { return a.GetName().Name; }
         }
 
-        // 依次尝试 GAC（Assembly.Load）与常见安装目录
+        // 依次尝试：exe 同目录 -> .NET GAC（GAC_MSIL）-> Measurement Studio 安装目录
+        // 注：该程序集默认装在 C:\Windows\Microsoft.NET\assembly\GAC_MSIL 下，
+        //     不在 Program Files，所以按文件扫是找不到的。
         private static Assembly LoadApi()
         {
-            string[] simple = new string[] { "NationalInstruments.NetworkVariable" };
-            for (int i = 0; i < simple.Length; i++)
+            string exeDll = System.IO.Path.Combine(App.ExeDir, "NationalInstruments.NetworkVariable.dll");
+            if (System.IO.File.Exists(exeDll))
             {
-                try { return Assembly.Load(simple[i]); }
+                try { Assembly a0 = Assembly.LoadFrom(exeDll); HookCommonResolve(); return a0; }
                 catch { }
             }
+            string gacRoot = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.Windows),
+                @"Microsoft.NET\assembly\GAC_MSIL\NationalInstruments.NetworkVariable");
+            try
+            {
+                if (System.IO.Directory.Exists(gacRoot))
+                {
+                    string[] vers = System.IO.Directory.GetDirectories(gacRoot);
+                    Array.Sort(vers);
+                    for (int i = vers.Length - 1; i >= 0; i--)
+                    {
+                        string f = System.IO.Path.Combine(vers[i], "NationalInstruments.NetworkVariable.dll");
+                        if (!System.IO.File.Exists(f)) continue;
+                        try
+                        {
+                            Assembly a1 = Assembly.LoadFrom(f);
+                            HookCommonResolve();
+                            return a1;
+                        }
+                        catch { }
+                    }
+                }
+            }
+            catch { }
             string[] files = new string[] {
-                System.IO.Path.Combine(App.ExeDir, "NationalInstruments.NetworkVariable.dll"),
                 @"C:\Program Files (x86)\National Instruments\MeasurementStudioVS2010\DotNET\Assemblies\Current\NationalInstruments.NetworkVariable.dll",
                 @"C:\Program Files\National Instruments\MeasurementStudioVS2010\DotNET\Assemblies\Current\NationalInstruments.NetworkVariable.dll",
                 @"C:\Program Files (x86)\National Instruments\Shared\Network Variable\NationalInstruments.NetworkVariable.dll"
             };
             for (int i = 0; i < files.Length; i++)
             {
-                try { if (System.IO.File.Exists(files[i])) return Assembly.LoadFrom(files[i]); }
+                try
+                {
+                    if (System.IO.File.Exists(files[i]))
+                    {
+                        Assembly a2 = Assembly.LoadFrom(files[i]);
+                        HookCommonResolve();
+                        return a2;
+                    }
+                }
                 catch { }
             }
             return null;
+        }
+
+        private static bool hooked;
+        // 该程序集引用 NationalInstruments.Common 15.0.40，本机 GAC 只有 17.5 / 19.x，
+        // 统一重定向到已安装的最新版本，避免 FileLoadException 把 PSP 通道打死。
+        private static void HookCommonResolve()
+        {
+            if (hooked) return;
+            hooked = true;
+            AppDomain.CurrentDomain.AssemblyResolve += delegate(object s, ResolveEventArgs e)
+            {
+                string name;
+                try { name = new AssemblyName(e.Name).Name; }
+                catch { return null; }
+                if (name != "NationalInstruments.Common") return null;
+                string root = System.IO.Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.Windows),
+                    @"Microsoft.NET\assembly\GAC_MSIL\NationalInstruments.Common");
+                try
+                {
+                    if (!System.IO.Directory.Exists(root)) return null;
+                    string[] vers = System.IO.Directory.GetDirectories(root);
+                    Array.Sort(vers);
+                    for (int i = vers.Length - 1; i >= 0; i--)
+                    {
+                        string f = System.IO.Path.Combine(vers[i], "NationalInstruments.Common.dll");
+                        if (System.IO.File.Exists(f)) return Assembly.LoadFrom(f);
+                    }
+                }
+                catch { }
+                return null;
+            };
         }
 
         public bool Open(out string error)
@@ -421,11 +518,20 @@ namespace ProductCtrl
                 catch (Exception ex)
                 {
                     failCount++;
-                    lastError = d.Name + ": " + ex.Message;
+                    lastError = d.Name + ": " + Msg(ex);
+                    // 授权类错误对每个变量都一样，直接停，别在启动时逐个等 1 秒
+                    if (lastError.IndexOf("licens", StringComparison.OrdinalIgnoreCase) >= 0) break;
                 }
             }
             open = okCount > 0;
-            if (!open) error = "全部变量连接失败" + (lastError.Length > 0 ? "（" + lastError + "）" : "");
+            if (!open)
+            {
+                string hint = "";
+                if (lastError.IndexOf("unlicensed", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    lastError.IndexOf("licens", StringComparison.OrdinalIgnoreCase) >= 0)
+                    hint = "；该 API 带授权校验（NetworkVariableLicenser），需 NI Measurement Studio 许可证";
+                error = "全部变量连接失败" + (lastError.Length > 0 ? "（" + lastError + hint + "）" : "");
+            }
             else if (failCount > 0) error = failCount + " 个变量连接失败，最后错误 " + lastError;
             return open;
         }
@@ -438,12 +544,24 @@ namespace ProductCtrl
             readers.Clear(); writers.Clear();
         }
 
+        // 本机实测的 API 形状（MS 2015 / 15.0.45）：
+        //   Reader<T>(location) : Connect([TimeSpan]) / ReadData() -> NetworkVariableData<T>.GetValue()
+        //   Writer<T>(location) : Connect([TimeSpan]) / WriteValue(T)
+        // 同时保留 Write(值) / Value 属性两条旧写法兜底。
         public object Read(SvDef def)
         {
             object r;
             if (!readers.TryGetValue(def.Name, out r)) return SharedVars.DefaultOf(def.Type);
-            object v = GetProperty(r, "Value");
-            return v == null ? SharedVars.DefaultOf(def.Type) : v;
+            object data = TryInvokeRet(r, "ReadData", new object[0]);
+            if (data != null)
+            {
+                object v = TryInvokeRet(data, "GetValue", new object[0]);
+                if (v != null) return v;
+                v = GetProperty(data, "Value");
+                if (v != null) return v;
+            }
+            object pv = GetProperty(r, "Value");
+            return pv == null ? SharedVars.DefaultOf(def.Type) : pv;
         }
 
         public void Write(SvDef def, object value)
@@ -451,7 +569,7 @@ namespace ProductCtrl
             object w;
             if (!writers.TryGetValue(def.Name, out w)) return;
             object typed = LocalTransport.ConvertTo(def.Type, value);
-            // 不同版本 API 的写法：Write(值) 或 Value 属性赋值
+            if (TryInvoke(w, "WriteValue", new object[] { typed })) return;
             if (TryInvoke(w, "Write", new object[] { typed })) return;
             SetProperty(w, "Value", typed);
         }
@@ -470,17 +588,28 @@ namespace ProductCtrl
 
         private static bool Connect(object o)
         {
-            MethodInfo m = o.GetType().GetMethod("Connect", new Type[0]);
-            if (m == null) return IsConnected(o);
-            m.Invoke(o, null);
-            return true;
+            MethodInfo m = o.GetType().GetMethod("Connect", new Type[] { typeof(TimeSpan) });
+            if (m != null) { m.Invoke(o, new object[] { TimeSpan.FromSeconds(1) }); return IsConnected(o); }
+            m = o.GetType().GetMethod("Connect", new Type[0]);
+            if (m != null) { m.Invoke(o, null); return IsConnected(o); }
+            return IsConnected(o);
         }
 
         private static bool IsConnected(object o)
         {
-            object v = GetProperty(o, "IsConnected");
-            if (v == null) v = GetProperty(o, "Connected");
-            return v is bool && (bool)v;
+            object v = GetProperty(o, "ConnectionStatus");
+            if (v != null) return Convert.ToString(v) == "Connected";
+            v = GetProperty(o, "IsConnected");
+            if (v is bool) return (bool)v;
+            return false;
+        }
+
+        // 反射调用会把真实原因包在 TargetInvocationException 里，逐层剥出来
+        private static string Msg(Exception ex)
+        {
+            Exception e = ex;
+            while (e.InnerException != null) e = e.InnerException;
+            return e.GetType().Name + ": " + e.Message;
         }
 
         private static object GetProperty(object o, string name)
@@ -515,11 +644,224 @@ namespace ProductCtrl
             catch { return false; }
         }
 
+        // 有返回值的调用：找不到方法或抛异常都返回 null
+        private static object TryInvokeRet(object o, string name, object[] args)
+        {
+            try
+            {
+                MethodInfo m = o.GetType().GetMethod(name, TypeArray(args));
+                if (m == null) return null;
+                return m.Invoke(o, args);
+            }
+            catch { return null; }
+        }
+
         private static Type[] TypeArray(object[] args)
         {
             Type[] t = new Type[args.Length];
             for (int i = 0; i < args.Length; i++) t[i] = args[i] == null ? typeof(object) : args[i].GetType();
             return t;
+        }
+    }
+
+    // ---------------- 通道三：NI DataSocket 控件（psp:// 免授权） ----------------
+    // 本机实测：CWDSLib.CWDataSocket 是 NI DataSocket 的 COM 控件（nids.dll，32/64 位都有），
+    // 它自己就能解析 psp:// 共享变量地址，不走 Measurement Studio 的 .NET API，
+    // 因此不需要 NetworkVariableLicenser 授权。
+    //
+    // COM 接口（由 nids.dll 类型库 TlbImp 导出确认）：
+    //   Bool SyncConnectTo(String url, CWDSAccessModes mode, Int32 timeoutMs)
+    //   Bool SyncRead(Int32 timeoutMs) / Bool SyncWrite(Object data, Int32 timeoutMs)
+    //   Bool SyncDisconnect(Int32 timeoutMs)
+    //   String URL / CWDSStatus Status / CWData Data / Int32 LastError / String LastMessage
+    // CWDSAccessModes: cwdsRead=2, cwdsReadAutoUpdate=3, cwdsWrite=4, cwdsWriteAutoUpdate=5
+    // CWDSStatus: Unconnected=1, ConnectionActive=2, Idle=3, Error=4, Connecting=5
+    public sealed class DsTransport : ISvTransport
+    {
+        private const int ModeRead = 2;
+        private const int ModeWrite = 4;
+        private const int TimeoutMs = 1500;
+
+        private static Type comType;
+        private readonly Dictionary<string, object> readers = new Dictionary<string, object>();
+        private readonly Dictionary<string, object> writers = new Dictionary<string, object>();
+        private string lastError = "";
+        private bool open;
+
+        public string Name { get { return "DataSocket"; } }
+        public bool Connected { get { return open; } }
+        public string LastError { get { return lastError; } }
+
+        private static Type ComType()
+        {
+            if (comType == null) comType = Type.GetTypeFromProgID("CWDSLib.CWDataSocket");
+            return comType;
+        }
+
+        public static string ApiInfo()
+        {
+            Type t = ComType();
+            return t == null ? "未注册 CWDSLib.CWDataSocket（需安装 NI DataSocket）" : "CWDSLib.CWDataSocket（nids.dll）";
+        }
+
+        public bool Open(out string error)
+        {
+            error = ""; open = false;
+            Type t = ComType();
+            if (t == null)
+            {
+                error = "系统未注册 CWDSLib.CWDataSocket（NI DataSocket 未安装）";
+                return false;
+            }
+            // 先拿一个变量探活，别让 16 个变量各等一次超时
+            SvDef probe = null;
+            for (int i = 0; i < SharedVars.Defs.Count; i++)
+            {
+                SvDef d = SharedVars.Defs[i];
+                if (d.Url.Length > 0 && d.Type != SvType.Cluster) { probe = d; break; }
+            }
+            if (probe == null) { error = "变量表里没有可连接的 PSP 地址"; return false; }
+
+            string st, msg;
+            object o = Activator.CreateInstance(t);
+            if (!ConnectTo(o, SharedVars.PspUrlOf(probe), ModeRead, out st, out msg))
+            {
+                lastError = probe.Name + ": " + msg;
+                error = "PSP 连接失败（" + msg + "）";
+                return false;
+            }
+            readers[probe.Name] = o;
+            open = true;
+            return true;
+        }
+
+        public void Close()
+        {
+            open = false;
+            foreach (KeyValuePair<string, object> kv in readers) TryInvoke(kv.Value, "SyncDisconnect", new object[] { 500 });
+            foreach (KeyValuePair<string, object> kv in writers) TryInvoke(kv.Value, "SyncDisconnect", new object[] { 500 });
+            readers.Clear(); writers.Clear();
+        }
+
+        public object Read(SvDef def)
+        {
+            object o = GetChannel(def, ModeRead);
+            if (o == null) return SharedVars.DefaultOf(def.Type);
+            try
+            {
+                Invoke(o, "SyncRead", new object[] { TimeoutMs });
+                object data = GetProp(o, "Data");
+                if (data == null) return SharedVars.DefaultOf(def.Type);
+                object v = GetProp(data, "Value");
+                return v == null ? SharedVars.DefaultOf(def.Type) : LocalTransport.ConvertTo(def.Type, v);
+            }
+            catch (Exception ex)
+            {
+                lastError = def.Name + ": " + Msg(ex);
+                return SharedVars.DefaultOf(def.Type);
+            }
+        }
+
+        public void Write(SvDef def, object value)
+        {
+            object o = GetChannel(def, ModeWrite);
+            if (o == null) return;
+            try { Invoke(o, "SyncWrite", new object[] { LocalTransport.ConvertTo(def.Type, value), TimeoutMs }); }
+            catch (Exception ex) { lastError = def.Name + ": " + Msg(ex); }
+        }
+
+        // 读/写各一路通道，按变量懒连接
+        private object GetChannel(SvDef def, int mode)
+        {
+            Dictionary<string, object> cache = (mode == ModeRead) ? readers : writers;
+            object o;
+            if (cache.TryGetValue(def.Name, out o)) return o;
+            string url = SharedVars.PspUrlOf(def);
+            if (url.Length == 0 || def.Type == SvType.Cluster) return null;
+            try
+            {
+                o = Activator.CreateInstance(ComType());
+                string st, msg;
+                if (!ConnectTo(o, url, mode, out st, out msg))
+                {
+                    lastError = def.Name + ": " + msg;
+                    return null;
+                }
+                cache[def.Name] = o;
+                return o;
+            }
+            catch (Exception ex)
+            {
+                lastError = def.Name + ": " + Msg(ex);
+                return null;
+            }
+        }
+
+        // 实测：SyncConnectTo 的返回值不可靠（连不上也返回 True），
+        // 只有 Status 变 cwdsConnectionActive(2) 才算连上；连接是异步的，要轮询。
+        private static bool ConnectTo(object o, string url, int mode, out string status, out string message)
+        {
+            status = ""; message = "";
+            try
+            {
+                Invoke(o, "ConnectTo", new object[] { url, mode });
+                int deadline = Environment.TickCount + TimeoutMs;
+                int st = StatusOf(o);
+                while (st == 5 && Environment.TickCount < deadline)   // cwdsConnecting
+                {
+                    Thread.Sleep(40);
+                    st = StatusOf(o);
+                }
+                status = st.ToString();
+                message = Convert.ToString(GetProp(o, "LastMessage"));
+                if (message == null) message = "";
+                if (st == 2) return true;
+                try
+                {
+                    int err = Convert.ToInt32(GetProp(o, "LastError"));
+                    if (err != 0) message += " (err=" + err + ")";
+                }
+                catch { }
+                if (message.Length == 0) message = "Status=" + status;
+                return false;
+            }
+            catch (Exception ex)
+            {
+                message = Msg(ex);
+                return false;
+            }
+        }
+
+        private static int StatusOf(object o)
+        {
+            object v = GetProp(o, "Status");
+            if (v == null) return 1;
+            try { return Convert.ToInt32(v); }
+            catch { return 1; }
+        }
+
+        private static object GetProp(object o, string name)
+        {
+            try { return o.GetType().InvokeMember(name, BindingFlags.GetProperty, null, o, null); }
+            catch { return null; }
+        }
+
+        private static object Invoke(object o, string name, object[] args)
+        {
+            return o.GetType().InvokeMember(name, BindingFlags.InvokeMethod, null, o, args);
+        }
+
+        private static bool TryInvoke(object o, string name, object[] args)
+        {
+            try { Invoke(o, name, args); return true; }
+            catch { return false; }
+        }
+
+        private static string Msg(Exception ex)
+        {
+            Exception e = ex;
+            while (e.InnerException != null) e = e.InnerException;
+            return e.GetType().Name + ": " + e.Message;
         }
     }
 }
