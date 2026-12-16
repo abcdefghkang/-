@@ -108,8 +108,6 @@ namespace ProductCtrl
         public static readonly string[] CalibTabs = { "AI", "DI", "AO", "DO" };
 
         public const string CalibRoot =
-            "stdClust|信号量选择|-105|36|98|461;" +
-            "stdSlide|电压滑动条|-115|516|1177|13;" +
             "stdBool|加载校准系数|816|556|115|42;" +
             "stdBool|返回上一层|816|603|115|42;" +
             "stdBool|退出|946|556|115|42";
@@ -217,10 +215,10 @@ namespace ProductCtrl
         {
             Panel p = Get(label);
             if (p == null) return;
-            // 红色「调用状态」条
-            Label red = Ui.Label("调用状态<" + ver + ">", 2, 22, 260, 26);
-            red.BackColor = Color.FromArgb(205, 40, 40);
-            red.ForeColor = Color.White;
+            // 红色「调用状态」条：未下发前是中性灰，下发后用绿/红表示结果
+            Label red = Ui.Label("调用状态<" + ver + ">：就绪", 2, 22, 260, 26);
+            red.BackColor = Color.FromArgb(226, 232, 238);
+            red.ForeColor = Ui.Text;
             red.TextAlign = ContentAlignment.MiddleCenter;
             red.Font = Ui.FB;
             p.Controls.Add(red);
@@ -257,12 +255,19 @@ namespace ProductCtrl
                 {
                     bool spare = r >= 5;
                     string txt = spare ? "预留" + (r - 4) : Cmd1B[c][r];
-                    Button b = Ui.Btn("\u25B8 " + txt, 2 + c * (bw + 4), 56 + r * rh, bw, rh - 3);
+                    // 预留项不是可执行命令：画成灰色文字，不再伪装成按钮
+                    Button b = Ui.Btn(spare ? txt : "\u25B8 " + txt, 2 + c * (bw + 4), 56 + r * rh, bw, rh - 3);
                     b.Font = Ui.FS;
-                    b.TextAlign = ContentAlignment.MiddleLeft;
+                    b.TextAlign = spare ? ContentAlignment.MiddleCenter : ContentAlignment.MiddleLeft;
                     b.FlatStyle = FlatStyle.Flat;
                     b.FlatAppearance.BorderSize = 0;
                     b.BackColor = Ui.FpBg;
+                    if (spare)
+                    {
+                        b.Enabled = false;
+                        b.TabStop = false;
+                        b.ForeColor = Color.FromArgb(150, 150, 150);
+                    }
                     if (!spare)
                     {
                         string name = txt;
@@ -411,6 +416,21 @@ namespace ProductCtrl
             "右ATS电流","右回油监控","引气温度","引气压力","左ATS力矩","右ATS力矩","滑油泵电流","燃油泵转速","EPU进口温度","Spare"
         };
 
+        // 模拟量量纲：从 IO 配置表取（40 路显示全靠它，缺单位用户看不出量纲）
+        private static Dictionary<string, string> aiUnits;
+        private static string UnitOf(string name)
+        {
+            if (aiUnits == null)
+            {
+                aiUnits = new Dictionary<string, string>();
+                foreach (SignalDef d in IoConfig.Ai)
+                    if (d.Name != null && !aiUnits.ContainsKey(d.Name)) aiUnits[d.Name] = d.Unit;
+            }
+            string u;
+            if (!aiUnits.TryGetValue(name, out u) || u == null || u == "/" || u == "无") return "";
+            return (u.Length > 0 && u[0] < 128 && char.IsLetter(u[0])) ? " " + u : u;
+        }
+
         private static void FillAnalog(string label, int w, int h, bool is4C)
         {
             Panel p = Get(label);
@@ -431,7 +451,7 @@ namespace ProductCtrl
                     Label l = Ui.Label(nm, x + 4, y, cw - 14, Ui.LabelH);
                     l.Font = Ui.FS;
                     p.Controls.Add(l);
-                    Label v = Ui.Value(nm + (is4C ? "(4C)" : ""), x + 8, y + 25, cw - 26, Ui.ValueH, "");
+                    Label v = Ui.Value(nm + (is4C ? "(4C)" : ""), x + 8, y + 25, cw - 26, Ui.ValueH, UnitOf(nm));
                     p.Controls.Add(v);
                 }
             }
@@ -688,6 +708,10 @@ namespace ProductCtrl
             Fp.StyleTabs(tabs, itemW, Ui.TabH);
 
             Fp.Render(tabs.TabPages[0], Spec.RiuP0);
+            // 底栏按「时间 | 附加数据段+发送 | 供电 | 确认字」分组，用细分隔线切开
+            Sep(tabs.TabPages[0], 492, 852);
+            Sep(tabs.TabPages[0], 726, 852);
+            Sep(tabs.TabPages[0], 1292, 852);
             BuildSubTab(tabs.TabPages[0], 806, 78, 861, 592, false);
 
             FpX(tabs.TabPages[1], "APSC故障字(1B)", 13, 46, 1657, 862);
@@ -695,6 +719,8 @@ namespace ProductCtrl
             FpX(tabs.TabPages[3], "HMC码<4B>", 20, 46, 1657, 862);
 
             Fp.Render(tabs.TabPages[4], Spec.RiuP4);
+            Sep(tabs.TabPages[4], 162, 852);
+            Sep(tabs.TabPages[4], 232, 852);
             BuildSubTab(tabs.TabPages[4], 811, 78, 839, 592, true);
 
             FpX(tabs.TabPages[5], "APSC故障字(4C)", 14, 46, 1656, 862);
@@ -717,6 +743,14 @@ namespace ProductCtrl
         {
             Control c = Fp.Make(new FpItem("xControl", label, x, y, w, h));
             page.Controls.Add(c);
+        }
+
+        private static void Sep(Control pg, int x, int y)
+        {
+            Panel p = new Panel();
+            p.BackColor = Ui.Sh2;
+            p.SetBounds(x, y, 1, 58);
+            pg.Controls.Add(p);
         }
 
         private void BuildSubTab(Control page, int x, int y, int w, int h, bool is4C)

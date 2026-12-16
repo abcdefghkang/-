@@ -50,9 +50,10 @@ namespace ProductCtrl
         {
             Fp.Render(this, 106, 0, Spec.CalibRoot);
 
+            // 页签即「信号量选择」：原来左侧另有一列按钮做同一件事，属于重复入口，去掉
             TabControl tabs = new TabControl();
-            tabs.Location = new Point(107, 2);
-            tabs.Size = new Size(1072, 540);
+            tabs.Location = new Point(8, 2);
+            tabs.Size = new Size(1171, 540);
             tabs.Font = Ui.FS;
             this.Controls.Add(tabs);
 
@@ -69,22 +70,6 @@ namespace ProductCtrl
             if (StartTab >= 0 && StartTab < tabs.TabPages.Count) tabs.SelectedIndex = StartTab;
             pages["DI"] = BuildSwitch(tabs.TabPages[1], "DI");
             pages["DO"] = BuildSwitch(tabs.TabPages[3], "DO");
-
-            Panel sel = Fp.GetX("信号量选择");
-            if (sel != null)
-            {
-                string[] kinds = { "模拟量输入\r\nAI", "离散量输入\r\nDI", "模拟量输出\r\nAO", "离散量输出\r\nDO" };
-                for (int i = 0; i < kinds.Length; i++)
-                {
-                    Button b = Ui.Btn(kinds[i], 4, 24 + i * 60, sel.Width - 8, 52);
-                    // 左侧条只有 90px 宽，14px 才能让「模拟量输入」一行放下，不被挤成三行
-                    b.Font = new Font("Microsoft YaHei", 14f, FontStyle.Regular, GraphicsUnit.Pixel);
-                    b.TextAlign = ContentAlignment.MiddleCenter;
-                    int idx = i;
-                    b.Click += delegate { tabs.SelectedIndex = idx; };
-                    sel.Controls.Add(b);
-                }
-            }
 
             StyleBottom();
             BuildSensorPalette();
