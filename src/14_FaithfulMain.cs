@@ -12,7 +12,7 @@ namespace ProductCtrl
     {
         private Panel content;
         private StatusStrip status;
-        private ToolStripStatusLabel lblUser, lblRight, lblVar, lbl429, lblClock, lblMode;
+        private ToolStripStatusLabel lblUser, lblRight, lblVar, lbl429, lblClock, lblMode, lblSv;
         private volatile bool running = true;
         private Thread acqThread;
         private Chr429Card card429;
@@ -91,8 +91,10 @@ namespace ProductCtrl
             lbl429 = new ToolStripStatusLabel("429信号: " + ProtocolRepo.Signals.Count);
             lblClock = new ToolStripStatusLabel("");
             lblMode = new ToolStripStatusLabel("模式: " + App.RunModeText);
+            lblSv = new ToolStripStatusLabel(SharedVars.StatusText());
             status.Items.Add(lblUser); status.Items.Add(lblRight);
             status.Items.Add(lblMode);
+            status.Items.Add(lblSv);
             status.Items.Add(lblVar);
             status.Items.Add(lbl429); status.Items.Add(new ToolStripStatusLabel("     ")); status.Items.Add(lblClock);
             this.Controls.Add(status);
@@ -106,7 +108,18 @@ namespace ProductCtrl
             t.Tick += delegate { Tick(); }; t.Start();
 
             StartAcq();
-            this.FormClosing += delegate { running = false; if (card429 != null) card429.Dispose(); };
+
+            // 共享变量：实时采集优先接 NI 变量引擎（PSP），模拟模式走进程内通道
+            SharedVars.Init(!App.SimulateMode);
+            SharedVars.StartMirror(200);
+            lblSv.Text = SharedVars.StatusText();
+
+            this.FormClosing += delegate
+            {
+                running = false;
+                SharedVars.Close();
+                if (card429 != null) card429.Dispose();
+            };
         }
 
         public void ShowPanel(string k)
@@ -168,6 +181,11 @@ namespace ProductCtrl
             App.SimulateMode = !App.SimulateMode;
             lblMode.Text = "模式: " + App.RunModeText;
             this.Text = "APS起动系统产品测控软件  [" + ProtocolVersion + "]  [" + App.RunModeText + "]";
+            // 切模式要换共享变量通道：实时->PSP，模拟->进程内
+            SharedVars.Close();
+            SharedVars.Init(!App.SimulateMode);
+            SharedVars.StartMirror(200);
+            lblSv.Text = SharedVars.StatusText();
             App.Log("运行模式切换为 " + App.RunModeText);
         }
 
@@ -435,6 +453,48 @@ namespace ProductCtrl
                 System.IO.File.WriteAllText(System.IO.Path.Combine(App.ExeDir, "lvtest.txt"),
                     lb.ToString(), System.Text.Encoding.UTF8);
                 Console.WriteLine(lb.ToString());
+                return;
+            }
+
+            // 共享变量通道自检：--svtest [--psp] [--host=IP] [--svset=变量=值;...]
+            if (args.Length > 0 && args[0].StartsWith("--svtest"))
+            {
+                bool usePsp = false;
+                string host = "", setSpec = "";
+                for (int i = 0; i < args.Length; i++)
+                {
+                    if (args[i] == "--psp") usePsp = true;
+                    else if (args[i].StartsWith("--host=")) host = args[i].Substring(7);
+                    else if (args[i].StartsWith("--svset=")) setSpec = args[i].Substring(8);
+                }
+                SharedVars.Host = host;
+                SharedVars.Init(usePsp);
+                System.Text.StringBuilder vb = new System.Text.StringBuilder();
+                vb.AppendLine(SharedVars.SelfTest());
+                if (setSpec.Length > 0)
+                {
+                    vb.AppendLine("-- 写入并读回 --");
+                    foreach (string kv in setSpec.Split(';'))
+                    {
+                        if (kv.Trim().Length == 0) continue;
+                        int eq = kv.IndexOf('=');
+                        if (eq <= 0) continue;
+                        string n = kv.Substring(0, eq).Trim();
+                        string s = kv.Substring(eq + 1).Trim();
+                        SvDef d = SharedVars.Find(n);
+                        if (d == null) { vb.AppendLine("  " + n + ": 变量不存在"); continue; }
+                        object val;
+                        if (d.Type == SvType.Bool) val = (s == "真" || s.Equals("true", StringComparison.OrdinalIgnoreCase));
+                        else if (d.Type == SvType.Double) { double dd = 0; double.TryParse(s, out dd); val = dd; }
+                        else if (d.Type == SvType.UInt8) { byte bb = 0; byte.TryParse(s, out bb); val = bb; }
+                        else val = s;
+                        SharedVars.Write(n, val);
+                        vb.AppendLine("  " + n + " 写入 " + SharedVars.Fmt(val) + " -> 读回 " + SharedVars.Fmt(SharedVars.Read(n)));
+                    }
+                }
+                SharedVars.Close();
+                System.IO.File.WriteAllText(System.IO.Path.Combine(App.ExeDir, "svtest.txt"), vb.ToString(), System.Text.Encoding.UTF8);
+                Console.WriteLine(vb.ToString());
                 return;
             }
 
