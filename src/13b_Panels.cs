@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.OleDb;
@@ -124,7 +124,7 @@ namespace ProductCtrl
             "stdString|新系数K|20|393|182|32;" +
             "stdString|新系数B|219|393|182|32;" +
             "tableControl|AI线性拟合表|434|111|240|391;" +
-            "stdGraph|AI线性拟合曲线|686|110|366|396;" +
+            "stdGraph|AI线性拟合曲线|686|110|452|396;" +
             "stdBool|AI删除系数&表格|35|455|115|44;" +
             "stdBool|AI保存系数|162|455|115|44;" +
             "stdBool|AI线性拟合|289|455|115|44";
@@ -146,7 +146,7 @@ namespace ProductCtrl
             "stdString|新系数K|20|393|182|32;" +
             "stdString|新系数B|219|393|182|32;" +
             "tableControl|AO线性拟合表|434|111|240|391;" +
-            "stdGraph|AO线性拟合曲线|686|110|366|396;" +
+            "stdGraph|AO线性拟合曲线|686|110|452|396;" +
             "stdBool|AO删除系数&表格|35|455|115|44;" +
             "stdBool|AO保存系数|162|455|115|44;" +
             "stdBool|AO线性拟合|289|455|115|44";

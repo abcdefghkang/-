@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
@@ -41,7 +41,7 @@ namespace ProductCtrl
         {
             this.BackColor = Ui.FpBg;
             Fp.ClearRegistries();
-            this.Size = new Size(1600, 665);
+            this.Size = new Size(1188, 665);
             CalibStore.Load();
             Build();
         }
@@ -53,7 +53,7 @@ namespace ProductCtrl
             // 页签即「信号量选择」：原来左侧另有一列按钮做同一件事，属于重复入口，去掉
             TabControl tabs = new TabControl();
             tabs.Location = new Point(8, 2);
-            tabs.Size = new Size(1171, 540);
+            tabs.Size = new Size(1160, 540);
             tabs.Font = Ui.FS;
             this.Controls.Add(tabs);
 
@@ -72,74 +72,6 @@ namespace ProductCtrl
             pages["DO"] = BuildSwitch(tabs.TabPages[3], "DO");
 
             StyleBottom();
-            BuildSensorPalette();
-        }
-
-        // ---------------- 右侧传感器类型图标栏（对应参考图右侧的图标列） ----------------
-        private void BuildSensorPalette()
-        {
-            string[] names = { "电压", "电流", "频率", "转速", "压力", "温度",
-                               "热电偶", "热电阻", "应变", "振动", "编码器", "声音" };
-            string[] subs = { "模拟量", "模拟量", "脉冲量", "脉冲量", "模拟量", "模拟量",
-                              "模拟量", "模拟量", "模拟量", "模拟量", "脉冲量", "模拟量" };
-            string[] syms = { "V", "A", "Hz", "rpm", "kPa", "℃", "TC", "RTD", "με", "g", "P", "dB" };
-            Color[] cols = {
-                Color.FromArgb(70,120,190), Color.FromArgb(190,110,60), Color.FromArgb(120,90,170),
-                Color.FromArgb(60,150,120), Color.FromArgb(150,120,60), Color.FromArgb(190,80,80),
-                Color.FromArgb(90,110,170), Color.FromArgb(80,150,90), Color.FromArgb(160,90,150),
-                Color.FromArgb(70,140,160), Color.FromArgb(110,110,130), Color.FromArgb(150,100,120)
-            };
-
-            Panel box = new Panel();
-            box.Location = new Point(1180, 2);
-            box.Size = new Size(400, 640);
-            box.BackColor = Ui.Face;
-            this.Controls.Add(box);
-
-            Label title = Ui.Label("传感器类型", 8, 2, 200, 20);
-            title.Font = Ui.FS;
-            title.ForeColor = Ui.Nav;
-            box.Controls.Add(title);
-
-            for (int i = 0; i < names.Length; i++)
-            {
-                int c = i % 3, r = i / 3;
-                Panel tile = new Panel();
-                tile.Location = new Point(8 + c * 130, 26 + r * 150);
-                tile.Size = new Size(122, 140);
-                tile.BackColor = Color.FromArgb(233, 233, 233);
-                tile.BorderStyle = BorderStyle.FixedSingle;
-
-                Panel sw = new Panel();
-                sw.Location = new Point(8, 8);
-                sw.Size = new Size(106, 58);
-                sw.BackColor = cols[i];
-                tile.Controls.Add(sw);
-
-                Label sym = new Label();
-                sym.Text = syms[i];
-                sym.Font = new Font("Microsoft YaHei", 15f, FontStyle.Bold, GraphicsUnit.Pixel);
-                sym.ForeColor = Color.White;
-                sym.BackColor = Color.Transparent;
-                sym.TextAlign = ContentAlignment.MiddleCenter;
-                sym.Location = new Point(0, 0);
-                sym.Size = sw.Size;
-                sym.UseCompatibleTextRendering = true;
-                sw.Controls.Add(sym);
-
-                Label nm = Ui.Label(names[i], 4, 72, 114, 22);
-                nm.TextAlign = ContentAlignment.MiddleCenter;
-                nm.Font = Ui.F;
-                tile.Controls.Add(nm);
-
-                Label sub = Ui.Label(subs[i], 4, 96, 114, 18);
-                sub.TextAlign = ContentAlignment.MiddleCenter;
-                sub.ForeColor = Ui.Sub;
-                sub.Font = Ui.FS;
-                tile.Controls.Add(sub);
-
-                box.Controls.Add(tile);
-            }
         }
 
         // ---------------- AI / AO 页 ----------------
@@ -152,7 +84,7 @@ namespace ProductCtrl
             // 原图的分组框线来自面板背景图片，这里补画
             Cluster(pg, "系统标定", 5, ai ? 111 : 91, 404, ai ? 124 : 192);
             Cluster(pg, "校准系数", 5, 314, 404, 189);
-            Cluster(pg, "拟合曲线", 429, 91, 628, 420);
+            Cluster(pg, "拟合曲线", 429, 91, 716, 420);
 
             Fp.Render(pg, ai ? Spec.CalibAI : Spec.CalibAO);
             BuildInfo(pg, kind, c);
