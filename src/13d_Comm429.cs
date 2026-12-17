@@ -30,6 +30,8 @@ namespace ProductCtrl
         private DataGridView bitGrid;
         private TextBox commLog;
         private Label bitTitle, logTitle;
+        private TabControl tabsRxTx;
+        private DataGridView txList;
         private readonly List<string> logLines = new List<string>();
         private readonly Dictionary<ArincSignal, long> lastVer = new Dictionary<ArincSignal, long>();
         private DateTime lastLogFlush = DateTime.MinValue;
@@ -136,12 +138,116 @@ namespace ProductCtrl
 
             BuildSendGroups(page);
 
-            // ---- 右：接收列表框（随面板宽度、高度伸缩） ----
-            rxCap = Ui.Label("接收", 391, 44, 60, Ui.LabelH);
-            this.Controls.Add(rxCap);
-            list = new DataGridView();
-            list.Location = new Point(391, 70);
-            list.Size = new Size(765, 840);
+            // ---- 右：接收 / 发送 两个标号列表（同一套列，页签切换） ----
+            tabsRxTx = new TabControl();
+            tabsRxTx.Location = new Point(391, 40);
+            tabsRxTx.Size = new Size(765, 870);
+            tabsRxTx.Font = Ui.F;
+            tabsRxTx.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tabsRxTx.ItemSize = new Size(120, Ui.TabH);
+            tabsRxTx.SizeMode = TabSizeMode.Fixed;
+            tabsRxTx.Padding = new Point(0, 0);
+            tabsRxTx.DrawItem += delegate(object s, DrawItemEventArgs e)
+            {
+                TabControl tc = (TabControl)s;
+                if (e.Index < 0 || e.Index >= tc.TabPages.Count) return;
+                bool sel = (tc.SelectedIndex == e.Index);
+                Rectangle r = e.Bounds;
+                using (SolidBrush b = new SolidBrush(sel ? Ui.Face : Ui.Head))
+                    e.Graphics.FillRectangle(b, r);
+                using (Pen p = new Pen(sel ? Ui.Sh : Ui.Sh2))
+                    e.Graphics.DrawRectangle(p, r.Left, r.Top, r.Width - 1, r.Height - 1);
+                using (Font f = new Font("Microsoft YaHei", 15f, sel ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel))
+                using (SolidBrush tb = new SolidBrush(sel ? Ui.Nav : Ui.Sub))
+                using (StringFormat sf = new StringFormat())
+                {
+                    sf.Alignment = StringAlignment.Center;
+                    sf.LineAlignment = StringAlignment.Center;
+                    e.Graphics.DrawString(tc.TabPages[e.Index].Text, f, tb, r, sf);
+                }
+            };
+            list = MakeGrid();
+            txList = MakeGrid();
+            TabPage pRx = new TabPage("接收标号");
+            pRx.BackColor = PageBg;
+            list.Dock = DockStyle.Fill;
+            pRx.Controls.Add(list);
+            TabPage pTx = new TabPage("发送标号");
+            pTx.BackColor = PageBg;
+            txList.Dock = DockStyle.Fill;
+            pTx.Controls.Add(txList);
+            tabsRxTx.TabPages.Add(pRx);
+            tabsRxTx.TabPages.Add(pTx);
+            this.Controls.Add(tabsRxTx);
+            list.SelectionChanged += delegate { ShowBits(SelectedSignal()); };
+            txList.SelectionChanged += delegate { ShowBits(SelectedSignal()); };
+            tabsRxTx.SelectedIndexChanged += delegate { ShowBits(SelectedSignal()); };
+
+            // ---- 下方左：选中标号的 32 位解析（位号 / 位含义 / 该位当前值） ----
+            bitTitle = Ui.Label("选中标号的 32 位解析", 391, 0, 480, Ui.LabelH);
+            bitTitle.ForeColor = Ui.Nav;
+            bitTitle.Font = Ui.FB;
+            this.Controls.Add(bitTitle);
+            bitGrid = new DataGridView();
+            bitGrid.ReadOnly = true;
+            bitGrid.AllowUserToAddRows = false;
+            bitGrid.AllowUserToDeleteRows = false;
+            bitGrid.AllowUserToResizeRows = false;
+            bitGrid.AllowUserToResizeColumns = false;
+            bitGrid.RowHeadersVisible = false;
+            bitGrid.MultiSelect = false;
+            bitGrid.SelectionMode = DataGridViewSelectionMode.CellSelect;
+            bitGrid.RowTemplate.Height = 24;
+            bitGrid.ColumnHeadersHeight = 28;
+            bitGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            bitGrid.BackgroundColor = Color.White;
+            bitGrid.GridColor = Ui.Line;
+            bitGrid.BorderStyle = BorderStyle.None;
+            bitGrid.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+            bitGrid.EnableHeadersVisualStyles = false;
+            bitGrid.Font = Ui.FS;
+            bitGrid.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft YaHei", 14f, FontStyle.Bold, GraphicsUnit.Pixel);
+            bitGrid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(237, 237, 237);
+            bitGrid.ColumnHeadersDefaultCellStyle.ForeColor = Ui.Nav;
+            bitGrid.DefaultCellStyle.BackColor = Color.White;
+            bitGrid.DefaultCellStyle.ForeColor = Ui.Text;
+            bitGrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(217, 232, 255);
+            bitGrid.DefaultCellStyle.SelectionForeColor = Ui.Text;
+            // 32 位排成 4 段 × 8 行：01-08 / 09-16 / 17-24 / 25-32
+            for (int k = 0; k < 4; k++)
+            {
+                bitGrid.Columns.Add("bk" + k, "位");
+                bitGrid.Columns.Add("nk" + k, "位含义");
+                bitGrid.Columns.Add("vk" + k, "值");
+            }
+            int[] bw = { 38, 142, 34 };
+            for (int k = 0; k < 4; k++)
+                for (int j = 0; j < 3; j++)
+                    bitGrid.Columns[k * 3 + j].Width = bw[j];
+            this.Controls.Add(bitGrid);
+
+            // ---- 下方右：通讯日志（收到什么信号就一直往下刷） ----
+            logTitle = Ui.Label("通讯日志", 0, 0, 100, Ui.LabelH);
+            logTitle.ForeColor = Ui.Nav;
+            logTitle.Font = Ui.FB;
+            this.Controls.Add(logTitle);
+            commLog = new TextBox();
+            commLog.Multiline = true;
+            commLog.ScrollBars = ScrollBars.Both;
+            commLog.WordWrap = false;
+            commLog.ReadOnly = true;
+            commLog.BackColor = Color.White;
+            commLog.ForeColor = Ui.Text;
+            commLog.Font = Ui.FS;
+            this.Controls.Add(commLog);
+
+            Rebuild();
+        }
+
+        // 标号列表（接收/发送共用）
+        private DataGridView MakeGrid()
+        {
+            DataGridView list = new DataGridView();
             list.ReadOnly = true;
             list.AllowUserToAddRows = false;
             list.AllowUserToDeleteRows = false;
@@ -182,65 +288,7 @@ namespace ProductCtrl
             list.Columns.Add("s", "SSM");
             int[] cw = { 51, 300, 100, 110, 100, 80 };
             for (int i = 0; i < cw.Length; i++) list.Columns[i].Width = cw[i];
-            list.SelectionChanged += delegate { ShowBits(SelectedSignal()); };
-            this.Controls.Add(list);
-
-            // ---- 下方左：选中标号的 32 位解析（位号 / 位含义 / 该位当前值） ----
-            bitTitle = Ui.Label("选中标号的 32 位解析", 391, 0, 460, Ui.LabelH);
-            bitTitle.ForeColor = Ui.Nav;
-            bitTitle.Font = Ui.FB;
-            this.Controls.Add(bitTitle);
-            bitGrid = new DataGridView();
-            bitGrid.ReadOnly = true;
-            bitGrid.AllowUserToAddRows = false;
-            bitGrid.AllowUserToDeleteRows = false;
-            bitGrid.AllowUserToResizeRows = false;
-            bitGrid.AllowUserToResizeColumns = false;
-            bitGrid.RowHeadersVisible = false;
-            bitGrid.MultiSelect = false;
-            bitGrid.SelectionMode = DataGridViewSelectionMode.CellSelect;
-            bitGrid.RowTemplate.Height = 24;
-            bitGrid.ColumnHeadersHeight = 28;
-            bitGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            bitGrid.BackgroundColor = Color.White;
-            bitGrid.GridColor = Ui.Line;
-            bitGrid.BorderStyle = BorderStyle.None;
-            bitGrid.CellBorderStyle = DataGridViewCellBorderStyle.Single;
-            bitGrid.EnableHeadersVisualStyles = false;
-            bitGrid.Font = Ui.FS;
-            bitGrid.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft YaHei", 14f, FontStyle.Bold, GraphicsUnit.Pixel);
-            bitGrid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(237, 237, 237);
-            bitGrid.ColumnHeadersDefaultCellStyle.ForeColor = Ui.Nav;
-            bitGrid.DefaultCellStyle.BackColor = Color.White;
-            bitGrid.DefaultCellStyle.ForeColor = Ui.Text;
-            bitGrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(217, 232, 255);
-            bitGrid.DefaultCellStyle.SelectionForeColor = Ui.Text;
-            bitGrid.Columns.Add("b1", "位");
-            bitGrid.Columns.Add("n1", "位含义");
-            bitGrid.Columns.Add("v1", "值");
-            bitGrid.Columns.Add("b2", "位");
-            bitGrid.Columns.Add("n2", "位含义");
-            bitGrid.Columns.Add("v2", "值");
-            int[] bw = { 42, 190, 44, 42, 190, 44 };
-            for (int i = 0; i < bw.Length; i++) bitGrid.Columns[i].Width = bw[i];
-            this.Controls.Add(bitGrid);
-
-            // ---- 下方右：通讯日志（收到什么信号就一直往下刷） ----
-            logTitle = Ui.Label("通讯日志", 0, 0, 100, Ui.LabelH);
-            logTitle.ForeColor = Ui.Nav;
-            logTitle.Font = Ui.FB;
-            this.Controls.Add(logTitle);
-            commLog = new TextBox();
-            commLog.Multiline = true;
-            commLog.ScrollBars = ScrollBars.Both;
-            commLog.WordWrap = false;
-            commLog.ReadOnly = true;
-            commLog.BackColor = Color.White;
-            commLog.ForeColor = Ui.Text;
-            commLog.Font = Ui.FS;
-            this.Controls.Add(commLog);
-
-            Rebuild();
+            return list;
         }
 
         // 按当前尺寸重排：标题带与接收列表随宽高伸展，SN/工作状态贴右，左侧分组保持原相对位置
@@ -264,22 +312,24 @@ namespace ProductCtrl
 
             if (page != null) page.Height = Math.Max(120, h - 73 - 14);
 
-            // 右侧分三段：接收列表（上）+ 32 位解析（左下）+ 通讯日志（右下）
+            // 右侧三段：标号列表（上，接收/发送页签）+ 32 位解析（左下）+ 通讯日志（右下，限高不铺到底）
             int lx = 391;
             int lw = Math.Max(420, w - lx - 24);
-            int topH = Math.Max(200, (int)((h - 120) * 0.55));
-            list.SetBounds(lx, 70, lw, topH);
+            int bitH = 28 + 8 * 24 + 4;                    // 表头 + 8 行
+            int by = h - 14 - bitH;                        // 底部条顶
+            int tabsH = Math.Max(180, by - 70);            // 页签区高度（上留标题带）
+            if (tabsRxTx != null) tabsRxTx.SetBounds(lx, 40, lw, tabsH);
 
-            int by = 70 + topH + 30;                       // 底部区顶（留一行标题）
-            int bh = Math.Max(120, h - by - 14);
-            int bitW = Math.Max(320, lw * 56 / 100);
-            if (bitTitle != null) bitTitle.SetBounds(lx, by - 26, 460, Ui.LabelH);
-            if (bitGrid != null) bitGrid.SetBounds(lx, by, bitW, bh);
-            if (logTitle != null) logTitle.SetBounds(lx + bitW + 12, by - 26, 100, Ui.LabelH);
-            if (commLog != null) commLog.SetBounds(lx + bitW + 12, by, Math.Max(200, lw - bitW - 12), bh);
+            int bitW = Math.Min(lw - 220, 4 * 214);
+            if (bitTitle != null) bitTitle.SetBounds(lx, by - 26, 480, Ui.LabelH);
+            if (bitGrid != null) bitGrid.SetBounds(lx, by, bitW, bitH);
+            int logX = lx + bitW + 16;
+            int logW = Math.Max(220, lw - bitW - 16);
+            if (logTitle != null) logTitle.SetBounds(logX, by - 26, 100, Ui.LabelH);
+            if (commLog != null) commLog.SetBounds(logX, by, logW, bitH);
 
             // 名称列最多 430，剩下的宽度按比例分给 SSD / 参数值 / 单位 / SSM，避免某一列被拉得特别空
-            int total = list.Width - list.RowHeadersWidth - 22;
+            int total = lw - 8 - 51 - 22;
             int idxW = 60, ssdW = 110, valW = 120, unitW = 110, ssmW = 90;
             int nameW = total - idxW - ssdW - valW - unitW - ssmW;
             if (nameW > 560)
@@ -292,12 +342,17 @@ namespace ProductCtrl
                 ssmW += extra * 20 / 100;
             }
             if (nameW < 200) nameW = 200;
-            list.Columns[0].Width = idxW;
-            list.Columns[1].Width = nameW;
-            list.Columns[2].Width = ssdW;
-            list.Columns[3].Width = valW;
-            list.Columns[4].Width = unitW;
-            list.Columns[5].Width = ssmW;
+            DataGridView[] grids = new DataGridView[] { list, txList };
+            for (int gi = 0; gi < grids.Length; gi++)
+            {
+                if (grids[gi] == null) continue;
+                grids[gi].Columns[0].Width = idxW;
+                grids[gi].Columns[1].Width = nameW;
+                grids[gi].Columns[2].Width = ssdW;
+                grids[gi].Columns[3].Width = valW;
+                grids[gi].Columns[4].Width = unitW;
+                grids[gi].Columns[5].Width = ssmW;
+            }
             Invalidate(true);
         }
 
@@ -454,32 +509,45 @@ namespace ProductCtrl
         // ---------------- 列表框 ----------------
         private void Rebuild()
         {
-            if (list == null) return;
-            list.Rows.Clear();
-            List<ArincSignal> rx = new List<ArincSignal>();
-            foreach (ArincSignal s in ProtocolRepo.Signals)
-                if (s.Direction == "RX") rx.Add(s);
-            rx.Sort(delegate(ArincSignal a, ArincSignal b) { return a.Label.CompareTo(b.Label); });
-            int n = 0;
-            foreach (ArincSignal s in rx)
-            {
-                // 参考图 SSD 列统一为 ARINC429A（列宽 51，显示为「ARINC4」）
-                int i = list.Rows.Add(s.LabelOct, s.Name, "ARINC429A", Fmt(s.Value),
-                    Unit(s.Unit), s.SsmText);
-                list.Rows[i].Tag = s;
-                list.Rows[i].HeaderCell.Value = (i + 1).ToString();
-                n++;
-            }
-            status.Text = "接收 " + n + " 条（RX " + ProtocolRepo.CountRx +
+            if (list == null || txList == null) return;
+            int n = FillGrid(list, "RX");
+            int m = FillGrid(txList, "TX");
+            status.Text = "接收 " + n + " 条 / 发送 " + m + " 条（RX " + ProtocolRepo.CountRx +
                 " / TX " + ProtocolRepo.CountTx + "）";
             if (list.Rows.Count > 0) list.Rows[0].Selected = true;
+            if (txList.Rows.Count > 0) txList.Rows[0].Selected = true;
             ShowBits(SelectedSignal());
+        }
+
+        // 按方向把标号填进对应列表，返回条数
+        private static int FillGrid(DataGridView g, string dir)
+        {
+            g.Rows.Clear();
+            List<ArincSignal> items = new List<ArincSignal>();
+            foreach (ArincSignal s in ProtocolRepo.Signals)
+                if (s.Direction == dir) items.Add(s);
+            items.Sort(delegate(ArincSignal a, ArincSignal b) { return a.Label.CompareTo(b.Label); });
+            foreach (ArincSignal s in items)
+            {
+                int i = g.Rows.Add(s.LabelOct, s.Name, "ARINC429A", Fmt(s.Value),
+                    Unit(s.Unit), s.SsmText);
+                g.Rows[i].Tag = s;
+                g.Rows[i].HeaderCell.Value = s.LabelOct;
+            }
+            return items.Count;
+        }
+
+        private DataGridView ActiveGrid()
+        {
+            if (tabsRxTx != null && tabsRxTx.SelectedIndex == 1) return txList;
+            return list;
         }
 
         private ArincSignal SelectedSignal()
         {
-            if (list == null || list.SelectedRows.Count == 0) return null;
-            return list.SelectedRows[0].Tag as ArincSignal;
+            DataGridView g = ActiveGrid();
+            if (g == null || g.SelectedRows.Count == 0) return null;
+            return g.SelectedRows[0].Tag as ArincSignal;
         }
 
         // 选中行 → 把该标号 32 位数据摊开：位号 / 位含义 / 该位当前 0-1
@@ -494,11 +562,18 @@ namespace ProductCtrl
             }
             if (bitTitle != null)
                 bitTitle.Text = "标号 " + s.LabelOct + "  " + s.Name + "    WORD 0x" + s.RawWord.ToString("X8");
-            for (int i = 0; i < 16; i++)
+            // 32 位分 4 段 × 8 行全部列出：01-08 / 09-16 / 17-24 / 25-32
+            for (int r = 0; r < 8; r++)
             {
-                int b1 = i + 1, b2 = i + 17;
-                bitGrid.Rows.Add(BitText(b1), BitName(s, b1), BitVal(s, b1),
-                                 BitText(b2), BitName(s, b2), BitVal(s, b2));
+                object[] cells = new object[12];
+                for (int k = 0; k < 4; k++)
+                {
+                    int b = k * 8 + r + 1;
+                    cells[k * 3] = BitText(b);
+                    cells[k * 3 + 1] = BitName(s, b);
+                    cells[k * 3 + 2] = BitVal(s, b);
+                }
+                bitGrid.Rows.Add(cells);
             }
         }
 
@@ -540,7 +615,20 @@ namespace ProductCtrl
             if (VarBus.TotalVersion == lastVersion) return;
             lastVersion = VarBus.TotalVersion;
 
-            foreach (DataGridViewRow row in list.Rows)
+            RefreshGrid(list);
+            RefreshGrid(txList);
+            bool on = !App.SimulateMode || ProtocolRepo.Signals.Count > 0;
+            ledState.BackColor = on ? Ui.FpLedOn : Ui.FpLedOff;
+
+            // 选中标号的位值跟着刷新（钢板原始字每次收到都会变）
+            ShowBits(SelectedSignal());
+            AppendLog();
+        }
+
+        private static void RefreshGrid(DataGridView g)
+        {
+            if (g == null) return;
+            foreach (DataGridViewRow row in g.Rows)
             {
                 ArincSignal s = row.Tag as ArincSignal;
                 if (s == null) continue;
@@ -552,12 +640,6 @@ namespace ProductCtrl
                 Color want = s.SSM == 3 ? Color.Black : Color.Red;
                 if (row.DefaultCellStyle.ForeColor != want) row.DefaultCellStyle.ForeColor = want;
             }
-            bool on = !App.SimulateMode || ProtocolRepo.Signals.Count > 0;
-            ledState.BackColor = on ? Ui.FpLedOn : Ui.FpLedOff;
-
-            // 选中标号的位值跟着刷新（钢板原始字每次收到都会变）
-            ShowBits(SelectedSignal());
-            AppendLog();
         }
 
         // 通讯日志：RX 信号每收到一帧（Version 变化）追加一行，节流刷新
