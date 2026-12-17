@@ -369,14 +369,16 @@ namespace ProductCtrl
     // ============================ 登录 ============================
     public class LoginForm : Form
     {
-        private TextBox tbUser;
+        private ComboBox cbUser;
         private TextBox tbPass;
+        private CheckBox ckRemember;
+        private ComboBox cbRight;
         public UserInfo Result = null;
 
         public LoginForm()
         {
             Text = "成都联创思博科技有限公司 - 产品测控软件";
-            ClientSize = new Size(660, 420);
+            ClientSize = new Size(660, 470);
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false; MinimizeBox = false;
@@ -386,25 +388,60 @@ namespace ProductCtrl
             LvCanvas c = new LvCanvas();
             c.Dock = DockStyle.Fill;
             c.BackColor = Color.White;
-            c.Painter = delegate(Graphics g) { Lv.PaintWhite(g, 660, 420); };
+            c.Painter = delegate(Graphics g) { Lv.PaintWhite(g, 660, 470); };
             Controls.Add(c);
 
             // ---- 顶部横幅：产品名 + 公司名 ----
             c.Controls.Add(Lv.Banner(0, 0, 660, 96));
 
-            // ---- 用户名 / 密码（标签右对齐到输入框，整体在窗口内水平居中）----
-            c.Controls.Add(Cap("用户名：", 152));
-            tbUser = Input(c, 244, 150, 270, 34);
-            tbUser.Text = "admin";
+            // ---- 用户名（可从用户表下拉选，也可直接输入）----
+            c.Controls.Add(Cap("用户名：", 150));
+            cbUser = new ComboBox();
+            cbUser.DropDownStyle = ComboBoxStyle.DropDown;
+            cbUser.Font = Lv.CFont(16);
+            cbUser.SetBounds(244, 148, 270, 30);
+            DataTable ut = App.Table("01_用户管理");
+            if (ut != null)
+                foreach (DataRow r in ut.Rows)
+                {
+                    string n = Convert.ToString(r["用户名"]).Trim();
+                    if (n.Length > 0 && !cbUser.Items.Contains(n)) cbUser.Items.Add(n);
+                }
+            c.Controls.Add(cbUser);
 
-            c.Controls.Add(Cap("密　码：", 214));
-            tbPass = Input(c, 244, 212, 270, 34);
+            // ---- 密码 ----
+            c.Controls.Add(Cap("密　码：", 206));
+            tbPass = Input(c, 244, 204, 270, 34);
             tbPass.UseSystemPasswordChar = true;
-            tbPass.Text = "123456";
+
+            // ---- 记住密码 ----
+            ckRemember = new CheckBox();
+            ckRemember.Text = "记住密码";
+            ckRemember.Font = Lv.CFont(15);
+            ckRemember.SetBounds(244, 250, 130, 24);
+            ckRemember.BackColor = Color.Transparent;
+            c.Controls.Add(ckRemember);
+
+            // ---- 登录权限（管理员可降为测试员登录）----
+            c.Controls.Add(Cap("登录权限：", 290, 104));
+            cbRight = new ComboBox();
+            cbRight.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbRight.Font = Lv.CFont(16);
+            cbRight.SetBounds(244, 288, 160, 30);
+            cbRight.Items.Add("管理员");
+            cbRight.Items.Add("测试员");
+            if (ut != null && ut.Columns.Contains("用户权限"))
+                foreach (DataRow r in ut.Rows)
+                {
+                    string g = Convert.ToString(r["用户权限"]).Trim();
+                    if (g.Length > 0 && !cbRight.Items.Contains(g)) cbRight.Items.Add(g);
+                }
+            cbRight.SelectedIndex = 0;
+            c.Controls.Add(cbRight);
 
             // ---- 登录 / 取消 ----
-            Button ok = LvButton("登 录", 200, 292, 124, 38);
-            Button cancel = LvButton("取 消", 336, 292, 124, 38);
+            Button ok = LvButton("登 录", 200, 344, 124, 38);
+            Button cancel = LvButton("取 消", 336, 344, 124, 38);
             ok.Click += delegate(object s, EventArgs e) { DoLogin(); };
             cancel.Click += delegate(object s, EventArgs e)
             {
@@ -415,23 +452,42 @@ namespace ProductCtrl
 
             Label foot = new Label();
             foot.Text = "© 2026 成都联创思博科技有限公司";
-            foot.SetBounds(0, 384, 660, 22);
+            foot.SetBounds(0, 432, 660, 22);
             foot.TextAlign = ContentAlignment.MiddleCenter;
             foot.Font = Lv.CFont(13);
             foot.ForeColor = Color.FromArgb(140, 140, 140);
             foot.BackColor = Color.Transparent;
             c.Controls.Add(foot);
 
+            // ---- 上次的选择：记住密码 / 权限 ----
+            string u, p, gr;
+            bool remember;
+            LoginStore.Load(out u, out p, out gr, out remember);
+            cbUser.Text = u.Length > 0 ? u : "admin";
+            tbPass.Text = remember && p.Length > 0 ? p : "123456";
+            ckRemember.Checked = remember;
+            if (gr.Length > 0)
+            {
+                int idx = cbRight.Items.IndexOf(gr);
+                if (idx < 0) { cbRight.Items.Add(gr); idx = cbRight.Items.Count - 1; }
+                cbRight.SelectedIndex = idx;
+            }
+
             AcceptButton = ok;
             CancelButton = cancel;
         }
 
-        // 右侧对齐的输入框说明文字
+        // 右侧对齐的输入框说明文字（右边缘统一在 x=238，与输入框起点 244 对齐）
         private static Label Cap(string text, int y)
+        {
+            return Cap(text, y, 92);
+        }
+
+        private static Label Cap(string text, int y, int w)
         {
             Label l = new Label();
             l.Text = text;
-            l.SetBounds(146, y, 92, 30);
+            l.SetBounds(238 - w, y, w, 30);
             l.TextAlign = ContentAlignment.MiddleRight;
             l.Font = Lv.CFont(17);
             l.BackColor = Color.Transparent;
@@ -471,14 +527,25 @@ namespace ProductCtrl
         {
             UserInfo info;
             string msg;
-            if (LoginModule.Check(tbUser.Text.Trim(), tbPass.Text, out info, out msg))
+            string want = Convert.ToString(cbRight.SelectedItem);
+            if (LoginModule.Check(cbUser.Text.Trim(), tbPass.Text, out info, out msg))
             {
+                // 权限校验：管理员可以降权按测试员登录，反过来不允许
+                if (Rank(info.Right) < Rank(want))
+                {
+                    MessageBox.Show(this, "该账号权限为「" + info.Right + "」，不能以「" + want + "」身份登录。",
+                        "权限不足", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                info.Right = want;
                 Result = info;
                 App.CurrentUser = info;
                 UserStats.Record(info.Name);
                 VarBus.Set("SYS.User", info.Name);
                 VarBus.Set("SYS.Right", info.Right);
                 VarBus.Set("SYS.RunMode", App.RunModeText);
+                if (ckRemember.Checked) LoginStore.Save(info.Name, tbPass.Text, want);
+                else LoginStore.Clear();
                 DialogResult = DialogResult.OK;
                 Close();
             }
@@ -488,6 +555,15 @@ namespace ProductCtrl
                 tbPass.Clear();
                 tbPass.Focus();
             }
+        }
+
+        // 权限等级：管理员 > 测试员/操作员
+        private static int Rank(string right)
+        {
+            if (right == null) return 0;
+            if (right.Contains("管理")) return 2;
+            if (right.Length == 0) return 0;
+            return 1;
         }
     }
 

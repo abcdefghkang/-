@@ -4,6 +4,7 @@ using System.Data;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using System.Windows.Forms;
 
 namespace ProductCtrl
 {
@@ -236,6 +237,21 @@ namespace ProductCtrl
         public static bool Initialized = false;
         public static string InitLog = "";
         public static UserInfo CurrentUser = null;
+
+        // 登录权限：管理员可做用户管理、改预警门限；测试员只能做试验操作
+        public static bool IsAdmin
+        {
+            get { return CurrentUser != null && CurrentUser.Right != null && CurrentUser.Right.Contains("管理"); }
+        }
+
+        public static bool RequireAdmin(IWin32Window owner, string what)
+        {
+            if (IsAdmin) return true;
+            string r = CurrentUser == null ? "未登录" : CurrentUser.Right;
+            MessageBox.Show(owner, "当前登录权限为「" + r + "」，" + what + "需要管理员权限。",
+                "权限不足", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return false;
+        }
 
         // 运行模式：Simulate=数据模拟（无硬件也能全界面运行）/ Realtime=实时采集（接 CHR429 板卡）
         public static bool SimulateMode = true;
