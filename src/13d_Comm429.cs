@@ -199,7 +199,7 @@ namespace ProductCtrl
             bitGrid.MultiSelect = false;
             bitGrid.SelectionMode = DataGridViewSelectionMode.CellSelect;
             bitGrid.RowTemplate.Height = 22;
-            bitGrid.ScrollBars = ScrollBars.None;   // 8 行一屏放满，不要滚动条（滚起来会把内容推走）
+            bitGrid.ScrollBars = ScrollBars.Both;   // 只露一段宽，其余位段用底部横条往右拉
             bitGrid.ColumnHeadersHeight = 28;
             bitGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             bitGrid.BackgroundColor = Color.White;
@@ -359,24 +359,24 @@ namespace ProductCtrl
             // 右侧竖向三段：标号列表（上）+ 32 位解析（中）+ 通讯日志（下），后两段整宽，互不挤压
             int lx = 391;
             int lw = Math.Max(420, w - lx - 24);
-            // 底部一条：32 位解析（左）+ 通讯日志（右），两者同高，只占一条的高度
-            int blockH = 28 + 8 * 22 + 4;                  // 表头 + 8 行 + 边框
+            // 底部一条：32 位解析（左，窄，只用一段宽 + 横向滚动条）+ 通讯日志（右，尽可能宽）
+            int blockH = 28 + 8 * 22 + 22;                 // 表头 + 8 行 + 横向滚动条
             int by = h - 14 - blockH;
             if (tabsRxTx != null) tabsRxTx.SetBounds(lx, 36, lw, Math.Max(180, by - 26 - 36));
 
-            int bitW = Math.Max(620, lw * 64 / 100);
+            int bitW = Math.Max(420, (lw - 16) / 2);       // 解析与日志左右平分
             int logX = lx + bitW + 16;
             int logW = Math.Max(240, lw - bitW - 16);
-            if (bitTitle != null) bitTitle.SetBounds(lx, by - 26, 520, Ui.LabelH);
+            if (bitTitle != null) bitTitle.SetBounds(lx, by - 26, bitW, Ui.LabelH);
             if (bitGrid != null) bitGrid.SetBounds(lx, by, bitW, blockH);
             if (logTitle != null) logTitle.SetBounds(logX, by - 26, 120, Ui.LabelH);
             if (logTabs != null) logTabs.SetBounds(logX, by, logW, blockH);
 
-            // 32 位表四段等分，位/含义/值按段宽分配
+            // 32 位表每段固定 250 宽，宽度不够时用底部横条往右拉，看全 32 位
             if (bitGrid != null && bitGrid.Columns.Count == 12)
             {
-                int seg = Math.Max(140, (bitW - 8) / 4);
-                int bIdW = 54, bValW = Math.Max(74, seg * 30 / 100);
+                int seg = 250;
+                int bIdW = 54, bValW = 72;
                 int bNameW = seg - bIdW - bValW - 4;
                 for (int k = 0; k < 4; k++)
                 {
@@ -619,7 +619,7 @@ namespace ProductCtrl
                 return;
             }
             if (bitTitle != null)
-                bitTitle.Text = "标号 " + s.LabelOct + "  " + s.Name + "    WORD 0x" + s.RawWord.ToString("X8");
+                bitTitle.Text = s.LabelOct + " " + s.Name + "  0x" + s.RawWord.ToString("X8");
             // 相邻同类型位归档成一条（备用位合并成一段，值按位串显示），4 列 × 8 行放满 32 位
             List<BitSeg> segs = GroupBits(s);
             for (int r = 0; r < 8; r++)
