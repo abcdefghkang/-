@@ -46,18 +46,6 @@
     <Reference Include="System.Xml" />
     <Reference Include="System.Design" />
     <Reference Include="Microsoft.VisualBasic" />
-    <Reference Include="NationalInstruments.Common">
-      <HintPath>C:\Program Files (x86)\National Instruments\Measurement Studio\DotNET\v4.0\AnyCPU\NationalInstruments.Common 19.0.40\NationalInstruments.Common.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
-    <Reference Include="NationalInstruments.UI">
-      <HintPath>C:\Program Files (x86)\National Instruments\Measurement Studio\DotNET\v4.0\AnyCPU\NationalInstruments.UI 19.0.40\NationalInstruments.UI.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
-    <Reference Include="NationalInstruments.UI.WindowsForms">
-      <HintPath>C:\Program Files (x86)\National Instruments\Measurement Studio\DotNET\v4.0\AnyCPU\NationalInstruments.UI.WindowsForms 19.0.40\NationalInstruments.UI.WindowsForms.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="src\00_Common.cs" />
