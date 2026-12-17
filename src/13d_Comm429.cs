@@ -26,6 +26,14 @@ namespace ProductCtrl
         private Label status;
         private Panel band, tabHead, page;
         private Label bandTitle, snCap, snBox, wsCap, rxCap;
+        // 选中标号的 32 位解析 + 通讯日志
+        private DataGridView bitGrid;
+        private TextBox commLog;
+        private Label bitTitle, logTitle;
+        private readonly List<string> logLines = new List<string>();
+        private readonly Dictionary<ArincSignal, long> lastVer = new Dictionary<ArincSignal, long>();
+        private DateTime lastLogFlush = DateTime.MinValue;
+        private bool logDirty;
 
         public Comm429FaithfulPanel()
         {
@@ -174,8 +182,63 @@ namespace ProductCtrl
             list.Columns.Add("s", "SSM");
             int[] cw = { 51, 300, 100, 110, 100, 80 };
             for (int i = 0; i < cw.Length; i++) list.Columns[i].Width = cw[i];
-            list.SelectionChanged += delegate { };
+            list.SelectionChanged += delegate { ShowBits(SelectedSignal()); };
             this.Controls.Add(list);
+
+            // ---- 下方左：选中标号的 32 位解析（位号 / 位含义 / 该位当前值） ----
+            bitTitle = Ui.Label("选中标号的 32 位解析", 391, 0, 460, Ui.LabelH);
+            bitTitle.ForeColor = Ui.Nav;
+            bitTitle.Font = Ui.FB;
+            this.Controls.Add(bitTitle);
+            bitGrid = new DataGridView();
+            bitGrid.ReadOnly = true;
+            bitGrid.AllowUserToAddRows = false;
+            bitGrid.AllowUserToDeleteRows = false;
+            bitGrid.AllowUserToResizeRows = false;
+            bitGrid.AllowUserToResizeColumns = false;
+            bitGrid.RowHeadersVisible = false;
+            bitGrid.MultiSelect = false;
+            bitGrid.SelectionMode = DataGridViewSelectionMode.CellSelect;
+            bitGrid.RowTemplate.Height = 24;
+            bitGrid.ColumnHeadersHeight = 28;
+            bitGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            bitGrid.BackgroundColor = Color.White;
+            bitGrid.GridColor = Ui.Line;
+            bitGrid.BorderStyle = BorderStyle.None;
+            bitGrid.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+            bitGrid.EnableHeadersVisualStyles = false;
+            bitGrid.Font = Ui.FS;
+            bitGrid.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft YaHei", 14f, FontStyle.Bold, GraphicsUnit.Pixel);
+            bitGrid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(237, 237, 237);
+            bitGrid.ColumnHeadersDefaultCellStyle.ForeColor = Ui.Nav;
+            bitGrid.DefaultCellStyle.BackColor = Color.White;
+            bitGrid.DefaultCellStyle.ForeColor = Ui.Text;
+            bitGrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(217, 232, 255);
+            bitGrid.DefaultCellStyle.SelectionForeColor = Ui.Text;
+            bitGrid.Columns.Add("b1", "位");
+            bitGrid.Columns.Add("n1", "位含义");
+            bitGrid.Columns.Add("v1", "值");
+            bitGrid.Columns.Add("b2", "位");
+            bitGrid.Columns.Add("n2", "位含义");
+            bitGrid.Columns.Add("v2", "值");
+            int[] bw = { 42, 190, 44, 42, 190, 44 };
+            for (int i = 0; i < bw.Length; i++) bitGrid.Columns[i].Width = bw[i];
+            this.Controls.Add(bitGrid);
+
+            // ---- 下方右：通讯日志（收到什么信号就一直往下刷） ----
+            logTitle = Ui.Label("通讯日志", 0, 0, 100, Ui.LabelH);
+            logTitle.ForeColor = Ui.Nav;
+            logTitle.Font = Ui.FB;
+            this.Controls.Add(logTitle);
+            commLog = new TextBox();
+            commLog.Multiline = true;
+            commLog.ScrollBars = ScrollBars.Both;
+            commLog.WordWrap = false;
+            commLog.ReadOnly = true;
+            commLog.BackColor = Color.White;
+            commLog.ForeColor = Ui.Text;
+            commLog.Font = Ui.FS;
+            this.Controls.Add(commLog);
 
             Rebuild();
         }
@@ -200,7 +263,20 @@ namespace ProductCtrl
             if (ledState != null) ledState.Left = w - 26;
 
             if (page != null) page.Height = Math.Max(120, h - 73 - 14);
-            list.SetBounds(391, 70, Math.Max(320, w - 391 - 24), Math.Max(120, h - 70 - 14));
+
+            // 右侧分三段：接收列表（上）+ 32 位解析（左下）+ 通讯日志（右下）
+            int lx = 391;
+            int lw = Math.Max(420, w - lx - 24);
+            int topH = Math.Max(200, (int)((h - 120) * 0.55));
+            list.SetBounds(lx, 70, lw, topH);
+
+            int by = 70 + topH + 30;                       // 底部区顶（留一行标题）
+            int bh = Math.Max(120, h - by - 14);
+            int bitW = Math.Max(320, lw * 56 / 100);
+            if (bitTitle != null) bitTitle.SetBounds(lx, by - 26, 460, Ui.LabelH);
+            if (bitGrid != null) bitGrid.SetBounds(lx, by, bitW, bh);
+            if (logTitle != null) logTitle.SetBounds(lx + bitW + 12, by - 26, 100, Ui.LabelH);
+            if (commLog != null) commLog.SetBounds(lx + bitW + 12, by, Math.Max(200, lw - bitW - 12), bh);
 
             // 名称列最多 430，剩下的宽度按比例分给 SSD / 参数值 / 单位 / SSM，避免某一列被拉得特别空
             int total = list.Width - list.RowHeadersWidth - 22;
@@ -396,6 +472,53 @@ namespace ProductCtrl
             }
             status.Text = "接收 " + n + " 条（RX " + ProtocolRepo.CountRx +
                 " / TX " + ProtocolRepo.CountTx + "）";
+            if (list.Rows.Count > 0) list.Rows[0].Selected = true;
+            ShowBits(SelectedSignal());
+        }
+
+        private ArincSignal SelectedSignal()
+        {
+            if (list == null || list.SelectedRows.Count == 0) return null;
+            return list.SelectedRows[0].Tag as ArincSignal;
+        }
+
+        // 选中行 → 把该标号 32 位数据摊开：位号 / 位含义 / 该位当前 0-1
+        private void ShowBits(ArincSignal s)
+        {
+            if (bitGrid == null) return;
+            bitGrid.Rows.Clear();
+            if (s == null)
+            {
+                if (bitTitle != null) bitTitle.Text = "选中标号的 32 位解析";
+                return;
+            }
+            if (bitTitle != null)
+                bitTitle.Text = "标号 " + s.LabelOct + "  " + s.Name + "    WORD 0x" + s.RawWord.ToString("X8");
+            for (int i = 0; i < 16; i++)
+            {
+                int b1 = i + 1, b2 = i + 17;
+                bitGrid.Rows.Add(BitText(b1), BitName(s, b1), BitVal(s, b1),
+                                 BitText(b2), BitName(s, b2), BitVal(s, b2));
+            }
+        }
+
+        private static string BitText(int b) { return b.ToString("00"); }
+
+        private static string BitName(ArincSignal s, int b)
+        {
+            string t = s.Bits[b];
+            if (string.IsNullOrEmpty(t)) return "—";
+            // 协议表里有些位只写了 0/1（缺省值），不是位名称，标为「备用」更直观
+            bool digits = true;
+            for (int i = 0; i < t.Length; i++)
+                if (t[i] < '0' || t[i] > '9') { digits = false; break; }
+            return digits ? "备用" : t;
+        }
+
+        // ARINC429 位号 1 起算，bit1 为最低位
+        private static string BitVal(ArincSignal s, int b)
+        {
+            return ((s.RawWord >> (b - 1)) & 1) != 0 ? "1" : "0";
         }
 
         private static string Unit(string u)
@@ -431,6 +554,39 @@ namespace ProductCtrl
             }
             bool on = !App.SimulateMode || ProtocolRepo.Signals.Count > 0;
             ledState.BackColor = on ? Ui.FpLedOn : Ui.FpLedOff;
+
+            // 选中标号的位值跟着刷新（钢板原始字每次收到都会变）
+            ShowBits(SelectedSignal());
+            AppendLog();
+        }
+
+        // 通讯日志：RX 信号每收到一帧（Version 变化）追加一行，节流刷新
+        private void AppendLog()
+        {
+            foreach (ArincSignal s in ProtocolRepo.Signals)
+            {
+                if (s.Direction != "RX") continue;
+                long old;
+                bool has = lastVer.TryGetValue(s, out old);
+                if (has && old == s.Version) continue;
+                lastVer[s] = s.Version;
+                if (!has) continue;
+                string unit = Unit(s.Unit);
+                logLines.Add("[" + DateTime.Now.ToString("HH:mm:ss.fff") + "] "
+                    + s.LabelOct + "  " + s.Name + " = " + Fmt(s.Value)
+                    + (unit.Length > 0 ? " " + unit : "")
+                    + "   SSM " + s.SsmText
+                    + "   WORD 0x" + s.RawWord.ToString("X8"));
+                logDirty = true;
+            }
+            while (logLines.Count > 400) logLines.RemoveAt(0);
+            if (!logDirty || commLog == null) return;
+            if ((DateTime.Now - lastLogFlush).TotalMilliseconds < 300) return;
+            lastLogFlush = DateTime.Now;
+            logDirty = false;
+            commLog.Text = string.Join("\r\n", logLines.ToArray());
+            commLog.SelectionStart = commLog.Text.Length;
+            commLog.ScrollToCaret();
         }
     }
 }
