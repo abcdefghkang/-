@@ -32,8 +32,8 @@ namespace ProductCtrl
         private Label bitTitle, logTitle;
         private TabControl tabsRxTx, logTabs;
         private DataGridView txList;
-        private readonly List<string> rxLines = new List<string>();
-        private readonly List<string> txLines = new List<string>();
+        private readonly List<LogLine> rxLines = new List<LogLine>();
+        private readonly List<LogLine> txLines = new List<LogLine>();
         private readonly Dictionary<ArincSignal, long> lastVer = new Dictionary<ArincSignal, long>();
         private DateTime lastLogFlush = DateTime.MinValue;
         private bool logDirty;
@@ -580,7 +580,7 @@ namespace ProductCtrl
                 int i = g.Rows.Add(s.LabelOct, s.Name, "ARINC429A", Fmt(s.Value),
                     Unit(s.Unit), s.SsmText);
                 g.Rows[i].Tag = s;
-                g.Rows[i].HeaderCell.Value = s.LabelOct;
+                g.Rows[i].HeaderCell.Value = (i + 1).ToString();
             }
             return items.Count;
         }
@@ -610,8 +610,20 @@ namespace ProductCtrl
             }
             if (bitTitle != null)
                 bitTitle.Text = s.LabelOct + " " + s.Name + "  0x" + s.RawWord.ToString("X8");
-            // 相邻同类型位归档成一条，单列自上而下排列（位 32 → 1 之外，按 1 → 32 顺排），多了上下滚
+            // 相邻同类型位归档成一条，单列自上而下排列，多了上下滚
             List<BitSeg> segs = GroupBits(s);
+            int firstRow = 0;
+            try { firstRow = bitGrid.FirstDisplayedScrollingRowIndex; }
+            catch (Exception) { firstRow = 0; }
+            if (firstRow < 0) firstRow = 0;
+
+            bool same = (bitGrid.Rows.Count == segs.Count);
+            if (!same)
+            {
+                bitGrid.Rows.Clear();
+                for (int i = 0; i < segs.Count; i++) bitGrid.Rows.Add("", "", "");
+            }
+            // 只改单元格内容、不重建行，滚动位置不会被拉回顶部
             for (int i = 0; i < segs.Count; i++)
             {
                 BitSeg g = segs[i];
@@ -619,7 +631,19 @@ namespace ProductCtrl
                 string bits = g.First == g.Last
                     ? g.First.ToString()
                     : g.First + "~" + g.Last;
-                bitGrid.Rows.Add(bits, g.Name, g.Val.ToString());
+                string val = g.Val.ToString();
+                DataGridViewRow row = bitGrid.Rows[i];
+                if ((row.Cells[0].Value as string) != bits) row.Cells[0].Value = bits;
+                if ((row.Cells[1].Value as string) != g.Name) row.Cells[1].Value = g.Name;
+                if ((row.Cells[2].Value as string) != val) row.Cells[2].Value = val;
+            }
+            if (!same && firstRow > 0 && bitGrid.Rows.Count > 0)
+            {
+                try
+                {
+                    bitGrid.FirstDisplayedScrollingRowIndex = Math.Min(firstRow, bitGrid.Rows.Count - 1);
+                }
+                catch (Exception) { }
             }
         }
 
@@ -633,10 +657,16 @@ namespace ProductCtrl
         // 相邻同名位合并；「备用」「—」这类无名位合并成一段，值为高位在前的位串
         private static List<BitSeg> GroupBits(ArincSignal s)
         {
+            // 32 位描述全都一样时（协议表里这类字只写了「标号」之类），当作没有意义的名字，统一按「备用」
+            bool uniform = true;
+            string first = BitName(s, 1);
+            for (int b = 2; b <= 32; b++)
+                if (BitName(s, b) != first) { uniform = false; break; }
+
             List<BitSeg> gs = new List<BitSeg>();
             for (int b = 1; b <= 32; b++)
             {
-                string nm = BitName(s, b);
+                string nm = uniform ? "备用" : BitName(s, b);
                 BitSeg last = gs.Count > 0 ? gs[gs.Count - 1] : null;
                 bool one = (BitVal(s, b) == "1");
                 if (last != null && last.Name == nm && nm == "备用")
@@ -726,6 +756,8 @@ namespace ProductCtrl
         {
             CollectLog("RX", rxLines);
             CollectLog("TX", txLines);
+            PruneLog(rxLines);
+            PruneLog(txLines);
             if (!logDirty) return;
             if ((DateTime.Now - lastLogFlush).TotalMilliseconds < 300) return;
             lastLogFlush = DateTime.Now;
@@ -734,7 +766,13 @@ namespace ProductCtrl
             FlushLog(txLines, txLog);
         }
 
-        private void CollectLog(string dir, List<string> lines)
+        private sealed class LogLine
+        {
+            public DateTime T;
+            public string Text;
+        }
+
+        private void CollectLog(string dir, List<LogLine> lines)
         {
             foreach (ArincSignal s in ProtocolRepo.Signals)
             {
@@ -745,22 +783,63 @@ namespace ProductCtrl
                 lastVer[s] = s.Version;
                 if (!has) continue;
                 string unit = Unit(s.Unit);
-                lines.Add("[" + DateTime.Now.ToString("HH:mm:ss.fff") + "] "
+                LogLine ln = new LogLine();
+                ln.T = DateTime.Now;
+                ln.Text = "[" + ln.T.ToString("HH:mm:ss.fff") + "] "
                     + s.LabelOct + "  " + s.Name + " = " + Fmt(s.Value)
                     + (unit.Length > 0 ? " " + unit : "")
                     + "  SSM " + s.SsmText
-                    + "  0x" + s.RawWord.ToString("X8"));
+                    + "  0x" + s.RawWord.ToString("X8");
+                lines.Add(ln);
                 logDirty = true;
             }
+        }
+
+        // 只保留最近一分钟的日志，更早的自动清掉
+        private static void PruneLog(List<LogLine> lines)
+        {
+            DateTime cut = DateTime.Now.AddSeconds(-60);
+            int n = 0;
+            while (n < lines.Count && lines[n].T < cut) n++;
+            if (n > 0) lines.RemoveRange(0, n);
             while (lines.Count > 400) lines.RemoveAt(0);
         }
 
-        private static void FlushLog(List<string> lines, TextBox box)
+        private static void FlushLog(List<LogLine> lines, TextBox box)
         {
             if (box == null) return;
-            box.Text = string.Join("\r\n", lines.ToArray());
-            box.SelectionStart = box.Text.Length;
-            box.ScrollToCaret();
+            List<string> txt = new List<string>();
+            for (int i = 0; i < lines.Count; i++) txt.Add(lines[i].Text);
+            string text = string.Join("\r\n", txt.ToArray());
+            if (box.Text == text) return;
+
+            bool atBottom = IsAtBottom(box);
+            int keepLine = 0;
+            try { keepLine = box.GetLineFromCharIndex(box.SelectionStart); }
+            catch (Exception) { keepLine = 0; }
+
+            box.Text = text;
+            if (atBottom)
+            {
+                box.SelectionStart = text.Length;
+                box.ScrollToCaret();
+            }
+            else
+            {
+                // 用户自己往上翻过，就把视图停回原来那一行，不要跳回顶部
+                int maxLine = Math.Max(0, box.Lines.Length - 1);
+                int idx = box.GetFirstCharIndexFromLine(Math.Min(keepLine, maxLine));
+                if (idx >= 0) { box.SelectionStart = idx; box.ScrollToCaret(); }
+            }
+        }
+
+        // 视图是否已经贴在最后一行（贴底才自动跟随，否则保持用户当前滚动位置）
+        private static bool IsAtBottom(TextBox b)
+        {
+            if (b == null || b.TextLength == 0) return true;
+            Point p = new Point(2, Math.Max(2, b.ClientSize.Height - 4));
+            int idx = b.GetCharIndexFromPosition(p);
+            return idx >= b.TextLength - 4;
         }
     }
 }
