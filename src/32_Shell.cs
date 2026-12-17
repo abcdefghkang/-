@@ -316,7 +316,7 @@ namespace ProductCtrl
             panel.Location = new Point(0, 0);
             Controls.Add(panel);
             ClientSize = new Size(Math.Min(Math.Max(panel.Width + 20, 900), maxW),
-                                  Math.Min(Math.Max(panel.Height + 20, 600), maxH));
+                                  Math.Min(Math.Max(panel.Height + 20, 480), maxH));
             if (adaptive)
             {
                 AutoScroll = false;

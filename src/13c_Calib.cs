@@ -53,7 +53,7 @@ namespace ProductCtrl
         {
             this.BackColor = Ui.FpBg;
             Fp.ClearRegistries();
-            this.Size = new Size(1188, 665);
+            this.Size = new Size(1188, 612);
             CalibStore.Load();
             addTimer.Interval = 500;
             addTimer.Tick += delegate { AddTick(); };
@@ -387,6 +387,8 @@ namespace ProductCtrl
                     Label l = outer.Controls[i] as Label;
                     if (l != null && l.Text == kind + "信号信息") outer.Controls.RemoveAt(i);
                 }
+                // 高度压到 50：原来 60 会盖住下面「系统标定/拟合曲线」分组标题的上半截
+                outer.Height = 50;
                 inner.Location = new Point(0, 0);
                 inner.Size = new Size(outer.Width, outer.Height);
             }
