@@ -359,21 +359,24 @@ namespace ProductCtrl
             // 右侧竖向三段：标号列表（上）+ 32 位解析（中）+ 通讯日志（下），后两段整宽，互不挤压
             int lx = 391;
             int lw = Math.Max(420, w - lx - 24);
+            // 底部一条：32 位解析（左）+ 通讯日志（右），两者同高，只占一条的高度
             int blockH = 28 + 8 * 22 + 4;                  // 表头 + 8 行 + 边框
-            int logTop = h - 14 - blockH;
-            int bitTop = logTop - 26 - blockH;
-            if (tabsRxTx != null) tabsRxTx.SetBounds(lx, 36, lw, Math.Max(180, bitTop - 26 - 36));
+            int by = h - 14 - blockH;
+            if (tabsRxTx != null) tabsRxTx.SetBounds(lx, 36, lw, Math.Max(180, by - 26 - 36));
 
-            if (bitTitle != null) bitTitle.SetBounds(lx, bitTop - 26, 520, Ui.LabelH);
-            if (bitGrid != null) bitGrid.SetBounds(lx, bitTop, lw, blockH);
-            if (logTitle != null) logTitle.SetBounds(lx, logTop - 26, 120, Ui.LabelH);
-            if (logTabs != null) logTabs.SetBounds(lx, logTop, lw, blockH);
+            int bitW = Math.Max(620, lw * 64 / 100);
+            int logX = lx + bitW + 16;
+            int logW = Math.Max(240, lw - bitW - 16);
+            if (bitTitle != null) bitTitle.SetBounds(lx, by - 26, 520, Ui.LabelH);
+            if (bitGrid != null) bitGrid.SetBounds(lx, by, bitW, blockH);
+            if (logTitle != null) logTitle.SetBounds(logX, by - 26, 120, Ui.LabelH);
+            if (logTabs != null) logTabs.SetBounds(logX, by, logW, blockH);
 
             // 32 位表四段等分，位/含义/值按段宽分配
             if (bitGrid != null && bitGrid.Columns.Count == 12)
             {
-                int seg = Math.Max(180, (lw - 8) / 4);
-                int bIdW = 58, bValW = Math.Max(40, seg * 22 / 100);
+                int seg = Math.Max(140, (bitW - 8) / 4);
+                int bIdW = 54, bValW = Math.Max(74, seg * 30 / 100);
                 int bNameW = seg - bIdW - bValW - 4;
                 for (int k = 0; k < 4; k++)
                 {
@@ -632,7 +635,10 @@ namespace ProductCtrl
                             ? BitText(g.First)
                             : BitText(g.First) + "-" + BitText(g.Last);
                         cells[k * 3 + 1] = g.Name;
-                        cells[k * 3 + 2] = g.Value;
+                        // 单一位显示 0/1，合并段显示段内位串的十六进制值（列窄也放得下）
+                        cells[k * 3 + 2] = g.First == g.Last
+                            ? ((g.Val & 1) != 0 ? "1" : "0")
+                            : "0x" + g.Val.ToString("X");
                     }
                     else
                     {
@@ -649,7 +655,7 @@ namespace ProductCtrl
         {
             public int First, Last;
             public string Name;
-            public string Value;
+            public long Val;      // 段内位值，First 为最低位
         }
 
         // 相邻同名位合并；「备用」「—」这类无名位合并成一段，值为高位在前的位串
@@ -661,10 +667,11 @@ namespace ProductCtrl
                 string nm = BitName(s, b);
                 BitSeg last = gs.Count > 0 ? gs[gs.Count - 1] : null;
                 bool mergeable = (nm == "备用" || nm == "—");
+                bool one = (BitVal(s, b) == "1");
                 if (last != null && mergeable && last.Name == nm)
                 {
                     last.Last = b;
-                    if (nm == "备用") last.Value = BitVal(s, b) + last.Value;
+                    if (one) last.Val |= 1L << (b - last.First);
                 }
                 else
                 {
@@ -672,7 +679,7 @@ namespace ProductCtrl
                     g.First = b;
                     g.Last = b;
                     g.Name = nm;
-                    g.Value = BitVal(s, b);
+                    g.Val = one ? 1 : 0;
                     gs.Add(g);
                 }
             }
@@ -771,8 +778,8 @@ namespace ProductCtrl
                 lines.Add("[" + DateTime.Now.ToString("HH:mm:ss.fff") + "] "
                     + s.LabelOct + "  " + s.Name + " = " + Fmt(s.Value)
                     + (unit.Length > 0 ? " " + unit : "")
-                    + "   SSM " + s.SsmText
-                    + "   WORD 0x" + s.RawWord.ToString("X8"));
+                    + "  SSM " + s.SsmText
+                    + "  0x" + s.RawWord.ToString("X8"));
                 logDirty = true;
             }
             while (lines.Count > 400) lines.RemoveAt(0);
