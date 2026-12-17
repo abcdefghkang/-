@@ -199,7 +199,7 @@ namespace ProductCtrl
             bitGrid.MultiSelect = false;
             bitGrid.SelectionMode = DataGridViewSelectionMode.CellSelect;
             bitGrid.RowTemplate.Height = 22;
-            bitGrid.ScrollBars = ScrollBars.Both;   // 只露一段宽，其余位段用底部横条往右拉
+            bitGrid.ScrollBars = ScrollBars.Vertical;   // 只上下滚，不分左右两块
             bitGrid.ColumnHeadersHeight = 28;
             bitGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             bitGrid.BackgroundColor = Color.White;
@@ -215,17 +215,12 @@ namespace ProductCtrl
             bitGrid.DefaultCellStyle.ForeColor = Ui.Text;
             bitGrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(217, 232, 255);
             bitGrid.DefaultCellStyle.SelectionForeColor = Ui.Text;
-            // 32 位排成 4 段 × 8 行：01-08 / 09-16 / 17-24 / 25-32
-            for (int k = 0; k < 4; k++)
-            {
-                bitGrid.Columns.Add("bk" + k, "位");
-                bitGrid.Columns.Add("nk" + k, "位含义");
-                bitGrid.Columns.Add("vk" + k, "值");
-            }
-            int[] bw = { 38, 142, 34 };
-            for (int k = 0; k < 4; k++)
-                for (int j = 0; j < 3; j++)
-                    bitGrid.Columns[k * 3 + j].Width = bw[j];
+            // 单列竖排：位 / 位含义 / 值，一列往下看，多了就上下滚
+            bitGrid.Columns.Add("b", "位");
+            bitGrid.Columns.Add("n", "位含义");
+            bitGrid.Columns.Add("v", "值");
+            int[] bw = { 90, 260, 100 };
+            for (int i = 0; i < 3; i++) bitGrid.Columns[i].Width = bw[i];
             this.Controls.Add(bitGrid);
 
             // ---- 下方：通讯日志（接收/发送各一份，页签切换） ----
@@ -360,7 +355,7 @@ namespace ProductCtrl
             int lx = 391;
             int lw = Math.Max(420, w - lx - 24);
             // 底部一条：32 位解析（左，窄，只用一段宽 + 横向滚动条）+ 通讯日志（右，尽可能宽）
-            int blockH = 28 + 8 * 22 + 22;                 // 表头 + 8 行 + 横向滚动条
+            int blockH = 28 + 8 * 22 + 4;                  // 表头 + 8 行 + 边框
             int by = h - 14 - blockH;
             if (tabsRxTx != null) tabsRxTx.SetBounds(lx, 36, lw, Math.Max(180, by - 26 - 36));
 
@@ -372,18 +367,13 @@ namespace ProductCtrl
             if (logTitle != null) logTitle.SetBounds(logX, by - 26, 120, Ui.LabelH);
             if (logTabs != null) logTabs.SetBounds(logX, by, logW, blockH);
 
-            // 32 位表每段固定 250 宽，宽度不够时用底部横条往右拉，看全 32 位
-            if (bitGrid != null && bitGrid.Columns.Count == 12)
+            // 单列竖排三列：位 / 位含义 / 值（含义列吃满剩余宽度）
+            if (bitGrid != null && bitGrid.Columns.Count == 3)
             {
-                int seg = 250;
-                int bIdW = 54, bValW = 72;
-                int bNameW = seg - bIdW - bValW - 4;
-                for (int k = 0; k < 4; k++)
-                {
-                    bitGrid.Columns[k * 3].Width = bIdW;
-                    bitGrid.Columns[k * 3 + 1].Width = bNameW;
-                    bitGrid.Columns[k * 3 + 2].Width = bValW;
-                }
+                int bIdW = 90, bValW = 100;
+                bitGrid.Columns[0].Width = bIdW;
+                bitGrid.Columns[1].Width = Math.Max(120, bitW - bIdW - bValW - 28);
+                bitGrid.Columns[2].Width = bValW;
             }
 
             // 名称列最多 430，剩下的宽度按比例分给 SSD / 参数值 / 单位 / SSM，避免某一列被拉得特别空
@@ -620,34 +610,18 @@ namespace ProductCtrl
             }
             if (bitTitle != null)
                 bitTitle.Text = s.LabelOct + " " + s.Name + "  0x" + s.RawWord.ToString("X8");
-            // 相邻同类型位归档成一条（备用位合并成一段，值按位串显示），4 列 × 8 行放满 32 位
+            // 相邻同类型位归档成一条，单列自上而下排列（位 32 → 1 之外，按 1 → 32 顺排），多了上下滚
             List<BitSeg> segs = GroupBits(s);
-            for (int r = 0; r < 8; r++)
+            for (int i = 0; i < segs.Count; i++)
             {
-                object[] cells = new object[12];
-                for (int k = 0; k < 4; k++)
-                {
-                    int idx = k * 8 + r;
-                    if (idx < segs.Count)
-                    {
-                        BitSeg g = segs[idx];
-                        cells[k * 3] = g.First == g.Last
-                            ? BitText(g.First)
-                            : BitText(g.First) + "-" + BitText(g.Last);
-                        cells[k * 3 + 1] = g.Name;
-                        // 单一位显示 0/1，合并段显示段内位串的十六进制值（列窄也放得下）
-                        cells[k * 3 + 2] = g.First == g.Last
-                            ? ((g.Val & 1) != 0 ? "1" : "0")
-                            : "0x" + g.Val.ToString("X");
-                    }
-                    else
-                    {
-                        cells[k * 3] = "";
-                        cells[k * 3 + 1] = "";
-                        cells[k * 3 + 2] = "";
-                    }
-                }
-                bitGrid.Rows.Add(cells);
+                BitSeg g = segs[i];
+                string bits = g.First == g.Last
+                    ? BitText(g.First)
+                    : BitText(g.First) + "-" + BitText(g.Last);
+                string val = g.First == g.Last
+                    ? ((g.Val & 1) != 0 ? "1" : "0")
+                    : "0x" + g.Val.ToString("X");
+                bitGrid.Rows.Add(bits, g.Name, val);
             }
         }
 
