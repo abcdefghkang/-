@@ -25,6 +25,7 @@ namespace ProductCtrl
             public Panel Plot;
             public SignalDef Sig;
             public double K0 = 1, B0 = 0, K1 = 1, B1 = 0;
+            public double MaxDev;   // 拟合后最大偏差（校验用）
             public bool Fitted;
             public bool Syncing;
             public readonly List<double> X = new List<double>();
@@ -36,6 +37,15 @@ namespace ProductCtrl
 
         private readonly Dictionary<string, CalPage> pages = new Dictionary<string, CalPage>();
         private Label srcLabel;
+        private Panel pageHost;
+        private readonly Panel[] pagePanels = new Panel[4];
+        private readonly List<Button> selBtns = new List<Button>();
+        private int curTab;
+        // 原框图：点一次「添加」每隔 500ms 采一组，共 3 组
+        private readonly Timer addTimer = new Timer();
+        private CalPage addPage;
+        private int addRemain;
+        private double addTarget;
         public static int StartTab = 0;   // 界面核对用：0=AI 1=DI 2=AO 3=DO
 
         public CalibFaithfulPanel()
@@ -44,6 +54,9 @@ namespace ProductCtrl
             Fp.ClearRegistries();
             this.Size = new Size(1188, 665);
             CalibStore.Load();
+            addTimer.Interval = 500;
+            addTimer.Tick += delegate { AddTick(); };
+            this.Disposed += delegate { addTimer.Dispose(); };
             Build();
         }
 
@@ -51,42 +64,100 @@ namespace ProductCtrl
         {
             Fp.Render(this, 106, 0, Spec.CalibRoot);
 
-            // 页签即「信号量选择」：原来左侧另有一列按钮做同一件事，属于重复入口，去掉
-            TabControl tabs = new TabControl();
-            tabs.Location = new Point(8, 2);
-            tabs.Size = new Size(1160, 540);
-            tabs.Font = Ui.FS;
-            this.Controls.Add(tabs);
+            // 原前面板大标题（「系 统 校 准」居中）
+            Label title = new Label();
+            title.Text = "系  统  校  准";
+            title.Font = new Font("Microsoft YaHei", 22f, FontStyle.Bold, GraphicsUnit.Pixel);
+            title.ForeColor = Ui.Nav;
+            title.BackColor = Ui.FpBg;
+            title.TextAlign = ContentAlignment.MiddleCenter;
+            title.Location = new Point(0, 4);
+            title.Size = new Size(1188, 34);
+            title.UseCompatibleTextRendering = true;
+            this.Controls.Add(title);
 
-            for (int i = 0; i < Spec.CalibTabs.Length; i++)
+            // 原面板：左侧一列「信号量选择」按钮（AI/DI/AO/DO），右侧是内容区
+            Panel host = new Panel();
+            host.Location = new Point(128, 44);
+            host.Size = new Size(1050, 506);
+            host.BackColor = Ui.Face;
+            host.BorderStyle = BorderStyle.FixedSingle;
+            this.Controls.Add(host);
+
+            pageHost = host;
+            pagePanels[0] = NewPage(); pages["AI"] = BuildAnalog(pagePanels[0], "AI");
+            pagePanels[1] = NewPage(); pages["DI"] = BuildSwitch(pagePanels[1], "DI");
+            pagePanels[2] = NewPage(); pages["AO"] = BuildAnalog(pagePanels[2], "AO");
+            pagePanels[3] = NewPage(); pages["DO"] = BuildSwitch(pagePanels[3], "DO");
+
+            int[] ys = { 84, 198, 330, 444 };
+            for (int i = 0; i < Spec.CalibSel.Length; i++)
             {
-                TabPage pg = new TabPage(Spec.CalibTabs[i]);
-                pg.BackColor = Ui.Face;
-                tabs.TabPages.Add(pg);
+                Button b = new Button();
+                b.Text = Spec.CalibSel[i];
+                b.Font = Ui.FS;
+                b.FlatStyle = FlatStyle.Flat;
+                b.FlatAppearance.BorderSize = 1;
+                b.FlatAppearance.BorderColor = Ui.Sh;
+                b.BackColor = Color.FromArgb(233, 233, 233);
+                b.ForeColor = Ui.Text;
+                b.Location = new Point(14, ys[i]);
+                b.Size = new Size(104, 64);
+                b.Tag = i;
+                b.Cursor = Cursors.Hand;
+                b.Click += delegate(object s, EventArgs e) { ShowPage((Button)s); };
+                this.Controls.Add(b);
+                selBtns.Add(b);
             }
-            Fp.StyleTabs(tabs, 120, 24);
-
-            pages["AI"] = BuildAnalog(tabs.TabPages[0], "AI");
-            pages["AO"] = BuildAnalog(tabs.TabPages[2], "AO");
-            if (StartTab >= 0 && StartTab < tabs.TabPages.Count) tabs.SelectedIndex = StartTab;
-            pages["DI"] = BuildSwitch(tabs.TabPages[1], "DI");
-            pages["DO"] = BuildSwitch(tabs.TabPages[3], "DO");
+            ShowTab(StartTab);
 
             StyleBottom();
             App.Log("系统校准：采集值来源 " + PxiLink.StatusText() + "，可校准信号 " + IoConfig.Total + " 路");
         }
 
+        private Panel NewPage()
+        {
+            Panel pg = new Panel();
+            pg.Dock = DockStyle.Fill;
+            pg.BackColor = Ui.Face;
+            pg.Visible = false;
+            pageHost.Controls.Add(pg);
+            return pg;
+        }
+
+        private void ShowTab(int idx)
+        {
+            if (selBtns.Count == 0) return;
+            if (idx < 0 || idx >= selBtns.Count) idx = 0;
+            ShowPage(selBtns[idx]);
+        }
+
+        private void ShowPage(Button b)
+        {
+            int idx = (int)b.Tag;
+            for (int i = 0; i < pagePanels.Length; i++)
+                if (pagePanels[i] != null) pagePanels[i].Visible = (i == idx);
+            if (pagePanels[idx] != null) pagePanels[idx].BringToFront();
+            for (int i = 0; i < selBtns.Count; i++)
+            {
+                bool on = (i == idx);
+                selBtns[i].BackColor = on ? Color.FromArgb(205, 222, 240) : Color.FromArgb(233, 233, 233);
+                selBtns[i].FlatAppearance.BorderColor = on ? Ui.Nav : Ui.Sh;
+            }
+            curTab = idx;
+        }
+
         // ---------------- AI / AO 页 ----------------
-        private CalPage BuildAnalog(TabPage pg, string kind)
+        private CalPage BuildAnalog(Panel pg, string kind)
         {
             CalPage c = new CalPage();
             c.Kind = kind;
             bool ai = kind == "AI";
 
-            // 原图的分组框线来自面板背景图片，这里补画
-            Cluster(pg, "系统标定", 5, ai ? 111 : 91, 404, ai ? 124 : 192);
-            Cluster(pg, "校准系数", 5, 314, 404, 189);
-            Cluster(pg, "拟合曲线", 429, 91, 716, 420);
+            // 原图的分组框线来自面板背景图片，这里补画（内容区 1048×504）
+            Cluster(pg, "系统标定", 2, 66, 352, ai ? 124 : 174);
+            Cluster(pg, "校准系数", 2, ai ? 198 : 250, 352, 190);
+            Cluster(pg, "拟合曲线", 364, 64, 682, 424);
 
             Fp.Render(pg, ai ? Spec.CalibAI : Spec.CalibAO);
             Ensure(pg, ai ? Spec.CalibAI : Spec.CalibAO, 0, 0);
@@ -153,16 +224,16 @@ namespace ProductCtrl
 
             Button add = FindBtn(pg, kind + (ai ? "添加采集与实际值" : "添加输出与实际值"));
             AsButton(add, "添 加");
-            if (add != null) add.Click += delegate { AddPoint(c); };
+            if (add != null) add.Click += delegate { StartAdd(c); };
 
             if (!ai)
             {
                 Button pre = FindBtn(pg, "AO输出值[校准前]");
-                AsButton(pre, "输出值[校准前]");
+                AsButton(pre, "校准前输出");
                 if (pre != null) pre.Click += delegate { ApplyAo(c, false); };
 
                 Button post = FindBtn(pg, "AO输出值[校准后]");
-                AsButton(post, "输出值[校准后]");
+                AsButton(post, "校准后输出");
                 if (post != null) post.Click += delegate { ApplyAo(c, true); };
             }
 
@@ -177,7 +248,7 @@ namespace ProductCtrl
                 note.ForeColor = Color.FromArgb(130, 40, 40);
                 note.BackColor = Ui.FpBg;
                 note.TextAlign = ContentAlignment.MiddleCenter;
-                note.Location = new Point(470, 250);
+                note.Location = new Point(340, 210);
                 note.Size = new Size(560, 70);
                 note.UseCompatibleTextRendering = true;
                 pg.Controls.Add(note);
@@ -190,7 +261,7 @@ namespace ProductCtrl
         }
 
         // ---------------- DI / DO 页 ----------------
-        private CalPage BuildSwitch(TabPage pg, string kind)
+        private CalPage BuildSwitch(Panel pg, string kind)
         {
             CalPage c = new CalPage();
             c.Kind = kind;
@@ -199,7 +270,9 @@ namespace ProductCtrl
             BuildInfo(pg, kind, c);
 
             Button big = FindBtn(pg, kind + "值");
-            Rectangle r = big == null ? new Rectangle(380, 188, 300, 208) : big.Bounds;
+            // 原面板这里是一个 208×208 的大指示灯；本工程 DI 有 96 路、DO 有 32 路，
+            // 直接复用会挤成一列看不清，改成同位置的多列状态表
+            Rectangle r = new Rectangle(300, 96, 500, 350);
             if (big != null) big.Visible = false;
 
             Label cap = Ui.Label(kind + " 信号状态", r.Left, r.Top - 22, r.Width, 20);
@@ -264,7 +337,7 @@ namespace ProductCtrl
             }
             inner.Controls.Clear();
 
-            int[] w = { 249, 242, 199, 172, 86, 102 };
+            int[] w = { 230, 200, 190, 150, 80, 162 };
             string[] cap = { "信号名称", "信号ID", "参数范围", "板卡通道", "断点板号", "设备连接器" };
             int x = 2;
             for (int i = 0; i < cap.Length; i++)
@@ -343,24 +416,45 @@ namespace ProductCtrl
         }
 
         // ---------------- 拟合操作 ----------------
-        private void AddPoint(CalPage c)
+        // 原框图「1.点击一次按钮，每隔500ms添加3组值」：点一次连着采 3 组，
+        // 实际值取输入框里的标称值，采集值取该通道当时的实时采样
+        private void StartAdd(CalPage c)
         {
             // 原工程 Frame [4]：信号ID=0 → 「请选择要校准的信号！」
             if (c.Sig == null) { MessageBox.Show("请选择要校准的信号！", "系统校准"); return; }
             if (!CheckBoard(c)) return;
-            double x, y;
-            if (c.AcqBox == null || !double.TryParse(c.AcqBox.Text.Trim(), out x)) x = 0;
+            double y;
             if (c.ActualEdit == null || !double.TryParse(c.ActualEdit.Text.Trim(), out y))
             {
                 MessageBox.Show("实际值无效，请输入有效的数字！", "系统校准");
                 return;
             }
+            addPage = c;
+            addTarget = y;
+            addRemain = 3;
+            addTimer.Stop();
+            AddTick();            // 立刻采第 1 组
+            if (addRemain > 0) addTimer.Start();
+            App.Log(c.Kind + " " + c.Sig.Name + " 开始采集实际值 " + y.ToString("0.000") + "：每 500ms 一组，共 3 组");
+        }
+
+        private void AddTick()
+        {
+            CalPage c = addPage;
+            if (c == null) { addTimer.Stop(); return; }
+            double x = 0;
+            if (c.AcqBox != null) double.TryParse(c.AcqBox.Text.Trim(), out x);
             c.X.Add(x);
-            c.Y.Add(y);
-            if (c.Grid != null) c.Grid.Rows.Add(x.ToString("0.000"), y.ToString("0.000"));
+            c.Y.Add(addTarget);
+            if (c.Grid != null) c.Grid.Rows.Add(x.ToString("0.000"), addTarget.ToString("0.000"));
             if (c.Plot != null) c.Plot.Invalidate();
-            App.Log(c.Kind + " " + c.Sig.Name + " 加入拟合点 " + x.ToString("0.000") +
-                " / " + y.ToString("0.000") + "（共 " + c.X.Count + " 组）");
+            addRemain--;
+            App.Log(c.Kind + " " + c.Sig.Name + " 采第 " + (3 - addRemain) + " 组：" +
+                x.ToString("0.000") + " / " + addTarget.ToString("0.000"));
+            if (addRemain > 0) return;
+            addTimer.Stop();
+            addPage = null;
+            App.Log(c.Kind + " 本次 3 组采集完成，表内共 " + c.X.Count + " 组");
         }
 
         private void DoFit(CalPage c)
@@ -396,12 +490,19 @@ namespace ProductCtrl
             double den = n * sxx - sx * sx;
             if (Math.Abs(den) < 1e-12)
             {
-                MessageBox.Show("采集值全部相同，无法线性拟合！", "系统校准");
+                MessageBox.Show("请输入3组参数后再试！", "系统校准");
                 return;
             }
             c.K1 = (n * sxy - sx * sy) / den;
             c.B1 = (sy - c.K1 * sx) / n;
             c.Fitted = true;
+            // 校验：拟合后按 y=K*x+B 复算，求最大偏差（相对满量程）
+            c.MaxDev = 0;
+            for (int i = 0; i < n; i++)
+            {
+                double dev = Math.Abs(c.K1 * xs[i] + c.B1 - ys[i]);
+                if (dev > c.MaxDev) c.MaxDev = dev;
+            }
             if (c.K1Edit != null) c.K1Edit.Text = c.K1.ToString("0.000000");
             if (c.B1Edit != null) c.B1Edit.Text = c.B1.ToString("0.000000");
             if (c.Plot != null) c.Plot.Invalidate();
@@ -448,7 +549,7 @@ namespace ProductCtrl
         {
             c.X.Clear();
             c.Y.Clear();
-            c.K1 = 1; c.B1 = 0; c.Fitted = false;
+            c.K1 = 1; c.B1 = 0; c.Fitted = false; c.MaxDev = 0;
             if (c.Grid != null) c.Grid.Rows.Clear();
             if (c.Plot != null) c.Plot.Invalidate();
         }
@@ -567,11 +668,11 @@ namespace ProductCtrl
             }
         }
 
-        // ---------------- 拟合曲线（自绘 XY 图） ----------------
+        // ---------------- 拟合曲线（原工程 LabVIEW 深色 XY 图） ----------------
         private static void DrawPlot(CalPage c, Graphics g, int W, int H)
         {
-            g.Clear(Color.White);
-            int L = 48, R = 12, T = 8, B = 24;
+            g.Clear(Color.FromArgb(8, 8, 8));
+            int L = 52, R = 12, T = 10, B = 26;
             int pw = W - L - R, ph = H - T - B;
             if (pw < 20 || ph < 20) return;
 
@@ -594,13 +695,15 @@ namespace ProductCtrl
             if (Math.Abs(y1 - y0) < 1e-9) y1 = y0 + 1;
 
             Rectangle pr = new Rectangle(L, T, pw, ph);
-            using (Pen grid = new Pen(Color.FromArgb(228, 228, 228)))
+            using (Pen grid = new Pen(Color.FromArgb(56, 64, 56)))
             using (Pen axis = new Pen(Color.FromArgb(150, 150, 150)))
-            using (Pen fitPen = new Pen(Color.FromArgb(210, 40, 40), 1.6f))
-            using (Pen dotPen = new Pen(Ui.Nav, 1.2f))
-            using (Pen postPen = new Pen(Color.FromArgb(20, 130, 60), 1.2f))
+            using (Pen fitPen = new Pen(Color.FromArgb(235, 235, 40), 1.6f))
+            using (Pen dotPen = new Pen(Color.FromArgb(120, 235, 120), 1.2f))
+            using (Pen postPen = new Pen(Color.FromArgb(255, 150, 40), 1.2f))
             using (Font f = new Font("Microsoft YaHei", 12f, FontStyle.Regular, GraphicsUnit.Pixel))
-            using (Brush br = new SolidBrush(Color.FromArgb(40, 40, 40)))
+            using (Font f2 = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel))
+            using (Brush br = new SolidBrush(Color.FromArgb(225, 225, 225)))
+            using (Brush brDim = new SolidBrush(Color.FromArgb(170, 215, 170)))
             {
                 g.DrawRectangle(axis, pr);
                 for (int i = 0; i <= 5; i++)
@@ -644,9 +747,16 @@ namespace ProductCtrl
                 }
                 g.Clip = old;
 
-                // 图例：拟合前（蓝点）/ 拟合后（红线+绿点）
-                string legend = c.Fitted ? "● 拟合前    — 拟合后" : "● 拟合前";
-                g.DrawString(legend, f, br, L + 6, T + 4);
+                // 图例 + 校验结果（K、B、拟合后最大偏差）
+                g.DrawString(c.Fitted ? "● 拟合前    — 拟合后" : "● 拟合前", f, brDim, L + 6, T + 4);
+                if (c.Fitted)
+                {
+                    double fs = c.Sig == null ? 0 : Math.Abs(c.Sig.SensorMax - c.Sig.SensorMin);
+                    string cal = "K=" + c.K1.ToString("0.000000") + "  B=" + c.B1.ToString("0.000000") +
+                        "  校验：最大偏差 ±" + c.MaxDev.ToString("0.000") +
+                        (fs > 0 ? "（" + (c.MaxDev / fs * 100).ToString("0.00") + "%FS）" : "");
+                    g.DrawString(cal, f2, brDim, L + 6, T + 22);
+                }
             }
         }
 
@@ -756,7 +866,17 @@ namespace ProductCtrl
             foreach (Control ch in v.Parent.Controls)
             {
                 Label cap = ch as Label;
-                if (cap != null && cap != v) { cap.Text = text; return; }
+                if (cap != null && cap != v)
+                {
+                    cap.Text = text;
+                    // 按新标题重排数值框，避免长标签把数值挤成两行
+                    Size need = TextRenderer.MeasureText(text, cap.Font);
+                    int cw = Math.Min(need.Width + 6, 92);
+                    cap.Width = cw;
+                    v.Left = cw + 2;
+                    v.Width = v.Parent.Width - cw - 2;
+                    return;
+                }
             }
         }
 
@@ -782,6 +902,9 @@ namespace ProductCtrl
         private static void AsButton(Button b, string text)
         {
             if (b == null) return;
+            // 校准页所有布尔控件都是命令键：强制按「凸起按钮」画，不能画成指示灯
+            LedButton lb = b as LedButton;
+            if (lb != null) { lb.KeyButton = true; lb.Round = false; lb.On = false; }
             b.Controls.Clear();
             b.Text = text;
             b.FlatStyle = FlatStyle.Flat;
