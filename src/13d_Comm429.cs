@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
@@ -117,7 +117,7 @@ namespace ProductCtrl
 
             page = new Panel();
             page.Location = new Point(27, 73);
-            page.Size = new Size(276, 845);
+            page.Size = new Size(340, 845);
             page.BackColor = PageBg;
             page.BorderStyle = BorderStyle.None;
             page.Paint += delegate(object s, PaintEventArgs e)
@@ -129,10 +129,10 @@ namespace ProductCtrl
             BuildSendGroups(page);
 
             // ---- 右：接收列表框（随面板宽度、高度伸缩） ----
-            rxCap = Ui.Label("接收", 303, 44, 60, Ui.LabelH);
+            rxCap = Ui.Label("接收", 391, 44, 60, Ui.LabelH);
             this.Controls.Add(rxCap);
             list = new DataGridView();
-            list.Location = new Point(303, 70);
+            list.Location = new Point(391, 70);
             list.Size = new Size(765, 840);
             list.ReadOnly = true;
             list.AllowUserToAddRows = false;
@@ -200,13 +200,28 @@ namespace ProductCtrl
             if (ledState != null) ledState.Left = w - 26;
 
             if (page != null) page.Height = Math.Max(120, h - 73 - 14);
-            list.SetBounds(303, 70, Math.Max(320, w - 303 - 24), Math.Max(120, h - 70 - 14));
+            list.SetBounds(391, 70, Math.Max(320, w - 391 - 24), Math.Max(120, h - 70 - 14));
 
-            // 名称列吃掉剩余宽度，其余列按内容固定，避免「参数值/单位」被挤成省略号
-            int fixedW = 51 + 100 + 110 + 100 + 80;
-            int nameW = list.Width - list.RowHeadersWidth - fixedW - 22;
+            // 名称列最多 430，剩下的宽度按比例分给 SSD / 参数值 / 单位 / SSM，避免某一列被拉得特别空
+            int total = list.Width - list.RowHeadersWidth - 22;
+            int idxW = 60, ssdW = 110, valW = 120, unitW = 110, ssmW = 90;
+            int nameW = total - idxW - ssdW - valW - unitW - ssmW;
+            if (nameW > 560)
+            {
+                int extra = nameW - 560;
+                nameW = 560;
+                ssdW += extra * 25 / 100;
+                valW += extra * 30 / 100;
+                unitW += extra * 25 / 100;
+                ssmW += extra * 20 / 100;
+            }
             if (nameW < 200) nameW = 200;
-            list.Columns["n"].Width = nameW;
+            list.Columns[0].Width = idxW;
+            list.Columns[1].Width = nameW;
+            list.Columns[2].Width = ssdW;
+            list.Columns[3].Width = valW;
+            list.Columns[4].Width = unitW;
+            list.Columns[5].Width = ssmW;
             Invalidate(true);
         }
 
@@ -215,68 +230,68 @@ namespace ProductCtrl
         private void BuildSendGroups(Control page)
         {
             // 1. 飞机发送给APU的数据（原图多出的一行「环控引气流量」与第二行重名，已去掉）
-            Panel g1 = Group(page, "飞机发送给APU的数据", 24, 1, 216, 168);
-            SendRow(g1, "环控引气需求", "kg/h", 22);
-            SendRow(g1, "环控引气流量", "kg/h", 46);
-            SendRow(g1, "大气总温", "℃", 70);
-            SendRow(g1, "气压高度", "m", 94);
-            SendRow(g1, "马赫数", "", 118);
-            SendRow(g1, "校准空速", "", 142);
+            Panel g1 = Group(page, "飞机发送给APU的数据", 16, 1, 308, 182);
+            SendRow(g1, "环控引气需求", "kg/h", 24);
+            SendRow(g1, "环控引气流量", "kg/h", 50);
+            SendRow(g1, "大气总温", "℃", 76);
+            SendRow(g1, "气压高度", "m", 102);
+            SendRow(g1, "马赫数", "", 128);
+            SendRow(g1, "校准空速", "", 154);
 
             // 2. 飞机状态与APSC故障字
-            Panel g2 = Group(page, "飞机状态与APSC故障字", 24, 173, 216, 146);
+            Panel g2 = Group(page, "飞机状态与APSC故障字", 16, 191, 308, 160);
             LedRow(g2, "ARINC429通讯丢失", 24);
-            LedRow(g2, "ARINC429A通讯丢失", 48);
-            LedRow(g2, "ARINC429B通讯丢失", 72);
-            g2.Controls.Add(Ui.Label("空中/地面", 10, 98, 80, 18));
-            ComboBox air = Ui.Combo(new string[] { "空中", "地面" }, 10, 122, 110, 22);
+            LedRow(g2, "ARINC429A通讯丢失", 52);
+            LedRow(g2, "ARINC429B通讯丢失", 80);
+            g2.Controls.Add(Ui.Label("空中/地面", 14, 108, 90, Ui.LabelH));
+            ComboBox air = Ui.Combo(new string[] { "空中", "地面" }, 14, 132, 140, 22);
             g2.Controls.Add(air);
 
             // 3. 飞机操作命令字1APUCMD
-            Panel g3 = Group(page, "飞机操作命令字1APUCMD", 24, 323, 216, 80);
-            LedRow(g3, "引气调节阀", 24);
-            LedRow(g3, "紧急停车", 48);
+            Panel g3 = Group(page, "飞机操作命令字1APUCMD", 16, 359, 308, 82);
+            LedRow(g3, "引气调节阀", 26);
+            LedRow(g3, "紧急停车", 54);
 
             // 4. 年月日
-            Panel g4 = Group(page, "年月日", 24, 407, 214, 68);
-            g4.Controls.Add(Ui.Label("年", 24, 18, 30, 16));
-            g4.Controls.Add(Ui.Label("月", 80, 18, 30, 16));
-            g4.Controls.Add(Ui.Label("日", 136, 18, 30, 16));
-            g4.Controls.Add(Spin(14, 40));
-            g4.Controls.Add(Spin(70, 40));
-            g4.Controls.Add(Spin(126, 40));
+            Panel g4 = Group(page, "年月日", 16, 449, 308, 74);
+            g4.Controls.Add(Ui.Label("年", 24, 18, 30, Ui.LabelH));
+            g4.Controls.Add(Ui.Label("月", 86, 18, 30, Ui.LabelH));
+            g4.Controls.Add(Ui.Label("日", 148, 18, 30, Ui.LabelH));
+            g4.Controls.Add(Spin(14, 42));
+            g4.Controls.Add(Spin(76, 42));
+            g4.Controls.Add(Spin(138, 42));
 
             // 5. 时分秒
-            Panel g5 = Group(page, "时分秒", 24, 479, 214, 68);
-            g5.Controls.Add(Ui.Label("时", 24, 18, 30, 16));
-            g5.Controls.Add(Ui.Label("分", 80, 18, 30, 16));
-            g5.Controls.Add(Ui.Label("秒", 136, 18, 30, 16));
-            g5.Controls.Add(Spin(14, 40));
-            g5.Controls.Add(Spin(70, 40));
-            g5.Controls.Add(Spin(126, 40));
+            Panel g5 = Group(page, "时分秒", 16, 531, 308, 74);
+            g5.Controls.Add(Ui.Label("时", 24, 18, 30, Ui.LabelH));
+            g5.Controls.Add(Ui.Label("分", 86, 18, 30, Ui.LabelH));
+            g5.Controls.Add(Ui.Label("秒", 148, 18, 30, Ui.LabelH));
+            g5.Controls.Add(Spin(14, 42));
+            g5.Controls.Add(Spin(76, 42));
+            g5.Controls.Add(Spin(138, 42));
 
-            // 6. 其他参数（三行：名称在上、下拉在下，行距 44）
-            Panel g6 = Group(page, "其他参数", 24, 551, 216, 152);
-            g6.Controls.Add(Ui.Label("SSD", 12, 16, 50, 18));
-            g6.Controls.Add(Ui.Combo(new string[] { "ARINC429A", "ARINC429B" }, 12, 38, 130, 22));
-            g6.Controls.Add(Ui.Label("SSM", 12, 60, 50, 18));
-            g6.Controls.Add(Ui.Combo(new string[] { "正常", "故障", "无效", "测试" }, 12, 82, 130, 22));
-            g6.Controls.Add(Ui.Label("校验位", 12, 104, 60, 18));
-            g6.Controls.Add(Ui.Combo(new string[] { "奇校验", "偶校验" }, 12, 126, 130, 22));
+            // 6. 其他参数（三行：名称在上、下拉在下）
+            Panel g6 = Group(page, "其他参数", 16, 613, 308, 172);
+            g6.Controls.Add(Ui.Label("SSD", 14, 16, 60, Ui.LabelH));
+            g6.Controls.Add(Ui.Combo(new string[] { "ARINC429A", "ARINC429B" }, 14, 40, 170, 22));
+            g6.Controls.Add(Ui.Label("SSM", 14, 66, 60, Ui.LabelH));
+            g6.Controls.Add(Ui.Combo(new string[] { "正常", "故障", "无效", "测试" }, 14, 90, 170, 22));
+            g6.Controls.Add(Ui.Label("校验位", 14, 116, 70, Ui.LabelH));
+            g6.Controls.Add(Ui.Combo(new string[] { "奇校验", "偶校验" }, 14, 140, 170, 22));
 
             // 7. 板卡参数（三个微调框 + 名称）
-            Panel g7 = Group(page, "板卡参数", 24, 707, 216, 98);
-            g7.Controls.Add(Spin(10, 20));
-            g7.Controls.Add(Ui.Label("发送通道", 84, 22, 120, 18));
-            g7.Controls.Add(Spin(10, 46));
-            g7.Controls.Add(Ui.Label("接收通道", 84, 48, 120, 18));
-            g7.Controls.Add(Spin(10, 72));
-            g7.Controls.Add(Ui.Label("CardId", 84, 74, 120, 18));
+            Panel g7 = Group(page, "板卡参数", 16, 793, 308, 104);
+            g7.Controls.Add(Spin(14, 22));
+            g7.Controls.Add(Ui.Label("发送通道", 88, 24, 160, Ui.LabelH));
+            g7.Controls.Add(Spin(14, 50));
+            g7.Controls.Add(Ui.Label("接收通道", 88, 52, 160, Ui.LabelH));
+            g7.Controls.Add(Spin(14, 78));
+            g7.Controls.Add(Ui.Label("CardId", 88, 80, 160, Ui.LabelH));
 
             // 8. 状态栏
             status = new Label();
-            status.Location = new Point(24, 812);
-            status.Size = new Size(216, 21);
+            status.Location = new Point(16, 899);
+            status.Size = new Size(308, 22);
             status.Font = Ui.FS;
             status.ForeColor = Ui.Nav;
             status.TextAlign = ContentAlignment.MiddleLeft;
@@ -314,21 +329,21 @@ namespace ProductCtrl
         // 一行：左数值框 + 右名称（参考图 飞机发送给APU的数据）
         private void SendRow(Control host, string name, string unit, int y)
         {
-            host.Controls.Add(Box(unit.Length == 0 ? "0" : "0 " + unit, 10, y, 76, 20));
-            host.Controls.Add(Ui.Label(name, 92, y + 1, 112, 18));
+            host.Controls.Add(Box(unit.Length == 0 ? "0" : "0 " + unit, 10, y, 120, 22));
+            host.Controls.Add(Ui.Label(name, 138, y, 162, 22));
         }
 
         // 一行箭头指示灯 + 名称
         private void LedRow(Control host, string name, int y)
         {
             LedButton led = new LedButton();
-            led.Location = new Point(12, y);
-            led.Size = new Size(26, 18);
+            led.Location = new Point(10, y);
+            led.Size = new Size(26, 20);
             led.Text = "";
             led.BackColor = Ui.FpLedOff;
             led.TabStop = false;
             host.Controls.Add(led);
-            host.Controls.Add(Ui.Label(name, 46, y - 2, 166, Ui.LabelH));
+            host.Controls.Add(Ui.Label(name, 44, y, 254, 22));
         }
 
         private static Label Box(string text, int x, int y, int w, int h)
