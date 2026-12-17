@@ -38,7 +38,7 @@ namespace ProductCtrl
         private long lastVersion = 0;
         private ChartCanvas canvas;
         private Panel headBar;
-        private Button btnBack, ledTest;
+        private Button ledTest;
         private Label lblLegendTitle, lblLogTitle;
         private Label lblTestCap, lblTestState, lblCurveCap, lblMaxCap, lblTimeCap;
         private Label lblCurveVal, lblMaxVal, lblTimeVal;
@@ -63,26 +63,6 @@ namespace ProductCtrl
         private void Build()
         {
             headBar = Ui.HeadBar(this, "产品控制器总线重要参数", "10 路参数", 0, 0, Width);
-
-            // 工具栏：原面板左上是一排小图标，这里只保留有实际动作的「返回」
-            btnBack = new Button();
-            btnBack.Text = "← 返回总线主界面";
-            btnBack.Font = Ui.FS;
-            btnBack.Size = new Size(152, 24);
-            btnBack.FlatStyle = FlatStyle.Flat;
-            btnBack.FlatAppearance.BorderColor = Ui.Sh;
-            btnBack.BackColor = Color.FromArgb(233, 233, 233);
-            btnBack.ForeColor = Ui.Text;
-            btnBack.TabStop = false;
-            btnBack.UseVisualStyleBackColor = false;
-            btnBack.Click += delegate
-            {
-                FaithfulMainForm f = this.FindForm() as FaithfulMainForm;
-                if (f != null) { f.ShowPanel("riu"); return; }
-                Form w = this.FindForm();
-                if (w != null) w.Close();
-            };
-            this.Controls.Add(btnBack);
 
             // XY 图
             canvas = new ChartCanvas();
@@ -239,7 +219,6 @@ namespace ProductCtrl
             int w = Width, h = Height;
 
             if (headBar != null) headBar.Width = w;
-            if (btnBack != null) btnBack.Location = new Point(8, 31);
 
             int rx = Math.Max(700, w - 360);          // 右列左边界（列宽 343 + 右边距 17）
             int bottomY = h - 74;                     // 底部信息栏顶
