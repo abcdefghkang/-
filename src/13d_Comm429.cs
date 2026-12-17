@@ -216,7 +216,7 @@ namespace ProductCtrl
             bitGrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(217, 232, 255);
             bitGrid.DefaultCellStyle.SelectionForeColor = Ui.Text;
             // 单列竖排：位 / 位含义 / 值，一列往下看，多了就上下滚
-            bitGrid.Columns.Add("b", "位");
+            bitGrid.Columns.Add("b", "位号");
             bitGrid.Columns.Add("n", "位含义");
             bitGrid.Columns.Add("v", "值");
             int[] bw = { 90, 260, 100 };
@@ -615,13 +615,11 @@ namespace ProductCtrl
             for (int i = 0; i < segs.Count; i++)
             {
                 BitSeg g = segs[i];
+                // 位号用「1」「14~29」这种写法，避免被误看成标号；值一律十进制
                 string bits = g.First == g.Last
-                    ? BitText(g.First)
-                    : BitText(g.First) + "-" + BitText(g.Last);
-                string val = g.First == g.Last
-                    ? ((g.Val & 1) != 0 ? "1" : "0")
-                    : "0x" + g.Val.ToString("X");
-                bitGrid.Rows.Add(bits, g.Name, val);
+                    ? g.First.ToString()
+                    : g.First + "~" + g.Last;
+                bitGrid.Rows.Add(bits, g.Name, g.Val.ToString());
             }
         }
 
@@ -660,7 +658,7 @@ namespace ProductCtrl
             return gs;
         }
 
-        private static string BitText(int b) { return b.ToString("00"); }
+        private static string BitText(int b) { return b.ToString(); }
 
         private static string BitName(ArincSignal s, int b)
         {
