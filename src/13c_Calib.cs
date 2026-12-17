@@ -261,6 +261,13 @@ namespace ProductCtrl
                 for (int i = 0; i < acts.Length; i++)
                     if (acts[i] != null) acts[i].Enabled = false;
             }
+            Unify(c.AcqBox, 150, 28, 76);
+            Unify(c.CalBox, 150, 28, 76);
+            Unify(c.ActualEdit, 150, 28, 76);
+            Unify(c.K0Box, 150, 28, 76);
+            Unify(c.B0Box, 150, 28, 76);
+            Unify(c.K1Box, 150, 28, 76);
+            Unify(c.B1Box, 150, 28, 76);
             Front(pg);
             return c;
         }
@@ -366,6 +373,28 @@ namespace ProductCtrl
             if (!VarBus.TryGetBool(sd.Name, out cur)) cur = false;
             VarBus.Set(sd.Name, !cur, "bool", "人工置位");
             App.Log(kind + " " + sd.Name + " 人工置为 " + (!cur ? "1" : "0"));
+        }
+
+        // 统一数值/字符串输入框尺寸（原来是 140×26 与 150×30 混用，看着不齐）
+        private static void Unify(Control v, int w, int h, int capW)
+        {
+            if (v == null || v.Parent == null) return;
+            Panel box = v.Parent as Panel;
+            if (box != null) box.Size = new Size(w, h);
+            foreach (Control ch in v.Parent.Controls)
+            {
+                Label l = ch as Label;
+                if (l != null)
+                {
+                    if (l.Tag != null) { l.Location = new Point(capW + 2, 0); l.Size = new Size(w - capW - 2, h); }
+                    else { l.Location = new Point(0, 0); l.Size = new Size(capW, h); }
+                }
+                else if (ch is TextBox)
+                {
+                    ch.Location = new Point(capW + 2, 0);
+                    ch.Size = new Size(w - capW - 2, h);
+                }
+            }
         }
 
         // 把页面上的控件按添加顺序重新置前，保证不会被任何底色面板遮住
@@ -954,7 +983,9 @@ namespace ProductCtrl
             TextBox tb = new TextBox();
             tb.Font = v.Font;
             tb.TextAlign = HorizontalAlignment.Right;
-            tb.BorderStyle = BorderStyle.None;
+            // 与原工程一致：可输入框也带 3D 边框；单行 TextBox 高度固定，用 Multiline 才能跟只读框对齐
+            tb.BorderStyle = BorderStyle.Fixed3D;
+            tb.Multiline = true;
             tb.BackColor = v.BackColor;
             tb.ForeColor = Color.Black;
             tb.Text = init;
