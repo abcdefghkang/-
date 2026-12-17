@@ -156,8 +156,8 @@ namespace ProductCtrl
             bool ai = kind == "AI";
 
             // 原图的分组框线来自面板背景图片，这里补画（内容区 833×504）
-            Cluster(pg, "系统标定", 2, 66, 352, 120);
-            Cluster(pg, "校准系数", 2, 194, 352, 306);
+            Cluster(pg, "系统标定", 2, 66, 352, 215);
+            Cluster(pg, "校准系数", 2, 289, 352, 211);
             Cluster(pg, "拟合曲线", 364, 85, 464, 415);
 
             Fp.Render(pg, ai ? Spec.CalibAI : Spec.CalibAO);
