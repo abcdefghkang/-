@@ -51,12 +51,9 @@ namespace ProductCtrl
             mView.DropDownItems.Add("链路状态总览", null, delegate { new CoreWindow().Show(this); });
             menu.Items.Add(mView);
 
+            // 通讯功能已全部合并到统一通讯界面（调试/自检/重开通道都在里面），菜单只留一个入口
             ToolStripMenuItem mComm = new ToolStripMenuItem("通讯");
-            mComm.DropDownItems.Add("通讯界面（上下位机 / 429）…", null, delegate { new CommCenterForm().Show(this); });
-            mComm.DropDownItems.Add("通讯调试…", null, delegate { ShowCommDebug(); });
-            mComm.DropDownItems.Add("通讯自检（生成报告）", null, delegate { RunSelftest(); });
-            mComm.DropDownItems.Add(new ToolStripSeparator());
-            mComm.DropDownItems.Add("按当前参数重开全部通道", null, delegate { ReopenComm(); });
+            mComm.DropDownItems.Add("通讯界面（六路 / 总览 / 自检）…", null, delegate { new CommCenterForm().Show(this); });
             menu.Items.Add(mComm);
 
             ToolStripMenuItem mSys = new ToolStripMenuItem("系统");
