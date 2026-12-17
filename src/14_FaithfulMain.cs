@@ -45,6 +45,8 @@ namespace ProductCtrl
             mView.DropDownItems.Add("产品参数曲线", null, delegate { ShowPanel("curve"); });
             mView.DropDownItems.Add("系统校准", null, delegate { ShowPanel("calib"); });
             mView.DropDownItems.Add("429通信", null, delegate { ShowPanel("comm"); });
+            mView.DropDownItems.Add(new ToolStripSeparator());
+            mView.DropDownItems.Add("通讯界面（上下位机 / 429）…", null, delegate { new CommCenterForm().Show(this); });
             menu.Items.Add(mView);
             ToolStripMenuItem mSys = new ToolStripMenuItem("系统");
             mSys.DropDownItems.Add("切换用户（重新登录）", null, delegate { M_Relogin(); });
@@ -362,6 +364,7 @@ namespace ProductCtrl
                 else if (dlg == "glovar") f = new UserSettingForm();
                 else if (dlg == "varmon") f = new VarMonitorForm();
                 else if (dlg == "commdebug") f = new CommDebugForm();
+                else if (dlg == "commcenter") f = new CommCenterForm();
                 else if (dlg == "monitor") f = new PanelWindow("产品电接口参数监控", new MonitorPanel());
                 else if (dlg == "curve") f = new PanelWindow("产品参数曲线", new CurveFaithfulPanel());
                 else if (dlg == "calib") f = new PanelWindow("系统校准", new CalibFaithfulPanel());

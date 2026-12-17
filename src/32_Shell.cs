@@ -52,6 +52,7 @@ namespace ProductCtrl
             menu.Items.Add(mView);
 
             ToolStripMenuItem mComm = new ToolStripMenuItem("通讯");
+            mComm.DropDownItems.Add("通讯界面（上下位机 / 429）…", null, delegate { new CommCenterForm().Show(this); });
             mComm.DropDownItems.Add("通讯调试…", null, delegate { ShowCommDebug(); });
             mComm.DropDownItems.Add("通讯自检（生成报告）", null, delegate { RunSelftest(); });
             mComm.DropDownItems.Add(new ToolStripSeparator());
