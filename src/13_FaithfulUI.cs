@@ -600,6 +600,10 @@ namespace ProductCtrl
         // 圆形灯：布尔型状态位/命令位统一用圆形，绿=选中、灰=未选中
         public bool Round = true;
 
+        // 灯面直接用 NI Measurement Studio 的 Led 控件（LedStyle.Round3D），外观与原 LabVIEW 一致
+        private NationalInstruments.UI.WindowsForms.Led niLed;
+        private int niSide = -1;
+
         public LedButton()
         {
             SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint
@@ -609,6 +613,18 @@ namespace ProductCtrl
             UseVisualStyleBackColor = false;
             Cursor = Cursors.Default;
             TabStop = false;
+            if (!KeyButton) AddNiLed();
+        }
+
+        private void AddNiLed()
+        {
+            if (niLed != null) return;
+            niLed = new NationalInstruments.UI.WindowsForms.Led();
+            niLed.LedStyle = NationalInstruments.UI.LedStyle.Round3D;
+            niLed.OnColor = Color.FromArgb(0, 200, 0);
+            niLed.OffColor = Color.FromArgb(150, 155, 150);
+            niLed.Visible = false;
+            Controls.Add(niLed);
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -641,7 +657,23 @@ namespace ProductCtrl
             int lx = hasText ? 4 : (r.Width - side) / 2;
             int ly = (r.Height - side) / 2;
 
-            DrawLamp(g, lx, ly, side, lit, Round);
+            if (Round && niLed != null)
+            {
+                // 灯面交给 NI Led 控件（Round3D），这里只排位置与状态
+                if (niSide != side)
+                {
+                    niLed.Size = new Size(side, side);
+                    niSide = side;
+                }
+                if (niLed.Left != lx || niLed.Top != ly) niLed.Location = new Point(lx, ly);
+                if (niLed.Value != lit) niLed.Value = lit;
+                if (!niLed.Visible) niLed.Visible = true;
+            }
+            else
+            {
+                if (niLed != null && niLed.Visible) niLed.Visible = false;
+                DrawLamp(g, lx, ly, side, lit, Round);
+            }
 
             if (hasText)
             {
