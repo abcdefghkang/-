@@ -59,8 +59,8 @@ namespace ProductCtrl
 
             ToolStripMenuItem mSys = new ToolStripMenuItem("系统");
             mSys.DropDownItems.Add("协议版本选择", null, delegate { M_Version(); });
-            mSys.DropDownItems.Add("用户管理", null, delegate { if (!App.RequireAdmin(this, "用户管理")) return; UserAdminForm f = new UserAdminForm(); f.ShowDialog(this); });
-            mSys.DropDownItems.Add("用户管理设置", null, delegate { if (!App.RequireAdmin(this, "用户管理设置")) return; UserSettingForm f = new UserSettingForm(); f.ShowDialog(this); });
+            mSys.DropDownItems.Add("用户管理", null, delegate { UserAdminForm f = new UserAdminForm(); f.ShowDialog(this); });
+            mSys.DropDownItems.Add("用户管理设置", null, delegate { UserSettingForm f = new UserSettingForm(); f.ShowDialog(this); });
             mSys.DropDownItems.Add("板卡自检", null, delegate { BoardSelfTestForm f = new BoardSelfTestForm(); f.ShowDialog(this); });
             mSys.DropDownItems.Add("全局变量监视", null, delegate { VarMonitorForm.ShowWindow(this); });
             mSys.DropDownItems.Add("查看初始化日志", null, delegate { MessageBox.Show(this, App.InitLog, "初始化日志"); });

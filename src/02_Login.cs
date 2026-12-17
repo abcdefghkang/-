@@ -5,7 +5,7 @@ using System.Drawing;
 
 namespace ProductCtrl
 {
-    // 登录记忆：用户名 / 密码 / 权限写在 exe 同目录 login.ini，密码 Base64 混淆（非明文）
+    // 登录记忆：用户名 / 密码写在 exe 同目录 login.ini，密码 Base64 混淆（非明文）
     public static class LoginStore
     {
         private static string FilePath
@@ -13,9 +13,9 @@ namespace ProductCtrl
             get { return System.IO.Path.Combine(App.ExeDir, "login.ini"); }
         }
 
-        public static void Load(out string user, out string pass, out string right, out bool remember)
+        public static void Load(out string user, out string pass, out bool remember)
         {
-            user = ""; pass = ""; right = ""; remember = false;
+            user = ""; pass = ""; remember = false;
             try
             {
                 if (!System.IO.File.Exists(FilePath)) return;
@@ -27,7 +27,6 @@ namespace ProductCtrl
                     string k = line.Substring(0, i).Trim();
                     string v = line.Substring(i + 1).Trim();
                     if (k == "User") user = v;
-                    else if (k == "Right") right = v;
                     else if (k == "Remember") remember = (v == "1");
                     else if (k == "Pass")
                     {
@@ -39,7 +38,7 @@ namespace ProductCtrl
             catch { }
         }
 
-        public static void Save(string user, string pass, string right)
+        public static void Save(string user, string pass)
         {
             try
             {
@@ -48,7 +47,6 @@ namespace ProductCtrl
                 sb.AppendLine("Remember=1");
                 sb.AppendLine("User=" + user);
                 sb.AppendLine("Pass=" + Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(pass == null ? "" : pass)));
-                sb.AppendLine("Right=" + right);
                 System.IO.File.WriteAllText(FilePath, sb.ToString(), System.Text.Encoding.UTF8);
             }
             catch (Exception ex) { App.Log("警告: 保存登录记忆失败 - " + ex.Message); }
