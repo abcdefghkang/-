@@ -266,8 +266,8 @@ namespace ProductCtrl
             Unify(c.ActualEdit, 150, 28, 76);
             Unify(c.K0Box, 150, 28, 76);
             Unify(c.B0Box, 150, 28, 76);
-            Unify(c.K1Box, 150, 28, 76);
-            Unify(c.B1Box, 150, 28, 76);
+            Unify(c.K1Edit, 150, 28, 76);
+            Unify(c.B1Edit, 150, 28, 76);
             Front(pg);
             return c;
         }
