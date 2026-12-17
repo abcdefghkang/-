@@ -27,7 +27,7 @@ namespace ProductCtrl
         // 各参数满量程：纵轴为百分比(0~110)，曲线按满量程折算后绘制
         private static readonly double[] FullScale = { 110, 110, 500, 500, 400, 120, 400, 300, 100, 100 };
 
-        // 图例卡片内名称列宽只有 124px，「EPU管路压力(kPa)」用 16px 会被裁，单独降到 14px
+        // 图例卡片内名称最长「EPU管路压力(kPa)」14px 需宽 127，名称列放到 128 (x=18..146 贴 inner 右缘)
         private static readonly Font LegendFont =
             new Font("Microsoft YaHei", 14f, FontStyle.Regular, GraphicsUnit.Pixel);
 
@@ -188,8 +188,8 @@ namespace ProductCtrl
             name.Font = LegendFont;
             name.ForeColor = ItemText;
             name.BackColor = Color.Transparent;
-            name.Location = new Point(20, 0);
-            name.Size = new Size(124, 18);
+            name.Location = new Point(18, 0);
+            name.Size = new Size(128, 18);
             name.TextAlign = ContentAlignment.MiddleLeft;
             name.UseCompatibleTextRendering = true;
             name.Tag = i;

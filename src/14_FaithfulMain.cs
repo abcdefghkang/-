@@ -682,13 +682,18 @@ namespace ProductCtrl
             }
             foreach (Control c in kids)
             {
-                // 文字明显超出控件宽度（截断 8px 以上）→ 报「文本截断」
+                // 文字超出控件宽度/高度 → 报「文本截断」/「文字压高」。
+                // 阈值放到 2px，覆盖用户实际看到的轻微遮挡；只查单行文本控件（Label/Button），
+                // TextBox/DataGridView 多行内容由自身滚动/换行处理，不算遮挡。
                 string txt = c.Text == null ? "" : c.Text.Trim();
-                if (txt.Length > 0 && !c.AutoSize)
+                bool singleLine = (c is Label) || (c is Button);
+                if (txt.Length > 0 && !c.AutoSize && singleLine)
                 {
                     Size need = TextRenderer.MeasureText(txt, c.Font);
-                    if (need.Width > c.Width + 8)
+                    if (need.Width > c.Width + 2)
                         sb.AppendLine(path + " | 文本截断 " + Desc(c) + " 需宽 " + need.Width);
+                    if (need.Height > c.Height + 2)
+                        sb.AppendLine(path + " | 文字压高 " + Desc(c) + " 需高 " + need.Height);
                 }
                 // 控件超出父容器可视区
                 if (c.Left + c.Width > parent.ClientSize.Width + 2 ||

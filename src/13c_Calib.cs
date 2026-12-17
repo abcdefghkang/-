@@ -427,7 +427,8 @@ namespace ProductCtrl
             }
             inner.Controls.Clear();
 
-            int[] w = { 235, 145, 130, 105, 65, 110 };
+            // 「断点板号」4 字需宽 74，原 65 会截掉末字；从最宽的「信号名称」列借 11px，总宽不变
+            int[] w = { 224, 145, 130, 105, 76, 110 };
             string[] cap = { "信号名称", "信号ID", "参数范围", "板卡通道", "断点板号", "设备连接器" };
             int x = 2;
             for (int i = 0; i < cap.Length; i++)
