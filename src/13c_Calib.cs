@@ -35,6 +35,7 @@ namespace ProductCtrl
         }
 
         private readonly Dictionary<string, CalPage> pages = new Dictionary<string, CalPage>();
+        private Label srcLabel;
         public static int StartTab = 0;   // 界面核对用：0=AI 1=DI 2=AO 3=DO
 
         public CalibFaithfulPanel()
@@ -72,6 +73,7 @@ namespace ProductCtrl
             pages["DO"] = BuildSwitch(tabs.TabPages[3], "DO");
 
             StyleBottom();
+            App.Log("系统校准：采集值来源 " + PxiLink.StatusText() + "，可校准信号 " + IoConfig.Total + " 路");
         }
 
         // ---------------- AI / AO 页 ----------------
@@ -87,6 +89,7 @@ namespace ProductCtrl
             Cluster(pg, "拟合曲线", 429, 91, 716, 420);
 
             Fp.Render(pg, ai ? Spec.CalibAI : Spec.CalibAO);
+            Ensure(pg, ai ? Spec.CalibAI : Spec.CalibAO, 0, 0);
             BuildInfo(pg, kind, c);
 
             c.AcqBox = StyleDigital(pg, ai ? "采集值" : "输出值[校准前]", "0.000");
@@ -192,6 +195,7 @@ namespace ProductCtrl
             CalPage c = new CalPage();
             c.Kind = kind;
             Fp.Render(pg, kind == "DI" ? Spec.CalibDI : Spec.CalibDO);
+            Ensure(pg, kind == "DI" ? Spec.CalibDI : Spec.CalibDO, 0, 0);
             BuildInfo(pg, kind, c);
 
             Button big = FindBtn(pg, kind + "值");
@@ -343,6 +347,7 @@ namespace ProductCtrl
         {
             // 原工程 Frame [4]：信号ID=0 → 「请选择要校准的信号！」
             if (c.Sig == null) { MessageBox.Show("请选择要校准的信号！", "系统校准"); return; }
+            if (!CheckBoard(c)) return;
             double x, y;
             if (c.AcqBox == null || !double.TryParse(c.AcqBox.Text.Trim(), out x)) x = 0;
             if (c.ActualEdit == null || !double.TryParse(c.ActualEdit.Text.Trim(), out y))
@@ -409,6 +414,7 @@ namespace ProductCtrl
             // 原工程 Frame [7]：信号ID=0 → 「请选择要校准的信号！」；
             // K/B 扫不出数字 → 「新系数K或B无效，\n请输入有效的数字！」
             if (c.Sig == null) { MessageBox.Show("请选择要校准的信号！", "系统校准"); return; }
+            if (!CheckBoard(c)) return;
             double k, b;
             string ks = c.K1Edit == null ? "" : c.K1Edit.Text.Trim();
             string bs = c.B1Edit == null ? "" : c.B1Edit.Text.Trim();
@@ -425,6 +431,7 @@ namespace ProductCtrl
             VarBus.Set("校准K." + c.Sig.Name, k, "", "系统校准");
             VarBus.Set("校准B." + c.Sig.Name, b, "", "系统校准");
             CalibStore.Save(c.Kind, c.Sig);
+            PushCoefToRt(c);
             App.Log(c.Kind + " " + c.Sig.Name + " 系数已保存 K=" + k.ToString("0.000000") +
                 " B=" + b.ToString("0.000000"));
         }
@@ -487,6 +494,25 @@ namespace ProductCtrl
             Button quit = FindBtn(this, "退出");
             AsButton(quit, "退 出");
             if (quit != null) quit.Click += delegate { App.Log("校准界面：退出"); };
+
+            // 采集来源 / 信号规模：让现场一眼看出「采集值是实时采的，还是模拟的」
+            srcLabel = new Label();
+            srcLabel.Font = Ui.F;
+            srcLabel.ForeColor = Color.FromArgb(90, 90, 90);
+            srcLabel.BackColor = Ui.FpBg;
+            srcLabel.Location = new Point(10, 552);
+            srcLabel.Size = new Size(800, 44);
+            srcLabel.UseCompatibleTextRendering = true;
+            this.Controls.Add(srcLabel);
+            srcLabel.Text = SourceText();
+        }
+
+        private static string SourceText()
+        {
+            return "采集值来源：" + PxiLink.StatusText() +
+                "    可校准信号：AI " + IoConfig.Ai.Count + " / DI " + IoConfig.Di.Count +
+                " / AO " + IoConfig.Ao.Count + " / DO " + IoConfig.Do.Count +
+                "\r\n操作顺序：选信号 → 输入实际值点「添加」→ 满 3 组点「线性拟合」→ 点「保存系数」";
         }
 
         // ---------------- 实时刷新 ----------------
@@ -497,6 +523,7 @@ namespace ProductCtrl
                 if (c.Kind == "AI" || c.Kind == "AO") UpdateAnalog(c);
                 else UpdateSwitch(c);
             }
+            if (srcLabel != null) srcLabel.Text = SourceText();
         }
 
         private void UpdateAnalog(CalPage c)
@@ -571,6 +598,7 @@ namespace ProductCtrl
             using (Pen axis = new Pen(Color.FromArgb(150, 150, 150)))
             using (Pen fitPen = new Pen(Color.FromArgb(210, 40, 40), 1.6f))
             using (Pen dotPen = new Pen(Ui.Nav, 1.2f))
+            using (Pen postPen = new Pen(Color.FromArgb(20, 130, 60), 1.2f))
             using (Font f = new Font("Microsoft YaHei", 12f, FontStyle.Regular, GraphicsUnit.Pixel))
             using (Brush br = new SolidBrush(Color.FromArgb(40, 40, 40)))
             {
@@ -602,13 +630,23 @@ namespace ProductCtrl
                     float by = Py(pr, y0, y1, c.K1 * x1 + c.B1);
                     g.DrawLine(fitPen, ax, ay, bx, by);
                 }
+                // 拟合前：实测点；拟合后：按 y=K*x+B 复算的点（原工程 ⑤）
                 for (int i = 0; i < c.X.Count; i++)
                 {
                     float dx = Px(pr, x0, x1, c.X[i]);
                     float dy = Py(pr, y0, y1, c.Y[i]);
                     g.DrawEllipse(dotPen, dx - 2.5f, dy - 2.5f, 5, 5);
+                    if (c.Fitted)
+                    {
+                        float fy = Py(pr, y0, y1, c.K1 * c.X[i] + c.B1);
+                        g.DrawEllipse(postPen, dx - 1.8f, fy - 1.8f, 3.6f, 3.6f);
+                    }
                 }
                 g.Clip = old;
+
+                // 图例：拟合前（蓝点）/ 拟合后（红线+绿点）
+                string legend = c.Fitted ? "● 拟合前    — 拟合后" : "● 拟合前";
+                g.DrawString(legend, f, br, L + 6, T + 4);
             }
         }
 
@@ -781,6 +819,90 @@ namespace ProductCtrl
                 if (r != null) return r;
             }
             return null;
+        }
+
+        // ------------------------------------------------------------
+        // 按前面板几何表逐项核对：表里有、页面上没有的控件就地补齐。
+        // 这样即使某个控件名在几何表里被漏掉/过滤，页面也不会只剩空的分组框。
+        // ------------------------------------------------------------
+        private static void Ensure(Control pg, string spec, int dx, int dy)
+        {
+            FpItem[] items = Fp.Parse(spec);
+            for (int i = 0; i < items.Length; i++)
+            {
+                FpItem it = items[i];
+                if (string.IsNullOrEmpty(it.Label)) continue;
+                if (it.Cls == "stdClust" || it.Cls == "stdCluster" ||
+                    it.Cls == "radioClust" || it.Cls == "radioCluster" || it.Cls == "stdCont") continue;
+                if (HasTag(pg, it.Label)) continue;
+                FpItem copy = new FpItem(it.Cls, it.Label, it.X + dx, it.Y + dy, it.W, it.H);
+                Control c = Fp.Make(copy);
+                if (c == null) continue;
+                pg.Controls.Add(c);
+                App.Log("系统校准：补齐缺失控件 " + it.Label);
+            }
+        }
+
+        private static bool HasTag(Control root, string tag)
+        {
+            foreach (Control c in root.Controls)
+            {
+                if (c.Tag != null && tag.Equals(c.Tag)) return true;
+                if (HasTag(c, tag)) return true;
+            }
+            return false;
+        }
+
+        // ------------------------------------------------------------
+        // 原工程 ⑦：板卡号/通道号来自数据库，越界必须拦下来
+        // ------------------------------------------------------------
+        private static bool CheckBoard(CalPage c)
+        {
+            SignalDef s = c.Sig;
+            // 「N/C」是数据库里表示「未接板卡」的软件量（math001 这类公式信号），不能校准
+            if (string.IsNullOrEmpty(s.Board) || s.Board.Trim().Length == 0 ||
+                s.Board.Trim().Equals("N/C", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show("数据库板卡号有误！", "系统校准");
+                return false;
+            }
+            int ch, max = -1;
+            if (!int.TryParse(s.Channel.Trim(), out ch) || ch < 0)
+            {
+                MessageBox.Show("数据库板卡通道有误！", "系统校准");
+                return false;
+            }
+            for (int i = 0; i < c.Items.Count; i++)
+            {
+                SignalDef t = c.Items[i];
+                if (t.Board != s.Board) continue;
+                int v;
+                if (int.TryParse(t.Channel.Trim(), out v) && v > max) max = v;
+            }
+            if (max >= 0 && ch > max)
+            {
+                MessageBox.Show("数据库板卡通道有误！", "系统校准");
+                return false;
+            }
+            return true;
+        }
+
+        // ------------------------------------------------------------
+        // 原工程 ⑥：新 K/B 写回后下发 RT，让实时值立刻用新系数。
+        // 本机没有 RT（PxiLink 未连接）时只是记日志，不影响本地生效。
+        // ------------------------------------------------------------
+        private static void PushCoefToRt(CalPage c)
+        {
+            bool ao = c.Kind == "AO";
+            PxiLink.CmdType cmd = ao ? PxiLink.CmdType.AOCheck : PxiLink.CmdType.AICheck;
+            PxiLink.MsgStatus start = ao ? PxiLink.MsgStatus.AOCorrectStatrt : PxiLink.MsgStatus.AICorrectStatrt;
+            PxiLink.MsgStatus finish = ao ? PxiLink.MsgStatus.AOCorrectFinish : PxiLink.MsgStatus.AICorrectFinish;
+            string m1, m2;
+            bool ok1 = PxiLink.SendCmd(cmd, PxiLink.SysTag.DevCtrl, start, out m1);
+            bool ok2 = PxiLink.SendCmd(cmd, PxiLink.SysTag.DevCtrl, finish, out m2);
+            App.Log("校准系数下发 RT：" + c.Sig.SignalId + " K=" + c.K1.ToString("0.000000") +
+                " B=" + c.B1.ToString("0.000000") + " → " +
+                (ok1 && ok2 ? "已发送" : "未发送") + "（" + m1 + " / " + m2 + "）");
         }
     }
 }
