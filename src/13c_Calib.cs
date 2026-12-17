@@ -289,47 +289,60 @@ namespace ProductCtrl
             host.AutoScroll = true;
             pg.Controls.Add(host);
 
+            // 表头（原 LabVIEW 数组控件：左边序号列，右边元素）
+            int idxW = 50;
             Panel head = new Panel();
             head.Location = new Point(0, 0);
-            head.Size = new Size(r.Width - 20, 22);
+            head.Size = new Size(r.Width - 20, 23);
             head.BackColor = Color.FromArgb(226, 230, 236);
-            Label ha = Ui.Label("状态", 10, 3, 60, 16);
-            ha.Font = Ui.FS;
-            head.Controls.Add(ha);
-            Label hb = Ui.Label("信号名称", 80, 3, r.Width - 160, 16);
-            hb.Font = Ui.FS;
-            head.Controls.Add(hb);
-            Label hc = Ui.Label("值", r.Width - 70, 3, 24, 16);
-            hc.Font = Ui.FS;
-            hc.TextAlign = ContentAlignment.MiddleRight;
-            head.Controls.Add(hc);
+            Label hi0 = Ui.Label("序号", 2, 3, idxW - 8, 16);
+            hi0.Font = Ui.FS;
+            hi0.TextAlign = ContentAlignment.MiddleRight;
+            head.Controls.Add(hi0);
+            Label hi1 = Ui.Label("状态", idxW + 8, 3, 44, 16);
+            hi1.Font = Ui.FS;
+            head.Controls.Add(hi1);
+            Label hi2 = Ui.Label("信号名称", idxW + 56, 3, r.Width - idxW - 150, 16);
+            hi2.Font = Ui.FS;
+            head.Controls.Add(hi2);
+            Label hi3 = Ui.Label("值", r.Width - 72, 3, 30, 16);
+            hi3.Font = Ui.FS;
+            hi3.TextAlign = ContentAlignment.MiddleRight;
+            head.Controls.Add(hi3);
             host.Controls.Add(head);
 
             List<SignalDef> items = c.Items;
-            int rowH = 21;
+            int rowH = 22;
             for (int i = 0; i < items.Count; i++)
             {
                 SignalDef sd = items[i];
                 Panel row = new Panel();
-                row.Location = new Point(0, 22 + i * rowH);
+                row.Location = new Point(0, 23 + i * rowH);
                 row.Size = new Size(r.Width - 20, rowH);
                 row.BackColor = (i % 2 == 0) ? Color.White : Color.FromArgb(246, 248, 251);
                 host.Controls.Add(row);
 
-                Button led = Ui.Led("", 10, 3, 14, 14);
+                // 序号列（数组索引）
+                Label idx = Ui.Label(i.ToString(), 2, 1, idxW - 8, rowH - 2);
+                idx.Font = Ui.FS;
+                idx.ForeColor = Color.FromArgb(120, 120, 120);
+                idx.TextAlign = ContentAlignment.MiddleRight;
+                row.Controls.Add(idx);
+
+                Button led = Ui.Led("", idxW + 10, 4, 14, 14);
                 led.BackColor = Ui.FpLedOff;
                 led.Tag = null;
                 led.Cursor = Cursors.Hand;
                 led.Click += delegate { Toggle(sd, kind); };
                 row.Controls.Add(led);
 
-                Label l = Ui.Label(sd.Name, 32, 1, r.Width - 120, rowH - 2);
+                Label l = Ui.Label(sd.Name, idxW + 32, 1, r.Width - idxW - 122, rowH - 2);
                 l.Font = Ui.FS;
                 l.Cursor = Cursors.Hand;
                 l.Click += delegate { Toggle(sd, kind); };
                 row.Controls.Add(l);
 
-                Label st = Ui.Label("0", r.Width - 72, 1, 30, rowH - 2);
+                Label st = Ui.Label("0", r.Width - 74, 1, 30, rowH - 2);
                 st.Font = Ui.FS;
                 st.TextAlign = ContentAlignment.MiddleRight;
                 row.Controls.Add(st);
