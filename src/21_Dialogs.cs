@@ -1066,16 +1066,7 @@ namespace ProductCtrl
             co.ForeColor = Color.FromArgb(0, 60, 140);
             Add(co);
 
-            Button ok = new Button();
-            ok.Text = "确 定";
-            ok.SetBounds(240, 414, 73, 27);
-            ok.Font = new Font("宋体", 12f);
-            ok.FlatStyle = FlatStyle.Flat;
-            ok.FlatAppearance.BorderColor = Color.FromArgb(140, 140, 140);
-            ok.BackColor = Color.FromArgb(240, 240, 240);
-            ok.Click += delegate(object s, EventArgs e) { Close(); };
-            Add(ok);
-            AcceptButton = ok;
+            // 不设"确定"按钮：点标题栏 X 即可关闭（Enter/Esc 也由窗体默认处理）
         }
 
         protected override void PaintBg(Graphics g)
