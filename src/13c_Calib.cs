@@ -53,7 +53,7 @@ namespace ProductCtrl
         {
             this.BackColor = Ui.FpBg;
             Fp.ClearRegistries();
-            this.Size = new Size(1188, 612);
+            this.Size = new Size(978, 612);
             CalibStore.Load();
             addTimer.Interval = 500;
             addTimer.Tick += delegate { AddTick(); };
@@ -73,14 +73,14 @@ namespace ProductCtrl
             title.BackColor = Ui.FpBg;
             title.TextAlign = ContentAlignment.MiddleCenter;
             title.Location = new Point(0, 4);
-            title.Size = new Size(1188, 34);
+            title.Size = new Size(978, 34);
             title.UseCompatibleTextRendering = false;
             this.Controls.Add(title);
 
             // 原面板：左侧一列「信号量选择」按钮（AI/DI/AO/DO），右侧是内容区
             Panel host = new Panel();
             host.Location = new Point(128, 44);
-            host.Size = new Size(1050, 506);
+            host.Size = new Size(835, 506);
             host.BackColor = Ui.Face;
             host.BorderStyle = BorderStyle.FixedSingle;
             this.Controls.Add(host);
@@ -155,10 +155,10 @@ namespace ProductCtrl
             c.Kind = kind;
             bool ai = kind == "AI";
 
-            // 原图的分组框线来自面板背景图片，这里补画（内容区 1048×504）
-            Cluster(pg, "系统标定", 2, 66, 352, ai ? 124 : 174);
-            Cluster(pg, "校准系数", 2, ai ? 198 : 250, 352, 190);
-            Cluster(pg, "拟合曲线", 364, 64, 682, 424);
+            // 原图的分组框线来自面板背景图片，这里补画（内容区 833×504）
+            Cluster(pg, "系统标定", 2, 66, 352, 120);
+            Cluster(pg, "校准系数", 2, 194, 352, 306);
+            Cluster(pg, "拟合曲线", 364, 85, 464, 415);
 
             Fp.Render(pg, ai ? Spec.CalibAI : Spec.CalibAO);
             Ensure(pg, ai ? Spec.CalibAI : Spec.CalibAO, 0, 0);
@@ -249,8 +249,11 @@ namespace ProductCtrl
                 note.ForeColor = Color.FromArgb(130, 40, 40);
                 note.BackColor = Ui.Face;
                 note.TextAlign = ContentAlignment.MiddleCenter;
-                note.Location = new Point(12, 196);
-                note.Size = new Size(334, 42);
+                note.Location = new Point(376, 236);
+                note.Size = new Size(436, 60);
+                // 没有 AO 通道时，把空表格/空曲线收起来，改成居中的空态说明
+                if (c.Grid != null) c.Grid.Visible = false;
+                if (c.Plot != null) c.Plot.Visible = false;
                 note.UseCompatibleTextRendering = false;
                 pg.Controls.Add(note);
 
@@ -275,7 +278,7 @@ namespace ProductCtrl
             // 原面板这里是一个 208×208 的大指示灯；本工程 DI 96 路、DO 32 路，
             // 直接复用会挤成一列看不清，改成同位置的单列状态表（灯 + 完整名称 + 0/1）
             // 铺满内容区，不再留出两侧大片空白
-            Rectangle r = new Rectangle(14, 96, 1020, 392);
+            Rectangle r = new Rectangle(14, 96, 810, 392);
             if (big != null) big.Visible = false;
 
             Label cap = Ui.Label(kind + " 信号状态", r.Left, r.Top - 26, r.Width, 24);
@@ -388,13 +391,14 @@ namespace ProductCtrl
                     if (l != null && l.Text == kind + "信号信息") outer.Controls.RemoveAt(i);
                 }
                 // 高度压到 50：原来 60 会盖住下面「系统标定/拟合曲线」分组标题的上半截
-                outer.Height = 50;
+                // 宽度按新的窄版面收口（原来 1036 是给 1188 宽面板用的）
+                outer.Size = new Size(800, 50);
                 inner.Location = new Point(0, 0);
                 inner.Size = new Size(outer.Width, outer.Height);
             }
             inner.Controls.Clear();
 
-            int[] w = { 290, 180, 176, 140, 76, 140 };
+            int[] w = { 235, 145, 130, 105, 65, 110 };
             string[] cap = { "信号名称", "信号ID", "参数范围", "板卡通道", "断点板号", "设备连接器" };
             int x = 2;
             for (int i = 0; i < cap.Length; i++)
@@ -649,7 +653,11 @@ namespace ProductCtrl
         {
             Button load = FindBtn(this, "加载校准系数");
             AsButton(load, "加载系数");
-            if (load != null) load.Click += delegate { ReloadCoef(); };
+            if (load != null)
+            {
+                load.Location = new Point(664, 546);
+                load.Click += delegate { ReloadCoef(); };
+            }
 
             // 原文「返回上一层」是 hidden 控件（calib.txt：TF (hidden)），参考图上也没有这个键
             Button back = FindBtn(this, "返回上一层");
@@ -657,15 +665,19 @@ namespace ProductCtrl
 
             Button quit = FindBtn(this, "退出");
             AsButton(quit, "退 出");
-            if (quit != null) quit.Click += delegate { App.Log("校准界面：退出"); };
+            if (quit != null)
+            {
+                quit.Location = new Point(800, 546);
+                quit.Click += delegate { App.Log("校准界面：退出"); };
+            }
 
             // 采集来源 / 信号规模：让现场一眼看出「采集值是实时采的，还是模拟的」
             srcLabel = new Label();
             srcLabel.Font = Ui.F;
             srcLabel.ForeColor = Color.FromArgb(90, 90, 90);
             srcLabel.BackColor = Ui.FpBg;
-            srcLabel.Location = new Point(10, 552);
-            srcLabel.Size = new Size(800, 44);
+            srcLabel.Location = new Point(10, 548);
+            srcLabel.Size = new Size(640, 48);
             srcLabel.UseCompatibleTextRendering = false;
             this.Controls.Add(srcLabel);
             srcLabel.Text = SourceText();
@@ -674,9 +686,9 @@ namespace ProductCtrl
         private static string SourceText()
         {
             return "采集值来源：" + PxiLink.StatusText() +
-                "    可校准信号：AI " + IoConfig.Ai.Count + " / DI " + IoConfig.Di.Count +
+                "    可校准：AI " + IoConfig.Ai.Count + " / DI " + IoConfig.Di.Count +
                 " / AO " + IoConfig.Ao.Count + " / DO " + IoConfig.Do.Count +
-                "\r\n操作顺序：选信号 → 输入实际值点「添加」→ 满 3 组点「线性拟合」→ 点「保存系数」";
+                "\r\n操作：选信号 → 输实际值 →「添加」满3组 →「线性拟合」→「保存系数」";
         }
 
         // ---------------- 实时刷新 ----------------
