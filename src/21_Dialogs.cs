@@ -392,19 +392,19 @@ namespace ProductCtrl
             // ---- 顶部横幅：产品名 + 公司名 ----
             c.Controls.Add(Lv.Banner(0, 0, 660, 96));
 
-            // ---- 用户名 / 密码（标签右对齐到输入框）----
-            c.Controls.Add(Cap("用户名：", 158));
-            tbUser = Input(c, 258, 156, 226, 32);
+            // ---- 用户名 / 密码（标签右对齐到输入框，整体在窗口内水平居中）----
+            c.Controls.Add(Cap("用户名：", 152));
+            tbUser = Input(c, 244, 150, 270, 34);
             tbUser.Text = "admin";
 
-            c.Controls.Add(Cap("密　码：", 206));
-            tbPass = Input(c, 258, 204, 226, 32);
+            c.Controls.Add(Cap("密　码：", 214));
+            tbPass = Input(c, 244, 212, 270, 34);
             tbPass.UseSystemPasswordChar = true;
             tbPass.Text = "123456";
 
-            // ---- 登录 / 取消（与输入框同宽居中）----
-            Button ok = LvButton("登 录", 258, 272, 108, 36);
-            Button cancel = LvButton("取 消", 376, 272, 108, 36);
+            // ---- 登录 / 取消 ----
+            Button ok = LvButton("登 录", 200, 292, 124, 38);
+            Button cancel = LvButton("取 消", 336, 292, 124, 38);
             ok.Click += delegate(object s, EventArgs e) { DoLogin(); };
             cancel.Click += delegate(object s, EventArgs e)
             {
@@ -431,7 +431,7 @@ namespace ProductCtrl
         {
             Label l = new Label();
             l.Text = text;
-            l.SetBounds(160, y, 92, 28);
+            l.SetBounds(146, y, 92, 30);
             l.TextAlign = ContentAlignment.MiddleRight;
             l.Font = Lv.CFont(17);
             l.BackColor = Color.Transparent;
