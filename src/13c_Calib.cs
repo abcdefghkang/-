@@ -32,6 +32,7 @@ namespace ProductCtrl
             public readonly List<double> Y = new List<double>();
             public readonly List<Button> Leds = new List<Button>();
             public readonly List<SignalDef> LedSigs = new List<SignalDef>();
+            public readonly List<Label> StateLabels = new List<Label>();
             public List<SignalDef> Items { get { return IoConfig.Of(Kind); } }
         }
 
@@ -271,9 +272,9 @@ namespace ProductCtrl
             BuildInfo(pg, kind, c);
 
             Button big = FindBtn(pg, kind + "值");
-            // 原面板这里是一个 208×208 的大指示灯；本工程 DI 有 96 路、DO 有 32 路，
-            // 直接复用会挤成一列看不清，改成同位置的多列状态表
-            Rectangle r = new Rectangle(300, 96, 500, 350);
+            // 原面板这里是一个 208×208 的大指示灯；本工程 DI 96 路、DO 32 路，
+            // 直接复用会挤成一列看不清，改成同位置的单列状态表（灯 + 完整名称 + 0/1）
+            Rectangle r = new Rectangle(264, 96, 520, 350);
             if (big != null) big.Visible = false;
 
             Label cap = Ui.Label(kind + " 信号状态", r.Left, r.Top - 22, r.Width, 20);
@@ -283,41 +284,71 @@ namespace ProductCtrl
             Panel host = new Panel();
             host.Location = new Point(r.Left, r.Top);
             host.Size = new Size(r.Width, r.Height);
-            host.BackColor = Ui.FpBg;
+            host.BackColor = Color.White;
             host.BorderStyle = BorderStyle.FixedSingle;
             host.AutoScroll = true;
             pg.Controls.Add(host);
 
+            Panel head = new Panel();
+            head.Location = new Point(0, 0);
+            head.Size = new Size(r.Width - 20, 22);
+            head.BackColor = Color.FromArgb(226, 230, 236);
+            Label ha = Ui.Label("状态", 10, 3, 60, 16);
+            ha.Font = Ui.FS;
+            head.Controls.Add(ha);
+            Label hb = Ui.Label("信号名称", 80, 3, r.Width - 160, 16);
+            hb.Font = Ui.FS;
+            head.Controls.Add(hb);
+            Label hc = Ui.Label("值", r.Width - 70, 3, 24, 16);
+            hc.Font = Ui.FS;
+            hc.TextAlign = ContentAlignment.MiddleRight;
+            head.Controls.Add(hc);
+            host.Controls.Add(head);
+
             List<SignalDef> items = c.Items;
-            int cols = Math.Max(1, r.Width / 150);
-            int rows = Math.Max(1, r.Height / 18);
+            int rowH = 21;
             for (int i = 0; i < items.Count; i++)
             {
-                int col = i / rows, row = i % rows;
-                int cw = r.Width / cols - 4;
-                int x = 4 + col * (cw + 4);
-                int y = 3 + row * 18;
-                Button led = Ui.Led("", x, y + 2, 14, 14);
+                SignalDef sd = items[i];
+                Panel row = new Panel();
+                row.Location = new Point(0, 22 + i * rowH);
+                row.Size = new Size(r.Width - 20, rowH);
+                row.BackColor = (i % 2 == 0) ? Color.White : Color.FromArgb(246, 248, 251);
+                host.Controls.Add(row);
+
+                Button led = Ui.Led("", 10, 3, 14, 14);
                 led.BackColor = Ui.FpLedOff;
                 led.Tag = null;
                 led.Cursor = Cursors.Hand;
-                SignalDef sd = items[i];
-                led.Click += delegate
-                {
-                    bool cur;
-                    if (!VarBus.TryGetBool(sd.Name, out cur)) cur = false;
-                    VarBus.Set(sd.Name, !cur, "bool", "人工置位");
-                    App.Log(kind + " " + sd.Name + " 人工置为 " + (!cur ? "1" : "0"));
-                };
-                host.Controls.Add(led);
-                Label l = Ui.Label(sd.Name, x + 18, y, cw - 20, 16);
+                led.Click += delegate { Toggle(sd, kind); };
+                row.Controls.Add(led);
+
+                Label l = Ui.Label(sd.Name, 32, 1, r.Width - 120, rowH - 2);
                 l.Font = Ui.FS;
-                host.Controls.Add(l);
+                l.Cursor = Cursors.Hand;
+                l.Click += delegate { Toggle(sd, kind); };
+                row.Controls.Add(l);
+
+                Label st = Ui.Label("0", r.Width - 72, 1, 30, rowH - 2);
+                st.Font = Ui.FS;
+                st.TextAlign = ContentAlignment.MiddleRight;
+                row.Controls.Add(st);
+
                 c.Leds.Add(led);
                 c.LedSigs.Add(sd);
+                c.StateLabels.Add(st);
             }
             Front(pg);
             return c;
+        }
+
+        // 离散量人工置位（原工程 DO/DI 值按钮）
+        private static void Toggle(SignalDef sd, string kind)
+        {
+            bool cur;
+            if (!VarBus.TryGetBool(sd.Name, out cur)) cur = false;
+            VarBus.Set(sd.Name, !cur, "bool", "人工置位");
+            App.Log(kind + " " + sd.Name + " 人工置为 " + (!cur ? "1" : "0"));
         }
 
         // 把页面上的控件按添加顺序重新置前，保证不会被任何底色面板遮住
@@ -347,7 +378,7 @@ namespace ProductCtrl
             }
             inner.Controls.Clear();
 
-            int[] w = { 230, 200, 190, 150, 80, 162 };
+            int[] w = { 290, 180, 176, 140, 76, 140 };
             string[] cap = { "信号名称", "信号ID", "参数范围", "板卡通道", "断点板号", "设备连接器" };
             int x = 2;
             for (int i = 0; i < cap.Length; i++)
@@ -360,7 +391,7 @@ namespace ProductCtrl
 
             c.NameCb = Ui.Combo(null, 2, 23, w[0], 22);
             c.NameCb.Font = Ui.F;
-            c.NameCb.DropDownWidth = 320;
+            c.NameCb.DropDownWidth = 420;
             inner.Controls.Add(c.NameCb);
 
             c.IdCb = Ui.Combo(null, 4 + w[0], 23, w[1] - 2, 22);
@@ -408,8 +439,14 @@ namespace ProductCtrl
             SignalDef s = c.Sig;
 
             if (c.RangeBox != null)
-                c.RangeBox.Text = Fmt(s.SensorMin) + " ~ " + Fmt(s.SensorMax) +
-                    ((s.Unit == "" || s.Unit == "/") ? "" : " " + s.Unit);
+            {
+                // 离散量的「量程」就是电平类型（28VGNDK / 28VK），显示 0~1 没有意义
+                if (c.Kind == "DI" || c.Kind == "DO")
+                    c.RangeBox.Text = (s.Unit == "" || s.Unit == "/") ? "离散量" : s.Unit;
+                else
+                    c.RangeBox.Text = Fmt(s.SensorMin) + " ~ " + Fmt(s.SensorMax) +
+                        ((s.Unit == "" || s.Unit == "/") ? "" : " " + s.Unit);
+            }
             if (c.BoardBox != null) c.BoardBox.Text = s.Board + " / " + s.Channel;
             if (c.BrkBox != null) c.BrkBox.Text = s.Board;
             if (c.ConnBox != null) c.ConnBox.Text = s.Channel;
@@ -675,6 +712,8 @@ namespace ProductCtrl
                 if (!VarBus.TryGetBool(c.LedSigs[i].Name, out on)) on = false;
                 Color want = on ? Ui.FpLedOn : Ui.FpLedOff;
                 if (c.Leds[i].BackColor != want) c.Leds[i].BackColor = want;
+                if (i < c.StateLabels.Count && c.StateLabels[i] != null)
+                    c.StateLabels[i].Text = on ? "1" : "0";
             }
         }
 
