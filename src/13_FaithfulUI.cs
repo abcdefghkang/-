@@ -504,6 +504,84 @@ namespace ProductCtrl
     }
 
     // ============================================================
+    // LabVIEW 风格单选框组：凹陷外框 + 圆形指示（选中实心绿、未选中空心）
+    //   点名称或圆点都能切换，互斥
+    // ============================================================
+    internal sealed class RadioCluster : Panel
+    {
+        private readonly string[] texts;
+        private readonly int itemW;
+        private int sel;
+
+        public RadioCluster(string[] texts, int itemW, int sel)
+        {
+            this.texts = texts;
+            this.itemW = itemW;
+            this.sel = sel;
+            BackColor = Color.FromArgb(246, 246, 246);
+            SetStyle(ControlStyles.ResizeRedraw | ControlStyles.OptimizedDoubleBuffer
+                   | ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint, true);
+            for (int i = 0; i < texts.Length; i++)
+            {
+                int idx = i;
+                Label l = new Label();
+                l.Text = texts[i];
+                l.Font = Ui.F;
+                l.ForeColor = Ui.Text;
+                l.BackColor = Color.Transparent;
+                l.TextAlign = ContentAlignment.MiddleLeft;
+                l.Cursor = Cursors.Hand;
+                l.Click += delegate { Select(idx); };
+                Controls.Add(l);
+            }
+        }
+
+        public int Selected { get { return sel; } }
+
+        public void Select(int i)
+        {
+            if (i < 0 || i >= texts.Length || sel == i) return;
+            sel = i;
+            Invalidate();
+        }
+
+        protected override void OnResize(EventArgs e)
+        {
+            base.OnResize(e);
+            for (int i = 0; i < Controls.Count; i++)
+                Controls[i].SetBounds(6 + i * itemW + 24, 1, itemW - 26, Height - 2);
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            // 凹陷框：左上阴影、右下高光
+            using (Pen p = new Pen(Ui.Sh)) g.DrawLine(p, 0, 0, Width - 1, 0);
+            using (Pen p = new Pen(Ui.Sh)) g.DrawLine(p, 0, 0, 0, Height - 1);
+            using (Pen p = new Pen(Color.White)) g.DrawLine(p, 1, Height - 1, Width - 1, Height - 1);
+            using (Pen p = new Pen(Color.White)) g.DrawLine(p, Width - 1, 1, Width - 1, Height - 1);
+
+            System.Drawing.Drawing2D.SmoothingMode old = g.SmoothingMode;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            for (int i = 0; i < texts.Length; i++)
+            {
+                int cx = 6 + i * itemW + 8;
+                int cy = Height / 2;
+                int r = 7;
+                bool on = (i == sel);
+                using (SolidBrush b = new SolidBrush(Color.White))
+                    g.FillEllipse(b, cx - r, cy - r, r * 2, r * 2);
+                using (Pen p = new Pen(on ? Ui.Ok : Color.FromArgb(120, 120, 120), on ? 2f : 1.4f))
+                    g.DrawEllipse(p, cx - r, cy - r, r * 2, r * 2);
+                if (on)
+                    using (SolidBrush b = new SolidBrush(Ui.Ok))
+                        g.FillEllipse(b, cx - 4, cy - 4, 8, 8);
+            }
+            g.SmoothingMode = old;
+        }
+    }
+
+    // ============================================================
     // LabVIEW 风格布尔指示灯：凹陷方灯 + 绿/灰渐变，文字排在灯右侧
     // 老代码直接给 BackColor 赋 LedOn/LedOff 也能生效（见 OnPaint 的 lit 判定）
     // ============================================================
@@ -585,13 +663,11 @@ namespace ProductCtrl
             Color c1 = lit ? Color.FromArgb(130, 240, 130) : Color.FromArgb(214, 216, 214);
             Color c2 = lit ? Color.FromArgb(0, 128, 0) : Color.FromArgb(158, 162, 160);
 
-            // 圆形灯：绿=选中、灰=未选中，同心渐变 + 左上高光点
+            // 圆形灯：绿=选中、灰=未选中，同心渐变 + 左上高光点（不画投影）
             if (round)
             {
                 System.Drawing.Drawing2D.SmoothingMode old = g.SmoothingMode;
                 g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-                using (SolidBrush sb = new SolidBrush(Color.FromArgb(110, 110, 110)))
-                    g.FillEllipse(sb, x + 1, y + 1, w, h);
                 using (System.Drawing.Drawing2D.LinearGradientBrush b =
                     new System.Drawing.Drawing2D.LinearGradientBrush(
                         new Rectangle(x, y, w, h), c1, c2,

@@ -387,23 +387,16 @@ namespace ProductCtrl
             t.Text = it.Label;
             t.Font = Ui.F;
             t.ForeColor = Ui.Text;
-            t.Location = new Point(0, 0);
+            t.Location = new Point(0, (it.H - Ui.LabelH) / 2);
             t.Size = new Size(146, Ui.LabelH);
             t.UseCompatibleTextRendering = true;
             g.Controls.Add(t);
-            string[] opts = { "1B", "4B" };
-            for (int i = 0; i < opts.Length; i++)
-            {
-                RadioButton r = new RadioButton();
-                r.Text = opts[i];
-                r.Font = Ui.FS;
-                r.ForeColor = Ui.Text;
-                r.BackColor = Color.Transparent;
-                r.Location = new Point(150 + i * 68, 2);
-                r.Size = new Size(66, Ui.LabelH);
-                if (i == 0) r.Checked = true;
-                g.Controls.Add(r);
-            }
+
+            // 1B / 4B：LabVIEW 式单选组（凹陷框 + 圆点），点名称或圆点都能切换
+            RadioCluster rc = new RadioCluster(new string[] { "1B", "4B" }, 78, 0);
+            rc.SetBounds(150, 2, 168, it.H - 4);
+            rc.Tag = it.Label;
+            g.Controls.Add(rc);
             return g;
         }
 
