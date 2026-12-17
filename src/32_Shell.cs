@@ -302,9 +302,12 @@ namespace ProductCtrl
             Rectangle wa = Screen.PrimaryScreen.WorkingArea;
             int maxW = Math.Max(640, wa.Width - 24);
             int maxH = Math.Max(480, wa.Height - 40);
-            // 面板比一屏还大时整体等比缩小（不改布局），文字仍保持可读
-            double fs = Math.Min(1.0, Math.Min((double)maxW / Math.Max(1, panel.Width),
-                                                (double)maxH / Math.Max(1, panel.Height)));
+            // 曲线页内部按自身尺寸重排（1:1 不缩放），最大化后正好铺满工作区并避让任务栏
+            bool adaptive = panel is CurveFaithfulPanel;
+            // 其余面板比一屏还大时整体等比缩小（不改布局），文字仍保持可读
+            double fs = adaptive ? 1.0 :
+                Math.Min(1.0, Math.Min((double)maxW / Math.Max(1, panel.Width),
+                                       (double)maxH / Math.Max(1, panel.Height)));
             if (fs < 0.999 && fs >= 0.72)
             {
                 Ui.Scale(panel, fs);
@@ -314,6 +317,12 @@ namespace ProductCtrl
             Controls.Add(panel);
             ClientSize = new Size(Math.Min(Math.Max(panel.Width + 20, 900), maxW),
                                   Math.Min(Math.Max(panel.Height + 20, 600), maxH));
+            if (adaptive)
+            {
+                AutoScroll = false;
+                panel.Dock = DockStyle.Fill;
+                WindowState = FormWindowState.Maximized;
+            }
 
             // 面板自己的刷新节拍（外壳不持有这些面板的引用）
             timer = new System.Windows.Forms.Timer();

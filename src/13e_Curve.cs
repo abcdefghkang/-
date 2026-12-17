@@ -35,6 +35,10 @@ namespace ProductCtrl
 
         private long lastVersion = 0;
         private ChartCanvas canvas;
+        private Panel headBar;
+        private Panel pageHost;
+        // 右列控件的设计 X，窗口尺寸变化时按 (Width-BaseW) 整体平移
+        private readonly Dictionary<Control, int> rightCol = new Dictionary<Control, int>();
         private readonly Label[] legendVals = new Label[10];
         private readonly Panel[] legendOuter = new Panel[10];
         private readonly Panel[] legendInner = new Panel[10];
@@ -46,16 +50,19 @@ namespace ProductCtrl
         public CurveFaithfulPanel()
         {
             this.BackColor = PageBg;
-            // 面板基准尺寸：去掉原图上方 242px 空白带（那里只有一个无用的白色字符串框）
-            this.Size = new Size(1930, 900);
+            // 基准尺寸：1920×1080 屏扣掉任务栏与菜单/状态栏后的内容区（1920×938），运行期 1:1 不缩放
+            this.Size = new Size(BaseW, 938);
             Fp.ClearRegistries();
             Build();
         }
 
+        // 设计基准宽度；右列（图例/选中曲线/读图说明）与页签按此基准摆放，窗口尺寸变化时贴右平移
+        private const int BaseW = 1920;
+
         private void Build()
         {
             // 顶部标题条（经典灰渐变 + 深蓝字）
-            Ui.HeadBar(this, "产品控制器总线重要参数", "10 路参数", 0, 0, 1930);
+            headBar = Ui.HeadBar(this, "产品控制器总线重要参数", "10 路参数", 0, 0, BaseW);
 
             // 工具栏：只保留有实际动作的「返回」，以及试验状态指示灯
             Button back = new Button();
@@ -89,9 +96,9 @@ namespace ProductCtrl
             this.Controls.Add(lblTestState);
 
             // 页面内容区（页签在右上，内容从 y=58 开始）
-            Panel pageHost = new Panel();
+            pageHost = new Panel();
             pageHost.Location = new Point(0, 58);
-            pageHost.Size = new Size(1930, 842);
+            pageHost.Size = new Size(BaseW, Height - 58);
             pageHost.BackColor = PageBg;
             this.Controls.Add(pageHost);
 
@@ -114,7 +121,7 @@ namespace ProductCtrl
             canvas = new ChartCanvas();
             canvas.Owner = this;
             canvas.Location = new Point(12, 8);
-            canvas.Size = new Size(1500, 822);
+            canvas.Size = new Size(BaseW - 421, Height - 74);
             p1.Controls.Add(canvas);
 
             BuildLegend(p1);
@@ -122,6 +129,34 @@ namespace ProductCtrl
             SelectSeries(0);
 
             ShowPage(StartTab == 0 ? 0 : 1);
+            Arrange();
+        }
+
+        // 按当前尺寸重排：标题条/内容区/图谱随宽度、高度伸缩，右列与页签贴右边
+        protected override void OnResize(EventArgs e)
+        {
+            base.OnResize(e);
+            Arrange();
+        }
+
+        private void Arrange()
+        {
+            if (pageHost == null || canvas == null) return;
+            int w = Width, h = Height;
+            if (headBar != null) headBar.Width = w;
+            pageHost.SetBounds(0, 58, w, Math.Max(120, h - 58));
+            canvas.SetBounds(12, 8, Math.Max(320, w - 421), Math.Max(200, pageHost.Height - 16));
+
+            int dx = w - BaseW;
+            foreach (KeyValuePair<Control, int> kv in rightCol)
+                kv.Key.Left = kv.Value + dx;
+
+            if (tab1 != null)
+            {
+                tab1.Left = w - 216;
+                tab0.Left = tab1.Left - 104;
+            }
+            Invalidate(true);
         }
 
         private Panel schematicPage;
@@ -132,12 +167,13 @@ namespace ProductCtrl
             Button b = new Button();
             b.Text = text;
             b.Font = Ui.FS;
-            b.Location = new Point(x, 30);
-            b.Size = new Size(100, 22);
+            b.Location = new Point(x, 28);
+            b.Size = new Size(100, 26);   // 22 高会压掉 15px 字的上/下半，文字被裁
             b.FlatStyle = FlatStyle.Flat;
             b.FlatAppearance.BorderColor = Ui.Sh;
             b.BackColor = Ui.Head;
             b.ForeColor = Ui.Sub;
+            b.UseCompatibleTextRendering = true;
             b.UseVisualStyleBackColor = false;
             b.TabStop = false;
             b.Click += delegate
@@ -165,6 +201,7 @@ namespace ProductCtrl
         {
             Panel head = Ui.HeadBar(host, "曲线图例", "10 路", 1527, 8, 391);
             head.Controls[1].Visible = false;
+            rightCol[head] = 1527;
             for (int i = 0; i < 10; i++)
                 host.Controls.Add(MakeLegendItem(i, 1527, 42 + i * 44));
         }
@@ -176,6 +213,7 @@ namespace ProductCtrl
             outer.Size = new Size(391, 42);
             outer.BackColor = Ui.Sh;   // 露出的 2px 为分组框边框
             outer.Tag = i;
+            rightCol[outer] = x;
 
             Panel inner = new Panel();
             inner.Location = new Point(2, 2);
@@ -247,6 +285,7 @@ namespace ProductCtrl
         {
             Panel head = Ui.HeadBar(host, "选中曲线", "", 1527, 494, 391);
             head.Controls[1].Visible = false;
+            rightCol[head] = 1527;
             detName = DetailRow(host, 0, "曲线");
             detFS = DetailRow(host, 1, "满量程");
             detCur = DetailRow(host, 2, "当前值");
@@ -255,6 +294,7 @@ namespace ProductCtrl
 
             Panel tipHead = Ui.HeadBar(host, "读图说明", "", 1527, 706, 391);
             tipHead.Controls[1].Visible = false;
+            rightCol[tipHead] = 1527;
             Label tip = Ui.Label(
                 "纵轴：各参数按自身满量程折算的百分比\r\n" +
                 "横轴：45 分钟滚动，一格 3 分钟\r\n" +
@@ -263,17 +303,20 @@ namespace ProductCtrl
             tip.Font = Ui.FS;
             tip.ForeColor = Ui.Sub;
             tip.TextAlign = ContentAlignment.TopLeft;
+            rightCol[tip] = 1537;
             host.Controls.Add(tip);
         }
 
         private Label DetailRow(Control host, int row, string text)
         {
             int y = 526 + row * 36;
-            host.Controls.Add(Ui.Label(text, 1537, y, 74, 24));
+            Label cap = Ui.Label(text, 1537, y, 74, 24);
+            rightCol[cap] = 1537;
+            host.Controls.Add(cap);
             return ValueBox(host, 1618, y - 1, 290, 26);
         }
 
-        private static Label ValueBox(Control host, int x, int y, int w, int h)
+        private Label ValueBox(Control host, int x, int y, int w, int h)
         {
             Label l = new Label();
             l.Location = new Point(x, y);
@@ -285,6 +328,7 @@ namespace ProductCtrl
             l.Padding = new Padding(4, 0, 0, 0);
             l.Font = Ui.F;
             l.UseCompatibleTextRendering = true;
+            rightCol[l] = x;
             host.Controls.Add(l);
             return l;
         }

@@ -140,7 +140,9 @@ namespace ProductCtrl
             if (!fitted.Contains(target))
             {
                 fitted.Add(target);
-                FitPanel(target);
+                // 曲线页内部按尺寸自适应（1:1 不缩放），直接铺满内容区
+                if (target is CurveFaithfulPanel) target.Dock = DockStyle.Fill;
+                else FitPanel(target);
             }
             target.Visible = true; target.BringToFront(); current = target;
             content.Invalidate(true);
@@ -156,6 +158,8 @@ namespace ProductCtrl
             if (ah < 300) ah = 950;
             double fs = Math.Min((double)aw / p.Width, (double)ah / p.Height);
             if (fs > 1.5) fs = 1.5;   // 小面板允许等比放大填充窗口，避免右侧/下方大片空白
+            // 与内容区尺寸基本一致时保持 1:1：分数缩放（如 0.995）会让文字发虚、控件位置错开
+            if (Math.Abs(fs - 1.0) <= 0.02) return;
             if (Math.Abs(fs - 1.0) > 0.001)
             {
                 Ui.Scale(p, fs);
