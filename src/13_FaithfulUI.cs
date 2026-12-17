@@ -161,13 +161,13 @@ namespace ProductCtrl
             l.Text = title; l.Font = FB; l.ForeColor = Nav;
             l.Location = new Point(7, 0); l.Size = new Size(w - 110, HeadH);
             l.TextAlign = ContentAlignment.MiddleLeft; l.BackColor = Color.Transparent;
-            l.UseCompatibleTextRendering = true;
+            l.UseCompatibleTextRendering = false;
             p.Controls.Add(l);
             Label r = new Label();
             r.Text = right; r.Font = FS; r.ForeColor = Sub;
             r.Location = new Point(w - 104, 0); r.Size = new Size(96, HeadH);
             r.TextAlign = ContentAlignment.MiddleRight; r.BackColor = Color.Transparent;
-            r.UseCompatibleTextRendering = true;
+            r.UseCompatibleTextRendering = false;
             p.Controls.Add(r);
             p.Tag = r;
             parent.Controls.Add(p);
@@ -195,7 +195,7 @@ namespace ProductCtrl
             l.TextAlign = center ? ContentAlignment.MiddleCenter : ContentAlignment.MiddleLeft;
             if (!center) l.Padding = new Padding(14, 0, 0, 0);
             l.BackColor = Color.Transparent;
-            l.UseCompatibleTextRendering = true;
+            l.UseCompatibleTextRendering = false;
             p.Controls.Add(l);
             parent.Controls.Add(p);
             return p;
@@ -242,7 +242,7 @@ namespace ProductCtrl
                 t.Text = text; t.Font = FB; t.ForeColor = Nav;
                 t.Location = new Point(8, 1); t.Size = new Size(w - 16, LabelH);
                 t.BackColor = Face;
-                t.UseCompatibleTextRendering = true;
+                t.UseCompatibleTextRendering = false;
                 g.Controls.Add(t);
             }
             return g;
@@ -256,7 +256,8 @@ namespace ProductCtrl
             l.Location = new Point(x, y); l.Size = new Size(w, h);
             l.Font = F; l.BackColor = Color.Transparent; l.ForeColor = Text;
             l.TextAlign = ContentAlignment.MiddleLeft;
-            l.UseCompatibleTextRendering = true;
+            // 用 GDI 原生绘制：GDI+ 在 22px 高里放不下 16px 微软雅黑的行高，字头会被切掉
+            l.UseCompatibleTextRendering = false;
             return l;
         }
 
@@ -274,7 +275,7 @@ namespace ProductCtrl
             l.BorderStyle = BorderStyle.Fixed3D;   // LabVIEW 凹陷数值框
             l.TextAlign = ContentAlignment.MiddleRight;
             l.Padding = new Padding(0, 0, 4, 0);
-            l.UseCompatibleTextRendering = true;
+            l.UseCompatibleTextRendering = false;
             l.Tag = key;
             l.AccessibleDescription = suffix == null ? "" : suffix;
             return l;
@@ -290,7 +291,7 @@ namespace ProductCtrl
             c.BackColor = LedOff;
             c.ForeColor = Text;
             c.TextAlign = ContentAlignment.MiddleLeft;
-            c.UseCompatibleTextRendering = true;
+            c.UseCompatibleTextRendering = false;
             c.UseVisualStyleBackColor = false;
             c.Enabled = true;
             c.TabStop = false;

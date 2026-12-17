@@ -208,7 +208,7 @@ namespace ProductCtrl
             v.BorderStyle = BorderStyle.Fixed3D;
             v.TextAlign = isStr ? ContentAlignment.MiddleLeft : ContentAlignment.MiddleRight;
             v.Padding = isStr ? new Padding(4, 0, 0, 0) : new Padding(0, 0, 4, 0);
-            v.UseCompatibleTextRendering = true;
+            v.UseCompatibleTextRendering = false;
             v.Tag = it.Label;
             if (!Ui.ValueKeys.Contains(it.Label)) Ui.ValueKeys.Add(it.Label);
 
@@ -218,7 +218,7 @@ namespace ProductCtrl
                 cap.Text = it.Label;
                 cap.Font = Ui.F;
                 cap.ForeColor = Ui.Text;
-                cap.UseCompatibleTextRendering = true;
+                cap.UseCompatibleTextRendering = false;
                 cap.TextAlign = ContentAlignment.MiddleLeft;
                 if (capTop)
                 {
@@ -346,7 +346,7 @@ namespace ProductCtrl
                 t.Size = new Size(it.W - 8, top);
                 t.BackColor = Bg;
                 t.TextAlign = ContentAlignment.MiddleLeft;
-                t.UseCompatibleTextRendering = true;
+                t.UseCompatibleTextRendering = false;
                 g.Controls.Add(t);
             }
             Panel inner = new Panel();
@@ -389,7 +389,7 @@ namespace ProductCtrl
             t.ForeColor = Ui.Text;
             t.Location = new Point(0, (it.H - Ui.LabelH) / 2);
             t.Size = new Size(146, Ui.LabelH);
-            t.UseCompatibleTextRendering = true;
+            t.UseCompatibleTextRendering = false;
             g.Controls.Add(t);
 
             // 1B / 4B：LabVIEW 式单选组（凹陷框 + 圆点），点名称或圆点都能切换
@@ -411,7 +411,7 @@ namespace ProductCtrl
             t.ForeColor = Ui.Text;
             t.Location = new Point(0, 0);
             t.Size = new Size(it.W, Ui.LabelH);
-            t.UseCompatibleTextRendering = true;
+            t.UseCompatibleTextRendering = false;
             g.Controls.Add(t);
             ComboBox cb = new ComboBox();
             cb.Location = new Point(0, Ui.LabelH);
@@ -444,7 +444,7 @@ namespace ProductCtrl
                 cap.ForeColor = Ui.Text;
                 cap.Location = new Point(0, 0);
                 cap.Size = new Size(it.W, top);
-                cap.UseCompatibleTextRendering = true;
+                cap.UseCompatibleTextRendering = false;
                 box.Controls.Add(cap);
             }
             TextBox t = new TextBox();
@@ -483,7 +483,7 @@ namespace ProductCtrl
                 t.ForeColor = Ui.Nav;
                 t.Location = new Point(8, 0);
                 t.Size = new Size(it.W - 12, Ui.LabelH);
-                t.UseCompatibleTextRendering = true;
+                t.UseCompatibleTextRendering = false;
                 p.Controls.Add(t);
                 // 标题分隔线 + 左侧深蓝竖条，强化区块边界
                 p.Paint += delegate(object s, PaintEventArgs e)

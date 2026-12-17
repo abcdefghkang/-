@@ -361,7 +361,7 @@ namespace ProductCtrl
                 v.BackColor = Color.White;
                 v.BorderStyle = BorderStyle.Fixed3D;
                 v.TextAlign = ContentAlignment.MiddleCenter;
-                v.UseCompatibleTextRendering = true;
+                v.UseCompatibleTextRendering = false;
                 p.Controls.Add(v);
                 vals.Add(v);
             }
@@ -1186,7 +1186,7 @@ namespace ProductCtrl
                         name.BackColor = Color.Transparent;
                         name.TextAlign = ContentAlignment.MiddleLeft;
                         name.Padding = new Padding(2, 0, 0, 0);
-                        name.UseCompatibleTextRendering = true;
+                        name.UseCompatibleTextRendering = false;
                         g.Controls.Add(name);
 
                         Button led = Ui.Led("", x + 234, y + 3, 16, 16);
@@ -1203,7 +1203,7 @@ namespace ProductCtrl
                         v.Font = Ui.FS;
                         v.TextAlign = ContentAlignment.MiddleRight;
                         v.Padding = new Padding(0, 0, 2, 0);
-                        v.UseCompatibleTextRendering = true;
+                        v.UseCompatibleTextRendering = false;
                         v.Text = "0";
                         g.Controls.Add(v);
 
@@ -1272,7 +1272,7 @@ namespace ProductCtrl
             v.BorderStyle = BorderStyle.Fixed3D;
             v.TextAlign = ContentAlignment.MiddleRight;
             v.Padding = new Padding(0, 0, 6, 0);
-            v.UseCompatibleTextRendering = true;
+            v.UseCompatibleTextRendering = false;
             g.Controls.Add(v);
 
             bitVals.Add(v);

@@ -74,7 +74,7 @@ namespace ProductCtrl
             title.TextAlign = ContentAlignment.MiddleCenter;
             title.Location = new Point(0, 4);
             title.Size = new Size(1188, 34);
-            title.UseCompatibleTextRendering = true;
+            title.UseCompatibleTextRendering = false;
             this.Controls.Add(title);
 
             // 原面板：左侧一列「信号量选择」按钮（AI/DI/AO/DO），右侧是内容区
@@ -251,7 +251,7 @@ namespace ProductCtrl
                 note.TextAlign = ContentAlignment.MiddleCenter;
                 note.Location = new Point(12, 196);
                 note.Size = new Size(334, 42);
-                note.UseCompatibleTextRendering = true;
+                note.UseCompatibleTextRendering = false;
                 pg.Controls.Add(note);
 
                 Control[] acts = { del, save, fit, add };
@@ -274,10 +274,11 @@ namespace ProductCtrl
             Button big = FindBtn(pg, kind + "值");
             // 原面板这里是一个 208×208 的大指示灯；本工程 DI 96 路、DO 32 路，
             // 直接复用会挤成一列看不清，改成同位置的单列状态表（灯 + 完整名称 + 0/1）
-            Rectangle r = new Rectangle(264, 96, 520, 350);
+            // 铺满内容区，不再留出两侧大片空白
+            Rectangle r = new Rectangle(14, 96, 1020, 392);
             if (big != null) big.Visible = false;
 
-            Label cap = Ui.Label(kind + " 信号状态", r.Left, r.Top - 22, r.Width, 20);
+            Label cap = Ui.Label(kind + " 信号状态", r.Left, r.Top - 26, r.Width, 24);
             cap.Font = Ui.F;
             pg.Controls.Add(cap);
 
@@ -290,59 +291,59 @@ namespace ProductCtrl
             pg.Controls.Add(host);
 
             // 表头（原 LabVIEW 数组控件：左边序号列，右边元素）
-            int idxW = 50;
+            int idxW = 56;
             Panel head = new Panel();
             head.Location = new Point(0, 0);
-            head.Size = new Size(r.Width - 20, 23);
+            head.Size = new Size(r.Width - 20, 27);
             head.BackColor = Color.FromArgb(226, 230, 236);
-            Label hi0 = Ui.Label("序号", 2, 3, idxW - 8, 16);
+            Label hi0 = Ui.Label("序号", 2, 2, idxW - 10, 24);
             hi0.Font = Ui.FS;
             hi0.TextAlign = ContentAlignment.MiddleRight;
             head.Controls.Add(hi0);
-            Label hi1 = Ui.Label("状态", idxW + 8, 3, 44, 16);
+            Label hi1 = Ui.Label("状态", idxW + 10, 2, 44, 24);
             hi1.Font = Ui.FS;
             head.Controls.Add(hi1);
-            Label hi2 = Ui.Label("信号名称", idxW + 56, 3, r.Width - idxW - 150, 16);
+            Label hi2 = Ui.Label("信号名称", idxW + 60, 2, r.Width - idxW - 160, 24);
             hi2.Font = Ui.FS;
             head.Controls.Add(hi2);
-            Label hi3 = Ui.Label("值", r.Width - 72, 3, 30, 16);
+            Label hi3 = Ui.Label("值", r.Width - 80, 2, 36, 24);
             hi3.Font = Ui.FS;
             hi3.TextAlign = ContentAlignment.MiddleRight;
             head.Controls.Add(hi3);
             host.Controls.Add(head);
 
             List<SignalDef> items = c.Items;
-            int rowH = 22;
+            int rowH = 27;
             for (int i = 0; i < items.Count; i++)
             {
                 SignalDef sd = items[i];
                 Panel row = new Panel();
-                row.Location = new Point(0, 23 + i * rowH);
+                row.Location = new Point(0, 27 + i * rowH);
                 row.Size = new Size(r.Width - 20, rowH);
                 row.BackColor = (i % 2 == 0) ? Color.White : Color.FromArgb(246, 248, 251);
                 host.Controls.Add(row);
 
                 // 序号列（数组索引）
-                Label idx = Ui.Label(i.ToString(), 2, 1, idxW - 8, rowH - 2);
+                Label idx = Ui.Label(i.ToString(), 2, 1, idxW - 10, rowH - 2);
                 idx.Font = Ui.FS;
                 idx.ForeColor = Color.FromArgb(120, 120, 120);
                 idx.TextAlign = ContentAlignment.MiddleRight;
                 row.Controls.Add(idx);
 
-                Button led = Ui.Led("", idxW + 10, 4, 14, 14);
+                Button led = Ui.Led("", idxW + 12, 6, 15, 15);
                 led.BackColor = Ui.FpLedOff;
                 led.Tag = null;
                 led.Cursor = Cursors.Hand;
                 led.Click += delegate { Toggle(sd, kind); };
                 row.Controls.Add(led);
 
-                Label l = Ui.Label(sd.Name, idxW + 32, 1, r.Width - idxW - 122, rowH - 2);
+                Label l = Ui.Label(sd.Name, idxW + 36, 1, r.Width - idxW - 136, rowH - 2);
                 l.Font = Ui.FS;
                 l.Cursor = Cursors.Hand;
                 l.Click += delegate { Toggle(sd, kind); };
                 row.Controls.Add(l);
 
-                Label st = Ui.Label("0", r.Width - 74, 1, 30, rowH - 2);
+                Label st = Ui.Label("0", r.Width - 82, 1, 36, rowH - 2);
                 st.Font = Ui.FS;
                 st.TextAlign = ContentAlignment.MiddleRight;
                 row.Controls.Add(st);
@@ -663,7 +664,7 @@ namespace ProductCtrl
             srcLabel.BackColor = Ui.FpBg;
             srcLabel.Location = new Point(10, 552);
             srcLabel.Size = new Size(800, 44);
-            srcLabel.UseCompatibleTextRendering = true;
+            srcLabel.UseCompatibleTextRendering = false;
             this.Controls.Add(srcLabel);
             srcLabel.Text = SourceText();
         }
@@ -865,10 +866,9 @@ namespace ProductCtrl
                 using (Brush bg = new SolidBrush(Ui.Face))
                 using (Brush br = new SolidBrush(Ui.Nav))
                 {
-                    Font f = Ui.FS;
-                    SizeF sz = e.Graphics.MeasureString(title, f);
-                    e.Graphics.FillRectangle(bg, x + 8, y - 9, sz.Width + 4, sz.Height);
-                    e.Graphics.DrawString(title, f, br, x + 10, y - 9);
+                    SizeF sz = e.Graphics.MeasureString(title, Ui.FS);
+                    e.Graphics.FillRectangle(bg, x + 8, y - 10, sz.Width + 6, sz.Height + 2);
+                    e.Graphics.DrawString(title, Ui.FS, br, x + 11, y - 10);
                 }
             };
         }
@@ -884,7 +884,7 @@ namespace ProductCtrl
             l.BorderStyle = BorderStyle.Fixed3D;
             l.TextAlign = ContentAlignment.MiddleLeft;
             l.Padding = new Padding(3, 0, 0, 0);
-            l.UseCompatibleTextRendering = true;
+            l.UseCompatibleTextRendering = false;
             host.Controls.Add(l);
             return l;
         }
