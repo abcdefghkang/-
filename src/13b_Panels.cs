@@ -1174,7 +1174,7 @@ namespace ProductCtrl
                         int i = c * rows + r;
                         if (i >= di.Count) continue;
                         SignalDef s = di[i];
-                        int x = 8 + c * 296, y = 2 + r * 30;
+                        int x = 8 + c * 292, y = 2 + r * 30;
 
                         string nm = s.Name == null ? "" : s.Name;
                         nm = Ellipsis(nm, 228, Ui.FS);
@@ -1190,14 +1190,14 @@ namespace ProductCtrl
                         name.UseCompatibleTextRendering = true;
                         g.Controls.Add(name);
 
-                        Button led = Ui.Led("", x + 236, y + 3, 16, 16);
+                        Button led = Ui.Led("", x + 234, y + 3, 16, 16);
                         led.Tag = s.Name;
                         led.BackColor = Ui.FpLedOff;
                         g.Controls.Add(led);
 
                         Label v = new Label();
-                        v.Location = new Point(x + 256, y + 2);
-                        v.Size = new Size(40, 18);
+                        v.Location = new Point(x + 252, y + 2);
+                        v.Size = new Size(32, 18);
                         v.BackColor = Color.White;
                         v.ForeColor = Ui.Text;
                         v.BorderStyle = BorderStyle.Fixed3D;
@@ -1264,8 +1264,8 @@ namespace ProductCtrl
             g.Controls.Add(led);
 
             Label v = new Label();
-            v.Location = new Point(x + 122, y);
-            v.Size = new Size(42, Ui.LabelH);
+            v.Location = new Point(x + 118, y);
+            v.Size = new Size(38, Ui.LabelH);
             v.Text = "0";
             v.Font = Ui.FV;
             v.BackColor = Color.White;
