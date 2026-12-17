@@ -315,13 +315,22 @@ namespace ProductCtrl
             }
             panel.Location = new Point(0, 0);
             Controls.Add(panel);
-            ClientSize = new Size(Math.Min(Math.Max(panel.Width + 20, 900), maxW),
-                                  Math.Min(Math.Max(panel.Height + 20, 480), maxH));
+            // 客户区正好包住面板：原来 +20 的边距让面板下方多出一条灰色留白，去掉后窗口贴合内容
+            ClientSize = new Size(Math.Min(Math.Max(panel.Width, 900), maxW),
+                                  Math.Min(Math.Max(panel.Height, 480), maxH));
             if (adaptive)
             {
                 AutoScroll = false;
                 panel.Dock = DockStyle.Fill;
                 WindowState = FormWindowState.Maximized;
+            }
+            else
+            {
+                // 内容固定面板（RIU/监控/校准）：控件是绝对坐标，手动最大化后客户区变高但内容不铺开，
+                // 底部会空出一条长留白。把窗口最大尺寸锁到内容尺寸，点最大化也不会超出内容。
+                int dx = Width - ClientSize.Width;
+                int dy = Height - ClientSize.Height;
+                MaximumSize = new Size(panel.Width + dx, panel.Height + dy);
             }
 
             // 面板自己的刷新节拍（外壳不持有这些面板的引用）
