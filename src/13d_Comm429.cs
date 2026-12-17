@@ -37,6 +37,9 @@ namespace ProductCtrl
         private readonly Dictionary<ArincSignal, long> lastVer = new Dictionary<ArincSignal, long>();
         private DateTime lastLogFlush = DateTime.MinValue;
         private bool logDirty;
+        // 用户在解析表里滚动/点击后暂停解析刷新，点选新标号时恢复
+        private bool bitHold;
+        private string bitBase = "选中标号的 32 位解析";
 
         public Comm429FaithfulPanel()
         {
@@ -180,9 +183,9 @@ namespace ProductCtrl
             tabsRxTx.TabPages.Add(pRx);
             tabsRxTx.TabPages.Add(pTx);
             this.Controls.Add(tabsRxTx);
-            list.SelectionChanged += delegate { ShowBits(SelectedSignal()); };
-            txList.SelectionChanged += delegate { ShowBits(SelectedSignal()); };
-            tabsRxTx.SelectedIndexChanged += delegate { ShowBits(SelectedSignal()); };
+            list.SelectionChanged += delegate { bitHold = false; ShowBits(SelectedSignal()); };
+            txList.SelectionChanged += delegate { bitHold = false; ShowBits(SelectedSignal()); };
+            tabsRxTx.SelectedIndexChanged += delegate { bitHold = false; ShowBits(SelectedSignal()); };
 
             // ---- 下方左：选中标号的 32 位解析（位号 / 位含义 / 该位当前值） ----
             bitTitle = Ui.Label("选中标号的 32 位解析", 391, 0, 480, Ui.LabelH);
@@ -221,6 +224,9 @@ namespace ProductCtrl
             bitGrid.Columns.Add("v", "值");
             int[] bw = { 90, 260, 100 };
             for (int i = 0; i < 3; i++) bitGrid.Columns[i].Width = bw[i];
+            // 点了/滚了解析表就先不刷新它（其他地方照常刷新），点选新标号再恢复
+            bitGrid.MouseDown += delegate { HoldBits(); };
+            bitGrid.MouseWheel += delegate { HoldBits(); };
             this.Controls.Add(bitGrid);
 
             // ---- 下方：通讯日志（接收/发送各一份，页签切换） ----
@@ -609,7 +615,10 @@ namespace ProductCtrl
                 return;
             }
             if (bitTitle != null)
-                bitTitle.Text = s.LabelOct + " " + s.Name + "  0x" + s.RawWord.ToString("X8");
+            {
+                bitBase = s.LabelOct + " " + s.Name + "  0x" + s.RawWord.ToString("X8");
+                bitTitle.Text = bitBase;
+            }
             // 相邻同类型位归档成一条，单列自上而下排列，多了上下滚
             List<BitSeg> segs = GroupBits(s);
             int firstRow = 0;
@@ -669,7 +678,7 @@ namespace ProductCtrl
                 string nm = uniform ? "备用" : BitName(s, b);
                 BitSeg last = gs.Count > 0 ? gs[gs.Count - 1] : null;
                 bool one = (BitVal(s, b) == "1");
-                if (last != null && last.Name == nm && nm == "备用")
+                if (last != null && last.Name == nm)
                 {
                     last.Last = b;
                     if (one) last.Val |= 1L << (b - last.First);
@@ -687,16 +696,27 @@ namespace ProductCtrl
             return gs;
         }
 
+        private void HoldBits()
+        {
+            bitHold = true;
+            if (bitTitle != null) bitTitle.Text = bitBase + "  （已暂停刷新，点选标号恢复）";
+        }
+
         private static string BitText(int b) { return b.ToString(); }
 
         private static string BitName(ArincSignal s, int b)
         {
             string t = s.Bits[b];
-            // 未定义 / 只写了 0-1 缺省值的位，统一叫「备用」，不再混用「—」
+            // 未定义 / 只写了 0-1 缺省值的位，统一叫「备用」
             if (string.IsNullOrEmpty(t)) return "备用";
+            bool digits = true;
             for (int i = 0; i < t.Length; i++)
-                if (t[i] < '0' || t[i] > '9') return t;
-            return "备用";
+                if (t[i] < '0' || t[i] > '9') { digits = false; break; }
+            if (digits) return "备用";
+            // 协议表里这些字只把表头词抄到了位说明里，不算名称
+            if (t == "标号" || t == "名称" || t == "信号名称" || t == "参数值" ||
+                t == "单位" || t == "位" || t == "值" || t == "字段") return "备用";
+            return t;
         }
 
         // ARINC429 位号 1 起算，bit1 为最低位
@@ -729,8 +749,15 @@ namespace ProductCtrl
             bool on = !App.SimulateMode || ProtocolRepo.Signals.Count > 0;
             ledState.BackColor = on ? Ui.FpLedOn : Ui.FpLedOff;
 
-            // 选中标号的位值跟着刷新（钢板原始字每次收到都会变）
-            ShowBits(SelectedSignal());
+            // 选中标号的位值跟着刷新（原始字每次收到都会变）；解析表被用户滚动/点击过就先不动它
+            if (bitHold && bitTitle != null)
+            {
+                bitTitle.Text = bitBase + "  （已暂停刷新，点选标号恢复）";
+            }
+            else if (!bitHold)
+            {
+                ShowBits(SelectedSignal());
+            }
             AppendLog();
         }
 
