@@ -350,9 +350,10 @@ namespace ProductCtrl
 
             if (band != null) band.Width = w;
             if (bandTitle != null) bandTitle.Width = w;
-            if (snCap != null) snCap.Left = w - 286;
-            if (snBox != null) snBox.Left = w - 250;
-            if (wsCap != null) wsCap.Left = w - 96;
+            if (snCap != null) snCap.Left = w - 292;
+            if (snBox != null) snBox.Left = w - 256;
+            // 「工作状态」4 字在 15px 下需宽约 76：原来 68 会把末字「态」裁掉
+            if (wsCap != null) { wsCap.Left = w - 108; wsCap.Width = 80; }
             if (ledState != null) ledState.Left = w - 26;
 
             if (page != null) page.Height = Math.Max(120, h - 73 - 14);

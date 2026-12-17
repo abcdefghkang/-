@@ -77,9 +77,13 @@ namespace ProductCtrl
             page.BackColor = Ui.Face;
             page.Padding = new Padding(2);
 
+            // 根布局必须设 100% 列宽：否则 TableLayoutPanel 按内容首选宽度（429 面板 1920）
+            // 把列撑到 1920，超出 TabPage 可用宽（1908）→ 右侧「工作状态」和指示灯被裁掉 12px。
             TableLayoutPanel root = new TableLayoutPanel();
             root.Dock = DockStyle.Fill;
+            root.ColumnCount = 1;
             root.RowCount = 2;
+            root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 88F));
             root.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             page.Controls.Add(root);
@@ -141,38 +145,45 @@ namespace ProductCtrl
             cfgBox.BackColor = Ui.Face;
             cfgBox.Padding = new Padding(8, 4, 8, 4);
 
+            // 参数区固定列宽（两列各 420，靠左紧凑），不再按百分比拉满整屏；
+            // 右侧状态/按钮紧跟其后，TCP/电源这种只有 2 项的页也不会显得空旷。
             TableLayoutPanel cfgRoot = new TableLayoutPanel();
             cfgRoot.Dock = DockStyle.Fill;
             cfgRoot.ColumnCount = 2;
             cfgRoot.RowCount = 1;
-            cfgRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 66F));
-            cfgRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34F));
+            cfgRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 860F));
+            cfgRoot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             cfgRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
             TableLayoutPanel fields = new TableLayoutPanel();
             fields.Dock = DockStyle.Fill;
             fields.ColumnCount = 2;
             fields.RowCount = 0;
-            fields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            fields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            fields.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 420F));
+            fields.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 420F));
             AddParamFields(fields, idx);
             cfgRoot.Controls.Add(fields, 0, 0);
 
             Panel rightPanel = new Panel();
             rightPanel.Dock = DockStyle.Fill;
+            // 按钮行在上，状态文字在下（原来两者都在 y=0，状态第一行被按钮盖住）
+            Panel btnBar = new Panel();
+            btnBar.Dock = DockStyle.Top;
+            btnBar.Height = 30;
+            Button apply = MakeButton("应用并重开通道", 0, 1);
+            apply.Click += delegate { ApplyParams(); };
+            Button reset = MakeButton("恢复默认", 152, 1);
+            reset.Click += delegate { ResetParams(); };
+            btnBar.Controls.Add(apply);
+            btnBar.Controls.Add(reset);
+            // 先加 Fill 状态、后加 Top 按钮条：Dock 按 z-order 逆序排，按钮条先占顶部 30px
             states[slot] = new Label();
-            states[slot].Dock = DockStyle.Top;
-            states[slot].Height = 84;
+            states[slot].Dock = DockStyle.Fill;
             states[slot].Font = Ui.FS;
             states[slot].ForeColor = Ui.Text;
             states[slot].UseCompatibleTextRendering = false;
             rightPanel.Controls.Add(states[slot]);
-            Button apply = MakeButton("应用并重开通道", 0, 0);
-            apply.Click += delegate { ApplyParams(); };
-            Button reset = MakeButton("恢复默认", 152, 0);
-            reset.Click += delegate { ResetParams(); };
-            rightPanel.Controls.Add(apply);
-            rightPanel.Controls.Add(reset);
+            rightPanel.Controls.Add(btnBar);
             cfgRoot.Controls.Add(rightPanel, 1, 0);
 
             cfgBox.Controls.Add(cfgRoot);
@@ -501,9 +512,8 @@ namespace ProductCtrl
         {
             if (states[slot] == null) return;
             string st = !s.Opened ? "未开" : (s.Simulated ? "模拟/降级" : "在线");
-            states[slot].Text = "状态 " + st + Environment.NewLine +
-                "收 " + s.Rx + "  发 " + s.Tx + Environment.NewLine +
-                "错 " + s.Err + "  丢 " + s.Lost +
+            // 压成两行：配置区矮（112px）时也能在两行内显示全
+            states[slot].Text = "状态 " + st + "  收 " + s.Rx + " 发 " + s.Tx + " 错 " + s.Err + " 丢 " + s.Lost +
                 (string.IsNullOrEmpty(s.LastError) ? "" : Environment.NewLine + "错误：" + s.LastError);
         }
 
