@@ -22,6 +22,7 @@ namespace ProductCtrl
         private System.Windows.Forms.Timer timer;
         private int tick;
         private DateTime lastClock = DateTime.MinValue;
+        private bool exitConfirmed = false;   // 菜单“退出”已确认，OnFormClosing 不再重复弹框
 
         public RiuMainWindow()
         {
@@ -69,7 +70,7 @@ namespace ProductCtrl
             mSys.DropDownItems.Add("设置APSC供电电压…", null, delegate { M_SetVoltage(); });
             mSys.DropDownItems.Add("切换运行模式（数据模拟 / 实时采集）", null, delegate { M_ToggleMode(); });
             mSys.DropDownItems.Add("重新初始化", null, delegate { M_Reinit(); });
-            mSys.DropDownItems.Add("退出", null, delegate { Close(); });
+            mSys.DropDownItems.Add("退出", null, delegate { exitConfirmed = true; Close(); });
             menu.Items.Add(mSys);
 
             ToolStripMenuItem mAbout = new ToolStripMenuItem("关于");
@@ -134,6 +135,16 @@ namespace ProductCtrl
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
+            // 点标题栏 X（UserClosing）先确认，避免误触导致程序瞬间消失、看起来像“闪退”。
+            // 菜单“退出”已设 exitConfirmed；系统关机等其它 CloseReason 不拦截。
+            if (e.CloseReason == CloseReason.UserClosing && !exitConfirmed)
+            {
+                DialogResult r = MessageBox.Show(this, "确定要退出产品测控软件吗？",
+                    "退出确认", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+                    MessageBoxDefaultButton.Button2);
+                if (r != DialogResult.Yes) { e.Cancel = true; return; }
+                exitConfirmed = true;
+            }
             if (timer != null) timer.Stop();
             CommHub.CloseAll();
             base.OnFormClosing(e);
