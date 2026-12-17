@@ -58,6 +58,8 @@ namespace ProductCtrl
             menu.Items.Add(mComm);
 
             ToolStripMenuItem mSys = new ToolStripMenuItem("系统");
+            mSys.DropDownItems.Add("切换用户（重新登录）", null, delegate { M_Relogin(); });
+            mSys.DropDownItems.Add(new ToolStripSeparator());
             mSys.DropDownItems.Add("协议版本选择", null, delegate { M_Version(); });
             mSys.DropDownItems.Add("用户管理", null, delegate { UserAdminForm f = new UserAdminForm(); f.ShowDialog(this); });
             mSys.DropDownItems.Add("用户管理设置", null, delegate { UserSettingForm f = new UserSettingForm(); f.ShowDialog(this); });
@@ -177,6 +179,8 @@ namespace ProductCtrl
                 CommHub.Riu4B.RxMsgId, CommHub.Riu4B.TxMsgId,
                 CommHub.Riu4B.RxLen, CommHub.Riu4B.TxLen);
             lblMode.Text = "模式: " + App.RunModeText;
+            lblUser.Text = "用户: " + (App.CurrentUser == null ? "未登录" : App.CurrentUser.Name);
+            lblRight.Text = "权限: " + (App.CurrentUser == null ? "-" : App.CurrentUser.Right);
         }
 
         // 其它界面一律独立窗口，不做选项卡
@@ -233,6 +237,16 @@ namespace ProductCtrl
                 MessageBox.Show(this, "已切换协议版本：" + CommHub.ProtocolVersion + "（报文 "
                     + CommHub.Riu4B.RxMsgId + "R/" + CommHub.Riu4B.TxMsgId + "T）", "协议版本");
             }
+        }
+
+        // 切换用户：登录窗默认在启动后自动关闭，只有这里主动打开才会再出现
+        private void M_Relogin()
+        {
+            LoginForm f = new LoginForm();
+            if (f.ShowDialog(this) != DialogResult.OK) return;
+            RefreshStatus();
+            MessageBox.Show(this, "已切换为「" + App.CurrentUser.Name + "」（" + App.CurrentUser.Right + "）。",
+                "切换用户", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void M_SetVoltage()

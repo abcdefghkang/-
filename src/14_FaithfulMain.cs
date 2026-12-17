@@ -47,6 +47,8 @@ namespace ProductCtrl
             mView.DropDownItems.Add("429通信", null, delegate { ShowPanel("comm"); });
             menu.Items.Add(mView);
             ToolStripMenuItem mSys = new ToolStripMenuItem("系统");
+            mSys.DropDownItems.Add("切换用户（重新登录）", null, delegate { M_Relogin(); });
+            mSys.DropDownItems.Add(new ToolStripSeparator());
             mSys.DropDownItems.Add("用户管理", null, delegate { UserAdminForm f = new UserAdminForm(); f.ShowDialog(this); });
             mSys.DropDownItems.Add("用户管理设置", null, delegate { UserSettingForm f = new UserSettingForm(); f.ShowDialog(this); });
             mSys.DropDownItems.Add("板卡自检", null, delegate { BoardSelfTestForm f = new BoardSelfTestForm(); f.ShowDialog(this); });
@@ -159,6 +161,17 @@ namespace ProductCtrl
                 Ui.Scale(p, fs);
                 p.Size = new Size((int)(p.Width * fs), (int)(p.Height * fs));
             }
+        }
+
+        // 切换用户：登录窗默认在启动后自动关闭，只有这里主动打开才会再出现
+        private void M_Relogin()
+        {
+            LoginForm f = new LoginForm();
+            if (f.ShowDialog(this) != DialogResult.OK) return;
+            lblUser.Text = "用户: " + (App.CurrentUser == null ? "未登录" : App.CurrentUser.Name);
+            lblRight.Text = "权限: " + (App.CurrentUser == null ? "-" : App.CurrentUser.Right);
+            MessageBox.Show(this, "已切换为「" + App.CurrentUser.Name + "」（" + App.CurrentUser.Right + "）。",
+                "切换用户", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void M_Version()
