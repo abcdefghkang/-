@@ -685,7 +685,8 @@ namespace ProductCtrl
             AsButton(load, "加载系数");
             if (load != null)
             {
-                load.Location = new Point(664, 546);
+                // 底栏按钮下移到 552：原 546 压住内容区底边(550)，与说明文字挤在一起
+                load.Location = new Point(664, 552);
                 load.Click += delegate { ReloadCoef(); };
             }
 
@@ -697,7 +698,7 @@ namespace ProductCtrl
             AsButton(quit, "退 出");
             if (quit != null)
             {
-                quit.Location = new Point(800, 546);
+                quit.Location = new Point(800, 552);
                 quit.Click += delegate { App.Log("校准界面：退出"); };
             }
 
@@ -706,7 +707,7 @@ namespace ProductCtrl
             srcLabel.Font = Ui.F;
             srcLabel.ForeColor = Color.FromArgb(90, 90, 90);
             srcLabel.BackColor = Ui.FpBg;
-            srcLabel.Location = new Point(10, 548);
+            srcLabel.Location = new Point(10, 552);
             srcLabel.Size = new Size(640, 48);
             srcLabel.UseCompatibleTextRendering = false;
             this.Controls.Add(srcLabel);
