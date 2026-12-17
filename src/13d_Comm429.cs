@@ -34,25 +34,8 @@ namespace ProductCtrl
 
         private void Build()
         {
-            // ---- 顶部白色条：退出 ----
-            Button exit = new Button();
-            exit.Text = "退出";
-            exit.Font = Ui.F;
-            exit.Location = new Point(960, 4);
-            exit.Size = new Size(76, 26);
-            exit.FlatStyle = FlatStyle.Flat;
-            exit.FlatAppearance.BorderColor = Ui.Sh;
-            exit.BackColor = Color.FromArgb(233, 233, 233);
-            exit.ForeColor = Ui.Text;
-            exit.UseVisualStyleBackColor = false;
-            exit.Click += delegate
-            {
-                FaithfulMainForm f = this.FindForm() as FaithfulMainForm;
-                if (f != null) f.ShowPanel("riu");
-            };
-            this.Controls.Add(exit);
-
             // ---- 标题带（经典灰渐变 + 深蓝字） ----
+            // 右上不再放「退出」按钮：本界面是独立窗口，直接点窗口的叉即可关闭
             Panel band = new Panel();
             band.Location = new Point(0, 46);
             band.Size = new Size(1092, 41);
@@ -93,9 +76,12 @@ namespace ProductCtrl
             sn.UseCompatibleTextRendering = true;
             this.Controls.Add(sn);
 
-            this.Controls.Add(Ui.Label("工作状态", 972, 96, 88, Ui.LabelH));
+            // SN 白框右边缘到 987，标签从 996 起、宽 68，灯再右移到 1066，避免文字压字或被灯盖住
+            Label wsCap = Ui.Label("工作状态", 996, 96, 68, Ui.LabelH);
+            wsCap.Font = Ui.FS;
+            this.Controls.Add(wsCap);
             ledState = new LedButton();
-            ledState.Location = new Point(1062, 100);
+            ledState.Location = new Point(1066, 100);
             ledState.Size = new Size(18, 18);
             ledState.Text = "";
             ledState.BackColor = Ui.FpLedOff;
@@ -104,7 +90,8 @@ namespace ProductCtrl
 
             // ---- 左：发送参数选项卡（参考图 27,95 起，页面 27,119 276x994） ----
             Panel tabHead = new Panel();
-            tabHead.Location = new Point(27, 95);
+            // 页签抬到 88（底边 118），否则会压住页面里第一个分组标题「飞机发送给APU的数据」
+            tabHead.Location = new Point(27, 88);
             tabHead.Size = new Size(104, Ui.TabH);
             tabHead.BackColor = Ui.Head;
             tabHead.BorderStyle = BorderStyle.None;
@@ -138,7 +125,7 @@ namespace ProductCtrl
             BuildSendGroups(page);
 
             // ---- 右：接收列表框（参考图 303,122 765x991） ----
-            this.Controls.Add(Ui.Label("接收", 303, 100, 60, 18));
+            this.Controls.Add(Ui.Label("接收", 303, 96, 60, Ui.LabelH));
             list = new DataGridView();
             list.Location = new Point(303, 122);
             list.Size = new Size(765, 840);
