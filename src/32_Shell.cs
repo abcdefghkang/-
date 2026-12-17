@@ -278,6 +278,8 @@ namespace ProductCtrl
         private void M_ToggleMode()
         {
             App.SimulateMode = !App.SimulateMode;
+            if (!App.SimulateMode)
+                VarBus.ClearAcquired();   // 切到实时：清掉模拟模式填充的假数据，未采到的显示 0
             lblMode.Text = "模式: " + App.RunModeText;
             App.Log("切换运行模式：" + App.RunModeText);
             ReopenComm();

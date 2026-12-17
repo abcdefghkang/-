@@ -198,6 +198,8 @@ namespace ProductCtrl
         private void M_ToggleMode()
         {
             App.SimulateMode = !App.SimulateMode;
+            if (!App.SimulateMode)
+                VarBus.ClearAcquired();   // 切到实时：清掉模拟模式填充的假数据，未采到的显示 0
             lblMode.Text = "模式: " + App.RunModeText;
             this.Text = "APS起动系统产品测控软件  [" + ProtocolVersion + "]  [" + App.RunModeText + "]";
             // 切模式要换共享变量通道：实时->PSP，模拟->进程内

@@ -385,6 +385,11 @@ namespace ProductCtrl
                 }
                 else if (raw is int)
                     l.Text = ((int)raw).ToString() + Suffix(l, k);
+                else if (raw == null && !App.SimulateMode && l.BorderStyle == BorderStyle.Fixed3D)
+                {
+                    // 实时采集模式且该数值框从未收到真实数据 → 显示 0.00，而不是留空或沿用假数据
+                    l.Text = "0.00" + Suffix(l, k);
+                }
                 else
                 {
                     string s;

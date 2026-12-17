@@ -224,6 +224,38 @@ namespace ProductCtrl
         {
             lock (LockObj) { Slots.Clear(); }
         }
+
+        // 清除采集类数据（切到实时采集时调用，避免残留上一次模拟模式填充的假数据）。
+        // 只清来源于 RIU 报文/429 总线/PXI/电源/光盾/仿真引擎的槽，保留用户/权限/模式/人工设定值。
+        public static void ClearAcquired()
+        {
+            lock (LockObj)
+            {
+                System.Collections.Generic.List<string> toDel = new System.Collections.Generic.List<string>();
+                foreach (System.Collections.Generic.KeyValuePair<string, VarSlot> kv in Slots)
+                {
+                    string src = kv.Value.Source == null ? "" : kv.Value.Source;
+                    string n = kv.Key;
+                    if (src.StartsWith("RIU") || src.StartsWith("429:") || src == "TDK电源" ||
+                        src == "PXI" || src == "仿真引擎" || src == "SimEngine" ||
+                        n.StartsWith("PXI.") || n.StartsWith("429_") || n.StartsWith("光盾.寄存器") ||
+                        n == "状态文本" || n == "故障文本" || n == "系统故障码缓存")
+                        toDel.Add(n);
+                }
+                for (int i = 0; i < toDel.Count; i++)
+                {
+                    VarSlot s;
+                    if (!Slots.TryGetValue(toDel[i], out s)) continue;
+                    // 按原类型置 0：数值框显示 0.00、布尔灯灭、文本框清空
+                    if (s.Kind == "Boolean") s.Value = false;
+                    else if (s.Kind == "Double") s.Value = 0.0;
+                    else if (s.Kind == "Int32" || s.Kind == "UInt16" || s.Kind == "Byte") s.Value = 0;
+                    else s.Value = "";
+                    s.Version++;
+                }
+                _totalVersion++;
+            }
+        }
     }
 
     // 全局配置：启动时一次读全，之后所有模块从此处取，不再回查文件/数据库
@@ -241,6 +273,8 @@ namespace ProductCtrl
         // 默认实时采集：登录时可选「数据模拟」覆盖；无硬件时各通道会明确降级并在通讯界面报错
         public static bool SimulateMode = false;
         public static string RunModeText { get { return SimulateMode ? "数据模拟" : "实时采集"; } }
+        // 是否允许产生模拟数据：仅数据模拟模式允许。实时模式下链路连不上时值保持 0，不用假数据冒充实时采集。
+        public static bool AllowSimData { get { return SimulateMode; } }
         public static string UserTableSource = "";
 
         public static Dictionary<string, string> Ini = new Dictionary<string, string>();

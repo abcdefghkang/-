@@ -171,6 +171,9 @@ namespace ProductCtrl
 
             if (link.Simulated)
             {
+                // 实时采集模式下通道连不上时不写假数据（值保持 0/上次真实值），
+                // 只有用户主动选「数据模拟」才走模拟帧，避免假数据冒充实时采集。
+                if (!App.AllowSimData) return;
                 // 模拟：走与真帧完全相同的组帧/校验/解析链路
                 if (!Consume(RiuProtocol.SimFrame(RxMsgId, tick, RxLen))) st.Err++;
                 return;
@@ -347,9 +350,13 @@ namespace ProductCtrl
 
             if (card.Simulated)
             {
-                ProtocolRepo.Simulate(tick);
-                st.Rx++;
-                st.LastRxTime = DateTime.Now;
+                // 实时模式无卡时不写模拟 429 数据，只有数据模拟模式才填充
+                if (App.AllowSimData)
+                {
+                    ProtocolRepo.Simulate(tick);
+                    st.Rx++;
+                    st.LastRxTime = DateTime.Now;
+                }
                 if (ticks % TxPeriodTicks == 0) st.Tx += TxOnce();
                 return;
             }
@@ -435,7 +442,8 @@ namespace ProductCtrl
                 nextRetry = DateTime.Now.AddSeconds(RetrySeconds);
                 Sync();
             }
-            int n = PxiLink.Poll(tick);
+            // 实时模式下下位机连不上：不调用会写 172 路假数据的 SimulateSample，值保持 0
+            int n = (PxiLink.Simulated && !App.AllowSimData) ? 0 : PxiLink.Poll(tick);
             if (PxiLink.Simulated && n > 0)
             {
                 st.Rx++;
@@ -506,6 +514,13 @@ namespace ProductCtrl
                 st.Tx += 3;
             }
             p.Poll();
+            // 实时模式下电源没连上：把回读电压/电流显示为 0（不使用模拟的设定值回读），
+            // 只有数据模拟模式才沿用 p.Poll 生成的模拟回读值
+            if (!App.AllowSimData && p.Link.Simulated)
+            {
+                VarBus.Set("APSC供电电压(V)", 0.0, "V", "TDK电源");
+                VarBus.Set("APSC供电电流(A)", 0.0, "A", "TDK电源");
+            }
             st.Rx++;
             st.LastRxTime = DateTime.Now;
             st.Simulated = p.Link.Simulated;
