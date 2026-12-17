@@ -7,9 +7,9 @@ using System.Windows.Forms;
 namespace ProductCtrl
 {
     // ============================================================
-    // 产品参数曲线（按 _工程解析报告\assets\curve\panel.png 重建）
-    //   原理图界面：产品测控系统原理框图
-    //   图表界面：  10 路参数曲线 + 曲线图例 + 总线状态字日志 + 选中曲线最大值信息
+    // 产品参数曲线（按原 LabVIEW「产品参数曲线.vi」前面板重建）
+    //   XY 图 + 曲线图例（2 列 × 5 行卡片）+ 总线状态字日志 + 底部选中曲线最大值信息
+    //   原 VI 的「原理图界面」选项卡标签在参考面板上不可见，这里不画页签，只保留图表页
     // ============================================================
     public class CurveFaithfulPanel : Panel
     {
@@ -27,204 +27,149 @@ namespace ProductCtrl
         // 各参数满量程：纵轴为百分比(0~110)，曲线按满量程折算后绘制
         private static readonly double[] FullScale = { 110, 110, 500, 500, 400, 120, 400, 300, 100, 100 };
 
-        private static readonly Color PageBg = Ui.Face;
-        private static readonly Color ItemBg = Ui.Face;
-        private static readonly Color ItemText = Ui.Text;
+        // 图例卡片内名称列宽只有 124px，「EPU管路压力(kPa)」用 16px 会被裁，单独降到 14px
+        private static readonly Font LegendFont =
+            new Font("Microsoft YaHei", 14f, FontStyle.Regular, GraphicsUnit.Pixel);
 
-        public static int StartTab = 1;
+        private static readonly Color PageBg = Ui.Face;
+        private static readonly Color ItemBg = Color.FromArgb(236, 236, 236);
+        private static readonly Color ItemText = Ui.Text;
 
         private long lastVersion = 0;
         private ChartCanvas canvas;
         private Panel headBar;
-        private Panel pageHost;
-        // 右列控件的设计 X，窗口尺寸变化时按 (Width-BaseW) 整体平移
-        private readonly Dictionary<Control, int> rightCol = new Dictionary<Control, int>();
+        private Button btnBack, ledTest;
+        private Label lblLegendTitle, lblLogTitle;
+        private Label lblTestCap, lblTestState, lblCurveCap, lblMaxCap, lblTimeCap;
+        private Label lblCurveVal, lblMaxVal, lblTimeVal;
+        private TextBox logBox;
         private readonly Label[] legendVals = new Label[10];
         private readonly Panel[] legendOuter = new Panel[10];
         private readonly Panel[] legendInner = new Panel[10];
         private int selected = 0;
-        private Label detName, detFS, detCur, detMax, detTime;
-        private Button ledTest;
-        private Label lblTestState;
+        private readonly List<string> logLines = new List<string>();
+        private readonly Dictionary<string, string> lastWords = new Dictionary<string, string>();
+        private DateTime lastLogTime = DateTime.MinValue;
 
         public CurveFaithfulPanel()
         {
             this.BackColor = PageBg;
-            // 基准尺寸：1920×1080 屏扣掉任务栏与菜单/状态栏后的内容区（1920×938），运行期 1:1 不缩放
-            this.Size = new Size(BaseW, 938);
-            Fp.ClearRegistries();
+            // 1920×1080 屏扣掉任务栏后的工作客户区（1920×1009），运行期 1:1 不缩放
+            this.Size = new Size(1920, 1009);
             Build();
+            Arrange();
         }
-
-        // 设计基准宽度；右列（图例/选中曲线/读图说明）与页签按此基准摆放，窗口尺寸变化时贴右平移
-        private const int BaseW = 1920;
 
         private void Build()
         {
-            // 顶部标题条（经典灰渐变 + 深蓝字）
-            headBar = Ui.HeadBar(this, "产品控制器总线重要参数", "10 路参数", 0, 0, BaseW);
+            headBar = Ui.HeadBar(this, "产品控制器总线重要参数", "10 路参数", 0, 0, Width);
 
-            // 工具栏：只保留有实际动作的「返回」，以及试验状态指示灯
-            Button back = new Button();
-            back.Text = "← 返回总线主界面";
-            back.Font = Ui.FS;
-            back.Location = new Point(8, 30);
-            back.Size = new Size(152, 24);
-            back.FlatStyle = FlatStyle.Flat;
-            back.FlatAppearance.BorderColor = Ui.Sh;
-            back.BackColor = Color.FromArgb(233, 233, 233);
-            back.ForeColor = Ui.Text;
-            back.TabStop = false;
-            back.UseVisualStyleBackColor = false;
-            back.Click += delegate
+            // 工具栏：原面板左上是一排小图标，这里只保留有实际动作的「返回」
+            btnBack = new Button();
+            btnBack.Text = "← 返回总线主界面";
+            btnBack.Font = Ui.FS;
+            btnBack.Size = new Size(152, 24);
+            btnBack.FlatStyle = FlatStyle.Flat;
+            btnBack.FlatAppearance.BorderColor = Ui.Sh;
+            btnBack.BackColor = Color.FromArgb(233, 233, 233);
+            btnBack.ForeColor = Ui.Text;
+            btnBack.TabStop = false;
+            btnBack.UseVisualStyleBackColor = false;
+            btnBack.Click += delegate
             {
                 FaithfulMainForm f = this.FindForm() as FaithfulMainForm;
-                if (f != null) f.ShowPanel("riu");
+                if (f != null) { f.ShowPanel("riu"); return; }
+                Form w = this.FindForm();
+                if (w != null) w.Close();
             };
-            this.Controls.Add(back);
+            this.Controls.Add(btnBack);
 
-            ledTest = new LedButton();
-            ledTest.Location = new Point(186, 33);
-            ledTest.Size = new Size(18, 18);
+            // XY 图
+            canvas = new ChartCanvas();
+            canvas.Owner = this;
+            this.Controls.Add(canvas);
+
+            // 曲线图例（2 列 × 5 行卡片）
+            lblLegendTitle = Ui.Label("曲线图例", 0, 0, 200, Ui.LabelH);
+            this.Controls.Add(lblLegendTitle);
+            for (int i = 0; i < 10; i++) this.Controls.Add(MakeLegendItem(i));
+
+            // 总线状态字日志
+            lblLogTitle = Ui.Label("总线状态字日志", 0, 0, 343, Ui.LabelH);
+            this.Controls.Add(lblLogTitle);
+            logBox = new TextBox();
+            logBox.Multiline = true;
+            logBox.ScrollBars = ScrollBars.Vertical;
+            logBox.ReadOnly = true;
+            logBox.BackColor = Color.White;
+            logBox.ForeColor = Ui.Text;
+            logBox.Font = Ui.FS;
+            this.Controls.Add(logBox);
+
+            // 底部：试验状态 + 选中曲线最大值信息
+            ledTest = new Button();
             ledTest.Text = "";
+            ledTest.FlatStyle = FlatStyle.Flat;
+            ledTest.FlatAppearance.BorderSize = 0;
             ledTest.BackColor = Ui.FpLedOff;
             ledTest.TabStop = false;
+            ledTest.Enabled = false;   // 只作指示灯
             this.Controls.Add(ledTest);
-            this.Controls.Add(Ui.Label("试验状态", 210, 28, 74, 26));
-            lblTestState = Ui.Label("停止", 286, 28, 60, 26);
+
+            lblTestCap = Ui.Label("试验状态", 0, 0, 90, Ui.LabelH);
+            this.Controls.Add(lblTestCap);
+            lblTestState = Ui.Label("停止", 0, 0, 60, Ui.LabelH);
             lblTestState.ForeColor = Ui.Sub;
             this.Controls.Add(lblTestState);
 
-            // 页面内容区（页签在右上，内容从 y=58 开始）
-            pageHost = new Panel();
-            pageHost.Location = new Point(0, 58);
-            pageHost.Size = new Size(BaseW, Height - 58);
-            pageHost.BackColor = PageBg;
-            this.Controls.Add(pageHost);
+            lblCurveCap = Ui.Label("图中曲线", 0, 0, 70, Ui.LabelH);
+            this.Controls.Add(lblCurveCap);
+            lblCurveVal = ValueBox();
 
-            // 原理图界面（原另一个选项卡页）
-            schematicPage = new Panel();
-            schematicPage.Dock = DockStyle.Fill;
-            schematicPage.BackColor = PageBg;
-            schematicPage.Controls.Add(new SchematicCanvas());
-            pageHost.Controls.Add(schematicPage);
+            lblMaxCap = Ui.Label("最大值", 0, 0, 55, Ui.LabelH);
+            this.Controls.Add(lblMaxCap);
+            lblMaxVal = ValueBox();
 
-            Panel p1 = new Panel();
-            p1.Dock = DockStyle.Fill;
-            p1.BackColor = PageBg;
-            pageHost.Controls.Add(p1);
+            lblTimeCap = Ui.Label("在时刻", 0, 0, 55, Ui.LabelH);
+            this.Controls.Add(lblTimeCap);
+            lblTimeVal = ValueBox();
 
-            // 两个页签（经典灰页签）
-            tab0 = PageTab(Spec.CurveTabs[0], 1600);
-            tab1 = PageTab(Spec.CurveTabs[1], 1704);
-
-            canvas = new ChartCanvas();
-            canvas.Owner = this;
-            canvas.Location = new Point(12, 8);
-            canvas.Size = new Size(BaseW - 421, Height - 74);
-            p1.Controls.Add(canvas);
-
-            BuildLegend(p1);
-            BuildDetail(p1);
             SelectSeries(0);
-
-            ShowPage(StartTab == 0 ? 0 : 1);
-            Arrange();
         }
 
-        // 按当前尺寸重排：标题条/内容区/图谱随宽度、高度伸缩，右列与页签贴右边
-        protected override void OnResize(EventArgs e)
+        // 底部三个读数框（凹陷白底，与原面板一致）
+        private Label ValueBox()
         {
-            base.OnResize(e);
-            Arrange();
+            Label l = new Label();
+            l.BackColor = Color.White;
+            l.ForeColor = Ui.Text;
+            l.BorderStyle = BorderStyle.Fixed3D;
+            l.TextAlign = ContentAlignment.MiddleLeft;
+            l.Padding = new Padding(6, 0, 0, 0);
+            l.Font = Ui.F;
+            l.UseCompatibleTextRendering = true;
+            this.Controls.Add(l);
+            return l;
         }
 
-        private void Arrange()
-        {
-            if (pageHost == null || canvas == null) return;
-            int w = Width, h = Height;
-            if (headBar != null) headBar.Width = w;
-            pageHost.SetBounds(0, 58, w, Math.Max(120, h - 58));
-            canvas.SetBounds(12, 8, Math.Max(320, w - 421), Math.Max(200, pageHost.Height - 16));
-
-            int dx = w - BaseW;
-            foreach (KeyValuePair<Control, int> kv in rightCol)
-                kv.Key.Left = kv.Value + dx;
-
-            if (tab1 != null)
-            {
-                tab1.Left = w - 216;
-                tab0.Left = tab1.Left - 104;
-            }
-            Invalidate(true);
-        }
-
-        private Panel schematicPage;
-        private Button tab0, tab1;
-
-        private Button PageTab(string text, int x)
-        {
-            Button b = new Button();
-            b.Text = text;
-            b.Font = Ui.FS;
-            b.Location = new Point(x, 28);
-            b.Size = new Size(100, 26);   // 22 高会压掉 15px 字的上/下半，文字被裁
-            b.FlatStyle = FlatStyle.Flat;
-            b.FlatAppearance.BorderColor = Ui.Sh;
-            b.BackColor = Ui.Head;
-            b.ForeColor = Ui.Sub;
-            b.UseCompatibleTextRendering = true;
-            b.UseVisualStyleBackColor = false;
-            b.TabStop = false;
-            b.Click += delegate
-            {
-                ShowPage(b == tab0 ? 0 : 1);
-            };
-            this.Controls.Add(b);
-            return b;
-        }
-
-        private void ShowPage(int idx)
-        {
-            if (schematicPage == null) return;
-            schematicPage.Visible = (idx == 0);
-            foreach (Control c in schematicPage.Parent.Controls)
-                if (c != schematicPage) c.Visible = (idx != 0);
-            tab0.BackColor = idx == 0 ? Ui.Face : Ui.Head;
-            tab0.ForeColor = idx == 0 ? Ui.Nav : Ui.Sub;
-            tab1.BackColor = idx == 1 ? Ui.Face : Ui.Head;
-            tab1.ForeColor = idx == 1 ? Ui.Nav : Ui.Sub;
-        }
-
-        // ---------------- 曲线图例（10 行：勾选框 + 色块 + 名称 + 当前值） ----------------
-        private void BuildLegend(Control host)
-        {
-            Panel head = Ui.HeadBar(host, "曲线图例", "10 路", 1527, 8, 391);
-            head.Controls[1].Visible = false;
-            rightCol[head] = 1527;
-            for (int i = 0; i < 10; i++)
-                host.Controls.Add(MakeLegendItem(i, 1527, 42 + i * 44));
-        }
-
-        private Panel MakeLegendItem(int i, int x, int y)
+        // 图例卡片：复选框 + 名称 + 色块 + 当前值（原面板 154×64，内部 146×56）
+        private Panel MakeLegendItem(int i)
         {
             Panel outer = new Panel();
-            outer.Location = new Point(x, y);
-            outer.Size = new Size(391, 42);
-            outer.BackColor = Ui.Sh;   // 露出的 2px 为分组框边框
+            outer.Size = new Size(154, 64);
+            outer.BackColor = Ui.Sh;   // 露出的 4px 作分组框边框
             outer.Tag = i;
-            rightCol[outer] = x;
 
             Panel inner = new Panel();
-            inner.Location = new Point(2, 2);
-            inner.Size = new Size(387, 38);
+            inner.Location = new Point(4, 4);
+            inner.Size = new Size(146, 56);
             inner.BackColor = ItemBg;
             inner.Tag = i;
             inner.Click += delegate { SelectSeries(i); };
             outer.Controls.Add(inner);
 
             CheckBox ck = new CheckBox();
-            ck.Location = new Point(10, 11);
+            ck.Location = new Point(2, 1);
             ck.Size = new Size(16, 16);
             ck.Tag = i;
             ck.Checked = true;
@@ -238,32 +183,32 @@ namespace ProductCtrl
             };
             inner.Controls.Add(ck);
 
-            Panel sw = new Panel();
-            sw.Location = new Point(36, 10);
-            sw.Size = new Size(18, 18);
-            sw.BackColor = SeriesColors[i];
-            sw.BorderStyle = BorderStyle.FixedSingle;
-            sw.Tag = i;
-            sw.Click += delegate { SelectSeries(i); };
-            inner.Controls.Add(sw);
-
             Label name = new Label();
             name.Text = SeriesNames[i];
-            name.Font = Ui.F;
+            name.Font = LegendFont;
             name.ForeColor = ItemText;
             name.BackColor = Color.Transparent;
-            name.Location = new Point(62, 7);
-            name.Size = new Size(166, 24);
+            name.Location = new Point(20, 0);
+            name.Size = new Size(124, 18);
             name.TextAlign = ContentAlignment.MiddleLeft;
             name.UseCompatibleTextRendering = true;
             name.Tag = i;
             name.Click += delegate { SelectSeries(i); };
             inner.Controls.Add(name);
 
+            Panel sw = new Panel();
+            sw.Location = new Point(2, 26);
+            sw.Size = new Size(21, 22);
+            sw.BackColor = SeriesColors[i];
+            sw.BorderStyle = BorderStyle.FixedSingle;
+            sw.Tag = i;
+            sw.Click += delegate { SelectSeries(i); };
+            inner.Controls.Add(sw);
+
             Label v = new Label();
             v.Text = "0.0";
-            v.Location = new Point(232, 7);
-            v.Size = new Size(148, 24);
+            v.Location = new Point(26, 26);
+            v.Size = new Size(116, 24);
             v.BackColor = Color.White;
             v.ForeColor = Ui.Text;
             v.BorderStyle = BorderStyle.Fixed3D;
@@ -274,63 +219,60 @@ namespace ProductCtrl
             v.Tag = i;
             v.Click += delegate { SelectSeries(i); };
             inner.Controls.Add(v);
+
             legendVals[i] = v;
             legendOuter[i] = outer;
             legendInner[i] = inner;
             return outer;
         }
 
-        // ---------------- 选中曲线详情 + 读图说明 ----------------
-        private void BuildDetail(Control host)
+        // 按当前尺寸重排：图谱随宽高伸缩，图例/日志贴右，底部信息栏贴底
+        protected override void OnResize(EventArgs e)
         {
-            Panel head = Ui.HeadBar(host, "选中曲线", "", 1527, 494, 391);
-            head.Controls[1].Visible = false;
-            rightCol[head] = 1527;
-            detName = DetailRow(host, 0, "曲线");
-            detFS = DetailRow(host, 1, "满量程");
-            detCur = DetailRow(host, 2, "当前值");
-            detMax = DetailRow(host, 3, "最大值");
-            detTime = DetailRow(host, 4, "在时刻");
-
-            Panel tipHead = Ui.HeadBar(host, "读图说明", "", 1527, 706, 391);
-            tipHead.Controls[1].Visible = false;
-            rightCol[tipHead] = 1527;
-            Label tip = Ui.Label(
-                "纵轴：各参数按自身满量程折算的百分比\r\n" +
-                "横轴：45 分钟滚动，一格 3 分钟\r\n" +
-                "点图例名称或图上曲线可切换选中曲线",
-                1537, 740, 372, 92);
-            tip.Font = Ui.FS;
-            tip.ForeColor = Ui.Sub;
-            tip.TextAlign = ContentAlignment.TopLeft;
-            rightCol[tip] = 1537;
-            host.Controls.Add(tip);
+            base.OnResize(e);
+            Arrange();
         }
 
-        private Label DetailRow(Control host, int row, string text)
+        private void Arrange()
         {
-            int y = 526 + row * 36;
-            Label cap = Ui.Label(text, 1537, y, 74, 24);
-            rightCol[cap] = 1537;
-            host.Controls.Add(cap);
-            return ValueBox(host, 1618, y - 1, 290, 26);
-        }
+            if (canvas == null) return;
+            int w = Width, h = Height;
 
-        private Label ValueBox(Control host, int x, int y, int w, int h)
-        {
-            Label l = new Label();
-            l.Location = new Point(x, y);
-            l.Size = new Size(w, h);
-            l.BackColor = Color.White;
-            l.ForeColor = Ui.Text;
-            l.BorderStyle = BorderStyle.Fixed3D;
-            l.TextAlign = ContentAlignment.MiddleLeft;
-            l.Padding = new Padding(4, 0, 0, 0);
-            l.Font = Ui.F;
-            l.UseCompatibleTextRendering = true;
-            rightCol[l] = x;
-            host.Controls.Add(l);
-            return l;
+            if (headBar != null) headBar.Width = w;
+            if (btnBack != null) btnBack.Location = new Point(8, 31);
+
+            int rx = Math.Max(700, w - 360);          // 右列左边界（列宽 343 + 右边距 17）
+            int bottomY = h - 74;                     // 底部信息栏顶
+            canvas.SetBounds(13, 62,
+                Math.Max(320, rx - 25),
+                Math.Max(200, bottomY - 62 - 10));
+
+            if (lblLegendTitle != null) lblLegendTitle.SetBounds(rx, 58, 200, Ui.LabelH);
+            for (int i = 0; i < 10; i++)
+            {
+                if (legendOuter[i] == null) continue;
+                legendOuter[i].SetBounds(rx + 12 + (i % 2) * 164, 84 + (i / 2) * 70, 154, 64);
+            }
+
+            if (lblLogTitle != null) lblLogTitle.SetBounds(rx, 468, 343, Ui.LabelH);
+            if (logBox != null) logBox.SetBounds(rx, 494, 343, Math.Max(90, bottomY - 8 - 494));
+
+            if (ledTest != null)
+            {
+                ledTest.SetBounds(30, bottomY + 17, 16, 16);
+                lblTestCap.SetBounds(52, bottomY + 14, 72, Ui.LabelH);
+                lblTestState.SetBounds(128, bottomY + 14, 60, Ui.LabelH);
+            }
+            if (lblCurveCap != null)
+            {
+                lblCurveCap.SetBounds(196, bottomY + 14, 84, Ui.LabelH);
+                lblCurveVal.SetBounds(284, bottomY + 2, 240, 38);
+                lblMaxCap.SetBounds(548, bottomY + 14, 60, Ui.LabelH);
+                lblMaxVal.SetBounds(612, bottomY + 2, 240, 38);
+                lblTimeCap.SetBounds(876, bottomY + 14, 60, Ui.LabelH);
+                lblTimeVal.SetBounds(940, bottomY + 2, 280, 38);
+            }
+            Invalidate(true);
         }
 
         public void RefreshValues()
@@ -345,11 +287,13 @@ namespace ProductCtrl
                 if (VarBus.TryGetDouble(SeriesNames[i], out d))
                     legendVals[i].Text = d.ToString("0.0");
             }
-            bool on = VarBus.TryGetBool("试验状态", out on) && on;
-            ledTest.BackColor = on ? Ui.FpLedOn : Ui.FpLedOff;
-            lblTestState.Text = on ? "运行" : "停止";
-            lblTestState.ForeColor = on ? Ui.Ok : Ui.Sub;
+            bool on;
+            bool run = VarBus.TryGetBool("试验状态", out on) && on;
+            ledTest.BackColor = run ? Ui.FpLedOn : Ui.FpLedOff;
+            lblTestState.Text = run ? "运行" : "停止";
+            lblTestState.ForeColor = run ? Ui.Ok : Ui.Sub;
             UpdateBottom();
+            UpdateLog();
         }
 
         // 供图例名称点击与画面点选共用；同时高亮对应图例项
@@ -369,35 +313,55 @@ namespace ProductCtrl
 
         private void UpdateBottom()
         {
-            detName.Text = SeriesNames[selected];
-            detFS.Text = FullScale[selected].ToString("0.#") + " " + UnitOf(SeriesNames[selected]);
+            if (lblCurveVal == null) return;
+            lblCurveVal.Text = SeriesNames[selected];
             List<double> s = canvas.SeriesOf(selected);
             if (s == null || s.Count == 0)
             {
                 // 原工程：时间标签为空时 最大值 / 在时刻 都写 NaN
-                detCur.Text = "—";
-                detMax.Text = "NaN";
-                detTime.Text = "NaN";
+                lblMaxVal.Text = "NaN";
+                lblTimeVal.Text = "NaN";
                 return;
             }
-            detCur.Text = s[s.Count - 1].ToString("0.0");
             double mx = double.MinValue;
             int idx = 0;
             for (int i = 0; i < s.Count; i++)
                 if (s[i] > mx) { mx = s[i]; idx = i; }
-            detMax.Text = mx.ToString("0.00");
-            detTime.Text = TimeSpan.FromSeconds(canvas.StampOf(idx)).ToString(@"hh\:mm\:ss\.fff");
+            lblMaxVal.Text = mx.ToString("0.00");
+            lblTimeVal.Text = TimeSpan.FromSeconds(canvas.StampOf(idx)).ToString(@"hh\:mm\:ss\.fff");
         }
 
-        // 从「滑油压力(kPa)」里取量纲，满量程读数用
-        private static string UnitOf(string name)
+        // 总线状态字/故障字变化时追加一行日志（每秒最多一条，最多留 200 行）
+        private void UpdateLog()
         {
-            int a = name.IndexOf('('), b = name.LastIndexOf(')');
-            return (a >= 0 && b > a) ? name.Substring(a + 1, b - a - 1) : "";
+            string[] names = VarBus.Names;
+            bool changed = false;
+            for (int i = 0; i < names.Length; i++)
+            {
+                string n = names[i];
+                if (n.IndexOf("状态字") < 0 && n.IndexOf("故障字") < 0) continue;
+                object v = VarBus.Get(n);
+                if (v == null) continue;
+                string now = Convert.ToString(v);
+                string old = "";
+                bool has = lastWords.TryGetValue(n, out old);
+                if (has && old == now) continue;
+                lastWords[n] = now;
+                if (!has) continue;                     // 首次只登记，不写日志
+                if ((DateTime.Now - lastLogTime).TotalSeconds < 1) continue;
+                lastLogTime = DateTime.Now;
+                logLines.Add("[" + DateTime.Now.ToString("HH:mm:ss") + "] " + n + " = " + now);
+                changed = true;
+            }
+            if (!changed) return;
+            while (logLines.Count > 200) logLines.RemoveAt(0);
+            logBox.Text = string.Join("\r\n", logLines.ToArray());
+            logBox.SelectionStart = logBox.Text.Length;
+            logBox.ScrollToCaret();
         }
 
         // ============================================================
-        // 图表：黑底 XY 图，纵轴 0~110%，横轴 00h / mm m ss s
+        // 图表：XY 图，纵轴 0~110%，横轴 00h / mm m ss s
         // ============================================================
         private class ChartCanvas : Panel
         {
@@ -410,7 +374,6 @@ namespace ProductCtrl
 
             public ChartCanvas()
             {
-                // 参考图：控件底为浅灰 221，绘图区（黑底）在控件内 (81,13)-(1507,870)
                 this.BackColor = PageBg;
                 for (int i = 0; i < 10; i++) { series.Add(new List<double>()); vis[i] = true; }
                 this.SetStyle(ControlStyles.AllPaintingInWmPaint |
@@ -493,7 +456,7 @@ namespace ProductCtrl
                 using (Brush page = new SolidBrush(PageBg))
                     g.FillRectangle(page, this.ClientRectangle);
                 if (right <= left || bottom <= top) return;
-                // 绘图区：白底浅灰网格（与综合台软件一致，不再用黑底）
+                // 绘图区：白底浅灰网格
                 using (Brush bk = new SolidBrush(Color.White))
                     g.FillRectangle(bk, left, top, right - left, bottom - top);
 
@@ -584,165 +547,6 @@ namespace ProductCtrl
                     }
                 }
                 g.Restore(st);
-            }
-        }
-
-        // ============================================================
-        // 原理图界面：产品测控系统原理框图
-        // ============================================================
-        private class SchematicCanvas : Panel
-        {
-            private static readonly Color Line = Ui.Nav;
-            private static readonly Color BoxFill = Color.FromArgb(236, 236, 236);
-            private static readonly Color Ink = Ui.Text;
-
-            public SchematicCanvas()
-            {
-                this.Dock = DockStyle.Fill;
-                this.BackColor = PageBg;
-                this.SetStyle(ControlStyles.AllPaintingInWmPaint |
-                              ControlStyles.OptimizedDoubleBuffer |
-                              ControlStyles.UserPaint, true);
-                this.Paint += new PaintEventHandler(Draw);
-            }
-
-            private void Draw(object sender, PaintEventArgs e)
-            {
-                Graphics g = e.Graphics;
-                g.SmoothingMode = SmoothingMode.AntiAlias;
-                g.Clear(PageBg);
-
-                using (Font ft = new Font("Microsoft YaHei", 18f, FontStyle.Bold, GraphicsUnit.Pixel))
-                using (Brush br = new SolidBrush(Ink))
-                {
-                    string t = "产品测控系统原理框图";
-                    SizeF sz = g.MeasureString(t, ft);
-                    g.DrawString(t, ft, br, (this.Width - sz.Width) / 2f, 14);
-                }
-
-                // 框图整体居中（画布比图宽时左右留白均衡）
-                g.TranslateTransform(Math.Max(0, (this.Width - 1560) / 2), 0);
-
-                DrawBox(g, 90, 150, 250, 132, "被测产品（APSC）",
-                    new string[] { "飞机总线 LRU", "429 收发 / 422 接口", "离散量与模拟量" });
-                DrawBox(g, 460, 150, 250, 132, "接口适配箱",
-                    new string[] { "429 收发耦合", "422 / 离散量转接", "ATS 执行接口" });
-                DrawBox(g, 820, 108, 330, 232, "PXI 实时测控机箱",
-                    new string[] { "PXIe-8840 RT 控制器", "CHR429 板卡  4 收 / 8 发", "PXIe-4302  32 路 AI", "PXI-6515  96 DI / 32 DO" });
-                DrawBox(g, 1250, 150, 300, 132, "上位机  产品测控软件",
-                    new string[] { "参数监控 / 曲线 / 校准", "命令表 → 422 帧", "变量总线 + 试验日志" });
-                DrawBox(g, 460, 432, 250, 100, "起动电机 / ATS",
-                    new string[] { "28V 供电与开关", "ATS 电磁铁控制" });
-                DrawBox(g, 820, 442, 330, 100, "TDK 程控电源",
-                    new string[] { "28V 电压设定", "Modbus RTU 串口" });
-                DrawBox(g, 1250, 372, 300, 100, "数据库 / 报表",
-                    new string[] { "TestData.mdb / .accdb", "TDMS 曲线数据" });
-
-                DrawArrow(g, 340, 216, 460, 216, "429 / 422 / 离散量", true, 20);
-                DrawArrow(g, 710, 216, 820, 216, "适配转接", true, 0);
-                DrawArrow(g, 1150, 216, 1250, 216, "TCP 6001 以太网", true, 20);
-                DrawArrow(g, 985, 340, 985, 442, "Modbus RTU 串口", true, 0);
-                DrawArrow(g, 820, 492, 710, 492, "28V 供电", true, 0);
-                DrawArrow(g, 585, 282, 585, 432, "ATS 指令", true, 0);
-                DrawArrow(g, 1400, 282, 1400, 372, "试验数据 / 校准系数", true, 0);
-
-                // 图例（页高只有 842，整体上移，保证说明文字不被裁掉）
-                int lx = 90, ly = 570;
-                LegendRow(g, lx, ly, Color.FromArgb(220, 30, 30), "429 总线（4 收 / 8 发，标号 91 项）");
-                LegendRow(g, lx, ly + 34, Color.FromArgb(40, 120, 230), "422 报文（AA55 帧头 + 双字节校验）");
-                LegendRow(g, lx, ly + 68, Color.FromArgb(0, 160, 70), "离散量 / 模拟量 IO");
-                LegendRow(g, lx, ly + 102, Color.FromArgb(240, 120, 0), "电源与执行机构");
-                LegendRow(g, lx, ly + 136, Color.FromArgb(120, 120, 120), "以太网 / 数据存储");
-
-                using (Font fn = new Font("Microsoft YaHei", 12f, FontStyle.Regular, GraphicsUnit.Pixel))
-                using (Brush br = new SolidBrush(Color.FromArgb(40, 40, 90)))
-                {
-                    g.DrawString("说明：飞机总线经接口适配箱进入 PXI 机箱的 429/422/IO 板卡，" +
-                        "下位机完成帧解析后通过 TCP 6001 送上位机；\r\n" +
-                        "上位机按「APS系统运行命令表」组 422 帧下发，试验数据写入 TestData.mdb 与 TDMS 曲线文件。",
-                        fn, br, 90, ly + 165);
-                }
-            }
-
-            private static void LegendRow(Graphics g, int x, int y, Color c, string text)
-            {
-                using (Pen p = new Pen(c, 3f))
-                    g.DrawLine(p, x, y + 8, x + 44, y + 8);
-                using (Font f = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel))
-                using (Brush b = new SolidBrush(Color.FromArgb(30, 30, 70)))
-                    g.DrawString(text, f, b, x + 54, y);
-            }
-
-            private static void DrawBox(Graphics g, int x, int y, int w, int h, string title, string[] lines)
-            {
-                Rectangle r = new Rectangle(x, y, w, h);
-                using (GraphicsPath path = Round(r, 8))
-                {
-                    using (Brush fill = new SolidBrush(BoxFill))
-                        g.FillPath(fill, path);
-                    using (Pen pen = new Pen(Line, 2f))
-                        g.DrawPath(pen, path);
-                }
-                using (Font ft = new Font("Microsoft YaHei", 12f, FontStyle.Bold, GraphicsUnit.Pixel))
-                using (Brush tb = new SolidBrush(Ink))
-                {
-                    SizeF sz = g.MeasureString(title, ft);
-                    g.DrawString(title, ft, tb, x + (w - sz.Width) / 2f, y + 8);
-                }
-                using (Font f = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel))
-                using (Brush b = new SolidBrush(Color.FromArgb(40, 40, 80)))
-                {
-                    for (int i = 0; i < lines.Length; i++)
-                    {
-                        SizeF sz = g.MeasureString(lines[i], f);
-                        g.DrawString(lines[i], f, b, x + (w - sz.Width) / 2f, y + 34 + i * 20);
-                    }
-                }
-            }
-
-            private static void DrawArrow(Graphics g, int x1, int y1, int x2, int y2, string label, bool both, int labelDy)
-            {
-                using (Pen p = new Pen(Line, 2f))
-                {
-                    g.DrawLine(p, x1, y1, x2, y2);
-                    ArrowHead(g, p, x1, y1, x2, y2);
-                    if (both) ArrowHead(g, p, x2, y2, x1, y1);
-                }
-                if (label == null || label.Length == 0) return;
-                using (Font f = new Font("Microsoft YaHei", 11f, FontStyle.Regular, GraphicsUnit.Pixel))
-                {
-                    SizeF sz = g.MeasureString(label, f);
-                    float lx = (x1 + x2) / 2f - sz.Width / 2f;
-                    float ly = (y1 + y2) / 2f - sz.Height / 2f + labelDy;
-                    using (Brush back = new SolidBrush(PageBg))
-                        g.FillRectangle(back, lx - 3, ly, sz.Width + 6, sz.Height);
-                    using (Brush b = new SolidBrush(Color.FromArgb(20, 20, 80)))
-                        g.DrawString(label, f, b, lx, ly);
-                }
-            }
-
-            private static void ArrowHead(Graphics g, Pen p, float fx, float fy, float tx, float ty)
-            {
-                float dx = tx - fx, dy = ty - fy;
-                float len = (float)Math.Sqrt(dx * dx + dy * dy);
-                if (len < 0.1f) return;
-                dx /= len; dy /= len;
-                float size = 9f;
-                PointF a = new PointF(tx - dx * size - dy * size * 0.5f, ty - dy * size + dx * size * 0.5f);
-                PointF b = new PointF(tx - dx * size + dy * size * 0.5f, ty - dy * size - dx * size * 0.5f);
-                using (Brush br = new SolidBrush(p.Color))
-                    g.FillPolygon(br, new PointF[] { new PointF(tx, ty), a, b });
-            }
-
-            private static GraphicsPath Round(Rectangle r, int rad)
-            {
-                GraphicsPath p = new GraphicsPath();
-                p.AddArc(r.X, r.Y, rad * 2, rad * 2, 180, 90);
-                p.AddArc(r.Right - rad * 2, r.Y, rad * 2, rad * 2, 270, 90);
-                p.AddArc(r.Right - rad * 2, r.Bottom - rad * 2, rad * 2, rad * 2, 0, 90);
-                p.AddArc(r.X, r.Bottom - rad * 2, rad * 2, rad * 2, 90, 90);
-                p.CloseFigure();
-                return p;
             }
         }
     }

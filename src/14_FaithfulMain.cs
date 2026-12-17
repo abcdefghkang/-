@@ -309,8 +309,6 @@ namespace ProductCtrl
             {
                 if (args[i].StartsWith("--panel="))
                     FaithfulMainForm.StartPanel = args[i].Substring(8);
-                else if (args[i].StartsWith("--tab="))
-                    CurveFaithfulPanel.StartTab = args[i].Substring(6) == "0" ? 0 : 1;
                 else if (args[i].StartsWith("--ctab="))
                 {
                     int t;

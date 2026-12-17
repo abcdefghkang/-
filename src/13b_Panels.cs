@@ -105,9 +105,6 @@ namespace ProductCtrl
             "stdBool|试验状态|1580|874|106|44;" +
             "stdNum|上电时刻|1694|874|140|44";
 
-        // ---------------- 产品参数曲线 ----------------
-        public static readonly string[] CurveTabs = { "原理图界面", "图表界面" };
-
         // ---------------- 系统校准 ----------------
         public static readonly string[] CalibTabs = { "AI", "DI", "AO", "DO" };
 
