@@ -28,11 +28,12 @@ namespace ProductCtrl
         private Label bandTitle, snCap, snBox, wsCap, rxCap;
         // 选中标号的 32 位解析 + 通讯日志
         private DataGridView bitGrid;
-        private TextBox commLog;
+        private TextBox rxLog, txLog;
         private Label bitTitle, logTitle;
-        private TabControl tabsRxTx;
+        private TabControl tabsRxTx, logTabs;
         private DataGridView txList;
-        private readonly List<string> logLines = new List<string>();
+        private readonly List<string> rxLines = new List<string>();
+        private readonly List<string> txLines = new List<string>();
         private readonly Dictionary<ArincSignal, long> lastVer = new Dictionary<ArincSignal, long>();
         private DateTime lastLogFlush = DateTime.MinValue;
         private bool logDirty;
@@ -197,7 +198,8 @@ namespace ProductCtrl
             bitGrid.RowHeadersVisible = false;
             bitGrid.MultiSelect = false;
             bitGrid.SelectionMode = DataGridViewSelectionMode.CellSelect;
-            bitGrid.RowTemplate.Height = 24;
+            bitGrid.RowTemplate.Height = 22;
+            bitGrid.ScrollBars = ScrollBars.None;   // 8 行一屏放满，不要滚动条（滚起来会把内容推走）
             bitGrid.ColumnHeadersHeight = 28;
             bitGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             bitGrid.BackgroundColor = Color.White;
@@ -226,22 +228,64 @@ namespace ProductCtrl
                     bitGrid.Columns[k * 3 + j].Width = bw[j];
             this.Controls.Add(bitGrid);
 
-            // ---- 下方右：通讯日志（收到什么信号就一直往下刷） ----
-            logTitle = Ui.Label("通讯日志", 0, 0, 100, Ui.LabelH);
+            // ---- 下方：通讯日志（接收/发送各一份，页签切换） ----
+            logTitle = Ui.Label("通讯日志", 391, 0, 120, Ui.LabelH);
             logTitle.ForeColor = Ui.Nav;
             logTitle.Font = Ui.FB;
             this.Controls.Add(logTitle);
-            commLog = new TextBox();
-            commLog.Multiline = true;
-            commLog.ScrollBars = ScrollBars.Both;
-            commLog.WordWrap = false;
-            commLog.ReadOnly = true;
-            commLog.BackColor = Color.White;
-            commLog.ForeColor = Ui.Text;
-            commLog.Font = Ui.FS;
-            this.Controls.Add(commLog);
+            logTabs = new TabControl();
+            logTabs.Font = Ui.F;
+            logTabs.DrawMode = TabDrawMode.OwnerDrawFixed;
+            logTabs.ItemSize = new Size(120, 26);
+            logTabs.SizeMode = TabSizeMode.Fixed;
+            logTabs.Padding = new Point(0, 0);
+            logTabs.DrawItem += delegate(object s, DrawItemEventArgs e)
+            {
+                TabControl tc = (TabControl)s;
+                if (e.Index < 0 || e.Index >= tc.TabPages.Count) return;
+                bool sel = (tc.SelectedIndex == e.Index);
+                Rectangle r = e.Bounds;
+                using (SolidBrush b = new SolidBrush(sel ? Ui.Face : Ui.Head))
+                    e.Graphics.FillRectangle(b, r);
+                using (Pen p = new Pen(sel ? Ui.Sh : Ui.Sh2))
+                    e.Graphics.DrawRectangle(p, r.Left, r.Top, r.Width - 1, r.Height - 1);
+                using (Font f = new Font("Microsoft YaHei", 15f, sel ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel))
+                using (SolidBrush tb = new SolidBrush(sel ? Ui.Nav : Ui.Sub))
+                using (StringFormat sf = new StringFormat())
+                {
+                    sf.Alignment = StringAlignment.Center;
+                    sf.LineAlignment = StringAlignment.Center;
+                    e.Graphics.DrawString(tc.TabPages[e.Index].Text, f, tb, r, sf);
+                }
+            };
+            rxLog = MakeLogBox();
+            txLog = MakeLogBox();
+            TabPage pRLog = new TabPage("接收日志");
+            pRLog.BackColor = PageBg;
+            rxLog.Dock = DockStyle.Fill;
+            pRLog.Controls.Add(rxLog);
+            TabPage pTLog = new TabPage("发送日志");
+            pTLog.BackColor = PageBg;
+            txLog.Dock = DockStyle.Fill;
+            pTLog.Controls.Add(txLog);
+            logTabs.TabPages.Add(pRLog);
+            logTabs.TabPages.Add(pTLog);
+            this.Controls.Add(logTabs);
 
             Rebuild();
+        }
+
+        private static TextBox MakeLogBox()
+        {
+            TextBox t = new TextBox();
+            t.Multiline = true;
+            t.ScrollBars = ScrollBars.Both;
+            t.WordWrap = false;
+            t.ReadOnly = true;
+            t.BackColor = Color.White;
+            t.ForeColor = Ui.Text;
+            t.Font = Ui.FS;
+            return t;
         }
 
         // 标号列表（接收/发送共用）
@@ -257,7 +301,7 @@ namespace ProductCtrl
             list.RowHeadersVisible = true;
             list.RowHeadersWidth = 51;
             list.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
-            list.RowTemplate.Height = 28;
+            list.RowTemplate.Height = 26;
             list.ColumnHeadersHeight = 32;
             list.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             list.BackgroundColor = Color.White;
@@ -312,21 +356,32 @@ namespace ProductCtrl
 
             if (page != null) page.Height = Math.Max(120, h - 73 - 14);
 
-            // 右侧三段：标号列表（上，接收/发送页签）+ 32 位解析（左下）+ 通讯日志（右下，限高不铺到底）
+            // 右侧竖向三段：标号列表（上）+ 32 位解析（中）+ 通讯日志（下），后两段整宽，互不挤压
             int lx = 391;
             int lw = Math.Max(420, w - lx - 24);
-            int bitH = 28 + 8 * 24 + 4;                    // 表头 + 8 行
-            int by = h - 14 - bitH;                        // 底部条顶
-            int tabsH = Math.Max(180, by - 70);            // 页签区高度（上留标题带）
-            if (tabsRxTx != null) tabsRxTx.SetBounds(lx, 40, lw, tabsH);
+            int blockH = 28 + 8 * 22 + 4;                  // 表头 + 8 行 + 边框
+            int logTop = h - 14 - blockH;
+            int bitTop = logTop - 26 - blockH;
+            if (tabsRxTx != null) tabsRxTx.SetBounds(lx, 36, lw, Math.Max(180, bitTop - 26 - 36));
 
-            int bitW = Math.Min(lw - 220, 4 * 214);
-            if (bitTitle != null) bitTitle.SetBounds(lx, by - 26, 480, Ui.LabelH);
-            if (bitGrid != null) bitGrid.SetBounds(lx, by, bitW, bitH);
-            int logX = lx + bitW + 16;
-            int logW = Math.Max(220, lw - bitW - 16);
-            if (logTitle != null) logTitle.SetBounds(logX, by - 26, 100, Ui.LabelH);
-            if (commLog != null) commLog.SetBounds(logX, by, logW, bitH);
+            if (bitTitle != null) bitTitle.SetBounds(lx, bitTop - 26, 520, Ui.LabelH);
+            if (bitGrid != null) bitGrid.SetBounds(lx, bitTop, lw, blockH);
+            if (logTitle != null) logTitle.SetBounds(lx, logTop - 26, 120, Ui.LabelH);
+            if (logTabs != null) logTabs.SetBounds(lx, logTop, lw, blockH);
+
+            // 32 位表四段等分，位/含义/值按段宽分配
+            if (bitGrid != null && bitGrid.Columns.Count == 12)
+            {
+                int seg = Math.Max(180, (lw - 8) / 4);
+                int bIdW = 58, bValW = Math.Max(40, seg * 22 / 100);
+                int bNameW = seg - bIdW - bValW - 4;
+                for (int k = 0; k < 4; k++)
+                {
+                    bitGrid.Columns[k * 3].Width = bIdW;
+                    bitGrid.Columns[k * 3 + 1].Width = bNameW;
+                    bitGrid.Columns[k * 3 + 2].Width = bValW;
+                }
+            }
 
             // 名称列最多 430，剩下的宽度按比例分给 SSD / 参数值 / 单位 / SSM，避免某一列被拉得特别空
             int total = lw - 8 - 51 - 22;
@@ -562,19 +617,66 @@ namespace ProductCtrl
             }
             if (bitTitle != null)
                 bitTitle.Text = "标号 " + s.LabelOct + "  " + s.Name + "    WORD 0x" + s.RawWord.ToString("X8");
-            // 32 位分 4 段 × 8 行全部列出：01-08 / 09-16 / 17-24 / 25-32
+            // 相邻同类型位归档成一条（备用位合并成一段，值按位串显示），4 列 × 8 行放满 32 位
+            List<BitSeg> segs = GroupBits(s);
             for (int r = 0; r < 8; r++)
             {
                 object[] cells = new object[12];
                 for (int k = 0; k < 4; k++)
                 {
-                    int b = k * 8 + r + 1;
-                    cells[k * 3] = BitText(b);
-                    cells[k * 3 + 1] = BitName(s, b);
-                    cells[k * 3 + 2] = BitVal(s, b);
+                    int idx = k * 8 + r;
+                    if (idx < segs.Count)
+                    {
+                        BitSeg g = segs[idx];
+                        cells[k * 3] = g.First == g.Last
+                            ? BitText(g.First)
+                            : BitText(g.First) + "-" + BitText(g.Last);
+                        cells[k * 3 + 1] = g.Name;
+                        cells[k * 3 + 2] = g.Value;
+                    }
+                    else
+                    {
+                        cells[k * 3] = "";
+                        cells[k * 3 + 1] = "";
+                        cells[k * 3 + 2] = "";
+                    }
                 }
                 bitGrid.Rows.Add(cells);
             }
+        }
+
+        private sealed class BitSeg
+        {
+            public int First, Last;
+            public string Name;
+            public string Value;
+        }
+
+        // 相邻同名位合并；「备用」「—」这类无名位合并成一段，值为高位在前的位串
+        private static List<BitSeg> GroupBits(ArincSignal s)
+        {
+            List<BitSeg> gs = new List<BitSeg>();
+            for (int b = 1; b <= 32; b++)
+            {
+                string nm = BitName(s, b);
+                BitSeg last = gs.Count > 0 ? gs[gs.Count - 1] : null;
+                bool mergeable = (nm == "备用" || nm == "—");
+                if (last != null && mergeable && last.Name == nm)
+                {
+                    last.Last = b;
+                    if (nm == "备用") last.Value = BitVal(s, b) + last.Value;
+                }
+                else
+                {
+                    BitSeg g = new BitSeg();
+                    g.First = b;
+                    g.Last = b;
+                    g.Name = nm;
+                    g.Value = BitVal(s, b);
+                    gs.Add(g);
+                }
+            }
+            return gs;
         }
 
         private static string BitText(int b) { return b.ToString("00"); }
@@ -642,33 +744,46 @@ namespace ProductCtrl
             }
         }
 
-        // 通讯日志：RX 信号每收到一帧（Version 变化）追加一行，节流刷新
+        // 通讯日志：接收/发送各自一份，收到一帧（Version 变化）追加一行，节流刷新
         private void AppendLog()
+        {
+            CollectLog("RX", rxLines);
+            CollectLog("TX", txLines);
+            if (!logDirty) return;
+            if ((DateTime.Now - lastLogFlush).TotalMilliseconds < 300) return;
+            lastLogFlush = DateTime.Now;
+            logDirty = false;
+            FlushLog(rxLines, rxLog);
+            FlushLog(txLines, txLog);
+        }
+
+        private void CollectLog(string dir, List<string> lines)
         {
             foreach (ArincSignal s in ProtocolRepo.Signals)
             {
-                if (s.Direction != "RX") continue;
+                if (s.Direction != dir) continue;
                 long old;
                 bool has = lastVer.TryGetValue(s, out old);
                 if (has && old == s.Version) continue;
                 lastVer[s] = s.Version;
                 if (!has) continue;
                 string unit = Unit(s.Unit);
-                logLines.Add("[" + DateTime.Now.ToString("HH:mm:ss.fff") + "] "
+                lines.Add("[" + DateTime.Now.ToString("HH:mm:ss.fff") + "] "
                     + s.LabelOct + "  " + s.Name + " = " + Fmt(s.Value)
                     + (unit.Length > 0 ? " " + unit : "")
                     + "   SSM " + s.SsmText
                     + "   WORD 0x" + s.RawWord.ToString("X8"));
                 logDirty = true;
             }
-            while (logLines.Count > 400) logLines.RemoveAt(0);
-            if (!logDirty || commLog == null) return;
-            if ((DateTime.Now - lastLogFlush).TotalMilliseconds < 300) return;
-            lastLogFlush = DateTime.Now;
-            logDirty = false;
-            commLog.Text = string.Join("\r\n", logLines.ToArray());
-            commLog.SelectionStart = commLog.Text.Length;
-            commLog.ScrollToCaret();
+            while (lines.Count > 400) lines.RemoveAt(0);
+        }
+
+        private static void FlushLog(List<string> lines, TextBox box)
+        {
+            if (box == null) return;
+            box.Text = string.Join("\r\n", lines.ToArray());
+            box.SelectionStart = box.Text.Length;
+            box.ScrollToCaret();
         }
     }
 }
