@@ -232,9 +232,18 @@ namespace ProductCtrl
         {
             if (Link.Simulated)
             {
-                double t = Environment.TickCount / 1000.0;
-                MeasVoltage = Output ? SetVoltage + 0.05 * Math.Sin(t) : 0;
-                MeasCurrent = Output ? SetCurrent * 0.6 + 0.02 * Math.Sin(t * 1.7) : 0;
+                // 实时模式电源没连上：回读记 0，不用设定值冒充实测；只有数据模拟模式才填充
+                if (!App.AllowSimData)
+                {
+                    MeasVoltage = 0;
+                    MeasCurrent = 0;
+                }
+                else
+                {
+                    double t = Environment.TickCount / 1000.0;
+                    MeasVoltage = Output ? SetVoltage + 0.05 * Math.Sin(t) : 0;
+                    MeasCurrent = Output ? SetCurrent * 0.6 + 0.02 * Math.Sin(t * 1.7) : 0;
+                }
             }
             else
             {
@@ -277,6 +286,13 @@ namespace ProductCtrl
             if (Link.Simulated)
             {
                 ushort[] sim = new ushort[count];
+                // 实时采集模式下端口没连上：返回全 0（没采到就是没有），不用随时间跳动的假值填充。
+                // 只有登录选「数据模拟」才生成模拟寄存器值。
+                if (!App.AllowSimData)
+                {
+                    for (int i = 0; i < count; i++) Registers[(reg + i) % 16] = 0;
+                    return sim;
+                }
                 for (int i = 0; i < count; i++)
                 {
                     sim[i] = (ushort)((Environment.TickCount / 100 + reg + i) % 1000);
@@ -355,6 +371,8 @@ namespace ProductCtrl
         {
             if (Link.Simulated)
             {
+                // 实时模式电机没连上：转速记 0，不生成模拟值；只有数据模拟模式才填充
+                if (!App.AllowSimData) { VarBus.Set("起动电机.实际转速", 0.0); return; }
                 double t = Environment.TickCount / 1000.0;
                 double shown = Running ? Speed * (0.85 + 0.15 * Math.Sin(t)) : 0;
                 VarBus.Set("起动电机.实际转速", shown);

@@ -350,14 +350,15 @@ namespace ProductCtrl
 
             if (card.Simulated)
             {
-                // 实时模式无卡时不写模拟 429 数据，只有数据模拟模式才填充
+                // 实时模式无卡时：不收不发不填充，明确标注未连接；只有数据模拟模式才收发模拟429字
                 if (App.AllowSimData)
                 {
                     ProtocolRepo.Simulate(tick);
                     st.Rx++;
                     st.LastRxTime = DateTime.Now;
+                    if (ticks % TxPeriodTicks == 0) st.Tx += TxOnce();
                 }
-                if (ticks % TxPeriodTicks == 0) st.Tx += TxOnce();
+                else st.Detail = "未检测到板卡/驱动，无收发";
                 return;
             }
 
@@ -402,7 +403,9 @@ namespace ProductCtrl
     {
         private readonly ChanStatus st = new ChanStatus();
         public int RetrySeconds = 30;
+        public int QueryPeriodTicks = 10;   // 每 10 拍(约500ms)索取一次全量采集
         private DateTime nextRetry = DateTime.MinValue;
+        private int pollTicks;
 
         public PxiTcpChannel(string name)
         {
@@ -442,6 +445,13 @@ namespace ProductCtrl
                 nextRetry = DateTime.Now.AddSeconds(RetrySeconds);
                 Sync();
             }
+            // 周期性索取一次全量采集（Send Msg Pack → TCP Q&A）：让"发"真实发生，而不是只有接收。
+            // 实时模式连不上时 RequestSample 会失败/不计，模拟模式下 RequestSample 计入 TxFrames。
+            pollTicks++;
+            // 实时模式且未连接时不发（避免每拍写失败刷错误）；模拟模式或已连上才索取采集
+            if (pollTicks % Math.Max(1, QueryPeriodTicks) == 0 &&
+                (App.AllowSimData || PxiLink.Connected)) PxiLink.RequestSample();
+
             // 实时模式下下位机连不上：不调用会写 172 路假数据的 SimulateSample，值保持 0
             int n = (PxiLink.Simulated && !App.AllowSimData) ? 0 : PxiLink.Poll(tick);
             if (PxiLink.Simulated && n > 0)
@@ -504,6 +514,17 @@ namespace ProductCtrl
         {
             if (!st.Opened) return;
             TdkPower p = Devices.Power;
+            bool linkSim = p.Link.Simulated;
+            // 实时模式下电源端口没连上：不下发命令、不计收发帧、回读记 0，明确标注未连接。
+            // 只有数据模拟模式才走设定值下发 + 模拟回读。
+            if (linkSim && !App.AllowSimData)
+            {
+                st.Simulated = true;
+                st.Detail = "端口未连接，回读 0 V / 0 A（设定 28.00 V）";
+                VarBus.Set("APSC供电电压(V)", 0.0, "V", "TDK电源");
+                VarBus.Set("APSC供电电流(A)", 0.0, "A", "TDK电源");
+                return;
+            }
             // 设定值变化才下发，避免每拍都写串口
             if (double.IsNaN(appliedV) || appliedV != p.SetVoltage || appliedI != p.SetCurrent || appliedOut != p.Output)
             {
@@ -514,16 +535,9 @@ namespace ProductCtrl
                 st.Tx += 3;
             }
             p.Poll();
-            // 实时模式下电源没连上：把回读电压/电流显示为 0（不使用模拟的设定值回读），
-            // 只有数据模拟模式才沿用 p.Poll 生成的模拟回读值
-            if (!App.AllowSimData && p.Link.Simulated)
-            {
-                VarBus.Set("APSC供电电压(V)", 0.0, "V", "TDK电源");
-                VarBus.Set("APSC供电电流(A)", 0.0, "A", "TDK电源");
-            }
             st.Rx++;
             st.LastRxTime = DateTime.Now;
-            st.Simulated = p.Link.Simulated;
+            st.Simulated = linkSim;
             st.Detail = string.Format(CultureInfo.InvariantCulture, "{0:F2} V / {1:F2} A / 输出 {2}（设定 {3:F2} V {4:F2} A）",
                 p.MeasVoltage, p.MeasCurrent, p.Output ? "开" : "关", p.SetVoltage, p.SetCurrent);
         }
@@ -574,16 +588,24 @@ namespace ProductCtrl
         public void Poll(int tick)
         {
             if (!st.Opened) return;
+            bool linkSim = Devices.Shield.Link.Simulated;
+            // 实时模式下光盾端口没连上：不计收发帧、不标最近接收，值由 ReadRegisters 返回 0
+            if (linkSim && !App.AllowSimData)
+            {
+                st.Simulated = true;
+                st.Detail = "端口未连接，寄存器值均为 0";
+                return;
+            }
             ushort[] v = Devices.Shield.ReadRegisters(ReadBase, ReadCount);
             if (v.Length == 0)
             {
-                if (!Devices.Shield.Link.Simulated) { st.Err++; st.LastError = "03 读无响应"; }
+                if (!linkSim) { st.Err++; st.LastError = "03 读无响应"; }
                 return;
             }
             st.Tx++;
             st.Rx++;
             st.LastRxTime = DateTime.Now;
-            st.Simulated = Devices.Shield.Link.Simulated;
+            st.Simulated = linkSim;
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < v.Length; i++)
             {
