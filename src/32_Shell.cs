@@ -302,6 +302,35 @@ namespace ProductCtrl
     public sealed class PanelWindow : Form
     {
         private System.Windows.Forms.Timer timer;
+        private Control stretchPanel;
+        private int stretchLastW, stretchLastH;
+
+        // 内容固定面板铺满时，按比例增量铺开子控件的位置和大小（字体保持不变）。
+        // 用"相对上一次尺寸"的比例，避免每次都从原始设计值重复缩放造成累加变形。
+        private void StretchChildren()
+        {
+            if (stretchPanel == null || stretchPanel.Width < 100 || stretchPanel.Height < 100) return;
+            int cw = stretchPanel.Width, ch = stretchPanel.Height;
+            if (cw == stretchLastW && ch == stretchLastH) return;
+            double sx = (double)cw / stretchLastW, sy = (double)ch / stretchLastH;
+            stretchLastW = cw; stretchLastH = ch;
+            StretchOne(stretchPanel, sx, sy);
+        }
+
+        private static void StretchOne(Control c, double sx, double sy)
+        {
+            foreach (Control ch in c.Controls)
+            {
+                ch.Location = new Point((int)Math.Round(ch.Left * sx), (int)Math.Round(ch.Top * sy));
+                ch.Size = new Size(Math.Max(1, (int)Math.Round(ch.Width * sx)),
+                                   Math.Max(1, (int)Math.Round(ch.Height * sy)));
+                DataGridView dg = ch as DataGridView;
+                if (dg != null)
+                    foreach (DataGridViewColumn col in dg.Columns)
+                        col.Width = Math.Max(24, (int)Math.Round(col.Width * sx));
+                StretchOne(ch, sx, sy);
+            }
+        }
 
         public PanelWindow(string title, Control panel)
         {
@@ -337,11 +366,15 @@ namespace ProductCtrl
             }
             else
             {
-                // 内容固定面板（RIU/监控/校准）：控件是绝对坐标，手动最大化后客户区变高但内容不铺开，
-                // 底部会空出一条长留白。把窗口最大尺寸锁到内容尺寸，点最大化也不会超出内容。
-                int dx = Width - ClientSize.Width;
-                int dy = Height - ClientSize.Height;
-                MaximumSize = new Size(panel.Width + dx, panel.Height + dy);
+                // 内容固定面板（RIU/监控/校准）：不要锁 MaximumSize——锁尺寸后手动最大化铺不满屏幕，
+                // 右侧会露出后面主窗体的关闭按钮（看着像多出的第4个点），点它就关掉主程序＝闪退。
+                // 改为允许铺满；尺寸变化时只按比例铺开控件位置和大小，字体不动（不压字、不累加变形）。
+                stretchLastW = panel.Width;
+                stretchLastH = panel.Height;
+                AutoScroll = false;
+                panel.Dock = DockStyle.Fill;
+                stretchPanel = panel;
+                panel.SizeChanged += delegate { StretchChildren(); };
             }
 
             // 面板自己的刷新节拍（外壳不持有这些面板的引用）
