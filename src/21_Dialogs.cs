@@ -426,24 +426,27 @@ namespace ProductCtrl
             // ---- 通讯模式：默认实时采集，可选数据模拟（仅登录时选择，登录后菜单仍可切换）----
             Label capMode = new Label();
             capMode.Text = "通讯模式：";
-            capMode.SetBounds(392, 254, 84, 22);
+            capMode.SetBounds(392, 255, 84, 22);
             capMode.Font = Lv.CFont(14);
             capMode.BackColor = Color.Transparent;
+            capMode.TextAlign = ContentAlignment.MiddleRight;
             c.Controls.Add(capMode);
 
             rbRealtime = new RadioButton();
             rbRealtime.Text = "实时采集";
-            rbRealtime.SetBounds(474, 252, 82, 24);
+            rbRealtime.SetBounds(482, 252, 84, 26);
             rbRealtime.Font = Lv.CFont(14);
             rbRealtime.BackColor = Color.Transparent;
+            rbRealtime.AutoSize = false;
             rbRealtime.Checked = !App.SimulateMode;
             c.Controls.Add(rbRealtime);
 
             rbSimulate = new RadioButton();
             rbSimulate.Text = "数据模拟";
-            rbSimulate.SetBounds(556, 252, 82, 24);
+            rbSimulate.SetBounds(566, 252, 84, 26);
             rbSimulate.Font = Lv.CFont(14);
             rbSimulate.BackColor = Color.Transparent;
+            rbSimulate.AutoSize = false;
             rbSimulate.Checked = App.SimulateMode;
             c.Controls.Add(rbSimulate);
 
