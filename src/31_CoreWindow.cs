@@ -273,9 +273,15 @@ namespace ProductCtrl
             {
                 ChanStatus s = CommHub.All[i].Status;
                 DataGridViewRow r = gvLink.Rows[i];
-                r.Cells[0].Value = s.Name;
+                // 通道名带通讯方式（422/429/TCP/串口/Modbus），让用户一眼看清每路是什么链路；
+                // 参数列 Endpoint 已含 COM 号/波特率/校验 或 IP:端口。
+                r.Cells[0].Value = string.IsNullOrEmpty(s.Kind) ? s.Name : s.Name + " [" + s.Kind + "]";
                 r.Cells[1].Value = s.Endpoint;
-                r.Cells[2].Value = s.StateText;
+                // 实时连接失败（有 LastError 且已降级模拟）单独标识，避免笼统显示"模拟"看不到故障；
+                // 只改这一格文字与颜色，不额外弹窗/刷日志，故失败不会造成持续崩溃。
+                bool failed = !string.IsNullOrEmpty(s.LastError) && s.Simulated;
+                string stateText = failed ? "失败→模拟" : s.StateText;
+                r.Cells[2].Value = stateText;
                 r.Cells[3].Value = s.Rx;
                 r.Cells[4].Value = s.Tx;
                 r.Cells[5].Value = s.Err;
@@ -283,9 +289,10 @@ namespace ProductCtrl
                 string d = s.Detail;
                 if (!string.IsNullOrEmpty(s.LastError)) d += (d.Length > 0 ? "；" : "") + s.LastError;
                 r.Cells[7].Value = d;
-                // 状态色：模拟=橙，在线=绿，未开=红
-                Color c = !s.Opened ? Color.FromArgb(200, 60, 60)
-                    : (s.Simulated ? Color.FromArgb(200, 130, 20) : Color.FromArgb(20, 140, 70));
+                // 状态色：失败/未开=红，模拟=橙，在线=绿
+                Color c = failed ? Color.FromArgb(190, 40, 40)
+                    : (!s.Opened ? Color.FromArgb(200, 60, 60)
+                    : (s.Simulated ? Color.FromArgb(200, 130, 20) : Color.FromArgb(20, 140, 70)));
                 r.Cells[2].Style.ForeColor = c;
                 r.Cells[2].Style.Font = new Font("微软雅黑", 9F, FontStyle.Bold);
             }

@@ -372,6 +372,7 @@ namespace ProductCtrl
         private ComboBox cbUser;
         private TextBox tbPass;
         private CheckBox ckRemember;
+        private RadioButton rbRealtime, rbSimulate;
         public UserInfo Result = null;
 
         public LoginForm()
@@ -421,6 +422,30 @@ namespace ProductCtrl
             ckRemember.BackColor = Color.Transparent;
             ckRemember.Checked = true;
             c.Controls.Add(ckRemember);
+
+            // ---- 通讯模式：默认实时采集，可选数据模拟（仅登录时选择，登录后菜单仍可切换）----
+            Label capMode = new Label();
+            capMode.Text = "通讯模式：";
+            capMode.SetBounds(392, 254, 84, 22);
+            capMode.Font = Lv.CFont(14);
+            capMode.BackColor = Color.Transparent;
+            c.Controls.Add(capMode);
+
+            rbRealtime = new RadioButton();
+            rbRealtime.Text = "实时采集";
+            rbRealtime.SetBounds(474, 252, 82, 24);
+            rbRealtime.Font = Lv.CFont(14);
+            rbRealtime.BackColor = Color.Transparent;
+            rbRealtime.Checked = !App.SimulateMode;
+            c.Controls.Add(rbRealtime);
+
+            rbSimulate = new RadioButton();
+            rbSimulate.Text = "数据模拟";
+            rbSimulate.SetBounds(556, 252, 82, 24);
+            rbSimulate.Font = Lv.CFont(14);
+            rbSimulate.BackColor = Color.Transparent;
+            rbSimulate.Checked = App.SimulateMode;
+            c.Controls.Add(rbSimulate);
 
             // ---- 登录 / 取消 ----
             Button ok = LvButton("登 录", 200, 300, 124, 38);
@@ -509,6 +534,8 @@ namespace ProductCtrl
                 Result = info;
                 App.CurrentUser = info;
                 UserStats.Record(info.Name);
+                // 通讯模式以登录选择为准（默认实时）；此后可在系统菜单手动切换
+                App.SimulateMode = rbSimulate != null && rbSimulate.Checked;
                 VarBus.Set("SYS.User", info.Name);
                 VarBus.Set("SYS.Right", info.Right);
                 VarBus.Set("SYS.RunMode", App.RunModeText);

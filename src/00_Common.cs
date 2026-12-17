@@ -238,7 +238,8 @@ namespace ProductCtrl
         public static UserInfo CurrentUser = null;
 
         // 运行模式：Simulate=数据模拟（无硬件也能全界面运行）/ Realtime=实时采集（接 CHR429 板卡）
-        public static bool SimulateMode = true;
+        // 默认实时采集：登录时可选「数据模拟」覆盖；无硬件时各通道会明确降级并在通讯界面报错
+        public static bool SimulateMode = false;
         public static string RunModeText { get { return SimulateMode ? "数据模拟" : "实时采集"; } }
         public static string UserTableSource = "";
 
