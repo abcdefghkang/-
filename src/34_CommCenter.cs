@@ -36,9 +36,13 @@ namespace ProductCtrl
         public CommCenterForm()
         {
             Text = "通讯界面 · 六路链路 / 链路总览 / 自检";
-            StartPosition = FormStartPosition.CenterParent;
-            ClientSize = new Size(1320, 880);
-            MinimumSize = new Size(1040, 700);
+            // 按 1920×1080 设计、100% 不缩放；高度扣掉 40px 任务栏 = 1040，贴工作区左上角。
+            // 与主窗体 FaithfulMainForm 同一基准，内容用 Dock/百分比自适应铺满。
+            AutoScaleMode = AutoScaleMode.None;
+            StartPosition = FormStartPosition.Manual;
+            Location = Screen.PrimaryScreen.WorkingArea.Location;
+            ClientSize = new Size(Ui.DESIGN_W, Ui.CONTENT_H);
+            MinimumSize = new Size(1280, 720);
             BackColor = Ui.Face;
             Font = Ui.F;
 
