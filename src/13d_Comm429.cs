@@ -24,21 +24,25 @@ namespace ProductCtrl
         private Button ledState;
         private DataGridView list;
         private Label status;
+        private Panel band, tabHead, page;
+        private Label bandTitle, snCap, snBox, wsCap, rxCap;
 
         public Comm429FaithfulPanel()
         {
             this.BackColor = PageBg;
-            this.Size = new Size(1092, 964);
+            // 1920×1080 屏扣掉任务栏后的工作客户区（1920×1009），运行期 1:1 不缩放
+            this.Size = new Size(1920, 1009);
             Build();
+            Arrange();
         }
 
         private void Build()
         {
             // ---- 标题带（经典灰渐变 + 深蓝字） ----
-            // 右上不再放「退出」按钮：本界面是独立窗口，直接点窗口的叉即可关闭
-            Panel band = new Panel();
-            band.Location = new Point(0, 46);
-            band.Size = new Size(1092, 41);
+            // 右上不再放「退出」按钮（直接点窗口的叉关闭）；标题带顶到面板最上方，不留空带
+            band = new Panel();
+            band.Location = new Point(0, 0);
+            band.Size = new Size(1092, 36);
             band.BackColor = Band;
             band.Paint += delegate(object s, PaintEventArgs e)
             {
@@ -49,49 +53,49 @@ namespace ProductCtrl
                     e.Graphics.FillRectangle(b, 0, 0, bp.Width, bp.Height);
                 using (Pen p = new Pen(Ui.Sh2)) e.Graphics.DrawLine(p, 0, bp.Height - 1, bp.Width, bp.Height - 1);
             };
-            Label tt = new Label();
-            tt.Text = "429通信";
-            tt.Font = Ui.FT;
-            tt.ForeColor = Ui.Nav;
-            tt.BackColor = Color.Transparent;
-            tt.Location = new Point(0, 0);
-            tt.Size = new Size(1092, 41);
-            tt.TextAlign = ContentAlignment.MiddleCenter;
-            tt.UseCompatibleTextRendering = true;
-            band.Controls.Add(tt);
+            bandTitle = new Label();
+            bandTitle.Text = "429通信";
+            bandTitle.Font = Ui.FT;
+            bandTitle.ForeColor = Ui.Nav;
+            bandTitle.BackColor = Color.Transparent;
+            bandTitle.Location = new Point(0, 0);
+            bandTitle.Size = new Size(1092, 36);
+            bandTitle.TextAlign = ContentAlignment.MiddleCenter;
+            bandTitle.UseCompatibleTextRendering = true;
+            band.Controls.Add(bandTitle);
             this.Controls.Add(band);
 
-            // ---- SN / 工作状态（参考图 SN 822..987，工作状态 996..1075） ----
-            this.Controls.Add(Ui.Label("SN", 806, 96, 36, Ui.LabelH));
-            Label sn = new Label();
-            sn.Location = new Point(842, 95);
-            sn.Size = new Size(145, 24);
-            sn.BackColor = FieldBg;
-            sn.ForeColor = Ui.Text;
-            sn.BorderStyle = BorderStyle.Fixed3D;
-            sn.TextAlign = ContentAlignment.MiddleLeft;
-            sn.Padding = new Padding(4, 0, 0, 0);
-            sn.Font = Ui.FS;
-            sn.Text = "x 00000000";
-            sn.UseCompatibleTextRendering = true;
-            this.Controls.Add(sn);
+            // ---- SN / 工作状态（贴右摆放，坐标在 Arrange 里按面板宽度反算） ----
+            snCap = Ui.Label("SN", 806, 44, 36, Ui.LabelH);
+            this.Controls.Add(snCap);
+            snBox = new Label();
+            snBox.Location = new Point(842, 43);
+            snBox.Size = new Size(145, 24);
+            snBox.BackColor = FieldBg;
+            snBox.ForeColor = Ui.Text;
+            snBox.BorderStyle = BorderStyle.Fixed3D;
+            snBox.TextAlign = ContentAlignment.MiddleLeft;
+            snBox.Padding = new Padding(4, 0, 0, 0);
+            snBox.Font = Ui.FS;
+            snBox.Text = "x 00000000";
+            snBox.UseCompatibleTextRendering = true;
+            this.Controls.Add(snBox);
 
-            // SN 白框右边缘到 987，标签从 996 起、宽 68，灯再右移到 1066，避免文字压字或被灯盖住
-            Label wsCap = Ui.Label("工作状态", 996, 96, 68, Ui.LabelH);
+            // SN 白框右边 145 + 标签 68 + 灯 18，从面板右边缘反算，避免文字压字或被灯盖住
+            wsCap = Ui.Label("工作状态", 996, 44, 68, Ui.LabelH);
             wsCap.Font = Ui.FS;
             this.Controls.Add(wsCap);
             ledState = new LedButton();
-            ledState.Location = new Point(1066, 100);
+            ledState.Location = new Point(1066, 48);
             ledState.Size = new Size(18, 18);
             ledState.Text = "";
             ledState.BackColor = Ui.FpLedOff;
             ledState.TabStop = false;
             this.Controls.Add(ledState);
 
-            // ---- 左：发送参数选项卡（参考图 27,95 起，页面 27,119 276x994） ----
-            Panel tabHead = new Panel();
-            // 页签抬到 88（底边 118），否则会压住页面里第一个分组标题「飞机发送给APU的数据」
-            tabHead.Location = new Point(27, 88);
+            // ---- 左：发送参数选项卡（页签贴住页面顶边，避免压住第一个分组标题） ----
+            tabHead = new Panel();
+            tabHead.Location = new Point(27, 42);
             tabHead.Size = new Size(104, Ui.TabH);
             tabHead.BackColor = Ui.Head;
             tabHead.BorderStyle = BorderStyle.None;
@@ -111,8 +115,8 @@ namespace ProductCtrl
             tabHead.Controls.Add(tl);
             this.Controls.Add(tabHead);
 
-            Panel page = new Panel();
-            page.Location = new Point(27, 119);
+            page = new Panel();
+            page.Location = new Point(27, 73);
             page.Size = new Size(276, 845);
             page.BackColor = PageBg;
             page.BorderStyle = BorderStyle.None;
@@ -124,10 +128,11 @@ namespace ProductCtrl
 
             BuildSendGroups(page);
 
-            // ---- 右：接收列表框（参考图 303,122 765x991） ----
-            this.Controls.Add(Ui.Label("接收", 303, 96, 60, Ui.LabelH));
+            // ---- 右：接收列表框（随面板宽度、高度伸缩） ----
+            rxCap = Ui.Label("接收", 303, 44, 60, Ui.LabelH);
+            this.Controls.Add(rxCap);
             list = new DataGridView();
-            list.Location = new Point(303, 122);
+            list.Location = new Point(303, 70);
             list.Size = new Size(765, 840);
             list.ReadOnly = true;
             list.AllowUserToAddRows = false;
@@ -167,12 +172,42 @@ namespace ProductCtrl
             list.Columns.Add("v", "参数值");
             list.Columns.Add("u", "单位");
             list.Columns.Add("s", "SSM");
-            int[] cw = { 51, 300, 100, 91, 100, 72 };
+            int[] cw = { 51, 300, 100, 110, 100, 80 };
             for (int i = 0; i < cw.Length; i++) list.Columns[i].Width = cw[i];
             list.SelectionChanged += delegate { };
             this.Controls.Add(list);
 
             Rebuild();
+        }
+
+        // 按当前尺寸重排：标题带与接收列表随宽高伸展，SN/工作状态贴右，左侧分组保持原相对位置
+        protected override void OnResize(EventArgs e)
+        {
+            base.OnResize(e);
+            Arrange();
+        }
+
+        private void Arrange()
+        {
+            if (list == null) return;
+            int w = Width, h = Height;
+
+            if (band != null) band.Width = w;
+            if (bandTitle != null) bandTitle.Width = w;
+            if (snCap != null) snCap.Left = w - 286;
+            if (snBox != null) snBox.Left = w - 250;
+            if (wsCap != null) wsCap.Left = w - 96;
+            if (ledState != null) ledState.Left = w - 26;
+
+            if (page != null) page.Height = Math.Max(120, h - 73 - 14);
+            list.SetBounds(303, 70, Math.Max(320, w - 303 - 24), Math.Max(120, h - 70 - 14));
+
+            // 名称列吃掉剩余宽度，其余列按内容固定，避免「参数值/单位」被挤成省略号
+            int fixedW = 51 + 100 + 110 + 100 + 80;
+            int nameW = list.Width - list.RowHeadersWidth - fixedW - 22;
+            if (nameW < 200) nameW = 200;
+            list.Columns["n"].Width = nameW;
+            Invalidate(true);
         }
 
         // ---------------- 左侧 8 个发送参数分组 ----------------
@@ -267,7 +302,8 @@ namespace ProductCtrl
             t.Font = Ui.FS;
             t.ForeColor = Ui.Nav;
             t.Location = new Point(6, 0);
-            t.Size = new Size(w - 12, 16);
+            t.Size = new Size(w - 12, 20);   // 16 高会把 15px 字的上下裁掉
+            t.TextAlign = ContentAlignment.MiddleLeft;
             t.BackColor = PageBg;
             t.UseCompatibleTextRendering = true;
             g.Controls.Add(t);
