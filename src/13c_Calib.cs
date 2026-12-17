@@ -211,7 +211,7 @@ namespace ProductCtrl
             }
 
             Button del = FindBtn(pg, kind + "删除系数&表格");
-            AsButton(del, "删 除");
+            AsButton(del, "清 除");
             if (del != null) del.Click += delegate { DeleteAll(c); };
 
             Button save = FindBtn(pg, kind + "保存系数");
@@ -243,13 +243,13 @@ namespace ProductCtrl
             {
                 // 原工程没有 AO 通道：给出明确空态，而不是留一张看似坏掉的空页
                 Label note = new Label();
-                note.Text = "本工程未配置 AO 通道（AI 44 / DI 96 / DO 32，AO 0）\r\nAO 校准页暂无可校准信号";
+                note.Text = "本工程未配置 AO 通道\r\nAO 校准页暂无可校准信号";
                 note.Font = Ui.F;
                 note.ForeColor = Color.FromArgb(130, 40, 40);
-                note.BackColor = Ui.FpBg;
+                note.BackColor = Ui.Face;
                 note.TextAlign = ContentAlignment.MiddleCenter;
-                note.Location = new Point(340, 210);
-                note.Size = new Size(560, 70);
+                note.Location = new Point(12, 196);
+                note.Size = new Size(334, 42);
                 note.UseCompatibleTextRendering = true;
                 pg.Controls.Add(note);
 
@@ -257,6 +257,7 @@ namespace ProductCtrl
                 for (int i = 0; i < acts.Length; i++)
                     if (acts[i] != null) acts[i].Enabled = false;
             }
+            Front(pg);
             return c;
         }
 
@@ -315,7 +316,16 @@ namespace ProductCtrl
                 c.Leds.Add(led);
                 c.LedSigs.Add(sd);
             }
+            Front(pg);
             return c;
+        }
+
+        // 把页面上的控件按添加顺序重新置前，保证不会被任何底色面板遮住
+        private static void Front(Control pg)
+        {
+            Control[] kids = new Control[pg.Controls.Count];
+            pg.Controls.CopyTo(kids, 0);
+            for (int i = 0; i < kids.Length; i++) kids[i].BringToFront();
         }
 
         // ---------------- 顶部信号信息簇 ----------------
@@ -792,31 +802,23 @@ namespace ProductCtrl
         }
 
         // ---------------- 控件辅助 ----------------
+        // 分组框：直接画在页面上（不再用不透明面板，避免不同环境下面板盖住里面的控件）
         private static void Cluster(Control host, string title, int x, int y, int w, int h)
         {
-            Panel p = new Panel();
-            p.Location = new Point(x, y);
-            p.Size = new Size(w, h);
-            p.BackColor = Ui.Face;
-            p.Paint += delegate(object s, PaintEventArgs e)
+            host.Paint += delegate(object s, PaintEventArgs e)
             {
-                Control ctl = (Control)s;
-                using (Pen pen = new Pen(Ui.Sh))
-                    e.Graphics.DrawRectangle(pen, 0, 0, ctl.Width - 1, ctl.Height - 1);
-                using (Pen hi = new Pen(Ui.Hi))
-                    e.Graphics.DrawLine(hi, 1, 1, ctl.Width - 2, 1);
+                Rectangle r = new Rectangle(x, y, w, h);
+                using (Pen pen = new Pen(Ui.Sh)) e.Graphics.DrawRectangle(pen, r);
+                using (Pen hi = new Pen(Ui.Hi)) e.Graphics.DrawLine(hi, r.Left + 1, r.Bottom - 1, r.Right - 1, r.Bottom - 1);
+                using (Brush bg = new SolidBrush(Ui.Face))
+                using (Brush br = new SolidBrush(Ui.Nav))
+                {
+                    Font f = Ui.FS;
+                    SizeF sz = e.Graphics.MeasureString(title, f);
+                    e.Graphics.FillRectangle(bg, x + 8, y - 9, sz.Width + 4, sz.Height);
+                    e.Graphics.DrawString(title, f, br, x + 10, y - 9);
+                }
             };
-            Label t = new Label();
-            t.Text = title;
-            t.Font = Ui.FS;
-            t.ForeColor = Ui.Nav;
-            t.Location = new Point(8, 0);
-            t.Size = new Size(w - 16, 19);
-            t.BackColor = Ui.Face;
-            t.TextAlign = ContentAlignment.MiddleLeft;
-            t.UseCompatibleTextRendering = true;
-            p.Controls.Add(t);
-            host.Controls.Add(p);
         }
 
         private static Label Field(Control host, int x, int y, int w)
