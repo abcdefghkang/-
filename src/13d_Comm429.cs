@@ -638,9 +638,8 @@ namespace ProductCtrl
             {
                 string nm = BitName(s, b);
                 BitSeg last = gs.Count > 0 ? gs[gs.Count - 1] : null;
-                bool mergeable = (nm == "备用" || nm == "—");
                 bool one = (BitVal(s, b) == "1");
-                if (last != null && mergeable && last.Name == nm)
+                if (last != null && last.Name == nm && nm == "备用")
                 {
                     last.Last = b;
                     if (one) last.Val |= 1L << (b - last.First);
@@ -663,12 +662,11 @@ namespace ProductCtrl
         private static string BitName(ArincSignal s, int b)
         {
             string t = s.Bits[b];
-            if (string.IsNullOrEmpty(t)) return "—";
-            // 协议表里有些位只写了 0/1（缺省值），不是位名称，标为「备用」更直观
-            bool digits = true;
+            // 未定义 / 只写了 0-1 缺省值的位，统一叫「备用」，不再混用「—」
+            if (string.IsNullOrEmpty(t)) return "备用";
             for (int i = 0; i < t.Length; i++)
-                if (t[i] < '0' || t[i] > '9') { digits = false; break; }
-            return digits ? "备用" : t;
+                if (t[i] < '0' || t[i] > '9') return t;
+            return "备用";
         }
 
         // ARINC429 位号 1 起算，bit1 为最低位
