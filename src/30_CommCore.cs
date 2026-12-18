@@ -335,7 +335,8 @@ namespace ProductCtrl
             TxChannelCount = (byte)CommHub.IntValue("a429.txcount", TxChannelCount);
             TxPeriodTicks = CommHub.IntValue("a429.period", TxPeriodTicks);
             st.Endpoint = "AEC429D6 收1-" + RxChannelCount + "/发1-" + TxChannelCount;
-            card = new Chr429Card(App.ExeDir);
+            bool oldLink = Old429.IsActive;
+            card = new Chr429Card(App.ExeDir, oldLink ? (byte)Old429State.Inputs.CardId : (byte)0);
             st.Opened = true;
             st.Simulated = card.Simulated;
             StringBuilder sb = new StringBuilder();
@@ -354,10 +355,22 @@ namespace ProductCtrl
             {
                 sb.Append("；无驱动/无卡，按模拟");
             }
-            st.Detail = "飞机侧下发 RX " + ProtocolRepo.ActiveCountRx + " 字 / 回传接收 TX " + ProtocolRepo.ActiveCountTx + " 字" +
-                (ProtocolRepo.ActiveProtocol.Length > 0
-                    ? "（当前协议 " + ProtocolRepo.ActiveProtocol + "）"
-                    : "（当前老协议，429 新协议未激活）");
+            // 老 429-88 绑定板卡 SN/工作状态（429_88_Main 顶部 SN、工作状态灯）
+            Old429State.BindCard(card.CardSN, card.Simulated, App.AllowSimData);
+            if (oldLink)
+            {
+                st.Detail = "老版 429-88：飞机→APU 发送 10 字（48/49/51/52/55/56/57/58/59/60）"
+                    + " / APU 回传接收 182 行（72~97 模拟量、144~148/184~191 状态位、224~227 版本序列号）"
+                    + "；发送通道 " + (Math.Min(7, Math.Max(0, Old429State.Inputs.TxChannel)) + 1)
+                    + " / 接收通道 " + (Math.Min(3, Math.Max(0, Old429State.Inputs.RxChannel)) + 1);
+            }
+            else
+            {
+                st.Detail = "飞机侧下发 RX " + ProtocolRepo.ActiveCountRx + " 字 / 回传接收 TX " + ProtocolRepo.ActiveCountTx + " 字" +
+                    (ProtocolRepo.ActiveProtocol.Length > 0
+                        ? "（当前协议 " + ProtocolRepo.ActiveProtocol + "）"
+                        : "（当前老协议，429 新协议未激活）");
+            }
             msg = st.Name + " " + sb.ToString();
             App.Log(msg);
             return true;
@@ -374,19 +387,51 @@ namespace ProductCtrl
         {
             if (card == null) return;
             ticks++;
+            bool oldLink = Old429.IsActive;
 
             if (card.Simulated)
             {
                 // 实时模式无卡时：不收不发不填充，明确标注未连接；只有数据模拟模式才收发模拟429字
                 if (App.AllowSimData)
                 {
-                    // 回传方向（TX=APU ECU→飞机）：仿真 ECU 回传字并解析
-                    ProtocolRepo.Simulate(tick);
-                    st.Rx++;
-                    st.LastRxTime = DateTime.Now;
-                    if (ticks % TxPeriodTicks == 0) st.Tx += TxOnce();
+                    if (oldLink)
+                    {
+                        // 老 429-88：造 APU 回传字（DataHander 182 行）并组 10 个发送字
+                        Old429State.Simulate(tick);
+                        st.Rx++;
+                        st.LastRxTime = DateTime.Now;
+                        if (ticks % TxPeriodTicks == 0) st.Tx += TxOnce();
+                    }
+                    else
+                    {
+                        // 回传方向（TX=APU ECU→飞机）：仿真 ECU 回传字并解析
+                        ProtocolRepo.Simulate(tick);
+                        st.Rx++;
+                        st.LastRxTime = DateTime.Now;
+                        if (ticks % TxPeriodTicks == 0) st.Tx += TxOnce();
+                    }
                 }
-                else st.Detail = "未检测到板卡/驱动，无收发";
+                else
+                {
+                    if (oldLink) Old429State.WorkStatus = false;
+                    st.Detail = "未检测到板卡/驱动，无收发";
+                }
+                return;
+            }
+
+            if (oldLink)
+            {
+                // 老 429-88：Recv429_88 读「接受通道」（0 起）→ 429 DataHander 整批解析；
+                // Trans429_88 写「发送通道」（0 起）10 字（48/49/51/52/55/56/57/58/59/60）
+                int rxIdx = Math.Min(Math.Max(0, Old429State.Inputs.RxChannel), Math.Max(0, RxChannelCount - 1));
+                uint[] words = card.ReadWords(256, (byte)rxIdx);
+                if (words.Length > 0)
+                {
+                    Old429State.DecodeBatch(words);
+                    st.Rx += words.Length;
+                    st.LastRxTime = DateTime.Now;
+                }
+                if (ticks % TxPeriodTicks == 0) st.Tx += TxOnce();
                 return;
             }
 
@@ -428,6 +473,19 @@ namespace ProductCtrl
         private int TxOnce()
         {
             int n = 0;
+            if (Old429.IsActive)
+            {
+                // 老 429-88：429 DataSender.vi 组 10 字 → Trans429_88 写发送通道（0 起）
+                uint[] oldWords = Old429State.BuildTxWords();
+                byte oldCh = (byte)Math.Min(Math.Max(0, Old429State.Inputs.TxChannel), Math.Max(0, TxChannelCount - 1));
+                for (int k = 0; k < oldWords.Length; k++)
+                {
+                    if (card == null || card.Simulated) { n++; continue; }
+                    if (card.WriteWord(oldWords[k], oldCh)) n++;
+                    else st.Err++;
+                }
+                return n;
+            }
             List<ArincSignal> list = ProtocolRepo.ActiveSignals;
             DateTime now = DateTime.Now;
             byte ch = (byte)((TxCh > 0 ? TxCh : 1) - 1);
@@ -1593,6 +1651,16 @@ namespace ProductCtrl
             catch (Exception ex429)
             {
                 sb.AppendLine("429 自检异常: " + ex429.Message);
+            }
+            sb.AppendLine("");
+            sb.AppendLine("-- 老版 429-88 协议自检（原 429_88_Main / DataSender / GenNumber / DataHander / ParseASCII）--");
+            try
+            {
+                sb.Append(Old429.SelfCheck());
+            }
+            catch (Exception exOld429)
+            {
+                sb.AppendLine("老版 429-88 自检异常: " + exOld429.Message);
             }
             return sb.ToString();
         }

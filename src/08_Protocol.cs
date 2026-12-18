@@ -33,6 +33,11 @@ namespace ProductCtrl
         public long Version;
         public DateTime UpdateTime;
 
+        // 老版 429-88（神州飞航板卡）专用：老表信号不走 2019/2034 协议库，标号为十进制、SSD 为文本、参数值按老软件格式化
+        public bool OldTable;
+        public string SsdText = "ARINC429B";
+        public string ValueText = "";
+
         public string LabelOct { get { return Convert.ToString(Label, 8).PadLeft(3, '0'); } }
         public string SsmText
         {

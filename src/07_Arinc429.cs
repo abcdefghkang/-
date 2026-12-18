@@ -473,14 +473,14 @@ namespace ProductCtrl
         public byte RxChannelCount { get { return aec == null ? (byte)1 : aec.RxChannelCount; } }
         public byte TxChannelCount { get { return aec == null ? (byte)1 : aec.TxChannelCount; } }
 
-        public Chr429Card(string dllDir)
+        public Chr429Card(string dllDir, byte cardId = 0)
         {
             Status = "";
             Simulated = true; Opened = false; Handle = IntPtr.Zero;
             DriverName = "无驱动";
             // 原上位机 429_88_Main / Init429_88 走 AEC429D6.dll，优先接它；
             // 只有现场换装 CHR32XXX 系列卡时才退回 CHR429.dll。
-            aec = new Aec429Card(dllDir, 0);
+            aec = new Aec429Card(dllDir, cardId);
             if (aec.Opened)
             {
                 Simulated = false; Opened = true; Handle = aec.Handle;

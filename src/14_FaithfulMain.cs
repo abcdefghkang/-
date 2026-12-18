@@ -479,7 +479,7 @@ namespace ProductCtrl
                     for (int k = 0; k < 40; k++)
                     {
                         SimEngine.Tick(k, 0.12);
-                        ProtocolRepo.Simulate(k);
+                        if (Old429.IsActive) Old429State.Simulate(k); else ProtocolRepo.Simulate(k);
                         RiuProtocol.Simulate(k);
                         PxiLink.Poll(k);
                         if (k % 5 == 0) Devices.Poll();
@@ -547,7 +547,7 @@ namespace ProductCtrl
                             for (int k = 40; k < 220; k++)
                             {
                                 SimEngine.Tick(k, 0.12);
-                                ProtocolRepo.Simulate(k);
+                                if (Old429.IsActive) Old429State.Simulate(k); else ProtocolRepo.Simulate(k);
                                 RiuProtocol.Simulate(k);
                                 PxiLink.Poll(k);
                                 PanelWindow.RefreshPanel(pw.Content);

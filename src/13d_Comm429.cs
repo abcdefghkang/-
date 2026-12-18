@@ -40,6 +40,14 @@ namespace ProductCtrl
         // 用户在解析表里滚动/点击后暂停解析刷新，点选新标号时恢复
         private bool bitHold;
         private string bitBase = "选中标号的 32 位解析";
+        // 老版 429-88 发送参数控件（绑定 Old429State.Inputs，改值即重新组 10 字并下发）
+        private TextBox tbBleedDemand, tbBleedFlow, tbTat, tbAlt, tbMach, tbCas;
+        private LedButton ledLost429, ledLostA, ledLostB, ledValve, ledEStop;
+        private ComboBox cmbAir, cmbSsd, cmbSsm, cmbParity;
+        private NumericUpDown spinYear, spinMonth, spinDay, spinHour, spinMinute, spinSecond;
+        private NumericUpDown spinTxCh, spinRxCh, spinCardId;
+        private bool syncUi;
+        private bool builtOld;
 
         public Comm429FaithfulPanel()
         {
@@ -415,63 +423,92 @@ namespace ProductCtrl
         // 行距按 24px（文字 22px 行高 + 2px 间隙）重排，原来 22px 行距会让名称与下一行数值框相压
         private void BuildSendGroups(Control page)
         {
-            // 1. 飞机发送给APU的数据（原图多出的一行「环控引气流量」与第二行重名，已去掉）
+            // 1. 飞机发送给APU的数据
             Panel g1 = Group(page, "飞机发送给APU的数据", 16, 1, 308, 182);
-            SendRow(g1, "环控引气需求", "kg/h", 24);
-            SendRow(g1, "环控引气流量", "kg/h", 50);
-            SendRow(g1, "大气总温", "℃", 76);
-            SendRow(g1, "气压高度", "m", 102);
-            SendRow(g1, "马赫数", "", 128);
-            SendRow(g1, "校准空速", "", 154);
+            tbBleedDemand = SendRow(g1, "环控引气需求", "kg/h", 24);
+            tbBleedFlow = SendRow(g1, "环控引气流量", "kg/h", 50);
+            tbTat = SendRow(g1, "大气总温", "℃", 76);
+            tbAlt = SendRow(g1, "气压高度", "m", 102);
+            tbMach = SendRow(g1, "马赫数", "", 128);
+            tbCas = SendRow(g1, "校准空速", "", 154);
 
             // 2. 飞机状态与APSC故障字
             Panel g2 = Group(page, "飞机状态与APSC故障字", 16, 191, 308, 160);
-            LedRow(g2, "ARINC429通讯丢失", 24);
-            LedRow(g2, "ARINC429A通讯丢失", 52);
-            LedRow(g2, "ARINC429B通讯丢失", 80);
+            ledLost429 = LedRow(g2, "ARINC429通讯丢失", 24);
+            ledLostA = LedRow(g2, "ARINC429A通讯丢失", 52);
+            ledLostB = LedRow(g2, "ARINC429B通讯丢失", 80);
             g2.Controls.Add(Ui.Label("空中/地面", 14, 108, 90, Ui.LabelH));
-            ComboBox air = Ui.Combo(new string[] { "空中", "地面" }, 14, 132, 140, 22);
-            g2.Controls.Add(air);
+            cmbAir = Ui.Combo(new string[] { "空中", "地面" }, 14, 132, 140, 22);
+            cmbAir.SelectedIndex = 0;
+            cmbAir.SelectedIndexChanged += delegate { if (!syncUi) OnOldInputChanged(); };
+            g2.Controls.Add(cmbAir);
 
             // 3. 飞机操作命令字1APUCMD
             Panel g3 = Group(page, "飞机操作命令字1APUCMD", 16, 359, 308, 82);
-            LedRow(g3, "引气调节阀", 26);
-            LedRow(g3, "紧急停车", 54);
+            ledValve = LedRow(g3, "引气调节阀", 26);
+            ledEStop = LedRow(g3, "紧急停车", 54);
 
             // 4. 年月日
             Panel g4 = Group(page, "年月日", 16, 449, 308, 74);
             g4.Controls.Add(Ui.Label("年", 24, 18, 30, Ui.LabelH));
             g4.Controls.Add(Ui.Label("月", 86, 18, 30, Ui.LabelH));
             g4.Controls.Add(Ui.Label("日", 148, 18, 30, Ui.LabelH));
-            g4.Controls.Add(Spin(14, 42));
-            g4.Controls.Add(Spin(76, 42));
-            g4.Controls.Add(Spin(138, 42));
+            spinYear = Spin(14, 42);
+            spinMonth = Spin(76, 42);
+            spinDay = Spin(138, 42);
+            spinYear.ValueChanged += delegate { if (!syncUi) OnOldInputChanged(); };
+            spinMonth.ValueChanged += delegate { if (!syncUi) OnOldInputChanged(); };
+            spinDay.ValueChanged += delegate { if (!syncUi) OnOldInputChanged(); };
+            g4.Controls.Add(spinYear);
+            g4.Controls.Add(spinMonth);
+            g4.Controls.Add(spinDay);
 
             // 5. 时分秒
             Panel g5 = Group(page, "时分秒", 16, 531, 308, 74);
             g5.Controls.Add(Ui.Label("时", 24, 18, 30, Ui.LabelH));
             g5.Controls.Add(Ui.Label("分", 86, 18, 30, Ui.LabelH));
             g5.Controls.Add(Ui.Label("秒", 148, 18, 30, Ui.LabelH));
-            g5.Controls.Add(Spin(14, 42));
-            g5.Controls.Add(Spin(76, 42));
-            g5.Controls.Add(Spin(138, 42));
+            spinHour = Spin(14, 42);
+            spinMinute = Spin(76, 42);
+            spinSecond = Spin(138, 42);
+            spinHour.ValueChanged += delegate { if (!syncUi) OnOldInputChanged(); };
+            spinMinute.ValueChanged += delegate { if (!syncUi) OnOldInputChanged(); };
+            spinSecond.ValueChanged += delegate { if (!syncUi) OnOldInputChanged(); };
+            g5.Controls.Add(spinHour);
+            g5.Controls.Add(spinMinute);
+            g5.Controls.Add(spinSecond);
 
             // 6. 其他参数（三行：名称在上、下拉在下）
             Panel g6 = Group(page, "其他参数", 16, 613, 308, 172);
             g6.Controls.Add(Ui.Label("SSD", 14, 16, 60, Ui.LabelH));
-            g6.Controls.Add(Ui.Combo(new string[] { "ARINC429A", "ARINC429B" }, 14, 40, 170, 22));
+            cmbSsd = Ui.Combo(new string[] { "ARINC429A", "ARINC429B" }, 14, 40, 170, 22);
+            cmbSsd.SelectedIndex = 0;
+            cmbSsd.SelectedIndexChanged += delegate { if (!syncUi) OnOldInputChanged(); };
+            g6.Controls.Add(cmbSsd);
             g6.Controls.Add(Ui.Label("SSM", 14, 66, 60, Ui.LabelH));
-            g6.Controls.Add(Ui.Combo(new string[] { "正常", "故障", "无效", "测试" }, 14, 90, 170, 22));
+            cmbSsm = Ui.Combo(new string[] { "正常", "故障", "无效", "测试" }, 14, 90, 170, 22);
+            cmbSsm.SelectedIndex = 0;
+            cmbSsm.SelectedIndexChanged += delegate { if (!syncUi) OnOldInputChanged(); };
+            g6.Controls.Add(cmbSsm);
             g6.Controls.Add(Ui.Label("校验位", 14, 116, 70, Ui.LabelH));
-            g6.Controls.Add(Ui.Combo(new string[] { "奇校验", "偶校验" }, 14, 140, 170, 22));
+            cmbParity = Ui.Combo(new string[] { "奇校验", "偶校验" }, 14, 140, 170, 22);
+            cmbParity.SelectedIndex = 1;
+            cmbParity.SelectedIndexChanged += delegate { if (!syncUi) OnOldInputChanged(); };
+            g6.Controls.Add(cmbParity);
 
             // 7. 板卡参数（三个微调框 + 名称）
             Panel g7 = Group(page, "板卡参数", 16, 793, 308, 104);
-            g7.Controls.Add(Spin(14, 22));
+            spinTxCh = Spin(14, 22);
+            spinRxCh = Spin(14, 50);
+            spinCardId = Spin(14, 78);
+            spinTxCh.ValueChanged += delegate { if (!syncUi) OnOldInputChanged(); };
+            spinRxCh.ValueChanged += delegate { if (!syncUi) OnOldInputChanged(); };
+            spinCardId.ValueChanged += delegate { if (!syncUi) OnOldInputChanged(); };
+            g7.Controls.Add(spinTxCh);
             g7.Controls.Add(Ui.Label("发送通道", 88, 24, 160, Ui.LabelH));
-            g7.Controls.Add(Spin(14, 50));
+            g7.Controls.Add(spinRxCh);
             g7.Controls.Add(Ui.Label("接收通道", 88, 52, 160, Ui.LabelH));
-            g7.Controls.Add(Spin(14, 78));
+            g7.Controls.Add(spinCardId);
             g7.Controls.Add(Ui.Label("CardId", 88, 80, 160, Ui.LabelH));
 
             // 8. 状态栏
@@ -513,14 +550,26 @@ namespace ProductCtrl
         }
 
         // 一行：左数值框 + 右名称（参考图 飞机发送给APU的数据）
-        private void SendRow(Control host, string name, string unit, int y)
+        // 老 429-88「发送参数」是输入控件：做成可编辑文本框（白底凹陷），改值即组字发送
+        private TextBox SendRow(Control host, string name, string unit, int y)
         {
-            host.Controls.Add(Box(unit.Length == 0 ? "0" : "0 " + unit, 10, y, 120, 22));
+            TextBox t = new TextBox();
+            t.Location = new Point(10, y);
+            t.Size = new Size(120, 22);
+            t.BackColor = FieldBg;
+            t.ForeColor = Ui.Text;
+            t.BorderStyle = BorderStyle.Fixed3D;
+            t.Font = Ui.FS;
+            t.TextAlign = HorizontalAlignment.Left;
+            t.Text = "0";
+            t.TextChanged += delegate { if (!syncUi) OnOldInputChanged(); };
+            host.Controls.Add(t);
             host.Controls.Add(Ui.Label(name, 138, y, 162, 22));
+            return t;
         }
 
-        // 一行箭头指示灯 + 名称
-        private void LedRow(Control host, string name, int y)
+        // 一行箭头指示灯 + 名称（老 429-88 为可点选的布尔输入：点一下亮/灭，写入对应发送字位）
+        private LedButton LedRow(Control host, string name, int y)
         {
             LedButton led = new LedButton();
             led.Location = new Point(10, y);
@@ -528,8 +577,115 @@ namespace ProductCtrl
             led.Text = "";
             led.BackColor = Ui.FpLedOff;
             led.TabStop = false;
+            led.Cursor = Cursors.Hand;
+            led.Click += delegate
+            {
+                led.On = !led.On;
+                led.Invalidate();
+                if (!syncUi) OnOldInputChanged();
+            };
             host.Controls.Add(led);
             host.Controls.Add(Ui.Label(name, 44, y, 254, 22));
+            return led;
+        }
+
+        // ---------------- 老 429-88 输入绑定 ----------------
+        private static int ParseInt(string text, int def)
+        {
+            int v;
+            return int.TryParse((text ?? "").Trim(), out v) ? v : def;
+        }
+
+        // 控件 → Old429State.Inputs，重新组 10 个发送字并立即写卡（未开卡则只组字刷新发送表）
+        private void OnOldInputChanged()
+        {
+            if (syncUi) return;
+            Old429Inputs i = Old429State.Inputs;
+            i.BleedDemand = ParseInt(tbBleedDemand.Text, i.BleedDemand);
+            i.BleedFlow = ParseInt(tbBleedFlow.Text, i.BleedFlow);
+            i.Tat = ParseInt(tbTat.Text, i.Tat);
+            i.Alt = ParseInt(tbAlt.Text, i.Alt);
+            i.Mach = ParseInt(tbMach.Text, i.Mach);
+            i.Cas = ParseInt(tbCas.Text, i.Cas);
+            i.Lost429 = ledLost429.On;
+            i.Lost429A = ledLostA.On;
+            i.Lost429B = ledLostB.On;
+            i.Ground = cmbAir.SelectedIndex == 1;
+            i.Valve = ledValve.On;
+            i.EStop = ledEStop.On;
+            i.Year = (int)spinYear.Value;
+            i.Month = (int)spinMonth.Value;
+            i.Day = (int)spinDay.Value;
+            i.Hour = (int)spinHour.Value;
+            i.Minute = (int)spinMinute.Value;
+            i.Second = (int)spinSecond.Value;
+            i.Ssd = cmbSsd.SelectedIndex == 1 ? 1 : 0;
+            switch (cmbSsm.SelectedIndex)
+            {
+                case 1: i.Ssm = 0; break;   // 故障
+                case 2: i.Ssm = 1; break;   // 无效
+                case 3: i.Ssm = 2; break;   // 测试
+                default: i.Ssm = 3; break;  // 正常
+            }
+            i.Parity = cmbParity.SelectedIndex == 0 ? 1 : 0;   // 奇校验=1 偶校验=0
+            i.TxChannel = Math.Min(7, (int)spinTxCh.Value);
+            i.RxChannel = Math.Min(3, (int)spinRxCh.Value);
+            i.CardId = (int)spinCardId.Value;
+            if (!Old429.IsActive) return;
+            int n; bool sim; string msg;
+            if (CommHub.Arinc429.Status.Opened) CommHub.Arinc429.SendNow(out n, out sim, out msg);
+            else Old429State.BuildTxWords();
+        }
+
+        // Old429State.Inputs → 控件（共享变量「引气流量」覆盖标号 49 等外部变化回显）
+        private void SyncOldUi()
+        {
+            if (!Old429.IsActive || syncUi) return;
+            if (tbBleedDemand == null) return;
+            Old429Inputs i = Old429State.Inputs;
+            syncUi = true;
+            try
+            {
+                SetText(tbBleedDemand, i.BleedDemand.ToString());
+                SetText(tbBleedFlow, i.BleedFlow.ToString());
+                SetText(tbTat, i.Tat.ToString());
+                SetText(tbAlt, i.Alt.ToString());
+                SetText(tbMach, i.Mach.ToString());
+                SetText(tbCas, i.Cas.ToString());
+                ledLost429.On = i.Lost429;
+                ledLostA.On = i.Lost429A;
+                ledLostB.On = i.Lost429B;
+                ledValve.On = i.Valve;
+                ledEStop.On = i.EStop;
+                if (cmbAir.SelectedIndex != (i.Ground ? 1 : 0)) cmbAir.SelectedIndex = i.Ground ? 1 : 0;
+                SetSpin(spinYear, i.Year);
+                SetSpin(spinMonth, i.Month);
+                SetSpin(spinDay, i.Day);
+                SetSpin(spinHour, i.Hour);
+                SetSpin(spinMinute, i.Minute);
+                SetSpin(spinSecond, i.Second);
+                if (cmbSsd.SelectedIndex != (i.Ssd & 1)) cmbSsd.SelectedIndex = i.Ssd & 1;
+                int ssmIdx = i.Ssm == 0 ? 1 : i.Ssm == 1 ? 2 : i.Ssm == 2 ? 3 : 0;
+                if (cmbSsm.SelectedIndex != ssmIdx) cmbSsm.SelectedIndex = ssmIdx;
+                int parIdx = i.Parity == 1 ? 0 : 1;
+                if (cmbParity.SelectedIndex != parIdx) cmbParity.SelectedIndex = parIdx;
+                SetSpin(spinTxCh, i.TxChannel);
+                SetSpin(spinRxCh, i.RxChannel);
+                SetSpin(spinCardId, i.CardId);
+            }
+            finally { syncUi = false; }
+        }
+
+        private static void SetText(TextBox t, string v)
+        {
+            if (t != null && t.Text != v) t.Text = v;
+        }
+
+        private static void SetSpin(NumericUpDown n, int v)
+        {
+            if (n == null) return;
+            decimal want = v < (int)n.Minimum ? n.Minimum : v > (int)n.Maximum ? n.Maximum : v;
+            if (n.Value != want) n.Value = want;
         }
 
         private static Label Box(string text, int x, int y, int w, int h)
@@ -565,33 +721,47 @@ namespace ProductCtrl
         private void Rebuild()
         {
             if (list == null || txList == null) return;
+            builtOld = Old429.IsActive;
             int n = FillGrid(list, "RX");
             int m = FillGrid(txList, "TX");
-            status.Text = App.NewProtoEnabled
-                ? "接收 " + n + " 条 / 发送 " + m + " 条（RX " + ProtocolRepo.CountRx +
-                  " / TX " + ProtocolRepo.CountTx + "）"
-                : "老版软件不含 2019/2034 协议信号（接收 0 条 / 发送 0 条）";
+            status.Text = builtOld
+                ? "老版 429-88：收 " + n + " 条 / 发 " + m + " 条"
+                : "接收 " + n + " 条 / 发送 " + m + " 条（RX " + ProtocolRepo.CountRx +
+                  " / TX " + ProtocolRepo.CountTx + "）";
             if (list.Rows.Count > 0) list.Rows[0].Selected = true;
             if (txList.Rows.Count > 0) txList.Rows[0].Selected = true;
+            SyncOldUi();
             ShowBits(SelectedSignal());
         }
+
+        // 老表标号十进制显示；新协议表标号八进制显示
+        private static string GridLabel(ArincSignal s) { return s.OldTable ? s.Label.ToString() : s.LabelOct; }
+        private static string SsdOf(ArincSignal s) { return s.OldTable ? (s.SsdText ?? "") : "ARINC429A"; }
+        private static string ValText(ArincSignal s) { return s.OldTable ? (s.ValueText ?? "") : Fmt(s.Value); }
 
         // 按方向把标号填进对应列表，返回条数
         private static int FillGrid(DataGridView g, string dir)
         {
             g.Rows.Clear();
-            // 老版软件（不含 2019/2034）：协议信号仓库仅服务分版 exe，老版界面不再列出新协议信号
-            if (!App.NewProtoEnabled) return 0;
             List<ArincSignal> items = new List<ArincSignal>();
-            // 只显示当前激活协议的标号：Signals 同时含 2019/2034 两套，
-            // 不过滤会把两个协议的标号混在一起，且当前协议外的值始终为空。
-            string active = ProtocolRepo.ActiveProtocol;
-            foreach (ArincSignal s in ProtocolRepo.Signals)
-                if (s.Direction == dir && (string.IsNullOrEmpty(active) || s.Protocol == active)) items.Add(s);
-            items.Sort(delegate(ArincSignal a, ArincSignal b) { return a.Label.CompareTo(b.Label); });
+            if (Old429.IsActive)
+            {
+                // 老版 429-88：接收表 182 行（原 DataHander 表常量行序）/ 发送表 10 行（原 DataSender 表序）
+                List<Old429Row> rows = dir == "RX" ? Old429State.RxRows : Old429State.TxRows;
+                for (int i = 0; i < rows.Count; i++) items.Add(rows[i].Sig);
+            }
+            else
+            {
+                // 只显示当前激活协议的标号：Signals 同时含 2019/2034 两套，
+                // 不过滤会把两个协议的标号混在一起，且当前协议外的值始终为空。
+                string active = ProtocolRepo.ActiveProtocol;
+                foreach (ArincSignal s in ProtocolRepo.Signals)
+                    if (s.Direction == dir && (string.IsNullOrEmpty(active) || s.Protocol == active)) items.Add(s);
+                items.Sort(delegate(ArincSignal a, ArincSignal b) { return a.Label.CompareTo(b.Label); });
+            }
             foreach (ArincSignal s in items)
             {
-                int i = g.Rows.Add(s.LabelOct, s.Name, "ARINC429A", Fmt(s.Value),
+                int i = g.Rows.Add(GridLabel(s), s.Name, SsdOf(s), ValText(s),
                     Unit(s.Unit), s.SsmText);
                 g.Rows[i].Tag = s;
                 g.Rows[i].HeaderCell.Value = (i + 1).ToString();
@@ -624,7 +794,7 @@ namespace ProductCtrl
             }
             if (bitTitle != null)
             {
-                bitBase = s.LabelOct + " " + s.Name + "  0x" + s.RawWord.ToString("X8");
+                bitBase = GridLabel(s) + " " + s.Name + "  0x" + s.RawWord.ToString("X8");
                 bitTitle.Text = bitBase;
             }
             // 相邻同类型位归档成一条，单列自上而下排列，多了上下滚
@@ -749,12 +919,27 @@ namespace ProductCtrl
         // ---------------- 刷新 ----------------
         public void RefreshValues()
         {
+            if (builtOld != Old429.IsActive) Rebuild();   // 协议切换（新协议↔老 429-88）后重填列表
+            if (Old429.IsActive && snBox != null)
+            {
+                string snNow = "x " + Old429State.CardSN.ToString("X8");
+                if (snBox.Text != snNow) snBox.Text = snNow;
+            }
             if (VarBus.TotalVersion == lastVersion) return;
             lastVersion = VarBus.TotalVersion;
 
             RefreshGrid(list);
             RefreshGrid(txList);
-            bool on = !App.SimulateMode || ProtocolRepo.Signals.Count > 0;
+            bool on;
+            if (Old429.IsActive)
+            {
+                on = Old429State.WorkStatus;
+                SyncOldUi();
+            }
+            else
+            {
+                on = !App.SimulateMode || ProtocolRepo.Signals.Count > 0;
+            }
             ledState.BackColor = on ? Ui.FpLedOn : Ui.FpLedOff;
 
             // 选中标号的位值跟着刷新（原始字每次收到都会变）；解析表被用户滚动/点击过就先不动它
@@ -776,7 +961,12 @@ namespace ProductCtrl
             {
                 ArincSignal s = row.Tag as ArincSignal;
                 if (s == null) continue;
-                string v = Fmt(s.Value);
+                if (s.OldTable)
+                {
+                    string sd = s.SsdText ?? "";
+                    if (row.Cells[2].Value as string != sd) row.Cells[2].Value = sd;
+                }
+                string v = ValText(s);
                 if (row.Cells[3].Value as string != v) row.Cells[3].Value = v;
                 string ss = s.SsmText;
                 if (row.Cells[5].Value as string != ss) row.Cells[5].Value = ss;
@@ -809,25 +999,33 @@ namespace ProductCtrl
 
         private void CollectLog(string dir, List<LogLine> lines)
         {
-            foreach (ArincSignal s in ProtocolRepo.Signals)
+            if (Old429.IsActive)
             {
-                if (s.Direction != dir) continue;
-                long old;
-                bool has = lastVer.TryGetValue(s, out old);
-                if (has && old == s.Version) continue;
-                lastVer[s] = s.Version;
-                if (!has) continue;
-                string unit = Unit(s.Unit);
-                LogLine ln = new LogLine();
-                ln.T = DateTime.Now;
-                ln.Text = "[" + ln.T.ToString("HH:mm:ss.fff") + "] "
-                    + s.LabelOct + "  " + s.Name + " = " + Fmt(s.Value)
-                    + (unit.Length > 0 ? " " + unit : "")
-                    + "  SSM " + s.SsmText
-                    + "  0x" + s.RawWord.ToString("X8");
-                lines.Add(ln);
-                logDirty = true;
+                List<Old429Row> rows = dir == "RX" ? Old429State.RxRows : Old429State.TxRows;
+                for (int i = 0; i < rows.Count; i++) CollectLogOne(rows[i].Sig, dir, lines);
+                return;
             }
+            foreach (ArincSignal s in ProtocolRepo.Signals) CollectLogOne(s, dir, lines);
+        }
+
+        private void CollectLogOne(ArincSignal s, string dir, List<LogLine> lines)
+        {
+            if (s.Direction != dir) return;
+            long old;
+            bool has = lastVer.TryGetValue(s, out old);
+            if (has && old == s.Version) return;
+            lastVer[s] = s.Version;
+            if (!has) return;
+            string unit = Unit(s.Unit);
+            LogLine ln = new LogLine();
+            ln.T = DateTime.Now;
+            ln.Text = "[" + ln.T.ToString("HH:mm:ss.fff") + "] "
+                + GridLabel(s) + "  " + s.Name + " = " + ValText(s)
+                + (unit.Length > 0 ? " " + unit : "")
+                + "  SSM " + s.SsmText
+                + "  0x" + s.RawWord.ToString("X8");
+            lines.Add(ln);
+            logDirty = true;
         }
 
         // 只保留最近一分钟的日志，更早的自动清掉
