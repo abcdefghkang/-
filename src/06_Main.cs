@@ -110,8 +110,8 @@ namespace ProductCtrl
         {
             string[] dirs = new string[] {
                 Path.Combine(App.ExeDir, "..", "硬件驱动和协议", "CHR32XXX", "Labview", "VIs", "VIs"),
-                @"C:\Users\heiyashi\Desktop\161\产品测控软件\硬件驱动和协议\CHR32XXX\Labview\VIs\VIs",
-                Path.Combine(App.ExeDir, "..", "产品测控软件 - 副本", "上位机程序", "429通信", "神州飞航429_88", "AEC429_PCI_88S3"),
+                // 2026-12-18 路径迁移：原工程目录
+                Path.Combine(App.ExeDir, "..", "..", "..", "原有工程", "临时台产品侧", "新建文件夹", "产品测控软件 - 副本", "上位机程序", "429通信", "神州飞航429_88", "AEC429_PCI_88S3"),
                 App.ExeDir,
             };
             foreach (string d in dirs)

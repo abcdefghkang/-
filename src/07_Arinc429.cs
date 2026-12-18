@@ -286,7 +286,8 @@ namespace ProductCtrl
                 dllDir,
                 App.ExeDir,
                 System.IO.Path.Combine(App.ExeDir, "429"),
-                @"C:\Users\heiyashi\Desktop\161\产品测控软件\_2018基线_20261213\上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3"
+                // 2026-12-18 路径迁移：原工程 429 驱动目录
+                System.IO.Path.Combine(App.ExeDir, "..", "..", "..", "原有工程", "临时台产品侧", "新建文件夹", "产品测控软件 - 副本", "上位机程序", "429通信", "神州飞航429_88", "AEC429_PCI_88S3")
             };
             for (int i = 0; i < dirs.Length; i++)
             {

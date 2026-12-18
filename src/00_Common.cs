@@ -367,10 +367,9 @@ namespace ProductCtrl
             if (!string.IsNullOrEmpty(env)) candidates.Add(env);
             candidates.Add(exeDir);
             candidates.Add(Path.Combine(exeDir, "资源配置"));
-            candidates.Add(Path.Combine(exeDir, "..", "..", "产品测控软件 - 副本", "上位机程序", "协议控制", "资源配置"));
-            candidates.Add(Path.Combine(exeDir, "..", "产品测控软件 - 副本", "上位机程序", "协议控制", "资源配置"));
+            // 2026-12-18 路径迁移：原工程在 <项目总根>\原有工程\临时台产品侧\新建文件夹\产品测控软件 - 副本
+            candidates.Add(Path.Combine(exeDir, "..", "..", "..", "原有工程", "临时台产品侧", "新建文件夹", "产品测控软件 - 副本", "上位机程序", "协议控制", "资源配置"));
             candidates.Add(@"D:\资源配置");
-            candidates.Add(@"C:\Users\heiyashi\Desktop\161\产品测控软件\产品测控软件 - 副本\上位机程序\协议控制\资源配置");
 
             foreach (string c in candidates)
             {

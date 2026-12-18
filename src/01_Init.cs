@@ -204,8 +204,8 @@ namespace ProductCtrl
                 Path.Combine(App.ExeDir, "..", "原有配置", "产品测控数据库.accdb"),
                 Path.Combine(root, "产品测控数据库.accdb"),
                 Path.Combine(root, "..", "..", "硬件驱动和协议", "产品测控数据库.accdb"),
-                @"C:\Users\heiyashi\Desktop\161\产品测控软件\硬件驱动和协议\产品测控数据库.accdb",
-                @"C:\Users\heiyashi\Desktop\新建文件夹 (2)\产品测控软件\产品测控数据库.accdb"
+                // 2026-12-18 路径迁移：原工程在 <项目总根>\原有工程\临时台产品侧\新建文件夹\产品测控软件 - 副本
+                Path.Combine(App.ExeDir, "..", "..", "..", "原有工程", "临时台产品侧", "新建文件夹", "产品测控软件 - 副本", "产品测控数据库.accdb")
             };
             foreach (string c in cand)
             {

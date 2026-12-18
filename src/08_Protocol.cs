@@ -385,8 +385,6 @@ namespace ProductCtrl
                 Path.Combine(App.ExeDir, "src"),
                 Path.Combine(App.ExeDir, ".."),
                 Path.Combine(App.ExeDir, "..", "src"),
-                @"C:\Users\heiyashi\Desktop\161\产品测控软件\CSharpRewrite\src",
-                @"C:\Users\heiyashi\Desktop\161\产品测控软件\CSharpRewrite\bin",
             };
             foreach (string d in dirs)
             {
