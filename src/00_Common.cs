@@ -266,6 +266,8 @@ namespace ProductCtrl
         // 429 协议库：工程源码根目录下「协议库\TestData.mdb」是给用户直接用 Access 修改的唯一主副本，
         // 含 429协议信号表/429信号位定义表，程序每次初始化时读取。发布版回退 exe 旁副本。
         public static string ProtocolMdbPath = "";
+        // 资源配置库（产品测控数据库.accdb）：原工程串口/校准/板卡/传感器/控件配置来源
+        public static string AccdbPath = "";
         public static string IniPath = "";
         public static string ExeDir = "";
         public static bool Initialized = false;

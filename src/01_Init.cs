@@ -114,6 +114,14 @@ namespace ProductCtrl
             // 3) 用户表：优先取资源配置新库（产品测控数据库.accdb），旧协议库作兜底
             LoadUsers(root, ref allOk);
 
+            // 3.1) 资源配置库整体载入（原工程：串口配置/校准K,B/板卡资源/传感器/控件配置）
+            try
+            {
+                App.AccdbPath = FindAccdb(root);
+                AccdbConfig.Load();
+            }
+            catch (Exception ex) { App.Log("ACC 配置库加载异常: " + ex.Message); }
+
             // 4) CSV：AI/DI/AO/DO 信号配置
             string[] kinds = new string[] { "AI", "DI", "AO", "DO" };
             foreach (string k in kinds)

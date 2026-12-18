@@ -92,6 +92,8 @@ namespace ProductCtrl
             loaded = Total > 0;
             msg = "载入 IO 配置 AI=" + Ai.Count + " DI=" + Di.Count + " AO=" + Ao.Count + " DO=" + Do.Count;
             App.Log(msg);
+            // 原工程校准系数存在 accdb：[04 软件信息查询总表]/[01 软件配置表] 的 校准K/校准B 覆盖 CSV 的 1/0
+            if (loaded) AccdbConfig.ApplyCalibration();
             return loaded;
         }
 

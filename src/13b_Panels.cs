@@ -1387,6 +1387,13 @@ namespace ProductCtrl
 
         public static void Load()
         {
+            // 原工程校准系数主存于 accdb（04 软件信息查询总表 为实际校准值）；
+            // accdb 有校准值即采用，否则回退 TestData.mdb「校准系数」表 / CSV。
+            if (AccdbConfig.ApplyCalibration() > 0)
+            {
+                App.Log("校准系数: 已从 accdb 载入");
+                return;
+            }
             if (!LoadDb()) LoadCsv();
         }
 
@@ -1515,6 +1522,8 @@ namespace ProductCtrl
             if (s == null) return;
             SaveCsv(kind, s);
             SaveDb(kind, s);
+            // 同步写回原工程 accdb 的 [01 软件配置表] 与 [04 软件信息查询总表]
+            AccdbConfig.SaveCalibration(s);
         }
 
         private static void SaveCsv(string kind, SignalDef s)

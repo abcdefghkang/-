@@ -491,26 +491,27 @@ namespace ProductCtrl
             StringBuilder sb = new StringBuilder();
             string m;
 
-            string comPower = App.IniGet("串口", "电源") ;
+            // 缺省端口取 accdb [01 串口配置]，INI [串口] 显式项优先
+            string comPower = App.IniGet("串口", "电源");
             if (string.IsNullOrEmpty(comPower)) comPower = App.IniGet("Serial", "Power");
-            if (string.IsNullOrEmpty(comPower)) comPower = "COM11";
+            if (string.IsNullOrEmpty(comPower)) comPower = AccdbConfig.Com3("程控电源", "APSC电源控制", "COM11");
             Power.Open(comPower, out m); sb.AppendLine("电源 " + m);
 
             string comShield = App.IniGet("串口", "光盾");
-            if (string.IsNullOrEmpty(comShield)) comShield = "COM10";
-            Shield.Open(comShield, 38400, 1, out m); sb.AppendLine("光盾 " + m);
+            if (string.IsNullOrEmpty(comShield)) comShield = AccdbConfig.Com3("光盾", "PORT4", "COM10");
+            Shield.Open(comShield, AccdbConfig.Baud3("光盾", "PORT4", "COM10", 38400), 1, out m); sb.AppendLine("光盾 " + m);
 
-            // 01_串口配置.csv PORT7 = COM13 115200 8E1；起动电机串口_LV2.vi 默认 COM13
+            // 01 串口配置 PORT7 = COM13 115200 8E1；起动电机串口_LV2.vi 默认 COM13
             string comMotor = App.IniGet("串口", "电机");
-            if (string.IsNullOrEmpty(comMotor)) comMotor = "COM13";
-            Motor.Open(comMotor, 115200, out m); sb.AppendLine("电机 " + m);
+            if (string.IsNullOrEmpty(comMotor)) comMotor = AccdbConfig.Com3("电机", "PORT7", "COM13");
+            Motor.Open(comMotor, AccdbConfig.Baud3("电机", "PORT7", "COM13", 115200), out m); sb.AppendLine("电机 " + m);
 
             string comB = App.IniGet("串口", "RIU4B");
-            if (string.IsNullOrEmpty(comB)) comB = "COM7";
+            if (string.IsNullOrEmpty(comB)) comB = AccdbConfig.Com3("RIU4B", "4B", "COM7");
             Riu4B.Open(comB, 115200, Parity.Even, 8, StopBits.One, out m); sb.AppendLine("RIU4B " + m);
 
             string comC = App.IniGet("串口", "RIU4C");
-            if (string.IsNullOrEmpty(comC)) comC = "COM8";
+            if (string.IsNullOrEmpty(comC)) comC = AccdbConfig.Com3("RIU4C", "4C", "COM8");
             Riu4C.Open(comC, 115200, Parity.Even, 8, StopBits.One, out m); sb.AppendLine("RIU4C " + m);
 
             Opened = true;

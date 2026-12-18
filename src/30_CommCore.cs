@@ -539,9 +539,13 @@ namespace ProductCtrl
 
         public bool Open(out string msg)
         {
-            string com = CommHub.Value("power.com", CommHub.IniOr("串口", "电源", "COM11"));
-            int baud = CommHub.IntValue("power.baud", 9600);
-            Devices.Power.Addr = CommHub.IntValue("power.addr", 6);
+            // 缺省端口/波特率/GEN 地址取 accdb [01 串口配置] 的「程控电源」行（改库即生效）
+            string pDefCom = AccdbConfig.Com3("程控电源", "APSC电源控制", "COM11");
+            int pDefBaud = AccdbConfig.Baud3("程控电源", "APSC电源控制", "COM11", 9600);
+            int pDefAddr = AccdbConfig.GenAddr3("程控电源", "APSC电源控制", "COM11", 6);
+            string com = CommHub.Value("power.com", CommHub.IniOr("串口", "电源", pDefCom));
+            int baud = CommHub.IntValue("power.baud", pDefBaud);
+            Devices.Power.Addr = CommHub.IntValue("power.addr", pDefAddr);
             st.Endpoint = com + " " + baud + " 8N1 GEN Addr=" + Devices.Power.Addr;
             bool ok = Devices.Power.Open(com, baud, out msg);
             st.Opened = true;
@@ -611,10 +615,12 @@ namespace ProductCtrl
 
         public bool Open(out string msg)
         {
-            // 光盾不在 TestData.mdb 串口通道配置表里（该表只登记 RIU 4B/4C），
-            // 端口取 INI，缺省按 01_串口配置.csv PORT4：COM10 38400 8N1。
-            string com = CommHub.Value("shield.com", CommHub.IniOr("串口", "光盾", "COM10"));
-            int baud = CommHub.IntValue("shield.baud", 38400);
+            // 光盾不在 TestData.mdb 串口通道配置表里（该表只登记 RIU 4B/4C）；
+            // 缺省取 accdb [01 串口配置]（PORT4：COM10 38400 8N1），INI [串口] 显式项仍优先。
+            string sDefCom = AccdbConfig.Com3("光盾", "PORT4", "COM10");
+            int sDefBaud = AccdbConfig.Baud3("光盾", "PORT4", "COM10", 38400);
+            string com = CommHub.Value("shield.com", CommHub.IniOr("串口", "光盾", sDefCom));
+            int baud = CommHub.IntValue("shield.baud", sDefBaud);
             byte slave = (byte)CommHub.IntValue("shield.slave", CommHub.IniInt("串口", "光盾从站", 1));
             ReadBase = (ushort)CommHub.IntValue("shield.regbase", ReadBase);
             ReadCount = (ushort)CommHub.IntValue("shield.regcount", ReadCount);
@@ -685,8 +691,11 @@ namespace ProductCtrl
 
         public bool Open(out string msg)
         {
-            string com = CommHub.Value("motor.com", CommHub.IniOr("串口", "电机", "COM13"));
-            int baud = CommHub.IntValue("motor.baud", 115200);
+            // 缺省取 accdb [01 串口配置]（PORT7：COM13 115200 8E1），INI 显式项优先
+            string mDefCom = AccdbConfig.Com3("电机", "PORT7", "COM13");
+            int mDefBaud = AccdbConfig.Baud3("电机", "PORT7", "COM13", 115200);
+            string com = CommHub.Value("motor.com", CommHub.IniOr("串口", "电机", mDefCom));
+            int baud = CommHub.IntValue("motor.baud", mDefBaud);
             int parity = CommHub.IntValue("motor.parity", 2);
             int stop = CommHub.IntValue("motor.stop", 1);
             Devices.Motor.Slave = (byte)CommHub.IntValue("motor.slave", 1);
@@ -1285,6 +1294,18 @@ namespace ProductCtrl
                 }
             }
 
+            // 原工程 accdb [01 串口配置] 的 RIU4B / RIU4C 行为准（改库即生效）
+            AccSerial aser = AccdbConfig.FindSerial3(which == "4B" ? "RIU4B" : "RIU4C",
+                which == "4B" ? "4B" : "4C", which == "4B" ? "COM7" : "COM8");
+            if (aser != null)
+            {
+                if (aser.Com.Length > 0) com = aser.Com;
+                if (aser.Baud > 0) baud = aser.Baud;
+                if (aser.DataBits > 0) dataBits = aser.DataBits;
+                if (aser.Parity >= 0) parity = aser.Parity;
+                if (aser.StopBits > 0) stop = aser.StopBits;
+            }
+
             // 收发报文号/帧长优先来自用户可编辑的「协议版本规则表」（按当前版本键匹配），
             // 这样在 Access 里改表名/规则重启即生效；规则表不可用或该版本无规则时回退主库「串口消息描述表」。
             VersionRule vr = VersionRules.ByKey(ProtocolVersion);
@@ -1396,11 +1417,15 @@ namespace ProductCtrl
             d["pxi.port"] = IniInt("系统信息", "目标机端口", PxiLink.Port).ToString();
             d["a429.rxch"] = "1"; d["a429.txch"] = "1"; d["a429.period"] = "10";
             d["a429.rxcount"] = "4"; d["a429.txcount"] = "8";
-            d["power.com"] = IniOr("串口", "电源", "COM11"); d["power.baud"] = "9600"; d["power.addr"] = "6";
-            d["shield.com"] = IniOr("串口", "光盾", "COM10"); d["shield.baud"] = "38400";
+            d["power.com"] = IniOr("串口", "电源", AccdbConfig.Com3("程控电源", "APSC电源控制", "COM11"));
+            d["power.baud"] = AccdbConfig.Baud3("程控电源", "APSC电源控制", "COM11", 9600).ToString();
+            d["power.addr"] = AccdbConfig.GenAddr3("程控电源", "APSC电源控制", "COM11", 6).ToString();
+            d["shield.com"] = IniOr("串口", "光盾", AccdbConfig.Com3("光盾", "PORT4", "COM10"));
+            d["shield.baud"] = AccdbConfig.Baud3("光盾", "PORT4", "COM10", 38400).ToString();
             d["shield.slave"] = IniInt("串口", "光盾从站", 1).ToString();
             d["shield.regbase"] = "0"; d["shield.regcount"] = "4";
-            d["motor.com"] = IniOr("串口", "电机", "COM13"); d["motor.baud"] = "115200";
+            d["motor.com"] = IniOr("串口", "电机", AccdbConfig.Com3("电机", "PORT7", "COM13"));
+            d["motor.baud"] = AccdbConfig.Baud3("电机", "PORT7", "COM13", 115200).ToString();
             d["motor.parity"] = "2"; d["motor.stop"] = "1"; d["motor.slave"] = "1";
             d["sv.host"] = SharedVars.Host;
 
