@@ -90,23 +90,15 @@ namespace ProductCtrl
             catch { return -1; }
         }
 
-        // 把命令码写入含「系统运行命令」字段的报文
+        // 把命令码写入发送帧命令字段（全/1B/128=「APSC运行命令1」，20A/20A_C/2A=「APSC运行命令字1」，
+        //   由 RiuProtocol.TxCommandField() 按协议版本规则表发报文号自适应）：
+        //   BuildTx 自动补包头/帧计数/帧长度/时/分/秒/年/月/日/校验和1/2（同原 LabVIEW 下发链）
         private static byte[] BuildCommandFrame(int code)
         {
             if (!RiuProtocol.Loaded) return null;
-            int msgId = -1;
-            string fieldName = "";
-            for (int i = 0; i < RiuProtocol.Fields.Count; i++)
-            {
-                RiuField f = RiuProtocol.Fields[i];
-                if (f.Name != "系统运行命令") continue;
-                msgId = f.MsgId; fieldName = f.Name;
-                break;
-            }
-            if (msgId < 0) return null;
             Dictionary<string, double> v = new Dictionary<string, double>();
-            v[fieldName] = code;
-            return RiuProtocol.Build(msgId, v);
+            v[RiuProtocol.TxCommandField()] = code;
+            return RiuProtocol.BuildTx(v);
         }
 
         // 实时模式走对应串口，模拟模式只组帧

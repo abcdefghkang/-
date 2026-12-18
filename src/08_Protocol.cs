@@ -173,7 +173,7 @@ namespace ProductCtrl
         {
             int cnt = 0;
             using (OleDbCommand q = new OleDbCommand(
-                "SELECT [协议],[方向],[标号OCT],[信号名称],[范围],[单位],[分辨率],[周期ms],[码制],[信号类型],[源],[目标],[说明] FROM [" + table + "] ORDER BY [ID]", c))
+                "SELECT [协议],[方向],[标号],[信号名称],[范围],[单位],[分辨率],[周期ms],[码制],[信号类型],[源],[目标],[说明] FROM [" + table + "] ORDER BY [ID]", c))
             using (OleDbDataReader r = q.ExecuteReader())
             {
                 while (r.Read())
@@ -210,7 +210,7 @@ namespace ProductCtrl
         {
             int cnt = 0;
             using (OleDbCommand q = new OleDbCommand(
-                "SELECT [协议],[方向],[标号OCT],[位],[说明] FROM [" + table + "] ORDER BY [ID]", c))
+                "SELECT [协议],[方向],[标号],[位],[信号名称] FROM [" + table + "] ORDER BY [ID]", c))
             using (OleDbDataReader r = q.ExecuteReader())
             {
                 while (r.Read())
@@ -274,7 +274,7 @@ namespace ProductCtrl
             return n;
         }
 
-        // 位定义：协议,方向,标号OCT,位,说明
+        // 位定义：协议,方向,标号,位,信号名称（统一列名后位名从"信号名称"列读取）
         private static int LoadBits()
         {
             string csv = FindFile("429_bits.csv");

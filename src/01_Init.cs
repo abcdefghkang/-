@@ -13,9 +13,11 @@ namespace ProductCtrl
         public static string[] DbTables = new string[] {
             "01_用户管理", "APS系统运行命令表", "EVENT数据包",
             "HMC码0数据包定义", "HMC码1数据包定义", "串口通道配置表",
-            "串口消息描述表", "协议版本加载", "协议信号解析定义表",
+            "串口消息描述表", "协议版本加载",
             "循环故障码", "粘贴错误"
         };
+        // 注：协议信号解析定义表已按版本拆为 6 张分表（协议信号解析定义表_<版本键>），
+        // 由 RiuProtocol 从可编辑分表读取，不再加载合并表，避免"两个2019/2034"重复来源。
 
         public static bool Run(out string message)
         {

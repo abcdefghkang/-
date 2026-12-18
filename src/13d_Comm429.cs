@@ -579,8 +579,11 @@ namespace ProductCtrl
         {
             g.Rows.Clear();
             List<ArincSignal> items = new List<ArincSignal>();
+            // 只显示当前激活协议的标号：Signals 同时含 2019/2034 两套，
+            // 不过滤会把两个协议的标号混在一起，且当前协议外的值始终为空。
+            string active = ProtocolRepo.ActiveProtocol;
             foreach (ArincSignal s in ProtocolRepo.Signals)
-                if (s.Direction == dir) items.Add(s);
+                if (s.Direction == dir && (string.IsNullOrEmpty(active) || s.Protocol == active)) items.Add(s);
             items.Sort(delegate(ArincSignal a, ArincSignal b) { return a.Label.CompareTo(b.Label); });
             foreach (ArincSignal s in items)
             {

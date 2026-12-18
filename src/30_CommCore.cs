@@ -211,6 +211,8 @@ namespace ProductCtrl
 
             byte[] frame = RiuProtocol.Build(TxMsgId, vals, TxLen);
             if (frame.Length == 0) { st.Err++; st.LastError = "组帧失败：报文 " + TxMsgId; return; }
+            // 日期/时间字段自动取系统时间（同原 LabVIEW 01_Obtain Date And Time 下发链）
+            RiuProtocol.FillDateTime(TxMsgId, frame);
             LastTxHex = HexOf(frame);
 
             if (!link.Simulated)

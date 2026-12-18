@@ -18,9 +18,9 @@ namespace ProductCtrl
     public sealed class RiuMainWindow : Form
     {
         private readonly RiuMainPanel riu = new RiuMainPanel();
-        // 两个新界面：2019（J4900-2019-A）与 2034（2034全电台）各一个，版式照老 RIU 主界面
-        private readonly NewRiuPanel newUi2019 = new NewRiuPanel("2019");
-        private readonly NewRiuPanel newUi2034 = new NewRiuPanel("2034");
+        // 两个新界面：2019（J4900-2019-A）与 2034（2034全电台）各一个（新版布局，按三张新版主界面截图整理）
+        private readonly NewLayoutPanel newUi2019 = new NewLayoutPanel("2019");
+        private readonly NewLayoutPanel newUi2034 = new NewLayoutPanel("2034");
         // --proto= 启动参数预选新协议（版本键如 2034 或协议名 2034全电台）
         public static string NewUiStartProto = "";
         // 截图/自检模式关闭窗口时不弹“退出确认”（避免无人值守进程卡在隐藏对话框）
@@ -74,6 +74,7 @@ namespace ProductCtrl
             mView.DropDownItems.Add("产品电接口参数监控", null, delegate { OpenPanel("产品电接口参数监控", new MonitorPanel()); });
             mView.DropDownItems.Add("产品参数曲线", null, delegate { OpenPanel("产品参数曲线", new CurveFaithfulPanel()); });
             mView.DropDownItems.Add("系统校准", null, delegate { OpenPanel("系统校准", new CalibFaithfulPanel()); });
+            mView.DropDownItems.Add("新版主界面（独立窗口）…", null, delegate { new NewLayoutForm().Show(this); });
             // 菜单栏顺序：界面（三套界面 + 其它窗口）→ 通讯 → 数据 → 系统 → 关于
             menu.Items.Add(mView);
 
@@ -341,12 +342,23 @@ namespace ProductCtrl
             }
         }
 
+        // 每个面板各自的设计尺寸（首次 FitPanel 时记录）：新版布局 1920x960（按 1920x1080 去任务栏设计），
+        // 老面板 1920x986；缩放时按各自设计尺寸铺满 host，避免不同面板尺寸不一被错误拉伸。
+        private readonly Dictionary<Control, Size> panelDesign = new Dictionary<Control, Size>();
+
         private void FitPanel()
         {
             Control p = ActivePanel;
             int aw = host == null ? 0 : host.ClientSize.Width;
             int ah = host == null ? 0 : host.ClientSize.Height;
-            if (aw < 300 || ah < 300 || designW <= 0 || designH <= 0) return;
+            if (aw < 300 || ah < 300) return;
+            Size ds;
+            if (!panelDesign.TryGetValue(p, out ds))
+            {
+                ds = p.Size;
+                panelDesign[p] = ds;
+            }
+            if (ds.Width <= 0 || ds.Height <= 0) return;
             List<FitState> snap;
             if (!fitCache.TryGetValue(p, out snap))
             {
@@ -358,12 +370,12 @@ namespace ProductCtrl
             {
                 RestoreFit(snap);
             }
-            if (aw == designW && ah == designH)
+            if (aw == ds.Width && ah == ds.Height)
             {
-                p.Size = new Size(designW, designH);
+                p.Size = ds;
                 return;
             }
-            Ui.FitStretch(p, designW, designH, aw, ah);
+            Ui.FitStretch(p, ds.Width, ds.Height, aw, ah);
             p.Size = new Size(aw, ah);
         }
 

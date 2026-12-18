@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
 """编译自检：用 Python subprocess 调 MSBuild，GBK 输出解码，统计 error CS。"""
-import subprocess, os, sys
+import os
+import subprocess
+import sys
 
-ROOT = r"C:\Users\heiyashi\Desktop\161\产品测控软件\CSharpRewrite"
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
 MSBUILD = r"C:\Windows\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe"
 PROJ = os.path.join(ROOT, "产品测控软件.csproj")
 

@@ -483,19 +483,34 @@ namespace ProductCtrl
 
         private static string DbUnit(string name)
         {
-            DataTable t = App.Table("协议信号解析定义表");
-            if (t == null) return "";
+            // 单位优先取用户可在 Access 直接编辑的分表（RiuProtocol 已从分表载入），
+            // 分表不可用时才回退到启动时载入的合并表，保证改分表后重启即生效。
             if (dbUnits == null)
             {
                 dbUnits = new Dictionary<string, string>();
-                foreach (DataRow r in t.Rows)
+                if (RiuProtocol.Loaded)
                 {
-                    string n = Convert.ToString(r["信号名称"]).Trim();
-                    string u = Convert.ToString(r["单位"]).Trim();
-                    if (n.Length == 0 || u.Length == 0 || dbUnits.ContainsKey(n)) continue;
-                    // 库里 Kpa / kPa 混用，统一成 kPa
-                    if (string.Equals(u, "Kpa", StringComparison.OrdinalIgnoreCase)) u = "kPa";
-                    dbUnits[n] = u;
+                    foreach (RiuField f in RiuProtocol.Fields)
+                    {
+                        string n = (f.Name ?? "").Trim();
+                        string u = (f.Unit ?? "").Trim();
+                        if (n.Length == 0 || u.Length == 0 || dbUnits.ContainsKey(n)) continue;
+                        if (string.Equals(u, "Kpa", StringComparison.OrdinalIgnoreCase)) u = "kPa";
+                        dbUnits[n] = u;
+                    }
+                }
+                if (dbUnits.Count == 0)
+                {
+                    DataTable t = App.Table("协议信号解析定义表");
+                    if (t != null)
+                        foreach (DataRow r in t.Rows)
+                        {
+                            string n = Convert.ToString(r["信号名称"]).Trim();
+                            string u = Convert.ToString(r["单位"]).Trim();
+                            if (n.Length == 0 || u.Length == 0 || dbUnits.ContainsKey(n)) continue;
+                            if (string.Equals(u, "Kpa", StringComparison.OrdinalIgnoreCase)) u = "kPa";
+                            dbUnits[n] = u;
+                        }
                 }
             }
             string unit;
@@ -590,15 +605,27 @@ namespace ProductCtrl
         private static string[] BitNames(string device, int expect)
         {
             List<string> l = new List<string>();
-            System.Data.DataTable t = App.Table("协议信号解析定义表");
-            if (t != null && t.Columns.Contains("所属设备") && t.Columns.Contains("MsgID"))
-            {
-                foreach (System.Data.DataRow r in t.Rows)
+            // 优先取用户可编辑分表（RiuProtocol.Loaded 时 Fields 已来自分表），
+            // 未加载或为空再回退合并表、CSV。
+            if (RiuProtocol.Loaded)
+                foreach (RiuField f in RiuProtocol.Fields)
                 {
-                    if (Convert.ToString(r["所属设备"]).Trim() != device) continue;
-                    if (Convert.ToString(r["MsgID"]).Trim() != "100") continue;
-                    string n = Convert.ToString(r["信号名称"]).Trim();
+                    if ((f.Device ?? "").Trim() != device || f.MsgId != 100) continue;
+                    string n = (f.Name ?? "").Trim();
                     if (n.Length > 0) l.Add(n);
+                }
+            if (l.Count == 0)
+            {
+                System.Data.DataTable t = App.Table("协议信号解析定义表");
+                if (t != null && t.Columns.Contains("所属设备") && t.Columns.Contains("MsgID"))
+                {
+                    foreach (System.Data.DataRow r in t.Rows)
+                    {
+                        if (Convert.ToString(r["所属设备"]).Trim() != device) continue;
+                        if (Convert.ToString(r["MsgID"]).Trim() != "100") continue;
+                        string n = Convert.ToString(r["信号名称"]).Trim();
+                        if (n.Length > 0) l.Add(n);
+                    }
                 }
             }
             if (l.Count == 0)

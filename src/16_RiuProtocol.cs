@@ -258,7 +258,7 @@ namespace ProductCtrl
                 for (int i = 0; i < r.FieldCount; i++)
                 {
                     string nm = r.GetName(i).Trim();
-                    if (nm == "MsgID") iMsg = i;
+                    if (nm == "MsgID" || nm == "标号") iMsg = i;
                     else if (nm == "信号名称") iName = i;
                     else if (nm == "长度") iLen = i;
                     else if (nm == "偏移") iOff = i;
@@ -381,6 +381,95 @@ namespace ProductCtrl
 
             ApplyChecksum(msgId, frame);
             return frame;
+        }
+
+        // ============================================================
+        // 发送帧（TxMsgId = 协议版本规则表「发报文号」，对应库 串口消息描述表 RxTxFlag='T' 行）
+        //   对齐原工程下发链（还原归档 aixml 已核实）：
+        //   · 03_ReadConfige.vi 启动时按协议版本查 串口消息描述表 WHERE RxTxFlag='T'
+        //     + 协议信号解析定义表 WHERE MsgID=发送帧ID AND 测试模式='Y' —— 与接收同一套表；
+        //   · 02_Send Msg Pack / 发送值.vi：包头/帧计数/帧长度/校验 程序自动填，
+        //     时/分/秒、年/月/日 由 01_Obtain Date And Time 取系统时间自动填；
+        //   · 其余字段值由界面（XControl：APSC运行命令字/有效字/通讯故障字/飞机状态字/
+        //     控制模拟量等）人工输入，按字段定义的偏移/长度/LSB 写入帧缓冲后下发。
+        // ============================================================
+        private static int txTick = 0;
+
+        // 当前协议版本的发送报文号（协议版本规则表「发报文号」；2019/2034 新协议模式回落「全」=101）
+        public static int TxMsgId()
+        {
+            string key = ProtocolState.OldKey;
+            if (string.IsNullOrEmpty(key)) key = "全";
+            VersionRule vr = VersionRules.ByKey(key);
+            return vr == null ? 0 : vr.TxMsgId;
+        }
+
+        public static int TxFrameLen()
+        {
+            string key = ProtocolState.OldKey;
+            if (string.IsNullOrEmpty(key)) key = "全";
+            VersionRule vr = VersionRules.ByKey(key);
+            return vr == null ? 0 : vr.TxLen;
+        }
+
+        // 组发送帧：包头 0x55 0xAA、帧长度字、帧计数字自增、
+        //   时/分/秒 年/月/日 自动取系统时间，其余字段取 values（键=字段名，缺省 0），校验和1/2 自动
+        public static byte[] BuildTx(IDictionary<string, double> values)
+        {
+            int msgId = TxMsgId();
+            int frameLen = TxFrameLen();
+            if (msgId <= 0 || frameLen <= 0) return new byte[0];
+            byte[] frame = Build(msgId, values, frameLen);
+            if (frame.Length == 0) return frame;
+
+            SetFirstOf(frame, msgId, new string[] { "包头字1", "包头1" }, 0x55);
+            SetFirstOf(frame, msgId, new string[] { "包头字2", "包头2" }, 0xAA);
+            SetFirstOf(frame, msgId, new string[] { "帧长度字", "包长度字" }, (uint)frameLen);
+            txTick++;
+            SetFirstOf(frame, msgId, new string[] { "帧计数字", "包计数字" }, (uint)(txTick & 0xFF));
+
+            // 日期与时间（01_Obtain Date And Time：年/月/日/时/分/秒 直装字节，不走 LSB 换算）
+            FillDateTime(msgId, frame);
+
+            ApplyChecksum(msgId, frame);
+            return frame;
+        }
+
+        // 当前发送帧的命令字段名：全/1B/128=「APSC运行命令1」，20A/20A_C/2A=「APSC运行命令字1」
+        public static string TxCommandField()
+        {
+            int msgId = TxMsgId();
+            if (msgId > 0)
+            {
+                if (ByteOffsetOf(msgId, "APSC运行命令1") >= 0) return "APSC运行命令1";
+                if (ByteOffsetOf(msgId, "APSC运行命令字1") >= 0) return "APSC运行命令字1";
+            }
+            return "APSC运行命令1";
+        }
+
+        // 把当前系统时间写入发送帧的日期/时间字段（直装字节，不走 LSB 换算）。
+        //   字段名各版本不同：1B=时/分/秒、年（低位）/年（高位）；20A 系=时分秒、年；
+        //   全(101)=包计数字/包长度字 且无日期/校验字段；2A=月-1/日-1/时分秒-1 第二时间戳。
+        //   字段不存在则跳过——供 BuildTx 与通讯层周期发送（空闲时报文）共用。
+        public static void FillDateTime(int msgId, byte[] frame)
+        {
+            if (frame == null || frame.Length == 0) return;
+            DateTime t = DateTime.Now;
+            SetByFieldAll(frame, msgId,
+                new string[] { "时/分/秒", "时分秒", "时分秒-1" }, (uint)((t.Hour << 16) | (t.Minute << 8) | t.Second));
+            SetByFieldAll(frame, msgId, new string[] { "日", "日-1" }, (uint)t.Day);
+            SetByFieldAll(frame, msgId, new string[] { "月", "月-1" }, (uint)t.Month);
+            SetByFieldAll(frame, msgId, new string[] { "年（低位）", "年(低位)", "年" }, (uint)(t.Year & 0xFF));
+            SetByFieldAll(frame, msgId, new string[] { "年（高位）", "年(高位)", "年-1" }, (uint)((t.Year >> 8) & 0xFF));
+        }
+
+        // 按候选名写原始值：凡命中的同义字段全部写入（如 2A 的 时分秒 / 时分秒-1）
+        private static void SetByFieldAll(byte[] frame, int msgId, string[] names, uint v)
+        {
+            for (int i = 0; i < names.Length; i++)
+            {
+                if (ByteOffsetOf(msgId, names[i]) >= 0) SetByField(frame, msgId, names[i], v);
+            }
         }
 
         // 校验和1/2：

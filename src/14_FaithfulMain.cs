@@ -366,6 +366,29 @@ namespace ProductCtrl
             VersionRules.Load();   // 协议版本规则表（名称/版本键/收发报文号/帧长）
             NewProtocolVersions.Ensure();   // 新协议版本表（2019 / 2034，及各自分表约定）
             ProtocolState.Load();           // 当前生效协议（协议库「协议版本状态」表）：新协议激活对应 429，老协议停用
+
+            // 分版 exe：协议版本在编译期锁定（条件编译符号 PROTO_2019 / PROTO_2034），
+            // 不依赖 exe 文件名——用户可随意改名，锁定依然有效。persist=false 不写库，
+            // 因此两个分版 exe 共用一个 Access 库且互不干扰。
+            // 普通版（无符号）行为不变，仍按库里「协议版本状态」决定当前协议。
+#if PROTO_2019
+            string lockKey = "2019";
+#elif PROTO_2034
+            string lockKey = "2034";
+#else
+            string lockKey = "";
+#endif
+            if (lockKey.Length > 0)
+            {
+                try
+                {
+                    string lockMsg;
+                    bool lok = ProtocolState.SwitchToNew(lockKey, false, out lockMsg); // persist=false：不改库
+                    App.Log("分版 exe 编译期锁定协议 " + lockKey + "：" + lockMsg + "（成功=" + lok + "）");
+                }
+                catch { } // 锁定失败时退回库状态，不影响主流程
+            }
+
             string rmsg, iomsg;
             RiuProtocol.Load(out rmsg);
             IoConfig.Load(out iomsg);
@@ -424,9 +447,26 @@ namespace ProductCtrl
                 if (args[i].StartsWith("--dialog=")) dlg = args[i].Substring(9);
             if (dlg.Length > 0)
             {
+                // 新版布局（试作）：--proto=2019/2034 临时切到对应协议（不写库）、--tab=N 指定页
+                if (dlg == "newlayout" || dlg == "unshown")
+                {
+                    for (int i = 0; i < args.Length; i++)
+                    {
+                        if (args[i].StartsWith("--proto="))
+                        {
+                            string pm;
+                            ProtocolState.SwitchToNew(args[i].Substring(8).Trim(), false, out pm);
+                        }
+                        else if (args[i].StartsWith("--tab="))
+                        {
+                            int t;
+                            if (int.TryParse(args[i].Substring(6), out t)) NewLayoutForm.StartTab = t;
+                        }
+                    }
+                }
                 // 数据类界面：先跑几十拍仿真，便于核对满量变量时的显示效果
                 bool withData = dlg == "glovar" || dlg == "monitor" || dlg == "curve"
-                                || dlg == "comm429" || dlg == "calib";
+                                || dlg == "comm429" || dlg == "calib" || dlg == "newlayout";
                 if (withData)
                 {
                     for (int k = 0; k < 40; k++)
@@ -484,6 +524,8 @@ namespace ProductCtrl
                     "设置 APSC 供电电压（V），当前设定 " + Devices.Power.SetVoltage.ToString("0.0") + " V",
                     Devices.Power.SetVoltage.ToString("0.0"));
                 else if (dlg == "splash") f = new SplashForm();
+                else if (dlg == "newlayout") f = new NewLayoutForm();
+                else if (dlg == "unshown") { NewLayoutForm nlf = new NewLayoutForm(); f = nlf.CreateUnshownForm(); }
                 if (f != null)
                 {
                     string shot = "";
@@ -613,9 +655,9 @@ namespace ProductCtrl
             {
                 Panel[] ps = { new RiuMainPanel(), new MonitorPanel(), new CurveFaithfulPanel(),
                                new CalibFaithfulPanel(), new Comm429FaithfulPanel(),
-                               new NewRiuPanel("2019"), new NewRiuPanel("2034") };
+                               new NewLayoutPanel("2019"), new NewLayoutPanel("2034"), new NewRiuPanel("2019"), new NewRiuPanel("2034") };
                 string[] names = { "RIU主界面", "参数监控", "产品参数曲线", "系统校准", "429通信",
-                                   "新界面2019", "新界面2034" };
+                                   "新版2019界面", "新版2034界面", "旧2019界面", "旧2034界面" };
                 System.Text.StringBuilder sb = new System.Text.StringBuilder();
                 for (int i = 0; i < ps.Length; i++)
                 {
@@ -806,7 +848,7 @@ namespace ProductCtrl
                     else if (args[i].StartsWith("--ntab="))
                     {
                         int t;
-                        if (int.TryParse(args[i].Substring(7), out t)) NewRiuPanel.StartTab = t;
+                        if (int.TryParse(args[i].Substring(7), out t)) { NewRiuPanel.StartTab = t; NewLayoutPanel.StartTab = t; }
                     }
                     else if (args[i].StartsWith("--nsub="))
                     {
