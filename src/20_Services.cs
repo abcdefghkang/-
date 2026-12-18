@@ -10,46 +10,57 @@ namespace ProductCtrl
     // ============================================================
     internal static class Prompt
     {
+        // 统一输入框：字体/控件按主界面风格放大，长提示自动换行、宽度自适应。
         public static string Show(IWin32Window owner, string title, string label, string def)
         {
-            using (Form f = new Form())
+            using (PromptForm f = new PromptForm(title, label, def))
             {
-                f.Text = title;
-                f.Size = new Size(360, 170);
-                f.StartPosition = FormStartPosition.CenterParent;
-                f.FormBorderStyle = FormBorderStyle.FixedDialog;
-                f.MinimizeBox = false;
-                f.MaximizeBox = false;
-                f.Font = Lv.CFont(16);
-
-                Label l = new Label();
-                l.Text = label;
-                l.SetBounds(14, 18, 320, 20);
-                f.Controls.Add(l);
-
-                TextBox t = new TextBox();
-                t.Text = def;
-                t.SetBounds(14, 42, 320, 24);
-                f.Controls.Add(t);
-
-                string result = null;
-                Button ok = new Button();
-                ok.Text = "确定";
-                ok.SetBounds(160, 84, 76, 26);
-                ok.DialogResult = DialogResult.OK;
-                f.Controls.Add(ok);
-
-                Button cancel = new Button();
-                cancel.Text = "取消";
-                cancel.SetBounds(250, 84, 76, 26);
-                cancel.DialogResult = DialogResult.Cancel;
-                f.Controls.Add(cancel);
-
-                f.AcceptButton = ok;
-                f.CancelButton = cancel;
-                if (f.ShowDialog(owner) == DialogResult.OK) result = t.Text.Trim();
-                return result;
+                if (f.ShowDialog(owner) == DialogResult.OK) return f.Value.Trim();
+                return null;
             }
+        }
+    }
+
+    // 可复用的统一输入对话框（也用于界面核对截图）
+    public sealed class PromptForm : Form
+    {
+        private readonly TextBox box;
+        public string Value { get { return box == null ? "" : box.Text; } }
+
+        public PromptForm(string title, string label, string def)
+        {
+            Font font = new Font("Microsoft YaHei", 15f, GraphicsUnit.Pixel);
+            int w = Math.Max(460, Math.Min(720, label.Length * 22 + 80));
+            Text = title;
+            ClientSize = new Size(w, 216);
+            StartPosition = FormStartPosition.CenterParent;
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MinimizeBox = false; MaximizeBox = false;
+            Font = font;
+            BackColor = Color.FromArgb(245, 248, 251);
+
+            Label l = new Label();
+            l.Text = label; l.SetBounds(20, 22, w - 40, 60);
+            l.Font = font; l.ForeColor = Color.FromArgb(30, 50, 75);
+            Controls.Add(l);
+
+            box = new TextBox();
+            box.Text = def; box.SetBounds(20, 92, w - 40, 42);
+            box.Font = new Font("Microsoft YaHei", 17f, GraphicsUnit.Pixel);
+            box.BorderStyle = BorderStyle.FixedSingle;
+            Controls.Add(box);
+
+            Button ok = new Button();
+            ok.Text = "确定"; ok.SetBounds(w - 196, 150, 84, 40);
+            ok.Font = font; ok.DialogResult = DialogResult.OK;
+            Controls.Add(ok);
+
+            Button cancel = new Button();
+            cancel.Text = "取消"; cancel.SetBounds(w - 104, 150, 84, 40);
+            cancel.Font = font; cancel.DialogResult = DialogResult.Cancel;
+            Controls.Add(cancel);
+
+            AcceptButton = ok; CancelButton = cancel;
         }
     }
 }

@@ -11,14 +11,16 @@ namespace ProductCtrl
     // ============================================================
     // 核心对外通讯层（core 分支 P0）
     //
-    // 把「核心功能清单」§1 里的 6 条物理通道统一成
+    // 把原工程全部对外通讯链路统一成
     //     IChannel { Open / Close / Poll / Status }
     //   ① RIU4B  串口 COM7 115200 8E1  产品 422 总线
     //   ② RIU4C  串口 COM8 115200 8E1  产品 422 总线
-    //   ③ ARINC429  AEC429/CHR429 PCI 卡  飞机 429 总线
-    //   ④ 下位机 TCP 6001 → 192.168.0.201（PXI 采集）
-    //   ⑤ 程控电源 COM11 9600（TDK GENH-40-19）
-    //   ⑥ 光盾  Modbus RTU（03 读 / 10 写 + CRC16）
+    //   ③ ARINC429  AEC429D6 (AEC429_PCI_88S3, 4收×8发) 飞机 429 总线
+    //   ④ 下位机 TCP 6001 → 192.168.0.200（原 System Config.ini [系统信息] 目标机IP）
+    //   ⑤ 程控电源 COM11 9600（TDK GENH-40-19，GEN Addr=6 + $HH 校验）
+    //   ⑥ 光盾  Modbus RTU（COM10 38400 8N1，03 读 / 10 写 + CRC16）
+    //   ⑦ 起动电机变频器 COM13 115200 8E1（Modbus 03/06，6 路回读）
+    //   ⑧ NI 共享变量 PSP / 进程内镜像（16 个变量，25/26 共享变量层）
     //
     // 纪律：
     //   · 无硬件/无驱动一律降级为「模拟」，但 Status.Simulated 必须可见，
@@ -36,6 +38,8 @@ namespace ProductCtrl
         public string Endpoint = "";
         public bool Opened;
         public bool Simulated = true;
+        public bool Fault;          // 打开/配置阶段抛异常
+        public bool Failed;         // 初始化采集失败或采集异常：本路停止采集，等手动重连
         public long Tx, Rx, Err, Lost, SsmErr;
         public string LastError = "";
         public string Detail = "";
@@ -45,6 +49,8 @@ namespace ProductCtrl
         {
             get
             {
+                if (Failed) return "通讯失败";
+                if (Fault) return "异常";
                 if (!Opened) return "未开";
                 return Simulated ? "模拟" : "在线";
             }
@@ -100,6 +106,9 @@ namespace ProductCtrl
         private int txCounter = 0;
         private int lastRxCounter = -1;
         private DateTime nextSend = DateTime.MinValue;
+        // 最近一帧收发原始报文（16 进制串）：供数据记录落盘（原工程 TDMS 的「接收源码/发送源码」通道）
+        public string LastRxHex = "";
+        public string LastTxHex = "";
 
         public Riu422Channel(string name)
         {
@@ -202,6 +211,7 @@ namespace ProductCtrl
 
             byte[] frame = RiuProtocol.Build(TxMsgId, vals, TxLen);
             if (frame.Length == 0) { st.Err++; st.LastError = "组帧失败：报文 " + TxMsgId; return; }
+            LastTxHex = HexOf(frame);
 
             if (!link.Simulated)
             {
@@ -251,6 +261,7 @@ namespace ProductCtrl
                 st.LastError = "校验和错误";
                 return false;
             }
+            LastRxHex = HexOf(frame);
             int off = RiuProtocol.ByteOffsetOf(RxMsgId, "帧计数字");
             if (off < 0) off = RiuProtocol.ByteOffsetOf(RxMsgId, "包计数字");
             if (off >= 0 && off < frame.Length)
@@ -267,6 +278,13 @@ namespace ProductCtrl
             st.Rx++;
             st.LastRxTime = DateTime.Now;
             return true;
+        }
+
+        private static string HexOf(byte[] b)
+        {
+            StringBuilder sb = new StringBuilder(b.Length * 2);
+            for (int i = 0; i < b.Length; i++) sb.Append(b[i].ToString("X2"));
+            return sb.ToString();
         }
 
         private static string ParityText(int dataBits, Parity p, StopBits s)
@@ -292,6 +310,8 @@ namespace ProductCtrl
         private Chr429Card card;
         public byte RxCh = 1;
         public byte TxCh = 1;
+        public byte RxChannelCount = 4;      // Init429_88.vi：4 个接收通道
+        public byte TxChannelCount = 8;      // Init429_88.vi：8 个发送通道
         public int TxPeriodTicks = 10;   // 信号周期 80/100 ms，轮询 10 次发一轮
         private int ticks;
 
@@ -299,7 +319,7 @@ namespace ProductCtrl
         {
             st.Name = name;
             st.Kind = "429";
-            st.Endpoint = "AEC429_PCI_88S3 ch" + RxCh + "/" + TxCh;
+            st.Endpoint = "AEC429D6 收1-" + RxChannelCount + "/发1-" + TxChannelCount;
         }
 
         public string Name { get { return st.Name; } }
@@ -309,28 +329,33 @@ namespace ProductCtrl
         {
             RxCh = (byte)CommHub.IntValue("a429.rxch", RxCh);
             TxCh = (byte)CommHub.IntValue("a429.txch", TxCh);
+            RxChannelCount = (byte)CommHub.IntValue("a429.rxcount", RxChannelCount);
+            TxChannelCount = (byte)CommHub.IntValue("a429.txcount", TxChannelCount);
             TxPeriodTicks = CommHub.IntValue("a429.period", TxPeriodTicks);
-            st.Endpoint = "AEC429_PCI_88S3 ch" + RxCh + "/" + TxCh;
+            st.Endpoint = "AEC429D6 收1-" + RxChannelCount + "/发1-" + TxChannelCount;
             card = new Chr429Card(App.ExeDir);
             st.Opened = true;
             st.Simulated = card.Simulated;
             StringBuilder sb = new StringBuilder();
-            sb.Append(card.Status);
+            sb.Append(card.Status).Append("（").Append(card.DriverName).Append("）");
             if (!card.Simulated)
             {
-                int r0 = card.ResetChannel(RxCh);
-                int r1 = card.StartRx(RxCh);
-                int r2 = card.ResetChannel(TxCh);
-                int r3 = card.StartTx(TxCh);
-                sb.Append("；通道复位/启动 收=").Append(r0).Append("/").Append(r1)
-                  .Append(" 发=").Append(r2).Append("/").Append(r3);
-                if (r1 != 0 || r3 != 0) st.LastError = "通道启动返回非 0";
+                int bad = 0;
+                for (byte ch = 1; ch <= RxChannelCount; ch++)
+                    if (card.ResetChannel((byte)(ch - 1)) != 0 || card.StartRx((byte)(ch - 1)) != 0) bad++;
+                for (byte ch = 1; ch <= TxChannelCount; ch++)
+                    if (card.ResetChannel((byte)(ch - 1)) != 0 || card.StartTx((byte)(ch - 1)) != 0) bad++;
+                sb.Append("；通道复位/启动异常 ").Append(bad);
+                if (bad > 0) st.LastError = "通道启动返回非 0（" + bad + "）";
             }
             else
             {
                 sb.Append("；无驱动/无卡，按模拟");
             }
-            st.Detail = "RX " + ProtocolRepo.CountRx + " / TX " + ProtocolRepo.CountTx + " 路信号";
+            st.Detail = "RX " + ProtocolRepo.ActiveCountRx + " / TX " + ProtocolRepo.ActiveCountTx + " 路信号" +
+                (ProtocolRepo.ActiveProtocol.Length > 0
+                    ? "（当前协议 " + ProtocolRepo.ActiveProtocol + "）"
+                    : "（当前老协议，429 新协议未激活）");
             msg = st.Name + " " + sb.ToString();
             App.Log(msg);
             return true;
@@ -362,24 +387,30 @@ namespace ProductCtrl
                 return;
             }
 
-            uint[] words = card.ReadWords(256);
             int good = 0;
-            for (int i = 0; i < words.Length; i++)
+            for (byte ch = 1; ch <= RxChannelCount; ch++)
             {
-                uint w = words[i];
-                if (!Arinc429.ParityOk(w)) { st.Err++; continue; }
-                if (Arinc429.SSM(w) != 3) st.SsmErr++;
-                if (ProtocolRepo.OnWord(w) != null) good++;
+                uint[] words = card.ReadWords(256, (byte)(ch - 1));
+                for (int i = 0; i < words.Length; i++)
+                {
+                    uint w = words[i];
+                    if (!Arinc429.ParityOk(w)) { st.Err++; continue; }
+                    if (Arinc429.SSM(w) != 3) st.SsmErr++;
+                    if (ProtocolRepo.OnWord(w) != null) good++;
+                }
             }
             st.Rx += good;
             if (good > 0) st.LastRxTime = DateTime.Now;
             if (ticks % TxPeriodTicks == 0) st.Tx += TxOnce();
         }
 
+        // 75 路 TX 信号按 8 个发送通道轮流下发（对应 429_88_Main 8 组发送参数）
+        // 只发送当前激活协议的 TX 信号（老协议下不发任何新协议 429 字）
         private int TxOnce()
         {
             int n = 0;
-            List<ArincSignal> list = ProtocolRepo.Signals;
+            List<ArincSignal> list = ProtocolRepo.ActiveSignals;
+            int txChCount = Math.Max((int)1, (int)TxChannelCount);
             for (int i = 0; i < list.Count; i++)
             {
                 ArincSignal s = list[i];
@@ -388,8 +419,9 @@ namespace ProductCtrl
                 uint raw = (uint)Math.Round(Math.Abs(s.Value) / lsb);
                 if (raw > 0x3FFFF) raw = 0x3FFFF;
                 uint w = Arinc429.BuildWord(s.Label, 1, raw, s.Value < 0 ? 1 : 0, 3);
+                byte ch = (byte)(((i % txChCount) == 0) ? (TxCh - 1) : (i % txChCount));
                 if (card.Simulated) { n++; continue; }
-                if (card.WriteWord(w)) n++;
+                if (card.WriteWord(w, ch)) n++;
                 else st.Err++;
             }
             return n;
@@ -402,9 +434,7 @@ namespace ProductCtrl
     public sealed class PxiTcpChannel : IChannel
     {
         private readonly ChanStatus st = new ChanStatus();
-        public int RetrySeconds = 30;
         public int QueryPeriodTicks = 10;   // 每 10 拍(约500ms)索取一次全量采集
-        private DateTime nextRetry = DateTime.MinValue;
         private int pollTicks;
 
         public PxiTcpChannel(string name)
@@ -422,7 +452,6 @@ namespace ProductCtrl
             bool ok = PxiLink.Connect(out msg);
             st.Opened = true;
             Sync();
-            if (!ok) nextRetry = DateTime.Now.AddSeconds(RetrySeconds);
             App.Log(st.Name + " " + msg);
             return ok;
         }
@@ -436,15 +465,8 @@ namespace ProductCtrl
 
         public void Poll(int tick)
         {
-            if (!st.Opened) return;
-            // 真实模式断线后按 RetrySeconds 重连；模拟模式同样定时重试，连上即转实采
-            if ((PxiLink.Simulated || !PxiLink.Connected) && DateTime.Now >= nextRetry)
-            {
-                string m;
-                PxiLink.Connect(out m);
-                nextRetry = DateTime.Now.AddSeconds(RetrySeconds);
-                Sync();
-            }
+            if (!st.Opened || st.Fault || st.Failed) return;
+            // 初始化失败/断线后不自动重连：由通讯界面「重新开始连接并正常通讯」按钮触发。
             // 周期性索取一次全量采集（Send Msg Pack → TCP Q&A）：让"发"真实发生，而不是只有接收。
             // 实时模式连不上时 RequestSample 会失败/不计，模拟模式下 RequestSample 计入 TxFrames。
             pollTicks++;
@@ -494,7 +516,8 @@ namespace ProductCtrl
         {
             string com = CommHub.Value("power.com", CommHub.IniOr("串口", "电源", "COM11"));
             int baud = CommHub.IntValue("power.baud", 9600);
-            st.Endpoint = com + " " + baud + " 8N1";
+            Devices.Power.Addr = CommHub.IntValue("power.addr", 6);
+            st.Endpoint = com + " " + baud + " 8N1 GEN Addr=" + Devices.Power.Addr;
             bool ok = Devices.Power.Open(com, baud, out msg);
             st.Opened = true;
             st.Simulated = Devices.Power.Link.Simulated;
@@ -564,13 +587,14 @@ namespace ProductCtrl
         public bool Open(out string msg)
         {
             // 光盾不在 TestData.mdb 串口通道配置表里（该表只登记 RIU 4B/4C），
-            // 端口只能取 INI，缺省沿用原工程默认 COM10。
+            // 端口取 INI，缺省按 01_串口配置.csv PORT4：COM10 38400 8N1。
             string com = CommHub.Value("shield.com", CommHub.IniOr("串口", "光盾", "COM10"));
+            int baud = CommHub.IntValue("shield.baud", 38400);
             byte slave = (byte)CommHub.IntValue("shield.slave", CommHub.IniInt("串口", "光盾从站", 1));
             ReadBase = (ushort)CommHub.IntValue("shield.regbase", ReadBase);
             ReadCount = (ushort)CommHub.IntValue("shield.regcount", ReadCount);
-            st.Endpoint = com + " 9600 8N1 从站" + slave;
-            bool ok = Devices.Shield.Open(com, slave, out msg);
+            st.Endpoint = com + " " + baud + " 8N1 从站" + slave;
+            bool ok = Devices.Shield.Open(com, baud, slave, out msg);
             st.Opened = true;
             st.Simulated = Devices.Shield.Link.Simulated;
             if (!ok) st.LastError = Devices.Shield.Link.LastError;
@@ -618,6 +642,130 @@ namespace ProductCtrl
     }
 
     // ------------------------------------------------------------
+    // ⑦ 起动电机变频器（COM13 115200 8E1，Modbus 03 读 6 量 / 06 写）
+    //    原 起动电机串口_LV2.vi + 起动电机数据解析.vi + 01_串口配置.csv PORT7
+    // ------------------------------------------------------------
+    public sealed class StarterMotorChannel : IChannel
+    {
+        private readonly ChanStatus st = new ChanStatus();
+        public StarterMotorChannel(string name)
+        {
+            st.Name = name;
+            st.Kind = "Modbus";
+            st.Endpoint = "COM13 115200 8E1 从站1";
+        }
+
+        public string Name { get { return st.Name; } }
+        public ChanStatus Status { get { return st; } }
+
+        public bool Open(out string msg)
+        {
+            string com = CommHub.Value("motor.com", CommHub.IniOr("串口", "电机", "COM13"));
+            int baud = CommHub.IntValue("motor.baud", 115200);
+            int parity = CommHub.IntValue("motor.parity", 2);
+            int stop = CommHub.IntValue("motor.stop", 1);
+            Devices.Motor.Slave = (byte)CommHub.IntValue("motor.slave", 1);
+            st.Endpoint = com + " " + baud + " " + (parity == 2 ? "8E" : (parity == 1 ? "8O" : "8N")) +
+                stop + " 从站" + Devices.Motor.Slave;
+            bool ok = Devices.Motor.Open(com, baud, CommHub.ParityOf(parity), 8,
+                stop == 2 ? StopBits.Two : StopBits.One, out msg);
+            st.Opened = true;
+            st.Simulated = Devices.Motor.Link.Simulated;
+            if (!ok) st.LastError = Devices.Motor.Link.LastError;
+            App.Log(st.Name + " " + msg);
+            return ok;
+        }
+
+        public void Close()
+        {
+            Devices.Motor.Link.Close();
+            st.Opened = false;
+            st.Simulated = true;
+        }
+
+        public void Poll(int tick)
+        {
+            if (!st.Opened) return;
+            bool linkSim = Devices.Motor.Link.Simulated;
+            // 实时模式端口未连接：不计收发、回读 0，不用模拟值冒充；模拟模式才填充
+            if (linkSim && !App.AllowSimData)
+            {
+                st.Simulated = true;
+                st.Detail = "端口未连接，回读 0";
+                VarBus.Set("起动电机.实际转速", 0.0);
+                return;
+            }
+            Devices.Motor.Poll();
+            if (!linkSim)
+            {
+                st.Tx++;
+                if (Devices.Motor.LastError.Length > 0) { st.Err++; st.LastError = Devices.Motor.LastError; }
+                else { st.Rx++; st.LastRxTime = DateTime.Now; }
+            }
+            else { st.Rx++; st.Tx++; st.LastRxTime = DateTime.Now; }
+            st.Simulated = linkSim;
+            ushort[] r = Devices.Motor.Registers;
+            st.Detail = string.Format(CultureInfo.InvariantCulture,
+                "运行频率 {0:F2}Hz 设定 {1:F2}Hz 母线 {2:F1}V 电流 {3:F1}A 电压 {4:F1}V 转速 {5}",
+                r[0] / 100.0, r[1] / 100.0, r[2] / 10.0, r[3] / 10.0, r[4] / 10.0, r[5]);
+        }
+    }
+
+    // ------------------------------------------------------------
+    // ⑧ NI 共享变量（psp://192.168.0.200/共享变量/…，16 个变量）
+    //    PSP/DataSocket 不可用时降级为进程内镜像，并在状态/自检中明示
+    // ------------------------------------------------------------
+    public sealed class SharedVarChannel : IChannel
+    {
+        private readonly ChanStatus st = new ChanStatus();
+        public SharedVarChannel(string name)
+        {
+            st.Name = name;
+            st.Kind = "PSP";
+            st.Endpoint = "psp://" + SharedVars.Host + "/共享变量";
+        }
+
+        public string Name { get { return st.Name; } }
+        public ChanStatus Status { get { return st; } }
+
+        public bool Open(out string msg)
+        {
+            SharedVars.Host = CommHub.Value("sv.host", SharedVars.Host);
+            bool initialized = SharedVars.Init(true);
+            st.Opened = true;
+            st.Simulated = !SharedVars.Connected || SharedVars.TransportName == "进程内";
+            st.Endpoint = "psp://" + SharedVars.Host + "/共享变量";
+            st.Detail = "传输 " + SharedVars.TransportName + "，变量 " + SharedVars.Defs.Count + " 个";
+            string e = SharedVars.LastError;
+            if (st.Simulated && !string.IsNullOrEmpty(e)) st.LastError = e;
+            msg = st.Name + " " + st.Detail + (st.Simulated ? "（PSP 不可用，进程内镜像）" : "（PSP 已连接）");
+            App.Log(msg);
+            return initialized;
+        }
+
+        public void Close()
+        {
+            SharedVars.Close();
+            st.Opened = false;
+            st.Simulated = true;
+        }
+
+        public void Poll(int tick)
+        {
+            if (!st.Opened) return;
+            st.Simulated = !SharedVars.Connected || SharedVars.TransportName == "进程内";
+            if (!st.Simulated || App.AllowSimData)
+            {
+                st.Tx++;
+                st.Rx++;
+                st.LastRxTime = DateTime.Now;
+                st.Detail = "传输 " + SharedVars.TransportName + "，变量 " + SharedVars.Defs.Count + " 个";
+            }
+            else st.Detail = "PSP 未连接，进程内镜像（无外部收发）";
+        }
+    }
+
+    // ------------------------------------------------------------
     // 通道集散：统一开/轮询/关 + 状态行 + 自检
     // ------------------------------------------------------------
     public static class CommHub
@@ -628,7 +776,10 @@ namespace ProductCtrl
         public static readonly PxiTcpChannel Pxi = new PxiTcpChannel("下位机TCP");
         public static readonly PowerChannel Power = new PowerChannel("电源");
         public static readonly ModbusChannel Shield = new ModbusChannel("光盾");
-        public static readonly IChannel[] All = new IChannel[] { Riu4B, Riu4C, Arinc429, Pxi, Power, Shield };
+        public static readonly StarterMotorChannel Motor = new StarterMotorChannel("起动电机");
+        public static readonly SharedVarChannel SharedVar = new SharedVarChannel("共享变量");
+        public static readonly IChannel[] All = new IChannel[] {
+            Riu4B, Riu4C, Arinc429, Pxi, Power, Shield, Motor, SharedVar };
 
         public static bool Started = false;
         public static int PollIntervalMs = 50;
@@ -660,44 +811,365 @@ namespace ProductCtrl
             return "全";
         }
 
-        public static string OpenAll()
+        // 当前协议版本的界面显示名称（与原工程 6 个版本按钮一一对应）。
+        // 供主界面「协议版本」框在实时/仿真两种模式下统一显示，绝不再出现
+        // 与协议无关的 "2019 / 2034" 或空值 0.00。
+        public static string ProtocolVersionDisplayName()
         {
-            StringBuilder sb = new StringBuilder();
-            ProtocolVersion = ReadProtocolVersion();
-            LoadOverrides();   // 通讯调试覆盖配置（应用程序\通讯调试.ini），无文件则纯默认值
-            string m;
-
-            ApplyRiuConfig(Riu4B, "4B");
-            ApplyRiuConfig(Riu4C, "4C");
-
-            sb.AppendLine(OpenOne(Riu4B, out m));
-            sb.AppendLine(OpenOne(Riu4C, out m));
-
-            ApplyPxiConfig();
-            bool okPxi = Pxi.Open(out m);
-            sb.AppendLine("[下位机TCP] " + m);
-
-            Power.Open(out m); sb.AppendLine("[电源] " + m);
-            Shield.Open(out m); sb.AppendLine("[光盾] " + m);
-            Arinc429.Open(out m); sb.AppendLine("[ARINC429] " + m);
-
-            Started = true;
-            App.Log("核心通讯层启动（协议版本 " + ProtocolVersion + "/PXI连接" + (okPxi ? "成功" : "失败转模拟") + "）");
-            return sb.ToString();
+            try
+            {
+                // 当前生效的是新协议（2019/2034）时直接显示新协议版本名
+                if (ProtocolState.IsNew && ProtocolState.NewName.Length > 0) return ProtocolState.NewName;
+                string key = ProtocolVersion;
+                if (string.IsNullOrEmpty(key)) key = ReadProtocolVersion();
+                VersionRule vr = VersionRules.ByKey(key);
+                if (vr != null && !string.IsNullOrEmpty(vr.Name)) return vr.Name;
+                if (!string.IsNullOrEmpty(key)) return key;
+            }
+            catch { }
+            return "全";
         }
 
-        private static string OpenOne(Riu422Channel ch, out string m)
+        // 切换协议版本：对应原工程「电子控制器协议版本选择.vi」——
+        // 该 VI 执行 UPDATE [协议版本加载表] SET 协议版本 = 'xx'，再 SELECT 刷新，
+        // 并由共享变量通知 RIU状态_MainVI / 429_88_Main 等按新版本重载。
+        // 这里写回主库 + 同步内存表 + 更新静态字段，随后由调用方 BeginReconnect 按新版本重取报文号/帧长。
+        public static bool SetProtocolVersion(string ver, out string msg)
         {
-            ch.Open(out m);
+            msg = "";
+            if (string.IsNullOrEmpty(ver)) { msg = "协议版本为空，未切换"; return false; }
+            string db = App.MdbPath;
+            if (string.IsNullOrEmpty(db) || !System.IO.File.Exists(db))
+            {
+                // 配置根主库缺失时，退到协议库副本（工程内 TestData.mdb 同样含 协议版本加载 表）
+                db = App.ProtocolMdbPath;
+            }
+            try
+            {
+                string conn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + db + ";Persist Security Info=False;";
+                using (System.Data.OleDb.OleDbConnection c = new System.Data.OleDb.OleDbConnection(conn))
+                {
+                    c.Open();
+                    using (System.Data.OleDb.OleDbCommand q = new System.Data.OleDb.OleDbCommand(
+                        "UPDATE [协议版本加载] SET [协议版本] = ?", c))
+                    {
+                        q.Parameters.AddWithValue("p1", ver);
+                        int n = q.ExecuteNonQuery();
+                        if (n <= 0) { msg = "版本表未更新（库：" + db + "）"; return false; }
+                    }
+                }
+                // 同步内存表，使当前进程立刻一致（重启后从库读到同一值）
+                DataTable t = App.Table("协议版本加载");
+                if (t == null)
+                {
+                    t = new DataTable("协议版本加载");
+                    t.Columns.Add("协议版本");
+                    t.Rows.Add(ver);
+                    App.Tables["协议版本加载"] = t;
+                }
+                else
+                {
+                    if (t.Rows.Count == 0) t.Rows.Add(ver);
+                    else t.Rows[0]["协议版本"] = ver;
+                    t.AcceptChanges();
+                }
+                ProtocolVersion = ver;
+                msg = "协议版本已切换为 " + ver + "（写入 " + System.IO.Path.GetFileName(db) + "）";
+                App.Log(msg);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                msg = "协议版本写入失败：" + ex.Message;
+                App.Log(msg);
+                return false;
+            }
+        }
+
+        public static volatile bool Opening = false;
+        public static string LastInitReport = "";   // 最近一次初始化采集报告
+        public static DateTime LastInitTime = DateTime.MinValue;
+
+        private static string MarkFault(IChannel ch, Exception ex)
+        {
+            ch.Status.Opened = false;
+            ch.Status.Simulated = true;
+            ch.Status.Fault = true;
+            ch.Status.Failed = true;
+            ch.Status.LastError = ex.Message;
+            App.CrashLog("通道 " + ch.Name + " 打开异常", ex);
+            return "打开异常（已停止本路采集，其余链路不受影响）：" + ex.Message;
+        }
+
+        // 逐通道打开：实时模式下该路未真正连上即判「通讯失败」并停止该路采集，
+        // 其余链路照常初始化与采集；数据模拟模式不依赖硬件，不判失败。
+        private static string SafeOpen(IChannel ch)
+        {
+            ch.Status.Fault = false;
+            ch.Status.Failed = false;
+            string m = "";
+            bool ok = false;
+            try { ok = ch.Open(out m); }
+            catch (Exception ex) { return "[" + ch.Name + "] " + MarkFault(ch, ex); }
+
+            bool initFailed = !App.SimulateMode &&
+                (!ok || ch.Status.Simulated || !ch.Status.Opened || ch.Status.Fault);
+            if (initFailed)
+            {
+                ch.Status.Failed = true;
+                ch.Status.Fault = false;
+                ch.Status.Opened = false;
+                if (string.IsNullOrEmpty(ch.Status.LastError))
+                    ch.Status.LastError = string.IsNullOrEmpty(m) ? "初始化未连上" : m;
+                m = m + "；通讯失败，本路停止采集（可在通讯界面点「重新开始连接并正常通讯」）";
+                App.Log("[" + ch.Name + "] " + m);
+            }
             return "[" + ch.Name + "] " + m;
         }
 
-        public static void PollAll(int tick)
+        public static string OpenAll()
         {
+            StringBuilder sb = new StringBuilder();
+            try { ProtocolVersion = ReadProtocolVersion(); }
+            catch (Exception ex) { ProtocolVersion = "全"; App.Log("读取协议版本异常：" + ex.Message); }
+            try { LoadOverrides(); }   // 通讯调试覆盖配置（应用程序\通讯调试.ini），无文件则纯默认值
+            catch (Exception ex) { App.Log("载入通讯覆盖配置异常：" + ex.Message); }
+
+            try { ApplyRiuConfig(Riu4B, "4B"); }
+            catch (Exception ex) { Riu4B.Status.Fault = true; Riu4B.Status.Failed = true; Riu4B.Status.LastError = "配置异常：" + ex.Message; }
+            try { ApplyRiuConfig(Riu4C, "4C"); }
+            catch (Exception ex) { Riu4C.Status.Fault = true; Riu4C.Status.Failed = true; Riu4C.Status.LastError = "配置异常：" + ex.Message; }
+
+            sb.AppendLine(SafeOpen(Riu4B));
+            sb.AppendLine(SafeOpen(Riu4C));
+
+            try { ApplyPxiConfig(); }
+            catch (Exception ex) { Pxi.Status.Fault = true; Pxi.Status.Failed = true; Pxi.Status.LastError = "配置异常：" + ex.Message; }
+            sb.AppendLine(SafeOpen(Pxi));
+
+            sb.AppendLine(SafeOpen(Power));
+            sb.AppendLine(SafeOpen(Shield));
+            sb.AppendLine(SafeOpen(Motor));
+            sb.AppendLine(SafeOpen(SharedVar));
+            sb.AppendLine(SafeOpen(Arinc429));
+
+            LastInitReport = sb.ToString();
+            LastInitTime = DateTime.Now;
+            Started = true;
+            App.Log("初始化采集完成（协议版本 " + ProtocolVersion + "，通讯失败 " + FailedCount + "/" + All.Length + " 路）");
+            return LastInitReport;
+        }
+
+        // 后台启动全部通道：调用方（UI 线程）不等待任何串口/网络/板卡阻塞
+        public static void BeginOpenAll(Action<string> completed)
+        {
+            Opening = true;
+            Thread th = new Thread(delegate()
+            {
+                string report = "";
+                try
+                {
+                    CloseAll();
+                    report = OpenAll();
+                }
+                catch (Exception ex)
+                {
+                    report = "通讯启动异常：" + ex.Message;
+                    LastInitReport = report;
+                    App.CrashLog("通讯启动异常", ex);
+                    for (int i = 0; i < All.Length; i++)
+                    {
+                        All[i].Status.Opened = false;
+                        All[i].Status.Simulated = true;
+                        All[i].Status.Fault = false;
+                        All[i].Status.Failed = true;
+                        All[i].Status.LastError = "通讯启动中断：" + ex.Message;
+                    }
+                }
+                finally { Opening = false; }
+                if (completed != null) { try { completed(report); } catch { } }
+            });
+            th.IsBackground = true;
+            th.Name = "CommOpen";
+            th.Start();
+        }
+
+        // 通讯界面「重新开始连接并正常通讯」：在后台重开所有通道，不阻塞 UI。
+        // 后台采集循环已在跑时走同一条线程的重启标志，避免与 PollAll 竞争。
+        private static volatile bool restartPending;
+        private static Action<string> restartCallback;
+
+        public static void BeginReconnect(Action<string> completed)
+        {
+            Opening = true;
+            if (acqThread != null && acqThread.IsAlive)
+            {
+                restartCallback = completed;
+                restartPending = true;
+            }
+            else
+            {
+                BeginOpenAll(completed);
+            }
+        }
+
+        public static string RunRestart()
+        {
+            Opening = true;
+            string report = "";
+            try
+            {
+                CloseAll();
+                report = OpenAll();
+            }
+            catch (Exception ex)
+            {
+                report = "重新连接异常：" + ex.Message;
+                LastInitReport = report;
+                LastInitTime = DateTime.Now;
+                App.CrashLog("重新连接异常", ex);
+                for (int i = 0; i < All.Length; i++)
+                {
+                    All[i].Status.Opened = false;
+                    All[i].Status.Simulated = true;
+                    All[i].Status.Failed = true;
+                    All[i].Status.LastError = report;
+                }
+            }
+            finally { Opening = false; }
+            return report;
+        }
+
+        public static int FailedCount
+        {
+            get
+            {
+                int n = 0;
+                for (int i = 0; i < All.Length; i++)
+                    if (All[i].Status.Failed || All[i].Status.Fault) n++;
+                return n;
+            }
+        }
+
+        // 失败链路摘要：通讯界面据此显示「通讯失败」及每路原因
+        public static string FailedSummary()
+        {
+            List<string> parts = new List<string>();
             for (int i = 0; i < All.Length; i++)
             {
-                try { All[i].Poll(tick); }
-                catch (Exception ex) { All[i].Status.LastError = ex.Message; }
+                ChanStatus s = All[i].Status;
+                if (s.Failed || s.Fault)
+                {
+                    string e = string.IsNullOrEmpty(s.LastError) ? "未连上" : s.LastError;
+                    parts.Add(s.Name + "（" + e + "）");
+                }
+            }
+            return string.Join("；", parts.ToArray());
+        }
+
+        public static string InitStateText()
+        {
+            if (Opening) return "连接中…（后台，界面不卡顿）";
+            if (!Started && LastInitTime == DateTime.MinValue)
+                return "尚未初始化采集（请点「重新开始连接并正常通讯」）";
+            int n = FailedCount;
+            if (n > 0) return "通讯失败：" + n + "/" + All.Length + " 路已停止采集";
+            if (App.SimulateMode) return "数据模拟（" + All.Length + " 路，不依赖硬件）";
+            int online = 0;
+            for (int i = 0; i < All.Length; i++) if (All[i].Status.Opened && !All[i].Status.Simulated) online++;
+            return "通讯正常：在线 " + online + "/" + All.Length;
+        }
+
+        // ---- 统一后台采集循环：所有界面共用一条采集线程，UI 线程不碰通讯 ----
+        private static readonly object acqLock = new object();
+        private static Thread acqThread;
+        private static volatile bool acqRunning;
+        private static int acqUsers;
+
+        public static void StartBackground()
+        {
+            lock (acqLock)
+            {
+                acqUsers++;
+                if (acqThread != null && acqThread.IsAlive) return;
+                // 先装载纯配置（只读数据库/INI，不碰硬件），保证首屏报文号/帧长正确
+                try { ProtocolVersion = ReadProtocolVersion(); }
+                catch { ProtocolVersion = "全"; }
+                try { LoadOverrides(); } catch { }
+                try { ApplyRiuConfig(Riu4B, "4B"); ApplyRiuConfig(Riu4C, "4C"); ApplyPxiConfig(); }
+                catch (Exception ex) { App.CrashLog("通讯配置读取异常", ex); }
+                acqRunning = true;
+                acqThread = new Thread(delegate()
+                {
+                    RunRestart();
+                    int k = 0;
+                    while (acqRunning)
+                    {
+                        try
+                        {
+                            if (restartPending)
+                            {
+                                restartPending = false;
+                                string report = RunRestart();
+                                Opening = false;
+                                Action<string> cb = restartCallback;
+                                restartCallback = null;
+                                if (cb != null) { try { cb(report); } catch { } }
+                                continue;
+                            }
+                            k++;
+                            PollAll(k);
+                            // 50ms 一拍：每 4 拍(200ms)跑一次仿真，每 20 拍(1s)轮询一次设备
+                            if (App.SimulateMode && k % 4 == 0)
+                            {
+                                SimEngine.Tick(k, 0.2);
+                                ProtocolRepo.Simulate(k);
+                                RiuProtocol.Simulate(k);
+                                PxiLink.Poll(k);
+                                if (k % 20 == 0) Devices.Poll();
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            if (k % 20 == 1) App.CrashLog("通讯采集循环异常", ex);
+                        }
+                        Thread.Sleep(PollIntervalMs);
+                    }
+                    try { CloseAll(); } catch { }
+                });
+                acqThread.IsBackground = true;
+                acqThread.Name = "CommAcq";
+                acqThread.Start();
+            }
+        }
+
+        public static void StopBackground()
+        {
+            lock (acqLock)
+            {
+                acqUsers--;
+                if (acqUsers <= 0) { acqUsers = 0; acqRunning = false; }
+            }
+        }
+
+        // 逐路采集：初始化失败或采集抛异常的路停止本路采集，其余路照常轮询
+        public static void PollAll(int tick)
+        {
+            if (Opening) return;   // 重连/初始化期间不采集，避免与 CloseAll/OpenAll 竞争
+            for (int i = 0; i < All.Length; i++)
+            {
+                IChannel ch = All[i];
+                ChanStatus s = ch.Status;
+                if (s.Failed || s.Fault || !s.Opened) continue;
+                try { ch.Poll(tick); }
+                catch (Exception ex)
+                {
+                    s.Failed = true;
+                    s.Fault = false;
+                    s.Opened = false;
+                    s.LastError = "采集异常（已停止本路）：" + ex.Message;
+                    App.CrashLog("通道 " + ch.Name + " 采集异常", ex);
+                }
             }
         }
 
@@ -788,18 +1260,29 @@ namespace ProductCtrl
                 }
             }
 
-            DataTable mt = App.Table("串口消息描述表");
-            if (mt != null)
+            // 收发报文号/帧长优先来自用户可编辑的「协议版本规则表」（按当前版本键匹配），
+            // 这样在 Access 里改表名/规则重启即生效；规则表不可用或该版本无规则时回退主库「串口消息描述表」。
+            VersionRule vr = VersionRules.ByKey(ProtocolVersion);
+            if (vr != null && vr.RxMsgId > 0 && vr.TxMsgId > 0)
             {
-                foreach (DataRow r in mt.Rows)
+                rx = vr.RxMsgId; rxLen = vr.RxLen;
+                tx = vr.TxMsgId; txLen = vr.TxLen;
+            }
+            else
+            {
+                DataTable mt = App.Table("串口消息描述表");
+                if (mt != null)
                 {
-                    string ver = Str(r, "协议版本");
-                    if (!string.IsNullOrEmpty(ProtocolVersion) && ver != ProtocolVersion) continue;
-                    int id = Num(r, "MsgID", 0);
-                    int len = Num(r, "数据块长度", 0);
-                    string dir = Str(r, "RxTxFlag").ToUpperInvariant();
-                    if (dir == "R") { rx = id; rxLen = len; }
-                    else if (dir == "T") { tx = id; txLen = len; }
+                    foreach (DataRow r in mt.Rows)
+                    {
+                        string ver = Str(r, "协议版本");
+                        if (!string.IsNullOrEmpty(ProtocolVersion) && ver != ProtocolVersion) continue;
+                        int id = Num(r, "MsgID", 0);
+                        int len = Num(r, "数据块长度", 0);
+                        string dir = Str(r, "RxTxFlag").ToUpperInvariant();
+                        if (dir == "R") { rx = id; rxLen = len; }
+                        else if (dir == "T") { tx = id; txLen = len; }
+                    }
                 }
             }
             if (rxLen <= 0) rxLen = RiuProtocol.BytesOf(rx);
@@ -838,11 +1321,28 @@ namespace ProductCtrl
                 rx, rxLen, tx, txLen, "校验位=" + parity + " 停=" + stop);
         }
 
+        // VISA 校验位枚举：0=无 1=奇 2=偶 3=标志 4=空格
+        public static Parity ParityOf(int v)
+        {
+            switch (v)
+            {
+                case 0: return Parity.None;
+                case 1: return Parity.Odd;
+                case 3: return Parity.Mark;
+                case 4: return Parity.Space;
+                default: return Parity.Even;
+            }
+        }
+
         private static void ApplyPxiConfig()
         {
-            string ip = Value("pxi.ip", IniOr("系统信息", "目标机IP", PxiLink.Host));
-            int port = IntValue("pxi.port", IniInt("系统信息", "目标机端口", PxiLink.Port));
-            // INI 写 192.168.0.200 / 报告写 201 / 共享变量写 .100，三处不一致，按 INI 取并记录
+            // 以运行时载入的 System Config.ini [系统信息] 为准（目标机IP=192.168.0.200，端口 6001），
+            // 与 01_Init.cs / 交付说明口径一致；PC 侧 产品System Config.ini [The PXI] 为 192.168.0.201，
+            // 仅作 [系统信息] 缺失时的兜底，现场联调可用 pxi.ip 覆盖。
+            string ip = Value("pxi.ip", IniOr("系统信息", "目标机IP",
+                IniOr("The PXI", "目标机IP", PxiLink.Host)));
+            int port = IntValue("pxi.port", IniInt("系统信息", "目标机端口",
+                IniInt("The PXI", "目标机端口", PxiLink.Port)));
             if (ip.Length > 0) PxiLink.Host = ip;
             if (port > 0) PxiLink.Port = port;
             Pxi.Status.Endpoint = PxiLink.Host + ":" + PxiLink.Port;
@@ -870,10 +1370,14 @@ namespace ProductCtrl
             d["pxi.ip"] = IniOr("系统信息", "目标机IP", PxiLink.Host);
             d["pxi.port"] = IniInt("系统信息", "目标机端口", PxiLink.Port).ToString();
             d["a429.rxch"] = "1"; d["a429.txch"] = "1"; d["a429.period"] = "10";
-            d["power.com"] = IniOr("串口", "电源", "COM11"); d["power.baud"] = "9600";
-            d["shield.com"] = IniOr("串口", "光盾", "COM10");
+            d["a429.rxcount"] = "4"; d["a429.txcount"] = "8";
+            d["power.com"] = IniOr("串口", "电源", "COM11"); d["power.baud"] = "9600"; d["power.addr"] = "6";
+            d["shield.com"] = IniOr("串口", "光盾", "COM10"); d["shield.baud"] = "38400";
             d["shield.slave"] = IniInt("串口", "光盾从站", 1).ToString();
             d["shield.regbase"] = "0"; d["shield.regcount"] = "4";
+            d["motor.com"] = IniOr("串口", "电机", "COM13"); d["motor.baud"] = "115200";
+            d["motor.parity"] = "2"; d["motor.stop"] = "1"; d["motor.slave"] = "1";
+            d["sv.host"] = SharedVars.Host;
 
             ProtocolVersion = save;
             return d;
@@ -993,6 +1497,8 @@ namespace ProductCtrl
             sb.AppendLine("-- 打开通道 --");
             sb.Append(OpenAll().TrimEnd());
             sb.AppendLine("");
+            sb.AppendLine("初始化结果: " + InitStateText());
+            if (FailedCount > 0) sb.AppendLine("失败链路: " + FailedSummary());
             sb.AppendLine("");
             sb.AppendLine("-- 轮询 " + rounds + " 次（每 " + PollIntervalMs + " ms）--");
             for (int i = 0; i < rounds; i++)
@@ -1011,15 +1517,17 @@ namespace ProductCtrl
                 sb.AppendLine(s.Line());
             }
 
-            // 逐通道验收：422 收发都要有；429 收/发都要有；TCP 采集要有；电源/光盾要有回读
+            // 逐通道验收：所有 8 条链路逐条列明，模拟降级时标注不计联机通过
             sb.AppendLine("");
             sb.AppendLine("-- 验收 --");
-            sb.AppendLine(Check("RIU4B", Riu4B.Status.Rx > 0 && Riu4B.Status.Tx > 0));
-            sb.AppendLine(Check("RIU4C", Riu4C.Status.Rx > 0 && Riu4C.Status.Tx > 0));
-            sb.AppendLine(Check("ARINC429", Arinc429.Status.Rx > 0 && Arinc429.Status.Tx > 0));
-            sb.AppendLine(Check("下位机TCP", Pxi.Status.Rx > 0 && Pxi.Status.Tx >= 0));
-            sb.AppendLine(Check("电源", Power.Status.Rx > 0));
-            sb.AppendLine(Check("光盾", Shield.Status.Rx > 0));
+            sb.AppendLine(Check("RIU4B", !Riu4B.Status.Simulated && Riu4B.Status.Rx > 0 && Riu4B.Status.Tx > 0));
+            sb.AppendLine(Check("RIU4C", !Riu4C.Status.Simulated && Riu4C.Status.Rx > 0 && Riu4C.Status.Tx > 0));
+            sb.AppendLine(Check("ARINC429", !Arinc429.Status.Simulated && Arinc429.Status.Rx > 0 && Arinc429.Status.Tx > 0));
+            sb.AppendLine(Check("下位机TCP", !Pxi.Status.Simulated && Pxi.Status.Rx > 0));
+            sb.AppendLine(Check("电源", !Power.Status.Simulated && Power.Status.Rx > 0));
+            sb.AppendLine(Check("光盾", !Shield.Status.Simulated && Shield.Status.Rx > 0));
+            sb.AppendLine(Check("起动电机", !Motor.Status.Simulated && Motor.Status.Rx > 0));
+            sb.AppendLine(Check("共享变量", !SharedVar.Status.Simulated));
             sb.AppendLine("");
             sb.AppendLine("通道 " + All.Length + " 条，未打开 " + bad + " 条，模拟降级 " + sim + " 条");
             sb.AppendLine(sim > 0

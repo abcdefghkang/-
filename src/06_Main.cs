@@ -191,12 +191,15 @@ namespace ProductCtrl
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            FaithfulProgram.InstallExceptionHandlers(true);
 
             string msg;
             bool ok = InitModule.Run(out msg);
             // 加载通讯协议信号（含新增 429 信号）
             string pmsg;
             bool pok = ProtocolRepo.Load(out pmsg);
+            // 加载协议版本规则（名称/版本键/收发报文号/帧长，来自用户可编辑的协议版本规则表）
+            string vmsg = VersionRules.Load();
 
             if (args.Length > 0 && args[0] == "--check")
             {
@@ -214,9 +217,31 @@ namespace ProductCtrl
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
             }
 
+            // 登录 → 协议版本选择 → 板卡自检 → 主界面（与原工程启动序列一致）
             LoginForm login = new LoginForm();
             if (login.ShowDialog() == DialogResult.OK)
             {
+                try
+                {
+                    VersionSelectForm vf = new VersionSelectForm();
+                    if (vf.ShowDialog() == DialogResult.OK && !string.IsNullOrEmpty(vf.SelectedVersion))
+                    {
+                        string vm;
+                        if (CommHub.SetProtocolVersion(vf.SelectedVersion, out vm))
+                            App.Log("启动-协议版本选择：" + vf.SelectedText + " → " + CommHub.ProtocolVersion);
+                        else
+                            App.Log("启动-协议版本写库失败：" + vm + "（沿用当前版本）");
+                    }
+                }
+                catch (Exception ex) { App.CrashLog("启动-协议版本选择异常", ex); }
+
+                try
+                {
+                    BoardSelfTestForm bf = new BoardSelfTestForm();
+                    bf.ShowDialog();
+                }
+                catch (Exception ex) { App.CrashLog("启动-板卡自检异常", ex); }
+
                 Application.Run(new MainForm());
             }
         }

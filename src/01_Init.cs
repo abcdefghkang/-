@@ -34,16 +34,38 @@ namespace ProductCtrl
             }
             App.CfgRoot = root;
             App.MdbPath = Path.Combine(root, "TestData.mdb");
-            App.Log("配置根目录: " + root);
+
+            // 429 协议库：优先工程源码根目录下「协议库\TestData.mdb」——这是给用户直接用 Access
+            // 修改的唯一主副本（含 429协议信号表/429信号位定义表），改完重启软件即生效。
+            // 顺序：工程根\协议库 → exe旁\协议库（发布版）→ exe目录\TestData.mdb → 配置根主库 → CSV 兜底。
+            string protoDb = "";
+            string[] protoCand = new string[] {
+                Path.Combine(App.ExeDir, "..", "协议库", "TestData.mdb"),  // 工程根（bin/dist 的上一级都是工程根）
+                Path.Combine(App.ExeDir, "协议库", "TestData.mdb"),          // 发布版：exe 旁
+                Path.Combine(App.ExeDir, "TestData.mdb"),
+                App.MdbPath
+            };
+            foreach (string c in protoCand)
+            {
+                try { string f = Path.GetFullPath(c); if (File.Exists(f)) { protoDb = f; break; } }
+                catch { }
+            }
+            if (protoDb.Length == 0) protoDb = App.MdbPath;
+            App.ProtocolMdbPath = protoDb;
+            App.Log("配置根目录: " + root + "；429协议库(可直接用Access修改): " + App.ProtocolMdbPath);
 
             bool allOk = true;
 
-            // 1) INI：下位机资源配置或上位机协议控制目录下
+            // 1) INI：优先工程内「原有配置\System Config.ini」（从原工程复制的可编辑主副本）。
+            //    原工程这份 INI 没有 C# 初始化必需的 [系统信息/信号配置文件路径/数据存储路径] 段，
+            //    故先用旧配置根那份打底，再用新 INI 覆盖同名键，既用上新配置又不丢参数。
             string iniPath = FindIni(root);
             App.IniPath = iniPath;
+            string legacyIni = Path.Combine(root, "System Config.ini");
+            if (legacyIni != iniPath && File.Exists(legacyIni)) ReadIni(legacyIni);
             if (iniPath.Length > 0 && File.Exists(iniPath))
             {
-                if (ReadIni(iniPath)) App.Log("INI 读取完成: " + Path.GetFileName(iniPath));
+                if (ReadIni(iniPath)) App.Log("INI 读取完成: " + Path.GetFileName(iniPath) + (File.Exists(legacyIni) ? "（已合并旧配置缺省项）" : ""));
                 else { App.Log("INI 读取失败: " + iniPath); allOk = false; }
             }
             else
@@ -170,11 +192,14 @@ namespace ProductCtrl
         }
 
         // 从 exe 目录向上找 产品测控数据库.accdb
+        // 优先读工程内「原有配置\产品测控数据库.accdb」（从原工程复制的可编辑主副本）；
+        // 避免放到 exe\资源配置 下劫持 FindCfgRoot（配置根靠 TestData.mdb 判定）。
         private static string FindAccdb(string root)
         {
             string env = Environment.GetEnvironmentVariable("APSC_ACCDB");
             string[] cand = new string[] {
                 string.IsNullOrEmpty(env) ? "" : env,
+                Path.Combine(App.ExeDir, "..", "原有配置", "产品测控数据库.accdb"),
                 Path.Combine(root, "产品测控数据库.accdb"),
                 Path.Combine(root, "..", "..", "硬件驱动和协议", "产品测控数据库.accdb"),
                 @"C:\Users\heiyashi\Desktop\161\产品测控软件\硬件驱动和协议\产品测控数据库.accdb",
@@ -205,6 +230,7 @@ namespace ProductCtrl
         private static string FindIni(string root)
         {
             string[] cand = new string[] {
+                Path.Combine(App.ExeDir, "..", "原有配置", "System Config.ini"),
                 Path.Combine(root, "System Config.ini"),
                 Path.Combine(root, "..", "..", "..", "下位机程序", "资源配置", "System Config.ini"),
                 Path.Combine(App.ExeDir, "System Config.ini")

@@ -200,7 +200,8 @@ namespace ProductCtrl
             Place(box, it);
             box.BackColor = Bg;
             bool capTop = it.H >= 40;
-            int labH = capTop ? Ui.LabelH : 0;
+            // 名称条留 24 高（矮控件 22），给缩放后的中文下沿留余量，避免被下面数值框裁字
+            int labH = capTop ? (it.H >= 48 ? 24 : 22) : 0;
             Label v = new Label();
             v.Font = Ui.FV;
             v.BackColor = Ui.FpField;
@@ -336,11 +337,11 @@ namespace ProductCtrl
             int top = 0;
             if (it.Label != null && it.Label.Length > 0)
             {
-                // 矮簇（如 附加数据段/年月日）：标题条压缩，把高度让给内部控件
-                top = it.H < 64 ? 18 : Ui.LabelH;
+                // 簇标题条统一 24 高（矮簇也用 24，标题字号 FS），给中文下沿留余量
+                top = 24;
                 Label t = new Label();
                 t.Text = it.Label;
-                t.Font = top < Ui.LabelH ? Ui.FS : Ui.F;
+                t.Font = it.H < 64 ? Ui.FS : Ui.F;
                 t.ForeColor = Ui.Nav;
                 t.Location = new Point(4, 0);
                 t.Size = new Size(it.W - 8, top);
@@ -437,7 +438,7 @@ namespace ProductCtrl
             int top = 0;
             if (it.Label != null && it.Label.Length > 0)
             {
-                top = Ui.LabelH;
+                top = 24;
                 Label cap = new Label();
                 cap.Text = it.Label;
                 cap.Font = Ui.F;
@@ -598,9 +599,9 @@ namespace ProductCtrl
             }
             if (n.StartsWith("附加数据段"))
             {
-                int hh = g.Height - 4;
+                int hh = g.Height - 2;
                 if (hh < 14) hh = 14;
-                g.Controls.Add(Ui.Value(n, 4, 2, it.W - 8, hh, ""));
+                g.Controls.Add(Ui.Value(n, 4, 1, it.W - 8, hh, ""));
                 return;
             }
             if (n == "电机参数设置")

@@ -56,6 +56,15 @@ namespace ProductCtrl
         private static string Hex4(int v) { return (v & 0xFFFF).ToString("X4"); }
         private static int R(int min, int max) { return Rnd.Next(min, max + 1); }
 
+        // 主界面「协议版本」显示文本：取当前载入版本键对应的规则名称。
+        // 例：键 1B → "控制器-1B（098）版本协议"；键 全 → "控制器-1A（090）版本协议"。
+        // 读库失败时退回版本键本身，绝不显示与协议无关的 "2019 / 2034"。
+        private static string CurrentVersionText()
+        {
+            try { return CommHub.ProtocolVersionDisplayName(); }
+            catch { return "全"; }
+        }
+
         // 按字段名称判断量纲，生成显示值：数值型返回 double（界面自动补单位），字/时间返回 string
         private static object BuildValue(string key, int k)
         {
@@ -113,8 +122,10 @@ namespace ProductCtrl
             // SN / ID
             if (key == "SN" || Has(key, "SN"))
                 return "SN" + (1200 + R(1, 99)).ToString("0000");
-            // 协议版本
-            if (Has(key, "协议版本")) return "2019 / 2034";
+            // 协议版本：显示当前实际载入的版本（与原工程版本选择一一对应）。
+            // 旧实现硬编码 "2019 / 2034"，与用户选的 1B/128/20A 等不一致；
+            // 这里按「协议版本加载」的当前键从可编辑规则表取显示名称，随选择实时联动。
+            if (Has(key, "协议版本")) return CurrentVersionText();
             // 其它默认值
             return 50 + 30 * Math.Sin(k / 21.0 + key.Length);
         }

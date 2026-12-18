@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Data.OleDb;
 using System.Globalization;
 using System.IO;
 using System.Text;
@@ -98,6 +99,20 @@ namespace ProductCtrl
         public static bool Load(out string msg)
         {
             Fields.Clear(); ByMsg.Clear(); FrameLen.Clear(); ByName.Clear(); LastFrames.Clear();
+
+            // 1) 优先 Access 协议库按老协议版本分开的表「协议信号解析定义表_<版本键>」
+            //    （版本键来自 协议版本规则表：全 / 1B / 128 / 20A / 20A_C / 2A，每版本一张，可用 Access 直接改）；
+            //    一张分表都没读到则试合并表「协议信号解析定义表」。
+            string src;
+            if (LoadFromDb(out src))
+            {
+                loaded = Fields.Count > 0;
+                msg = "载入 422 协议定义 " + Fields.Count + " 个字段 / " + ByMsg.Count + " 个报文（来源 " + src + "）";
+                App.Log(msg);
+                return loaded;
+            }
+
+            // 2) 回退 CSV
             string csv = FindCsv();
             if (string.IsNullOrEmpty(csv))
             {
@@ -129,40 +144,164 @@ namespace ProductCtrl
                 if (!int.TryParse(Cell(c, iMsg), out msgId)) continue;
                 if (!int.TryParse(Cell(c, iOff), out off)) continue;
                 if (!int.TryParse(Cell(c, iLen), out len) || len <= 0) continue;
-
-                RiuField f = new RiuField();
-                f.MsgId = msgId;
-                f.Name = Cell(c, iName).Trim();
-                f.OffsetBits = off;
-                f.LenBits = len;
-                f.Kind = Cell(c, iKind).Trim();
-                f.Unit = Cell(c, iUnit).Trim();
-                f.Device = Cell(c, iDev).Trim();
-                double lsb;
-                if (!double.TryParse(Cell(c, iLsb), NumberStyles.Any, CultureInfo.InvariantCulture, out lsb) || lsb == 0)
-                    lsb = 1;
-                f.Lsb = lsb;
-                if (f.Name.Length == 0) continue;
-
-                Fields.Add(f);
-                List<RiuField> list;
-                if (!ByMsg.TryGetValue(msgId, out list)) { list = new List<RiuField>(); ByMsg[msgId] = list; }
-                list.Add(f);
-
-                Dictionary<string, RiuField> nm;
-                if (!ByName.TryGetValue(msgId, out nm)) { nm = new Dictionary<string, RiuField>(); ByName[msgId] = nm; }
-                if (!nm.ContainsKey(f.Name)) nm[f.Name] = f;
-
-                int endBits = off + len;
-                int cur;
-                if (!FrameLen.TryGetValue(msgId, out cur) || endBits > cur * 8)
-                    FrameLen[msgId] = (endBits + 7) / 8;
+                AddField(msgId, Cell(c, iName).Trim(), off, len, Cell(c, iKind).Trim(),
+                    Cell(c, iUnit).Trim(), Cell(c, iLsb), Cell(c, iDev).Trim());
             }
 
             loaded = Fields.Count > 0;
             msg = "载入 422 协议定义 " + Fields.Count + " 个字段 / " + ByMsg.Count + " 个报文";
             App.Log(msg);
             return loaded;
+        }
+
+        // 把一个字段加入索引（CSV 与 Access 分表共用）
+        private static bool AddField(int msgId, string name, int off, int len, string kind,
+            string unit, string lsbText, string dev)
+        {
+            if (name.Length == 0 || len <= 0) return false;
+            RiuField f = new RiuField();
+            f.MsgId = msgId;
+            f.Name = name;
+            f.OffsetBits = off;
+            f.LenBits = len;
+            f.Kind = kind;
+            f.Unit = unit;
+            f.Device = dev;
+            double lsb;
+            if (!double.TryParse((lsbText ?? "").Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out lsb) || lsb == 0)
+                lsb = 1;
+            f.Lsb = lsb;
+
+            Fields.Add(f);
+            List<RiuField> list;
+            if (!ByMsg.TryGetValue(msgId, out list)) { list = new List<RiuField>(); ByMsg[msgId] = list; }
+            list.Add(f);
+
+            Dictionary<string, RiuField> nm;
+            if (!ByName.TryGetValue(msgId, out nm)) { nm = new Dictionary<string, RiuField>(); ByName[msgId] = nm; }
+            if (!nm.ContainsKey(f.Name)) nm[f.Name] = f;
+
+            int endBits = off + len;
+            int cur;
+            if (!FrameLen.TryGetValue(msgId, out cur) || endBits > cur * 8)
+                FrameLen[msgId] = (endBits + 7) / 8;
+            return true;
+        }
+
+        // 从 Access 协议库读 422 协议定义：
+        //   分表优先——按 协议版本规则表 的版本键依次读 协议信号解析定义表_<版本键>；
+        //   分表一张都不存在时读合并表 协议信号解析定义表；都读不到返回 false（由调用方回退 CSV）。
+        private static bool LoadFromDb(out string src)
+        {
+            src = "";
+            string db = App.ProtocolMdbPath;
+            if (string.IsNullOrEmpty(db) || !File.Exists(db)) return false;
+            try
+            {
+                VersionRules.Ensure();
+                string conn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + db + ";Persist Security Info=False;";
+                using (OleDbConnection c = new OleDbConnection(conn))
+                {
+                    c.Open();
+                    HashSet<string> tables = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    try
+                    {
+                        System.Data.DataTable dt = c.GetOleDbSchemaTable(OleDbSchemaGuid.Tables, new object[] { null, null, null, "TABLE" });
+                        if (dt != null)
+                            foreach (System.Data.DataRow row in dt.Rows)
+                            {
+                                string nm = Convert.ToString(row["TABLE_NAME"]).Trim();
+                                if (nm.Length > 0) tables.Add(nm);
+                            }
+                    }
+                    catch { }
+
+                    HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    int tablesRead = 0;
+                    foreach (VersionRule v in VersionRules.Items)
+                    {
+                        if (v == null || string.IsNullOrEmpty(v.Key)) continue;
+                        if (!seen.Add(v.Key)) continue;
+                        string t = "协议信号解析定义表_" + v.Key;
+                        if (!tables.Contains(t)) continue;
+                        if (ReadDbTable(c, t) > 0) tablesRead++;
+                    }
+                    if (Fields.Count > 0)
+                    {
+                        src = "Access 数据库 " + Path.GetFileName(db) + " 分表 协议信号解析定义表_<版本键> ×" + tablesRead;
+                        return true;
+                    }
+                    if (tables.Contains("协议信号解析定义表") && ReadDbTable(c, "协议信号解析定义表") > 0)
+                    {
+                        src = "Access 数据库 " + Path.GetFileName(db) + " 合并表 协议信号解析定义表";
+                        return true;
+                    }
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                App.Log("422 协议定义数据库读取失败，回退 CSV: " + ex.Message);
+                Fields.Clear(); ByMsg.Clear(); FrameLen.Clear(); ByName.Clear(); LastFrames.Clear();
+                return false;
+            }
+        }
+
+        // 读一张 协议信号解析定义表（分表或合并表），列按表头名匹配
+        private static int ReadDbTable(OleDbConnection c, string table)
+        {
+            int cnt = 0;
+            using (OleDbCommand q = new OleDbCommand("SELECT * FROM [" + table + "]", c))
+            using (OleDbDataReader r = q.ExecuteReader())
+            {
+                int iMsg = -1, iName = -1, iLen = -1, iOff = -1, iUnit = -1, iLsb = -1, iKind = -1, iDev = -1;
+                for (int i = 0; i < r.FieldCount; i++)
+                {
+                    string nm = r.GetName(i).Trim();
+                    if (nm == "MsgID") iMsg = i;
+                    else if (nm == "信号名称") iName = i;
+                    else if (nm == "长度") iLen = i;
+                    else if (nm == "偏移") iOff = i;
+                    else if (nm == "单位") iUnit = i;
+                    else if (nm == "LSB") iLsb = i;
+                    else if (nm == "信号类型") iKind = i;
+                    else if (nm == "所属设备") iDev = i;
+                }
+                if (iMsg < 0 || iName < 0 || iOff < 0 || iLen < 0) return 0;
+                while (r.Read())
+                {
+                    int msgId, off, len;
+                    if (!TryInt(r, iMsg, out msgId)) continue;
+                    if (!TryInt(r, iOff, out off)) continue;
+                    if (!TryInt(r, iLen, out len) || len <= 0) continue;
+                    if (AddField(msgId, DbStr(r, iName).Trim(), off, len,
+                        iKind >= 0 ? DbStr(r, iKind).Trim() : "",
+                        iUnit >= 0 ? DbStr(r, iUnit).Trim() : "",
+                        iLsb >= 0 ? DbStr(r, iLsb).Trim() : "",
+                        iDev >= 0 ? DbStr(r, iDev).Trim() : "")) cnt++;
+                }
+            }
+            return cnt;
+        }
+
+        private static string DbStr(OleDbDataReader r, int i)
+        {
+            try { return r.IsDBNull(i) ? "" : Convert.ToString(r.GetValue(i)).Trim(); }
+            catch { return ""; }
+        }
+
+        private static bool TryInt(OleDbDataReader r, int i, out int val)
+        {
+            val = 0;
+            try
+            {
+                if (r.IsDBNull(i)) return false;
+                object o = r.GetValue(i);
+                if (o is string) return int.TryParse(((string)o).Trim(), out val);
+                val = Convert.ToInt32(o);
+                return true;
+            }
+            catch { return false; }
         }
 
         public static int BytesOf(int msgId)

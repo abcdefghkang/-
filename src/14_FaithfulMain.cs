@@ -23,7 +23,14 @@ namespace ProductCtrl
         private Comm429FaithfulPanel commPanel;
         private Control current;
         private readonly System.Collections.Generic.List<Control> fitted = new System.Collections.Generic.List<Control>();
-        public string ProtocolVersion = "2019 / 2034";
+        // 标题栏协议版本：取当前实际载入版本的显示名称（原为硬编码 "2019 / 2034"）。
+        public string ProtocolVersion = InitVersionText();
+
+        private static string InitVersionText()
+        {
+            try { return CommHub.ProtocolVersionDisplayName(); }
+            catch { return "全"; }
+        }
         public static string StartPanel = "riu";
 
         public FaithfulMainForm()
@@ -44,7 +51,6 @@ namespace ProductCtrl
             mView.DropDownItems.Add("产品电接口参数监控", null, delegate { ShowPanel("monitor"); });
             mView.DropDownItems.Add("产品参数曲线", null, delegate { ShowPanel("curve"); });
             mView.DropDownItems.Add("系统校准", null, delegate { ShowPanel("calib"); });
-            mView.DropDownItems.Add("429通信", null, delegate { ShowPanel("comm"); });
             mView.DropDownItems.Add(new ToolStripSeparator());
             mView.DropDownItems.Add("通讯界面（上下位机 / 429）…", null, delegate { new CommCenterForm().Show(this); });
             menu.Items.Add(mView);
@@ -73,7 +79,6 @@ namespace ProductCtrl
             bar.Items.Add(new ToolStripButton("参数监控", null, delegate { ShowPanel("monitor"); }));
             bar.Items.Add(new ToolStripButton("参数曲线", null, delegate { ShowPanel("curve"); }));
             bar.Items.Add(new ToolStripButton("系统校准", null, delegate { ShowPanel("calib"); }));
-            bar.Items.Add(new ToolStripButton("429通信", null, delegate { ShowPanel("comm"); }));
 
             // 各功能界面
             riuPanel = new RiuMainPanel();
@@ -185,8 +190,33 @@ namespace ProductCtrl
             VersionSelectForm f = new VersionSelectForm();
             if (f.ShowDialog() == DialogResult.OK)
             {
-                ProtocolVersion = f.SelectedVersion;
-                this.Text = "APS起动系统产品测控软件  [" + ProtocolVersion + "]";
+                string msg;
+                if (f.SelectedNew)
+                {
+                    // 真切换：激活新协议（2019/2034）+ 写协议库状态表，进主界面后直接显示对应新界面
+                    if (!ProtocolState.SwitchToNew(f.SelectedVersion, true, out msg))
+                    {
+                        MessageBox.Show(this, msg + "，协议版本未改变。", "协议版本",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    RiuMainWindow.NewUiStartProto = ProtocolState.NewKey;
+                    MessageBox.Show(this, "已切换协议版本：" + ProtocolState.NewName + "（429 协议 " +
+                        ProtocolState.Proto429 + "）\n" + msg + "\n进入主界面时自动切到对应新界面。", "协议版本");
+                    return;
+                }
+                // 与原工程版本选择 VI 一致：写回数据库「协议版本加载」表 + 停用 429 新协议（原逻辑），
+                // 通讯层按新版本重取报文号/帧长；旧入口同步本窗体标题字段。
+                if (!ProtocolState.SwitchToOld(f.SelectedVersion, true, out msg))
+                {
+                    MessageBox.Show(this, msg + "，协议版本未改变。", "协议版本",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                ProtocolVersion = CommHub.ProtocolVersion;
+                this.Text = "APS起动系统产品测控软件  [" + ProtocolState.CurrentDisplayName() + "]";
+                CommHub.BeginReconnect(null);
+                MessageBox.Show(this, "已切换协议版本：" + f.SelectedText + "（" + ProtocolVersion + "）\n" + msg, "协议版本");
             }
         }
         private void M_Reinit()
@@ -297,17 +327,65 @@ namespace ProductCtrl
     // 新版程序入口（由 build 脚本指定 --main FaithfulProgram 使用；默认仍走旧 Program）
     public static class FaithfulProgram
     {
+        private static bool handlersInstalled;
+
+        // 全局异常兜底：通讯 DLL / 串口 / 网络 / 界面刷新任何未捕获异常都落盘并提示，
+        // 不再让 WinForms 未处理异常直接结束进程或留下“无响应”的假象。
+        public static void InstallExceptionHandlers(bool ui)
+        {
+            if (handlersInstalled) return;
+            handlersInstalled = true;
+            AppDomain.CurrentDomain.UnhandledException += delegate(object s, UnhandledExceptionEventArgs e)
+            {
+                App.CrashLog("未处理异常(IsTerminating=" + e.IsTerminating + ")", e.ExceptionObject as Exception);
+            };
+            if (!ui) return;
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            Application.ThreadException += delegate(object s, ThreadExceptionEventArgs e)
+            {
+                App.CrashLog("界面线程异常（已捕获，程序继续运行）", e.Exception);
+                try
+                {
+                    MessageBox.Show("操作发生异常，已记录到 应用程序\\异常日志.log，软件继续运行：\r\n\r\n" +
+                        (e.Exception == null ? "" : e.Exception.Message),
+                        "通讯/界面异常", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                catch { }
+            };
+        }
+
         [STAThread]
         public static void Main(string[] args)
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            InstallExceptionHandlers(true);
 
             string msg; bool ok = InitModule.Run(out msg);
             string pmsg; ProtocolRepo.Load(out pmsg);
+            VersionRules.Load();   // 协议版本规则表（名称/版本键/收发报文号/帧长）
+            NewProtocolVersions.Ensure();   // 新协议版本表（2019 / 2034，及各自分表约定）
+            ProtocolState.Load();           // 当前生效协议（协议库「协议版本状态」表）：新协议激活对应 429，老协议停用
             string rmsg, iomsg;
             RiuProtocol.Load(out rmsg);
             IoConfig.Load(out iomsg);
+
+            // --setproto=<版本键|协议名|old>：命令行真实切换当前协议（写协议库状态表，运维/验证用）
+            //   --setproto=2019 / 2034 / J4900-2019-A / 2034全电台 → 切到新协议
+            //   --setproto=old → 停用新协议，回到「协议版本加载」表里的老协议
+            for (int i = 0; i < args.Length; i++)
+            {
+                if (!args[i].StartsWith("--setproto=")) continue;
+                string sv = args[i].Substring(11).Trim();
+                string sm2;
+                bool sok;
+                if (sv == "old" || sv == "老协议")
+                    sok = ProtocolState.SwitchToOld("", true, out sm2);
+                else
+                    sok = ProtocolState.SwitchToNew(sv, true, out sm2);
+                Console.WriteLine(sm2);
+                Environment.Exit(sok ? 0 : 2);
+            }
 
             for (int i = 0; i < args.Length; i++)
             {
@@ -327,6 +405,11 @@ namespace ProductCtrl
                 {
                     int t;
                     if (int.TryParse(args[i].Substring(7), out t)) RiuMainPanel.StartSub = t;
+                }
+                else if (args[i].StartsWith("--nsub="))
+                {
+                    int t;
+                    if (int.TryParse(args[i].Substring(7), out t)) NewRiuPanel.StartSub = t;
                 }
                 else if (args[i].StartsWith("--shotdelay="))
                 {
@@ -364,11 +447,42 @@ namespace ProductCtrl
                 else if (dlg == "glovar") f = new UserSettingForm();
                 else if (dlg == "varmon") f = new VarMonitorForm();
                 else if (dlg == "commdebug") f = new CommDebugForm();
-                else if (dlg == "commcenter") f = new CommCenterForm();
+                else if (dlg == "commcenter")
+                {
+                    CommCenterForm cf = new CommCenterForm();
+                    for (int i = 0; i < args.Length; i++)
+                        if (args[i].StartsWith("--tab="))
+                        {
+                            int t;
+                            if (int.TryParse(args[i].Substring(6), out t)) cf.StartTab = t;
+                        }
+                    f = cf;
+                }
                 else if (dlg == "monitor") f = new PanelWindow("产品电接口参数监控", new MonitorPanel());
                 else if (dlg == "curve") f = new PanelWindow("产品参数曲线", new CurveFaithfulPanel());
                 else if (dlg == "calib") f = new PanelWindow("系统校准", new CalibFaithfulPanel());
                 else if (dlg == "comm429") f = new PanelWindow("429通信", new Comm429FaithfulPanel());
+                else if (dlg == "replay")
+                {
+                    DataReplayForm rf = new DataReplayForm();
+                    // --file=<数据记录_*.csv> 或 --file=<记录目录> 直接载入（界面核对用）
+                    for (int i = 0; i < args.Length; i++)
+                    {
+                        if (args[i].StartsWith("--file=")) DataReplayForm.StartFile = args[i].Substring(7).Trim('"');
+                        else if (args[i] == "--play") DataReplayForm.AutoPlay = true;
+                    }
+                    if (DataReplayForm.StartFile.Length > 0 && System.IO.Directory.Exists(DataReplayForm.StartFile))
+                    {
+                        string dir0 = DataReplayForm.StartFile;
+                        string[] cs = System.IO.Directory.GetFiles(dir0, "数据记录_*.csv");
+                        if (cs.Length == 0) cs = System.IO.Directory.GetFiles(dir0, "*.csv");
+                        if (cs.Length > 0) DataReplayForm.StartFile = cs[0];
+                    }
+                    f = rf;
+                }
+                else if (dlg == "voltage") f = new PromptForm("程控电源",
+                    "设置 APSC 供电电压（V），当前设定 " + Devices.Power.SetVoltage.ToString("0.0") + " V",
+                    Devices.Power.SetVoltage.ToString("0.0"));
                 else if (dlg == "splash") f = new SplashForm();
                 if (f != null)
                 {
@@ -428,6 +542,44 @@ namespace ProductCtrl
                 return;
             }
 
+            // 数据记录自检：--rectest[=秒数]，跑一段仿真并录盘，打印记录目录供数据回放核对
+            if (args.Length > 0 && args[0].StartsWith("--rectest"))
+            {
+                int sec = 4;
+                int req = args[0].IndexOf('=');
+                if (req > 0) int.TryParse(args[0].Substring(req + 1), out sec);
+                if (sec < 1) sec = 4;
+                if (sec > 60) sec = 60;
+                // 走真实触发链：试验状态 → TestSession.Set(true) → StartLog 下发 + DataRecorder.Start()
+                TestSession.Set(true);
+                if (!DataRecorder.Recording)
+                {
+                    Console.WriteLine("数据记录启动失败：" + DataRecorder.LastError);
+                    Environment.Exit(1);
+                }
+                DataRecorder.AddEvent("自检开始", "rectest 无人值守录制");
+                int total = sec * 50;
+                for (int k = 0; k < total; k++)
+                {
+                    SimEngine.Tick(k, 0.12);
+                    ProtocolRepo.Simulate(k);
+                    RiuProtocol.Simulate(k);
+                    PxiLink.Poll(k);
+                    if (k % 5 == 0) Devices.Poll();
+                    DataRecorder.SampleTick();
+                    if (k == total / 2) DataRecorder.AddEvent("手动标记", "中段标记");
+                    System.Threading.Thread.Sleep(20);
+                }
+                DataRecorder.AddEvent("自检结束", "rectest 录制完成");
+                TestSession.Set(false);      // 走真实停止链：StopLog 下发 + 事件 + 关文件
+                if (DataRecorder.Recording) DataRecorder.Stop();
+                Console.WriteLine("记录目录: " + DataRecorder.CurrentFolder);
+                Console.WriteLine("数据文件: " + DataRecorder.CurrentFile);
+                Console.WriteLine("采样条数: " + DataRecorder.SampleCount);
+                CommHub.CloseAll();
+                Environment.Exit(0);
+            }
+
             // 核心通讯自检：--selftest[=轮询次数]，把每条通道的收发计数写到 selftest.txt
             if (args.Length > 0 && args[0].StartsWith("--selftest"))
             {
@@ -435,6 +587,18 @@ namespace ProductCtrl
                 int eq = args[0].IndexOf('=');
                 if (eq > 0) int.TryParse(args[0].Substring(eq + 1), out rounds);
                 if (rounds <= 0) rounds = 20;
+                // 可选：--setversion=XX 走与 UI 版本选择相同的写库路径，便于验证版本切换后报文随之变化
+                for (int a = 1; a < args.Length; a++)
+                {
+                    if (args[a].StartsWith("--setversion="))
+                    {
+                        string sv = args[a].Substring(13).Trim();
+                        string smsg;
+                        bool sok = CommHub.SetProtocolVersion(sv, out smsg);
+                        Console.WriteLine("[版本切换] " + smsg + "（成功=" + sok + "）");
+                        App.Log("[selftest 版本切换] " + smsg + " 成功=" + sok);
+                    }
+                }
                 string report = CommHub.Selftest(rounds);
                 string path = System.IO.Path.Combine(App.ExeDir, "selftest.txt");
                 System.IO.File.WriteAllText(path, report, System.Text.Encoding.UTF8);
@@ -448,8 +612,10 @@ namespace ProductCtrl
             if (args.Length > 0 && args[0] == "--audit")
             {
                 Panel[] ps = { new RiuMainPanel(), new MonitorPanel(), new CurveFaithfulPanel(),
-                               new CalibFaithfulPanel(), new Comm429FaithfulPanel() };
-                string[] names = { "RIU主界面", "参数监控", "产品参数曲线", "系统校准", "429通信" };
+                               new CalibFaithfulPanel(), new Comm429FaithfulPanel(),
+                               new NewRiuPanel("2019"), new NewRiuPanel("2034") };
+                string[] names = { "RIU主界面", "参数监控", "产品参数曲线", "系统校准", "429通信",
+                                   "新界面2019", "新界面2034" };
                 System.Text.StringBuilder sb = new System.Text.StringBuilder();
                 for (int i = 0; i < ps.Length; i++)
                 {
@@ -615,10 +781,12 @@ namespace ProductCtrl
 
             // 自动登录（界面核对/无人值守）：--auto [--user=admin] [--pass=123456] [--shot=file]
             bool auto = false;
+            bool uiNew = false;
             string au = "admin", ap = "123456";
             for (int i = 0; i < args.Length; i++)
             {
                 if (args[i] == "--auto") auto = true;
+                else if (args[i] == "--ui=new") uiNew = true;
                 else if (args[i].StartsWith("--user=")) au = args[i].Substring(7);
                 else if (args[i].StartsWith("--pass=")) ap = args[i].Substring(7);
             }
@@ -628,20 +796,77 @@ namespace ProductCtrl
                 LoginModule.Check(au, ap, out info, out lm);
                 App.CurrentUser = info;
                 UserStats.Record(au);
+                // --proto=<版本键|协议名>：新界面预选新协议（验证/无人值守用）——须在 ActivateNewUi 前设置
+                for (int i = 0; i < args.Length; i++)
+                {
+                    if (args[i].StartsWith("--proto="))
+                        RiuMainWindow.NewUiStartProto = args[i].Substring(8);
+                    else if (args[i] == "--sim")
+                        App.SimulateMode = true;   // 验证/截图用：强制数据模拟模式（有模拟数据）
+                    else if (args[i].StartsWith("--ntab="))
+                    {
+                        int t;
+                        if (int.TryParse(args[i].Substring(7), out t)) NewRiuPanel.StartTab = t;
+                    }
+                    else if (args[i].StartsWith("--nsub="))
+                    {
+                        int t;
+                        if (int.TryParse(args[i].Substring(7), out t)) NewRiuPanel.StartSub = t;
+                    }
+                }
                 RiuMainWindow m = new RiuMainWindow();
+                if (uiNew) m.ActivateNewUi();
                 string sm = "";
                 for (int i = 0; i < args.Length; i++)
                     if (args[i].StartsWith("--shot=")) sm = args[i].Substring(7);
-                if (sm.Length > 0) { ShotForm(m, sm); return; }
+                if (sm.Length > 0) { ShotForm(m, sm); Environment.Exit(0); }
                 Application.Run(m);
                 return;
             }
 
-            // 正式流程：登录 → 直接进主界面（RIU 总线），其它界面从菜单栏弹独立窗口
+            // 正式流程：登录 → 协议版本选择 → 板卡自检 → 主界面（RIU 总线）
+            // 与原工程启动序列一致：登录.vi 内部即调用板卡自检，版本选择在进入主界面前载入协议
             LoginForm login = new LoginForm();
             if (login.ShowDialog() != DialogResult.OK) return;
 
+            // 1) 协议版本选择：选中的版本真切换（新协议激活 429 + 写状态表；老协议写「协议版本加载」表），
+            //    主界面构造时会按当前协议进入对应界面并取报文号/帧长
+            try
+            {
+                VersionSelectForm vf = new VersionSelectForm();
+                if (vf.ShowDialog() == DialogResult.OK && !string.IsNullOrEmpty(vf.SelectedVersion))
+                {
+                    string vm;
+                    if (vf.SelectedNew)
+                    {
+                        // 新协议版本（2019 / 2034）：真切换后进主界面直接切到对应新界面
+                        if (ProtocolState.SwitchToNew(vf.SelectedVersion, true, out vm))
+                        {
+                            RiuMainWindow.NewUiStartProto = ProtocolState.NewKey;
+                            App.Log("启动-协议版本选择：" + vm);
+                        }
+                        else App.Log("启动-协议版本切换失败：" + vm);
+                    }
+                    else
+                    {
+                        if (ProtocolState.SwitchToOld(vf.SelectedVersion, true, out vm))
+                            App.Log("启动-协议版本选择：" + vm);
+                        else App.Log("启动-协议版本切换失败：" + vm + "（沿用当前版本）");
+                    }
+                }
+            }
+            catch (Exception ex) { App.CrashLog("启动-协议版本选择异常", ex); }
+
+            // 2) 板卡自检：登录后、进主界面前执行（原工程顺序）
+            try
+            {
+                BoardSelfTestForm bf = new BoardSelfTestForm();
+                bf.ShowDialog();
+            }
+            catch (Exception ex) { App.CrashLog("启动-板卡自检异常", ex); }
+
             RiuMainWindow main = new RiuMainWindow();
+            if (!string.IsNullOrEmpty(RiuMainWindow.NewUiStartProto)) main.ActivateNewUi();
             string shotMain = "";
             for (int i = 0; i < args.Length; i++)
                 if (args[i].StartsWith("--shot=")) shotMain = args[i].Substring(7);
@@ -700,6 +925,9 @@ namespace ProductCtrl
                     if (need.Height > c.Height + 2)
                         sb.AppendLine(path + " | 文字压高 " + Desc(c) + " 需高 " + need.Height);
                 }
+                // 数据表格：逐列核对表头与单元格文字是否被列宽截断
+                DataGridView dg = c as DataGridView;
+                if (dg != null) CheckGrid(dg, path, sb);
                 // 控件超出父容器可视区
                 if (c.Left + c.Width > parent.ClientSize.Width + 2 ||
                     c.Top + c.Height > parent.ClientSize.Height + 2)
@@ -707,6 +935,40 @@ namespace ProductCtrl
                                   parent.ClientSize.Width + "x" + parent.ClientSize.Height);
             }
             foreach (Control c in kids) ScanOverlap(c, path + "/" + Desc(c), sb);
+        }
+
+        // 表格列宽自检：表头与各行单元格文字按实际字体测量，超出列宽即报「表格列截断」
+        private static void CheckGrid(DataGridView dg, string path, System.Text.StringBuilder sb)
+        {
+            if (dg == null || dg.Columns.Count == 0) return;
+            Font df = dg.DefaultCellStyle.Font ?? dg.Font;
+            Font hf = dg.ColumnHeadersDefaultCellStyle.Font ?? dg.Font;
+            for (int ci = 0; ci < dg.Columns.Count; ci++)
+            {
+                DataGridViewColumn col = dg.Columns[ci];
+                int need = 0;
+                string reason = "";
+                DataGridViewCell hc = col.HeaderCell;
+                string ht = hc.Value == null ? "" : hc.Value.ToString();
+                if (ht.Length > 0)
+                {
+                    Font f = hc.Style.Font ?? hf;
+                    int w = TextRenderer.MeasureText(ht, f).Width + 14;
+                    if (w > need) { need = w; reason = "表头"; }
+                }
+                for (int r = 0; r < dg.Rows.Count; r++)
+                {
+                    object v = dg.Rows[r].Cells[ci].Value;
+                    string s = v == null ? "" : v.ToString();
+                    if (s.Length == 0) continue;
+                    Font f = dg.Rows[r].Cells[ci].Style.Font ?? df;
+                    int w = TextRenderer.MeasureText(s, f).Width + 12;
+                    if (w > need) { need = w; reason = "单元格(" + s + ")"; }
+                }
+                if (need > col.Width)
+                    sb.AppendLine(path + " | 表格列截断 [" + col.HeaderText + "] 列宽 " + col.Width +
+                                  " 需 " + need + "（" + reason + "）");
+            }
         }
 
         // 相交区域是否完全落在选项卡标签条内
@@ -746,6 +1008,7 @@ namespace ProductCtrl
             f.DrawToBitmap(bmp, new Rectangle(0, 0, f.Width, f.Height));
             bmp.Save(path, System.Drawing.Imaging.ImageFormat.Png);
             bmp.Dispose();
+            RiuMainWindow.SkipCloseConfirm = true;
             f.Close();
         }
     }

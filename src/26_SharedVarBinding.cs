@@ -176,12 +176,26 @@ namespace ProductCtrl
                 ReadInfo();
                 PxiLink.SendCmd(PxiLink.CmdType.StartLog, PxiLink.SysTag.TestManage, PxiLink.MsgStatus.Null, out msg);
                 App.Log("试验开始 " + InfoLine() + "；下发 StartLog " + msg);
+                // 复刻原工程「TDMS 存储」链：试验开始 → 建文件（01_Create TDMS file）→ 置存储灯
+                // 本地记录失败不阻断试验流程（与下位机 StartLog 相互独立）
+                if (DataRecorder.Start())
+                    DataRecorder.AddEvent("试验开始", InfoLine());
+                else
+                    App.Log("数据记录启动失败（试验继续）：" + DataRecorder.LastError);
             }
             else
             {
                 PxiLink.SendCmd(PxiLink.CmdType.StopLog, PxiLink.SysTag.TestManage, PxiLink.MsgStatus.Null, out msg);
                 App.Log("试验停止，试验时间 " + TimeSpan.FromSeconds(ElapsedSeconds).ToString(@"hh\:mm\:ss") +
                     "；下发 StopLog " + msg);
+                // 试验停止 → 记停止事件 → 收尾关文件（对应 06_SaveEventData / 05_QuitSaveData）
+                if (DataRecorder.Recording)
+                {
+                    DataRecorder.AddEvent("试验停止", "试验时间 " +
+                        TimeSpan.FromSeconds(ElapsedSeconds).ToString(@"hh\:mm\:ss") + "，共 " +
+                        DataRecorder.SampleCount + " 条");
+                    DataRecorder.Stop();
+                }
             }
         }
 

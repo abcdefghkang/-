@@ -263,6 +263,9 @@ namespace ProductCtrl
     {
         public static string CfgRoot = "";
         public static string MdbPath = "";
+        // 429 协议库：工程源码根目录下「协议库\TestData.mdb」是给用户直接用 Access 修改的唯一主副本，
+        // 含 429协议信号表/429信号位定义表，程序每次初始化时读取。发布版回退 exe 旁副本。
+        public static string ProtocolMdbPath = "";
         public static string IniPath = "";
         public static string ExeDir = "";
         public static bool Initialized = false;
@@ -335,6 +338,22 @@ namespace ProductCtrl
                     logBroken = true;
                 }
             }
+        }
+
+        // 未处理异常独立落盘（试验日志写失败时仍可留痕），便于现场定位通讯异常
+        public static void CrashLog(string title, Exception ex)
+        {
+            try
+            {
+                string dir = Path.Combine(string.IsNullOrEmpty(ExeDir) ? "." : ExeDir, "应用程序");
+                if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+                string f = Path.Combine(dir, "异常日志.log");
+                string line = "==== " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff") + " " + title + " ====\r\n" +
+                              (ex == null ? "" : ex.ToString()) + "\r\n";
+                File.AppendAllText(f, line, Encoding.UTF8);
+                Log(title + "：" + (ex == null ? "" : ex.Message));
+            }
+            catch { }
         }
     }
 

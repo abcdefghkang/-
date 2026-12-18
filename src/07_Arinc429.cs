@@ -121,6 +121,251 @@ namespace ProductCtrl
     }
 
     // ============================================================
+    // AEC429D6 板卡驱动（原上位机 429通信\神州飞航429_88\AEC429_PCI_88S3）
+    // 函数原型逐条取自 AEC429D6.lvlib 各 VI 的 CLFN 内嵌 C 声明（33 个），
+    // 全部 __stdcall；HDEVICE 在 32 位进程中等价于 uint32，BOOL 为 int32。
+    // 调用顺序按 Init429_88 / Recv429_88 / Trans429_88：
+    //   Open → GetCardSN → Reset → SetRxCfgWord×4 → SetTxCfgWord×8
+    //   RxLen → RxRead(≤100 字)；TxFIFOSTR==1 → TxWrite → EnableTimerMode
+    // ============================================================
+    public static class Aec429Native
+    {
+        public const string Dll = "AEC429D6.dll";
+
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_Open(out IntPtr phAEC429D6, byte CardId);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_Close(IntPtr hAEC429D6);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_Reset(IntPtr hAEC429D6);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern uint AEC429D6_GetCardSN(IntPtr hAEC429D6);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern void AEC429D6_GetCardType(IntPtr hAEC429D6, IntPtr Type);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_AddTimeTag(IntPtr hAEC429D6, byte ChanNo, int Enable);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_EnableTimerMode(IntPtr hAEC429D6, byte ChanNo, int Enable);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_ExternalTriggerEnable(IntPtr hAEC429D6, byte ChanNo, int Enable);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_InnerTriggerEnable(IntPtr hAEC429D6, byte ChanNo, int Enable);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_NumToSend(IntPtr hAEC429D6, byte ChanNo, ushort Num);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_ResetRxFIFO(IntPtr hAEC429D6, byte ChanNo);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_ResetTxFIFO(IntPtr hAEC429D6, byte ChanNo);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern ushort AEC429D6_RxFIFOSTR(IntPtr hAEC429D6, byte ChanNo);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern uint AEC429D6_RxLen(IntPtr hAEC429D6, byte ChanNo);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern void AEC429D6_RxRead(IntPtr hAEC429D6, byte ChanNo, ushort RxLen,
+            uint[] RxBuf, out ushort nResult);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_Rx_Start(IntPtr hAEC429D6, byte ChanNo, int Enable);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_SetDelayTime(IntPtr hAEC429D6, byte ChanNo, ushort Time);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_SetEvent(IntPtr hAEC429D6, IntPtr hEvent);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_SetInnerTriggerPeriod(IntPtr hAEC429D6, byte ChanNo, ushort Period);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern void AEC429D6_SetIntMaskReg(IntPtr hAEC429D6, int IntEnable);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_SetLabelFilter(IntPtr hAEC429D6, byte ChanNo, IntPtr FilterAry);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_SetRxCfgWord(IntPtr hAEC429D6, byte ChanNo, IntPtr CfgWord);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_SetTriggerDepth(IntPtr hAEC429D6, byte ChanNo, ushort Depth);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_SetTriggerLevel(IntPtr hAEC429D6, byte ChanNo, int FallEdge, int RiseEdge);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_SetTxCfgWord(IntPtr hAEC429D6, byte ChanNo, IntPtr CfgWord);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_SetWordInterval(IntPtr hAEC429D6, byte ChanNo, ushort WordInterval);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_StartLabelFilter(IntPtr hAEC429D6, byte ChanNo, int Enable);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_TriggerCnt(IntPtr hAEC429D6, byte ChanNo, ushort Count);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern ushort AEC429D6_TxFIFOSTR(IntPtr hAEC429D6, byte ChanNo);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern uint AEC429D6_TxLen(IntPtr hAEC429D6, byte ChanNo);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern int AEC429D6_TxStart(IntPtr hAEC429D6, byte ChanNo, int Enable);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern void AEC429D6_TxWrite(IntPtr hAEC429D6, byte ChanNo, ushort TxLen,
+            uint[] TxBuf, out ushort nResult);
+        [DllImport(Dll, CallingConvention = CallingConvention.StdCall)]
+        public static extern void AEC429D6_WordConvertEn(IntPtr hAEC429D6, int Enable);
+    }
+
+    // AEC429D6 卡高层封装：对应 Init429_88 / Recv429_88 / Trans429_88
+    public sealed class Aec429Card : IDisposable
+    {
+        [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        private static extern IntPtr LoadLibrary(string lpFileName);
+        [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        private static extern bool SetDllDirectory(string lpPathName);
+
+        public bool Simulated { get; private set; }
+        public bool Opened { get; private set; }
+        public IntPtr Handle { get; private set; }
+        public string Status { get; private set; }
+        public uint CardSN { get; private set; }
+        public byte CardId { get; private set; }
+        public byte RxChannelCount = 4;
+        public byte TxChannelCount = 8;
+
+        public Aec429Card(string dllDir, byte cardId)
+        {
+            CardId = cardId;
+            Status = "";
+            Simulated = true; Opened = false; Handle = IntPtr.Zero;
+            string dll = FindDriver(dllDir);
+            if (dll == null)
+            {
+                Status = "未找到 AEC429D6.dll（原 429_88 板卡驱动）";
+                return;
+            }
+            try
+            {
+                // DllImport 按裸名加载找不到原驱动目录及其依赖；先切目录并按全路径预加载模块
+                SetDllDirectory(System.IO.Path.GetDirectoryName(dll));
+                IntPtr lib = LoadLibrary(dll);
+                if (lib == IntPtr.Zero)
+                {
+                    Simulated = true;
+                    Status = "AEC429D6.dll 加载失败(Win32=" + Marshal.GetLastWin32Error() + "，依赖/位数不符)";
+                    return;
+                }
+                IntPtr h;
+                int r = Aec429Native.AEC429D6_Open(out h, cardId);
+                // AEC429D6 返回 BOOL：非 0 = 成功（与 CHR429 返回 0 成功的约定相反）
+                if (r == 0 || h == IntPtr.Zero)
+                {
+                    Simulated = true;
+                    Status = "AEC429D6 打开失败(返回" + r + ")";
+                    return;
+                }
+                Handle = h; Opened = true; Simulated = false;
+                CardSN = Aec429Native.AEC429D6_GetCardSN(h);
+                int rr = Aec429Native.AEC429D6_Reset(h);
+                // Init429_88：4 个接收通道写默认全 0 的 Rx Cfg Word，8 个发送通道写默认全 0 的 Tx Cfg Word
+                IntPtr rxCfg = Marshal.AllocHGlobal(2);
+                IntPtr txCfg = Marshal.AllocHGlobal(16);
+                try
+                {
+                    for (int i = 0; i < 2; i++) Marshal.WriteByte(rxCfg, i, 0);
+                    for (int i = 0; i < 16; i++) Marshal.WriteByte(txCfg, i, 0);
+                    for (byte ch = 0; ch < RxChannelCount; ch++)
+                        Aec429Native.AEC429D6_SetRxCfgWord(h, ch, rxCfg);
+                    for (byte ch = 0; ch < TxChannelCount; ch++)
+                        Aec429Native.AEC429D6_SetTxCfgWord(h, ch, txCfg);
+                }
+                finally
+                {
+                    Marshal.FreeHGlobal(rxCfg);
+                    Marshal.FreeHGlobal(txCfg);
+                }
+                Status = "AEC429D6 板卡已打开 (CardId=" + cardId + " SN=" + CardSN + " Reset=" + rr +
+                    " 收" + RxChannelCount + "/发" + TxChannelCount + "通道)";
+            }
+            catch (Exception ex)
+            {
+                Simulated = true; Opened = false;
+                Status = "AEC429D6 加载异常(" + ex.Message + ")";
+            }
+        }
+
+        private static string FindDriver(string dllDir)
+        {
+            string[] dirs = new string[] {
+                dllDir,
+                App.ExeDir,
+                System.IO.Path.Combine(App.ExeDir, "429"),
+                @"C:\Users\heiyashi\Desktop\161\产品测控软件\_2018基线_20261213\上位机程序\429通信\神州飞航429_88\AEC429_PCI_88S3"
+            };
+            for (int i = 0; i < dirs.Length; i++)
+            {
+                if (string.IsNullOrEmpty(dirs[i])) continue;
+                string p = System.IO.Path.Combine(dirs[i], Aec429Native.Dll);
+                if (System.IO.File.Exists(p)) return p;
+            }
+            return null;
+        }
+
+        public int ResetChannel(byte ch)
+        {
+            if (Simulated || !Opened) return -1;
+            try { return Aec429Native.AEC429D6_ResetRxFIFO(Handle, ch) == 0 &&
+                Aec429Native.AEC429D6_ResetTxFIFO(Handle, ch) == 0 ? 0 : -3; }
+            catch { return -2; }
+        }
+
+        public int StartRx(byte ch)
+        {
+            if (Simulated || !Opened) return -1;
+            try { return Aec429Native.AEC429D6_Rx_Start(Handle, ch, 1); }
+            catch { return -2; }
+        }
+
+        public int StartTx(byte ch)
+        {
+            if (Simulated || !Opened) return -1;
+            try { return Aec429Native.AEC429D6_TxStart(Handle, ch, 1); }
+            catch { return -2; }
+        }
+
+        // Recv429_88：RxLen →（非 0 才读，单次最多 100 字）→ RxRead
+        public uint[] ReadWords(int max, byte ch)
+        {
+            if (Simulated || !Opened) return new uint[0];
+            try
+            {
+                uint len = Aec429Native.AEC429D6_RxLen(Handle, ch);
+                if (len == 0) return new uint[0];
+                int want = (int)Math.Min((uint)max, Math.Min(len, 100));
+                uint[] buf = new uint[want];
+                ushort got = 0;
+                Aec429Native.AEC429D6_RxRead(Handle, ch, (ushort)want, buf, out got);
+                int n = Math.Min(got, want);
+                uint[] res = new uint[n];
+                Array.Copy(buf, res, n);
+                return res;
+            }
+            catch { return new uint[0]; }
+        }
+
+        // Trans429_88：TxFIFOSTR==1（缓冲区空）才写，写完开定时器模式
+        public bool WriteWord(uint word, byte ch)
+        {
+            if (Simulated || !Opened) return false;
+            try
+            {
+                if (Aec429Native.AEC429D6_TxFIFOSTR(Handle, ch) != 1) return false;
+                uint[] buf = new uint[] { word };
+                ushort written = 0;
+                Aec429Native.AEC429D6_TxWrite(Handle, ch, 1, buf, out written);
+                if (written == 1) Aec429Native.AEC429D6_EnableTimerMode(Handle, ch, 0);
+                return written == 1;
+            }
+            catch { return false; }
+        }
+
+        public void Dispose()
+        {
+            if (Opened && Handle != IntPtr.Zero)
+            {
+                try { Aec429Native.AEC429D6_Close(Handle); } catch { }
+                Handle = IntPtr.Zero; Opened = false; Simulated = true;
+            }
+        }
+    }
+
+    // ============================================================
     // ARINC429 32位字 编解码
     // 位序(1..32)：1-8标号(按位反序存储) 9-10 SDI 11-28数据 29符号 30-31 SSM 32校验
     // ============================================================
@@ -215,22 +460,41 @@ namespace ProductCtrl
     // ============================================================
     public sealed class Chr429Card : IDisposable
     {
+        private Aec429Card aec;                 // 原上位机 AEC429D6 卡（优先）
         public bool Simulated { get; private set; }
         public bool Opened { get; private set; }
         public IntPtr Handle { get; private set; }
         public string Status { get; private set; }
         public byte RxChannel = 1;
         public byte TxChannel = 1;
+        public string DriverName { get; private set; }
+        public uint CardSN { get { return aec == null ? 0 : aec.CardSN; } }
+        public byte RxChannelCount { get { return aec == null ? (byte)1 : aec.RxChannelCount; } }
+        public byte TxChannelCount { get { return aec == null ? (byte)1 : aec.TxChannelCount; } }
 
         public Chr429Card(string dllDir)
         {
             Status = "";
-            Simulated = false; Opened = false; Handle = IntPtr.Zero;
-            string dll = System.IO.Path.Combine(dllDir, "CHR429.dll");
+            Simulated = true; Opened = false; Handle = IntPtr.Zero;
+            DriverName = "无驱动";
+            // 原上位机 429_88_Main / Init429_88 走 AEC429D6.dll，优先接它；
+            // 只有现场换装 CHR32XXX 系列卡时才退回 CHR429.dll。
+            aec = new Aec429Card(dllDir, 0);
+            if (aec.Opened)
+            {
+                Simulated = false; Opened = true; Handle = aec.Handle;
+                Status = aec.Status;
+                DriverName = Aec429Native.Dll;
+                return;
+            }
+            string aecErr = aec.Status;
+            aec = null;
+            string dir = string.IsNullOrEmpty(dllDir) ? "." : dllDir;
+            string dll = System.IO.Path.Combine(dir, "CHR429.dll");
             if (!System.IO.File.Exists(dll))
             {
-                Status = "未找到 CHR429.dll，使用仿真模式";
-                Simulated = true; return;
+                Status = aecErr + "；未找到 CHR429.dll，使用仿真模式";
+                return;
             }
             try
             {
@@ -238,40 +502,44 @@ namespace ProductCtrl
                 int r = Chr429Native.CHR429_OpenDev(out h, 0);
                 if (r == 0 && h != IntPtr.Zero)
                 {
-                    Handle = h; Opened = true;
+                    Handle = h; Opened = true; Simulated = false;
                     Chr429Native.CHR429_ResetDev(h);
                     Chr429Native.CHR429_EnableTimeStamp(h, 0);
-                    Status = "CHR429 板卡已打开 (devId=0)";
+                    DriverName = Chr429Native.Dll;
+                    Status = aecErr + "；退回 CHR429 板卡已打开 (devId=0)";
                 }
                 else
                 {
                     Simulated = true;
-                    Status = "CHR429 打开失败(返回" + r + ")，使用仿真模式";
+                    Status = aecErr + "；CHR429 打开失败(返回" + r + ")，使用仿真模式";
                 }
             }
             catch (Exception ex)
             {
                 Simulated = true;
-                Status = "CHR429 加载异常(" + ex.Message + ")，使用仿真模式";
+                Status = aecErr + "；CHR429 加载异常(" + ex.Message + ")，使用仿真模式";
             }
         }
 
-        public uint[] ReadWords(int max)
+        public uint[] ReadWords(int max) { return ReadWords(max, RxChannel); }
+        public uint[] ReadWords(int max, byte ch)
         {
+            if (aec != null) return aec.ReadWords(max, ch);
             uint[] buf = new uint[max];
             if (Simulated || !Opened) return new uint[0];
             uint ret = 0;
-            int r = Chr429Native.CHR429_Rx_Channel_Read(Handle, RxChannel, buf, (uint)max, out ret);
+            int r = Chr429Native.CHR429_Rx_Channel_Read(Handle, ch, buf, (uint)max, out ret);
             if (r != 0 || ret == 0) return new uint[0];
             uint[] result = new uint[ret];
             Array.Copy(buf, result, ret);
             return result;
         }
 
-        // 收发通道复位 + 启动（对应原 VI Init429_88：Channel_Reset → Rx/Tx Start）。
+        // 收发通道复位 + 启动（对应原 VI Init429_88：Reset FIFO → Rx/Tx Start）。
         // 返回库函数原始返回码，0 = 成功；调用方据此判断是否真在收发。
         public int ResetChannel(byte ch)
         {
+            if (aec != null) return aec.ResetChannel(ch);
             if (Simulated || !Opened) return -1;
             try { return Chr429Native.CHR429_Channel_Reset(Handle, ch); }
             catch { return -2; }
@@ -279,6 +547,7 @@ namespace ProductCtrl
 
         public int StartRx(byte ch)
         {
+            if (aec != null) return aec.StartRx(ch);
             if (Simulated || !Opened) return -1;
             try { return Chr429Native.CHR429_Rx_Channel_Start(Handle, ch); }
             catch { return -2; }
@@ -286,6 +555,7 @@ namespace ProductCtrl
 
         public int StartTx(byte ch)
         {
+            if (aec != null) return aec.StartTx(ch);
             if (Simulated || !Opened) return -1;
             try { return Chr429Native.CHR429_Tx_Channel_Start(Handle, ch); }
             catch { return -2; }
@@ -294,7 +564,7 @@ namespace ProductCtrl
         // 实时采集：读一批字 -> 按标号解码 -> 写入全局（由主循环周期性调用）
         public int Poll()
         {
-            uint[] words = ReadWords(256);
+            uint[] words = ReadWords(256, RxChannel);
             int n = 0;
             foreach (uint w in words)
             {
@@ -303,22 +573,26 @@ namespace ProductCtrl
             return n;
         }
 
-        public bool WriteWord(uint word)
+        public bool WriteWord(uint word) { return WriteWord(word, TxChannel); }
+        public bool WriteWord(uint word, byte ch)
         {
+            if (aec != null) return aec.WriteWord(word, ch);
             if (Simulated || !Opened) return false;
             uint[] buf = new uint[] { word };
             uint written = 0;
-            int r = Chr429Native.CHR429_Tx_Channel_Write(Handle, TxChannel, buf, 1, out written);
+            int r = Chr429Native.CHR429_Tx_Channel_Write(Handle, ch, buf, 1, out written);
             return r == 0 && written == 1;
         }
 
         public void Dispose()
         {
+            if (aec != null) { aec.Dispose(); aec = null; }
             if (Opened && Handle != IntPtr.Zero)
             {
                 try { Chr429Native.CHR429_CloseDev(Handle); } catch { }
                 Handle = IntPtr.Zero; Opened = false;
             }
+            Simulated = true;
         }
     }
 }

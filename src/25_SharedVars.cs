@@ -93,6 +93,10 @@ namespace ProductCtrl
             get { return transport != null && transport.Connected; }
         }
 
+        // PSP/NI 探测硬超时：DataSocket COM ConnectTo 在目标主机不可达时会阻塞 20 秒以上，
+        // 超过该时限直接降级进程内镜像，不让通讯启动卡死。
+        public const int ProbeTimeoutMs = 2500;
+
         // 建立通道：tryPsp=true 时先试外部通道（DataSocket 免授权，其次 NI .NET API），
         // 都不可用则回退进程内通道。force="ds"/"ni" 可指定。
         public static bool Init(bool tryPsp)
@@ -100,40 +104,71 @@ namespace ProductCtrl
             return Init(tryPsp, "");
         }
 
+        private static ISvTransport ProbePsp(string force, out string error)
+        {
+            error = "";
+            // Measurement Studio 已授权时装了就能用，优先走类型化 API
+            if (force != "ds")
+            {
+                PspTransport p = new PspTransport();
+                string err2;
+                if (p.Open(out err2))
+                {
+                    App.Log("共享变量通道: NI NetworkVariable .NET API（" + PspTransport.ApiInfo() + "）");
+                    return p;
+                }
+                error = err2;
+                App.Log("共享变量 NI .NET API 不可用: " + err2);
+                if (force == "ni")
+                {
+                    LocalTransport local = new LocalTransport();
+                    string e1; local.Open(out e1);
+                    return local;
+                }
+            }
+            DsTransport ds = new DsTransport();
+            string err;
+            if (ds.Open(out err))
+            {
+                App.Log("共享变量通道: DataSocket/PSP（" + Defs.Count + " 个变量）");
+                return ds;
+            }
+            error = err;
+            App.Log("共享变量 DataSocket 通道不可用: " + err);
+            return null;
+        }
+
         public static bool Init(bool tryPsp, string force)
         {
+            lock (Sync) { if (transport != null) return transport.Connected; }
+            LastError = "";
+            if (tryPsp || force.Length > 0)
+            {
+                ISvTransport chosen = null;
+                string probeErr = "";
+                Thread probe = new Thread(delegate()
+                {
+                    try { chosen = ProbePsp(force, out probeErr); }
+                    catch (Exception ex) { probeErr = "共享变量探测异常：" + ex.Message; }
+                });
+                probe.IsBackground = true;
+                probe.Name = "SvProbe";
+                probe.Start();
+                if (!probe.Join(ProbeTimeoutMs))
+                {
+                    LastError = "PSP 探测超时（>" + ProbeTimeoutMs + "ms），已降级进程内镜像";
+                    App.Log("共享变量 " + LastError);
+                }
+                else if (chosen != null)
+                {
+                    lock (Sync) { if (transport == null) transport = chosen; }
+                    return transport.Connected;
+                }
+                else LastError = probeErr;
+            }
             lock (Sync)
             {
                 if (transport != null) return transport.Connected;
-                LastError = "";
-                if (tryPsp || force.Length > 0)
-                {
-                    // Measurement Studio 已授权时装了就能用，优先走类型化 API
-                    if (force != "ds")
-                    {
-                        PspTransport p = new PspTransport();
-                        string err2;
-                        if (p.Open(out err2))
-                        {
-                            transport = p;
-                            App.Log("共享变量通道: NI NetworkVariable .NET API（" + PspTransport.ApiInfo() + "）");
-                            return true;
-                        }
-                        if (LastError.Length == 0) LastError = err2;
-                        App.Log("共享变量 NI .NET API 不可用: " + err2);
-                        if (force == "ni") { transport = new LocalTransport(); string e1; transport.Open(out e1); return true; }
-                    }
-                    DsTransport ds = new DsTransport();
-                    string err;
-                    if (ds.Open(out err))
-                    {
-                        transport = ds;
-                        App.Log("共享变量通道: DataSocket/PSP（" + Defs.Count + " 个变量）");
-                        return true;
-                    }
-                    LastError = err;
-                    App.Log("共享变量 DataSocket 通道不可用: " + err);
-                }
                 transport = new LocalTransport();
                 string e2;
                 transport.Open(out e2);

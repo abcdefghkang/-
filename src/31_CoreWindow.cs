@@ -30,6 +30,7 @@ namespace ProductCtrl
         public int StartTab = 0;
 
         private System.Windows.Forms.Timer timer;
+        private bool bgStarted;
         private int tick;
         private int refreshCount;
         private DateTime lastLog = DateTime.MinValue;
@@ -186,7 +187,8 @@ namespace ProductCtrl
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
-            if (!CommHub.Started) CommHub.OpenAll();
+            bgStarted = true;
+            CommHub.StartBackground();
             BuildRows();
             logPath = App.LogFilePath();
             if (StartTab > 0 && tabsHost != null && StartTab < tabsHost.TabPages.Count)
@@ -199,8 +201,8 @@ namespace ProductCtrl
 
             FormClosing += delegate
             {
+                if (bgStarted) { bgStarted = false; CommHub.StopBackground(); }
                 if (timer != null) timer.Stop();
-                CommHub.CloseAll();
             };
         }
 
@@ -251,20 +253,23 @@ namespace ProductCtrl
         private void Tick()
         {
             tick++;
-            CommHub.PollAll(tick);
-
-            if (tick % 3 == 0) RefreshLink();
-            if (tick % 5 == 0) RefreshValues();
-            if (DateTime.Now.Subtract(lastLog).TotalSeconds >= 1.0)
+            // 通讯轮询由 CommHub 后台线程统一驱动，这里只刷新显示
+            try
             {
-                lastLog = DateTime.Now;
-                RefreshLog();
+                if (tick % 3 == 0) RefreshLink();
+                if (tick % 5 == 0) RefreshValues();
+                if (DateTime.Now.Subtract(lastLog).TotalSeconds >= 1.0)
+                {
+                    lastLog = DateTime.Now;
+                    RefreshLog();
+                }
+                refreshCount++;
+                lblHead.Text = string.Format(CultureInfo.InvariantCulture,
+                    "链路状态   协议版本 {0}   报文 {1}R/{2}T 帧长 {3}/{4}   刷新 {5} 次   {6}",
+                    CommHub.ProtocolVersion, CommHub.Riu4B.RxMsgId, CommHub.Riu4B.TxMsgId,
+                    CommHub.Riu4B.RxLen, CommHub.Riu4B.TxLen, refreshCount, DateTime.Now.ToString("HH:mm:ss"));
             }
-            refreshCount++;
-            lblHead.Text = string.Format(CultureInfo.InvariantCulture,
-                "链路状态   协议版本 {0}   报文 {1}R/{2}T 帧长 {3}/{4}   刷新 {5} 次   {6}",
-                CommHub.ProtocolVersion, CommHub.Riu4B.RxMsgId, CommHub.Riu4B.TxMsgId,
-                CommHub.Riu4B.RxLen, CommHub.Riu4B.TxLen, refreshCount, DateTime.Now.ToString("HH:mm:ss"));
+            catch (Exception ex) { if (tick % 20 == 1) App.CrashLog("链路总览刷新异常", ex); }
         }
 
         private void RefreshLink()
@@ -277,10 +282,9 @@ namespace ProductCtrl
                 // 参数列 Endpoint 已含 COM 号/波特率/校验 或 IP:端口。
                 r.Cells[0].Value = string.IsNullOrEmpty(s.Kind) ? s.Name : s.Name + " [" + s.Kind + "]";
                 r.Cells[1].Value = s.Endpoint;
-                // 实时连接失败（有 LastError 且已降级模拟）单独标识，避免笼统显示"模拟"看不到故障；
-                // 只改这一格文字与颜色，不额外弹窗/刷日志，故失败不会造成持续崩溃。
-                bool failed = !string.IsNullOrEmpty(s.LastError) && s.Simulated;
-                string stateText = failed ? "失败→模拟" : s.StateText;
+                // 初始化采集失败或采集异常的路明确显示「通讯失败」，只改这一格文字与颜色
+                bool failed = s.Failed || s.Fault;
+                string stateText = s.StateText;
                 r.Cells[2].Value = stateText;
                 r.Cells[3].Value = s.Rx;
                 r.Cells[4].Value = s.Tx;

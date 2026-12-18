@@ -162,6 +162,18 @@ namespace ProductCtrl
             return BuildWriteMulti(slave, reg, new ushort[] { value });
         }
 
+        // 功能码 0x06（写单个寄存器），变频器控制字用
+        public static byte[] BuildWriteSingle(byte slave, ushort reg, ushort value)
+        {
+            byte[] f = new byte[8];
+            f[0] = slave; f[1] = 0x06;
+            f[2] = (byte)(reg >> 8); f[3] = (byte)reg;
+            f[4] = (byte)(value >> 8); f[5] = (byte)value;
+            ushort crc = Crc16(f, 6);
+            f[6] = (byte)crc; f[7] = (byte)(crc >> 8);
+            return f;
+        }
+
         // 功能码 0x10（写多个寄存器），单寄存器时寄存器数 = 1：
         //   [0]从站 [1]0x10 [2..3]寄存器 [4..5]寄存器数 [6]字节数 [7..]数据 [末2]CRC16
         public static byte[] BuildWriteMulti(byte slave, ushort reg, ushort[] values)
@@ -192,10 +204,13 @@ namespace ProductCtrl
         }
     }
 
-    // TDK GENH-40-19-1P200 程控电源（COM11 9600）
+    // TDK GENH-40-19-1P200 程控电源（COM11 9600，GEN Addr=6）
+    // 协议：GENser.llb（TDK Lambda Genesys），每条命令附 "$" + 2 位十六进制校验和 + CR；
+    // 校验和 = 命令全部字符 ASCII 和的低 8 位取补（见 lambda genesys readme.htm §8）。
     public sealed class TdkPower
     {
         public readonly SerialLink Link = new SerialLink();
+        public int Addr = 6;                 // 01_串口配置.csv「GEN Addr」，原 VI 常量 int16=6
         public double SetVoltage = 28.0;
         public double SetCurrent = 5.0;
         public double MeasVoltage = 28.0;
@@ -209,20 +224,42 @@ namespace ProductCtrl
 
         public bool Open(string com, int baud, out string msg)
         {
-            return Link.Open(com, baud, Parity.None, 8, StopBits.One, out msg);
+            bool ok = Link.Open(com, baud, Parity.None, 8, StopBits.One, out msg);
+            if (ok) Send("GEN" + Addr.ToString(CultureInfo.InvariantCulture));
+            return ok;
+        }
+
+        public static string Checksum(string text)
+        {
+            int sum = 0;
+            for (int i = 0; i < text.Length; i++) sum += (byte)text[i];
+            return ((0x100 - (sum & 0xFF)) & 0xFF).ToString("X2", CultureInfo.InvariantCulture);
         }
 
         private void Send(string cmd)
         {
-            string line = cmd + "\r";
+            string line = cmd + "$" + Checksum(cmd) + "\r";
             byte[] b = Encoding.ASCII.GetBytes(line);
             string m;
             Link.Write(b, b.Length, out m);
         }
 
+        // 去掉响应尾部的 $HH 校验并核对
+        public static string StripResponse(string s)
+        {
+            int d = s.LastIndexOf('$');
+            if (d >= 0 && s.Length - d >= 3)
+            {
+                string tail = s.Substring(d + 1, 2).ToUpperInvariant();
+                if (tail == Checksum(s.Substring(0, d))) return s.Substring(0, d).Trim();
+            }
+            return s.Trim('\r', '\n', ' ');
+        }
+
         public void Apply()
         {
             if (Link.Simulated) { MeasVoltage = Output ? SetVoltage : 0; MeasCurrent = Output ? SetCurrent * 0.6 : 0; return; }
+            Send("GEN" + Addr.ToString(CultureInfo.InvariantCulture));
             Send(string.Format(CultureInfo.InvariantCulture, "VOLT {0:F2}", SetVoltage));
             Send(string.Format(CultureInfo.InvariantCulture, "CURR {0:F2}", SetCurrent));
             Send(Output ? "OUTP ON" : "OUTP OFF");
@@ -249,10 +286,10 @@ namespace ProductCtrl
             {
                 Send("MEAS:VOLT?");
                 byte[] r = Link.Read(32, 400);
-                double v; if (double.TryParse(Encoding.ASCII.GetString(r).Trim('\r', '\n', ' '), NumberStyles.Any, CultureInfo.InvariantCulture, out v)) MeasVoltage = v;
+                double v; if (double.TryParse(TdkPower.StripResponse(Encoding.ASCII.GetString(r)), NumberStyles.Any, CultureInfo.InvariantCulture, out v)) MeasVoltage = v;
                 Send("MEAS:CURR?");
                 r = Link.Read(32, 400);
-                double a; if (double.TryParse(Encoding.ASCII.GetString(r).Trim('\r', '\n', ' '), NumberStyles.Any, CultureInfo.InvariantCulture, out a)) MeasCurrent = a;
+                double a; if (double.TryParse(TdkPower.StripResponse(Encoding.ASCII.GetString(r)), NumberStyles.Any, CultureInfo.InvariantCulture, out a)) MeasCurrent = a;
             }
             VarBus.Set("APSC供电电压(V)", MeasVoltage, "V", "TDK电源");
             VarBus.Set("APSC供电电流(A)", MeasCurrent, "A", "TDK电源");
@@ -269,8 +306,13 @@ namespace ProductCtrl
 
         public bool Open(string com, byte slave, out string msg)
         {
+            return Open(com, 38400, slave, out msg);   // 01_串口配置.csv PORT4 COM10 38400 8N1
+        }
+
+        public bool Open(string com, int baud, byte slave, out string msg)
+        {
             Slave = slave;
-            return Link.Open(com, 9600, Parity.None, 8, StopBits.One, out msg);
+            return Link.Open(com, baud, Parity.None, 8, StopBits.One, out msg);
         }
 
         public ushort ReadRegister(ushort reg)
@@ -329,16 +371,59 @@ namespace ProductCtrl
         }
     }
 
-    // 起动电机控制器：Init / Write / Read / Close
+    // 起动电机变频器：原 起动电机串口_LV2.vi（VISA COM13，Init/Write/Read/Close）
+    // 与 起动电机数据解析.vi：标准变频器寄存器映射，Modbus 03 读 6 量 / 06 写控制字与频率
+    // 回读六量：运行频率 / 设定频率 / 母线电压 / 输出电流 / 输出电压 / 反馈转速
     public sealed class StarterMotor
     {
         public readonly SerialLink Link = new SerialLink();
+        public byte Slave = 1;
+        public ushort RegBase = 0;
+        public ushort CtrlReg = 1;
+        public ushort FreqReg = 2;
         public double Speed = 0;
         public bool Running = false;
+        public ushort[] Registers = new ushort[6];
+        public string LastError = "";
 
         public bool Open(string com, int baud, out string msg)
         {
-            return Link.Open(com, baud, Parity.None, 8, StopBits.One, out msg);
+            return Open(com, baud, Parity.Even, 8, StopBits.One, out msg);
+        }
+
+        public bool Open(string com, int baud, Parity par, int bits, StopBits stop, out string msg)
+        {
+            return Link.Open(com, baud, par, bits, stop, out msg);
+        }
+
+        private bool WriteReg(ushort reg, ushort value)
+        {
+            byte[] req = Modbus.BuildWriteSingle(Slave, reg, value);
+            string m;
+            if (!Link.Write(req, req.Length, out m)) { LastError = m; return false; }
+            byte[] resp = Link.Read(8, 500);
+            bool ok = resp.Length >= 8 && resp[0] == Slave && resp[1] == 0x06 && Modbus.Check(resp);
+            if (!ok) LastError = "06 写无响应/CRC 错";
+            return ok;
+        }
+
+        // 03 读 6 个连续寄存器（运行频率/设定频率/母线电压/输出电流/输出电压/反馈转速）
+        public ushort[] ReadRegisters()
+        {
+            if (Link.Simulated) return Registers;
+            byte[] req = Modbus.BuildRead(Slave, RegBase, (ushort)Registers.Length);
+            string m;
+            if (!Link.Write(req, req.Length, out m)) { LastError = m; return new ushort[0]; }
+            byte[] resp = Link.Read(5 + 2 * Registers.Length, 500);
+            if (resp.Length < 5 + 2 * Registers.Length || resp[0] != Slave || resp[1] != 0x03 ||
+                resp[2] != 2 * Registers.Length || !Modbus.Check(resp))
+            {
+                LastError = "03 读无响应/CRC 错";
+                return new ushort[0];
+            }
+            for (int i = 0; i < Registers.Length; i++)
+                Registers[i] = (ushort)((resp[3 + 2 * i] << 8) | resp[4 + 2 * i]);
+            return Registers;
         }
 
         public void Start(double percent)
@@ -347,9 +432,8 @@ namespace ProductCtrl
             Running = true;
             if (!Link.Simulated)
             {
-                string cmd = string.Format(CultureInfo.InvariantCulture, "RUN {0:F1}\r", percent);
-                byte[] b = Encoding.ASCII.GetBytes(cmd);
-                string m; Link.Write(b, b.Length, out m);
+                WriteReg(CtrlReg, 1);
+                WriteReg(FreqReg, (ushort)Math.Round(percent * 100));
             }
             VarBus.Set("起动电机.目标转速", percent);
             VarBus.Set("起动电机.运行", true);
@@ -358,11 +442,7 @@ namespace ProductCtrl
         public void Stop()
         {
             Running = false; Speed = 0;
-            if (!Link.Simulated)
-            {
-                byte[] b = Encoding.ASCII.GetBytes("STOP\r");
-                string m; Link.Write(b, b.Length, out m);
-            }
+            if (!Link.Simulated) WriteReg(CtrlReg, 0);
             VarBus.Set("起动电机.目标转速", 0.0);
             VarBus.Set("起动电机.运行", false);
         }
@@ -372,11 +452,27 @@ namespace ProductCtrl
             if (Link.Simulated)
             {
                 // 实时模式电机没连上：转速记 0，不生成模拟值；只有数据模拟模式才填充
-                if (!App.AllowSimData) { VarBus.Set("起动电机.实际转速", 0.0); return; }
+                if (!App.AllowSimData)
+                {
+                    VarBus.Set("起动电机.实际转速", 0.0);
+                    return;
+                }
                 double t = Environment.TickCount / 1000.0;
                 double shown = Running ? Speed * (0.85 + 0.15 * Math.Sin(t)) : 0;
                 VarBus.Set("起动电机.实际转速", shown);
+                Registers[0] = (ushort)Math.Round(shown * 100);
+                Registers[1] = (ushort)Math.Round(Speed * 100);
+                return;
             }
+            ushort[] r = ReadRegisters();
+            if (r.Length == 0) { VarBus.Set("起动电机.实际转速", 0.0); return; }
+            VarBus.Set("起动电机.运行频率(Hz)", (double)r[0] / 100.0, "Hz", "起动电机");
+            VarBus.Set("起动电机.设定频率(Hz)", (double)r[1] / 100.0, "Hz", "起动电机");
+            VarBus.Set("起动电机.母线电压(V)", (double)r[2] / 10.0, "V", "起动电机");
+            VarBus.Set("起动电机.输出电流(A)", (double)r[3] / 10.0, "A", "起动电机");
+            VarBus.Set("起动电机.输出电压(V)", (double)r[4] / 10.0, "V", "起动电机");
+            VarBus.Set("起动电机.反馈转速", (double)r[5], "", "起动电机");
+            VarBus.Set("起动电机.实际转速", (double)r[5]);
         }
     }
 
@@ -402,11 +498,12 @@ namespace ProductCtrl
 
             string comShield = App.IniGet("串口", "光盾");
             if (string.IsNullOrEmpty(comShield)) comShield = "COM10";
-            Shield.Open(comShield, 1, out m); sb.AppendLine("光盾 " + m);
+            Shield.Open(comShield, 38400, 1, out m); sb.AppendLine("光盾 " + m);
 
+            // 01_串口配置.csv PORT7 = COM13 115200 8E1；起动电机串口_LV2.vi 默认 COM13
             string comMotor = App.IniGet("串口", "电机");
-            if (string.IsNullOrEmpty(comMotor)) comMotor = "COM9";
-            Motor.Open(comMotor, 9600, out m); sb.AppendLine("电机 " + m);
+            if (string.IsNullOrEmpty(comMotor)) comMotor = "COM13";
+            Motor.Open(comMotor, 115200, out m); sb.AppendLine("电机 " + m);
 
             string comB = App.IniGet("串口", "RIU4B");
             if (string.IsNullOrEmpty(comB)) comB = "COM7";

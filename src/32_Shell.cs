@@ -3,23 +3,36 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace ProductCtrl
 {
     // ============================================================
     // 主界面外壳：RIU 总线界面常驻窗口，其它界面从菜单栏弹出独立窗口
-    //   界面：参数监控 / 参数曲线 / 系统校准 / 429通信 / 链路状态（核心）
+    //   界面：参数监控 / 参数曲线 / 系统校准
+    //   链路状态总览、通讯自检均整合在「通讯」菜单的通讯界面内
     //   通讯：通讯调试…（改上下位机地址、端口、429 通道、串口参数）、自检、重开通道
     //   系统：用户管理 / 板卡自检 / 协议版本 / 全局变量 / 初始化日志 / 运行模式 / 退出
     // ============================================================
     public sealed class RiuMainWindow : Form
     {
         private readonly RiuMainPanel riu = new RiuMainPanel();
+        // 两个新界面：2019（J4900-2019-A）与 2034（2034全电台）各一个，版式照老 RIU 主界面
+        private readonly NewRiuPanel newUi2019 = new NewRiuPanel("2019");
+        private readonly NewRiuPanel newUi2034 = new NewRiuPanel("2034");
+        // --proto= 启动参数预选新协议（版本键如 2034 或协议名 2034全电台）
+        public static string NewUiStartProto = "";
+        // 截图/自检模式关闭窗口时不弹“退出确认”（避免无人值守进程卡在隐藏对话框）
+        public static bool SkipCloseConfirm = false;
+        private Panel host;                       // 承载当前界面面板（老/新切换只换这里，通讯不重启）
+        private int uiMode = 0;                   // 0=老界面(原工程)，1=新界面2019，2=新界面2034
+        private ToolStripMenuItem miLegacy, miNew2019, miNew2034, miRecToggle;
         private readonly int designW;
         private readonly int designH;
-        private ToolStripStatusLabel lblUser, lblRight, lblMode, lblComm, lblClock;
+        private ToolStripStatusLabel lblUser, lblRight, lblMode, lblComm, lblRec, lblClock;
         private System.Windows.Forms.Timer timer;
+        private bool bgStarted;
         private int tick;
         private DateTime lastClock = DateTime.MinValue;
         private bool exitConfirmed = false;   // 菜单“退出”已确认，OnFormClosing 不再重复弹框
@@ -28,8 +41,8 @@ namespace ProductCtrl
         {
             designW = riu.Width;
             designH = riu.Height;
-            string ver = CommHub.ReadProtocolVersion();
-            Text = "APS起动系统产品测控软件  [" + ver + "]  [" + App.RunModeText + "]";
+            // 当前协议显示名：新协议（2019/2034）显示版本名，老协议显示控制器版本规则名
+            Text = "APS起动系统产品测控软件  [" + ProtocolState.CurrentDisplayName() + "]  [" + App.RunModeText + "]";
             AutoScaleMode = AutoScaleMode.None;
             Rectangle wa = Screen.PrimaryScreen.WorkingArea;
             ClientSize = new Size(Math.Min(riu.Width, wa.Width), Math.Min(riu.Height + 56, wa.Height));
@@ -43,18 +56,43 @@ namespace ProductCtrl
             menu.BackColor = Ui.Face;
             menu.RenderMode = ToolStripRenderMode.System;
             ToolStripMenuItem mView = new ToolStripMenuItem("界面");
+            // 三套界面（老界面 / 2019界面 / 2034界面）收在「界面」下拉里，不单独占菜单栏；
+            // 原地切换，通讯不重启、状态保持；互斥打勾标出当前界面
+            miLegacy = new ToolStripMenuItem("老界面（原工程 · 当前协议）");
+            miLegacy.ShortcutKeys = Keys.Control | Keys.D1;
+            miLegacy.Click += delegate { SwitchUi(0, true); };
+            miNew2019 = new ToolStripMenuItem("2019界面（J4900-2019-A）");
+            miNew2019.ShortcutKeys = Keys.Control | Keys.D2;
+            miNew2019.Click += delegate { SwitchUi(1, true); };
+            miNew2034 = new ToolStripMenuItem("2034界面（2034全电台）");
+            miNew2034.ShortcutKeys = Keys.Control | Keys.D3;
+            miNew2034.Click += delegate { SwitchUi(2, true); };
+            mView.DropDownItems.Add(miLegacy);
+            mView.DropDownItems.Add(miNew2019);
+            mView.DropDownItems.Add(miNew2034);
+            mView.DropDownItems.Add(new ToolStripSeparator());
             mView.DropDownItems.Add("产品电接口参数监控", null, delegate { OpenPanel("产品电接口参数监控", new MonitorPanel()); });
             mView.DropDownItems.Add("产品参数曲线", null, delegate { OpenPanel("产品参数曲线", new CurveFaithfulPanel()); });
             mView.DropDownItems.Add("系统校准", null, delegate { OpenPanel("系统校准", new CalibFaithfulPanel()); });
-            mView.DropDownItems.Add("429通信", null, delegate { OpenPanel("429通信", new Comm429FaithfulPanel()); });
-            mView.DropDownItems.Add(new ToolStripSeparator());
-            mView.DropDownItems.Add("链路状态总览", null, delegate { new CoreWindow().Show(this); });
+            // 菜单栏顺序：界面（三套界面 + 其它窗口）→ 通讯 → 数据 → 系统 → 关于
             menu.Items.Add(mView);
 
-            // 通讯功能已全部合并到统一通讯界面（调试/自检/重开通道都在里面），菜单只留一个入口
+            // 通讯功能及链路状态总览已全部合并到统一通讯界面，菜单只留一个入口
             ToolStripMenuItem mComm = new ToolStripMenuItem("通讯");
-            mComm.DropDownItems.Add("通讯界面（六路 / 总览 / 自检）…", null, delegate { new CommCenterForm().Show(this); });
+            mComm.DropDownItems.Add("通讯界面（八路链路 / 链路状态总览 / 自检）…", null, delegate { new CommCenterForm().Show(this); });
             menu.Items.Add(mComm);
+
+            // 数据：复刻原工程 TMDS存储（TDMS 存储灯/上电存储计数）与数据回放能力
+            ToolStripMenuItem mData = new ToolStripMenuItem("数据");
+            miRecToggle = new ToolStripMenuItem("开始数据记录");
+            miRecToggle.Click += delegate { M_ToggleRecord(); };
+            mData.DropDownItems.Add(miRecToggle);
+            mData.DropDownItems.Add("添加事件标记…", null, delegate { M_AddMark(); });
+            mData.DropDownItems.Add(new ToolStripSeparator());
+            mData.DropDownItems.Add("数据回放…", null, delegate { OpenReplay(""); });
+            mData.DropDownItems.Add("打开最近一次记录", null, delegate { OpenReplay(DataRecorder.LatestFile()); });
+            mData.DropDownItems.Add("打开记录目录", null, delegate { M_OpenRecDir(); });
+            menu.Items.Add(mData);
 
             ToolStripMenuItem mSys = new ToolStripMenuItem("系统");
             mSys.DropDownItems.Add("切换用户（重新登录）", null, delegate { M_Relogin(); });
@@ -75,6 +113,7 @@ namespace ProductCtrl
             mAbout.Click += delegate { AboutForm f = new AboutForm(); f.ShowDialog(this); };
             menu.Items.Add(mAbout);
             MainMenuStrip = menu;
+            UpdateUiTabs();
 
             StatusStrip status = new StatusStrip();
             status.BackColor = Ui.Face;
@@ -85,57 +124,254 @@ namespace ProductCtrl
             lblRight = new ToolStripStatusLabel("权限: " + (App.CurrentUser == null ? "-" : App.CurrentUser.Right));
             lblMode = new ToolStripStatusLabel("模式: " + App.RunModeText);
             lblComm = new ToolStripStatusLabel("通讯: 未启动");
+            lblRec = new ToolStripStatusLabel("记录: 未记录");
             lblClock = new ToolStripStatusLabel("");
             status.Items.Add(lblUser);
             status.Items.Add(lblRight);
             status.Items.Add(lblMode);
             status.Items.Add(new ToolStripStatusLabel("    "));
             status.Items.Add(lblComm);
+            status.Items.Add(new ToolStripStatusLabel("    "));
+            status.Items.Add(lblRec);
             status.Items.Add(new ToolStripStatusLabel("        "));
             status.Items.Add(lblClock);
 
             // 停靠顺序：先加填充区，再加菜单/状态栏，菜单与状态栏才会各占自己的边
-            Panel host = new Panel();
+            host = new Panel();
             host.Dock = DockStyle.Fill;
             host.BackColor = Ui.Face;
             host.AutoScroll = true;
             riu.Location = new Point(0, 0);
+            newUi2019.Location = new Point(0, 0);
+            newUi2034.Location = new Point(0, 0);
             host.Controls.Add(riu);
+            host.ClientSizeChanged += delegate { FitPanel(); };
             Controls.Add(host);
             Controls.Add(status);
             Controls.Add(menu);
+            // 协议库记录的当前协议是新协议（2019/2034）时，直接进入对应新界面；
+            // 激活协议本身已在 ProtocolState.Load() 中完成，这里只切显示面板
+            if (ProtocolState.IsNew)
+                SwitchUi(ProtocolState.NewKey.IndexOf("2034") >= 0 ? 2 : 1, false);
         }
 
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
-            FitPanel();
-            CommHub.OpenAll();
+            // 最大化/布局在首次显示后才最终定型，延迟到消息循环空闲再按真实宿主尺寸铺满，
+            // 否则会按偏小的中间尺寸缩放，底部留白且文字被压扁裁字
+            BeginInvoke(new MethodInvoker(delegate { FitPanel(); }));
             timer = new System.Windows.Forms.Timer();
             timer.Interval = 100;
             timer.Tick += delegate { Tick(); };
             timer.Start();
+            // 通讯打开/轮询/重连一律在后台采集线程执行，UI 线程只刷新界面
+            bgStarted = true;
+            CommHub.StartBackground();
             RefreshStatus();
         }
 
-        // RIU 面板按原设计尺寸绘制；窗口小于面板时按宽度/高度分别铺满，
+        // 当前界面面板（老 RIU / 新界面2019 / 新界面2034）
+        private Control ActivePanel
+        {
+            get
+            {
+                if (uiMode == 1) return newUi2019;
+                if (uiMode == 2) return newUi2034;
+                return riu;
+            }
+        }
+
+        // 「界面」下拉里三套界面项的互斥打勾
+        private void UpdateUiTabs()
+        {
+            if (miLegacy != null) miLegacy.Checked = uiMode == 0;
+            if (miNew2019 != null) miNew2019.Checked = uiMode == 1;
+            if (miNew2034 != null) miNew2034.Checked = uiMode == 2;
+        }
+
+        // 供启动参数/外部调用直接进入新界面（界面核对用）：
+        // --proto=2019/2034/协议名 指定的新协议；未指定时沿用当前激活新协议，否则 2019。
+        // 命令行/验证场景不写库（persist=false），避免测试改掉协议库里保存的当前协议。
+        public void ActivateNewUi()
+        {
+            string k = (NewUiStartProto ?? "").Trim();
+            if (k.Length == 0) k = (ProtocolState.IsNew && ProtocolState.NewKey.Length > 0) ? ProtocolState.NewKey : "2019";
+            SwitchUi(k.IndexOf("2034") >= 0 ? 2 : 1, false);
+        }
+
+        // 真实切换：协议 + 界面联动。
+        //   mode 1 / mode 2 → 真切换到 2019 / 2034 新协议（429 只收发/仿真该协议信号），再换到对应界面；
+        //   mode 0 → 停用 429 新协议（当前生效为老协议），再换回老界面；
+        //   persist=true 时把当前协议写入 Access「协议版本状态」表（菜单点击）；
+        //   persist=false 仅本次运行生效（启动参数/命令行验证）。
+        // 不重启后台通讯/采集线程，状态保持。
+        private void SwitchUi(int mode, bool persist)
+        {
+            string pmsg = "";
+            if (mode == 0)
+            {
+                if (ProtocolState.IsNew)
+                {
+                    if (!ProtocolState.SwitchToOld("", persist, out pmsg) && persist)
+                    {
+                        MessageBox.Show(this, "切换老协议失败：" + pmsg, "协议版本",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                }
+            }
+            else
+            {
+                string key = mode == 1 ? "2019" : "2034";
+                if (!ProtocolState.SwitchToNew(key, persist, out pmsg) && persist)
+                {
+                    MessageBox.Show(this, "切换新协议失败：" + pmsg, "协议版本",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+            }
+            RefreshTitle();
+            try
+            {
+                if (mode == uiMode)
+                {
+                    UpdateUiTabs();
+                    RefreshStatus();
+                    if (mode == 1) newUi2019.RefreshValues();
+                    else if (mode == 2) newUi2034.RefreshValues();
+                    else riu.RefreshValues();
+                    return;
+                }
+                Control from = ActivePanel;
+                host.SuspendLayout();
+                host.Controls.Remove(from);
+                uiMode = mode;
+                Control to = ActivePanel;
+                to.Location = new Point(0, 0);
+                host.Controls.Add(to);
+                host.ResumeLayout(true);
+                FitPanel();
+                UpdateUiTabs();
+                string nm = mode == 0 ? "老界面（原工程）"
+                          : (mode == 1 ? "2019界面（J4900-2019-A）" : "2034界面（2034全电台）");
+                App.Log("界面版本切换 → " + nm + "（当前协议 " + ProtocolState.CurrentDisplayName() + "，通讯未重启）");
+                RefreshStatus();
+                if (mode == 1) newUi2019.RefreshValues();
+                else if (mode == 2) newUi2034.RefreshValues();
+            }
+            catch (Exception ex) { App.CrashLog("界面版本切换异常", ex); }
+        }
+
+        private void RefreshTitle()
+        {
+            Text = "APS起动系统产品测控软件  [" + ProtocolState.CurrentDisplayName() + "]  [" + App.RunModeText + "]";
+        }
+
+        // 当前面板按原设计尺寸绘制；窗口小于面板时按宽度/高度分别铺满，
         // 分区位置与原面板一致，右侧不再留一条空白
+        // 每个面板首次缩放前的原始版面快照：再次铺满（切换/窗口尺寸变化）先还原再缩放，
+        // 避免在已缩放尺寸上重复缩放导致文字越来越小、底部被裁
+        private sealed class FitState
+        {
+            public Control C;
+            public Rectangle Bounds;
+            public Font Font;
+            public bool IsGrid, IsTab;
+            public int[] ColWidths;
+            public int[] RowHeights;
+            public int RowTemplateH, ColHeaderH, TabItemW, TabItemH;
+        }
+        private readonly Dictionary<Control, List<FitState>> fitCache = new Dictionary<Control, List<FitState>>();
+
+        private static void CaptureFit(Control root, List<FitState> list)
+        {
+            foreach (Control c in root.Controls)
+            {
+                FitState s = new FitState();
+                s.C = c; s.Bounds = c.Bounds; s.Font = c.Font;
+                DataGridView dg = c as DataGridView;
+                if (dg != null)
+                {
+                    s.IsGrid = true;
+                    s.ColWidths = new int[dg.Columns.Count];
+                    for (int i = 0; i < dg.Columns.Count; i++) s.ColWidths[i] = dg.Columns[i].Width;
+                    s.RowTemplateH = dg.RowTemplate.Height;
+                    s.ColHeaderH = dg.ColumnHeadersHeight;
+                    s.RowHeights = new int[dg.Rows.Count];
+                    for (int i = 0; i < dg.Rows.Count; i++) s.RowHeights[i] = dg.Rows[i].Height;
+                }
+                TabControl tc = c as TabControl;
+                if (tc != null)
+                {
+                    s.IsTab = true;
+                    s.TabItemW = tc.ItemSize.Width; s.TabItemH = tc.ItemSize.Height;
+                }
+                list.Add(s);
+                CaptureFit(c, list);
+            }
+        }
+
+        private static void RestoreFit(List<FitState> list)
+        {
+            foreach (FitState s in list)
+            {
+                try
+                {
+                    if (s.Font != null) s.C.Font = s.Font;
+                    s.C.Bounds = s.Bounds;
+                    if (s.IsGrid)
+                    {
+                        DataGridView dg = (DataGridView)s.C;
+                        for (int i = 0; i < dg.Columns.Count && i < s.ColWidths.Length; i++)
+                            dg.Columns[i].Width = s.ColWidths[i];
+                        dg.RowTemplate.Height = s.RowTemplateH;
+                        if (dg.ColumnHeadersHeightSizeMode == DataGridViewColumnHeadersHeightSizeMode.DisableResizing)
+                            dg.ColumnHeadersHeight = s.ColHeaderH;
+                        for (int i = 0; i < dg.Rows.Count && i < s.RowHeights.Length; i++)
+                            dg.Rows[i].Height = s.RowHeights[i];
+                    }
+                    if (s.IsTab)
+                    {
+                        TabControl tc = (TabControl)s.C;
+                        tc.ItemSize = new Size(s.TabItemW, s.TabItemH);
+                    }
+                }
+                catch { }
+            }
+        }
+
         private void FitPanel()
         {
-            Control host = riu.Parent;
+            Control p = ActivePanel;
             int aw = host == null ? 0 : host.ClientSize.Width;
             int ah = host == null ? 0 : host.ClientSize.Height;
             if (aw < 300 || ah < 300 || designW <= 0 || designH <= 0) return;
-            if (aw == riu.Width && ah == riu.Height) return;
-            Ui.FitStretch(riu, designW, designH, aw, ah);
-            riu.Size = new Size(aw, ah);
+            List<FitState> snap;
+            if (!fitCache.TryGetValue(p, out snap))
+            {
+                snap = new List<FitState>();
+                CaptureFit(p, snap);
+                fitCache[p] = snap;
+            }
+            else
+            {
+                RestoreFit(snap);
+            }
+            if (aw == designW && ah == designH)
+            {
+                p.Size = new Size(designW, designH);
+                return;
+            }
+            Ui.FitStretch(p, designW, designH, aw, ah);
+            p.Size = new Size(aw, ah);
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             // 点标题栏 X（UserClosing）先确认，避免误触导致程序瞬间消失、看起来像“闪退”。
             // 菜单“退出”已设 exitConfirmed；系统关机等其它 CloseReason 不拦截。
-            if (e.CloseReason == CloseReason.UserClosing && !exitConfirmed)
+            if (e.CloseReason == CloseReason.UserClosing && !exitConfirmed && !SkipCloseConfirm)
             {
                 DialogResult r = MessageBox.Show(this, "确定要退出产品测控软件吗？",
                     "退出确认", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
@@ -143,53 +379,158 @@ namespace ProductCtrl
                 if (r != DialogResult.Yes) { e.Cancel = true; return; }
                 exitConfirmed = true;
             }
-            if (timer != null) timer.Stop();
-            CommHub.CloseAll();
+            if (bgStarted) { bgStarted = false; CommHub.StopBackground(); }
+            if (timer != null) { timer.Stop(); timer.Dispose(); }
+            // 退出收尾：正在记录时写停止事件并关闭文件（对应 05_QuitSaveData.vi）
+            try
+            {
+                if (DataRecorder.Recording)
+                {
+                    DataRecorder.AddEvent("程序退出", "主界面关闭，自动结束数据记录");
+                    DataRecorder.Stop();
+                }
+            }
+            catch (Exception ex) { App.CrashLog("退出时结束数据记录异常", ex); }
+            // 不在这里同步 CloseAll：关闭 PSP/串口可能阻塞界面退出，
+            // 后台采集线程退出时负责释放所有通道（IsBackground=true）。
             base.OnFormClosing(e);
         }
 
         private void Tick()
         {
             tick++;
-            CommHub.PollAll(tick);
-            // 数据模拟：定时跑仿真并刷新界面（实时模式由下位机发布变量）
-            if (App.SimulateMode && tick % 2 == 0)
+            try
             {
-                try
+                if (uiMode == 1) newUi2019.RefreshValues();
+                else if (uiMode == 2) newUi2034.RefreshValues();
+                else riu.RefreshValues();
+                // 周期落盘：按 200ms 节流写一行（对应原工程 02_SaveData.vi）
+                DataRecorder.SampleTick();
+                if (tick % 3 == 0) RefreshStatus();
+                if (DateTime.Now.Subtract(lastClock).TotalSeconds >= 1.0)
                 {
-                    SimEngine.Tick(tick, 0.2);
-                    ProtocolRepo.Simulate(tick);
-                    RiuProtocol.Simulate(tick);
-                    PxiLink.Poll(tick);
-                    if (tick % 10 == 0) Devices.Poll();
+                    lastClock = DateTime.Now;
+                    lblClock.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
                 }
-                catch { }
             }
-            riu.RefreshValues();
-            if (tick % 3 == 0) RefreshStatus();
-            if (DateTime.Now.Subtract(lastClock).TotalSeconds >= 1.0)
-            {
-                lastClock = DateTime.Now;
-                lblClock.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-            }
+            catch (Exception ex) { if (tick % 20 == 1) App.CrashLog("主界面刷新异常", ex); }
         }
 
         private void RefreshStatus()
         {
-            int online = 0, sim = 0;
-            for (int i = 0; i < CommHub.All.Length; i++)
-            {
-                ChanStatus s = CommHub.All[i].Status;
-                if (s.Simulated) sim++;
-                else if (s.Opened) online++;
-            }
-            lblComm.Text = string.Format("通讯: 在线 {0} / 模拟 {1} / 共 {2}   {3}R/{4}T 帧长 {5}/{6}",
-                online, sim, CommHub.All.Length,
-                CommHub.Riu4B.RxMsgId, CommHub.Riu4B.TxMsgId,
-                CommHub.Riu4B.RxLen, CommHub.Riu4B.TxLen);
             lblMode.Text = "模式: " + App.RunModeText;
             lblUser.Text = "用户: " + (App.CurrentUser == null ? "未登录" : App.CurrentUser.Name);
             lblRight.Text = "权限: " + (App.CurrentUser == null ? "-" : App.CurrentUser.Right);
+            UpdateRecStatus();
+            if (CommHub.Opening) { lblComm.Text = "通讯: " + CommHub.InitStateText(); return; }
+            int n = CommHub.FailedCount;
+            if (n > 0)
+            {
+                lblComm.Text = "通讯失败：" + n + "/" + CommHub.All.Length + " 路已停止采集（通讯→通讯界面 可重新连接）";
+                lblComm.ForeColor = Color.FromArgb(190, 30, 30);
+                return;
+            }
+            lblComm.ForeColor = Ui.Text;
+            lblComm.Text = "通讯: " + CommHub.InitStateText() + "   " +
+                CommHub.Riu4B.RxMsgId + "R/" + CommHub.Riu4B.TxMsgId + "T 帧长 " +
+                CommHub.Riu4B.RxLen + "/" + CommHub.Riu4B.TxLen +
+                "   协议: " + ProtocolState.CurrentDisplayName();
+        }
+
+        // 状态栏数据记录指示（对应原界面「TDMS存储」灯 + 「上电存储计数」）
+        private void UpdateRecStatus()
+        {
+            if (lblRec == null) return;
+            if (DataRecorder.Recording)
+            {
+                lblRec.Text = "记录: 记录中 · " + DataRecorder.SampleCount + " 条 · " +
+                              DataReplayForm.FormatTime(DataRecorder.ElapsedSeconds, 0);
+                lblRec.ForeColor = Color.FromArgb(0, 130, 0);
+            }
+            else if (!string.IsNullOrEmpty(DataRecorder.LastError))
+            {
+                lblRec.Text = "记录: 已停止（写入异常，见 应用程序\\异常日志.log）";
+                lblRec.ForeColor = Color.FromArgb(190, 30, 30);
+            }
+            else
+            {
+                lblRec.Text = "记录: 未记录";
+                lblRec.ForeColor = Ui.Text;
+            }
+            if (miRecToggle != null)
+                miRecToggle.Text = DataRecorder.Recording ? "停止数据记录" : "开始数据记录";
+            if (miRecToggle != null)
+                miRecToggle.Checked = DataRecorder.Recording;
+        }
+
+        // 数据 → 开始/停止数据记录：与「试验状态」灯相互独立，可单独启停
+        private void M_ToggleRecord()
+        {
+            if (DataRecorder.Recording)
+            {
+                DataRecorder.AddEvent("手动停止", "菜单停止数据记录");
+                DataRecorder.Stop();
+                RefreshStatus();
+                return;
+            }
+            if (DataRecorder.Start())
+            {
+                DataRecorder.AddEvent("开始记录", "菜单开始数据记录");
+                RefreshStatus();
+            }
+            else
+            {
+                MessageBox.Show(this, "无法开始数据记录：\r\n" + DataRecorder.LastError +
+                    "\r\n\r\n请检查目录是否可写：" + DataRecorder.RootDir,
+                    "数据记录", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        // 数据 → 添加事件标记：写入事件记录.csv（对应原工程 06_SaveEventData.vi）
+        private void M_AddMark()
+        {
+            if (!DataRecorder.Recording)
+            {
+                MessageBox.Show(this, "当前未在记录数据。\r\n请先通过「数据 → 开始数据记录」或主界面「试验状态」灯开始记录。",
+                    "事件标记", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            string s = Prompt.Show(this, "事件标记", "输入要写入事件记录的内容（随记录一并保存）：", "");
+            if (string.IsNullOrEmpty(s)) return;
+            DataRecorder.AddEvent("手动标记", s);
+            App.Log("数据记录事件标记：" + s);
+        }
+
+        // 数据 → 打开记录目录（应用程序\data\）
+        private void M_OpenRecDir()
+        {
+            try
+            {
+                string dir = DataRecorder.RootDir;
+                Directory.CreateDirectory(dir);
+                Process.Start("explorer.exe", "\"" + dir + "\"");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "打开记录目录失败：" + ex.Message, "数据记录",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        // 数据 → 数据回放…：打开回放窗口（可再选文件）；指定 file 时直接载入
+        private void OpenReplay(string file)
+        {
+            try
+            {
+                DataReplayForm f = new DataReplayForm();
+                f.Show(this);
+                if (!string.IsNullOrEmpty(file)) f.LoadFile(file, true);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "打开数据回放窗口失败：" + ex.Message, "数据回放",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         // 其它界面一律独立窗口，不做选项卡
@@ -215,37 +556,86 @@ namespace ProductCtrl
 
         private void ReopenComm()
         {
-            CommHub.CloseAll();
-            CommHub.OpenAll();
-            RefreshStatus();
+            lblComm.Text = "通讯: 重连中…（后台）";
+            CommHub.BeginReconnect(null);
         }
 
         private void RunSelftest()
         {
-            string report = CommHub.Selftest(20);
-            string path = Path.Combine(App.ExeDir, "selftest.txt");
-            try { File.WriteAllText(path, report, System.Text.Encoding.UTF8); } catch { }
-            RefreshStatus();
-            if (MessageBox.Show(this, report + "\r\n报告已写入：" + path + "\r\n\r\n是否打开报告？", "核心通讯自检",
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+            lblComm.Text = "通讯: 自检中…（后台）";
+            Thread th = new Thread(delegate()
             {
-                try { Process.Start("notepad.exe", "\"" + path + "\""); } catch { }
-            }
+                string report = "";
+                try { report = CommHub.Selftest(20); }
+                catch (Exception ex) { report = "自检异常：" + ex.Message; App.CrashLog("通讯自检异常", ex); }
+                string path = Path.Combine(App.ExeDir, "selftest.txt");
+                try { File.WriteAllText(path, report, System.Text.Encoding.UTF8); } catch { }
+                try
+                {
+                    BeginInvoke(new Action(delegate()
+                    {
+                        RefreshStatus();
+                        if (MessageBox.Show(this, report + "\r\n报告已写入：" + path + "\r\n\r\n是否打开报告？", "核心通讯自检",
+                                MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                        {
+                            try { Process.Start("notepad.exe", "\"" + path + "\""); } catch { }
+                        }
+                    }));
+                }
+                catch { }
+            });
+            th.IsBackground = true;
+            th.Name = "CommSelfTest";
+            th.Start();
         }
 
         private void M_Version()
         {
             VersionSelectForm f = new VersionSelectForm();
-            if (f.ShowDialog(this) == DialogResult.OK)
+            if (f.ShowDialog(this) != DialogResult.OK) return;
+            string msg;
+            if (f.SelectedNew)
             {
-                // 协议版本落在数据库「协议版本加载」表，重开通道即按新版本取报文号与帧长
-                CommHub.CloseAll();
-                CommHub.OpenAll();
-                Text = "APS起动系统产品测控软件  [" + CommHub.ProtocolVersion + "]  [" + App.RunModeText + "]";
-                RefreshStatus();
-                MessageBox.Show(this, "已切换协议版本：" + CommHub.ProtocolVersion + "（报文 "
-                    + CommHub.Riu4B.RxMsgId + "R/" + CommHub.Riu4B.TxMsgId + "T）", "协议版本");
+                // 新协议版本（2019 / 2034）：真切换——激活对应 429 协议（只收发/仿真该协议信号）、
+                // 写协议库「协议版本状态」表，再切到对应的 2019界面 / 2034界面
+                if (!ProtocolState.SwitchToNew(f.SelectedVersion, true, out msg))
+                {
+                    MessageBox.Show(this, msg + "，协议版本未改变。", "协议版本",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                NewUiStartProto = ProtocolState.NewKey;
+                SwitchUi(ProtocolState.NewKey.IndexOf("2034") >= 0 ? 2 : 1, false);
+                RefreshTitle();
+                MessageBox.Show(this, msg + "\n已切到 " + ProtocolState.NewKey + "界面，当前生效协议：" +
+                    ProtocolState.CurrentDisplayName(), "协议版本");
+                return;
             }
+            // 老协议版本：写回「协议版本加载」表 + 停用 429 新协议 + 写状态表，
+            // 再后台重开通道——OpenAll 按新版本从「串口消息描述表」取报文号与帧长。
+            if (!ProtocolState.SwitchToOld(f.SelectedVersion, true, out msg))
+            {
+                MessageBox.Show(this, msg + "，协议版本未改变。", "协议版本",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (uiMode != 0) SwitchUi(0, false);
+            RefreshTitle();
+            CommHub.BeginReconnect(delegate(string report)
+            {
+                try
+                {
+                    if (IsDisposed) return;
+                    BeginInvoke(new MethodInvoker(delegate
+                    {
+                        if (IsDisposed) return;
+                        RefreshTitle();
+                        RefreshStatus();
+                        MessageBox.Show(this, msg + "\n报文 " + CommHub.Riu4B.RxMsgId + "R/" + CommHub.Riu4B.TxMsgId + "T", "协议版本");
+                    }));
+                }
+                catch { }
+            });
         }
 
         // 切换用户：登录窗默认在启动后自动关闭，只有这里主动打开才会再出现
@@ -260,17 +650,20 @@ namespace ProductCtrl
 
         private void M_SetVoltage()
         {
-            string v = Microsoft.VisualBasic.Interaction.InputBox(
+            string v = Prompt.Show(this, "程控电源",
                 "设置 APSC 供电电压（V），当前设定 " + Devices.Power.SetVoltage.ToString("0.0") + " V",
-                "程控电源", Devices.Power.SetVoltage.ToString("0.0"));
+                Devices.Power.SetVoltage.ToString("0.0"));
+            if (string.IsNullOrEmpty(v)) return;
             double d;
             if (double.TryParse(v, out d) && d >= 0 && d <= 40)
             {
                 Devices.Power.SetVoltage = d;
                 Devices.Power.Output = true;
                 Devices.Power.Apply();
+                VarBus.Set("APSC供电电压(V)", d, "V", "人工设定");
                 App.Log("程控电源设定电压 " + d.ToString("0.0") + " V");
             }
+            else MessageBox.Show(this, "请输入 0～40 之间的电压值（V）", "程控电源", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         private void M_ToggleMode()
@@ -289,11 +682,12 @@ namespace ProductCtrl
             InitModule.Run(out msg);
             string pmsg;
             ProtocolRepo.Load(out pmsg);
+            ProtocolState.Reapply();   // 重载协议库后重新应用当前激活协议
             string rmsg;
             RiuProtocol.Load(out rmsg);
-            CommHub.CloseAll();
-            CommHub.OpenAll();
+            CommHub.BeginReconnect(null);
             RefreshStatus();
+            RefreshTitle();
             MessageBox.Show(this, msg + "\r\n" + pmsg + "\r\n" + rmsg, "重新初始化");
         }
     }

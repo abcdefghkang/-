@@ -112,6 +112,11 @@
     <Compile Include="src\34_CommCenter.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="src\35_NewUi.cs" />
+    <Compile Include="src\36_DataRecord.cs" />
+    <Compile Include="src\37_Replay.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="src\23_VarMonitor.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -132,6 +137,10 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="src\06_字符串与报文常量.csv" />
+    <!-- 429 协议 Access 主库：工程内唯一可编辑副本，用户可直接用 Access 打开修改两张 429 表。
+         程序初始化优先读工程根\协议库\TestData.mdb；不要设置 CopyToOutputDirectory，
+         避免改了主库却被输出目录旧副本覆盖。 -->
+    <None Include="协议库\TestData.mdb" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -370,6 +370,21 @@ namespace ProductCtrl
             Label l = c as Label;
             if (l != null)
             {
+                // 「协议版本」框：实时/仿真统一显示当前实际载入的版本名称。
+                // 以前仿真靠 SimEngine 填 "2019 / 2034"、实时则落空显示 0.00，
+                // 都与原工程 6 个协议版本按钮不符；这里直接按版本键从规则表取名。
+                if (k == "协议版本")
+                {
+                    // 版本名较长（控制器-1A（090）版本协议 / 2034全电台（2034新版））：
+                    // 按值框宽度自动缩小字号，避免文字被截断；短名恢复设计字号
+                    string pv = CommHub.ProtocolVersionDisplayName();
+                    if (l.Text != pv)
+                    {
+                        l.Text = pv;
+                        FitLabelFont(l, pv);
+                    }
+                    return;
+                }
                 object raw = VarBus.Get(k);
                 if (raw is double)
                 {
@@ -409,8 +424,43 @@ namespace ProductCtrl
             }
         }
 
-        // 数值框后缀：优先用设计时设定的量纲（AccessibleDescription），
-        // 未设定时回退到全局变量自带的单位；同级标签已写明该单位则不重复显示。
+        // 固定宽度标签的长文本自适应：按控件可用宽度逐级缩小字号（最小 7），
+        // 设计字号记在 AccessibleName（前缀 \u0002），文本变短时恢复原字号
+        private static void FitLabelFont(Label l, string text)
+        {
+            if (l == null) return;
+            Font f = l.Font;
+            string mark = l.AccessibleName;
+            float orig;
+            if (mark != null && mark.Length > 1 && mark[0] == '\u0002')
+            {
+                if (!float.TryParse(mark.Substring(1), System.Globalization.NumberStyles.Any,
+                        System.Globalization.CultureInfo.InvariantCulture, out orig) || orig <= 0f)
+                    orig = f.Size;
+            }
+            else
+            {
+                orig = f.Size;
+                l.AccessibleName = "\u0002" + orig.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            }
+            if (text == null) text = "";
+            int avail = l.ClientSize.Width - 6;
+            if (avail < 20) avail = l.Width - 6;
+            if (avail < 20) return;
+            float size = orig;
+            while (size > 7f)
+            {
+                bool fit;
+                using (Font tf = new Font(f.FontFamily, size, f.Style, f.Unit))
+                    fit = TextRenderer.MeasureText(text, tf).Width <= avail;
+                if (fit) break;
+                size -= 0.5f;
+            }
+            if (Math.Abs(l.Font.Size - size) > 0.01f || l.Font.Unit != f.Unit)
+                l.Font = new Font(f.FontFamily, size, f.Style, f.Unit);
+        }
+
+        // 数值框后缀：优先用设计时设定的量纲（AccessibleDescription），        // 未设定时回退到全局变量自带的单位；同级标签已写明该单位则不重复显示。
         // 结果缓存在 AccessibleName（前缀 \u0001 标记已计算），避免每帧重复遍历。
         private static string Suffix(Label l, string key)
         {
@@ -480,9 +530,27 @@ namespace ProductCtrl
                 c.Font = new Font(c.Font.FontFamily, (float)(c.Font.Size * fs), c.Font.Style, c.Font.Unit);
             FitTabItem(c);
             DataGridView dg = c as DataGridView;
-            if (dg != null)
-                foreach (DataGridViewColumn col in dg.Columns) col.Width = Math.Max(24, (int)(col.Width * fs));
+            if (dg != null) ScaleGrid(dg, fs);
             foreach (Control ch in c.Controls) ScaleOne(ch, fs);
+        }
+
+        // 表格随字体缩放：字体变大时行高/表头高必须同步放大，否则文字上下被裁掉；列宽交给 Fill/已有逻辑
+        private static void ScaleGrid(DataGridView dg, double fs)
+        {
+            if (dg == null || Math.Abs(fs - 1.0) < 0.001) return;
+            try
+            {
+                if (dg.RowTemplate.Height > 0)
+                    dg.RowTemplate.Height = Math.Max(16, (int)Math.Round(dg.RowTemplate.Height * fs));
+                if (dg.ColumnHeadersHeightSizeMode == DataGridViewColumnHeadersHeightSizeMode.DisableResizing)
+                    dg.ColumnHeadersHeight = Math.Max(18, (int)Math.Round(dg.ColumnHeadersHeight * fs));
+                for (int i = 0; i < dg.Rows.Count; i++)
+                {
+                    int h = Math.Max(16, (int)Math.Round(dg.Rows[i].Height * fs));
+                    dg.Rows[i].Height = h;
+                }
+            }
+            catch { }
         }
 
         // 缩放后选项卡变窄：页签固定宽度不跟着缩就会溢出成滚动箭头，这里按新宽度收一档
@@ -504,7 +572,10 @@ namespace ProductCtrl
             FitTabItem(c);
             DataGridView dg = c as DataGridView;
             if (dg != null)
+            {
                 foreach (DataGridViewColumn col in dg.Columns) col.Width = (int)(col.Width * sx);
+                ScaleGrid(dg, fs);
+            }
             foreach (Control ch in c.Controls) FitOne(ch, sx, sy, fs);
         }
     }

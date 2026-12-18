@@ -22,14 +22,14 @@ namespace ProductCtrl
 
         // 面板按 1920x986 设计（1920x1080 屏 + 任务栏，扣掉菜单/状态栏 46px），运行时 1:1 不缩放
         public const string RiuRoot =
-            "stdString|协议版本|1706|50|180|42;" +
+            "stdString|协议版本|1706|50|180|48;" +
             // 右列按内容量分配：状态 5 行、故障 2 行，原来两块都是 392 高、大半空白
             "indArr|状态文本|1700|100|188|220;" +
             "indArr|故障文本|1700|328|188|144;" +
             "indArr|运行日志|1700|480|188|412;" +
             "stdBool|APSC参数显示|1712|900|160|32;" +
             "stdBool|退出|1712|938|160|36;" +
-            "stdBool|试 验 状 态|1500|2|140|34;" +
+            "stdBool|试 验 状 态|1500|0|140|25;" +
             "stdNum|试验时间|1752|2|150|44";
 
         // 页内坐标：上方为命令/故障/状态/模拟量区，最下方统一收成一条「时间+附加数据段+供电+确认字」底栏
@@ -37,7 +37,7 @@ namespace ProductCtrl
             "stdNum|左ATS引气伺服阀|1370|776|140|48;" +
             "stdNum|右ATS引气伺服阀|1520|776|140|48;" +
             "stdNum|电压设置|730|854|140|48;" +
-            "stdClust|附加数据段<RIU4B>|496|860|160|42;" +
+            "stdClust|附加数据段<RIU4B>|496|858|160|48;" +
             "stdBool|发送<RIU4B>|662|864|60|32;" +
             "xControl|RIU4B发送报文|20|770|1330|80;" +
             "xControl|APSC通讯故障字|20|512|372|240;" +
@@ -69,7 +69,7 @@ namespace ProductCtrl
             "xControl|APSC飞机状态字(4C)|430|512|366|240;" +
             "xControl|APSC通讯故障字(4C)|20|512|376|240;" +
             "xControl|RIU4C发送报文|18|770|1330|80;" +
-            "stdClust|附加数据段<RIU4C>|8|860|150|42;" +
+            "stdClust|附加数据段<RIU4C>|8|858|150|48;" +
             "stdBool|发送<RIU4C>|166|864|60|32;" +
             "radioClust|APSC运行命令字4C|187|88|429|30;" +
             "xControl|读取APS系统及关键LRU(4C)|6|123|795|406;" +
@@ -767,8 +767,8 @@ namespace ProductCtrl
             Button testLed = Find<Button>(this, "试 验 状 态");
             if (testLed != null)
             {
-                // 压到标题栏高度内（原 36px 会盖住下面的页签条）
-                testLed.Bounds = new Rectangle(1500, 2, 140, 34);
+                // 试验状态灯整个落在顶栏 25px 内（页签条从 y=26 起），不再压住页签上沿
+                testLed.Bounds = new Rectangle(1500, 0, 140, 25);
                 SetLedCaption(testLed, "未开始试验");
                 // 原工程里「试验状态」是布尔控件（Value Change 事件 → StartLog/StopLog），
                 // 不是纯指示灯，所以这里可以点击启停试验

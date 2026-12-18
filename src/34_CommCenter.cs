@@ -1,18 +1,21 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Text;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace ProductCtrl
 {
     // ============================================================
-    // 统一通讯界面：六路链路 + 链路总览 + 自检，全部集中于此
-    //   RIU4B / RIU4C / ARINC429 / 下位机TCP / 电源 / 光盾
+    // 统一通讯界面：八条链路 + 链路状态总览 + 自检，全部集中于此
+    //   RIU4B / RIU4C / ARINC429 / 下位机TCP / 电源 / 光盾 / 起动电机 / 共享变量
     //   每路上=可编辑配置(通讯调试下沉到此)+中=实时解析+下=日志
     //   429 页直接嵌入现有 Comm429FaithfulPanel（不重写）
-    //   另含「链路状态总览」「通讯自检」两页
+    //   「链路状态总览」页整合了原独立 CoreWindow 的全部内容：
+    //     链路状态表 / 产品上行数据 / 429 信号 / 趋势曲线 / 通讯日志 / 运行日志
     // ============================================================
     public sealed class CommCenterForm : Form
     {
@@ -20,23 +23,42 @@ namespace ProductCtrl
         private System.Windows.Forms.Timer timer;
         private long lastLogLen = -1;
 
-        private Label[] states = new Label[5];
-        private DataGridView[] grids = new DataGridView[5];
-        private TextBox[] logs = new TextBox[5];
+        private Label[] states = new Label[7];
+        private DataGridView[] grids = new DataGridView[7];
+        private TextBox[] logs = new TextBox[7];
         private Dictionary<Control, string> editKeys;      // TextBox -> 参数 key
         private Dictionary<string, TextBox> editBoxes;     // key -> TextBox（全部页）
 
         private DataGridView overviewGrid;
+        private Label overviewHead;
+        private TabControl overviewTabs;
         private TextBox overviewLog;
+        private readonly DataGridView gvProduct = new DataGridView();
+        private readonly DataGridView gv429 = new DataGridView();
+        private readonly TrendPanel trend = new TrendPanel();
+        private readonly TextBox txtLog = new TextBox();
+        private readonly List<RiuField> productFields = new List<RiuField>();
+        private readonly List<ArincSignal> sig429 = new List<ArincSignal>();
+        private readonly Font overviewStateFont = new Font("微软雅黑", 10F, FontStyle.Bold);
+        private string overviewProtocol = "";
+        private string logPath = "";
+        private DateTime lastOverviewLog = DateTime.MinValue;
+        private int overviewTick;
         private TextBox selfTestReport;
         private Label selfTestHint;
+        private Panel banner;
+        private Label bannerTitle, bannerDetail;
+        private Button btnReconnect;
+        private bool reconnecting;
+        public int StartTab = 0;   // 供界面核对直接定位到指定页（如链路状态总览页）
 
         private const int P_RIU4B = 0, P_RIU4C = 1, P_429 = 2, P_TCP = 3, P_POWER = 4, P_SHIELD = 5;
-        private const int P_OVERVIEW = 6, P_SELFTEST = 7;
+        private const int P_MOTOR = 6, P_SV = 7;
+        private const int P_OVERVIEW = 8, P_SELFTEST = 9;
 
         public CommCenterForm()
         {
-            Text = "通讯界面 · 六路链路 / 链路总览 / 自检";
+            Text = "通讯界面 · 八条链路 / 链路状态总览 / 自检";
             // 按 1920×1080 设计、100% 不缩放；高度扣掉 40px 任务栏 = 1040，贴工作区左上角。
             // 与主窗体 FaithfulMainForm 同一基准，内容用 Dock/百分比自适应铺满。
             AutoScaleMode = AutoScaleMode.None;
@@ -59,14 +81,25 @@ namespace ProductCtrl
             tabs.Controls.Add(BuildLinkPage("下位机TCP（PXI采集）", P_TCP));
             tabs.Controls.Add(BuildLinkPage("程控电源（TDK）", P_POWER));
             tabs.Controls.Add(BuildLinkPage("光盾（Modbus）", P_SHIELD));
+            tabs.Controls.Add(BuildLinkPage("起动电机（变频器）", P_MOTOR));
+            tabs.Controls.Add(BuildLinkPage("共享变量（PSP）", P_SV));
             tabs.Controls.Add(BuildOverviewPage());
             tabs.Controls.Add(BuildSelfTestPage());
             Controls.Add(tabs);
+            Controls.Add(BuildBanner());
 
             timer = new System.Windows.Forms.Timer();
             timer.Interval = 300;
             timer.Tick += delegate { RefreshAll(); };
-            Load += delegate { LoadParams(); RefreshAll(); timer.Start(); };
+            Load += delegate
+            {
+                LoadParams();
+                if (StartTab > 0 && StartTab < tabs.TabPages.Count) tabs.SelectedIndex = StartTab;
+                RefreshAll();
+                timer.Start();
+                // 单独打开通讯界面（无主窗体后台采集）时自动启动后台采集与初始化
+                if (!CommHub.Started && !CommHub.Opening) CommHub.StartBackground();
+            };
             FormClosed += delegate { timer.Stop(); timer.Dispose(); };
         }
 
@@ -258,8 +291,15 @@ namespace ProductCtrl
             else if (idx == P_TCP) items = new string[] { "下位机IP|pxi.ip", "端口|pxi.port" };
             else if (idx == P_POWER) items = new string[] { "电源串口|power.com", "波特率|power.baud" };
             else if (idx == P_SHIELD) items = new string[] {
-                "光盾串口|shield.com", "从站地址|shield.slave", "寄存器基址|shield.regbase", "寄存器数量|shield.regcount" };
-            else items = new string[] { "接收通道|a429.rxch", "发送通道|a429.txch", "发送周期|a429.period" };
+                "光盾串口|shield.com", "波特率|shield.baud", "从站地址|shield.slave",
+                "寄存器基址|shield.regbase", "寄存器数量|shield.regcount" };
+            else if (idx == P_MOTOR) items = new string[] {
+                "电机串口|motor.com", "波特率|motor.baud", "校验(0无1奇2偶)|motor.parity",
+                "停止位|motor.stop", "从站地址|motor.slave" };
+            else if (idx == P_SV) items = new string[] { "PSP主机|sv.host" };
+            else items = new string[] {
+                "接收通道|a429.rxch", "发送通道|a429.txch", "发送周期|a429.period",
+                "接收通道数|a429.rxcount", "发送通道数|a429.txcount" };
 
             int cols = Math.Max(1, f.ColumnCount);
             int rows = (items.Length + cols - 1) / cols;
@@ -300,7 +340,9 @@ namespace ProductCtrl
             if (pageIdx == P_RIU4C) return 1;
             if (pageIdx == P_TCP) return 2;
             if (pageIdx == P_POWER) return 3;
-            return 4; // SHIELD
+            if (pageIdx == P_SHIELD) return 4;
+            if (pageIdx == P_MOTOR) return 5;
+            return 6; // SV
         }
 
         private DataGridView MakeGrid(int pageIdx)
@@ -331,12 +373,19 @@ namespace ProductCtrl
                 g.Columns[0].FillWeight = 8; g.Columns[1].FillWeight = 38; g.Columns[2].FillWeight = 18;
                 g.Columns[3].FillWeight = 10; g.Columns[4].FillWeight = 26;
             }
-            else if (pageIdx == P_POWER)
+            else if (pageIdx == P_POWER || pageIdx == P_MOTOR)
             {
                 g.Columns.Add("item", "项目"); g.Columns.Add("value", "当前值");
                 g.Columns.Add("set", "设定值"); g.Columns.Add("state", "状态");
                 g.Columns[0].FillWeight = 35; g.Columns[1].FillWeight = 25;
                 g.Columns[2].FillWeight = 25; g.Columns[3].FillWeight = 15;
+            }
+            else if (pageIdx == P_SV)
+            {
+                g.Columns.Add("name", "变量名称"); g.Columns.Add("value", "当前值");
+                g.Columns.Add("type", "类型"); g.Columns.Add("url", "PSP 地址");
+                g.Columns[0].FillWeight = 26; g.Columns[1].FillWeight = 20;
+                g.Columns[2].FillWeight = 12; g.Columns[3].FillWeight = 42;
             }
             else
             {
@@ -346,12 +395,34 @@ namespace ProductCtrl
             return g;
         }
 
-        // ---------- 链路状态总览页 ----------
+        // ---------- 链路状态总览页（整合原独立 CoreWindow 的全部内容） ----------
+        // 上：协议/报文信息条 + 全链路状态表
+        // 下：产品上行数据 / 429 信号 / 趋势曲线 / 通讯日志 / 运行日志
         private TabPage BuildOverviewPage()
         {
             TabPage page = new TabPage("链路状态总览");
             page.BackColor = Ui.Face;
-            page.Padding = new Padding(8);
+            page.Padding = new Padding(8, 4, 8, 6);
+
+            TableLayoutPanel root = new TableLayoutPanel();
+            root.Dock = DockStyle.Fill;
+            root.ColumnCount = 1;
+            root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            root.RowCount = 3;
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 46F));
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 54F));
+            page.Controls.Add(root);
+
+            overviewHead = new Label();
+            overviewHead.Dock = DockStyle.Fill;
+            overviewHead.Font = Ui.FB;
+            overviewHead.ForeColor = Ui.Nav;
+            overviewHead.TextAlign = ContentAlignment.MiddleLeft;
+            overviewHead.Padding = new Padding(4, 0, 0, 0);
+            overviewHead.Text = "链路状态总览";
+            root.Controls.Add(overviewHead, 0, 0);
+
             overviewGrid = new DataGridView();
             overviewGrid.Dock = DockStyle.Fill;
             overviewGrid.ReadOnly = true;
@@ -360,6 +431,7 @@ namespace ProductCtrl
             overviewGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             overviewGrid.Font = new Font("微软雅黑", 10F);
             overviewGrid.BackgroundColor = Color.White;
+            overviewGrid.GridColor = Ui.Line;
             overviewGrid.RowTemplate.Height = 26;
             overviewGrid.ColumnHeadersHeight = 28;
             overviewGrid.Columns.Add("name", "链路");
@@ -371,36 +443,90 @@ namespace ProductCtrl
             overviewGrid.Columns.Add("err", "错帧");
             overviewGrid.Columns.Add("lost", "丢帧");
             overviewGrid.Columns.Add("detail", "错误/说明");
-            int[] w = { 12, 9, 22, 9, 8, 8, 8, 8, 26 };
-            for (int i = 0; i < w.Length; i++) overviewGrid.Columns[i].FillWeight = w[i];
-
-            // 下方通讯日志：填掉状态表下面的空白
-            TableLayoutPanel root = new TableLayoutPanel();
-            root.Dock = DockStyle.Fill;
-            root.RowCount = 2;
-            root.RowStyles.Add(new RowStyle(SizeType.Percent, 52F));
-            root.RowStyles.Add(new RowStyle(SizeType.Percent, 48F));
+            int[] w = { 13, 8, 21, 9, 7, 7, 7, 7, 28 };
+            for (int i = 0; i < w.Length; i++)
+            {
+                overviewGrid.Columns[i].FillWeight = w[i];
+                overviewGrid.Columns[i].SortMode = DataGridViewColumnSortMode.NotSortable;
+            }
             GroupBox tableBox = new GroupBox();
-            tableBox.Text = "六路链路状态";
+            tableBox.Text = "全链路状态（原 VI 全部通讯口）";
             tableBox.Dock = DockStyle.Fill;
             tableBox.Font = Ui.F;
             tableBox.ForeColor = Ui.Nav;
+            tableBox.BackColor = Ui.Face;
             tableBox.Padding = new Padding(6, 4, 6, 6);
-            overviewGrid.Dock = DockStyle.Fill;
             tableBox.Controls.Add(overviewGrid);
-            root.Controls.Add(tableBox, 0, 0);
+            root.Controls.Add(tableBox, 0, 1);
 
-            GroupBox logBox = new GroupBox();
-            logBox.Text = "通讯日志";
-            logBox.Dock = DockStyle.Fill;
-            logBox.Font = Ui.F;
-            logBox.ForeColor = Ui.Nav;
-            logBox.Padding = new Padding(6, 4, 6, 6);
+            overviewTabs = new TabControl();
+            overviewTabs.Dock = DockStyle.Fill;
+            overviewTabs.Font = Ui.F;
             overviewLog = MakeLogBox();
-            logBox.Controls.Add(overviewLog);
-            root.Controls.Add(logBox, 0, 1);
-            page.Controls.Add(root);
+            txtLog.Dock = DockStyle.Fill;
+            txtLog.Multiline = true;
+            txtLog.ReadOnly = true;
+            txtLog.ScrollBars = ScrollBars.Both;
+            txtLog.WordWrap = false;
+            txtLog.Font = new Font("Consolas", 10f);
+            txtLog.BackColor = Color.FromArgb(30, 32, 36);
+            txtLog.ForeColor = Color.FromArgb(210, 214, 220);
+            overviewTabs.Controls.Add(MakeOverviewSubPage("产品上行数据", gvProduct));
+            overviewTabs.Controls.Add(MakeOverviewSubPage("429 信号", gv429));
+            overviewTabs.Controls.Add(MakeOverviewSubPage("趋势曲线", trend));
+            overviewTabs.Controls.Add(MakeOverviewSubPage("通讯日志", overviewLog));
+            overviewTabs.Controls.Add(MakeOverviewSubPage("运行日志", txtLog));
+            root.Controls.Add(overviewTabs, 0, 2);
+
+            BuildOverviewTables();
             return page;
+        }
+
+        private static TabPage MakeOverviewSubPage(string title, Control content)
+        {
+            TabPage p = new TabPage(title);
+            p.BackColor = Ui.Face;
+            p.Padding = new Padding(4);
+            content.Dock = DockStyle.Fill;
+            p.Controls.Add(content);
+            return p;
+        }
+
+        private void BuildOverviewTables()
+        {
+            gvProduct.ReadOnly = true;
+            gvProduct.AllowUserToAddRows = false;
+            gvProduct.RowHeadersVisible = false;
+            gvProduct.BackgroundColor = Color.White;
+            gvProduct.GridColor = Ui.Line;
+            gvProduct.Font = new Font("微软雅黑", 9F);
+            gvProduct.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            gvProduct.Columns.Add("sig", "信号");
+            gvProduct.Columns.Add("val", "值");
+            gvProduct.Columns.Add("unit", "单位");
+            gvProduct.Columns.Add("type", "类型");
+            gvProduct.Columns.Add("src", "来源");
+            int[] pw = { 46, 22, 10, 10, 12 };
+            for (int i = 0; i < pw.Length; i++) gvProduct.Columns[i].FillWeight = pw[i];
+
+            gv429.ReadOnly = true;
+            gv429.AllowUserToAddRows = false;
+            gv429.RowHeadersVisible = false;
+            gv429.BackgroundColor = Color.White;
+            gv429.GridColor = Ui.Line;
+            gv429.Font = new Font("微软雅黑", 9F);
+            gv429.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            gv429.Columns.Add("dir", "方向");
+            gv429.Columns.Add("label", "标号(OCT)");
+            gv429.Columns.Add("name", "信号");
+            gv429.Columns.Add("val", "值");
+            gv429.Columns.Add("unit", "单位");
+            gv429.Columns.Add("ssm", "SSM");
+            int[] aw = { 10, 14, 44, 18, 8, 8 };
+            for (int i = 0; i < aw.Length; i++) gv429.Columns[i].FillWeight = aw[i];
+
+            trend.BackColor = Color.White;
+            logPath = App.LogFilePath();
         }
 
         // ---------- 自检页 ----------
@@ -441,18 +567,150 @@ namespace ProductCtrl
             return page;
         }
 
+        // ---------- 顶部：通讯状态 + 「重新开始连接并正常通讯」 ----------
+        private Panel BuildBanner()
+        {
+            banner = new Panel();
+            banner.Dock = DockStyle.Top;
+            banner.Height = 62;
+            banner.BackColor = Color.FromArgb(245, 245, 245);
+            banner.Padding = new Padding(8, 4, 8, 4);
+
+            btnReconnect = new Button();
+            btnReconnect.Text = "重新开始连接并正常通讯";
+            btnReconnect.Dock = DockStyle.Right;
+            btnReconnect.Width = 224;
+            btnReconnect.Font = Ui.FB;
+            btnReconnect.FlatStyle = FlatStyle.Flat;
+            btnReconnect.FlatAppearance.BorderColor = Ui.Nav;
+            btnReconnect.BackColor = Color.FromArgb(220, 232, 246);
+            btnReconnect.ForeColor = Ui.Nav;
+            btnReconnect.Click += delegate { ReconnectNow(); };
+
+            Panel textPanel = new Panel();
+            textPanel.Dock = DockStyle.Fill;
+            bannerDetail = new Label();
+            bannerDetail.Dock = DockStyle.Fill;
+            bannerDetail.Font = Ui.FS;
+            bannerDetail.TextAlign = ContentAlignment.MiddleLeft;
+            bannerDetail.AutoEllipsis = true;
+            bannerDetail.ForeColor = Ui.Sub;
+            bannerTitle = new Label();
+            bannerTitle.Dock = DockStyle.Top;
+            bannerTitle.Height = 26;
+            bannerTitle.Font = Ui.FB;
+            bannerTitle.TextAlign = ContentAlignment.MiddleLeft;
+            bannerTitle.AutoEllipsis = true;
+            bannerTitle.ForeColor = Ui.Text;
+            textPanel.Controls.Add(bannerDetail);
+            textPanel.Controls.Add(bannerTitle);
+
+            banner.Controls.Add(textPanel);
+            banner.Controls.Add(btnReconnect);
+            return banner;
+        }
+
+        private void RefreshBanner()
+        {
+            if (reconnecting || CommHub.Opening)
+            {
+                bannerTitle.Text = "正在初始化采集 / 重新连接…（后台执行，界面不卡顿）";
+                bannerTitle.ForeColor = Ui.Nav;
+                bannerDetail.Text = "按当前参数逐路打开 8 条通讯链路；成功的链路自动恢复采集";
+                banner.BackColor = Color.FromArgb(238, 244, 252);
+                btnReconnect.Enabled = false;
+                return;
+            }
+            btnReconnect.Enabled = true;
+            string ts = CommHub.LastInitTime == DateTime.MinValue ? "" : "（" + CommHub.LastInitTime.ToString("HH:mm:ss") + "）";
+            int n = CommHub.FailedCount;
+            if (n > 0)
+            {
+                banner.BackColor = Color.FromArgb(255, 238, 238);
+                bannerTitle.ForeColor = Color.FromArgb(190, 30, 30);
+                bannerTitle.Text = "通讯失败：" + n + "/" + CommHub.All.Length + " 路初始化或采集失败，已停止失败路采集" + ts;
+                bannerDetail.ForeColor = Color.FromArgb(150, 30, 30);
+                bannerDetail.Text = "失败链路：" + CommHub.FailedSummary() + "　→ 请检查设备/参数后点右侧按钮重新连接";
+            }
+            else if (!CommHub.Started && CommHub.LastInitTime == DateTime.MinValue)
+            {
+                banner.BackColor = Color.FromArgb(245, 245, 245);
+                bannerTitle.ForeColor = Ui.Text;
+                bannerTitle.Text = CommHub.InitStateText();
+                bannerDetail.ForeColor = Ui.Sub;
+                bannerDetail.Text = "点击右侧按钮开始连接并初始化采集";
+            }
+            else if (App.SimulateMode)
+            {
+                banner.BackColor = Color.FromArgb(245, 245, 245);
+                bannerTitle.ForeColor = Ui.Text;
+                bannerTitle.Text = "数据模拟模式（不依赖硬件，" + CommHub.All.Length + " 路仿真采集）" + ts;
+                bannerDetail.ForeColor = Ui.Sub;
+                bannerDetail.Text = "切换到「实时采集」后会重新初始化各条物理链路";
+            }
+            else
+            {
+                banner.BackColor = Color.FromArgb(236, 248, 240);
+                bannerTitle.ForeColor = Color.FromArgb(20, 130, 60);
+                bannerTitle.Text = CommHub.InitStateText() + ts;
+                bannerDetail.ForeColor = Ui.Sub;
+                bannerDetail.Text = "初始化采集成功，各在线链路正在正常收发；失败时仅停止对应路";
+            }
+        }
+
+        private void ReconnectNow()
+        {
+            if (reconnecting) return;
+            reconnecting = true;
+            RefreshBanner();
+            // 后台重连：成功后恢复采集，失败则继续显示「通讯失败」及失败链路，不卡界面
+            CommHub.BeginReconnect(delegate(string report)
+            {
+                try
+                {
+                    BeginInvoke(new Action(delegate()
+                    {
+                        reconnecting = false;
+                        LoadParams();
+                        RefreshAll();
+                    }));
+                }
+                catch { reconnecting = false; }
+            });
+        }
+
         private void RunSelfTest()
         {
-            try
+            selfTestReport.Text = "正在后台逐通道自检，请稍候…";
+            selfTestHint.Text = "自检中（不阻塞界面）";
+            Thread th = new Thread(delegate()
             {
-                string report = CommHub.Selftest(20);
-                selfTestReport.Text = report;
-                selfTestHint.Text = "自检完成：" + DateTime.Now.ToString("HH:mm:ss") + "，报告已写入 bin\\selftest.txt";
-            }
-            catch (Exception ex)
-            {
-                selfTestReport.Text = "自检异常：" + ex.Message;
-            }
+                string report;
+                try { report = CommHub.Selftest(20); }
+                catch (Exception ex)
+                {
+                    report = "自检异常：" + ex.Message;
+                    App.CrashLog("通讯界面自检异常", ex);
+                }
+                try
+                {
+                    string path = System.IO.Path.Combine(App.ExeDir, "selftest.txt");
+                    System.IO.File.WriteAllText(path, report, System.Text.Encoding.UTF8);
+                }
+                catch { }
+                try
+                {
+                    BeginInvoke(new Action(delegate()
+                    {
+                        selfTestReport.Text = report;
+                        selfTestHint.Text = "自检完成：" + DateTime.Now.ToString("HH:mm:ss") + "，报告已写入 bin\\selftest.txt";
+                    }));
+                }
+                catch { }
+            });
+            th.IsBackground = true;
+            th.Name = "CommCenterSelfTest";
+            th.Start();
         }
 
         // ---------- 参数编辑：加载/应用/恢复 ----------
@@ -468,21 +726,41 @@ namespace ProductCtrl
 
         private void ApplyParams()
         {
-            Dictionary<string, string> all = CommHub.CurrentValues();
-            foreach (KeyValuePair<Control, string> kv in editKeys)
-                all[kv.Value] = ((TextBox)kv.Key).Text.Trim();
-            string msg = CommHub.SaveOverrides(all, true);
-            LoadParams();
-            MessageBox.Show(this, msg + "\r\n\r\n六路通道已按新参数重开。", "通讯配置", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            try
+            {
+                Dictionary<string, string> all = CommHub.CurrentValues();
+                foreach (KeyValuePair<Control, string> kv in editKeys)
+                    all[kv.Value] = ((TextBox)kv.Key).Text.Trim();
+                string msg = CommHub.SaveOverrides(all, false);
+                LoadParams();
+                CommHub.BeginReconnect(null);
+                MessageBox.Show(this, msg + "\r\n\r\n" + CommHub.All.Length + " 条通道正在后台按新参数重新连接并初始化采集，结果见顶部状态栏。",
+                    "通讯配置", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                App.CrashLog("应用通讯参数异常", ex);
+                MessageBox.Show(this, "应用通讯参数失败：" + ex.Message, "通讯配置", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void ResetParams()
         {
             if (MessageBox.Show(this, "确定删除覆盖配置、恢复全部默认值？", "恢复默认",
                     MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK) return;
-            string msg = CommHub.ResetOverrides(true);
-            LoadParams();
-            MessageBox.Show(this, msg, "通讯配置", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            try
+            {
+                string msg = CommHub.ResetOverrides(false);
+                LoadParams();
+                CommHub.BeginReconnect(null);
+                MessageBox.Show(this, msg + "\r\n\r\n" + CommHub.All.Length + " 条通道正在后台按默认参数重新连接并初始化采集。",
+                    "通讯配置", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                App.CrashLog("恢复通讯默认参数异常", ex);
+                MessageBox.Show(this, "恢复默认失败：" + ex.Message, "通讯配置", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         // ---------- 刷新 ----------
@@ -490,9 +768,10 @@ namespace ProductCtrl
         {
             try
             {
+                RefreshBanner();
                 RefreshStates();
                 int p = tabs.SelectedIndex;
-                if (p >= 0 && p <= P_SHIELD && p != P_429) RefreshPage(p);
+                if (p >= 0 && p <= P_SV && p != P_429) RefreshPage(p);
                 else if (p == P_OVERVIEW) RefreshOverview();
                 RefreshLogs();
             }
@@ -506,31 +785,177 @@ namespace ProductCtrl
             SetState(2, CommHub.Pxi.Status);
             SetState(3, CommHub.Power.Status);
             SetState(4, CommHub.Shield.Status);
+            SetState(5, CommHub.Motor.Status);
+            SetState(6, CommHub.SharedVar.Status);
         }
 
         private void SetState(int slot, ChanStatus s)
         {
             if (states[slot] == null) return;
-            string st = !s.Opened ? "未开" : (s.Simulated ? "模拟/降级" : "在线");
+            string st = s.StateText;
             // 压成两行：配置区矮（112px）时也能在两行内显示全
             states[slot].Text = "状态 " + st + "  收 " + s.Rx + " 发 " + s.Tx + " 错 " + s.Err + " 丢 " + s.Lost +
                 (string.IsNullOrEmpty(s.LastError) ? "" : Environment.NewLine + "错误：" + s.LastError);
+            states[slot].ForeColor = (s.Failed || s.Fault) ? Color.FromArgb(190, 30, 30) : Ui.Text;
         }
 
         private void RefreshOverview()
+        {
+            overviewTick++;
+            try
+            {
+                RebuildOverviewRowsIfNeeded();
+                RefreshOverviewHead();
+                RefreshOverviewGrid();
+                RefreshOverviewValues();
+                if (DateTime.Now.Subtract(lastOverviewLog).TotalSeconds >= 1.0)
+                {
+                    lastOverviewLog = DateTime.Now;
+                    RefreshOverviewLog();
+                }
+            }
+            catch (Exception ex) { if (overviewTick % 20 == 1) App.CrashLog("链路状态总览刷新异常", ex); }
+        }
+
+        // 协议版本变化时重建信号行（只建一次，之后按 VarBus 值刷新，避免每拍重建控件）
+        private void RebuildOverviewRowsIfNeeded()
+        {
+            string ver = CommHub.ProtocolVersion;
+            if (ver == overviewProtocol && productFields.Count > 0) return;
+            overviewProtocol = ver;
+            productFields.Clear();
+            sig429.Clear();
+            gvProduct.Rows.Clear();
+            gv429.Rows.Clear();
+
+            int rxId = CommHub.Riu4B.RxMsgId;
+            List<RiuField> fs = RiuProtocol.FieldsOf(rxId);
+            // 先连续量（有量纲），再离散量（状态/故障位）
+            for (int pass = 0; pass < 2; pass++)
+            {
+                for (int i = 0; i < fs.Count; i++)
+                {
+                    RiuField f = fs[i];
+                    if (f.IsBit != (pass == 1)) continue;
+                    if (IsHeader(f.Name)) continue;
+                    productFields.Add(f);
+                    string unit = (f.Unit == "/" || f.Unit == "无") ? "" : f.Unit;
+                    string kind = f.IsBit ? "bit" : (f.Kind == "" ? "-" : f.Kind);
+                    gvProduct.Rows.Add(f.Name, "", unit, kind, "RIU" + rxId);
+                }
+            }
+            for (int i = 0; i < ProtocolRepo.Signals.Count; i++)
+            {
+                ArincSignal s = ProtocolRepo.Signals[i];
+                sig429.Add(s);
+                gv429.Rows.Add(s.Direction, s.LabelOct, s.Name, "", s.Unit, s.SsmText);
+            }
+
+            List<string> keys = new List<string>();
+            for (int i = 0; i < productFields.Count && keys.Count < 10; i++)
+            {
+                if (productFields[i].IsBit) continue;
+                keys.Add(productFields[i].Name);
+            }
+            trend.SetSeries(keys);
+        }
+
+        private void RefreshOverviewHead()
+        {
+            int online = 0, sim = 0, failed = 0;
+            for (int i = 0; i < CommHub.All.Length; i++)
+            {
+                ChanStatus s = CommHub.All[i].Status;
+                if (s.Failed || s.Fault || !s.Opened) failed++;
+                else if (s.Simulated) sim++;
+                else online++;
+            }
+            overviewHead.Text = string.Format(CultureInfo.InvariantCulture,
+                "链路状态   协议版本 {0}   报文 {1}R/{2}T 帧长 {3}/{4}   在线 {5} / 模拟 {6} / 失败 {7} / 共 {8}   刷新 {9} 次   {10}",
+                CommHub.ProtocolVersion, CommHub.Riu4B.RxMsgId, CommHub.Riu4B.TxMsgId,
+                CommHub.Riu4B.RxLen, CommHub.Riu4B.TxLen,
+                online, sim, failed, CommHub.All.Length, overviewTick, DateTime.Now.ToString("HH:mm:ss"));
+            overviewHead.ForeColor = failed > 0 ? Color.FromArgb(190, 30, 30) : Ui.Nav;
+        }
+
+        private void RefreshOverviewGrid()
         {
             overviewGrid.Rows.Clear();
             IChannel[] all = CommHub.All;
             for (int i = 0; i < all.Length; i++)
             {
                 ChanStatus s = all[i].Status;
-                string st = !s.Opened ? "未开" : (s.Simulated ? "模拟" : "在线");
+                string detail = s.Detail;
+                if (!string.IsNullOrEmpty(s.LastError))
+                    detail += (detail.Length > 0 ? "；" : "") + s.LastError;
                 overviewGrid.Rows.Add(new string[] {
-                    s.Name, s.Kind, s.Endpoint, st,
+                    string.IsNullOrEmpty(s.Kind) ? s.Name : s.Name + " [" + s.Kind + "]",
+                    s.Kind, s.Endpoint, s.StateText,
                     s.Rx.ToString(), s.Tx.ToString(), s.Err.ToString(), s.Lost.ToString(),
-                    string.IsNullOrEmpty(s.LastError) ? s.Detail : s.LastError
+                    detail
                 });
+                // 失败/未开=红，模拟=橙，在线=绿
+                Color c = (s.Failed || s.Fault || !s.Opened) ? Color.FromArgb(190, 40, 40)
+                    : (s.Simulated ? Color.FromArgb(200, 130, 20) : Color.FromArgb(20, 140, 70));
+                overviewGrid.Rows[i].Cells[3].Style.ForeColor = c;
+                overviewGrid.Rows[i].Cells[3].Style.Font = overviewStateFont;
             }
+        }
+
+        private void RefreshOverviewValues()
+        {
+            int rxId = CommHub.Riu4B.RxMsgId;
+            for (int i = 0; i < productFields.Count && i < gvProduct.Rows.Count; i++)
+                gvProduct.Rows[i].Cells[1].Value = OverviewFormat(VarBus.Get("RIU" + rxId + "." + productFields[i].Name));
+
+            for (int i = 0; i < sig429.Count && i < gv429.Rows.Count; i++)
+            {
+                ArincSignal s = sig429[i];
+                gv429.Rows[i].Cells[3].Value = s.Value.ToString("0.###", CultureInfo.InvariantCulture);
+                gv429.Rows[i].Cells[5].Value = s.SsmText;
+            }
+
+            Dictionary<string, double> sample = new Dictionary<string, double>();
+            for (int i = 0; i < trend.Series.Count; i++)
+            {
+                object v = VarBus.Get("RIU" + rxId + "." + trend.Series[i]);
+                double d;
+                if (v != null && double.TryParse(Convert.ToString(v, CultureInfo.InvariantCulture),
+                        NumberStyles.Any, CultureInfo.InvariantCulture, out d))
+                    sample[trend.Series[i]] = d;
+            }
+            trend.Push(sample);
+        }
+
+        private void RefreshOverviewLog()
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(logPath) || !File.Exists(logPath))
+                {
+                    txtLog.Text = "（运行日志尚未生成：" + logPath + "）";
+                    return;
+                }
+                string[] lines = File.ReadAllLines(logPath, Encoding.Default);
+                int start = Math.Max(0, lines.Length - 200);
+                StringBuilder sb = new StringBuilder();
+                for (int i = start; i < lines.Length; i++) sb.AppendLine(lines[i]);
+                txtLog.Text = sb.ToString();
+                txtLog.SelectionStart = txtLog.Text.Length;
+                txtLog.ScrollToCaret();
+            }
+            catch (Exception ex) { txtLog.Text = "运行日志读取失败：" + ex.Message; }
+        }
+
+        private static string OverviewFormat(object v)
+        {
+            if (v == null) return "";
+            if (v is bool) return ((bool)v) ? "1" : "0";
+            double d;
+            if (double.TryParse(Convert.ToString(v, CultureInfo.InvariantCulture),
+                    NumberStyles.Any, CultureInfo.InvariantCulture, out d))
+                return d.ToString("0.###", CultureInfo.InvariantCulture);
+            return Convert.ToString(v);
         }
 
         private void RefreshPage(int pageIdx)
@@ -541,6 +966,8 @@ namespace ProductCtrl
             else if (pageIdx == P_TCP) RefreshTcp(g);
             else if (pageIdx == P_POWER) RefreshPower(g);
             else if (pageIdx == P_SHIELD) RefreshShield(g);
+            else if (pageIdx == P_MOTOR) RefreshMotor(g);
+            else if (pageIdx == P_SV) RefreshSharedVars(g);
         }
 
         private void RefreshRiu(DataGridView g, Riu422Channel ch)
@@ -645,13 +1072,57 @@ namespace ProductCtrl
             }
         }
 
+        private void RefreshMotor(DataGridView g)
+        {
+            if (g.Rows.Count == 0)
+            {
+                g.Rows.Add(new string[] { "运行频率(Hz)", "0.00", "", "" });
+                g.Rows.Add(new string[] { "设定频率(Hz)", "0.00", "", "" });
+                g.Rows.Add(new string[] { "母线电压(V)", "0.0", "", "" });
+                g.Rows.Add(new string[] { "输出电流(A)", "0.0", "", "" });
+                g.Rows.Add(new string[] { "输出电压(V)", "0.0", "", "" });
+                g.Rows.Add(new string[] { "反馈转速", "0", "", "" });
+                g.Rows.Add(new string[] { "通讯状态", "", "", "" });
+            }
+            string[] keys = new string[] {
+                "起动电机.运行频率(Hz)", "起动电机.设定频率(Hz)", "起动电机.母线电压(V)",
+                "起动电机.输出电流(A)", "起动电机.输出电压(V)", "起动电机.反馈转速" };
+            for (int r = 0; r < keys.Length; r++)
+            {
+                object v = VarBus.Get(keys[r]);
+                g.Rows[r].Cells[1].Value = v == null ? "0" : FormatVal(v);
+            }
+            g.Rows[6].Cells[1].Value = CommHub.Motor.Status.Simulated ? "模拟/未连" : "在线";
+        }
+
+        private bool svRowsBuilt = false;
+        private void RefreshSharedVars(DataGridView g)
+        {
+            if (!svRowsBuilt)
+            {
+                g.Rows.Clear();
+                List<SvDef> defs = SharedVars.Defs;
+                for (int i = 0; i < defs.Count; i++)
+                {
+                    SvDef d = defs[i];
+                    g.Rows.Add(new string[] { d.Name, "", d.Type.ToString(), SharedVars.PspUrlOf(d) });
+                }
+                svRowsBuilt = true;
+            }
+            for (int r = 0; r < g.Rows.Count && r < SharedVars.Defs.Count; r++)
+            {
+                object v = SharedVars.Read(SharedVars.Defs[r].Name);
+                g.Rows[r].Cells[1].Value = v == null ? "" : FormatVal(v);
+            }
+        }
+
         private void RefreshLogs()
         {
             string all = App.InitLog == null ? "" : App.InitLog;
             if (all.Length == lastLogLen) return;
             lastLogLen = all.Length;
             string text = Tail(all, 3000);
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < logs.Length; i++)
                 if (logs[i] != null) { logs[i].Text = text; logs[i].SelectionStart = text.Length; logs[i].ScrollToCaret(); }
             if (overviewLog != null)
             {
@@ -682,9 +1153,14 @@ namespace ProductCtrl
 
         private static bool IsHeader(string name)
         {
-            return name == "包头" || name == "包头1" || name == "包头2" || name == "包头字1" || name == "包头字2" ||
-                   name == "帧长度字" || name == "包长度字" || name == "帧计数字" || name == "包计数字" ||
-                   name == "帧计数反馈字" || name == "包计数反馈字" || name == "校验和1" || name == "校验和2";
+            if (name.StartsWith("包头", StringComparison.Ordinal)) return true;
+            if (name.IndexOf("校验和", StringComparison.Ordinal) >= 0) return true;
+            if (name.IndexOf("帧计数", StringComparison.Ordinal) >= 0) return true;
+            if (name.IndexOf("帧长度", StringComparison.Ordinal) >= 0) return true;
+            if (name.IndexOf("包计数", StringComparison.Ordinal) >= 0) return true;
+            if (name.IndexOf("包长度", StringComparison.Ordinal) >= 0) return true;
+            if (name == "保留字" || name == "备份") return true;
+            return false;
         }
     }
 }
