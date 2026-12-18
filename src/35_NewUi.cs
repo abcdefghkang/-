@@ -74,6 +74,7 @@ namespace ProductCtrl
         private List<string> rxParamSuffix = new List<string>();
         private Label[] statBoxes = new Label[6];
         private DataGridView rxGrid;
+        private Aircraft429SendPanel sendPanel;
         private DateTime sendFlash = DateTime.MinValue;
         private int lastRxGot, lastRxValid, lastRxCount;
 
@@ -235,7 +236,7 @@ namespace ProductCtrl
             tabs.Location = new Point(8, 26);
             tabs.Size = new Size(1682, 948);
             tabs.Font = Ui.FS;
-            string[] names = { "429RX_指令与模拟量", "429TX_发送字表", "429TX_状态字", "429TX_故障字", "429_信号定义", "429_位定义" };
+            string[] names = { "429RX_下发字与设定", "429TX_回传字表", "429TX_状态字", "429TX_故障字", "429_信号定义", "429_位定义" };
             int itemW = (tabs.Width - 10) / names.Length - 6;
             if (itemW < 80) itemW = 80;
             Controls.Add(tabs);
@@ -266,8 +267,8 @@ namespace ProductCtrl
             ledComm.Text = "通讯状态(429)";
             pg.Controls.Add(ledComm);
 
-            // --- 左上：429 接收信号灯列表（同老界面 APSC运行命令字 区块）---
-            Panel rxBlock = Block(12, 86, 774, 418, "429接收信号（飞机→APU）");
+            // --- 左上：429 飞机侧下发字列表（RX 类：飞机/EICU→APU ECU；同老界面 飞机发送给APU的数据）---
+            Panel rxBlock = Block(12, 86, 774, 418, "429RX 下发字（飞机→APU，本机发送）");
             pg.Controls.Add(rxBlock);
             labRxStrip = new Label();
             labRxStrip.Location = new Point(4, 24); labRxStrip.Size = new Size(rxBlock.Width - 12, 30);
@@ -328,7 +329,7 @@ namespace ProductCtrl
                     disc.Add(r);
                 }
             }
-            Panel discBlock = Block(20, 512, 372, 240, "429RX 离散量（位）");
+            Panel discBlock = Block(20, 512, 372, 240, "429RX 离散指令位（下发）");
             pg.Controls.Add(discBlock);
             int dcols = disc.Count > 8 ? 2 : 1;
             if (dcols > disc.Count) dcols = Math.Max(1, disc.Count);
@@ -360,8 +361,8 @@ namespace ProductCtrl
                 discBlock.Controls.Add(none);
             }
 
-            // --- 中间：429RX 接收状态（每个 RX 字一行：灯 + 标号名称 + 状态）---
-            Panel stateBlock = Block(426, 512, 366, 240, "429RX 接收状态");
+            // --- 中间：429RX 下发状态（每个 RX 字一行：灯 + 标号名称 + 状态）---
+            Panel stateBlock = Block(426, 512, 366, 240, "429RX 下发状态（校验/SSM）");
             pg.Controls.Add(stateBlock);
             int srh = 26;
             if (nRx > 0 && (stateBlock.Height - 30) / nRx < srh) srh = (stateBlock.Height - 30) / nRx;
@@ -395,10 +396,15 @@ namespace ProductCtrl
             sp1.BackColor = Ui.Face; sp1.Padding = new Padding(0);
             TabPage sp2 = new TabPage("接收字表");
             sp2.BackColor = Ui.Face; sp2.Padding = new Padding(0);
-            subTabs.TabPages.Add(sp1); subTabs.TabPages.Add(sp2);
-            Fp.StyleTabs(subTabs, 160, 28);
+            TabPage sp3 = new TabPage("发送参数");
+            sp3.BackColor = Ui.Face; sp3.Padding = new Padding(0);
+            subTabs.TabPages.Add(sp1); subTabs.TabPages.Add(sp2); subTabs.TabPages.Add(sp3);
+            Fp.StyleTabs(subTabs, 140, 28);
             BuildAnalogSubPage(sp1);
             BuildRxGridPage(sp2);
+            sendPanel = new Aircraft429SendPanel(proto);
+            sendPanel.Dock = DockStyle.Fill;
+            sp3.Controls.Add(sendPanel);
             if (StartSub > 0 && StartSub < subTabs.TabPages.Count) subTabs.SelectedIndex = StartSub;
 
             // --- 429接收统计（同老界面 APSC包头信息 位置）---
@@ -418,17 +424,17 @@ namespace ProductCtrl
                 statBoxes[i] = v;
             }
 
-            // --- 429发送字（同老界面 RIU4B发送报文 位置：标号表头 + 当前值一行）---
-            txStripBlock = Block(20, 770, 1330, 80, "429发送字（标号 / 当前值）");
+            // --- 429RX 下发字条（标号表头 + 当前值一行）---
+            txStripBlock = Block(20, 770, 1330, 80, "429RX 下发字条（标号 / 当前值）");
             txStripBlock.Paint += delegate(object s, PaintEventArgs e) { PaintTxStrip(e.Graphics, (Control)s); };
             pg.Controls.Add(txStripBlock);
 
             // --- 右下两个数值框（同老界面 左/右ATS引气伺服阀 位置）---
             Label v1;
-            pg.Controls.Add(NumBox("RX有效字数", 1370, 776, 140, 54, 0, out v1));
+            pg.Controls.Add(NumBox("RX已下发字数", 1370, 776, 140, 54, 0, out v1));
             labRxValid2 = v1; labRxValid2.Text = "0/0";
             Label v2;
-            pg.Controls.Add(NumBox("TX已发字数", 1520, 776, 140, 54, 0, out v2));
+            pg.Controls.Add(NumBox("TX已回传字数", 1520, 776, 140, 54, 0, out v2));
             labTxCount2 = v2; labTxCount2.Text = "0/0";
 
             // --- 底栏：年/月/日 + 时/分/秒 + 发送字数 + 发送 + 电压设置 + 供电电压/电流 + APSC电源 + 数据包确认字 ---
@@ -578,7 +584,7 @@ namespace ProductCtrl
         // ---------- 第 2 页：429TX_发送字表（全部 TX 字：模拟量 / 状态字 / 故障维护字）----------
         private void BuildTxTablePage(TabPage pg)
         {
-            Panel tb = Block(16, 40, 1640, 860, "429TX 发送字表（APU→飞机）");
+            Panel tb = Block(16, 40, 1640, 860, "429TX 回传字表（APU→飞机，ECU 回传，本机接收）");
             pg.Controls.Add(tb);
             string[] headers = { "标号", "信号名称", "类别", "当前值", "单位", "范围", "分辨率", "周期ms", "原始字(HEX)" };
             float[] wts = { 54, 214, 68, 96, 100, 140, 84, 58, 116 };
@@ -992,6 +998,7 @@ namespace ProductCtrl
             tick++;
             try
             {
+                if (sendPanel != null && !sendPanel.IsDisposed) sendPanel.RefreshLive();
                 if (tick == 1 && tabs != null && tabs.CanFocus) tabs.Select();
                 // 当前生效协议变化（协议版本真切换/界面切换）→ 清各页缓存，整页按激活状态重刷
                 bool act = (ProtocolRepo.ActiveProtocol == proto);
@@ -1086,10 +1093,10 @@ namespace ProductCtrl
                 if (s.UpdateTime > latest) latest = s.UpdateTime;
             }
             System.Text.StringBuilder sb = new System.Text.StringBuilder();
-            sb.Append("接收 ").Append(got).Append("/").Append(rx.Count).Append(" 字\r\n");
+            sb.Append("RX 下发 ").Append(got).Append("/").Append(rx.Count).Append(" 字\r\n");
             sb.Append("有效 ").Append(valid).Append(" 校验 ").Append(pErr).Append("\r\n");
             sb.Append("SSM异 ").Append(sErr).Append(" 超限 ").Append(over).Append("\r\n");
-            sb.Append("发送 ").Append(tx.Count).Append(" 字\r\n");
+            sb.Append("TX 回传 ").Append(tx.Count).Append(" 字\r\n");
             sb.Append("模拟 ").Append(txAnalog.Count).Append(" 状态 ").Append(txStatus.Count).Append("\r\n");
             sb.Append("故障 ").Append(txFault.Count).Append("\r\n");
             sb.Append("协议 ").Append(proto).Append("\r\n");
@@ -1156,8 +1163,7 @@ namespace ProductCtrl
             bool txChanged = force || tv != lastTxVer;
             lastRxVer = v; lastTxVer = tv;
 
-            int got = 0, valid = 0, pErr = 0, sErr = 0, over = 0;
-            long txNonZero = 0;
+            int got = 0, valid = 0, pErr = 0, sErr = 0, over = 0, txGot = 0;
             for (int i = 0; i < rx.Count; i++)
             {
                 ArincSignal s = rx[i];
@@ -1168,14 +1174,14 @@ namespace ProductCtrl
                 if (Valid(s)) valid++;
                 if (IsOverRange(s)) over++;
             }
-            for (int i = 0; i < tx.Count; i++) if (tx[i].RawWord != 0) txNonZero++;
+            for (int i = 0; i < tx.Count; i++) if (tx[i].RawWord != 0) txGot++;
             lastRxGot = got; lastRxValid = valid; lastRxCount = rx.Count;
 
             bool active = (ProtocolRepo.ActiveProtocol == proto);
             ChanStatus st = CommHub.Arinc429.Status;
-            SetLed(ledComm, active && st.Opened && !st.Failed && (st.Rx > 0 || got > 0));
+            SetLed(ledComm, active && st.Opened && !st.Failed && (st.Tx > 0 || got > 0) && (st.Rx > 0 || txGot > 0));
 
-            // 接收状态条（发送按钮点亮后短暂显示发送结果；本协议未生效时显示未激活提示）
+            // 下发状态条（发送按钮点亮后短暂显示发送结果；本协议未生效时显示未激活提示）
             if (!active)
             {
                 string cur = ProtocolState.IsNew ? ProtocolState.NewName
@@ -1186,13 +1192,13 @@ namespace ProductCtrl
             }
             else if (DateTime.Now < sendFlash)
             {
-                SetText(labRxStrip, "发送状态<429>：已下发 " + tx.Count + " 个发送字（" + protoShort + "）");
+                SetText(labRxStrip, "RX 下发状态<429>：已下发 " + got + " 个飞机侧字（" + protoShort + "，人工/时间/采集转发）");
                 Color bg0 = Color.FromArgb(204, 236, 204);
                 if (labRxStrip.BackColor != bg0) labRxStrip.BackColor = bg0;
             }
             else
             {
-                SetText(labRxStrip, "接收状态<RX>：已接收 " + got + "/" + rx.Count + " 字（有效 " + valid + "）");
+                SetText(labRxStrip, "RX 下发状态：已组字 " + got + "/" + rx.Count + " 字（有效 " + valid + "）");
                 Color bg = (got > 0 && valid == rx.Count) ? Color.FromArgb(204, 236, 204)
                          : (got > 0 ? Color.FromArgb(255, 245, 204) : Color.FromArgb(226, 232, 238));
                 if (labRxStrip.BackColor != bg) labRxStrip.BackColor = bg;
@@ -1227,14 +1233,15 @@ namespace ProductCtrl
                 for (int i = 0; i < rxParamVals.Count && i < rx.Count; i++)
                 {
                     ArincSignal s = rx[i];
-                    string txt = s.RawWord == 0 ? "--" : FmtValue(s);
-                    SetText(rxParamVals[i], txt + rxParamSuffix[i]);
+                    if (s.RawWord == 0) { SetText(rxParamVals[i], "--"); continue; }
+                    string sp = ArincCodec.SpecialText(s, s.RawWord, s.Value);
+                    SetText(rxParamVals[i], sp != null ? sp : FmtValue(s) + rxParamSuffix[i]);
                 }
                 for (int i = 0; i < rx.Count && i < rxGrid.Rows.Count; i++)
                 {
                     ArincSignal s = rx[i];
                     DataGridViewRow row = rxGrid.Rows[i];
-                    SetCell(row.Cells[2], s.RawWord == 0 ? "--" : FmtValue(s));
+                    SetCell(row.Cells[2], FmtRxText(s));
                     SetCell(row.Cells[4], s.RawWord == 0 ? "无数据" : s.SsmText);
                     SetCell(row.Cells[5], s.RawWord == 0 ? "" : "0x" + s.RawWord.ToString("X8"));
                     SetCell(row.Cells[6], s.RawWord == 0 ? "" : (s.ParityOk ? "正常" : "错误"));
@@ -1249,15 +1256,16 @@ namespace ProductCtrl
                 SetText(statBoxes[4], sErr.ToString());
                 SetText(statBoxes[5], (rx.Count - got).ToString());
             }
+            SetText(labRxValid2, got.ToString() + "/" + rx.Count);
+            SetText(labTxCount2, txGot.ToString() + "/" + tx.Count);
+            SetText(labSendCount, got.ToString() + "/" + rx.Count);
             if (txChanged)
             {
-                SetText(labRxValid2, valid.ToString() + "/" + rx.Count);
-                SetText(labTxCount2, txNonZero.ToString() + "/" + tx.Count);
-                SetText(labSendCount, tx.Count.ToString());
-                // 右子页「显示模拟量」：TX 模拟量数值（未激活/未收到显示 --）
+                // 右子页「显示模拟量」：TX 回传模拟量数值（未激活/未收到显示 --）
                 for (int i = 0; i < subAnalogVals.Count && i < txAnalog.Count; i++)
                     SetText(subAnalogVals[i], (txAnalog[i].RawWord == 0 ? "--" : FmtValue(txAnalog[i])) + subAnalogSuffix[i]);
             }
+            if (sendPanel != null) sendPanel.RefreshLive();
             if (txStripBlock != null) txStripBlock.Invalidate();
         }
 
@@ -1333,8 +1341,12 @@ namespace ProductCtrl
 
         private void OnSendClick()
         {
+            int n; bool sim; string msg;
+            bool ok = CommHub.Arinc429.SendNow(out n, out sim, out msg);
             sendFlash = DateTime.Now.AddSeconds(3);
-            App.Log("429发送（" + protoTitle + "）：TX 字 " + tx.Count + " 个");
+            App.Log("429下发（" + protoTitle + "）：RX 字 " + n + " 个（飞机→APU，" +
+                (sim ? "模拟/未写板卡" : "已写发送通道") + "）" + (ok ? "" : " 失败:" + msg));
+            if (sendPanel != null) sendPanel.RefreshLive();
             lastRxVer = -1;
             RefreshRxPage(true);
         }
@@ -1360,7 +1372,7 @@ namespace ProductCtrl
         // 发送字条（同老界面 RIU4B发送报文 的 40 列格）：表头=标号，数据行=当前值
         private void PaintTxStrip(Graphics g, Control c)
         {
-            int n = tx.Count;
+            int n = rx.Count;
             if (n <= 0) return;
             int x0 = 2, y0 = 24, rowH1 = 22, rowH2 = 30;
             int cw = (c.Width - 4) / n;
@@ -1385,13 +1397,14 @@ namespace ProductCtrl
                 sf.Trimming = StringTrimming.EllipsisCharacter;
                 for (int i = 0; i < n; i++)
                 {
-                    ArincSignal s = tx[i];
+                    ArincSignal s = rx[i];
                     Rectangle rh = new Rectangle(x0 + i * cw, y0, cw, rowH1);
                     Rectangle rv = new Rectangle(x0 + i * cw, y0 + rowH1, cw, rowH2);
                     g.SetClip(rh);
                     g.DrawString(s.LabelOct, fh, bh, rh, sf);
                     g.SetClip(rv);
-                    g.DrawString(s.RawWord == 0 ? "--" : FmtStrip(s), fv, bv, rv, sf);
+                    string sp = ArincCodec.SpecialText(s, s.RawWord, s.Value);
+                    g.DrawString(s.RawWord == 0 ? "--" : (sp != null ? sp : FmtStrip(s)), fv, bv, rv, sf);
                 }
                 g.ResetClip();
             }
@@ -1492,6 +1505,15 @@ namespace ProductCtrl
             if (a >= 100) return v.ToString("0.0", Inv);
             if (a >= 1) return v.ToString("0.00", Inv);
             return v.ToString("0.000", Inv);
+        }
+
+        // RX 下发字界面文本：时间/日期/离散字走专用文本（HH:mm:ss / yyyy-MM-dd / 置位 n），模拟量走数值
+        private static string FmtRxText(ArincSignal s)
+        {
+            if (s.RawWord == 0) return "--";
+            string sp = ArincCodec.SpecialText(s, s.RawWord, s.Value);
+            if (sp != null) return sp;
+            return FmtValue(s);
         }
 
         private static string FmtStrip(ArincSignal s)

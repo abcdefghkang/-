@@ -303,8 +303,8 @@ namespace ProductCtrl
 
     // ------------------------------------------------------------
     // ③ ARINC429（神州飞航 AEC429/CHR429 PCI 卡）
-    //   收：读一批 32 位字 → 奇校验/SSM 统计 → 按标号解析入库
-    //   发：把协议表里 Direction=TX 的信号按 18 位 BNR 组字发出
+    //   本软件=飞机侧/EICU：发 RX 类字（飞机→APU ECU，数据来自人工/系统时间/采集转发，
+    //   按 429 位定义组字）；收 TX 类字（APU ECU→飞机回传）按标号解码写入信号表。
     // ------------------------------------------------------------
     public sealed class Arinc429Channel : IChannel
     {
@@ -354,7 +354,7 @@ namespace ProductCtrl
             {
                 sb.Append("；无驱动/无卡，按模拟");
             }
-            st.Detail = "RX " + ProtocolRepo.ActiveCountRx + " / TX " + ProtocolRepo.ActiveCountTx + " 路信号" +
+            st.Detail = "飞机侧下发 RX " + ProtocolRepo.ActiveCountRx + " 字 / 回传接收 TX " + ProtocolRepo.ActiveCountTx + " 字" +
                 (ProtocolRepo.ActiveProtocol.Length > 0
                     ? "（当前协议 " + ProtocolRepo.ActiveProtocol + "）"
                     : "（当前老协议，429 新协议未激活）");
@@ -380,6 +380,7 @@ namespace ProductCtrl
                 // 实时模式无卡时：不收不发不填充，明确标注未连接；只有数据模拟模式才收发模拟429字
                 if (App.AllowSimData)
                 {
+                    // 回传方向（TX=APU ECU→飞机）：仿真 ECU 回传字并解析
                     ProtocolRepo.Simulate(tick);
                     st.Rx++;
                     st.LastRxTime = DateTime.Now;
@@ -389,6 +390,7 @@ namespace ProductCtrl
                 return;
             }
 
+            // 正常（软件=飞机侧/EICU）：接收通道读到的 429 字是 ECU 回传的 TX 类字，按 TX 解码
             int good = 0;
             for (byte ch = 1; ch <= RxChannelCount; ch++)
             {
@@ -406,24 +408,45 @@ namespace ProductCtrl
             if (ticks % TxPeriodTicks == 0) st.Tx += TxOnce();
         }
 
-        // 75 路 TX 信号按 8 个发送通道轮流下发（对应 429_88_Main 8 组发送参数）
-        // 只发送当前激活协议的 TX 信号（老协议下不发任何新协议 429 字）
+        // 界面「发送」按钮 / 429 下发面板「立即下发」：同步把当前飞机侧数据组字写卡。
+        public bool SendNow(out int n, out bool simulated, out string msg)
+        {
+            n = 0; simulated = true; msg = "";
+            if (card == null) { msg = "429 通道未打开"; return false; }
+            simulated = card.Simulated;
+            n = TxOnce();
+            st.Tx += n;
+            if (simulated && !App.AllowSimData) msg = "板卡/驱动为模拟，仅按协议组字未写硬件";
+            return n > 0;
+        }
+
+        // 飞机侧下发（RX=飞机/EICU→APU ECU）：按当前激活协议的 RX 类信号，
+        // 由「飞机侧数据仓」（人工填写 / 系统时间自动 / 采集转发）取值，
+        // 严格按位定义表组 32 位字（标号/SDI/位域/符号位/SSM/奇校验）后写发送通道。
+        // 方向以原工程为准：429_88_Main 的「飞机发送给APU的数据」即本软件发出；
+        // 原 Trans429_88 用选定的一个发送通道（a429.txch），这里同样按该通道写。
         private int TxOnce()
         {
             int n = 0;
             List<ArincSignal> list = ProtocolRepo.ActiveSignals;
-            int txChCount = Math.Max((int)1, (int)TxChannelCount);
+            DateTime now = DateTime.Now;
+            byte ch = (byte)((TxCh > 0 ? TxCh : 1) - 1);
             for (int i = 0; i < list.Count; i++)
             {
                 ArincSignal s = list[i];
-                if (s.Direction != "TX") continue;
-                double lsb = s.Lsb <= 0 ? 1 : s.Lsb;
-                uint raw = (uint)Math.Round(Math.Abs(s.Value) / lsb);
-                if (raw > 0x3FFFF) raw = 0x3FFFF;
-                uint w = Arinc429.BuildWord(s.Label, 1, raw, s.Value < 0 ? 1 : 0, 3);
-                byte ch = (byte)(((i % txChCount) == 0) ? (TxCh - 1) : (i % txChCount));
-                if (card.Simulated) { n++; continue; }
-                if (card.WriteWord(w, ch)) n++;
+                if (s.Direction != "RX") continue;
+                ArincEncoded e = ArincCodec.Encode(s, now);
+                if (e.Word == 0) continue;
+                s.RawWord = e.Word;
+                s.Value = e.Value;
+                s.SSM = e.Ssm;
+                s.ParityOk = Arinc429.ParityOk(e.Word);
+                s.Version++;
+                s.UpdateTime = now;
+                VarBus.Set("429_RX_" + s.LabelOct, s.Value, s.Unit, "飞机侧下发·" + e.Source);
+                if (!string.IsNullOrEmpty(s.Name)) VarBus.Set(s.Name, s.Value, s.Unit, "429:" + s.LabelOct);
+                if (card == null || card.Simulated) { n++; continue; }
+                if (card.WriteWord(e.Word, ch)) n++;
                 else st.Err++;
             }
             return n;
@@ -1535,6 +1558,17 @@ namespace ProductCtrl
             sb.AppendLine(sim > 0
                 ? "注意：以上“模拟”通道没有真实设备，计数来自本地仿真，不能当作联机通过"
                 : "全部通道为真实设备在线");
+            sb.AppendLine("");
+            sb.AppendLine("-- 429 协议编解码自检（飞机侧下发 RX / 回传 TX）--");
+            try
+            {
+                if (!ProtocolRepo.Loaded) { string pm; ProtocolRepo.Load(out pm); }
+                sb.Append(ProtocolRepo.SelfCheck());
+            }
+            catch (Exception ex429)
+            {
+                sb.AppendLine("429 自检异常: " + ex429.Message);
+            }
             return sb.ToString();
         }
 

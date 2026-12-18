@@ -59,7 +59,7 @@ namespace ProductCtrl
     public static class ProtocolRepo
     {
         public static readonly List<ArincSignal> Signals = new List<ArincSignal>();
-        private static readonly Dictionary<int, ArincSignal> ByLabelRx = new Dictionary<int, ArincSignal>();
+        private static readonly Dictionary<int, ArincSignal> ByLabelTx = new Dictionary<int, ArincSignal>();
         private static bool loaded = false;
 
         // 当前生效的 429 协议名（如 "J4900-2019-A" / "2034全电台"）。
@@ -72,7 +72,7 @@ namespace ProductCtrl
         // 分表不存在时回退合并表 429协议信号表 / 429信号位定义表，再回退 CSV。
         public static bool Load(out string msg)
         {
-            Signals.Clear(); ByLabelRx.Clear();
+            Signals.Clear(); ByLabelTx.Clear();
             string keep = ActiveProtocol;
             ActiveProtocol = "";
             string source;
@@ -143,7 +143,7 @@ namespace ProductCtrl
             catch (Exception ex)
             {
                 App.Log("429 协议库读取失败，回退 CSV: " + ex.Message);
-                Signals.Clear(); ByLabelRx.Clear();
+                Signals.Clear(); ByLabelTx.Clear();
                 return false;
             }
         }
@@ -327,7 +327,7 @@ namespace ProductCtrl
             proto = (proto ?? "").Trim();
             if (proto == ActiveProtocol) return;
             ActiveProtocol = proto;
-            ByLabelRx.Clear();
+            ByLabelTx.Clear();
             foreach (ArincSignal s in Signals)
             {
                 if (proto.Length > 0 && s.Protocol == proto) continue;
@@ -398,7 +398,8 @@ namespace ProductCtrl
             return "";
         }
 
-        // 收到一个 429 字：查标号的 RX 信号 -> 解码 -> 更新全局
+        // 收到一个 429 字（本软件=飞机侧/EICU 模拟器，收 ECU 回传的 TX 类字）：
+        // 查标号的 TX 信号 -> 按位定义解码 -> 更新全局。
         // 只解析当前激活协议（老协议下不解析新协议 429 字）
         public static ArincSignal OnWord(uint word)
         {
@@ -406,28 +407,29 @@ namespace ProductCtrl
             if (string.IsNullOrEmpty(ActiveProtocol)) return null;
             int label = Arinc429.BitsToLabel(word);
             ArincSignal s;
-            if (!ByLabelRx.TryGetValue(label, out s))
+            if (!ByLabelTx.TryGetValue(label, out s))
             {
-                // 首次构建索引（RX 优先；仅当前激活协议）
+                // 首次构建索引（TX=ECU 发送飞机 方向；仅当前激活协议）
                 foreach (ArincSignal x in Signals)
-                    if (x.Direction == "RX" && x.Protocol == ActiveProtocol && x.Label == label && !ByLabelRx.ContainsKey(label))
-                        ByLabelRx[label] = x;
-                if (!ByLabelRx.TryGetValue(label, out s)) return null;
+                    if (x.Direction == "TX" && x.Protocol == ActiveProtocol && x.Label == label && !ByLabelTx.ContainsKey(label))
+                        ByLabelTx[label] = x;
+                if (!ByLabelTx.TryGetValue(label, out s)) return null;
             }
             s.RawWord = word;
             s.SSM = Arinc429.SSM(word);
             s.ParityOk = Arinc429.ParityOk(word);
-            s.Lsb = s.Lsb == 0 ? 1 : s.Lsb;
-            s.Value = Arinc429.DecodeBNR(word, s.Lsb);
+            s.Value = ArincCodec.DecodeValue(s, word);
             s.Version++;
             s.UpdateTime = DateTime.Now;
-            // 写入 VarBus：键 = 信号标号，模块靠版本号检测
-            VarBus.Set("429_RX_" + s.LabelOct, s.Value);
+            // 写入 VarBus：TX 回传字用 429_TX_<标号>，同时维持按信号名写入（供监视/曲线）
+            VarBus.Set("429_TX_" + s.LabelOct, s.Value, s.Unit, "429:" + s.LabelOct + " 回传");
+            if (!string.IsNullOrEmpty(s.Name)) VarBus.Set(s.Name, s.Value, s.Unit, "429:" + s.LabelOct);
             return s;
         }
 
-        // 仿真：只给当前激活协议（RX/TX）写入模拟值，使信号表不出现空白/故障；
-        // 其它协议保持清空状态（未激活）
+        // 仿真（无 429 板卡时的数据模拟）：只给当前激活协议的 TX（ECU→飞机 回传）信号
+        // 造合格式的字并经 OnWord 解码填值；RX（飞机→APU 下发）方向由飞机侧数据仓
+        // （人工/系统时间/采集转发）经 ArincCodec.Encode 组字，在 Arinc429Channel.TxOnce 中发出。
         public static void Simulate(int tick)
         {
             if (!loaded) return;
@@ -435,47 +437,64 @@ namespace ProductCtrl
             foreach (ArincSignal s in Signals)
             {
                 if (s.Protocol != ActiveProtocol) continue;
-                double baseV = SampleValue(s, tick);
-                double lsb = s.Lsb <= 0 ? 1 : s.Lsb;
-                uint word = Arinc429.BuildWord(s.Label, 1,
-                    (uint)(Math.Abs(baseV) / lsb) * 100,
-                    baseV < 0 ? 1 : 0, 3);
-                s.RawWord = word;
-                s.SSM = 3;
-                s.ParityOk = Arinc429.ParityOk(word);
-                s.Value = baseV;
-                s.Version++;
-                s.UpdateTime = DateTime.Now;
-                VarBus.Set("429_" + s.Direction + "_" + s.LabelOct, s.Value, s.Unit, "429:" + s.LabelOct);
-                if (!string.IsNullOrEmpty(s.Name)) VarBus.Set(s.Name, s.Value, s.Unit, "429:" + s.LabelOct);
+                if (s.Direction != "TX") continue;
+                uint word = ArincCodec.EncodeSimulated(s, tick);
+                if (word == 0) continue;
+                OnWord(word);
             }
         }
 
-        // 按工程范围生成仿真值；离散量/状态字按 0/1 交替
-        private static double SampleValue(ArincSignal s, int tick)
+        // 协议编解码自检：对 2019 / 2034 全部 RX 字按当前数据源组字并校验
+        // （标号/SSM/奇校验/解码回环），对全部 TX 字造仿真字校验可解析。
+        // 供 --selftest 输出（离线可验证，不依赖硬件）。
+        public static string SelfCheck()
         {
-            double lo, hi;
-            if (ParseRange(s.Range, out lo, out hi))
+            StringBuilder sb = new StringBuilder();
+            DateTime fixedNow = new DateTime(2026, 12, 18, 14, 25, 36);
+            int total = 0, pass = 0;
+            foreach (string proto in ProtocolNames())
             {
-                double mid = (lo + hi) / 2;
-                double amp = (hi - lo) * 0.35;
-                return mid + amp * Math.Sin((tick + s.Label) / 30.0);
+                int nRx = 0, nOk = 0, nMan = 0, nTime = 0, nFwd = 0;
+                sb.AppendLine("429协议[" + proto + "] 下发(RX) / 回传(TX) 自检：");
+                foreach (ArincSignal s in Signals)
+                {
+                    if (s.Protocol != proto || s.Direction != "RX") continue;
+                    nRx++; total++;
+                    ArincEncoded e = ArincCodec.Encode(s, fixedNow);
+                    bool ok = e.Word != 0 && Arinc429.BitsToLabel(e.Word) == s.Label &&
+                              Arinc429.SSM(e.Word) == 3 && Arinc429.ParityOk(e.Word);
+                    if (ok && (ArincCodec.IsTimeSignal(s) || ArincCodec.IsDateSignal(s)))
+                        ok = Math.Abs(ArincCodec.DecodeValue(s, e.Word) - e.Value) < 0.001;
+                    else if (ok && ArincCodec.IsAnalogSignal(s))
+                        ok = Math.Abs(ArincCodec.DecodeValue(s, e.Word) - e.Value) <= s.Lsb * 0.5001 + 1e-9;
+                    string kind = Aircraft429.SourceKindOf(s);
+                    if (kind == Aircraft429.SrcTime) nTime++;
+                    else if (kind == Aircraft429.SrcForward) nFwd++;
+                    else nMan++;
+                    if (ok) { nOk++; pass++; }
+                    sb.AppendLine("  RX " + s.LabelOct + " " + s.Name + " => 0x" + e.Word.ToString("X8") +
+                        "  来源=" + kind + (ok ? "  OK" : "  FAIL"));
+                }
+                int nTx = 0, nTxOk = 0;
+                foreach (ArincSignal s in Signals)
+                {
+                    if (s.Protocol != proto || s.Direction != "TX") continue;
+                    nTx++; total++;
+                    uint w = ArincCodec.EncodeSimulated(s, 7);
+                    bool ok = w != 0 && Arinc429.ParityOk(w) && Arinc429.BitsToLabel(w) == s.Label;
+                    if (ok && ArincCodec.IsAnalogSignal(s))
+                    {
+                        double v = ArincCodec.DecodeValue(s, w);
+                        ok = !double.IsNaN(v) && !double.IsInfinity(v);
+                    }
+                    if (ok) { nTxOk++; pass++; }
+                }
+                sb.AppendLine("  RX 下发 " + nOk + "/" + nRx + "（人工 " + nMan + " · 系统时间 " + nTime +
+                    " · 采集转发 " + nFwd + "）；TX 回传解析 " + nTxOk + "/" + nTx);
+                sb.AppendLine("  结论：" + ((nOk == nRx && nTxOk == nTx) ? "通过" : "存在失败"));
             }
-            if (s.SigType == "模拟量" || s.Code == "BNR")
-                return 50 + 30 * Math.Sin((tick + s.Label) / 30.0);
-            return ((tick / 20 + s.Label) % 2);
-        }
-
-        private static bool ParseRange(string r, out double lo, out double hi)
-        {
-            lo = 0; hi = 0;
-            if (string.IsNullOrEmpty(r)) return false;
-            string t = r.Replace("~", "～");
-            int i = t.IndexOf('～');
-            if (i <= 0) return false;
-            if (!double.TryParse(t.Substring(0, i).Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out lo)) return false;
-            if (!double.TryParse(t.Substring(i + 1).Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out hi)) return false;
-            return hi > lo;
+            sb.AppendLine("合计 " + pass + "/" + total + " 项通过");
+            return sb.ToString();
         }
 
         private static string[] SplitCsv(string line)

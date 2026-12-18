@@ -289,6 +289,8 @@ namespace ProductCtrl
         {
             foreach (Control c in root.Controls)
             {
+                // 429 下发面板自带铺满与行式布局（不参与外层缩放/快照恢复）
+                if (c is Aircraft429SendPanel) continue;
                 FitState s = new FitState();
                 s.C = c; s.Bounds = c.Bounds; s.Font = c.Font;
                 DataGridView dg = c as DataGridView;

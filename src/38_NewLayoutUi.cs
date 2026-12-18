@@ -79,6 +79,7 @@ namespace ProductCtrl
         private RBox lblVolt, lblCurr, lblConfirm;
         private Label lblClock;
         private Label lblUnNote;
+        private Aircraft429SendPanel sendPanel;
 
         private sealed class ValRef
         {
@@ -240,13 +241,15 @@ namespace ProductCtrl
             TabPage p2 = new TabPage("故障字RX（正常包）");
             TabPage p3 = new TabPage("APS状态字RX（正常包）");
             TabPage p4 = new TabPage("通讯下发（RIU4B）");
-            p1.BackColor = cPageBg; p2.BackColor = cPageBg; p3.BackColor = cPageBg; p4.BackColor = cPageBg;
-            tabs.TabPages.Add(p1); tabs.TabPages.Add(p2); tabs.TabPages.Add(p3); tabs.TabPages.Add(p4);
+            TabPage p5 = new TabPage("429下发（飞机→APU）");
+            p1.BackColor = cPageBg; p2.BackColor = cPageBg; p3.BackColor = cPageBg; p4.BackColor = cPageBg; p5.BackColor = cPageBg;
+            tabs.TabPages.Add(p1); tabs.TabPages.Add(p2); tabs.TabPages.Add(p3); tabs.TabPages.Add(p4); tabs.TabPages.Add(p5);
 
             BuildMainPage(p1);
             BuildFaultPage(p2);
             BuildStatePage(p3);
             BuildDownlinkPage(p4);
+            BuildSend429Page(p5);
 
             if (StartTab >= 0 && StartTab < tabs.TabPages.Count) tabs.SelectedIndex = StartTab;
 
@@ -577,6 +580,17 @@ namespace ProductCtrl
 
             GrpPanel gSet = AddGroup(pg, "设置APS系统及关键LRU（1B 下发）", 956, 464, 940, 420, false, SealHdrH, FCap);
             BuildCmdGrid(gSet, LoadCommandsByDevice("设置APS系统"), 0, SealHdrH, 940, 420 - SealHdrH, 3, 5);
+        }
+
+        // ============================================================
+        // 页5 429下发（飞机→APU ECU，RX 类字：人工填写 / 系统时间自动 / 采集转发）
+        //   与原工程 429_88_Main「发送参数」页同口径：输入/切换 → 组字 → 发送通道
+        // ============================================================
+        private void BuildSend429Page(TabPage pg)
+        {
+            sendPanel = new Aircraft429SendPanel(protoName);
+            sendPanel.Dock = DockStyle.Fill;
+            pg.Controls.Add(sendPanel);
         }
 
         // 命令按钮网格（点击 → 1B 下发）
@@ -1226,11 +1240,15 @@ namespace ProductCtrl
                 string s = (VarBus.TryGet("数据包确认字", out cs) && cs.Length > 0) ? cs : "0.00";
                 if (lblConfirm.Text != s) lblConfirm.Text = s;
             }
+            if (sendPanel != null && !sendPanel.IsDisposed) sendPanel.RefreshLive();
             UpdatePowerUi();
         }
 
         private static string Fmt(ArincSignal s)
         {
+            if (s == null) return "";
+            string sp = ArincCodec.SpecialText(s, s.RawWord, s.Value);
+            if (sp != null) return sp;
             double v = s.Value;
             if (double.IsNaN(v) || double.IsInfinity(v)) return "0";
             return v.ToString("0.###");

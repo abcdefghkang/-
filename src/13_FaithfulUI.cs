@@ -565,6 +565,8 @@ namespace ProductCtrl
 
         private static void FitOne(Control c, double sx, double sy, double fs)
         {
+            // 429 下发面板自带行式布局与 AutoScroll，按父容器客户区自适应铺满（不参与整体缩放）
+            if (c is Aircraft429SendPanel) return;
             c.Location = new Point((int)(c.Left * sx), (int)(c.Top * sy));
             c.Size = new Size((int)(c.Width * sx), (int)(c.Height * sy));
             if (c.Font != null)
