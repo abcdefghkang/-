@@ -567,8 +567,10 @@ namespace ProductCtrl
             if (list == null || txList == null) return;
             int n = FillGrid(list, "RX");
             int m = FillGrid(txList, "TX");
-            status.Text = "接收 " + n + " 条 / 发送 " + m + " 条（RX " + ProtocolRepo.CountRx +
-                " / TX " + ProtocolRepo.CountTx + "）";
+            status.Text = App.NewProtoEnabled
+                ? "接收 " + n + " 条 / 发送 " + m + " 条（RX " + ProtocolRepo.CountRx +
+                  " / TX " + ProtocolRepo.CountTx + "）"
+                : "老版软件不含 2019/2034 协议信号（接收 0 条 / 发送 0 条）";
             if (list.Rows.Count > 0) list.Rows[0].Selected = true;
             if (txList.Rows.Count > 0) txList.Rows[0].Selected = true;
             ShowBits(SelectedSignal());
@@ -578,6 +580,8 @@ namespace ProductCtrl
         private static int FillGrid(DataGridView g, string dir)
         {
             g.Rows.Clear();
+            // 老版软件（不含 2019/2034）：协议信号仓库仅服务分版 exe，老版界面不再列出新协议信号
+            if (!App.NewProtoEnabled) return 0;
             List<ArincSignal> items = new List<ArincSignal>();
             // 只显示当前激活协议的标号：Signals 同时含 2019/2034 两套，
             // 不过滤会把两个协议的标号混在一起，且当前协议外的值始终为空。

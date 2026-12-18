@@ -516,8 +516,13 @@ namespace ProductCtrl
             // 故用 CenterScreen 保证每次都在屏幕中央。
             this.StartPosition = FormStartPosition.CenterScreen;
             List<VersionRule> cards = VersionRules.Cards();
-            NewProtocolVersions.Ensure();
-            List<NewProtocolVersion> news = NewProtocolVersions.Items;
+            // 老软件完整版不兼容 2019/2034：新协议已拆为独立 exe，选择框只列老工程 7 个控制器版本
+            List<NewProtocolVersion> news = new List<NewProtocolVersion>();
+            if (App.NewProtoEnabled)
+            {
+                NewProtocolVersions.Ensure();
+                news = NewProtocolVersions.Items;
+            }
             int oldCount = cards.Count;
             int newCount = news.Count;
             // 当前生效协议（高亮对应卡片；由协议库「协议版本状态」表 + 协议版本加载表决定）
@@ -545,8 +550,10 @@ namespace ProductCtrl
             body.Padding = new Padding(12, 6, 12, 12);
             root.Controls.Add(body, 0, 1);
 
-            System.Windows.Forms.Label hint = Dlg.Cap(
-                "老协议 " + oldCount + " 个 + 新协议 " + newCount + " 个，点击即真切换（当前：" + curName + "）", false);
+            string hintText = newCount > 0
+                ? "老协议 " + oldCount + " 个 + 新协议 " + newCount + " 个，点击即真切换（当前：" + curName + "）"
+                : "共 " + oldCount + " 个协议版本，点击即切换（当前：" + curName + "）";
+            System.Windows.Forms.Label hint = Dlg.Cap(hintText, false);
             hint.TextAlign = ContentAlignment.MiddleCenter;
             hint.ForeColor = Ui.Sub;
             hint.Dock = DockStyle.Top;

@@ -19,8 +19,9 @@ namespace ProductCtrl
     {
         private readonly RiuMainPanel riu = new RiuMainPanel();
         // 两个新界面：2019（J4900-2019-A）与 2034（2034全电台）各一个（新版布局，按三张新版主界面截图整理）
-        private readonly NewLayoutPanel newUi2019 = new NewLayoutPanel("2019");
-        private readonly NewLayoutPanel newUi2034 = new NewLayoutPanel("2034");
+        // 2019/2034 已拆为独立 exe：仅分版 exe 创建新界面，老版软件不构造、不显示新协议界面
+        private readonly NewLayoutPanel newUi2019;
+        private readonly NewLayoutPanel newUi2034;
         // --proto= 启动参数预选新协议（版本键如 2034 或协议名 2034全电台）
         public static string NewUiStartProto = "";
         // 截图/自检模式关闭窗口时不弹“退出确认”（避免无人值守进程卡在隐藏对话框）
@@ -57,11 +58,16 @@ namespace ProductCtrl
             menu.RenderMode = ToolStripRenderMode.System;
             ToolStripMenuItem mView = new ToolStripMenuItem("界面");
             // 分版 exe（PROTO_2019 / PROTO_2034）：界面与协议固定为本版本，不提供其它版本入口；
-            // 普通版（老软件完整复制，locked 为空）保留三套界面切换与独立窗口，行为不变。
+            // 普通版（老软件完整复制，locked 为空）只有老界面：不再兼容 2019/2034 新协议与新界面。
             string locked = App.LockedProto;
+            if (App.NewProtoEnabled)
+            {
+                newUi2019 = new NewLayoutPanel("2019");
+                newUi2034 = new NewLayoutPanel("2034");
+            }
             // 三套界面（老界面 / 2019界面 / 2034界面）收在「界面」下拉里，不单独占菜单栏；
             // 原地切换，通讯不重启、状态保持；互斥打勾标出当前界面
-            miLegacy = new ToolStripMenuItem("老界面（原工程 · 当前协议）");
+            miLegacy = new ToolStripMenuItem(App.NewProtoEnabled ? "老界面（原工程 · 当前协议）" : "RIU总线（主界面）");
             miLegacy.ShortcutKeys = Keys.Control | Keys.D1;
             miLegacy.Click += delegate { SwitchUi(0, true); };
             miNew2019 = new ToolStripMenuItem("2019界面（J4900-2019-A）");
@@ -70,23 +76,20 @@ namespace ProductCtrl
             miNew2034 = new ToolStripMenuItem("2034界面（2034全电台）");
             miNew2034.ShortcutKeys = Keys.Control | Keys.D3;
             miNew2034.Click += delegate { SwitchUi(2, true); };
-            if (locked.Length > 0)
+            if (App.NewProtoEnabled)
             {
                 if (locked.IndexOf("2034") >= 0) mView.DropDownItems.Add(miNew2034);
                 else mView.DropDownItems.Add(miNew2019);
             }
             else
             {
+                // 老版软件只有 RIU 总线老界面（2019/2034 新界面已拆到独立 exe）
                 mView.DropDownItems.Add(miLegacy);
-                mView.DropDownItems.Add(miNew2019);
-                mView.DropDownItems.Add(miNew2034);
             }
             mView.DropDownItems.Add(new ToolStripSeparator());
             mView.DropDownItems.Add("产品电接口参数监控", null, delegate { OpenPanel("产品电接口参数监控", new MonitorPanel()); });
             mView.DropDownItems.Add("产品参数曲线", null, delegate { OpenPanel("产品参数曲线", new CurveFaithfulPanel()); });
             mView.DropDownItems.Add("系统校准", null, delegate { OpenPanel("系统校准", new CalibFaithfulPanel()); });
-            if (locked.Length == 0)
-                mView.DropDownItems.Add("新版主界面（独立窗口）…", null, delegate { new NewLayoutForm().Show(this); });
             // 菜单栏顺序：界面（三套界面 + 其它窗口）→ 通讯 → 数据 → 系统 → 关于
             menu.Items.Add(mView);
 
@@ -156,8 +159,8 @@ namespace ProductCtrl
             host.BackColor = Ui.Face;
             host.AutoScroll = true;
             riu.Location = new Point(0, 0);
-            newUi2019.Location = new Point(0, 0);
-            newUi2034.Location = new Point(0, 0);
+            if (newUi2019 != null) newUi2019.Location = new Point(0, 0);
+            if (newUi2034 != null) newUi2034.Location = new Point(0, 0);
             host.Controls.Add(riu);
             host.ClientSizeChanged += delegate { FitPanel(); };
             Controls.Add(host);
@@ -165,7 +168,7 @@ namespace ProductCtrl
             Controls.Add(menu);
             // 协议库记录的当前协议是新协议（2019/2034）时，直接进入对应新界面；
             // 激活协议本身已在 ProtocolState.Load() 中完成，这里只切显示面板
-            if (ProtocolState.IsNew)
+            if (App.NewProtoEnabled && ProtocolState.IsNew)
                 SwitchUi(ProtocolState.NewKey.IndexOf("2034") >= 0 ? 2 : 1, false);
         }
 
@@ -190,8 +193,8 @@ namespace ProductCtrl
         {
             get
             {
-                if (uiMode == 1) return newUi2019;
-                if (uiMode == 2) return newUi2034;
+                if (uiMode == 1 && newUi2019 != null) return newUi2019;
+                if (uiMode == 2 && newUi2034 != null) return newUi2034;
                 return riu;
             }
         }
@@ -209,6 +212,7 @@ namespace ProductCtrl
         // 命令行/验证场景不写库（persist=false），避免测试改掉协议库里保存的当前协议。
         public void ActivateNewUi()
         {
+            if (!App.NewProtoEnabled) return;   // 老版软件不进入 2019/2034 新界面
             string k = (NewUiStartProto ?? "").Trim();
             if (k.Length == 0) k = (ProtocolState.IsNew && ProtocolState.NewKey.Length > 0) ? ProtocolState.NewKey : "2019";
             SwitchUi(k.IndexOf("2034") >= 0 ? 2 : 1, false);
@@ -223,7 +227,12 @@ namespace ProductCtrl
         private void SwitchUi(int mode, bool persist)
         {
             string lockedProto = App.LockedProto;
-            if (lockedProto.Length > 0)
+            if (!App.NewProtoEnabled)
+            {
+                // 老版软件只有老界面：2019/2034 已拆为独立 exe，任何切新界面请求都落回老界面
+                mode = 0;
+            }
+            else if (lockedProto.Length > 0)
             {
                 // 分版 exe：界面与协议固定为本版本，忽略其它界面/协议切换请求
                 mode = lockedProto.IndexOf("2034") >= 0 ? 2 : 1;
@@ -259,8 +268,8 @@ namespace ProductCtrl
                 {
                     UpdateUiTabs();
                     RefreshStatus();
-                    if (mode == 1) newUi2019.RefreshValues();
-                    else if (mode == 2) newUi2034.RefreshValues();
+                    if (mode == 1 && newUi2019 != null) newUi2019.RefreshValues();
+                    else if (mode == 2 && newUi2034 != null) newUi2034.RefreshValues();
                     else riu.RefreshValues();
                     return;
                 }
@@ -278,8 +287,8 @@ namespace ProductCtrl
                           : (mode == 1 ? "2019界面（J4900-2019-A）" : "2034界面（2034全电台）");
                 App.Log("界面版本切换 → " + nm + "（当前协议 " + ProtocolState.CurrentDisplayName() + "，通讯未重启）");
                 RefreshStatus();
-                if (mode == 1) newUi2019.RefreshValues();
-                else if (mode == 2) newUi2034.RefreshValues();
+                if (mode == 1 && newUi2019 != null) newUi2019.RefreshValues();
+                else if (mode == 2 && newUi2034 != null) newUi2034.RefreshValues();
             }
             catch (Exception ex) { App.CrashLog("界面版本切换异常", ex); }
         }
@@ -435,8 +444,8 @@ namespace ProductCtrl
             tick++;
             try
             {
-                if (uiMode == 1) newUi2019.RefreshValues();
-                else if (uiMode == 2) newUi2034.RefreshValues();
+                if (uiMode == 1 && newUi2019 != null) newUi2019.RefreshValues();
+                else if (uiMode == 2 && newUi2034 != null) newUi2034.RefreshValues();
                 else riu.RefreshValues();
                 // 周期落盘：按 200ms 节流写一行（对应原工程 02_SaveData.vi）
                 DataRecorder.SampleTick();

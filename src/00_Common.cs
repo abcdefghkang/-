@@ -292,6 +292,9 @@ namespace ProductCtrl
 #endif
             }
         }
+        // 2019 / 2034 新协议已拆成两个独立 exe；普通版（老软件完整复制）不再兼容新协议与新界面：
+        // 只保留老工程 7 个控制器协议版本，协议版本选择里不再出现新协议卡片，界面也不提供 2019/2034。
+        public static bool NewProtoEnabled { get { return LockedProto.Length > 0; } }
         // 是否允许产生模拟数据：仅数据模拟模式允许。实时模式下链路连不上时值保持 0，不用假数据冒充实时采集。
         public static bool AllowSimData { get { return SimulateMode; } }
         public static string UserTableSource = "";

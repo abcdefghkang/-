@@ -364,8 +364,8 @@ namespace ProductCtrl
             string msg; bool ok = InitModule.Run(out msg);
             string pmsg; ProtocolRepo.Load(out pmsg);
             VersionRules.Load();   // 协议版本规则表（名称/版本键/收发报文号/帧长）
-            NewProtocolVersions.Ensure();   // 新协议版本表（2019 / 2034，及各自分表约定）
-            ProtocolState.Load();           // 当前生效协议（协议库「协议版本状态」表）：新协议激活对应 429，老协议停用
+            if (App.NewProtoEnabled) NewProtocolVersions.Ensure();   // 新协议版本表（仅分版 exe 使用）
+            ProtocolState.Load();           // 当前生效协议：老版只认老协议，分版 exe 才识别新协议状态
 
             // 分版 exe：协议版本在编译期锁定（条件编译符号 PROTO_2019 / PROTO_2034），
             // 不依赖 exe 文件名——用户可随意改名，锁定依然有效。persist=false 不写库，
@@ -405,6 +405,11 @@ namespace ProductCtrl
                 bool sok;
                 if (sv == "old" || sv == "老协议")
                     sok = ProtocolState.SwitchToOld("", true, out sm2);
+                else if (!App.NewProtoEnabled)
+                {
+                    sm2 = "老版软件不兼容 2019/2034 新协议，--setproto 仅支持 old";
+                    sok = false;
+                }
                 else
                     sok = ProtocolState.SwitchToNew(sv, true, out sm2);
                 Console.WriteLine(sm2);
@@ -448,8 +453,9 @@ namespace ProductCtrl
                 if (args[i].StartsWith("--dialog=")) dlg = args[i].Substring(9);
             if (dlg.Length > 0)
             {
-                // 新版布局（试作）：--proto=2019/2034 临时切到对应协议（不写库）、--tab=N 指定页
-                if (dlg == "newlayout" || dlg == "unshown")
+                // 新版布局（试作）：仅分版 exe 可用（老版软件不兼容 2019/2034）
+                // --proto=2019/2034 临时切到对应协议（不写库）、--tab=N 指定页
+                if (App.NewProtoEnabled && (dlg == "newlayout" || dlg == "unshown"))
                 {
                     for (int i = 0; i < args.Length; i++)
                     {
@@ -525,8 +531,8 @@ namespace ProductCtrl
                     "设置 APSC 供电电压（V），当前设定 " + Devices.Power.SetVoltage.ToString("0.0") + " V",
                     Devices.Power.SetVoltage.ToString("0.0"));
                 else if (dlg == "splash") f = new SplashForm();
-                else if (dlg == "newlayout") f = new NewLayoutForm();
-                else if (dlg == "unshown") { NewLayoutForm nlf = new NewLayoutForm(); f = nlf.CreateUnshownForm(); }
+                else if (dlg == "newlayout" && App.NewProtoEnabled) f = new NewLayoutForm();
+                else if (dlg == "unshown" && App.NewProtoEnabled) { NewLayoutForm nlf = new NewLayoutForm(); f = nlf.CreateUnshownForm(); }
                 if (f != null)
                 {
                     string shot = "";
@@ -844,8 +850,7 @@ namespace ProductCtrl
                 {
                     if (args[i].StartsWith("--proto="))
                     {
-                        // 分版 exe（2019/2034）协议编译期锁定，忽略 --proto 覆盖
-                        if (App.LockedProto.Length == 0) RiuMainWindow.NewUiStartProto = args[i].Substring(8);
+                        // 分版 exe 协议编译期锁定；老版软件不含 2019/2034 —— --proto 一律忽略
                     }
                     else if (args[i] == "--sim")
                         App.SimulateMode = true;   // 验证/截图用：强制数据模拟模式（有模拟数据）
@@ -861,7 +866,8 @@ namespace ProductCtrl
                     }
                 }
                 RiuMainWindow m = new RiuMainWindow();
-                if (uiNew || App.LockedProto.Length > 0) m.ActivateNewUi();
+                // 只有 2019/2034 分版 exe 进入新界面；老版软件 --ui=new 也留在老界面
+                if (App.LockedProto.Length > 0) m.ActivateNewUi();
                 string sm = "";
                 for (int i = 0; i < args.Length; i++)
                     if (args[i].StartsWith("--shot=")) sm = args[i].Substring(7);

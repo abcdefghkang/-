@@ -753,6 +753,12 @@ namespace ProductCtrl
             IsNew = false; NewKey = ""; NewName = ""; Proto429 = ""; OldKey = ""; OldName = ""; UpdateTime = "";
             string cat, key, name, proto;
             bool ok = ReadState(out cat, out key, out name, out proto);
+            if (ok && cat == "新协议" && !App.NewProtoEnabled)
+            {
+                // 普通版（老软件完整复制）不兼容 2019/2034：库里状态即使为新协议，也按老协议运行
+                App.Log("协议版本状态表为「新协议 " + key + "」，老版软件不启用 2019/2034，按老协议处理");
+                cat = "";
+            }
             if (ok && cat == "新协议")
             {
                 NewProtocolVersions.Ensure();
@@ -796,6 +802,11 @@ namespace ProductCtrl
         public static bool SwitchToNew(string keyOrName, bool persist, out string msg)
         {
             msg = "";
+            if (!App.NewProtoEnabled)
+            {
+                msg = "当前为老版软件（不含 2019/2034 新协议），请使用对应分版 exe";
+                return false;
+            }
             NewProtocolVersions.Ensure();
             NewProtocolVersion nv = FindNew(keyOrName);
             if (nv == null) { msg = "未找到新协议版本：" + (keyOrName ?? ""); return false; }

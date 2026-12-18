@@ -153,7 +153,7 @@ namespace ProductCtrl
             return "[" + DateTime.Now.ToString("HH:mm:ss") + "] 系统运行正常\r\n" +
                    "试验阶段: APU 起动过程\r\n" +
                    "循环计数: " + (k % 100000) + "\r\n" +
-                   "总线状态: 2019/4C 通讯正常\r\n" +
+                   "总线状态: 4B/4C 通讯正常\r\n" +
                    "最近事件: 参数刷新 " + k % 1000;
         }
 

@@ -908,13 +908,36 @@ namespace ProductCtrl
             HookPower();
         }
 
-        // 发送<RIU4B/4C>：按当前全局量组帧 -> 填报文表 -> 实时模式走串口
+        // 发送<RIU4B/4C>：按当前协议发送帧（发报文号来自协议版本规则表）组帧 ->
+        //   自动填包头/帧计数/帧长度/时/分/秒/年/月/日/校验和（与原 LabVIEW 下发链一致），
+        //   其余字段取 VarBus 当前值（命令按钮/人工设定写入的全局量）-> 填报文表 -> 实时模式走串口
         private void SendFrame(string channel, string gridName)
         {
-            int msgId = (channel == "4C") ? 1 : 0;
-            byte[] frame = RiuProtocol.Build(msgId, null);
+            Dictionary<string, double> vals = new Dictionary<string, double>();
+            int txId = RiuProtocol.TxMsgId();
+            if (txId > 0)
+            {
+                List<RiuField> fl = RiuProtocol.FieldsOf(txId);
+                for (int i = 0; i < fl.Count; i++)
+                {
+                    string n = fl[i].Name;
+                    // 自动字段与保留字段不取值（BuildTx 内部自动填）
+                    if (n == "校验和1" || n == "校验和2" || n == "保留字") continue;
+                    if (n.StartsWith("包头", StringComparison.Ordinal)) continue;
+                    if (n.IndexOf("帧计数", StringComparison.Ordinal) >= 0) continue;
+                    if (n.IndexOf("帧长度", StringComparison.Ordinal) >= 0) continue;
+                    if (n == "日" || n == "日-1" || n == "月" || n == "月-1" || n == "年" || n == "年-1" ||
+                        n.StartsWith("年（", StringComparison.Ordinal) || n.StartsWith("年(", StringComparison.Ordinal) ||
+                        n == "时/分/秒" || n == "时分秒" || n == "时分秒-1") continue;
+                    double v;
+                    if ((n == "APSC运行命令1" || n == "APSC运行命令字1") &&
+                        VarBus.TryGetDouble("系统运行命令", out v)) { vals[n] = v; continue; }
+                    if (VarBus.TryGetDouble(n, out v)) vals[n] = v;
+                }
+            }
+            byte[] frame = RiuProtocol.BuildTx(vals);
             CmdInvoke.ShowFrame(gridName, frame);
-            if (frame != null) RiuProtocol.Decode(msgId, frame);
+            if (frame != null && frame.Length > 0 && txId > 0) RiuProtocol.Decode(txId, frame);
             if (!App.SimulateMode)
             {
                 SerialLink link = (channel == "4C") ? Devices.Riu4C : Devices.Riu4B;
@@ -926,6 +949,7 @@ namespace ProductCtrl
                 st.Text = "调用状态<" + channel + ">：发送报文 " + (frame == null ? 0 : frame.Length) + " 字节";
                 st.BackColor = CmdInvoke.OkGreen;
             }
+            App.Log("发送<RIU4B/4C>（" + channel + "）：" + (frame == null ? 0 : frame.Length) + " 字节（发报文号 " + txId + "）");
         }
 
         private Label FindStatusLabel(string channel)
