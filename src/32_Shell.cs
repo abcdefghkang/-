@@ -56,6 +56,9 @@ namespace ProductCtrl
             menu.BackColor = Ui.Face;
             menu.RenderMode = ToolStripRenderMode.System;
             ToolStripMenuItem mView = new ToolStripMenuItem("界面");
+            // 分版 exe（PROTO_2019 / PROTO_2034）：界面与协议固定为本版本，不提供其它版本入口；
+            // 普通版（老软件完整复制，locked 为空）保留三套界面切换与独立窗口，行为不变。
+            string locked = App.LockedProto;
             // 三套界面（老界面 / 2019界面 / 2034界面）收在「界面」下拉里，不单独占菜单栏；
             // 原地切换，通讯不重启、状态保持；互斥打勾标出当前界面
             miLegacy = new ToolStripMenuItem("老界面（原工程 · 当前协议）");
@@ -67,14 +70,23 @@ namespace ProductCtrl
             miNew2034 = new ToolStripMenuItem("2034界面（2034全电台）");
             miNew2034.ShortcutKeys = Keys.Control | Keys.D3;
             miNew2034.Click += delegate { SwitchUi(2, true); };
-            mView.DropDownItems.Add(miLegacy);
-            mView.DropDownItems.Add(miNew2019);
-            mView.DropDownItems.Add(miNew2034);
+            if (locked.Length > 0)
+            {
+                if (locked.IndexOf("2034") >= 0) mView.DropDownItems.Add(miNew2034);
+                else mView.DropDownItems.Add(miNew2019);
+            }
+            else
+            {
+                mView.DropDownItems.Add(miLegacy);
+                mView.DropDownItems.Add(miNew2019);
+                mView.DropDownItems.Add(miNew2034);
+            }
             mView.DropDownItems.Add(new ToolStripSeparator());
             mView.DropDownItems.Add("产品电接口参数监控", null, delegate { OpenPanel("产品电接口参数监控", new MonitorPanel()); });
             mView.DropDownItems.Add("产品参数曲线", null, delegate { OpenPanel("产品参数曲线", new CurveFaithfulPanel()); });
             mView.DropDownItems.Add("系统校准", null, delegate { OpenPanel("系统校准", new CalibFaithfulPanel()); });
-            mView.DropDownItems.Add("新版主界面（独立窗口）…", null, delegate { new NewLayoutForm().Show(this); });
+            if (locked.Length == 0)
+                mView.DropDownItems.Add("新版主界面（独立窗口）…", null, delegate { new NewLayoutForm().Show(this); });
             // 菜单栏顺序：界面（三套界面 + 其它窗口）→ 通讯 → 数据 → 系统 → 关于
             menu.Items.Add(mView);
 
@@ -98,7 +110,8 @@ namespace ProductCtrl
             ToolStripMenuItem mSys = new ToolStripMenuItem("系统");
             mSys.DropDownItems.Add("切换用户（重新登录）", null, delegate { M_Relogin(); });
             mSys.DropDownItems.Add(new ToolStripSeparator());
-            mSys.DropDownItems.Add("协议版本选择", null, delegate { M_Version(); });
+            if (locked.Length == 0)   // 分版 exe 无协议选择入口
+                mSys.DropDownItems.Add("协议版本选择", null, delegate { M_Version(); });
             mSys.DropDownItems.Add("用户管理", null, delegate { UserAdminForm f = new UserAdminForm(); f.ShowDialog(this); });
             mSys.DropDownItems.Add("用户管理设置", null, delegate { UserSettingForm f = new UserSettingForm(); f.ShowDialog(this); });
             mSys.DropDownItems.Add("板卡自检", null, delegate { BoardSelfTestForm f = new BoardSelfTestForm(); f.ShowDialog(this); });
@@ -209,6 +222,13 @@ namespace ProductCtrl
         // 不重启后台通讯/采集线程，状态保持。
         private void SwitchUi(int mode, bool persist)
         {
+            string lockedProto = App.LockedProto;
+            if (lockedProto.Length > 0)
+            {
+                // 分版 exe：界面与协议固定为本版本，忽略其它界面/协议切换请求
+                mode = lockedProto.IndexOf("2034") >= 0 ? 2 : 1;
+                persist = false;
+            }
             string pmsg = "";
             if (mode == 0)
             {
@@ -605,6 +625,8 @@ namespace ProductCtrl
 
         private void M_Version()
         {
+            // 分版 exe 协议在编译期锁定，不弹出协议版本选择
+            if (App.LockedProto.Length > 0) return;
             VersionSelectForm f = new VersionSelectForm();
             if (f.ShowDialog(this) != DialogResult.OK) return;
             string msg;

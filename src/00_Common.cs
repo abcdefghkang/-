@@ -276,6 +276,20 @@ namespace ProductCtrl
         // 默认实时采集：登录时可选「数据模拟」覆盖；无硬件时各通道会明确降级并在通讯界面报错
         public static bool SimulateMode = false;
         public static string RunModeText { get { return SimulateMode ? "数据模拟" : "实时采集"; } }
+        // 分版 exe：协议在编译期锁定（PROTO_2019 / PROTO_2034）；空 = 普通版（老软件完整复制，保留协议选择）
+        public static string LockedProto
+        {
+            get
+            {
+#if PROTO_2019
+                return "2019";
+#elif PROTO_2034
+                return "2034";
+#else
+                return "";
+#endif
+            }
+        }
         // 是否允许产生模拟数据：仅数据模拟模式允许。实时模式下链路连不上时值保持 0，不用假数据冒充实时采集。
         public static bool AllowSimData { get { return SimulateMode; } }
         public static string UserTableSource = "";
@@ -366,6 +380,7 @@ namespace ProductCtrl
             string env = Environment.GetEnvironmentVariable("APSC_CFG_ROOT");
             if (!string.IsNullOrEmpty(env)) candidates.Add(env);
             candidates.Add(exeDir);
+            candidates.Add(Path.Combine(exeDir, "协议库"));     // 发布版/共享布局：唯一 Access 库在 协议库\TestData.mdb
             candidates.Add(Path.Combine(exeDir, "资源配置"));
             // 2026-12-18 路径迁移：原工程在 <项目总根>\原有工程\临时台产品侧\新建文件夹\产品测控软件 - 副本
             candidates.Add(Path.Combine(exeDir, "..", "..", "..", "原有工程", "临时台产品侧", "新建文件夹", "产品测控软件 - 副本", "上位机程序", "协议控制", "资源配置"));

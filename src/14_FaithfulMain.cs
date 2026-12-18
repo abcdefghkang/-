@@ -384,6 +384,7 @@ namespace ProductCtrl
                 {
                     string lockMsg;
                     bool lok = ProtocolState.SwitchToNew(lockKey, false, out lockMsg); // persist=false：不改库
+                    if (lok) RiuMainWindow.NewUiStartProto = lockKey;   // 启动直接进入该版本新界面
                     App.Log("分版 exe 编译期锁定协议 " + lockKey + "：" + lockMsg + "（成功=" + lok + "）");
                 }
                 catch { } // 锁定失败时退回库状态，不影响主流程
@@ -842,7 +843,10 @@ namespace ProductCtrl
                 for (int i = 0; i < args.Length; i++)
                 {
                     if (args[i].StartsWith("--proto="))
-                        RiuMainWindow.NewUiStartProto = args[i].Substring(8);
+                    {
+                        // 分版 exe（2019/2034）协议编译期锁定，忽略 --proto 覆盖
+                        if (App.LockedProto.Length == 0) RiuMainWindow.NewUiStartProto = args[i].Substring(8);
+                    }
                     else if (args[i] == "--sim")
                         App.SimulateMode = true;   // 验证/截图用：强制数据模拟模式（有模拟数据）
                     else if (args[i].StartsWith("--ntab="))
@@ -857,7 +861,7 @@ namespace ProductCtrl
                     }
                 }
                 RiuMainWindow m = new RiuMainWindow();
-                if (uiNew) m.ActivateNewUi();
+                if (uiNew || App.LockedProto.Length > 0) m.ActivateNewUi();
                 string sm = "";
                 for (int i = 0; i < args.Length; i++)
                     if (args[i].StartsWith("--shot=")) sm = args[i].Substring(7);
@@ -871,33 +875,42 @@ namespace ProductCtrl
             LoginForm login = new LoginForm();
             if (login.ShowDialog() != DialogResult.OK) return;
 
-            // 1) 协议版本选择：选中的版本真切换（新协议激活 429 + 写状态表；老协议写「协议版本加载」表），
-            //    主界面构造时会按当前协议进入对应界面并取报文号/帧长
-            try
+            // 1) 协议版本选择：普通版（老软件完整复制）走原流程「登录 → 协议版本选择 → 板卡自检 → 主界面」；
+            //    2019 / 2034 分版 exe 协议在编译期锁定，不出现协议选择，登录后直接进入对应新界面。
+            string lockedProto = App.LockedProto;
+            if (lockedProto.Length > 0)
             {
-                VersionSelectForm vf = new VersionSelectForm();
-                if (vf.ShowDialog() == DialogResult.OK && !string.IsNullOrEmpty(vf.SelectedVersion))
+                RiuMainWindow.NewUiStartProto = lockedProto;
+                App.Log("启动-分版 exe 固定协议 " + lockedProto + "：跳过协议版本选择，直接进入对应新界面");
+            }
+            else
+            {
+                try
                 {
-                    string vm;
-                    if (vf.SelectedNew)
+                    VersionSelectForm vf = new VersionSelectForm();
+                    if (vf.ShowDialog() == DialogResult.OK && !string.IsNullOrEmpty(vf.SelectedVersion))
                     {
-                        // 新协议版本（2019 / 2034）：真切换后进主界面直接切到对应新界面
-                        if (ProtocolState.SwitchToNew(vf.SelectedVersion, true, out vm))
+                        string vm;
+                        if (vf.SelectedNew)
                         {
-                            RiuMainWindow.NewUiStartProto = ProtocolState.NewKey;
-                            App.Log("启动-协议版本选择：" + vm);
+                            // 新协议版本（2019 / 2034）：真切换后进主界面直接切到对应新界面
+                            if (ProtocolState.SwitchToNew(vf.SelectedVersion, true, out vm))
+                            {
+                                RiuMainWindow.NewUiStartProto = ProtocolState.NewKey;
+                                App.Log("启动-协议版本选择：" + vm);
+                            }
+                            else App.Log("启动-协议版本切换失败：" + vm);
                         }
-                        else App.Log("启动-协议版本切换失败：" + vm);
-                    }
-                    else
-                    {
-                        if (ProtocolState.SwitchToOld(vf.SelectedVersion, true, out vm))
-                            App.Log("启动-协议版本选择：" + vm);
-                        else App.Log("启动-协议版本切换失败：" + vm + "（沿用当前版本）");
+                        else
+                        {
+                            if (ProtocolState.SwitchToOld(vf.SelectedVersion, true, out vm))
+                                App.Log("启动-协议版本选择：" + vm);
+                            else App.Log("启动-协议版本切换失败：" + vm + "（沿用当前版本）");
+                        }
                     }
                 }
+                catch (Exception ex) { App.CrashLog("启动-协议版本选择异常", ex); }
             }
-            catch (Exception ex) { App.CrashLog("启动-协议版本选择异常", ex); }
 
             // 2) 板卡自检：登录后、进主界面前执行（原工程顺序）
             try

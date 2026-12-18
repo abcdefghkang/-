@@ -42,8 +42,8 @@ namespace ProductCtrl
             // 顺序：工程根\协议库 → exe旁\协议库（发布版）→ exe目录\TestData.mdb → 配置根主库 → CSV 兜底。
             string protoDb = "";
             string[] protoCand = new string[] {
-                Path.Combine(App.ExeDir, "..", "协议库", "TestData.mdb"),  // 工程根（bin/dist 的上一级都是工程根）
-                Path.Combine(App.ExeDir, "协议库", "TestData.mdb"),          // 发布版：exe 旁
+                Path.Combine(App.ExeDir, "协议库", "TestData.mdb"),          // 发布版：exe 旁（三版共用唯一库）
+                Path.Combine(App.ExeDir, "..", "协议库", "TestData.mdb"),     // 工程根（bin 的上一级）
                 Path.Combine(App.ExeDir, "TestData.mdb"),
                 App.MdbPath
             };
@@ -201,6 +201,7 @@ namespace ProductCtrl
             string env = Environment.GetEnvironmentVariable("APSC_ACCDB");
             string[] cand = new string[] {
                 string.IsNullOrEmpty(env) ? "" : env,
+                Path.Combine(App.ExeDir, "原有配置", "产品测控数据库.accdb"),      // 发布版：exe 旁共享配置
                 Path.Combine(App.ExeDir, "..", "原有配置", "产品测控数据库.accdb"),
                 Path.Combine(root, "产品测控数据库.accdb"),
                 Path.Combine(root, "..", "..", "硬件驱动和协议", "产品测控数据库.accdb"),
@@ -232,6 +233,8 @@ namespace ProductCtrl
         private static string FindIni(string root)
         {
             string[] cand = new string[] {
+                Path.Combine(App.ExeDir, "原有配置", "System Config.ini"),        // 发布版：exe 旁共享 ini
+                Path.Combine(App.ExeDir, "System Config.ini"),
                 Path.Combine(App.ExeDir, "..", "原有配置", "System Config.ini"),
                 Path.Combine(root, "System Config.ini"),
                 Path.Combine(root, "..", "..", "..", "下位机程序", "资源配置", "System Config.ini"),
