@@ -298,11 +298,20 @@ namespace ProductCtrl
     }
 
     // 光盾设备：Modbus RTU（03 读 / 10 写）
+    // 原工程依据：光盾控制组包.vi = 仪表地址 \01 + 功能码 \10 + 首寄存器 \00\01 +
+    //   连续写入寄存器数 \00\01 + 数据字节数 \02 + 数值×100 拆高/低字节 + CRC(16).vi；
+    //   产品参数监控.vi 的「左/右 ATS 力矩马达控制电流（mA）」Value Change 事件调用它后 VISA Write。
     public sealed class LightShield
     {
+        public const ushort WriteReg = 0x0001;   // 光盾控制组包 首寄存器地址 \00\01
+        public const int CurrentScale = 100;     // 光盾控制组包 常量 y=100（数值×100）
         public readonly SerialLink Link = new SerialLink();
         public byte Slave = 1;
         public ushort[] Registers = new ushort[16];
+        public string LastWriteFrame = "";       // 最近一次 0x10 写帧（十六进制，含 CRC）
+        public int WriteCount;                   // 组帧/发送次数
+        public DateTime LastWriteTime;
+        public string LastWriteStatus = "未写入";
 
         public bool Open(string com, byte slave, out string msg)
         {
@@ -368,6 +377,91 @@ namespace ProductCtrl
             // 0x10 正常响应 8 字节：从站 10 寄存器 寄存器数 CRC16
             byte[] resp = Link.Read(8, 500);
             return resp.Length >= 8 && resp[0] == Slave && resp[1] == 0x10 && Modbus.Check(resp);
+        }
+
+        // 原 光盾控制组包.vi 的 ATS 力矩马达电流写入：数值 U16 = mA×100，写寄存器 1
+        // 左/右力矩马达电流共用该寄存器（原工程两个事件都传同样的 \00\01），故保留来源名供日志区分。
+        public bool WriteCurrent(double ma, string source, out string msg)
+        {
+            double scaled = ma * CurrentScale;
+            if (scaled < 0) scaled = 0;
+            if (scaled > 65535) scaled = 65535;
+            ushort raw = (ushort)Math.Round(scaled, MidpointRounding.AwayFromZero);
+            byte[] frame = Modbus.BuildWriteMulti(Slave, WriteReg, new ushort[] { raw });
+            LastWriteFrame = Hex(frame);
+            LastWriteTime = DateTime.Now;
+            WriteCount++;
+            string status;
+            bool ok;
+            if (Link.Simulated)
+            {
+                if (App.AllowSimData)
+                {
+                    Registers[WriteReg] = raw;
+                    status = "数据模拟：已写入寄存器 1 = " + raw;
+                    ok = true;
+                }
+                else
+                {
+                    status = "端口未连接，仅组帧未写硬件";
+                    ok = false;
+                }
+            }
+            else
+            {
+                string m;
+                if (!Link.Write(frame, frame.Length, out m)) { status = "写串口失败：" + m; ok = false; }
+                else
+                {
+                    byte[] resp = Link.Read(8, 500);
+                    if (resp.Length >= 8 && resp[0] == Slave && resp[1] == 0x10 && Modbus.Check(resp))
+                    {
+                        Registers[WriteReg] = raw;
+                        status = "写入寄存器 1 = " + raw;
+                        ok = true;
+                    }
+                    else { status = "0x10 写无应答/CRC 不符"; ok = false; }
+                }
+            }
+            LastWriteStatus = status;
+            msg = (string.IsNullOrEmpty(source) ? "" : source + "：") + status + "；帧 " + LastWriteFrame;
+            return ok;
+        }
+
+        public static string Hex(byte[] data)
+        {
+            if (data == null) return "";
+            StringBuilder sb = new StringBuilder(data.Length * 3);
+            for (int i = 0; i < data.Length; i++)
+            {
+                if (i > 0) sb.Append(' ');
+                sb.Append(data[i].ToString("X2", CultureInfo.InvariantCulture));
+            }
+            return sb.ToString();
+        }
+
+        // 离线自检：逐字节核对原 光盾控制组包.vi 的帧结构与 CRC(16).vi
+        public static string SelfCheck()
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("光盾 Modbus 组包自检（原 光盾控制组包.vi / CRC(16).vi）：");
+            double[] vals = { 0, 12.34, 24.00, 120 };
+            bool all = true;
+            for (int i = 0; i < vals.Length; i++)
+            {
+                int raw = (int)Math.Round(vals[i] * CurrentScale, MidpointRounding.AwayFromZero);
+                byte[] f = Modbus.BuildWriteMulti(1, WriteReg, new ushort[] { (ushort)raw });
+                bool ok = f.Length == 11 && f[0] == 1 && f[1] == 0x10 &&
+                          f[2] == 0 && f[3] == 1 && f[4] == 0 && f[5] == 1 && f[6] == 2 &&
+                          f[7] == (byte)(raw >> 8) && f[8] == (byte)raw &&
+                          Modbus.Check(f) && Modbus.Crc16(f, f.Length - 2) == (ushort)(f[9] | (f[10] << 8));
+                if (!ok) all = false;
+                sb.AppendLine("  [" + (ok ? "OK" : "FAIL") + "] " +
+                    vals[i].ToString("0.00", CultureInfo.InvariantCulture) + " mA ×100=" + raw +
+                    " → " + Hex(f));
+            }
+            sb.AppendLine("光盾组包合计 " + (all ? "通过" : "未通过"));
+            return sb.ToString();
         }
     }
 

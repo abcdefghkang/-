@@ -728,6 +728,27 @@ namespace ProductCtrl
             }
             st.Detail = "寄存器 " + ReadBase + ".." + (ReadBase + ReadCount - 1) + " = " + sb.ToString();
         }
+
+        // 原 产品参数监控.vi「左/右 ATS 力矩马达控制电流（mA）」Value Change 事件：
+        // 数值×100 → 光盾控制组包.vi（0x10 写寄存器 1）→ VISA Write（COM10）
+        public bool WriteCurrent(double ma, string source, out string msg)
+        {
+            bool ok = Devices.Shield.WriteCurrent(ma, source, out msg);
+            if (ok) st.Tx++;
+            double scaled = ma * LightShield.CurrentScale;
+            if (scaled < 0) scaled = 0;
+            if (scaled > 65535) scaled = 65535;
+            ushort raw = (ushort)Math.Round(scaled, MidpointRounding.AwayFromZero);
+            st.Detail = "写入 " + source + " " + ma.ToString("0.00", CultureInfo.InvariantCulture) +
+                " mA → 寄存器 1 = " + raw + "；" + Devices.Shield.LastWriteStatus;
+            VarBus.Set("光盾.写入值(mA)", ma, "mA", "光盾写");
+            VarBus.Set("光盾.写入源", source ?? "", null, "光盾写");
+            VarBus.Set("光盾.寄存器1", (double)raw, null, "光盾写");
+            VarBus.Set("光盾.写入帧", Devices.Shield.LastWriteFrame, null, "光盾写");
+            VarBus.Set("光盾.写入状态", Devices.Shield.LastWriteStatus, null, "光盾写");
+            App.Log("光盾写入 " + source + " " + ma.ToString("0.00", CultureInfo.InvariantCulture) + " mA：" + msg);
+            return ok;
+        }
     }
 
     // ------------------------------------------------------------
@@ -1661,6 +1682,16 @@ namespace ProductCtrl
             catch (Exception exOld429)
             {
                 sb.AppendLine("老版 429-88 自检异常: " + exOld429.Message);
+            }
+            sb.AppendLine("");
+            sb.AppendLine("-- 光盾 Modbus 组包自检（原 光盾控制组包.vi / CRC(16).vi）--");
+            try
+            {
+                sb.Append(LightShield.SelfCheck());
+            }
+            catch (Exception exShield)
+            {
+                sb.AppendLine("光盾组包自检异常: " + exShield.Message);
             }
             return sb.ToString();
         }

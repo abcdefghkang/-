@@ -1071,6 +1071,9 @@ namespace ProductCtrl
         private readonly List<string> bitKeys = new List<string>();
         // 产品离散量动作记录
         private TextBox actLog;
+        // 原 产品参数监控.vi 的两个 ATS 力矩马达电流输入：Value Change → 光盾 0x10 写寄存器 1
+        private TextBox atsLeftBox, atsRightBox;
+        private bool atsSync;
         private bool[] lastDi;
         private readonly List<string> actLines = new List<string>();
         private DateTime lastActFlush = DateTime.MinValue;
@@ -1294,8 +1297,9 @@ namespace ProductCtrl
             }
             if (label == "ATS力矩马达电流模拟")
             {
-                Ctl(g, "左ATS力矩马达控制电流（mA）", "", 6, 8, 250, 68);
-                Ctl(g, "右ATS力矩马达控制电流（mA）", "", 6, 46, 250, 68);
+                // 原 VI：左/右力矩马达电流 Value Change → 光盾控制组包（mA×100 → 寄存器 1）→ VISA Write
+                atsLeftBox = AtsCurrentRow(g, "左ATS力矩马达控制电流（mA）", 8);
+                atsRightBox = AtsCurrentRow(g, "右ATS力矩马达控制电流（mA）", 46);
                 return;
             }
         }
@@ -1370,11 +1374,66 @@ namespace ProductCtrl
             g.Controls.Add(v);
         }
 
+        // ATS 力矩马达电流：原图中是可编辑数值控件，做成同尺寸的白底凹陷输入框；
+        // 编辑完成（回车/失焦）即按原工程链路写光盾寄存器 1（mA×100）。
+        private TextBox AtsCurrentRow(Panel g, string key, int y)
+        {
+            Label l = Ui.Label(key, 6, y, 250, Ui.LabelH);
+            l.BackColor = Color.Transparent;
+            l.ForeColor = Ui.Text;
+            l.TextAlign = ContentAlignment.MiddleCenter;
+            l.Padding = new Padding(2, 0, 2, 0);
+            l.UseCompatibleTextRendering = false;
+            g.Controls.Add(l);
+            TextBox t = new TextBox();
+            t.Location = new Point(262, y);
+            t.Size = new Size(68, Ui.ValueH);
+            t.Font = Ui.FV;
+            t.BackColor = Color.White;
+            t.ForeColor = Ui.Text;
+            t.BorderStyle = BorderStyle.Fixed3D;
+            t.TextAlign = HorizontalAlignment.Right;
+            t.Text = "0.00";
+            // 不设 Tag/Name：Ui.BindTree 不碰它，避免边打字边被采集值覆盖
+            t.Leave += delegate { ApplyAtsCurrent(key, t.Text); };
+            t.KeyDown += delegate(object s, KeyEventArgs e)
+            {
+                if (e.KeyCode == Keys.Enter) { ApplyAtsCurrent(key, t.Text); e.SuppressKeyPress = true; }
+            };
+            g.Controls.Add(t);
+            return t;
+        }
+
+        private void ApplyAtsCurrent(string key, string text)
+        {
+            if (atsSync) return;
+            double ma;
+            if (!double.TryParse((text ?? "").Trim(), out ma)) return;
+            VarBus.Set(key, ma, "mA", "人工设定");
+            string msg;
+            CommHub.Shield.WriteCurrent(ma, key, out msg);
+        }
+
+        private void SyncAtsBox(TextBox box, string key)
+        {
+            if (box == null || atsSync || box.Focused) return;
+            double v;
+            string text = VarBus.TryGetDouble(key, out v) ? v.ToString("0.00") : "0.00";
+            if (box.Text != text) box.Text = text;
+        }
+
         public void RefreshValues()
         {
             if (VarBus.TotalVersion == lastVersion) return;
             lastVersion = VarBus.TotalVersion;
             Ui.BindTree(this);
+            atsSync = true;
+            try
+            {
+                SyncAtsBox(atsLeftBox, "左ATS力矩马达控制电流（mA）");
+                SyncAtsBox(atsRightBox, "右ATS力矩马达控制电流（mA）");
+            }
+            finally { atsSync = false; }
             for (int i = 0; i < fbVals.Count; i++)
             {
                 bool on;

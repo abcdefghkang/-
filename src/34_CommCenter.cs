@@ -28,6 +28,7 @@ namespace ProductCtrl
         private TextBox[] logs = new TextBox[7];
         private Dictionary<Control, string> editKeys;      // TextBox -> 参数 key
         private Dictionary<string, TextBox> editBoxes;     // key -> TextBox（全部页）
+        private TextBox shieldLeftBox, shieldRightBox;     // 光盾 ATS 电流写入输入
 
         private DataGridView overviewGrid;
         private Label overviewHead;
@@ -209,6 +210,21 @@ namespace ProductCtrl
             reset.Click += delegate { ResetParams(); };
             btnBar.Controls.Add(apply);
             btnBar.Controls.Add(reset);
+            if (idx == P_SHIELD)
+            {
+                // 原 产品参数监控.vi：左/右 ATS 力矩马达电流 → 光盾控制组包 → 0x10 写寄存器 1
+                Label lc = new Label(); lc.Text = "左mA"; lc.SetBounds(258, 6, 40, 20); lc.Font = Ui.FS; lc.ForeColor = Ui.Text;
+                shieldLeftBox = new TextBox(); shieldLeftBox.SetBounds(298, 3, 56, 23);
+                Label rc = new Label(); rc.Text = "右mA"; rc.SetBounds(466, 6, 40, 20); rc.Font = Ui.FS; rc.ForeColor = Ui.Text;
+                shieldRightBox = new TextBox(); shieldRightBox.SetBounds(506, 3, 56, 23);
+                TextBox lb = shieldLeftBox, rb = shieldRightBox;
+                Button wl = MakeButton("写左ATS", 358, 1);
+                wl.Click += delegate { ShieldWriteFromBox(lb, true); };
+                Button wr = MakeButton("写右ATS", 566, 1);
+                wr.Click += delegate { ShieldWriteFromBox(rb, false); };
+                btnBar.Controls.Add(lc); btnBar.Controls.Add(shieldLeftBox); btnBar.Controls.Add(wl);
+                btnBar.Controls.Add(rc); btnBar.Controls.Add(shieldRightBox); btnBar.Controls.Add(wr);
+            }
             // 先加 Fill 状态、后加 Top 按钮条：Dock 按 z-order 逆序排，按钮条先占顶部 30px
             states[slot] = new Label();
             states[slot].Dock = DockStyle.Fill;
@@ -386,6 +402,12 @@ namespace ProductCtrl
                 g.Columns.Add("type", "类型"); g.Columns.Add("url", "PSP 地址");
                 g.Columns[0].FillWeight = 26; g.Columns[1].FillWeight = 20;
                 g.Columns[2].FillWeight = 12; g.Columns[3].FillWeight = 42;
+            }
+            else if (pageIdx == P_SHIELD)
+            {
+                // 写入帧为长十六进制串，值列需更宽
+                g.Columns.Add("reg", "寄存器 / 项目"); g.Columns.Add("value", "值"); g.Columns.Add("note", "说明");
+                g.Columns[0].FillWeight = 28; g.Columns[1].FillWeight = 52; g.Columns[2].FillWeight = 20;
             }
             else
             {
@@ -1055,21 +1077,56 @@ namespace ProductCtrl
             g.Rows[3].Cells[1].Value = CommHub.Power.Status.Simulated ? "模拟/未连" : "在线";
         }
 
+        // 光盾写入：原 产品参数监控.vi 左/右 ATS 力矩马达电流 Value Change 链
+        private void ShieldWriteFromBox(TextBox box, bool left)
+        {
+            if (box == null) return;
+            string key = left ? "左ATS力矩马达控制电流（mA）" : "右ATS力矩马达控制电流（mA）";
+            double ma;
+            if (!double.TryParse(box.Text.Trim(), out ma)) return;
+            VarBus.Set(key, ma, "mA", "人工设定");
+            string msg;
+            CommHub.Shield.WriteCurrent(ma, key, out msg);
+            if (shieldLeftBox != null && !shieldLeftBox.Focused)
+                shieldLeftBox.Text = VarBus.TryGetDouble("左ATS力矩马达控制电流（mA）", out ma) ? ma.ToString("0.00") : "0.00";
+            if (shieldRightBox != null && !shieldRightBox.Focused)
+                shieldRightBox.Text = VarBus.TryGetDouble("右ATS力矩马达控制电流（mA）", out ma) ? ma.ToString("0.00") : "0.00";
+            RefreshShield(grids[P_SHIELD]);
+        }
+
         private void RefreshShield(DataGridView g)
         {
             int n = CommHub.Shield.ReadCount;
-            if (g.Rows.Count != n)
+            int total = n + 5;   // 寄存器 + 左/右电流设定 + 写入原始值 + 写入帧 + 写入状态
+            if (g.Rows.Count != total)
             {
                 g.Rows.Clear();
                 for (int i = 0; i < n; i++)
                     g.Rows.Add(new string[] { "寄存器" + (CommHub.Shield.ReadBase + i), "0", "Modbus 03 读" });
+                g.Rows.Add(new string[] { "左ATS力矩马达控制电流（mA）", "0.00", "写寄存器 1 = mA×100" });
+                g.Rows.Add(new string[] { "右ATS力矩马达控制电流（mA）", "0.00", "写寄存器 1 = mA×100" });
+                g.Rows.Add(new string[] { "写入寄存器1原始值", "0", "0x10 写" });
+                g.Rows.Add(new string[] { "最近写入帧", "", "含 CRC16" });
+                g.Rows.Add(new string[] { "写入状态", "", "COM10" });
             }
-            for (int r = 0; r < g.Rows.Count; r++)
+            for (int r = 0; r < n; r++)
             {
                 string key = "光盾.寄存器" + (CommHub.Shield.ReadBase + r);
                 object raw = VarBus.Get(key);
                 g.Rows[r].Cells[1].Value = raw == null ? "0" : FormatVal(raw);
             }
+            string[] keys = { "左ATS力矩马达控制电流（mA）", "右ATS力矩马达控制电流（mA）",
+                              "光盾.寄存器1", "光盾.写入帧", "光盾.写入状态" };
+            for (int i = 0; i < keys.Length; i++)
+            {
+                object raw = VarBus.Get(keys[i]);
+                g.Rows[n + i].Cells[1].Value = raw == null ? (i == 3 || i == 4 ? "" : "0") : FormatVal(raw);
+            }
+            double maL, maR;
+            if (shieldLeftBox != null && !shieldLeftBox.Focused)
+                shieldLeftBox.Text = VarBus.TryGetDouble(keys[0], out maL) ? maL.ToString("0.00") : "0.00";
+            if (shieldRightBox != null && !shieldRightBox.Focused)
+                shieldRightBox.Text = VarBus.TryGetDouble(keys[1], out maR) ? maR.ToString("0.00") : "0.00";
         }
 
         private void RefreshMotor(DataGridView g)
