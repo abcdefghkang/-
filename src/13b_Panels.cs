@@ -1405,6 +1405,16 @@ namespace ProductCtrl
         public static int WriteCount;
         public static string LastWrite = "";
 
+        // 原 上位机程序\采集控制\TCP Send(The).vi「Writing」状态：
+        //   Action Data(APSC) Action=<Write DO> → Bundle(AO Out, DO Out) → PackMsg(CmdType=3 CtrlOut)
+        //   → 每 100ms 全量下发；下位机 采集控制.vi → DO批量输出.vi（bool[32] → 每 8 路一个 U8 → DAQmx）
+        //   下位机 AO Config.csv 只有表头（0 路），故 Data = AO长度(0) + DO长度(32) + 32 字节，共 40 字节。
+        private static readonly bool[] DoStates = new bool[32];
+        private static bool ctrlOutDirty = true;
+        private static DateTime lastCtrlOut = DateTime.MinValue;
+        public static int CtrlOutCount;
+        public static string LastCtrlOut = "";
+
         public static SignalDef Find(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;
@@ -1447,6 +1457,16 @@ namespace ProductCtrl
                     return true;
                 }
                 State[id] = on;
+                // 同步 32 路 DO 下发镜像（按 08 表信号ID 对应下位机 DO Config.csv 的 32 通道）
+                for (int k = 0; k < IoConfig.Do.Count && k < DoStates.Length; k++)
+                {
+                    if (string.Equals(IoConfig.Do[k].SignalId, id, StringComparison.OrdinalIgnoreCase))
+                    {
+                        DoStates[k] = on;
+                        ctrlOutDirty = true;
+                        break;
+                    }
+                }
                 WriteCount++;
                 LastWrite = id + " " + s.Name + " = " + (on ? "1" : "0");
                 VarBus.Set("DO." + id, on, "bool", "DO输出");
@@ -1531,6 +1551,59 @@ namespace ProductCtrl
             bool a = Write("DOctl002", auto, source + "·自动", true, out m);
             bool b = Write("DOctl014", protection, source + "·保护性停车", true, out m);
             return a && b;
+        }
+
+        // 原 TCP Send(The).vi「Writing」帧：Data = Bundle(AO Out, DO Out) 展平。
+        // LabVIEW Flatten To String 为大端：AO 数组长度 I32(0) + DO 数组长度 I32(32) + 每路 bool 1 字节。
+        public static byte[] BuildCtrlOutData()
+        {
+            byte[] data = new byte[8 + DoStates.Length];
+            int ao = 0, n = DoStates.Length;
+            data[0] = (byte)(ao >> 24); data[1] = (byte)(ao >> 16);
+            data[2] = (byte)(ao >> 8); data[3] = (byte)ao;
+            data[4] = (byte)(n >> 24); data[5] = (byte)(n >> 16);
+            data[6] = (byte)(n >> 8); data[7] = (byte)n;
+            for (int i = 0; i < DoStates.Length; i++) data[8 + i] = DoStates[i] ? (byte)1 : (byte)0;
+            return data;
+        }
+
+        // 发送一次 CtrlOut（CmdType=3，SysTag=DevCtrl）：把 32 路 DO 全量下发给下位机。
+        public static bool SendCtrlOut(out string msg)
+        {
+            byte[] data = BuildCtrlOutData();
+            bool ok = PxiLink.SendOriginal((byte)PxiLink.SysTag.DevCtrl,
+                (byte)PxiLink.CmdType.CtrlOut, data, out msg);
+            lock (Sync)
+            {
+                if (ok)
+                {
+                    CtrlOutCount++;
+                    ctrlOutDirty = false;
+                    lastCtrlOut = DateTime.Now;
+                    System.Text.StringBuilder sb = new System.Text.StringBuilder();
+                    sb.Append("CtrlOut DO 全量下发 ");
+                    for (int i = 0; i < DoStates.Length; i++) if (DoStates[i]) sb.Append((i + 1)).Append(",");
+                    LastCtrlOut = sb.ToString().TrimEnd(',') + "（" + msg + "）";
+                    VarBus.Set("PXI.DO下发帧", LastCtrlOut, "", "PXI CtrlOut");
+                    VarBus.Set("PXI.DO下发次数", (double)CtrlOutCount, "", "PXI CtrlOut");
+                    VarBus.Set("PXI.DO最近下发", LastCtrlOut, "", "PXI CtrlOut");
+                }
+            }
+            return ok;
+        }
+
+        // 由下位机 TCP 通道每拍调用：原 TCP Send(The).vi「Writing」状态每 100ms 全量下发；
+        // 有变化时立即发一次（同样受 100ms 节流），避免高频抖动刷屏。
+        public static bool TickCtrlOut(bool allowSend)
+        {
+            if (!allowSend) return false;
+            bool dirty;
+            lock (Sync) dirty = ctrlOutDirty;
+            if (!dirty && (DateTime.Now - lastCtrlOut).TotalMilliseconds < 100) return false;
+            string m;
+            bool ok = SendCtrlOut(out m);
+            if (!ok) App.Log("PXI CtrlOut DO 下发失败：" + m);
+            return ok;
         }
 
         // 原 产品参数监控.vi Timeout 帧第 2 拍「急停 / 超限」（反向核对 monitor.txt）：
@@ -1747,6 +1820,25 @@ namespace ProductCtrl
             chk(!reEarly, "急停/超限：重新上电未满 5s 不触发（边沿状态随下电复位）");
             ResetOverspeed();
 
+            // 9) DO 经 TCP 下发（原 TCP Send(The).vi「Writing」状态 / CmdType=3 CtrlOut）
+            byte[] cdata = BuildCtrlOutData();
+            chk(cdata.Length == 40 && cdata[3] == 0 && cdata[4] == 0 && cdata[5] == 0 &&
+                cdata[6] == 0 && cdata[7] == 32,
+                "CtrlOut Data 布局：AO长度I32=0 + DO长度I32=32 + 32 路 bool = 40 字节");
+            byte[] cframe = PxiLink.BuildOriginalFrame((byte)PxiLink.SysTag.DevCtrl,
+                (byte)PxiLink.CmdType.CtrlOut, cdata);
+            chk(PxiLink.VerifyOriginalFrame(cframe) && cframe.Length == 60 &&
+                cframe[12] == (byte)PxiLink.SysTag.DevCtrl &&
+                cframe[13] == (byte)PxiLink.CmdType.CtrlOut,
+                "CtrlOut 原协议帧：SysTag=DevCtrl / CmdType=3 / 帧长60 / 校验通过");
+            long txBefore = PxiLink.TxFrames;
+            int cntBefore = CtrlOutCount;
+            string cm;
+            bool sentOk = SendCtrlOut(out cm);
+            chk(sentOk && PxiLink.TxFrames > txBefore && CtrlOutCount == cntBefore + 1 &&
+                !string.IsNullOrEmpty(LastCtrlOut),
+                "Write DO 触发 CtrlOut 全量下发：TxFrames+1 / 下发计数+1 / 最近下发已记录");
+
             // 还原自检前状态（不写日志的静默还原）
             lock (Sync)
             {
@@ -1761,6 +1853,11 @@ namespace ProductCtrl
                 bool sv; bool had = saved.TryGetValue(restoreIds[i], out sv);
                 SignalDef sd = Find(restoreIds[i]);
                 if (sd == null) continue;
+                // 同步还原 32 路下发镜像，自检后不留下假 DO 状态
+                for (int k = 0; k < IoConfig.Do.Count && k < DoStates.Length; k++)
+                    if (string.Equals(IoConfig.Do[k].SignalId, restoreIds[i], StringComparison.OrdinalIgnoreCase))
+                        DoStates[k] = had && sv;
+                ctrlOutDirty = true;
                 if (had)
                 {
                     VarBus.Set(sd.Name, sv, "bool", "自检还原");

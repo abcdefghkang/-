@@ -557,6 +557,10 @@ namespace ProductCtrl
             if (pollTicks % Math.Max(1, QueryPeriodTicks) == 0 &&
                 (App.AllowSimData || PxiLink.Connected)) PxiLink.RequestSample();
 
+            // 原 TCP Send(The).vi「Writing」状态：CmdType=3(CtrlOut) 把 AO/DO 全量下发下位机
+            // （下位机由 采集控制.vi → DO批量输出.vi 写 PXI-6515 的 DO 通道）。
+            MonitorDo.TickCtrlOut(App.AllowSimData || PxiLink.Connected);
+
             // 实时模式下下位机连不上：不调用会写 172 路假数据的 SimulateSample，值保持 0
             int n = (PxiLink.Simulated && !App.AllowSimData) ? 0 : PxiLink.Poll(tick);
             if (PxiLink.Simulated && n > 0)
