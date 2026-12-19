@@ -32,6 +32,7 @@ namespace ProductCtrl
         private readonly int designW;
         private readonly int designH;
         private ToolStripStatusLabel lblUser, lblRight, lblMode, lblComm, lblRec, lblClock;
+        private ToolStripStatusLabel lblSys;   // 原 State bar操作.vi（系统状态 / Update_Sys_State）
         private System.Windows.Forms.Timer timer;
         private bool bgStarted;
         private int tick;
@@ -143,9 +144,13 @@ namespace ProductCtrl
             lblComm = new ToolStripStatusLabel("通讯: 未启动");
             lblRec = new ToolStripStatusLabel("记录: 未记录");
             lblClock = new ToolStripStatusLabel("");
+            lblSys = new ToolStripStatusLabel("");
+            lblSys.ForeColor = Ui.Nav;
             status.Items.Add(lblUser);
             status.Items.Add(lblRight);
             status.Items.Add(lblMode);
+            status.Items.Add(new ToolStripStatusLabel("    "));
+            status.Items.Add(lblSys);
             status.Items.Add(new ToolStripStatusLabel("    "));
             status.Items.Add(lblComm);
             status.Items.Add(new ToolStripStatusLabel("    "));
@@ -410,6 +415,12 @@ namespace ProductCtrl
             p.Size = new Size(aw, ah);
         }
 
+        // 原工程 State bar操作.vi（Action=Update_Sys_State）：状态栏系统状态文案
+        public void SetSystemState(string msg)
+        {
+            if (lblSys != null && !lblSys.IsDisposed) lblSys.Text = msg == null ? "" : "系统状态: " + msg;
+        }
+
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             // 点标题栏 X（UserClosing）先确认，避免误触导致程序瞬间消失、看起来像“闪退”。
@@ -422,6 +433,20 @@ namespace ProductCtrl
                 if (r != DialogResult.Yes) { e.Cancel = true; return; }
                 exitConfirmed = true;
             }
+            // 原 RIU 主 VI「退出」事件：APSC电源 仍开着时 One Button Dialog 拦截，
+            // 必须先在界面上点「APSC下电」并确认，避免带载直接退出
+            if (Devices.Power.Output && !SkipCloseConfirm &&
+                e.CloseReason != CloseReason.WindowsShutDown && e.CloseReason != CloseReason.TaskManagerClosing)
+            {
+                MessageBox.Show(this, ApscPowerFlow.ExitNeedOff, "APSC电源",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                exitConfirmed = false;
+                e.Cancel = true;
+                return;
+            }
+            // 退出收尾：原 Panel Close 事件调 VI_28V程控电源控制_1.vi(关闭)（先给 28V 下电）
+            try { ApscPowerFlow.ShutdownOnExit(); }
+            catch (Exception ex) { App.CrashLog("退出关闭APSC电源异常", ex); }
             if (bgStarted) { bgStarted = false; CommHub.StopBackground(); }
             if (timer != null) { timer.Stop(); timer.Dispose(); }
             // 退出收尾：正在记录时写停止事件并关闭文件（对应 05_QuitSaveData.vi）
@@ -703,10 +728,10 @@ namespace ProductCtrl
             if (double.TryParse(v, out d) && d >= 0 && d <= 40)
             {
                 Devices.Power.SetVoltage = d;
-                Devices.Power.Output = true;
-                Devices.Power.Apply();
-                VarBus.Set("APSC供电电压(V)", d, "V", "人工设定");
-                App.Log("程控电源设定电压 " + d.ToString("0.0") + " V");
+                // 原 电压设置 只改设定值：输出已开时立即下发，未上电时不自动合闸（须点 APSC上电 并确认）
+                if (Devices.Power.Output) Devices.Power.Apply();
+                VarBus.Set("电压设置", d, "V", "人工设定");
+                App.Log("程控电源设定电压 " + d.ToString("0.0") + " V" + (Devices.Power.Output ? "（已下发）" : "（待上电下发）"));
             }
             else MessageBox.Show(this, "请输入 0～40 之间的电压值（V）", "程控电源", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }

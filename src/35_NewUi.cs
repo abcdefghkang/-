@@ -560,18 +560,23 @@ namespace ProductCtrl
             pg.Controls.Add(NumBox("APSC供电电流(A)", 1026, 852, 144, 56, 1, out lc));
             labCurr = lc; labCurr.Text = "0.00 A";
 
-            // APSC电源（同老界面）
+            // APSC电源（同老界面）：点击先确认「是否打开28V供电？/是否给产品下电？」，
+            // 取消回写按钮与状态栏；确认后执行 28V 上下电（复刻原 电源按钮交互.vi）
             ledPower = new LedButton();
             ledPower.Round = true;
             ledPower.Location = new Point(1176, 864); ledPower.Size = new Size(120, 36);
             ledPower.Font = Ui.FS; ledPower.BackColor = Ui.FpLedOff;
-            ledPower.Text = "APSC电源"; ledPower.Cursor = Cursors.Hand;
+            ledPower.Text = ApscPowerFlow.PowerCaption(Devices.Power.Output); ledPower.Cursor = Cursors.Hand;
             ledPower.Click += delegate
             {
-                Devices.Power.Output = !Devices.Power.Output;
-                Devices.Power.Apply();
-                VarBus.Set("APSC电源", Devices.Power.Output);
-                App.Log("APSC电源 " + (Devices.Power.Output ? "开" : "关"));
+                ApscPowerFlow.Toggle(
+                    delegate(string q) { return ApscPowerFlow.Confirm(this, q); },
+                    delegate(string m) { ApscPowerFlow.NotifyStatus(this, m); },
+                    delegate
+                    {
+                        ledPower.Text = ApscPowerFlow.PowerCaption(Devices.Power.Output);
+                        SetLed(ledPower, Devices.Power.Output);
+                    });
             };
             pg.Controls.Add(ledPower);
 
@@ -1053,6 +1058,17 @@ namespace ProductCtrl
             double d2;
             SetText(labCurr, VarBus.TryGetDouble("APSC供电电流(A)", out d2) ? d2.ToString("0.00", Inv) + " A" : "0.00 A");
             if (VarBus.TryGetBool("APSC电源", out on)) SetLed(ledPower, on);
+            if (ledPower != null)
+            {
+                string cap = ApscPowerFlow.PowerCaption(Devices.Power.Output);
+                if (ledPower.Text != cap) ledPower.Text = cap;
+            }
+            if (ledParamShow != null)
+            {
+                string pcap = ApscPowerFlow.ParamCaption(on);
+                if (VarBus.TryGetBool("APSC参数显示", out on)) pcap = ApscPowerFlow.ParamCaption(on);
+                if (ledParamShow.Text != pcap) ledParamShow.Text = pcap;
+            }
             string cs;
             SetText(labConfirm, VarBus.TryGet("数据包确认字", out cs) && cs.Length > 0 ? cs : "0.00");
 
@@ -1364,9 +1380,9 @@ namespace ProductCtrl
             SetText(labVoltSetBox, v.ToString("0.00", Inv));
             if (Math.Abs(v - Devices.Power.SetVoltage) < 0.0001) return;
             Devices.Power.SetVoltage = v;
-            Devices.Power.Apply();
+            if (Devices.Power.Output) Devices.Power.Apply();
             VarBus.Set("电压设置", v, "V", "人工设定");
-            App.Log("电压设置下发 " + v.ToString("0.00", Inv) + " V");
+            App.Log("电压设置 " + v.ToString("0.00", Inv) + " V" + (Devices.Power.Output ? "（已下发）" : "（待上电下发）"));
         }
 
         // 发送字条（同老界面 RIU4B发送报文 的 40 列格）：表头=标号，数据行=当前值

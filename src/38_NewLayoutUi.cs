@@ -511,7 +511,7 @@ namespace ProductCtrl
             lblConfirm = ReadBox(gPow, 746, y0 + 18, 150, 28);
 
             Label hint = new Label();
-            hint.Text = "APSC 电源：点击上电 / 下电（绿=开）      电压设置：0~40V，回车或点「设定」生效      供电电压/电流、数据包确认字：实时回读";
+            hint.Text = "APSC 电源：点击上电 / 下电，先弹确认框（取消不改状态；绿=开）      电压设置：0~40V，回车或点「设定」生效（上电时下发）      供电电压/电流、数据包确认字：实时回读";
             hint.Font = DynFont(false, 14f);
             hint.ForeColor = cSub;
             hint.BackColor = Color.Transparent;
@@ -638,14 +638,13 @@ namespace ProductCtrl
             }
         }
 
-        // APSC 电源 开/关（上电）
+        // APSC 电源 开/关（上电）：复刻原 电源按钮交互.vi（确认框 / 取消回写 / 状态栏 / 上下电序列）
         private void TogglePower()
         {
-            Devices.Power.Output = !Devices.Power.Output;
-            Devices.Power.Apply();
-            VarBus.Set("APSC电源", Devices.Power.Output);
-            App.Log("APSC电源 " + (Devices.Power.Output ? "开" : "关"));
-            UpdatePowerUi();
+            ApscPowerFlow.Toggle(
+                delegate(string q) { return ApscPowerFlow.Confirm(this, q); },
+                delegate(string m) { ApscPowerFlow.NotifyStatus(this, m); },
+                delegate { UpdatePowerUi(); });
         }
 
         private void UpdatePowerUi()
@@ -674,9 +673,9 @@ namespace ProductCtrl
             tbVolt.Text = v.ToString("0.00", Inv);
             if (Math.Abs(v - Devices.Power.SetVoltage) < 0.0001) return;
             Devices.Power.SetVoltage = v;
-            Devices.Power.Apply();
+            if (Devices.Power.Output) Devices.Power.Apply();
             VarBus.Set("电压设置", v, "V", "人工设定");
-            App.Log("电压设置下发 " + v.ToString("0.00", Inv) + " V");
+            App.Log("电压设置 " + v.ToString("0.00", Inv) + " V" + (Devices.Power.Output ? "（已下发）" : "（待上电下发）"));
         }
 
         // 发送<RIU4B>：按当前协议发送帧（发报文号来自协议版本规则表）组帧 →

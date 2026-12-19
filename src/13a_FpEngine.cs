@@ -276,10 +276,11 @@ namespace ProductCtrl
         {
             double v;
             if (!double.TryParse(tb.Text, out v)) return;
+            // 原 电压设置：只改设定值；28V 输出已打开时立即下发，未上电时留待上电序列一起下发
             Devices.Power.SetVoltage = v;
-            Devices.Power.Apply();
+            if (Devices.Power.Output) Devices.Power.Apply();
             VarBus.Set("电压设置", v, "V", "人工设定");
-            App.Log("电压设置下发 " + v.ToString("F2") + " V");
+            App.Log("电压设置 " + v.ToString("F2") + " V" + (Devices.Power.Output ? "（已下发）" : "（待上电下发）"));
         }
 
         // ---- 布尔（LED / 命令按钮） ----

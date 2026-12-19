@@ -1737,6 +1737,15 @@ namespace ProductCtrl
             {
                 sb.AppendLine("PXI TCP 组包自检异常: " + exPxi.Message);
             }
+            sb.AppendLine("");
+            try
+            {
+                sb.Append(ApscPowerFlow.SelfCheck());
+            }
+            catch (Exception exPwr)
+            {
+                sb.AppendLine("APSC 电源流程自检异常: " + exPwr.Message);
+            }
             return sb.ToString();
         }
 

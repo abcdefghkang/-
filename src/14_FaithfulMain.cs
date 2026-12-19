@@ -12,7 +12,7 @@ namespace ProductCtrl
     {
         private Panel content;
         private StatusStrip status;
-        private ToolStripStatusLabel lblUser, lblRight, lblVar, lbl429, lblClock, lblMode, lblSv;
+        private ToolStripStatusLabel lblUser, lblRight, lblVar, lbl429, lblClock, lblMode, lblSv, lblSys;
         private volatile bool running = true;
         private Thread acqThread;
         private Chr429Card card429;
@@ -101,8 +101,11 @@ namespace ProductCtrl
             lblClock = new ToolStripStatusLabel("");
             lblMode = new ToolStripStatusLabel("模式: " + App.RunModeText);
             lblSv = new ToolStripStatusLabel(SharedVars.StatusText());
+            lblSys = new ToolStripStatusLabel("");
+            lblSys.ForeColor = Ui.Nav;
             status.Items.Add(lblUser); status.Items.Add(lblRight);
             status.Items.Add(lblMode);
+            status.Items.Add(lblSys);
             status.Items.Add(lblSv);
             status.Items.Add(lblVar);
             status.Items.Add(lbl429); status.Items.Add(new ToolStripStatusLabel("     ")); status.Items.Add(lblClock);
@@ -242,6 +245,12 @@ namespace ProductCtrl
             App.Log("运行模式切换为 " + App.RunModeText);
         }
 
+        // 原工程 State bar操作.vi（Action=Update_Sys_State）：状态栏系统状态文案
+        public void SetSystemState(string msg)
+        {
+            if (lblSys != null && !lblSys.IsDisposed) lblSys.Text = msg == null ? "" : "系统状态: " + msg;
+        }
+
         // APSC 供电电压设定：下发到 TDK 程控电源并写全局量
         private void M_SetVoltage()
         {
@@ -251,9 +260,9 @@ namespace ProductCtrl
             double v;
             if (!double.TryParse(s, out v)) { MessageBox.Show(this, "数值无效", "APSC供电电压"); return; }
             Devices.Power.SetVoltage = v;
-            Devices.Power.Apply();
+            if (Devices.Power.Output) Devices.Power.Apply();
             VarBus.Set("电压设置", v, "V", "人工设定");
-            App.Log("电压设置下发 " + v.ToString("F2") + " V");
+            App.Log("电压设置 " + v.ToString("F2") + " V" + (Devices.Power.Output ? "（已下发）" : "（待上电下发）"));
         }
 
         private void Tick()

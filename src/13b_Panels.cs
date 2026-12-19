@@ -8,6 +8,216 @@ using System.Windows.Forms;
 namespace ProductCtrl
 {
     // ============================================================
+    // APSC 电源按钮交互（复刻原「电源按钮交互.vi」+「VI_28V程控电源控制_1.vi」链）
+    //   原工程依据（aixml: 电源按钮交互.vi / RIU总线_MainVI.vi / VI_28V程控电源控制_1.vi）：
+    //     · 按钮双态文字（FPHb multiLabel）：False「APSC上电」/ True「APSC下电」；
+    //       参数显示按钮：False「APSC参数列表」/ True「APSC曲线」
+    //     · 点击先弹 Two Button Dialog：
+    //         当前关 → 「是否打开28V供电？」；当前开 → 「是否给产品下电？」
+    //       取消 → 按钮 Value 写回原值 + State bar 写「用户取消控制器上电/下电」(Action=Update_Sys_State)
+    //       确认 → 电压电流设置 + 输出开/关（GENser：VOLT/CURR/OUTP；地址 6 / 9600）
+    //     · 上电序列：清队列/状态显示 → 创建 TDMS 文件（开始记录）→ 下发 28V → 回读电压电流
+    //     · 下电序列：等待队列收尾 → 保存并结束记录（05_QuitSaveData）→ 输出关 → 清状态
+    //     · 退出且 APSC电源 仍为开：One Button Dialog「退出系统前请给APSC产品下电！」并阻止退出
+    // ============================================================
+    internal static class ApscPowerFlow
+    {
+        public const string AskOn = "是否打开28V供电？";
+        public const string AskOff = "是否给产品下电？";
+        public const string CancelOn = "用户取消控制器上电";
+        public const string CancelOff = "用户取消控制器下电";
+        public const string ExitNeedOff = "退出系统前请给APSC产品下电！";
+        public const string StatusOn = "APSC上电，28V供电已打开";
+        public const string StatusOff = "APSC下电，28V供电已关闭";
+
+        // 原前面板布尔控件双态文字（FPHb multiLabel buf：False 文本 / True 文本）
+        public static string PowerCaption(bool on) { return on ? "APSC下电" : "APSC上电"; }
+        public static string ParamCaption(bool on) { return on ? "APSC曲线" : "APSC参数列表"; }
+
+        public static bool IsOn { get { return Devices.Power.Output; } }
+
+        // 两按钮确认框（原 LabVIEW Two Button Dialog）
+        public static bool Confirm(Control owner, string question)
+        {
+            IWin32Window w = owner == null ? null : owner.FindForm();
+            if (w == null) w = owner;
+            return MessageBox.Show(w, question, "APSC电源", MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+        }
+
+        public static void NotifyStatus(Control source, string msg)
+        {
+            Form f = source == null ? null : source.FindForm();
+            RiuMainWindow w = f as RiuMainWindow;
+            if (w != null) { w.SetSystemState(msg); return; }
+            FaithfulMainForm fm = f as FaithfulMainForm;
+            if (fm != null) fm.SetSystemState(msg);
+        }
+
+        // 电源按钮点击：返回是否真正改变了输出状态；取消时不改变状态并回写按钮/状态栏
+        public static bool Toggle(Func<string, bool> confirm, Action<string> status, Action onChanged)
+        {
+            bool cur = Devices.Power.Output;
+            string q = cur ? AskOff : AskOn;
+            bool ok = confirm == null || confirm(q);
+            if (!ok)
+            {
+                // 原 VI 取消分支：Property Node 把按钮值写回原状态 + State bar 取消文案
+                VarBus.Set("APSC电源", cur);
+                string cm = cur ? CancelOff : CancelOn;
+                App.Log("APSC电源：" + cm);
+                if (status != null) status(cm);
+                if (onChanged != null) onChanged();
+                return false;
+            }
+            if (cur) PowerOff(status); else PowerOn(status);
+            if (onChanged != null) onChanged();
+            return true;
+        }
+
+        public static bool PowerOn(Action<string> status)
+        {
+            double v = 28.0;
+            double d;
+            if (VarBus.TryGetDouble("电压设置", out d) && d >= 0 && d <= 60) v = d;
+            TdkPower p = Devices.Power;
+            p.SetVoltage = v;
+            p.Output = true;
+            p.Apply();      // GEN6 + VOLT + CURR + OUTP ON
+            p.Poll();       // 回读电压/电流（模拟链路按设定值填充，实时未连接记 0）
+            VarBus.Set("APSC电源", true);
+            VarBus.Set("APSC上电", true);
+            VarBus.Set("电压设置", v, "V", "人工设定");
+            // 原上电序列第 1 帧：创建 TDMS 文件（开始数据存储）
+            try
+            {
+                if (!DataRecorder.Recording) DataRecorder.Start();
+            }
+            catch (Exception ex) { App.CrashLog("APSC上电创建记录文件异常", ex); }
+            // 原上电序列第 2 帧：清 APSC 状态字/故障字/模拟量显示
+            ClearApscStatus();
+            App.Log("APSC上电：28V供电已打开 " + v.ToString("F2") + " V / " +
+                    p.SetCurrent.ToString("F2") + " A");
+            if (status != null) status(StatusOn);
+            return true;
+        }
+
+        public static bool PowerOff(Action<string> status)
+        {
+            TdkPower p = Devices.Power;
+            p.Output = false;
+            p.Apply();      // OUTP OFF
+            p.Poll();
+            VarBus.Set("APSC电源", false);
+            VarBus.Set("APSC上电", false);
+            // 原下电序列：保存并结束数据记录（05_QueueCommand / 05_QuitSaveData）
+            try
+            {
+                if (DataRecorder.Recording)
+                {
+                    DataRecorder.AddEvent("APSC下电", "APSC电源关闭，结束数据记录");
+                    DataRecorder.Stop();
+                }
+            }
+            catch (Exception ex) { App.CrashLog("APSC下电结束记录异常", ex); }
+            ClearApscStatus();
+            App.Log("APSC下电：28V供电已关闭");
+            if (status != null) status(StatusOff);
+            return true;
+        }
+
+        // 退出收尾：原 Panel Close? / 退出 事件调 VI_28V程控电源控制_1.vi(关闭)
+        public static void ShutdownOnExit()
+        {
+            TdkPower p = Devices.Power;
+            if (!p.Output) return;
+            p.Output = false;
+            p.Apply();
+            VarBus.Set("APSC电源", false);
+            VarBus.Set("APSC上电", false);
+            App.Log("退出收尾：关闭28V供电");
+        }
+
+        private static void ClearApscStatus()
+        {
+            VarBus.Set("APSC供电电压(V)", Devices.Power.MeasVoltage, "V", "TDK电源");
+            VarBus.Set("APSC供电电流(A)", Devices.Power.MeasCurrent, "A", "TDK电源");
+        }
+
+        // 自检：双态文字 / 确认对话框文案 / 取消回写 / 上电-下电状态链路
+        public static string SelfCheck()
+        {
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            sb.AppendLine("-- APSC 电源启动流程自检（原 电源按钮交互.vi / VI_28V程控电源控制_1.vi）--");
+            int pass = 0, total = 0;
+            bool savedOut = Devices.Power.Output;
+            double savedV = Devices.Power.SetVoltage;
+            bool savedRec = DataRecorder.Recording;
+
+            Action<bool, string> chk = delegate(bool cond, string name)
+            {
+                total++;
+                if (cond) pass++;
+                sb.AppendLine("  [" + (cond ? "OK" : "FAIL") + "] " + name);
+            };
+
+            // 1) 双态文字（FPHb multiLabel：APSC上电/APSC下电，APSC参数列表/APSC曲线）
+            chk(PowerCaption(false) == "APSC上电" && PowerCaption(true) == "APSC下电",
+                "按钮双态文字：关=APSC上电 / 开=APSC下电");
+            chk(ParamCaption(false) == "APSC参数列表" && ParamCaption(true) == "APSC曲线",
+                "参数显示按钮双态文字：关=APSC参数列表 / 开=APSC曲线");
+            // 2) 提示/状态文案
+            chk(AskOn == "是否打开28V供电？" && AskOff == "是否给产品下电？" &&
+                CancelOn == "用户取消控制器上电" && CancelOff == "用户取消控制器下电" &&
+                ExitNeedOff == "退出系统前请给APSC产品下电！",
+                "确认框/取消状态栏/退出拦截文案与原 VI 一致");
+
+            // 3) 从下电态点按钮但取消：不改变输出，状态栏=用户取消控制器上电
+            Devices.Power.Output = false;
+            string st = "";
+            string asked = "";
+            bool r = Toggle(delegate(string q) { asked = q; return false; }, delegate(string m) { st = m; }, null);
+            chk(!r && !Devices.Power.Output && asked == AskOn && st == CancelOn &&
+                !VarBusBool("APSC电源"), "上电确认取消：保持下电 + 写回按钮 + 状态栏文案");
+
+            // 4) 上电确认：输出开、VarBus/APSC电源置真、开始记录、状态栏=APSC上电
+            asked = ""; st = "";
+            r = Toggle(delegate(string q) { asked = q; return true; }, delegate(string m) { st = m; }, null);
+            bool recAfterOn = DataRecorder.Recording;
+            chk(r && Devices.Power.Output && asked == AskOn && st == StatusOn &&
+                VarBusBool("APSC电源") && VarBusBool("APSC上电") && recAfterOn,
+                "上电确认：打开28V输出 + 创建记录文件 + 状态栏");
+
+            // 5) 从上电态点按钮但取消：保持上电，状态栏=用户取消控制器下电
+            asked = ""; st = "";
+            r = Toggle(delegate(string q) { asked = q; return false; }, delegate(string m) { st = m; }, null);
+            chk(!r && Devices.Power.Output && asked == AskOff && st == CancelOff,
+                "下电确认取消：保持上电 + 写回按钮 + 状态栏文案");
+
+            // 6) 下电确认：输出关、VarBus/APSC电源置假、结束记录、状态栏=APSC下电
+            asked = ""; st = "";
+            r = Toggle(delegate(string q) { asked = q; return true; }, delegate(string m) { st = m; }, null);
+            chk(r && !Devices.Power.Output && asked == AskOff && st == StatusOff &&
+                !VarBusBool("APSC电源") && !VarBusBool("APSC上电") && !DataRecorder.Recording,
+                "下电确认：关闭28V输出 + 保存结束记录 + 状态栏");
+
+            // 还原现场
+            Devices.Power.Output = savedOut;
+            Devices.Power.SetVoltage = savedV;
+            if (savedOut) Devices.Power.Apply();
+            if (savedRec && !DataRecorder.Recording) { try { DataRecorder.Start(); } catch { } }
+            sb.AppendLine("APSC 电源流程合计 " + pass + "/" + total + " " + (pass == total ? "通过" : "未通过"));
+            return sb.ToString();
+        }
+
+        private static bool VarBusBool(string key)
+        {
+            bool b;
+            return VarBus.TryGetBool(key, out b) && b;
+        }
+    }
+
+    // ============================================================
     // 前面板几何数据（逐条来自 LabVIEW *.vi 的 FPHb 提取结果）
     // 格式： class | 名称 | x | y | w | h
     // ============================================================
@@ -906,6 +1116,7 @@ namespace ProductCtrl
             if (send4c != null) send4c.Click += delegate { SendFrame("4C", "RIU4C发送报文"); };
 
             HookPower();
+            HookParamShow();
         }
 
         // 发送<RIU4B/4C>：按当前协议发送帧（发报文号来自协议版本规则表）组帧 ->
@@ -969,20 +1180,102 @@ namespace ProductCtrl
             return null;
         }
 
-        // 「电压设置」在 Fp.Num 里已做成可输入框，这里只保留电源开关
+        // 「电压设置」在 Fp.Num 里已做成可输入框，这里只保留电源开关。
+        // 原工程 RIU 主界面：APSC电源 布尔按钮双态文字「APSC上电/APSC下电」，
+        // Value Change → 电源按钮交互.vi（先确认 → 取消回写按钮+状态栏；确认 → 28V 上下电）。
+        private Button powerBtn;
+        private Button paramLed;
+        private Form sideWin;
         private void HookPower()
         {
             Button p = FindLed("APSC电源");
             if (p == null) return;
+            powerBtn = p;
+            p.Cursor = Cursors.Hand;
+            double d;
+            if (!VarBus.TryGetDouble("电压设置", out d))
+                VarBus.Set("电压设置", Devices.Power.SetVoltage, "V", "人工设定");
+            SyncPowerButton();
             p.Click += delegate
             {
-                Devices.Power.Output = !Devices.Power.Output;
-                Devices.Power.Apply();
-                p.BackColor = Devices.Power.Output ? Ui.FpLedOn : Ui.FpLedOff;
-                p.ForeColor = Devices.Power.Output ? Color.White : Ui.Text;
-                VarBus.Set("APSC电源", Devices.Power.Output);
-                App.Log("APSC电源 " + (Devices.Power.Output ? "开" : "关"));
+                ApscPowerFlow.Toggle(
+                    delegate(string q) { return ApscPowerFlow.Confirm(this, q); },
+                    delegate(string m) { SetSystemState(m); },
+                    delegate { SyncPowerButton(); });
             };
+        }
+
+        // APSC 电源按钮：文字/底色与 Devices.Power.Output 同步（True=APSC下电 亮灯）
+        private void SyncPowerButton()
+        {
+            if (powerBtn == null || powerBtn.IsDisposed) return;
+            bool on = Devices.Power.Output;
+            string cap = ApscPowerFlow.PowerCaption(on);
+            if (powerBtn.Text != cap) powerBtn.Text = cap;
+            Color bg = on ? Ui.FpLedOn : Ui.FpLedOff;
+            if (powerBtn.BackColor != bg) powerBtn.BackColor = bg;
+            powerBtn.ForeColor = on ? Color.White : Ui.Text;
+        }
+
+        // 原 RIU 主界面「APSC参数显示」按钮：双态文字 APSC参数列表 / APSC曲线，
+        // Value Change → 状态栏文案 + 切到副屏窗口（产品参数监控.vi / 产品参数曲线.vi）
+        private void HookParamShow()
+        {
+            paramLed = FindLed("APSC参数显示");
+            if (paramLed == null) return;
+            paramLed.Cursor = Cursors.Hand;
+            SyncParamCaption();
+            paramLed.Click += delegate
+            {
+                bool on;
+                VarBus.TryGetBool("APSC参数显示", out on);
+                bool next = !on;
+                VarBus.Set("APSC参数显示", next);
+                SyncParamCaption();
+                ShowSidePanel(next);
+                string msg = next ? "用户切换副屏至产品参数列表显示界面" : "用户切换至副屏APSC曲线显示界面";
+                SetSystemState(msg);
+                App.Log("APSC参数显示：" + msg);
+            };
+        }
+
+        private void SyncParamCaption()
+        {
+            if (paramLed == null || paramLed.IsDisposed) return;
+            bool on;
+            VarBus.TryGetBool("APSC参数显示", out on);
+            string cap = ApscPowerFlow.ParamCaption(on);
+            if (paramLed.Text != cap) paramLed.Text = cap;
+        }
+
+        private void ShowSidePanel(bool listMode)
+        {
+            try
+            {
+                Control panel = listMode ? (Control)new MonitorPanel() : new CurveFaithfulPanel();
+                PanelWindow w = new PanelWindow(listMode ? "产品参数监控" : "产品参数曲线", panel);
+                Screen[] ss = Screen.AllScreens;
+                Screen sec = ss.Length > 1 ? (ss[0].Primary ? ss[1] : ss[0]) : null;
+                if (sec != null)
+                {
+                    w.StartPosition = FormStartPosition.Manual;
+                    w.WindowState = FormWindowState.Normal;
+                    w.Bounds = sec.WorkingArea;
+                    w.WindowState = FormWindowState.Maximized;
+                }
+                PanelWindow old = sideWin as PanelWindow;
+                w.FormClosed += delegate { if (ReferenceEquals(w, sideWin)) sideWin = null; };
+                w.Show(this.FindForm());
+                if (old != null && !old.IsDisposed) { try { old.Close(); } catch { } }
+                sideWin = w;
+            }
+            catch (Exception ex) { App.CrashLog("APSC参数显示窗口异常", ex); }
+        }
+
+        private void SetSystemState(string msg)
+        {
+            ApscPowerFlow.NotifyStatus(this, msg);
+            App.Log("状态栏：" + msg);
         }
 
         private Button FindLed(string key)
@@ -1010,6 +1303,8 @@ namespace ProductCtrl
         public void RefreshValues()
         {
             UpdateEventBox();
+            SyncPowerButton();
+            SyncParamCaption();
             long v = VarBus.TotalVersion;
             if (v == lastVersion) return;
             lastVersion = v;
