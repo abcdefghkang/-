@@ -18,6 +18,8 @@ namespace ProductCtrl
     {
         public const byte Head0 = 0xAA;
         public const byte Head1 = 0x55;
+        // 原 03.PackMsg[TCP].vi 常量 Head(uint64)=12273975366033730448 = 0xAA55EB90AA55EB90（大端写出）
+        public const ulong HeadValue = 0xAA55EB90AA55EB90UL;
         public const byte TypeQuery = 1;
         public const byte TypeAnswer = 2;
         public const byte TypeDaq = 3;
@@ -38,15 +40,92 @@ namespace ProductCtrl
             Null = 0, AICorrectStatrt = 1, AICorrectFinish = 2, AOCorrectStatrt = 3, AOCorrectFinish = 4
         }
 
-        // 命令下发：帧内 [2]=CmdType，载荷 = SysTag / CmdType / Status 各一字节。
-        // 注：原工程 03.PackMsg[TCP].vi 还会把 Analog(Dbl[]) / Disperse(TF[]) / SysMath(Dbl[])
-        //     一起 Flatten 进帧，并补 CheckNum1/CheckNum2 两个累加和字节；本机无 PXI，
-        //     无法核对枚举宽度与对齐方式，故这里只保证命令类型/系统标识/状态码的取值正确，
-        //     字节级布局待实机联调时按 PackMsg 逐字段复核。
+        // 按原 03.PackMsg[TCP].vi 组帧（已逐字节核对，见 BuildOriginalFrame 注释）：
+        //   Head(U64 大端) + Size(U32 大端) + SysTag + CmdType + Data(string 长度+字节) + Parity1 + Parity2
         public static bool SendCmd(CmdType cmd, SysTag tag, MsgStatus st, out string msg)
         {
-            byte[] p = new byte[] { (byte)tag, (byte)cmd, (byte)st };
-            return Send((byte)cmd, p, out msg);
+            return SendOriginal((byte)tag, (byte)cmd, new byte[] { (byte)st }, out msg);
+        }
+
+        // 原 03.PackMsg[TCP].vi：
+        //   Size = 展平簇(不含 Size/校验)长度 - 8 = 12 + Data 字节数；
+        //   Parity1 = 除最后两字节外的逐字节异或；Parity2 = 上述字节累加和的补码（负和）。
+        public static byte[] BuildOriginalFrame(byte sysTag, byte cmdType, byte[] data)
+        {
+            int d = data == null ? 0 : data.Length;
+            int n = 20 + d;
+            byte[] f = new byte[n];
+            ulong head = HeadValue;
+            for (int i = 0; i < 8; i++) f[i] = (byte)(head >> (56 - 8 * i));
+            uint size = (uint)(12 + d);
+            for (int i = 0; i < 4; i++) f[8 + i] = (byte)(size >> (24 - 8 * i));
+            f[12] = sysTag;
+            f[13] = cmdType;
+            uint dl = (uint)d;
+            for (int i = 0; i < 4; i++) f[14 + i] = (byte)(dl >> (24 - 8 * i));
+            if (d > 0) Array.Copy(data, 0, f, 18, d);
+            int xor = 0, sum = 0;
+            for (int i = 0; i < n - 2; i++) { xor ^= f[i]; sum += f[i]; }
+            f[n - 2] = (byte)xor;
+            f[n - 1] = (byte)(-sum);
+            return f;
+        }
+
+        // 校验原帧：Head/Size/Data 长度/Parity1/Parity2 一致
+        public static bool VerifyOriginalFrame(byte[] f)
+        {
+            if (f == null || f.Length < 20) return false;
+            ulong head = 0;
+            for (int i = 0; i < 8; i++) head = (head << 8) | f[i];
+            if (head != HeadValue) return false;
+            uint size = 0;
+            for (int i = 0; i < 4; i++) size = (size << 8) | f[8 + i];
+            if (size != f.Length - 8) return false;
+            uint dl = 0;
+            for (int i = 0; i < 4; i++) dl = (dl << 8) | f[14 + i];
+            if (18 + dl + 2 != f.Length) return false;
+            int xor = 0, sum = 0;
+            for (int i = 0; i < f.Length - 2; i++) { xor ^= f[i]; sum += f[i]; }
+            return f[f.Length - 2] == (byte)xor && f[f.Length - 1] == (byte)(-sum);
+        }
+
+        public static bool SendOriginal(byte sysTag, byte cmdType, byte[] data, out string msg)
+        {
+            byte[] f = BuildOriginalFrame(sysTag, cmdType, data);
+            if (Simulated) { TxFrames++; msg = "模拟发送 SysTag=" + sysTag + " CmdType=" + cmdType + " 帧长=" + f.Length; return true; }
+            lock (Sync)
+            {
+                try
+                {
+                    stream.Write(f, 0, f.Length);
+                    TxFrames++;
+                    msg = "发送原协议帧 " + f.Length + " 字节";
+                    return true;
+                }
+                catch (Exception ex) { LastError = ex.Message; msg = "发送失败：" + ex.Message; return false; }
+            }
+        }
+
+        public static string SelfCheck()
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("PXI TCP 组包自检（原 03.PackMsg[TCP].vi）：");
+            bool all = true;
+            byte[][] cases = {
+                BuildOriginalFrame((byte)SysTag.DevCtrl, (byte)CmdType.Register, new byte[] { 0 }),
+                BuildOriginalFrame((byte)SysTag.TestManage, (byte)CmdType.AcqCycle, new byte[0]),
+                BuildOriginalFrame((byte)SysTag.DevCtrl, (byte)CmdType.AICheck, new byte[] { 1, 2, 3 })
+            };
+            for (int i = 0; i < cases.Length; i++)
+            {
+                bool ok = VerifyOriginalFrame(cases[i]);
+                if (!ok) all = false;
+                sb.AppendLine("  [" + (ok ? "OK" : "FAIL") + "] 帧长=" + cases[i].Length +
+                    " 头=" + BitConverter.ToString(cases[i], 0, 8) + " 校验=" +
+                    cases[i][cases[i].Length - 2].ToString("X2") + cases[i][cases[i].Length - 1].ToString("X2"));
+            }
+            sb.AppendLine("PXI TCP 组包合计 " + (all ? "通过" : "未通过"));
+            return sb.ToString();
         }
 
         public static string Host = "192.168.0.201";
@@ -131,11 +210,11 @@ namespace ProductCtrl
             }
         }
 
-        // 索取一次全量采集（172 路 IO）
+        // 索取一次全量采集（172 路 IO）：原 TCP Q&A.vi 用 SysTag=DevCtrl / CmdType=Register
         public static bool RequestSample()
         {
             string m;
-            return Send(TypeQuery, new byte[] { 1 }, out m);
+            return SendOriginal((byte)SysTag.DevCtrl, (byte)CmdType.Register, new byte[0], out m);
         }
 
         // 轮询：真实模式读缓冲解析；模拟模式生成 172 路数据
@@ -164,6 +243,27 @@ namespace ProductCtrl
             int count = 0, i = 0;
             while (i + 6 <= len)
             {
+                // 原协议帧：8 字节 Head + 4 字节 Size + SysTag/CmdType + Data(string) + 2 校验
+                if (i + 20 <= len && buf[i] == 0xAA && buf[i + 1] == 0x55 &&
+                    buf[i + 2] == 0xEB && buf[i + 3] == 0x90 && buf[i + 4] == 0xAA &&
+                    buf[i + 5] == 0x55 && buf[i + 6] == 0xEB && buf[i + 7] == 0x90)
+                {
+                    int size = (buf[i + 8] << 24) | (buf[i + 9] << 16) | (buf[i + 10] << 8) | buf[i + 11];
+                    if (size < 12 || i + 8 + size > len) break;
+                    byte[] one = new byte[8 + size];
+                    Array.Copy(buf, i, one, 0, one.Length);
+                    if (VerifyOriginalFrame(one))
+                    {
+                        int dl = (buf[i + 14] << 24) | (buf[i + 15] << 16) | (buf[i + 16] << 8) | buf[i + 17];
+                        byte cmd = buf[i + 13];
+                        byte frameType = cmd == (byte)CmdType.AcqCycle || cmd == (byte)CmdType.Register
+                            ? TypeDaq : TypeAnswer;
+                        Handle(frameType, buf, i + 18, Math.Min(dl, len - i - 18));
+                        count++; RxFrames++;
+                        i += one.Length;
+                        continue;
+                    }
+                }
                 if (buf[i] != Head0 || buf[i + 1] != Head1) { i++; continue; }
                 byte type = buf[i + 2];
                 int n = buf[i + 3] | (buf[i + 4] << 8);

@@ -758,6 +758,8 @@ namespace ProductCtrl
     public sealed class StarterMotorChannel : IChannel
     {
         private readonly ChanStatus st = new ChanStatus();
+        private bool lastStarting;      // 原 起动电机启停控制.vi 的 APU起动中 边沿
+        private bool lastSpeedHigh;     // 原 VI 的 TPU转速 >= 55 边沿（Boolean Crossing PtByPt）
         public StarterMotorChannel(string name)
         {
             st.Name = name;
@@ -808,6 +810,27 @@ namespace ProductCtrl
                 VarBus.Set("起动电机.实际转速", 0.0);
                 return;
             }
+            // 原 起动电机控制.vi → 起动电机启停控制.vi：APU起动中 上升沿或转速上穿 55 → 写 0x6000=1；
+            // 下降沿或下穿 55 → 写 0x6000=5，并置「电机数据存储标志」
+            bool starting;
+            VarBus.TryGetBool("APU起动中", out starting);
+            double rpm;
+            if (!VarBus.TryGetDouble("APU转速", out rpm) && !VarBus.TryGetDouble("APU转速1", out rpm)) rpm = 0;
+            bool high = rpm >= 55;
+            bool rise = (starting && !lastStarting) || (high && !lastSpeedHigh);
+            bool fall = (!starting && lastStarting) || (!high && lastSpeedHigh);
+            if (rise || fall)
+            {
+                string m;
+                bool ok = Devices.Motor.WriteControl(rise ? StarterMotor.CtrlStart : StarterMotor.CtrlStop,
+                    "起动电机启停控制", out m);
+                if (ok) st.Tx++;
+                VarBus.Set("电机数据存储标志", rise);
+                App.Log("起动电机启停控制：" + m);
+            }
+            lastStarting = starting;
+            lastSpeedHigh = high;
+
             Devices.Motor.Poll();
             if (!linkSim)
             {
@@ -819,8 +842,9 @@ namespace ProductCtrl
             st.Simulated = linkSim;
             ushort[] r = Devices.Motor.Registers;
             st.Detail = string.Format(CultureInfo.InvariantCulture,
-                "运行频率 {0:F2}Hz 设定 {1:F2}Hz 母线 {2:F1}V 电流 {3:F1}A 电压 {4:F1}V 转速 {5}",
-                r[0] / 100.0, r[1] / 100.0, r[2] / 10.0, r[3] / 10.0, r[4] / 10.0, r[5]);
+                "运行频率 {0:F2}Hz 设定 {1:F2}Hz 母线 {2:F1}V 电流 {3:F1}A 电压 {4:F1}V 转速 {5}；最近写帧 {6}",
+                r[0] / 10.0, r[1] / 10.0, r[2] / 10.0, r[3] / 100.0, r[4] / 1.0, r[5] * 10.0,
+                Devices.Motor.LastWriteFrame);
         }
     }
 
@@ -1692,6 +1716,26 @@ namespace ProductCtrl
             catch (Exception exShield)
             {
                 sb.AppendLine("光盾组包自检异常: " + exShield.Message);
+            }
+            sb.AppendLine("");
+            sb.AppendLine("-- 起动电机 Modbus 帧自检（原 起动电机启停控制 / 数据解析）--");
+            try
+            {
+                sb.Append(StarterMotor.SelfCheck());
+            }
+            catch (Exception exMotor)
+            {
+                sb.AppendLine("起动电机帧自检异常: " + exMotor.Message);
+            }
+            sb.AppendLine("");
+            sb.AppendLine("-- PXI TCP 组包自检（原 03.PackMsg[TCP].vi）--");
+            try
+            {
+                sb.Append(PxiLink.SelfCheck());
+            }
+            catch (Exception exPxi)
+            {
+                sb.AppendLine("PXI TCP 组包自检异常: " + exPxi.Message);
             }
             return sb.ToString();
         }

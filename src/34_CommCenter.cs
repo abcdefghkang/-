@@ -225,6 +225,15 @@ namespace ProductCtrl
                 btnBar.Controls.Add(lc); btnBar.Controls.Add(shieldLeftBox); btnBar.Controls.Add(wl);
                 btnBar.Controls.Add(rc); btnBar.Controls.Add(shieldRightBox); btnBar.Controls.Add(wr);
             }
+            if (idx == P_MOTOR)
+            {
+                // 原 起动电机启停控制.vi：0x6000 写 1 起动 / 5 停车
+                Button ws = MakeButton("起动电机", 304, 1);
+                ws.Click += delegate { MotorWrite(true); };
+                Button wp = MakeButton("停车", 400, 1);
+                wp.Click += delegate { MotorWrite(false); };
+                btnBar.Controls.Add(ws); btnBar.Controls.Add(wp);
+            }
             // 先加 Fill 状态、后加 Top 按钮条：Dock 按 z-order 逆序排，按钮条先占顶部 30px
             states[slot] = new Label();
             states[slot].Dock = DockStyle.Fill;
@@ -1140,6 +1149,9 @@ namespace ProductCtrl
                 g.Rows.Add(new string[] { "输出电压(V)", "0.0", "", "" });
                 g.Rows.Add(new string[] { "反馈转速", "0", "", "" });
                 g.Rows.Add(new string[] { "通讯状态", "", "", "" });
+                g.Rows.Add(new string[] { "最近写帧(06)", "", "0x6000 控制字", "" });
+                g.Rows.Add(new string[] { "写入状态", "", "起动=1 停车=5", "" });
+                g.Rows.Add(new string[] { "写帧计数", "0", "", "" });
             }
             string[] keys = new string[] {
                 "起动电机.运行频率(Hz)", "起动电机.设定频率(Hz)", "起动电机.母线电压(V)",
@@ -1150,6 +1162,22 @@ namespace ProductCtrl
                 g.Rows[r].Cells[1].Value = v == null ? "0" : FormatVal(v);
             }
             g.Rows[6].Cells[1].Value = CommHub.Motor.Status.Simulated ? "模拟/未连" : "在线";
+            g.Rows[7].Cells[1].Value = Devices.Motor.LastWriteFrame;
+            g.Rows[8].Cells[1].Value = Devices.Motor.LastWriteStatus;
+            g.Rows[9].Cells[1].Value = Devices.Motor.WriteCount.ToString();
+        }
+
+        // 起动电机手动起停：原 起动电机启停控制.vi 的 0x6000 写控制字
+        private void MotorWrite(bool start)
+        {
+            string msg;
+            bool ok = Devices.Motor.WriteControl(start ? StarterMotor.CtrlStart : StarterMotor.CtrlStop,
+                "起动电机控制", out msg);
+            if (ok) { CommHub.Motor.Status.Tx++; App.Log("起动电机控制：" + msg); }
+            VarBus.Set("起动电机.运行", start);
+            if (start) VarBus.Set("起动电机.目标转速", Devices.Motor.Speed);
+            else VarBus.Set("起动电机.目标转速", 0.0);
+            RefreshMotor(grids[P_MOTOR]);
         }
 
         private bool svRowsBuilt = false;

@@ -466,19 +466,27 @@ namespace ProductCtrl
     }
 
     // 起动电机变频器：原 起动电机串口_LV2.vi（VISA COM13，Init/Write/Read/Close）
-    // 与 起动电机数据解析.vi：标准变频器寄存器映射，Modbus 03 读 6 量 / 06 写控制字与频率
-    // 回读六量：运行频率 / 设定频率 / 母线电压 / 输出电流 / 输出电压 / 反馈转速
+    // 与 起动电机数据解析.vi / 起动电机启停控制.vi：
+    //   03 读 0x4000 起 6 个寄存器（÷10,÷10,÷10,÷100,÷1,×10）
+    //   06 写 0x6000 控制字：0x0001 起动 / 0x0005 停车（原 VI 常量帧，含 CRC 0xA56/0xC957）
     public sealed class StarterMotor
     {
+        public const ushort ReadRegBase = 0x4000;
+        public const ushort CtrlRegBase = 0x6000;
+        public const ushort CtrlStart = 0x0001;
+        public const ushort CtrlStop = 0x0005;
         public readonly SerialLink Link = new SerialLink();
         public byte Slave = 1;
-        public ushort RegBase = 0;
-        public ushort CtrlReg = 1;
-        public ushort FreqReg = 2;
+        public ushort RegBase = ReadRegBase;
+        public ushort CtrlReg = CtrlRegBase;
+        public ushort FreqReg = 2;   // 保留字段：原工程未给出设定频率写帧，不用它下发
         public double Speed = 0;
         public bool Running = false;
         public ushort[] Registers = new ushort[6];
         public string LastError = "";
+        public string LastWriteFrame = "";
+        public string LastWriteStatus = "未写入";
+        public int WriteCount;
 
         public bool Open(string com, int baud, out string msg)
         {
@@ -490,15 +498,64 @@ namespace ProductCtrl
             return Link.Open(com, baud, par, bits, stop, out msg);
         }
 
+        // 原 起动电机启停控制.vi 的 06 写控制字帧（0x6000 = 1 起动 / 5 停车）
+        public bool WriteControl(ushort value, string source, out string msg)
+        {
+            byte[] req = Modbus.BuildWriteSingle(Slave, CtrlReg, value);
+            LastWriteFrame = LightShield.Hex(req);
+            WriteCount++;
+            bool ok;
+            if (Link.Simulated)
+            {
+                if (App.AllowSimData)
+                {
+                    LastWriteStatus = "数据模拟：已写控制字 " + value.ToString("X4");
+                    ok = true;
+                }
+                else
+                {
+                    LastWriteStatus = "端口未连接，仅组帧未写硬件";
+                    ok = false;
+                }
+            }
+            else
+            {
+                string m;
+                if (!Link.Write(req, req.Length, out m)) { LastError = m; LastWriteStatus = "写串口失败：" + m; ok = false; }
+                else
+                {
+                    byte[] resp = Link.Read(8, 500);
+                    ok = resp.Length >= 8 && resp[0] == Slave && resp[1] == 0x06 && Modbus.Check(resp);
+                    LastWriteStatus = ok ? "已写控制字 " + value.ToString("X4") : "06 写无响应/CRC 错";
+                    if (!ok) LastError = LastWriteStatus;
+                }
+            }
+            msg = (string.IsNullOrEmpty(source) ? "" : source + "：") + LastWriteStatus + "；帧 " + LastWriteFrame;
+            return ok;
+        }
+
         private bool WriteReg(ushort reg, ushort value)
         {
-            byte[] req = Modbus.BuildWriteSingle(Slave, reg, value);
             string m;
-            if (!Link.Write(req, req.Length, out m)) { LastError = m; return false; }
-            byte[] resp = Link.Read(8, 500);
-            bool ok = resp.Length >= 8 && resp[0] == Slave && resp[1] == 0x06 && Modbus.Check(resp);
-            if (!ok) LastError = "06 写无响应/CRC 错";
-            return ok;
+            return WriteControl(value, "电机寄存器 " + reg.ToString("X4"), out m);
+        }
+
+        // 离线自检：原 03 读帧与 06 起动/停车帧逐字节核对
+        public static string SelfCheck()
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("起动电机 Modbus 帧自检（原 起动电机串口_LV2 / 起动电机启停控制）：");
+            byte[] rd = Modbus.BuildRead(1, ReadRegBase, 6);
+            byte[] st = Modbus.BuildWriteSingle(1, CtrlRegBase, CtrlStart);
+            byte[] sp = Modbus.BuildWriteSingle(1, CtrlRegBase, CtrlStop);
+            bool ok = LightShield.Hex(rd) == "01 03 40 00 00 06 D0 08" &&
+                      LightShield.Hex(st) == "01 06 60 00 00 01 56 0A" &&
+                      LightShield.Hex(sp) == "01 06 60 00 00 05 57 C9";
+            sb.AppendLine("  [" + (ok ? "OK" : "FAIL") + "] 读 03 " + LightShield.Hex(rd));
+            sb.AppendLine("  [" + (ok ? "OK" : "FAIL") + "] 起动 " + LightShield.Hex(st));
+            sb.AppendLine("  [" + (ok ? "OK" : "FAIL") + "] 停车 " + LightShield.Hex(sp));
+            sb.AppendLine("起动电机帧合计 " + (ok ? "通过" : "未通过"));
+            return sb.ToString();
         }
 
         // 03 读 6 个连续寄存器（运行频率/设定频率/母线电压/输出电流/输出电压/反馈转速）
@@ -524,11 +581,8 @@ namespace ProductCtrl
         {
             Speed = percent;
             Running = true;
-            if (!Link.Simulated)
-            {
-                WriteReg(CtrlReg, 1);
-                WriteReg(FreqReg, (ushort)Math.Round(percent * 100));
-            }
+            string m;
+            WriteControl(CtrlStart, "起动电机启停控制", out m);
             VarBus.Set("起动电机.目标转速", percent);
             VarBus.Set("起动电机.运行", true);
         }
@@ -536,7 +590,8 @@ namespace ProductCtrl
         public void Stop()
         {
             Running = false; Speed = 0;
-            if (!Link.Simulated) WriteReg(CtrlReg, 0);
+            string m;
+            WriteControl(CtrlStop, "起动电机启停控制", out m);
             VarBus.Set("起动电机.目标转速", 0.0);
             VarBus.Set("起动电机.运行", false);
         }
@@ -560,13 +615,14 @@ namespace ProductCtrl
             }
             ushort[] r = ReadRegisters();
             if (r.Length == 0) { VarBus.Set("起动电机.实际转速", 0.0); return; }
-            VarBus.Set("起动电机.运行频率(Hz)", (double)r[0] / 100.0, "Hz", "起动电机");
-            VarBus.Set("起动电机.设定频率(Hz)", (double)r[1] / 100.0, "Hz", "起动电机");
+            // 原 起动电机数据解析.vi 常量：/10 /10 /10 /100 /1 ×10
+            VarBus.Set("起动电机.运行频率(Hz)", (double)r[0] / 10.0, "Hz", "起动电机");
+            VarBus.Set("起动电机.设定频率(Hz)", (double)r[1] / 10.0, "Hz", "起动电机");
             VarBus.Set("起动电机.母线电压(V)", (double)r[2] / 10.0, "V", "起动电机");
-            VarBus.Set("起动电机.输出电流(A)", (double)r[3] / 10.0, "A", "起动电机");
-            VarBus.Set("起动电机.输出电压(V)", (double)r[4] / 10.0, "V", "起动电机");
-            VarBus.Set("起动电机.反馈转速", (double)r[5], "", "起动电机");
-            VarBus.Set("起动电机.实际转速", (double)r[5]);
+            VarBus.Set("起动电机.输出电流(A)", (double)r[3] / 100.0, "A", "起动电机");
+            VarBus.Set("起动电机.输出电压(V)", (double)r[4] / 1.0, "V", "起动电机");
+            VarBus.Set("起动电机.反馈转速", (double)r[5] * 10.0, "", "起动电机");
+            VarBus.Set("起动电机.实际转速", (double)r[5] * 10.0);
         }
     }
 
