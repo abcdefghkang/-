@@ -1353,6 +1353,434 @@ namespace ProductCtrl
     }
 
     // ============================================================
+    // 产品电接口参数监控：下发到板卡（DO）链路
+    //
+    // 原 产品参数监控.vi 逐事件帧核对（data/digest/lvkit_raw/monitor.txt）：
+    //   1) 「台架产品软控」Value Change：
+    //        台架产品软控.Controls[] 取索引 20 长度 10 的 10 个布尔控件
+    //        → Lv2g TestResource → Test Resource SysType Sifts(产品指令软控)
+    //        → 逐路 Action Data(APSC).vi(信号类型=5 Write DO)
+    //        对应 DOctl017..025（04/01 表产品指令软控 9 条）；第 10 路关线圈-软件
+    //        DOctl026 在 00_信号总表归产品指令软控、在 04/01 表归台架信号控制。
+    //   2) 「强制关闭-软件」Value Change → DOctl020（独立事件帧，重复写一次）。
+    //   3) 「左/右ATS台架控制」「左/右ATS保护切断」Value Change → DOctl027/028/029/030。
+    //   4) Timeout 帧：控制器上电 由 True→False 时把 强制关闭-软件 / 右ATS保护切断 /
+    //        左ATS保护切断 以 Value (Signaling)=False 写回 → 触发上面事件写 DO=0。
+    //   5) Timeout 第 6 拍（每 5 拍一次）：产品协议位状态监控buffer.vi(Action=Get)
+    //        → 组合逻辑扩充输出 自动 / 保护性停车 → 控制器上电 为真时 Action Data
+    //        (信号类型=5 Write DO) 写 DOctl002（自动）/ DOctl014（保护性停车）。
+    //   6) Timeout 帧第 2 拍急停/超限：阈值 math007/math008=107.0（左/右ATS转速%），
+    //        上电 5s 后上升沿触发：≥107 → 左/右ATS保护切断=True + 日志；
+    //        >107 → 强制关闭-软件=True + 日志「急停触发强制关闭！！」（C# MonitorDo.TickOverspeed）。
+    //   原工程未启用（未用）：
+    //        · 左/右ATS力矩马达控制电流（mA）→ 光盾 0x10 写 位于 Disable Structure 的
+    //          Disabled 分支，原现场未启用（C# 已在 §48 按原帧接通）；
+    //        · DOctl015/016/031/032 在 08_IO配置汇总.csv 可见=保存=N（备用 N/C）；
+    //        · 产品协议位状态监控buffer 的 扩充输出 只有 DOctl002/DOctl014 两路。
+    //
+    // C# 落地：原工程 Action Data(APSC) 把 DO 写到板卡输出缓冲；本工程没有独立
+    // DO 板卡驱动，这里把 DO 写缓冲落到 VarBus（键 = 信号名称 / 信号ID / DO.<ID>），
+    // 并在 IoConfig.Simulate 中跳过已下发的 DO，避免模拟采集把命令覆盖掉。
+    // ============================================================
+    internal static class MonitorDo
+    {
+        // 面板「台架产品软控」10 个开关（按 00_信号总表 产品指令软控 10 条 + 08 配置顺序）
+        public static readonly string[] SoftNames = {
+            "手动-软件","关-软件","地面气源-软件","强制关闭-软件","轮载信号-软件",
+            "识别信号0-软件","识别信号1-软件","识别信号2-软件","振动选择-软件","关线圈-软件"
+        };
+        public static readonly string[] SoftIds = {
+            "DOctl017","DOctl018","DOctl019","DOctl020","DOctl021",
+            "DOctl022","DOctl023","DOctl024","DOctl025","DOctl026"
+        };
+        // ATS阀控制 4 个下发布尔：左台架控制 / 右台架控制 / 左保护切断 / 右保护切断
+        public static readonly string[] AtsIds = { "DOctl027", "DOctl028", "DOctl029", "DOctl030" };
+        public static readonly string[] AtsNames = {
+            "左ATS台架控制","右ATS台架控制","左ATS保护切断","右ATS保护切断"
+        };
+
+        private static readonly Dictionary<string, bool> State =
+            new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+        private static readonly object Sync = new object();
+        public static int WriteCount;
+        public static string LastWrite = "";
+
+        public static SignalDef Find(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            for (int i = 0; i < IoConfig.Do.Count; i++)
+                if (string.Equals(IoConfig.Do[i].SignalId, id, StringComparison.OrdinalIgnoreCase))
+                    return IoConfig.Do[i];
+            return null;
+        }
+
+        public static bool HasCommand(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            lock (Sync) return State.ContainsKey(id);
+        }
+
+        public static bool TryState(string id, out bool on)
+        {
+            on = false;
+            if (string.IsNullOrEmpty(id)) return false;
+            lock (Sync) return State.TryGetValue(id, out on);
+        }
+
+        public static bool Write(string id, bool on, string source, bool quietWhenSame, out string msg)
+        {
+            SignalDef s = Find(id);
+            if (s == null)
+            {
+                msg = "未找到 DO 通道 " + id + "（08_IO配置汇总.csv）";
+                App.Log("DO写失败：" + msg);
+                return false;
+            }
+            string logMsg;
+            lock (Sync)
+            {
+                bool old;
+                bool had = State.TryGetValue(id, out old);
+                if (had && old == on && quietWhenSame)
+                {
+                    msg = id + " " + s.Name + "=" + (on ? "1" : "0") + "（未变化）";
+                    return true;
+                }
+                State[id] = on;
+                WriteCount++;
+                LastWrite = id + " " + s.Name + " = " + (on ? "1" : "0");
+                VarBus.Set("DO." + id, on, "bool", "DO输出");
+                VarBus.Set(id, on, "bool", "DO输出");
+                if (!string.IsNullOrEmpty(s.Name)) VarBus.Set(s.Name, on, "bool", "DO输出");
+                if (!string.IsNullOrEmpty(s.ParamName)) VarBus.Set(s.ParamName, on, "bool", "DO输出");
+                VarBus.Set("DO.最近写入", LastWrite, "", string.IsNullOrEmpty(source) ? "DO输出" : source);
+                msg = "DO写 " + LastWrite + "（" + source + "；对应原 Action Data(APSC) 信号类型=5 Write DO）";
+                logMsg = msg;
+            }
+            App.Log(logMsg);
+            try
+            {
+                if (DataRecorder.Recording) DataRecorder.AddEvent("DO输出", LastWrite + " 来源:" + source);
+            }
+            catch { }
+            return true;
+        }
+
+        // 原工程 Global.vi「控制器上电」：C# 由 ApscPowerFlow 在上电/下电时同步写入
+        public static bool ControllerPowered
+        {
+            get
+            {
+                bool b;
+                if (VarBus.TryGetBool("控制器上电", out b)) return b;
+                if (VarBus.TryGetBool("APSC上电", out b)) return b;
+                return false;
+            }
+        }
+
+        // 原 Timeout 帧：控制器上电 True→False，三个控件 Value(Signaling)=False → DO 置 0
+        public static bool ApplyControllerPowerOff()
+        {
+            string m;
+            bool a = Write("DOctl020", false, "控制器上电下降沿清零(强制关闭-软件)", true, out m);
+            bool b = Write("DOctl029", false, "控制器上电下降沿清零(左ATS保护切断)", true, out m);
+            bool c = Write("DOctl030", false, "控制器上电下降沿清零(右ATS保护切断)", true, out m);
+            return a && b && c;
+        }
+
+        // 产品协议位状态监控buffer.vi 组合逻辑扩充输出：
+        //   自动     = NOT(辅助动力开关-开 OR 辅助动力开关-关)  （开/关均无 → 自动位置）
+        //   保护性停车 = 地面气源起动IPU保护性停车 OR 左ATS保护性停车 OR 右ATS保护性停车
+        //               OR APU保护性停车 OR EPU保护性停车
+        // 组合逻辑判断信号名（2D 数组，两列分别对照 buffer VI Add 帧的两个 For Loop）：
+        //   col0 = [辅助动力开关-开, 辅助动力开关-关] → 两值合并（原 prim 1072 = Not Or = NOR）
+        //   col1 = [地面气源起动IPU保护性停车, 地面气源起动IPU保护性停车, 左ATS保护性停车,
+        //           右ATS保护性停车, APU保护性停车, EPU保护性停车] → Or Array Elements
+        public static bool ComputeAuto(bool switchOn, bool switchOff)
+        {
+            return !(switchOn || switchOff);
+        }
+
+        public static bool ComputeProtection(bool ipu, bool leftAts, bool rightAts, bool apu, bool epu)
+        {
+            if (ipu || leftAts || rightAts || apu || epu) return true;
+            return false;
+        }
+
+        public static bool Bit(string name)
+        {
+            bool b;
+            return VarBus.TryGetBool(name, out b) && b;
+        }
+
+        public static void EvaluateProtocol(out bool auto, out bool protection)
+        {
+            auto = ComputeAuto(Bit("辅助动力开关-开"), Bit("辅助动力开关-关"));
+            protection = ComputeProtection(
+                Bit("地面气源起动IPU保护性停车"),
+                Bit("左ATS保护性停车"),
+                Bit("右ATS保护性停车"),
+                Bit("APU保护性停车"),
+                Bit("EPU保护性停车"));
+        }
+
+        // 周期写 DOctl002（自动）/ DOctl014（保护性停车）
+        public static bool WriteProtocolOutputs(bool auto, bool protection, string source)
+        {
+            string m;
+            bool a = Write("DOctl002", auto, source + "·自动", true, out m);
+            bool b = Write("DOctl014", protection, source + "·保护性停车", true, out m);
+            return a && b;
+        }
+
+        // 原 产品参数监控.vi Timeout 帧第 2 拍「急停 / 超限」（反向核对 monitor.txt）：
+        //   阈值常量 math007=107.0 / math008=107.0 → 08 表 AI 左ATS转速(%) / 右ATS转速(%)
+        //   上电后 5s 才允许触发（原 VI 注释：上电后5s，完成自检才可触发急停，减少自检中误判）
+        //   左ATS转速(%) >= 107 → 左ATS保护切断=True + 日志「左ATS保护切断」
+        //   右ATS转速(%) >= 107 → 右ATS保护切断=True + 日志「右ATS保护切断」
+        //   左或右 > 107（严格大于）→ 强制关闭-软件=True + 日志「急停触发强制关闭！！」
+        //   均为门控后布尔量的上升沿触发（原 VI Feedback Node + Not Equal 边沿检测）。
+        public const double AtsOverspeedPct = 107.0;
+        public const int EmergencyDelayMs = 5000;
+        private static bool ovPowered, ovAny, ovLeft, ovRight;
+        private static DateTime ovPowerOnAt = DateTime.MinValue;
+
+        public static void ResetOverspeed()
+        {
+            ovPowered = false; ovAny = false; ovLeft = false; ovRight = false;
+            ovPowerOnAt = DateTime.MinValue;
+        }
+
+        public static bool TickOverspeed(bool powered, DateTime now, double leftPct, double rightPct, out string msg)
+        {
+            msg = "";
+            if (!powered) { ResetOverspeed(); return false; }
+            if (!ovPowered)
+            {
+                ovPowered = true;
+                ovPowerOnAt = now;
+                ovAny = false; ovLeft = false; ovRight = false;
+            }
+            bool gate = (now - ovPowerOnAt).TotalMilliseconds > EmergencyDelayMs;
+            bool leftOver = gate && leftPct >= AtsOverspeedPct;
+            bool rightOver = gate && rightPct >= AtsOverspeedPct;
+            bool anyOver = gate && (leftPct > AtsOverspeedPct || rightPct > AtsOverspeedPct);
+            bool fired = false;
+            if (anyOver && !ovAny)
+            {
+                string m;
+                Write("DOctl020", true, "急停触发强制关闭！！", true, out m);
+                App.Log("急停触发强制关闭！！");
+                msg += "急停触发强制关闭！！;";
+                fired = true;
+            }
+            if (leftOver && !ovLeft)
+            {
+                string m;
+                Write("DOctl029", true, "左ATS保护切断", true, out m);
+                App.Log("左ATS保护切断");
+                msg += "左ATS保护切断;";
+                fired = true;
+            }
+            if (rightOver && !ovRight)
+            {
+                string m;
+                Write("DOctl030", true, "右ATS保护切断", true, out m);
+                App.Log("右ATS保护切断");
+                msg += "右ATS保护切断;";
+                fired = true;
+            }
+            ovAny = anyOver; ovLeft = leftOver; ovRight = rightOver;
+            return fired;
+        }
+
+        // 自检：映射 / 写链 / 模拟不覆盖 / 下电清零 / 协议位组合逻辑
+        public static string SelfCheck()
+        {
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            sb.AppendLine("-- 产品参数监控 DO 下发自检（原 产品参数监控.vi 事件帧 / 产品协议位状态监控buffer.vi）--");
+            int pass = 0, total = 0;
+            Action<bool, string> chk = delegate(bool cond, string name)
+            {
+                total++;
+                if (cond) pass++;
+                sb.AppendLine("  [" + (cond ? "OK" : "FAIL") + "] " + name);
+            };
+
+            if (!IoConfig.Loaded)
+            {
+                string lm;
+                IoConfig.Load(out lm);
+            }
+
+            Dictionary<string, bool> saved = new Dictionary<string, bool>();
+            lock (Sync)
+            {
+                foreach (KeyValuePair<string, bool> kv in State) saved[kv.Key] = kv.Value;
+            }
+            int savedCount = WriteCount;
+            string savedLast = LastWrite;
+
+            // 1) 08 配置：DO 32 路；备用 015/016/031/032 可见/保存=N
+            chk(IoConfig.Do.Count == 32, "08_IO配置汇总.csv DO 通道 32 路（当前 " + IoConfig.Do.Count + "）");
+            SignalDef d015 = Find("DOctl015"), d016 = Find("DOctl016"),
+                      d031 = Find("DOctl031"), d032 = Find("DOctl032");
+            chk(d015 != null && d016 != null && d031 != null && d032 != null &&
+                !d015.Visible && !d015.Save && !d016.Visible && !d016.Save &&
+                !d031.Visible && !d031.Save && !d032.Visible && !d032.Save,
+                "备用 DO 015/016/031/032 可见=保存=N（原工程未用）");
+
+            // 2) 台架产品软控 10 路映射（名称按 08/00 表核对）
+            bool softOk = true;
+            for (int i = 0; i < SoftIds.Length; i++)
+            {
+                SignalDef sd = Find(SoftIds[i]);
+                if (sd == null || sd.Name != SoftNames[i]) softOk = false;
+            }
+            chk(softOk && SoftIds.Length == 10, "台架产品软控 10 个开关 → DOctl017~026 名称逐项一致");
+            chk(Find("DOctl020") != null && Find("DOctl020").Name == "强制关闭-软件",
+                "强制关闭-软件独立事件 → DOctl020");
+
+            // 3) ATS阀控制 4 路映射
+            bool atsOk = true;
+            for (int i = 0; i < AtsIds.Length; i++)
+            {
+                SignalDef sd = Find(AtsIds[i]);
+                if (sd == null) { atsOk = false; continue; }
+            }
+            chk(atsOk &&
+                Find("DOctl027").Name == "左ATS控制器/操作台切换" &&
+                Find("DOctl028").Name == "右ATS控制器/操作台切换" &&
+                Find("DOctl029").Name == "左ATS保护切断" &&
+                Find("DOctl030").Name == "右ATS保护切断",
+                "ATS阀控制 4 个控件 → DOctl027/028/029/030 通道一致");
+
+            // 4) Write DO 写链：VarBus 镜像 + 最近写入 + 状态
+            string m;
+            bool w1 = Write("DOctl020", true, "自检", false, out m);
+            bool s1; bool v1;
+            chk(w1 && TryState("DOctl020", out s1) && s1 &&
+                VarBus.TryGetBool("强制关闭-软件", out v1) && v1 &&
+                VarBus.TryGetBool("DO.DOctl020", out v1) && v1 &&
+                LastWrite == "DOctl020 强制关闭-软件 = 1",
+                "Write DO 写链：DOctl020=1 → VarBus 强制关闭-软件/DO.DOctl020=1，最近写入一致");
+            Write("DOctl020", false, "自检", false, out m);
+            chk(TryState("DOctl020", out s1) && !s1 &&
+                VarBus.TryGetBool("强制关闭-软件", out v1) && !v1,
+                "Write DO 写链：DOctl020=0 → VarBus 强制关闭-软件=0");
+
+            // 5) 模拟采集不覆盖已下发的 DO
+            Write("DOctl020", true, "自检", false, out m);
+            IoConfig.Simulate(1);
+            chk(VarBus.TryGetBool("强制关闭-软件", out v1) && v1,
+                "已下发的 DO 不被模拟采集覆盖（IoConfig.Simulate 跳过已命令通道）");
+
+            // 6) 协议位组合逻辑：自动=NOR(开,关)，保护性停车=OR(5 路保护)
+            chk(ComputeAuto(false, false) && !ComputeAuto(true, false) &&
+                !ComputeAuto(false, true) && !ComputeAuto(true, true),
+                "组合逻辑 自动 = NOT(辅助动力开关-开 OR 辅助动力开关-关)");
+            chk(!ComputeProtection(false, false, false, false, false) &&
+                ComputeProtection(true, false, false, false, false) &&
+                ComputeProtection(false, true, false, false, false) &&
+                ComputeProtection(false, false, true, false, false) &&
+                ComputeProtection(false, false, false, true, false) &&
+                ComputeProtection(false, false, false, false, true) &&
+                !ComputeProtection(false, false, false, false, false),
+                "组合逻辑 保护性停车 = OR(地面气源起动IPU/左ATS/右ATS/APU/EPU保护性停车)");
+            bool okA = WriteProtocolOutputs(true, false, "自检");
+            bool ps1, ps2;
+            chk(okA && TryState("DOctl002", out ps1) && ps1 &&
+                TryState("DOctl014", out ps2) && !ps2 &&
+                VarBus.TryGetBool("自动-灯", out v1) && v1 &&
+                VarBus.TryGetBool("保护性停车-灯", out v1) && !v1,
+                "协议位周期输出：DOctl002=自动 / DOctl014=保护性停车 写入对应通道");
+            WriteProtocolOutputs(false, true, "自检");
+            chk(TryState("DOctl002", out ps1) && !ps1 &&
+                TryState("DOctl014", out ps2) && ps2,
+                "协议位周期输出：自动=0 / 保护性停车=1 → DOctl002=0 / DOctl014=1");
+
+            // 7) 控制器上电下降沿：强制关闭-软件 + 左/右 ATS 保护切断 写 0
+            Write("DOctl020", true, "自检", false, out m);
+            Write("DOctl029", true, "自检", false, out m);
+            Write("DOctl030", true, "自检", false, out m);
+            bool offOk = ApplyControllerPowerOff();
+            bool z20, z29, z30;
+            chk(offOk &&
+                TryState("DOctl020", out z20) && !z20 &&
+                TryState("DOctl029", out z29) && !z29 &&
+                TryState("DOctl030", out z30) && !z30 &&
+                VarBus.TryGetBool("强制关闭-软件", out v1) && !v1 &&
+                VarBus.TryGetBool("左ATS保护切断", out v1) && !v1 &&
+                VarBus.TryGetBool("右ATS保护切断", out v1) && !v1,
+                "控制器上电下降沿：强制关闭-软件 / 左·右ATS保护切断 → DOctl020/029/030 置 0");
+
+            // 8) 急停/超限（原 Timeout 帧第 2 拍：math007/math008 阈值 107.0，上电 5s 后生效）
+            ResetOverspeed();
+            DateTime t0 = new DateTime(2026, 1, 1, 12, 0, 0);
+            Write("DOctl020", false, "自检", false, out m);
+            Write("DOctl029", false, "自检", false, out m);
+            Write("DOctl030", false, "自检", false, out m);
+            string om;
+            // 上电时刻首拍（门控计时起点）
+            TickOverspeed(true, t0, 0, 0, out om);
+            bool early = TickOverspeed(true, t0.AddMilliseconds(1000), 120.0, 120.0, out om);
+            bool y1, y2;
+            chk(!early && TryState("DOctl020", out y1) && !y1 &&
+                TryState("DOctl029", out y1) && !y1 &&
+                TryState("DOctl030", out y1) && !y1,
+                "急停/超限：上电未满 5s 不触发（原 VI 注释：上电后5s完成自检才可触发急停）");
+            bool fireL = TickOverspeed(true, t0.AddMilliseconds(5200), 107.5, 0, out om);
+            chk(fireL && om.Contains("急停触发强制关闭") && om.Contains("左ATS保护切断") &&
+                TryState("DOctl020", out y1) && y1 && TryState("DOctl029", out y2) && y2 &&
+                VarBus.TryGetBool("强制关闭-软件", out v1) && v1 &&
+                VarBus.TryGetBool("左ATS保护切断", out v1) && v1,
+                "急停/超限：左ATS转速 107.5% > 107 → 强制关闭-软件 / 左ATS保护切断 DO=1 并记日志");
+            bool fireR = TickOverspeed(true, t0.AddMilliseconds(5400), 107.5, 107.5, out om);
+            chk(fireR && om.Contains("右ATS保护切断") && !om.Contains("急停触发强制关闭") &&
+                TryState("DOctl030", out y1) && y1,
+                "急停/超限：右ATS转速 107.5% → 右ATS保护切断 DO=1（同侧已触发不重复）");
+            bool exact = TickOverspeed(true, t0.AddMilliseconds(5600), 107.0, 107.0, out om);
+            chk(!exact && TryState("DOctl029", out y1) && y1,
+                "急停/超限：恰为 107.0% 时保护切断保持已置位不重复、急停（严格大于）不触发");
+            TickOverspeed(false, t0.AddMilliseconds(5800), 0, 0, out om);
+            bool reEarly = TickOverspeed(true, t0.AddMilliseconds(6000), 107.5, 107.5, out om);
+            chk(!reEarly, "急停/超限：重新上电未满 5s 不触发（边沿状态随下电复位）");
+            ResetOverspeed();
+
+            // 还原自检前状态（不写日志的静默还原）
+            lock (Sync)
+            {
+                State.Clear();
+                foreach (KeyValuePair<string, bool> kv in saved) State[kv.Key] = kv.Value;
+                WriteCount = savedCount;
+                LastWrite = savedLast;
+            }
+            string[] restoreIds = { "DOctl002", "DOctl014", "DOctl020", "DOctl029", "DOctl030" };
+            for (int i = 0; i < restoreIds.Length; i++)
+            {
+                bool sv; bool had = saved.TryGetValue(restoreIds[i], out sv);
+                SignalDef sd = Find(restoreIds[i]);
+                if (sd == null) continue;
+                if (had)
+                {
+                    VarBus.Set(sd.Name, sv, "bool", "自检还原");
+                    VarBus.Set("DO." + restoreIds[i], sv, "bool", "自检还原");
+                    VarBus.Set(restoreIds[i], sv, "bool", "自检还原");
+                }
+                else
+                {
+                    VarBus.Set(sd.Name, false, "bool", "自检还原");
+                    VarBus.Set("DO." + restoreIds[i], false, "bool", "自检还原");
+                    VarBus.Set(restoreIds[i], false, "bool", "自检还原");
+                }
+            }
+
+            sb.AppendLine("产品参数监控 DO 下发合计 " + pass + "/" + total + " " + (pass == total ? "通过" : "未通过"));
+            return sb.ToString();
+        }
+    }
+
+    // ============================================================
     // 产品电接口参数监控（坐标 = 原 VI 位置整体右移 284 / 下移 94）
     // ============================================================
     public class MonitorPanel : Panel
@@ -1361,9 +1789,10 @@ namespace ProductCtrl
         // 信号回采：名称 / LED / 回采值 三列一组，直接从 IO 的 DI 信号取真值
         private readonly List<Label> fbVals = new List<Label>();
         private readonly List<SignalDef> fbSigs = new List<SignalDef>();
-        // 协议位 / 台架离散量：白框里只显示 0/1，灯与数值同一路
+        // 产品协议位监控：14 个协议位只读显示
         private readonly List<Label> bitVals = new List<Label>();
         private readonly List<string> bitKeys = new List<string>();
+        private readonly List<Button> bitLeds = new List<Button>();
         // 产品离散量动作记录
         private TextBox actLog;
         // 原 产品参数监控.vi 的两个 ATS 力矩马达电流输入：Value Change → 光盾 0x10 写寄存器 1
@@ -1372,6 +1801,23 @@ namespace ProductCtrl
         private bool[] lastDi;
         private readonly List<string> actLines = new List<string>();
         private DateTime lastActFlush = DateTime.MinValue;
+
+        // 台架产品软控 10 个可下发开关（DOctl017~026）
+        private readonly bool[] softStates = new bool[10];
+        private readonly Button[] softLeds = new Button[10];
+        private readonly Label[] softVals = new Label[10];
+        // ATS阀控制 4 个下发控件：0 左台架控制 / 1 右台架控制 / 2 左保护切断 / 3 右保护切断
+        private readonly bool[] atsStates = new bool[4];
+        private readonly Button[] atsBtns = new Button[4];
+        private readonly DateTime[] atsPulseUntil = new DateTime[4];
+        // 4 个回采指示灯（DIled001~004：左/右 指令采集、左/右 输出采集）
+        private readonly Button[] atsDiLeds = new Button[4];
+        private readonly SignalDef[] atsDiSigs = new SignalDef[4];
+        private static readonly string[] AtsDiIds = { "DIled001", "DIled002", "DIled003", "DIled004" };
+
+        private bool lastPowered;
+        private DateTime lastProtoWrite = DateTime.MinValue;
+        private ToolTip tip;
 
         public MonitorPanel()
         {
@@ -1386,6 +1832,7 @@ namespace ProductCtrl
         private void Build()
         {
             Fp.Render(this, 0, 32, Spec.MonRoot);
+            tip = new ToolTip();
             FillGroup("产品监测");
             FillGroup("电流监测");
             FillGroup("缓存参数");
@@ -1396,6 +1843,52 @@ namespace ProductCtrl
             FillGroup("ATS阀控制");
             FillGroup("ATS力矩马达电流模拟");
             actLog = FindTextBox(this, "产品离散量动作记录");
+
+            for (int i = 0; i < softStates.Length; i++)
+            {
+                bool on;
+                softStates[i] = MonitorDo.TryState(MonitorDo.SoftIds[i], out on) ? on : false;
+                SyncSoftVisual(i);
+            }
+            for (int i = 0; i < atsStates.Length; i++)
+            {
+                bool on;
+                atsStates[i] = MonitorDo.TryState(MonitorDo.AtsIds[i], out on) ? on : false;
+                atsPulseUntil[i] = DateTime.MinValue;
+                SyncAtsVisual(i);
+            }
+            lastPowered = MonitorDo.ControllerPowered;
+            HookTestStateButton();
+        }
+
+        // 底部「试验状态」：原 VI 是布尔控件，Value Change → StartLog/StopLog（C# TestSession）
+        private void HookTestStateButton()
+        {
+            Button b = FindButtonByTag(this, "试验状态");
+            if (b == null) return;
+            b.Cursor = Cursors.Hand;
+            b.Click += delegate { TestSession.Toggle(); };
+        }
+
+        private static Button FindButtonByTag(Control root, string tag)
+        {
+            foreach (Control c in root.Controls)
+            {
+                Button b = c as Button;
+                if (b != null && string.Equals(b.Tag as string, tag, StringComparison.Ordinal)) return b;
+                Button deep = FindButtonByTag(c, tag);
+                if (deep != null) return deep;
+            }
+            return null;
+        }
+
+        private static SignalDef FindDi(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            for (int i = 0; i < IoConfig.Di.Count; i++)
+                if (string.Equals(IoConfig.Di[i].SignalId, id, StringComparison.OrdinalIgnoreCase))
+                    return IoConfig.Di[i];
+            return null;
         }
 
         // 递归找到指定 Name 的多行文本框（Fp.TextArr 生成）
@@ -1494,20 +1987,64 @@ namespace ProductCtrl
             }
             if (label == "产品协议位监控")
             {
-                string[] bits = { "总线-地面", "轮载信号", "识别信号0", "识别信号1", "识别信号2", "辅助开关-开", "维护开关", "备份" };
+                // 原 VI 指示簇 14 个协议位（2 列 × 7 行）；只读显示协议解析结果
+                string[] bits = {
+                    "辅助动力开关-开", "自动",
+                    "辅助动力开关-关", "辅助动力维护开关-地面气源",
+                    "辅助动力维护开关-强制关闭", "发电机可加载",
+                    "齿轮箱滑油油量高", "齿轮箱滑油油量低",
+                    "上电自检通过", "总线-地面",
+                    "APU起动中", "APU运行",
+                    "APU停车中", "布尔 9"
+                };
                 for (int i = 0; i < bits.Length; i++)
                 {
                     int c = i % 2, r = i / 2;
-                    BitRow(g, bits[i], bits[i], 4 + c * 166, 6 + r * 56);
+                    BitRow(g, bits[i], bits[i], 4 + c * 166, 4 + r * 33);
                 }
                 return;
             }
             if (label == "台架产品软控")
             {
-                for (int i = 0; i < 10; i++)
+                // 原 VI：10 个布尔开关（2 列 × 5 行），Value Change → Action Data(APSC) Write DO
+                for (int i = 0; i < MonitorDo.SoftNames.Length; i++)
                 {
                     int c = i % 2, r = i / 2;
-                    BitRow(g, "台架离散量" + i, "台架离散量" + i, 4 + c * 166, 6 + r * 38);
+                    int x = 4 + c * 164, y = 4 + r * 38;
+                    string nm = MonitorDo.SoftNames[i];
+                    Label nl = Ui.Label(Ellipsis(nm, 100, Ui.FS), x, y, 102, Ui.LabelH);
+                    nl.Font = Ui.FS;
+                    nl.BackColor = Color.Transparent;
+                    g.Controls.Add(nl);
+                    if (tip != null) tip.SetToolTip(nl, nm);
+
+                    LedButton sw = new LedButton();
+                    sw.Location = new Point(x + 104, y);
+                    sw.Size = new Size(22, 22);
+                    sw.Round = false;
+                    sw.On = false;
+                    sw.Cursor = Cursors.Hand;
+                    sw.TabStop = false;
+                    sw.UseVisualStyleBackColor = false;
+                    sw.BackColor = Ui.FpLedOff;
+                    sw.Tag = null;
+                    int idx = i;
+                    sw.Click += delegate { OnSoftClick(idx); };
+                    g.Controls.Add(sw);
+                    softLeds[i] = sw;
+
+                    Label v = new Label();
+                    v.Location = new Point(x + 130, y);
+                    v.Size = new Size(28, Ui.LabelH);
+                    v.Text = "0";
+                    v.Font = Ui.FV;
+                    v.BackColor = Color.White;
+                    v.ForeColor = Ui.Text;
+                    v.BorderStyle = BorderStyle.Fixed3D;
+                    v.TextAlign = ContentAlignment.MiddleRight;
+                    v.UseCompatibleTextRendering = false;
+                    g.Controls.Add(v);
+                    softVals[i] = v;
                 }
                 return;
             }
@@ -1571,22 +2108,40 @@ namespace ProductCtrl
             }
             if (label == "ATS阀控制")
             {
-                // 335 宽放不下「名称+指令+值+输出+值+按钮」一行，改为每侧两行（上行指令、下行输出）
+                // 原 VI：左/右各一行 = 台架控制开关 + 指令/输出 两个回采灯 + 切断开关（4 个下发 DO）
                 string[] side = { "左", "右" };
                 for (int i = 0; i < 2; i++)
                 {
-                    int y = 2 + i * 52;
-                    Label l = Ui.Label(side[i] + "ATS台架控制", 2, y, 122, Ui.LabelH);
-                    g.Controls.Add(l);
-                    Label l2 = Ui.Label("指令", 126, y, 42, Ui.LabelH);
+                    int y = 8 + i * 42;
+                    Button bench = Ui.Btn(side[i] + "ATS台架控制", 3, y, 134, 28);
+                    bench.Font = Ui.FS;
+                    int bi = i;
+                    bench.Click += delegate { OnAtsClick(bi); };
+                    g.Controls.Add(bench);
+                    atsBtns[i] = bench;
+
+                    Label l2 = Ui.Label("指令", 142, y + 3, 30, 20);
+                    l2.Font = Ui.FS;
                     g.Controls.Add(l2);
-                    Label v1 = Ui.Value(side[i] + "ATS电磁铁指令采集", 168, y, 70, 22, "");
-                    g.Controls.Add(v1);
-                    Label l3 = Ui.Label("输出", 126, y + 26, 42, Ui.LabelH);
+                    LedButton d1 = MakeRoundLed(174, y + 4);
+                    g.Controls.Add(d1);
+                    atsDiLeds[i] = d1;
+                    atsDiSigs[i] = FindDi(AtsDiIds[i]);
+
+                    Label l3 = Ui.Label("输出", 198, y + 3, 30, 20);
+                    l3.Font = Ui.FS;
                     g.Controls.Add(l3);
-                    Label v2 = Ui.Value(side[i] + "ATS电磁铁输出采集", 168, y + 26, 70, 22, "");
-                    g.Controls.Add(v2);
-                    g.Controls.Add(Ui.Btn("切断", 242, y + 25, 60, 26));
+                    LedButton d2 = MakeRoundLed(230, y + 4);
+                    g.Controls.Add(d2);
+                    atsDiLeds[2 + i] = d2;
+                    atsDiSigs[2 + i] = FindDi(AtsDiIds[2 + i]);
+
+                    Button cut = Ui.Btn("切断", 254, y + 1, 76, 26);
+                    cut.Font = Ui.FS;
+                    int ci = 2 + i;
+                    cut.Click += delegate { OnAtsClick(ci); };
+                    g.Controls.Add(cut);
+                    atsBtns[ci] = cut;
                 }
                 return;
             }
@@ -1599,22 +2154,208 @@ namespace ProductCtrl
             }
         }
 
-        // 协议位 / 台架离散量的一行：名称 + 指示灯 + 0/1 白框（总宽 126，335 的组正好放两列）
+        private static LedButton MakeRoundLed(int x, int y)
+        {
+            LedButton b = new LedButton();
+            b.Location = new Point(x, y);
+            b.Size = new Size(20, 20);
+            b.Round = true;
+            b.On = false;
+            b.TabStop = false;
+            b.UseVisualStyleBackColor = false;
+            b.BackColor = Ui.FpLedOff;
+            b.Tag = null;
+            return b;
+        }
+
+        // ---- 台架产品软控 10 个开关：原 VI 事件帧「台架产品软控」Value Change ----
+        private void OnSoftClick(int idx)
+        {
+            if (idx < 0 || idx >= softStates.Length) return;
+            softStates[idx] = !softStates[idx];
+            SyncSoftVisual(idx);
+            // 原 VI 会读取簇内全部 10 个控件当前值并逐路写 DO（04 表 9 条 + 00 表第 10 条）
+            string m;
+            for (int i = 0; i < MonitorDo.SoftIds.Length; i++)
+                MonitorDo.Write(MonitorDo.SoftIds[i], softStates[i], "台架产品软控", true, out m);
+            // 原 VI 另有独立的「强制关闭-软件」Value Change 帧 → 再写一次 DOctl020
+            if (MonitorDo.SoftIds[idx] == "DOctl020")
+                MonitorDo.Write("DOctl020", softStates[idx], "强制关闭-软件", true, out m);
+        }
+
+        private void SyncSoftVisual(int i)
+        {
+            if (i < 0 || i >= softStates.Length) return;
+            if (softLeds[i] != null) Ui.SetLed(softLeds[i], softStates[i]);
+            if (softVals[i] != null) softVals[i].Text = softStates[i] ? "1" : "0";
+        }
+
+        private void SyncSoftFromDo()
+        {
+            for (int i = 0; i < softStates.Length; i++)
+            {
+                bool on;
+                if (!MonitorDo.TryState(MonitorDo.SoftIds[i], out on)) continue;
+                if (on == softStates[i]) continue;
+                softStates[i] = on;
+                SyncSoftVisual(i);
+            }
+        }
+
+        // ---- ATS阀控制 4 个下发控件 ----
+        private void OnAtsClick(int idx)
+        {
+            if (idx < 0 || idx >= atsStates.Length) return;
+            bool newVal = !atsStates[idx];
+            atsStates[idx] = newVal;
+            string m;
+            MonitorDo.Write(MonitorDo.AtsIds[idx], newVal, MonitorDo.AtsNames[idx], false, out m);
+            if (idx < 2)
+                atsPulseUntil[idx] = newVal ? DateTime.Now.AddMilliseconds(1000) : DateTime.MinValue;
+            SyncAtsVisual(idx);
+        }
+
+        private void SyncAtsVisual(int i)
+        {
+            if (i < 0 || i >= atsStates.Length) return;
+            Button b = atsBtns[i];
+            if (b == null) return;
+            b.BackColor = atsStates[i] ? Color.FromArgb(0, 138, 0) : Color.FromArgb(233, 233, 233);
+            b.ForeColor = atsStates[i] ? Color.White : Ui.Text;
+            b.FlatAppearance.BorderColor = atsStates[i] ? Color.FromArgb(0, 90, 0) : Ui.Sh;
+        }
+
+        private void SyncAtsFromDo()
+        {
+            for (int i = 0; i < atsStates.Length; i++)
+            {
+                bool on;
+                if (!MonitorDo.TryState(MonitorDo.AtsIds[i], out on)) continue;
+                if (on == atsStates[i]) continue;
+                atsStates[i] = on;
+                if (i < 2) atsPulseUntil[i] = DateTime.MinValue;
+                SyncAtsVisual(i);
+            }
+        }
+
+        private void RefreshAtsDi()
+        {
+            for (int i = 0; i < atsDiLeds.Length; i++)
+            {
+                if (atsDiSigs[i] == null) atsDiSigs[i] = FindDi(AtsDiIds[i]);
+                bool on = false;
+                SignalDef s = atsDiSigs[i];
+                if (s != null)
+                {
+                    bool v;
+                    if (VarBus.TryGetBool(s.Name, out v)) on = v;
+                    else if (!string.IsNullOrEmpty(s.ParamName) && VarBus.TryGetBool(s.ParamName, out v)) on = v;
+                }
+                if (atsDiLeds[i] != null) Ui.SetLed(atsDiLeds[i], on);
+            }
+        }
+
+        // 时间驱动的原 VI Timeout 帧行为
+        private void TickMonitorAutomation()
+        {
+            // 1) 控制器上电 True→False：原 VI 把 3 个控件 Value(Signaling)=False → DO 写 0
+            bool nowPowered = MonitorDo.ControllerPowered;
+            if (lastPowered && !nowPowered)
+            {
+                MonitorDo.ApplyControllerPowerOff();
+                for (int i = 0; i < softStates.Length; i++)
+                {
+                    if (MonitorDo.SoftIds[i] == "DOctl020")
+                    {
+                        softStates[i] = false;
+                        SyncSoftVisual(i);
+                    }
+                }
+                atsStates[2] = false;
+                atsStates[3] = false;
+                atsPulseUntil[2] = DateTime.MinValue;
+                atsPulseUntil[3] = DateTime.MinValue;
+                SyncAtsVisual(2);
+                SyncAtsVisual(3);
+                App.Log("控制器下电：强制关闭-软件 / 左ATS保护切断 / 右ATS保护切断 已复位并写 DO");
+            }
+            lastPowered = nowPowered;
+
+            // 2) 原 VI Timeout 第 2 拍：急停 / ATS 超限（阈值 107%，上电 5s 后生效，上升沿触发）
+            DateTime now = DateTime.Now;
+            if (nowPowered)
+            {
+                double lp, rp;
+                if (!VarBus.TryGetDouble("左ATS转速(%)", out lp)) VarBus.TryGetDouble("Natsl_p", out lp);
+                if (!VarBus.TryGetDouble("右ATS转速(%)", out rp)) VarBus.TryGetDouble("Natsr_p", out rp);
+                string om;
+                if (MonitorDo.TickOverspeed(true, now, lp, rp, out om))
+                {
+                    bool st;
+                    if (MonitorDo.TryState("DOctl020", out st) && st && !softStates[3])
+                    {
+                        softStates[3] = true;
+                        SyncSoftVisual(3);
+                    }
+                    if (MonitorDo.TryState("DOctl029", out st) && st && !atsStates[2])
+                    {
+                        atsStates[2] = true;
+                        SyncAtsVisual(2);
+                    }
+                    if (MonitorDo.TryState("DOctl030", out st) && st && !atsStates[3])
+                    {
+                        atsStates[3] = true;
+                        SyncAtsVisual(3);
+                    }
+                }
+            }
+            else MonitorDo.ResetOverspeed();
+
+            // 3) 原 VI 主循环：左/右ATS台架控制 置 True 后 1000ms 自动复位为 False
+            for (int i = 0; i < 2; i++)
+            {
+                if (!atsStates[i]) continue;
+                if (now < atsPulseUntil[i]) continue;
+                atsStates[i] = false;
+                atsPulseUntil[i] = DateTime.MinValue;
+                string m;
+                MonitorDo.Write(MonitorDo.AtsIds[i], false, MonitorDo.AtsNames[i] + " 1s自动复位", true, out m);
+                SyncAtsVisual(i);
+            }
+
+            // 3) 原 VI Timeout 第 6 拍：控制器上电为真时，每 5 拍把 自动 / 保护性停车 写 DO
+            if (nowPowered && (now - lastProtoWrite).TotalMilliseconds >= 480)
+            {
+                lastProtoWrite = now;
+                bool auto, prot;
+                MonitorDo.EvaluateProtocol(out auto, out prot);
+                MonitorDo.WriteProtocolOutputs(auto, prot, "产品协议位监控");
+            }
+        }
+
+        // 协议位 / 台架离散量的一行：名称 + 指示灯 + 0/1 白框（总宽 160，335 的组正好放两列）
         private void BitRow(Panel g, string key, string name, int x, int y)
         {
-            Label nl = Ui.Label(name, x, y, 96, Ui.LabelH);
+            string shown = Ellipsis(name, 94, Ui.FS);
+            Label nl = Ui.Label(shown, x, y, 96, Ui.LabelH);
             nl.Font = Ui.FS;
             nl.BackColor = Color.Transparent;
             g.Controls.Add(nl);
+            if (tip != null) tip.SetToolTip(nl, name);
 
-            Button led = Ui.Led("", x + 98, y, 20, Ui.LabelH);
+            LedButton led = new LedButton();
+            led.Location = new Point(x + 98, y);
+            led.Size = new Size(20, 20);
+            led.Round = true;
+            led.On = false;
             led.BackColor = Ui.FpLedOff;
-            led.Tag = key + "灯";
-            if (!Ui.LedKeys.Contains(key + "灯")) Ui.LedKeys.Add(key + "灯");
+            led.TabStop = false;
+            led.UseVisualStyleBackColor = false;
+            led.Tag = null;
             g.Controls.Add(led);
 
             Label v = new Label();
-            v.Location = new Point(x + 118, y);
+            v.Location = new Point(x + 120, y);
             v.Size = new Size(38, Ui.LabelH);
             v.Text = "0";
             v.Font = Ui.FV;
@@ -1627,7 +2368,8 @@ namespace ProductCtrl
             g.Controls.Add(v);
 
             bitVals.Add(v);
-            bitKeys.Add(key + "灯");
+            bitKeys.Add(key);
+            bitLeds.Add(led);
         }
 
         // 按像素宽度截断并加省略号（比按字数截断更贴合实际列宽）
@@ -1719,8 +2461,12 @@ namespace ProductCtrl
 
         public void RefreshValues()
         {
-            if (VarBus.TotalVersion == lastVersion) return;
-            lastVersion = VarBus.TotalVersion;
+            // 时间驱动的下发/复位/协议位周期写（即使 VarBus 版本没变也要跑）
+            TickMonitorAutomation();
+
+            long ver = VarBus.TotalVersion;
+            if (ver == lastVersion) return;
+            lastVersion = ver;
             Ui.BindTree(this);
             atsSync = true;
             try
@@ -1734,12 +2480,18 @@ namespace ProductCtrl
                 bool on;
                 if (VarBus.TryGetBool(fbSigs[i].Name, out on)) fbVals[i].Text = on ? "1" : "0";
             }
+            bool autoBit, protBit;
+            MonitorDo.EvaluateProtocol(out autoBit, out protBit);
             for (int i = 0; i < bitVals.Count; i++)
             {
-                bool on;
-                if (!VarBus.TryGetBool(bitKeys[i], out on)) on = false;
+                string key = bitKeys[i];
+                bool on = key == "自动" ? autoBit : MonitorDo.Bit(key);
                 bitVals[i].Text = on ? "1" : "0";
+                if (i < bitLeds.Count && bitLeds[i] != null) Ui.SetLed(bitLeds[i], on);
             }
+            SyncSoftFromDo();
+            SyncAtsFromDo();
+            RefreshAtsDi();
             TrackDiscreteActions();
         }
     }

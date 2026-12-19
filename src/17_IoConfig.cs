@@ -151,6 +151,9 @@ namespace ProductCtrl
             for (int i = 0; i < Do.Count; i++)
             {
                 SignalDef s = Do[i];
+                // 原 产品参数监控.vi 等已下发（Action Data APSC 信号类型=5 Write DO）过的通道：
+                // 保持命令值，模拟采集不得覆盖（键写链见 MonitorDo.Write）
+                if (MonitorDo.HasCommand(s.SignalId)) continue;
                 bool on = ((tick / 15 + i) % 4) == 0;
                 VarBus.Set(s.Name, on, "bool", s.Board);
                 if (!string.IsNullOrEmpty(s.ParamName)) VarBus.Set(s.ParamName, on, "bool", s.Board);

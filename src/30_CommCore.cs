@@ -1746,6 +1746,15 @@ namespace ProductCtrl
             {
                 sb.AppendLine("APSC 电源流程自检异常: " + exPwr.Message);
             }
+            sb.AppendLine("");
+            try
+            {
+                sb.Append(MonitorDo.SelfCheck());
+            }
+            catch (Exception exMon)
+            {
+                sb.AppendLine("产品参数监控 DO 下发自检异常: " + exMon.Message);
+            }
             return sb.ToString();
         }
 
