@@ -105,6 +105,7 @@ namespace ProductCtrl
             miRecToggle.Click += delegate { M_ToggleRecord(); };
             mData.DropDownItems.Add(miRecToggle);
             mData.DropDownItems.Add("添加事件标记…", null, delegate { M_AddMark(); });
+            mData.DropDownItems.Add("保存设置…", null, delegate { new SaveOptionsForm().ShowDialog(this); });
             mData.DropDownItems.Add(new ToolStripSeparator());
             mData.DropDownItems.Add("数据回放…", null, delegate { OpenReplay(""); });
             mData.DropDownItems.Add("打开最近一次记录", null, delegate { OpenReplay(DataRecorder.LatestFile()); });

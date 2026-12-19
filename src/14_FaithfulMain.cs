@@ -403,6 +403,11 @@ namespace ProductCtrl
             RiuProtocol.Load(out rmsg);
             IoConfig.Load(out iomsg);
 
+            // TDMS 首次初始化预热：NI USI 首次建文件偶发 Out of memory（时序问题，
+            // 初始化完成一次后即稳定）。进程早期先建+删临时文件，确保在任何通道
+            // 打开之前完成初始化。
+            TdmsStore.Warmup();
+
             // --setproto=<版本键|协议名|old>：命令行真实切换当前协议（写协议库状态表，运维/验证用）
             //   --setproto=2019 / 2034 / J4900-2019-A / 2034全电台 → 切到新协议
             //   --setproto=old → 停用新协议，回到「协议版本加载」表里的老协议
@@ -423,6 +428,19 @@ namespace ProductCtrl
                     sok = ProtocolState.SwitchToNew(sv, true, out sm2);
                 Console.WriteLine(sm2);
                 Environment.Exit(sok ? 0 : 2);
+            }
+
+            // --tdmscheck=<tdms文件>：只读浏览 TDMS 结构（组/通道/属性/条数/首末值），TDMS 落盘验收用
+            for (int i = 0; i < args.Length; i++)
+            {
+                if (!args[i].StartsWith("--tdmscheck=")) continue;
+                Console.WriteLine(TdmsStore.Verify(args[i].Substring(12).Trim('"')));
+                Environment.Exit(0);
+            }
+            if (args.Length > 0 && args[0] == "--tdmsdiag")
+            {
+                Console.WriteLine(TdmsStore.Diag());
+                Environment.Exit(0);
             }
 
             for (int i = 0; i < args.Length; i++)

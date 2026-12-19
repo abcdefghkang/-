@@ -29,6 +29,11 @@ namespace ProductCtrl
         public string Unit;
         public double Lsb;
         public string Device;
+        // TDMS 通道属性（原工程 01_Create TDMS file.vi 对 接收值 组通道设的三个属性）：
+        // 协议信号解析定义表的 传感器Max / 传感器Min / 信号100% 列，缺列时为 NaN 不写属性
+        public double SensorMin = double.NaN;
+        public double SensorMax = double.NaN;
+        public double Scale100 = double.NaN;
         public bool Signed { get { return Kind == "I16" || Kind == "I8"; } }
         public bool IsBit { get { return LenBits == 1 || Kind == "bit"; } }
         public override string ToString() { return Name; }
@@ -133,6 +138,9 @@ namespace ProductCtrl
             int iLsb = Col(head, "LSB");
             int iKind = Col(head, "信号类型");
             int iDev = Col(head, "所属设备");
+            int iSMax = Col(head, "传感器Max");
+            int iSMin = Col(head, "传感器Min");
+            int iS100 = Col(head, "信号100%");
 
             for (int i = 1; i < lines.Length; i++)
             {
@@ -145,7 +153,9 @@ namespace ProductCtrl
                 if (!int.TryParse(Cell(c, iOff), out off)) continue;
                 if (!int.TryParse(Cell(c, iLen), out len) || len <= 0) continue;
                 AddField(msgId, Cell(c, iName).Trim(), off, len, Cell(c, iKind).Trim(),
-                    Cell(c, iUnit).Trim(), Cell(c, iLsb), Cell(c, iDev).Trim());
+                    Cell(c, iUnit).Trim(), Cell(c, iLsb), Cell(c, iDev).Trim(),
+                    iSMax >= 0 ? Cell(c, iSMax) : "", iSMin >= 0 ? Cell(c, iSMin) : "",
+                    iS100 >= 0 ? Cell(c, iS100) : "");
             }
 
             loaded = Fields.Count > 0;
@@ -154,9 +164,9 @@ namespace ProductCtrl
             return loaded;
         }
 
-        // 把一个字段加入索引（CSV 与 Access 分表共用）
+        // 把一个字段加入索引（CSV 与 Access 分表共用；Min/Max/100% 缺列传空串）
         private static bool AddField(int msgId, string name, int off, int len, string kind,
-            string unit, string lsbText, string dev)
+            string unit, string lsbText, string dev, string sMax, string sMin, string s100)
         {
             if (name.Length == 0 || len <= 0) return false;
             RiuField f = new RiuField();
@@ -171,6 +181,10 @@ namespace ProductCtrl
             if (!double.TryParse((lsbText ?? "").Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out lsb) || lsb == 0)
                 lsb = 1;
             f.Lsb = lsb;
+            double d;
+            if (double.TryParse((sMax ?? "").Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out d)) f.SensorMax = d;
+            if (double.TryParse((sMin ?? "").Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out d)) f.SensorMin = d;
+            if (double.TryParse((s100 ?? "").Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out d)) f.Scale100 = d;
 
             Fields.Add(f);
             List<RiuField> list;
@@ -255,6 +269,7 @@ namespace ProductCtrl
             using (OleDbDataReader r = q.ExecuteReader())
             {
                 int iMsg = -1, iName = -1, iLen = -1, iOff = -1, iUnit = -1, iLsb = -1, iKind = -1, iDev = -1;
+                int iSMax = -1, iSMin = -1, iS100 = -1;
                 for (int i = 0; i < r.FieldCount; i++)
                 {
                     string nm = r.GetName(i).Trim();
@@ -266,6 +281,9 @@ namespace ProductCtrl
                     else if (nm == "LSB") iLsb = i;
                     else if (nm == "信号类型") iKind = i;
                     else if (nm == "所属设备") iDev = i;
+                    else if (nm == "传感器Max") iSMax = i;
+                    else if (nm == "传感器Min") iSMin = i;
+                    else if (nm == "信号100%") iS100 = i;
                 }
                 if (iMsg < 0 || iName < 0 || iOff < 0 || iLen < 0) return 0;
                 while (r.Read())
@@ -278,7 +296,9 @@ namespace ProductCtrl
                         iKind >= 0 ? DbStr(r, iKind).Trim() : "",
                         iUnit >= 0 ? DbStr(r, iUnit).Trim() : "",
                         iLsb >= 0 ? DbStr(r, iLsb).Trim() : "",
-                        iDev >= 0 ? DbStr(r, iDev).Trim() : "")) cnt++;
+                        iDev >= 0 ? DbStr(r, iDev).Trim() : "",
+                        iSMax >= 0 ? DbStr(r, iSMax) : "", iSMin >= 0 ? DbStr(r, iSMin) : "",
+                        iS100 >= 0 ? DbStr(r, iS100) : "")) cnt++;
                 }
             }
             return cnt;
@@ -349,6 +369,25 @@ namespace ProductCtrl
                 n++;
             }
             return n;
+        }
+
+        // 纯解析（不写 VarBus、不更新缓存）：TDMS 接收值/发送值 通道数据用，
+        // 对应原 01_ReceiveDataSolve.vi / 02_SendDataSolve.vi 返回的 数据名称 + 值。
+        public static void Evaluate(int msgId, byte[] data, List<string> names, List<double> values)
+        {
+            List<RiuField> list;
+            if (!ByMsg.TryGetValue(msgId, out list) || data == null) return;
+            for (int i = 0; i < list.Count; i++)
+            {
+                RiuField f = list[i];
+                uint raw = RiuBits.Get(data, f.OffsetBits, f.LenBits);
+                double v;
+                if (f.IsBit) v = raw != 0 ? 1 : 0;
+                else if (f.Signed) v = RiuBits.Sign(raw, f.LenBits) * f.Lsb;
+                else v = raw * f.Lsb;
+                names.Add(f.Name);
+                values.Add(v);
+            }
         }
 
         // 组一帧报文；values 为空则按 0 值成帧，并自动写校验和1/2

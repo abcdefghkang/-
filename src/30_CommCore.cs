@@ -110,6 +110,34 @@ namespace ProductCtrl
         public string LastRxHex = "";
         public string LastTxHex = "";
 
+        // 逐帧捕获（TDMS 存储，对应原工程 Rec4B/Rec4C/SaveSend4B/SaveSend4C/Error4B/Error4C 缓存）：
+        // 收/发/校验错帧原始字节，由 TdmsStore 周期取走；上限自保护（超出丢最旧）
+        public readonly List<byte[]> RxFrameLog = new List<byte[]>();
+        public readonly List<byte[]> TxFrameLog = new List<byte[]>();
+        public readonly List<byte[]> ErrFrameLog = new List<byte[]>();
+        private const int FrameLogCap = 4000;
+
+        private void LogFrame(List<byte[]> list, byte[] frame)
+        {
+            lock (list)
+            {
+                if (list.Count >= FrameLogCap) list.RemoveAt(0);
+                list.Add((byte[])frame.Clone());
+            }
+        }
+
+        // 取走全部已捕获帧（TDMS 批量落盘用）
+        public int DrainFrames(List<byte[]> list, List<byte[]> into)
+        {
+            lock (list)
+            {
+                for (int i = 0; i < list.Count; i++) into.Add(list[i]);
+                int n = list.Count;
+                list.Clear();
+                return n;
+            }
+        }
+
         public Riu422Channel(string name)
         {
             st.Name = name;
@@ -214,6 +242,7 @@ namespace ProductCtrl
             // 日期/时间字段自动取系统时间（同原 LabVIEW 01_Obtain Date And Time 下发链）
             RiuProtocol.FillDateTime(TxMsgId, frame);
             LastTxHex = HexOf(frame);
+            LogFrame(TxFrameLog, frame);
 
             if (!link.Simulated)
             {
@@ -261,9 +290,11 @@ namespace ProductCtrl
             if (!RiuProtocol.CheckSum(RxMsgId, frame))
             {
                 st.LastError = "校验和错误";
+                LogFrame(ErrFrameLog, frame);   // 原工程 Error4B/4C 缓存：错帧源码也进 TDMS
                 return false;
             }
             LastRxHex = HexOf(frame);
+            LogFrame(RxFrameLog, frame);
             int off = RiuProtocol.ByteOffsetOf(RxMsgId, "帧计数字");
             if (off < 0) off = RiuProtocol.ByteOffsetOf(RxMsgId, "包计数字");
             if (off >= 0 && off < frame.Length)
@@ -1758,6 +1789,16 @@ namespace ProductCtrl
             catch (Exception exMon)
             {
                 sb.AppendLine("产品参数监控 DO 下发自检异常: " + exMon.Message);
+            }
+            sb.AppendLine("");
+            sb.AppendLine("-- TDMS 存储自检（原 01_Create TDMS file / 02_SaveData / 06_SaveEventData 结构）--");
+            try
+            {
+                sb.Append(TdmsStore.SelfCheck());
+            }
+            catch (Exception exTdms)
+            {
+                sb.AppendLine("TDMS 存储自检异常: " + exTdms.Message);
             }
             return sb.ToString();
         }

@@ -1,28 +1,29 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using System.Windows.Forms;
 
 namespace ProductCtrl
 {
     // ============================================================
     // 数据保存（复刻原工程「TDMS 存储」链路）
     //
-    // 原工程做法（见 工程解析报告 §39/§40 与 TMDS存储 子VI）：
+    // 原工程做法（TMDS存储 子VI，还原归档 AIXML 已逐帧核对，见 40_TdmsStore.cs 头注）：
     //   · 主界面「试验状态」Value Change → 队列 → TCP StartLog / StopLog；
-    //   · 上位机 01_Create TDMS file.vi 建文件（文件名 %Y_%m_%d_%Hh%Mm%Ss，目录 应用程序\data\），
-    //     02_SaveData.vi 每周期追加 RIU4B/4C 接收源码·接收值·发送源码·发送值·错误，
-    //     06_SaveEventData.vi 记事件，05_QuitSaveData.vi 退出收尾；
+    //   · 01_Create TDMS file.vi 建两个 TDMS 文件（D:\APSC与RIU通信数据 + D:\Event数据包），
+    //     02_SaveData.vi 每周期按 mod6 轮转批量写 RIU4B/4C 接收源码·接收值·发送源码·发送值·错误，
+    //     06_SaveEventData.vi 记事件（组Data 通道[Event数据包,校验]），05_QuitSaveData.vi 收尾；
     //   · 0 号面板「TDMS存储」灯 + 「上电存储计数」指示当前是否在存、已存多少条。
     //
-    // C# 移植：结构与触发时机照旧，落盘格式改为标题行 CSV（UTF-8 带 BOM，Excel 直接打开），
-    // 由本程序自带的「数据回放」窗口读回——原 TDMS 是 NI 二进制格式，
-    // 脱离 LabVIEW 运行库无法读写（LabVIEW 的 TDMS 浏览器也是单独一个 VI，不在界面里）。
-    //   应用程序\data\yyyy_MM_dd_HHhMMmSSs\
-    //       数据记录_<时间>.csv   每采样一行：时刻(s),时间,<各通道值…>,RIU4B接收源码…
-    //       事件记录.csv          时刻(s),时间,类型,内容（试验开始/停止、手动标记…）
-    //       记录信息.txt          试验信息/用户/协议/模式/通道清单/条数
+    // C# 移植（2026-12-19）：保存格式默认 TDMS（Measurement Studio NationalInstruments.Tdms，
+    // 与原工程结构逐组逐通道一致，40_TdmsStore.cs）；CSV 为可选预留（保存设置界面勾选），
+    // 供本程序自带的「数据回放」窗口读回。
+    //   应用程序\data\yyyy_MM_dd_HHhMMmSSs\   记录信息.txt / 事件记录.csv(可选) / 数据记录_*.csv(可选)
+    //   D:\APSC与RIU通信数据\[RIU<时间戳>]test.tdms   （主数据文件，原目录/文件名规则）
+    //   D:\Event数据包\[RIU<时间戳>]test.tdms         （事件文件）
     // ============================================================
     public static class DataRecorder
     {
@@ -43,6 +44,57 @@ namespace ProductCtrl
         private static readonly string[] RawCols = { "RIU4B接收源码", "RIU4B发送源码", "RIU4C接收源码", "RIU4C发送源码" };
         private static long lastSampleMs;
         private static string lastError = "";
+
+        // 保存格式选项（保存界面）：TDMS 默认保存（原工程唯一格式），CSV 可选预留
+        private static bool saveTdms = true;
+        private static bool saveCsv = false;
+        private static bool settingsLoaded;
+
+        public static bool SaveTdms
+        {
+            get { LoadSettings(); return saveTdms; }
+            set { saveTdms = value; SaveSettings(); }
+        }
+        public static bool SaveCsv
+        {
+            get { LoadSettings(); return saveCsv; }
+            set { saveCsv = value; SaveSettings(); }
+        }
+
+        private static void LoadSettings()
+        {
+            if (settingsLoaded) return;
+            settingsLoaded = true;
+            try
+            {
+                string p = Path.Combine(RootDir, "保存设置.ini");
+                if (!File.Exists(p)) return;
+                string[] lines = File.ReadAllLines(p, Encoding.UTF8);
+                for (int i = 0; i < lines.Length; i++)
+                {
+                    string l = lines[i].Trim();
+                    if (l.StartsWith("SaveTdms", StringComparison.OrdinalIgnoreCase))
+                        saveTdms = l.Substring(l.IndexOf('=') + 1).Trim() != "0";
+                    else if (l.StartsWith("SaveCsv", StringComparison.OrdinalIgnoreCase))
+                        saveCsv = l.Substring(l.IndexOf('=') + 1).Trim() == "1";
+                }
+            }
+            catch { }
+        }
+
+        private static void SaveSettings()
+        {
+            try
+            {
+                Directory.CreateDirectory(RootDir);
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("[记录]");
+                sb.AppendLine("SaveTdms=" + (saveTdms ? "1" : "0"));
+                sb.AppendLine("SaveCsv=" + (saveCsv ? "1" : "0"));
+                File.WriteAllText(Path.Combine(RootDir, "保存设置.ini"), sb.ToString(), new UTF8Encoding(true));
+            }
+            catch { }
+        }
 
         public static bool Recording { get { lock (Sync) { return recording; } } }
         public static long SampleCount { get { lock (Sync) { return sampleCount; } } }
@@ -93,6 +145,12 @@ namespace ProductCtrl
             lock (Sync)
             {
                 if (recording) return true;
+                LoadSettings();
+                if (!saveTdms && !saveCsv)
+                {
+                    lastError = "保存设置里 TDMS 与 CSV 均未勾选，请至少选择一种保存格式";
+                    return false;
+                }
                 try
                 {
                     DateTime now = DateTime.Now;
@@ -102,22 +160,44 @@ namespace ProductCtrl
                     string root = RootDir;
                     folder = Path.Combine(root, stamp);
                     Directory.CreateDirectory(folder);
-                    dataFile = Path.Combine(folder, "数据记录_" + stamp + ".csv");
-                    eventFile = Path.Combine(folder, "事件记录.csv");
-                    columns = CollectColumns();
 
-                    UTF8Encoding enc = new UTF8Encoding(true);
-                    dataW = new StreamWriter(dataFile, false, enc);
-                    StringBuilder h = new StringBuilder();
-                    h.Append("时刻(s),时间");
-                    for (int i = 0; i < columns.Count; i++) h.Append(',').Append(Csv(columns[i]));
-                    for (int i = 0; i < RawCols.Length; i++) h.Append(',').Append(Csv(RawCols[i]));
-                    dataW.WriteLine(h.ToString());
-                    dataW.Flush();
+                    // TDMS（默认，对应原 01_Create TDMS file.vi：主文件 + Event 文件）
+                    if (saveTdms)
+                    {
+                        if (!TdmsStore.Start())
+                        {
+                            lastError = "TDMS 建文件失败: " + TdmsStore.LastError;
+                            if (!saveCsv) { recording = false; return false; }
+                            App.Log(lastError + "（已按设置继续保存 CSV）");
+                        }
+                    }
 
-                    eventW = new StreamWriter(eventFile, false, enc);
-                    eventW.WriteLine("时刻(s),时间,类型,内容");
-                    eventW.Flush();
+                    // CSV（可选预留）
+                    if (saveCsv)
+                    {
+                        dataFile = Path.Combine(folder, "数据记录_" + stamp + ".csv");
+                        eventFile = Path.Combine(folder, "事件记录.csv");
+                        columns = CollectColumns();
+
+                        UTF8Encoding enc = new UTF8Encoding(true);
+                        dataW = new StreamWriter(dataFile, false, enc);
+                        StringBuilder h = new StringBuilder();
+                        h.Append("时刻(s),时间");
+                        for (int i = 0; i < columns.Count; i++) h.Append(',').Append(Csv(columns[i]));
+                        for (int i = 0; i < RawCols.Length; i++) h.Append(',').Append(Csv(RawCols[i]));
+                        dataW.WriteLine(h.ToString());
+                        dataW.Flush();
+
+                        eventW = new StreamWriter(eventFile, false, enc);
+                        eventW.WriteLine("时刻(s),时间,类型,内容");
+                        eventW.Flush();
+                    }
+                    else
+                    {
+                        dataFile = TdmsStore.MainFile;
+                        eventFile = TdmsStore.EventFile;
+                        columns = CollectColumns();
+                    }
 
                     startedAt = now;
                     sampleCount = 0;
@@ -125,8 +205,13 @@ namespace ProductCtrl
                     recording = true;
                     lastError = "";
                     WriteInfo(false);
-                    WriteEventCore("记录开始", "开始数据记录（" + Path.GetFileName(dataFile) + "）");
-                    App.Log("数据记录开始 → " + dataFile + "（通道 " + columns.Count + " + 原始帧 " + RawCols.Length + "）");
+                    WriteEventCore("记录开始", "开始数据记录（" +
+                        (saveTdms ? "TDMS " + Path.GetFileName(TdmsStore.MainFile) : "") +
+                        (saveTdms && saveCsv ? " + " : "") +
+                        (saveCsv ? "CSV " + Path.GetFileName(dataFile) : "") + "）");
+                    App.Log("数据记录开始 → " + folder +
+                        (saveTdms ? "（TDMS: " + TdmsStore.MainFile + "）" : "") +
+                        (saveCsv ? "（CSV: " + dataFile + "）" : ""));
                     return true;
                 }
                 catch (Exception ex)
@@ -150,10 +235,14 @@ namespace ProductCtrl
                 if (!recording) return;
                 try
                 {
+                    // TDMS 逐帧缓冲按原 02_SaveData 节流（每拍轮转一类、攒满 1000 帧整批写），
+                    // 不受 CSV 采样周期影响（帧缓冲有上限保护，需每拍取走）
+                    if (saveTdms) TdmsStore.Tick();
+
                     DateTime now = DateTime.Now;
                     double el = (now - startedAt).TotalSeconds;
                     long ms = (long)(el * 1000.0);
-                    if (ms - lastSampleMs < SamplePeriodMs) return;
+                    if (!saveCsv || ms - lastSampleMs < SamplePeriodMs) return;
                     lastSampleMs = ms;
 
                     StringBuilder sb = new StringBuilder();
@@ -192,9 +281,10 @@ namespace ProductCtrl
                 {
                     recording = false;
                     WriteEventCore("记录停止", "停止数据记录（共 " + sampleCount + " 条）");
+                    if (saveTdms) TdmsStore.Stop();   // 原 05_QuitSaveData（C# 补写未满批的余量）
                     CloseQuiet();
                     WriteInfo(true);
-                    App.Log("数据记录停止：共 " + sampleCount + " 条 → " + dataFile);
+                    App.Log("数据记录停止：共 " + sampleCount + " 条 → " + folder);
                 }
                 catch (Exception ex)
                 {
@@ -225,6 +315,8 @@ namespace ProductCtrl
 
         private static void WriteEventCore(string kind, string text)
         {
+            if (saveTdms)
+                TdmsStore.AddEvent(kind + (string.IsNullOrEmpty(text) ? "" : "：" + text));   // 原 06_SaveEventData
             if (eventW == null) return;
             DateTime now = DateTime.Now;
             double t = (now - startedAt).TotalSeconds;
@@ -339,6 +431,67 @@ namespace ProductCtrl
             if (s == null) return "";
             if (s.IndexOf(',') < 0 && s.IndexOf('"') < 0 && s.IndexOf('\n') < 0 && s.IndexOf('\r') < 0) return s;
             return "\"" + s.Replace("\"", "\"\"") + "\"";
+        }
+    }
+
+    // ============================================================
+    // 保存设置界面（数据 → 保存设置…）：
+    //   TDMS 默认保存（原工程唯一格式，结构照原上位机「TMDS存储」链），
+    //   CSV 为可选预留项；选择持久化到 应用程序\data\保存设置.ini
+    // ============================================================
+    public sealed class SaveOptionsForm : Form
+    {
+        private readonly CheckBox tdms = new CheckBox();
+        private readonly CheckBox csv = new CheckBox();
+
+        public SaveOptionsForm()
+        {
+            Text = "保存设置";
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            StartPosition = FormStartPosition.CenterParent;
+            ShowInTaskbar = false;
+            ClientSize = new Size(460, 190);
+            Font = Ui.F;
+
+            Label tip = new Label();
+            tip.Text = "TDMS 为默认保存格式（与原工程完全一致：APSC与RIU通信数据 + Event数据包）。\r\nCSV 为可选预留格式，供本软件「数据回放」读取。";
+            tip.Left = 24; tip.Top = 12; tip.Size = new Size(412, 44);
+
+            tdms.Text = "保存 TDMS 文件（默认，原工程格式）";
+            tdms.Left = 24; tdms.Top = 66; tdms.AutoSize = true;
+            tdms.Checked = DataRecorder.SaveTdms;
+
+            csv.Text = "同时保存 CSV 文件（可选预留）";
+            csv.Left = 24; csv.Top = 94; csv.AutoSize = true;
+            csv.Checked = DataRecorder.SaveCsv;
+
+            Button ok = new Button();
+            ok.Text = "确定"; ok.Left = 250; ok.Top = 136; ok.Size = new Size(88, 30);
+            ok.Click += delegate
+            {
+                if (!tdms.Checked && !csv.Checked)
+                {
+                    MessageBox.Show(this, "TDMS 与 CSV 至少需勾选一种保存格式。", "保存设置");
+                    return;
+                }
+                DataRecorder.SaveTdms = tdms.Checked;
+                DataRecorder.SaveCsv = csv.Checked;
+                DialogResult = DialogResult.OK;
+                Close();
+            };
+            Button cancel = new Button();
+            cancel.Text = "取消"; cancel.Left = 348; cancel.Top = 136; cancel.Size = new Size(88, 30);
+            cancel.Click += delegate { DialogResult = DialogResult.Cancel; Close(); };
+
+            Controls.Add(tip);
+            Controls.Add(tdms);
+            Controls.Add(csv);
+            Controls.Add(ok);
+            Controls.Add(cancel);
+            AcceptButton = ok;
+            CancelButton = cancel;
         }
     }
 

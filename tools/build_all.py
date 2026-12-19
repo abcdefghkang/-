@@ -24,6 +24,13 @@ PROJ = os.path.join(ROOT, "产品测控软件.csproj")
 BIN = os.path.join(ROOT, "bin")
 DIST = os.path.join(ROOT, "dist")
 
+# TDMS 托管程序集（Measurement Studio 19.0.40，licenses.licx 编译期已嵌许可）
+MS_TDMS = r"C:\Program Files (x86)\National Instruments\Measurement Studio\DotNET\v4.0\AnyCPU"
+TDMS_DLLS = [
+    os.path.join(MS_TDMS, "NationalInstruments.Tdms 19.0.40", "NationalInstruments.Tdms.dll"),
+    os.path.join(MS_TDMS, "NationalInstruments.Common 19.0.40", "NationalInstruments.Common.dll"),
+]
+
 # (名称, 条件编译符号, exe 文件名)
 BUILDS = [
     ("普通版", "", "产品测控软件.exe"),
@@ -151,6 +158,24 @@ def sync_shared():
     return ok
 
 
+def copy_tdms_dlls():
+    """TDMS 托管 DLL 同步到 bin/dist（运行时依赖；原生 cvitdms.dll 由 NI 运行时提供）。"""
+    import shutil
+    ok = True
+    for dll in TDMS_DLLS:
+        if not os.path.exists(dll):
+            print("  MISSING TDMS dll:", dll)
+            ok = False
+            continue
+        for folder in (BIN, DIST):
+            try:
+                shutil.copy2(dll, os.path.join(folder, os.path.basename(dll)))
+            except Exception as e:
+                print("  TDMS dll 复制失败 %s: %s" % (folder, str(e)[:120]))
+                ok = False
+    return ok
+
+
 def main():
     ok = True
     failed = []
@@ -161,7 +186,7 @@ def main():
             ok = False
             print("  该版本构建失败，继续其它版本")
     # 同步到 bin/dist：优先用 obj 下最新编译产物复制（这样即使 bin 里的 exe 被占用也能同步 dist）
-    synced = True
+    synced = copy_tdms_dlls()
     for name, defines, exe in BUILDS:
         asm = os.path.splitext(exe)[0]
         s_ok, msg = copy_if_possible(asm, exe)
